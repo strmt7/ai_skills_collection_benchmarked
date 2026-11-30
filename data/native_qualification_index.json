@@ -58,16 +58,6 @@
       ]
     },
     {
-      "id": "project-root-test-helper",
-      "review": {
-        "path": "artifacts/research/2026-11-14/project-root-test-helper/review.json",
-        "sha256": "10cb329142f1233ba3f11c51f35bfbf3c92636dcc0b74ded6a048cd490dc21e2"
-      },
-      "sources": [
-        "tests/test_semantic_search.py"
-      ]
-    },
-    {
       "id": "checkout-platform-controls",
       "review": {
         "path": "artifacts/research/2026-11-24/development-qualification/review.json",
@@ -220,7 +210,6 @@
         "requirements-dev-lock.txt",
         "tests/test_agent_tool_policy.py",
         "toolchains/bootstrap/requirements.txt",
-        "tools/search_semantic_corpus.py",
         "tools/validate_agent_tool_policy.py",
         "tools/validate_native_qualification_index.py"
       ]
@@ -705,6 +694,22 @@
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "cocoindex-linux-admission",
+      "review": {
+        "path": "artifacts/research/2026-11-30/cocoindex-linux-admission/review.json",
+        "sha256": "0ed7ac109dd429acd12065fb4a907a33955acc58f4231c29ddd609cf92fbc209"
+      },
+      "sources": [
+        "docs/development-handoff.md",
+        "tests/test_cocoindex_linux.py",
+        "tests/test_semantic_search.py",
+        "toolchains/cocoindex-code/linux.json",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/search_semantic_corpus.py",
+        "tools/verify_cocoindex_linux.py"
+      ]
     }
   ],
   "historical_reviews": [
@@ -1019,7 +1024,8 @@
         "docs/improvement-plan.md",
         "requirements-dev-lock.txt",
         "tests/test_native_qualification_index.py",
-        "toolchains/bootstrap/README.md"
+        "toolchains/bootstrap/README.md",
+        "tools/search_semantic_corpus.py"
       ]
     },
     {
@@ -1061,7 +1067,8 @@
         "tools/_native_benchmark_runtime.py",
         "tools/_subject_toolchains.py",
         "tools/grade_swe_skills_submission.py",
-        "tools/run_swe_skills_trial.py"
+        "tools/run_swe_skills_trial.py",
+        "tools/search_semantic_corpus.py"
       ]
     },
     {
@@ -1393,6 +1400,15 @@
         "docs/development.md",
         "tests/test_catalog_publication.py",
         "tools/build_catalog.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-14/project-root-test-helper/review.json",
+        "sha256": "10cb329142f1233ba3f11c51f35bfbf3c92636dcc0b74ded6a048cd490dc21e2"
+      },
+      "superseded_sources": [
+        "tests/test_semantic_search.py"
       ]
     }
   ],

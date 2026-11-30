@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-30",
+  "scope": "Complete resource review of the pinned two-file Strategic Compact package and a native Linux process-resumption control for the maintained alternative.",
+  "source_sha256": {
+    "included/skills/by-category/agent-infrastructure-skill-creation/selected-structure-reference/strategic-compact/SKILL.md": "bf1429dbc4ece055ba2ff79b9dc3e926cfa1a39101a88ee8467de062d1a0e7f3",
+    "included/skills/by-category/agent-infrastructure-skill-creation/selected-structure-reference/strategic-compact/agents/openai.yaml": "a91a8a63ad957b1d2429881a8d26d074b450179cc4ad1a5661797f06d0913a1c",
+    "included/improved/skills/strategic-compact-resume/SKILL.md": "b04c4e20f081782b94504b80f5dda57a749aacd2679d3e237e43b1f606f6ce4a",
+    "included/improved/skills/strategic-compact-resume/references/token-accounting.md": "668d1f858a115273cf8fa36cca2d35d9fe019b62c126f12976449cd534a34712"
+  },
+  "artifacts": {
+    "observations.json": "b3cb89ac75fcf382aa7494c36935f684ee9947bc537b87bced715481bffd7b12",
+    "controls.py.txt": "f67e5b8f6713d7526bc91a71364a58d4e2a8fb7479ef4e66dec036319a7714b1"
+  },
+  "limitations": [
+    "One synthetic worker exercised a wait timeout, process incarnation identity, terminal data and cleanup on Linux.",
+    "Hook integration, client activation and comparative agent effectiveness require separate evidence."
+  ]
+}

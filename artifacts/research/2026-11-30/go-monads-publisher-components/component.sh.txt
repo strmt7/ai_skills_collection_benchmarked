@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+export GOENV=off GOWORK=off GOTOOLCHAIN=local GOPROXY=file:///workspace/go-proxy
+export GOSUMDB=off GOPRIVATE='' GONOPROXY=none GOVCS='*:off' GOMAXPROCS=4
+export GOCACHE=/tmp/go-cache GOMODCACHE=/tmp/go-modules
+test "$(id -u)" -ne 0
+tar -xf - -C /workspace
+cd /workspace
+sha256sum --strict --check --quiet inputs.sha256
+printf 'Go binary digest\n'
+sha256sum "$(command -v go)"
+test "$(go version)" = 'go version go1.22.5 linux/amd64'
+cd mo
+printf 'Publisher dependency setup\n'
+timeout -k 10s 600s go mod download
+go mod verify
+go build ./...
+go doc . Option > /tmp/go-package-doc.txt
+printf 'Verified module declarations\n'
+sha256sum go.mod go.sum
+set +e
+timeout -k 8s 300s python -m pytest /workspace/tests/test_go_monads_mo.py -v --tb=short --junitxml=/tmp/publisher.xml
+grader_exit=$?
+set -e
+printf 'Publisher pytest status %s\n' "$grader_exit"
+test ! -f /tmp/publisher.xml || cat /tmp/publisher.xml
+exit "$grader_exit"

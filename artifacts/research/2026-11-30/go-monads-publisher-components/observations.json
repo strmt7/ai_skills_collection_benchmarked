@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-30",
+  "task_id": "swe-skills-bench/batch3/go-monads-mo",
+  "benchmark_commit": "4d3450d9216a590a8726fcb3604b5143daca776b",
+  "verifier": {
+    "path": "tests/batch3/test_go_monads_mo.py",
+    "git_blob": "60068bba13780bf12f55cf9be74588317ad016d6",
+    "sha256": "cf36811cb42b196f4ea8ca13c5a547a0485126d126f4fd34126a6a9359b10e75"
+  },
+  "project": {
+    "repo": "https://github.com/samber/mo",
+    "commit": "35a143a391a281ca954b388bd8c6795ea1ee1955",
+    "tree": "f90362b5f462500075a988795f4486da3f3593af",
+    "go_mod_sha256": "6bb14b44e4d8ddb66ae6cd9dda14d05adab3c53ba747a8eb721b0455bfa81cb1",
+    "go_sum_sha256": "c56122e32b4a9ab2db6c7e8849cc5ec47ab62fc744b50e31d6dd86fc83ef2968"
+  },
+  "host_project_control": {
+    "go": "go1.27.4 linux/amd64",
+    "go_archive_sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+    "passing_packages": 7,
+    "packages_with_no_tests": 1,
+    "test_and_subtest_pass_events": 343,
+    "offline_test_log_sha256": "c84bf30064359f051b60fdf2c1e50407d5f8e7074167f39c9943b31fa0ae9ef5"
+  },
+  "publisher_image": {
+    "reference": "docker.io/zhangyiiiiii/swe-skills-bench-golang@sha256:08a709af3502f43282367befe0ae3ba641efe7300cf9d2295c01eb12564c6180",
+    "go": "go1.22.5 linux/amd64",
+    "go_executable_sha256": "4565f55b45b9c06b8f0b12c26d48edf0e0e62906991b3ee0e5a75fc81d0c116d",
+    "python": "3.12.3",
+    "pytest": "9.0.2",
+    "docker_engine_version": "29.9.2",
+    "network": "none",
+    "guest_user": "dev",
+    "cpus": 4,
+    "memory_bytes": 8589934592,
+    "pids_limit": 256
+  },
+  "go_proxy": {
+    "full_graph_inventory_sha256": "8b0140a982492f41a5ac82f1cc7e8f65c855e00ccaf1fbaea8a599e5ab3795f5",
+    "go_sum_entries_added_in_disposable_resolution": 11,
+    "publisher_project_module_declarations_preserved": true
+  },
+  "attempts": [
+    {
+      "input_packet_sha256": "152ae3c59affeb6a3d866552cea275a80ea94a28438094b5cb73f7e78ac5e5eb",
+      "proxy_files": 32,
+      "native_log_sha256": "db2c064f754443803a8e037c38d2f9c1ae58909be73185cf1ae06074fcb590b1",
+      "tests": 14,
+      "failures": 11,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3,
+      "proxy_metadata_missing": true,
+      "module_setup_verified": true,
+      "baseline_go_build_passed": true,
+      "known_package_go_doc_passed": false,
+      "exit_code": 1,
+      "owned_containers_after_cleanup": 0
+    },
+    {
+      "input_packet_sha256": "df444abe14a4453a5508daadad00882d52e9c0fe98ed816e45e7a739c7891023",
+      "proxy_files": 52,
+      "native_log_sha256": "2c70f939c18c6be418d80d79ef73aa7c4f23a9830a01a71ed30f4568e0920ef1",
+      "tests": 14,
+      "failures": 11,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3,
+      "proxy_metadata_missing": false,
+      "module_setup_verified": true,
+      "baseline_go_build_passed": true,
+      "known_package_go_doc_passed": true,
+      "exit_code": 1,
+      "owned_containers_after_cleanup": 0
+    }
+  ],
+  "model_invocations": 0,
+  "counted_model_attempts": 0,
+  "complete_study_admitted": false
+}

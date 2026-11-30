@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-30",
+  "scope": "Frozen Go project dependency and build controls, and original publisher pytest on the unmodified project in its pinned image.",
+  "source_sha256": {
+    "tools/_native_grader_go.py": "9a8d7824749361201629a762ab61a6f5e648b758cc5d3ae1e95e9f9ca96d1e83",
+    "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+    "artifacts/research/2026-11-13/swe-toolchain-capsule/selected-environment-metadata.json": "9ab22feb0e7151ad3f2b77280bb82a499a954771d8bfadcaa4620493a0d99fbd"
+  },
+  "artifacts": {
+    "build-inputs.py.txt": "4ab719bc33ed2e493fbd3c32952f596c5185a6cb67596e7cd55470bc86dd7eff",
+    "component.sh.txt": "67b45b5bd621d529437718f98d2d7850b569692eb2f34c6f3b3e4a43151f570b",
+    "observations.json": "c5dcb5828766bd71ede00e8a6130e83582068ebc652db7761dbd2c5bc0dc4434",
+    "run-component.py.txt": "3a42a8267f04d684e8720fde804dcd28d46611be89947ac545b9bc15dac0b46d"
+  },
+  "limitations": [
+    "The full offline graph resolved Go documentation lookup after the initial metadata failure. The unchanged starting tree still failed eleven task-specific cases.",
+    "The component used a bounded rootless container in cloud Linux. The maintained benchmark controller still requires its qualified Windows engine interface.",
+    "Positive submission, collector integration, the other fixed tasks and comparative model trials remain to be qualified."
+  ]
+}

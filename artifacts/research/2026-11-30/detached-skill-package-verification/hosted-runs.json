@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-30",
+  "commit": "6fe376a70ad92e410d6deeb51e8576d3c80ec794",
+  "event": "push",
+  "inventory_url": "https://api.github.com/repos/strmt7/ai_skills_collection_benchmarked/actions/runs?head_sha=6fe376a70ad92e410d6deeb51e8576d3c80ec794&event=push&per_page=30",
+  "workflow_runs": [
+    {
+      "name": "CodeQL",
+      "id": 46497307991,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46497307991"
+    },
+    {
+      "name": "Mypy",
+      "id": 46497308538,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46497308538"
+    },
+    {
+      "name": "pip-audit",
+      "id": 46497308064,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46497308064"
+    },
+    {
+      "name": "Design search compatibility",
+      "id": 46497307998,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46497307998"
+    },
+    {
+      "name": "Image CLI acceptance controls",
+      "id": 46497308070,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46497308070"
+    },
+    {
+      "name": "Playwright executor compatibility",
+      "id": 46497308033,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46497308033"
+    },
+    {
+      "name": "C Makefile compatibility",
+      "id": 46497308096,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46497308096"
+    },
+    {
+      "name": "Ruff",
+      "id": 46497308172,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46497308172"
+    },
+    {
+      "name": "Secret scan",
+      "id": 46497307948,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46497307948"
+    },
+    {
+      "name": "Offline validation",
+      "id": 46497308019,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46497308019"
+    }
+  ],
+  "offline_validation": {
+    "jobs_url": "https://api.github.com/repos/strmt7/ai_skills_collection_benchmarked/actions/runs/46497308019/jobs?per_page=35",
+    "jobs": [
+      {
+        "name": "stable-actions",
+        "id": 142125531260,
+        "conclusion": "failure"
+      },
+      {
+        "name": "Native component controls (Windows)",
+        "id": 142125531769,
+        "conclusion": "success"
+      },
+      {
+        "name": "validate (ubuntu-latest, 3.12.16)",
+        "id": 142125531810,
+        "conclusion": "success"
+      },
+      {
+        "name": "validate (ubuntu-latest, 3.14.10)",
+        "id": 142125531813,
+        "conclusion": "success"
+      },
+      {
+        "name": "Report compatibility (windows-latest, Python 3.13.18)",
+        "id": 142125531814,
+        "conclusion": "success"
+      },
+      {
+        "name": "validate (ubuntu-latest, 3.13.18)",
+        "id": 142125531866,
+        "conclusion": "success"
+      },
+      {
+        "name": "trial-report",
+        "id": 142125531875,
+        "conclusion": "success"
+      },
+      {
+        "name": "Documentation extractor regression controls",
+        "id": 142125531902,
+        "conclusion": "success"
+      },
+      {
+        "name": "Report compatibility (ubuntu-latest, Python 3.12.16)",
+        "id": 142125531990,
+        "conclusion": "success"
+      },
+      {
+        "name": "validate (ubuntu-latest, 3.11.18)",
+        "id": 142125532004,
+        "conclusion": "success"
+      },
+      {
+        "name": "validate (windows-latest, 3.14.10)",
+        "id": 142125532092,
+        "conclusion": "success"
+      },
+      {
+        "name": "Report compatibility (ubuntu-latest, Python 3.13.18)",
+        "id": 142125532129,
+        "conclusion": "success"
+      },
+      {
+        "name": "Report compatibility (ubuntu-latest, Python 3.14.10)",
+        "id": 142125532136,
+        "conclusion": "success"
+      },
+      {
+        "name": "Report compatibility (windows-latest, Python 3.14.10)",
+        "id": 142125532154,
+        "conclusion": "success"
+      },
+      {
+        "name": "Report compatibility (windows-latest, Python 3.12.16)",
+        "id": 142125532158,
+        "conclusion": "success"
+      },
+      {
+        "name": "Report compatibility (ubuntu-latest, Python 3.11.18)",
+        "id": 142125532250,
+        "conclusion": "success"
+      },
+      {
+        "name": "Report compatibility (windows-latest, Python 3.11.18)",
+        "id": 142125532341,
+        "conclusion": "success"
+      },
+      {
+        "name": "Latest compatible development dependencies",
+        "id": 142125533907,
+        "conclusion": "skipped"
+      },
+      {
+        "name": "coverage",
+        "id": 142132630099,
+        "conclusion": "success"
+      }
+    ],
+    "stable_actions_job_id": 142125531260,
+    "stable_action_mismatches": [
+      {
+        "workflow": ".github/workflows/codeql.yml",
+        "action": "github/codeql-action/init",
+        "pinned_commit": "33d7b85da1a04171e211befe2c739303b9a4c066",
+        "observed_stable_tag": "v4.39.5",
+        "observed_stable_commit": "915412ff23e8b7659517e607487dbeae018f2934"
+      },
+      {
+        "workflow": ".github/workflows/codeql.yml",
+        "action": "github/codeql-action/analyze",
+        "pinned_commit": "33d7b85da1a04171e211befe2c739303b9a4c066",
+        "observed_stable_tag": "v4.39.5",
+        "observed_stable_commit": "915412ff23e8b7659517e607487dbeae018f2934"
+      },
+      {
+        "workflow": ".github/workflows/release.yml",
+        "action": "softprops/action-gh-release",
+        "pinned_commit": "8a0cd651e5b2365bd640854a3fa5dfc70e4875f3",
+        "observed_stable_tag": "v3.0.5",
+        "observed_stable_commit": "88b783939ccdbabad21b9a37510aed7fad5f2e60"
+      }
+    ]
+  },
+  "scope": "Terminal push-triggered runs for the archive checkpoint. The validation matrix and Coverage job succeeded. CodeQL was cancelled, Secret scan failed, and the Offline validation workflow failed its stable-actions job."
+}

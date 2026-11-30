@@ -1,0 +1,50 @@
+import hashlib
+import io
+import json
+import subprocess
+import sys
+import tarfile
+from pathlib import Path
+
+root = Path.cwd()
+sys.path.insert(0, str(root / "tools"))
+from _native_grader_go import MAX_PROXY_BYTES, PROXY_RECORD
+
+task = Path("/workspace/scratch/ai-skills-cloud")
+go_state = task / "go"
+publisher = Path(sys.argv[1]) if len(sys.argv) > 1 else go_state / "publisher"
+repo = task / "samber-mo"
+source = "35a143a391a281ca954b388bd8c6795ea1ee1955"
+archive = subprocess.check_output(["git", "-C", str(repo), "archive", source], timeout=20)
+contents = {}
+with tarfile.open(fileobj=io.BytesIO(archive), mode="r:") as z:
+    for member in z.getmembers():
+        if member.isreg():
+            contents["mo/" + member.name] = z.extractfile(member).read()
+        else:
+            assert member.isdir()
+
+grader = (publisher / "test_go_monads_mo.py").read_bytes()
+assert hashlib.sha256(grader).hexdigest() == "cf36811cb42b196f4ea8ca13c5a547a0485126d126f4fd34126a6a9359b10e75"
+contents["tests/test_go_monads_mo.py"] = grader
+proxy = go_state / "module-cache/cache/download"
+records = {}
+for path in proxy.rglob("*"):
+    name = path.relative_to(proxy).as_posix()
+    if path.is_file() and PROXY_RECORD.fullmatch(name):
+        data = path.read_bytes()
+        records[name] = hashlib.sha256(data).hexdigest()
+        contents["go-proxy/" + name] = data
+assert records and sum(len(contents["go-proxy/" + name]) for name in records) < MAX_PROXY_BYTES
+frozen = {name: hashlib.sha256(data).hexdigest() for name, data in contents.items()}
+contents["inputs.sha256"] = "".join(f"{digest}  {name}\n" for name, digest in sorted(frozen.items())).encode()
+with tarfile.open(publisher / "inputs.tar", "x", format=tarfile.PAX_FORMAT) as out:
+    for name, data in sorted(contents.items()):
+        info = tarfile.TarInfo(name)
+        info.size = len(data)
+        info.mode = 0o600
+        out.addfile(info, io.BytesIO(data))
+
+print(json.dumps({"source_files": sum(name.startswith("mo/") for name in frozen), "proxy_files": len(records),
+                  "packet_sha256": hashlib.sha256((publisher / "inputs.tar").read_bytes()).hexdigest(),
+                  "proxy_sha256": hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()}, indent=2))

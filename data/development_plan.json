@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Use the frozen local TestEval final-message schedule as development evidence only. Complete the original SWE-Skills-Bench and SkillsBench v1.1 build-recovery runtime graphs, and independently qualify their original environments and scorers. Retain the locked task selections and freeze the next matched study before inference.",
+      "next_action": "Use the complete offline Go module graph and the original 14-case scorer baseline for go-monads-mo. Qualify a positive submission and the maintained collector and runner before counting attempts. Continue the frozen SWE-Skills-Bench and SkillsBench task graphs, including the outstanding Node, Nx and Faiss/CUDA cases.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -301,6 +301,11 @@
           "path": "artifacts/research/2026-11-26/testeval-native-reply/review.json",
           "sha256": "4564c347044848d717e1c1bc302362b9474ba9a5bec4b13e3a1b033b986bc8c4",
           "scope": "Byte-exact native final-message sealing, seventeen context controls, nine matched wire controls, an original publisher positive and tamper control, and descriptive local three-arm TestEval results."
+        },
+        {
+          "path": "artifacts/research/2026-11-30/go-monads-publisher-components/review.json",
+          "sha256": "087a1acab994f9798e37cbad9a946ed88ee1b1d468680f3cb82078670a62f3d8",
+          "scope": "Original publisher Go runtime, source build, dependency graph with recoverable metadata failure, and unchanged-tree scorer baseline."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -322,7 +327,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Use the validated improvement ledger to choose bounded source-bound batches and account for all 673 skills in 15 categories. Requalify changed sources before carrying forward earlier research, then inventory and review each remaining package and resource. Preserve immutable mirrors, evidence-scoped dispositions and the held security population.",
+      "next_action": "Strategic Compact has a complete two-file source review and a Linux checkpoint control for the maintained alternative. Bind the reviewed resource dispositions to the improvement ledger and continue bounded resource reviews. Keep candidate activation and comparative effectiveness tied to their own evidence.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -381,6 +386,11 @@
           "path": "artifacts/research/2026-11-26/mutation-campaign-controls/review.json",
           "sha256": "5ece64cbacfd4ccc48a4591eb49cee78dfe9aabecbdb9176e9d539d2e037d2b5",
           "scope": "Source-preserving mutation-testing instruction overlay and actual Windows StrykerJS controls covering survivor, detection, and rejected baseline. This qualifies one provider workflow."
+        },
+        {
+          "path": "artifacts/research/2026-11-30/strategic-compact-linux/review.json",
+          "sha256": "8930fe8a03e97721cc474b07c640c1dcee3fd14f7eda3a647c73d888802ea010",
+          "scope": "Pinned Strategic Compact resource inventory, current upstream comparison and Linux process-resumption controls."
         }
       ]
     },
@@ -519,7 +529,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Extend detached delivery beyond the three-skill Linux ZIP verification and the prior Windows installation. Complete live Linux CocoIndex indexing and search, then qualify isolated fresh setup, offline reuse and cleanup before claiming platform support. Follow exact-head hosted coverage and dependency gates. Keep held scanner results visible.",
+      "next_action": "Use the explicit hash-locked Linux CPU CocoIndex profile and supervised search control for cloud work. Qualify automatic Linux setup, relocation, recovery and detached delivery, and keep tracking the applicable Windows and hosted gates. Keep held failures visible.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -599,6 +609,11 @@
           "path": "artifacts/research/2026-11-30/detached-skill-package-verification/review.json",
           "sha256": "f1123566df132ef2cf7fa78b985e21f32f91af25a58b797bde8ae0dcbdc5d20d",
           "scope": "Linux detached ZIP verification, recovery of the original archive bytes and extraction at paths with spaces and Unicode."
+        },
+        {
+          "path": "artifacts/research/2026-11-30/cocoindex-linux-admission/review.json",
+          "sha256": "0ed7ac109dd429acd12065fb4a907a33955acc58f4231c29ddd609cf92fbc209",
+          "scope": "Offline fresh Linux CPU runtime admission and native supervised retrieval, including the stopped-daemon control."
         }
       ]
     },
@@ -647,7 +662,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The cloud intake at fafd7c1 recorded ten terminal push-triggered runs, including seven successes. The hosted test matrix and coverage upload succeeded. The offline workflow failed on the CodeQL action pin freshness check alongside the separate CodeQL and secret-scan failures. Verify and publish each following scoped batch through the connector, then record its exact hosted results.",
+      "next_action": "The archive checkpoint at 6fe376a recorded seven successful push workflows out of ten. The hosted validation matrix and coverage succeeded. Stable action drift in CodeQL and the held release workflow prevented offline workflow acceptance. CodeQL was cancelled and Secret scan failed. Publish each following verified scoped batch and retain its exact hosted results.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",
@@ -677,6 +692,11 @@
           "path": "artifacts/research/2026-11-30/cloud-intake/hosted-runs.json",
           "sha256": "27c00430802e2b2a10ee53b5c9f9c3e4fce6c63eb1d5dee8e48f26313d616b05",
           "scope": "Exact cloud intake revision, push-triggered workflow conclusions, offline validation jobs and stable action drift."
+        },
+        {
+          "path": "artifacts/research/2026-11-30/detached-skill-package-verification/hosted-runs.json",
+          "sha256": "6fef918d605b8bb0c77f401e2598e1b24292a1da85aefde3065d7f4086d0c16b",
+          "scope": "Terminal push runs and offline validation jobs for the verified archive checkpoint."
         }
       ]
     },

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-30",
+  "catalog_id": "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+  "locked_source": {
+    "repository": "https://github.com/affaan-m/ECC",
+    "release": "v2.2.3",
+    "commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "reviewed_head": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "head_package_matches_lock": true,
+    "files": {
+      "SKILL.md": "a4164df44b0ba1a7c557fd9e65591bbfdfef3c05",
+      "agents/openai.yaml": "1c53ef51b24d0998cc60fb1c9e1028b6207dfb24"
+    }
+  },
+  "resource_dispositions": {
+    "SKILL.md": "The instructions give useful checkpoints at phase boundaries. The advertised PreToolUse hook is absent from the locked package. Token and tool counts depend on client telemetry and cannot establish whether an owned job has finished.",
+    "agents/openai.yaml": "The metadata names the Strategic Compact skill, provides its default activation prompt and allows implicit invocation. Runtime activation still depends on the client."
+  },
+  "linux_controls": {
+    "python": "3.12.14",
+    "observation_expired_with_same_live_incarnation": true,
+    "same_pid_different_start_identity_rejected": true,
+    "terminal_handle_signalled": true,
+    "terminal_artifact_sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1",
+    "owned_worker_reaped": true
+  },
+  "model_invocations": 0
+}

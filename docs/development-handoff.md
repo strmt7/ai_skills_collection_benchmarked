@@ -26,7 +26,9 @@ python tools/manage_improvement_ledger.py --check --json
 ```
 
 On Linux, use the portable Python and documentation checks in the development
-guide. Qualify the Windows x64 bootstrap, bundled Windows providers, and native
+guide. Use the [Linux CPU CocoIndex procedure](../toolchains/cocoindex-code/linux.md)
+for an explicit Linux provider profile. Qualify the Windows x64 bootstrap,
+bundled Windows providers, and native
 Windows benchmark subjects on a Windows executor. Apply the
 [mandatory tool policy](agent-tools.md) in every environment. Before broad code
 navigation, verify that the reviewed CocoIndex provider binds to the current

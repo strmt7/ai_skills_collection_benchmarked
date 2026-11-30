@@ -1,0 +1,84 @@
+import hashlib
+import json
+import os
+import select
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+root = Path.cwd()
+mirror = root / "included/skills/by-category/agent-infrastructure-skill-creation/selected-structure-reference/strategic-compact"
+expected_files = ["SKILL.md", "agents/openai.yaml"]
+actual_files = sorted(p.relative_to(mirror).as_posix() for p in mirror.rglob("*") if p.is_file())
+assert actual_files == expected_files
+assert "suggest-compact.js" in (mirror / "SKILL.md").read_text(encoding="utf-8")
+boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+
+
+def incarnation(pid):
+    raw = Path(f"/proc/{pid}/stat").read_text()
+    stat_after_comm = raw[raw.rindex(")") + 2 :].split()
+    return {"pid": pid, "boot": boot, "start_ticks": int(stat_after_comm[19])}
+
+
+worker_code = """
+import sys
+from pathlib import Path
+print('ready', flush=True)
+if sys.stdin.readline() != 'finish\\n':
+    raise SystemExit(4)
+Path(sys.argv[1]).write_bytes(b'complete\\n')
+"""
+
+with tempfile.TemporaryDirectory(prefix="checkpoint-", dir=sys.argv[1]) as temp:
+    task = Path(temp)
+    output = task / "completed.txt"
+    checkpoint = task / "checkpoint.json"
+    worker = subprocess.Popen(
+        [sys.executable, "-I", "-B", "-c", worker_code, str(output)],
+        cwd=task,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+    )
+    try:
+        assert worker.stdin is not None and worker.stdout is not None
+        ready, _, _ = select.select([worker.stdout], [], [], 5)
+        assert ready and worker.stdout.readline() == b"ready\n"
+        with os.fdopen(os.pidfd_open(worker.pid), "rb") as process_handle:
+            identity = incarnation(worker.pid)
+            checkpoint.write_text(json.dumps({"handle": identity, "expected_output": output.name}), encoding="utf-8")
+            saved = json.loads(checkpoint.read_text(encoding="utf-8"))["handle"]
+            try:
+                worker.wait(timeout=0.1)
+                raise AssertionError("Worker terminated during the observation interval")
+            except subprocess.TimeoutExpired:
+                pass
+            ready, _, _ = select.select([process_handle], [], [], 0)
+            assert not ready and saved == incarnation(worker.pid) and not output.exists()
+            changed = dict(saved, start_ticks=saved["start_ticks"] + 1)
+            assert changed != incarnation(worker.pid)
+            worker.stdin.write(b"finish\n")
+            worker.stdin.flush()
+            ready, _, _ = select.select([process_handle], [], [], 5)
+            assert ready and worker.wait(timeout=5) == 0
+            assert output.read_bytes() == b"complete\n"
+            terminal_artifact = hashlib.sha256(output.read_bytes()).hexdigest()
+    finally:
+        if worker.poll() is None:
+            worker.kill()
+            worker.wait(timeout=5)
+        if worker.stdin is not None:
+            worker.stdin.close()
+        if worker.stdout is not None:
+            worker.stdout.close()
+
+print(json.dumps({
+    "mirror_inventory": actual_files,
+    "declared_hook_present_in_mirror": False,
+    "observation_expired_with_same_live_incarnation": True,
+    "same_pid_different_start_identity_rejected": True,
+    "terminal_handle_signalled": True,
+    "terminal_artifact_sha256": terminal_artifact,
+    "owned_worker_reaped": worker.returncode == 0,
+}, indent=2))

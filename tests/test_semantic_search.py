@@ -117,7 +117,8 @@ def test_changed_retrieved_bytes_fail_binding(bound):
         search.verify_response(response, base, manifest, [], 3)
 
 
-def test_external_provider_root_preserves_project_source_binding(bound, tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("supervised", [False, True])
+def test_external_provider_root_preserves_project_source_binding(bound, tmp_path, monkeypatch, capsys, supervised):
     root, base, _, response = bound
     provider_root = tmp_path / "collection"
     providers = provider_root / ".venv/providers"
@@ -139,6 +140,7 @@ def test_external_provider_root_preserves_project_source_binding(bound, tmp_path
         if command[0] != str(python):
             return real_run(command, **kwargs)
         assert kwargs["cwd"] == base / "tree"
+        assert kwargs["env"].get("COCOINDEX_CODE_DAEMON_SUPERVISED") == ("1" if supervised else None)
         assert json.loads(kwargs["input"])["project_root"] == str(base / "tree")
         return subprocess.CompletedProcess(
             command,
@@ -166,6 +168,7 @@ def test_external_provider_root_preserves_project_source_binding(bound, tmp_path
                 "--query",
                 "precise evidence",
                 "--json",
+                *(["--supervised-daemon"] if supervised else []),
             ]
         )
         == 0

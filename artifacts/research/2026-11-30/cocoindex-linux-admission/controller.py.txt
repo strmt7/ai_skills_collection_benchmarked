@@ -1,0 +1,108 @@
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+root = Path.cwd()
+sys.path.insert(0, str(root / "tools"))
+import cocoindex_runtime
+import prepare_semantic_corpus
+import search_semantic_corpus
+
+home = root / ".venv/linux-cocoindex"
+base = root / ".venv/semantic" / sys.argv[1]
+provider_python = home / "runtime admitted/bin/python"
+providers = home / "runtime admitted/lib/python3.13/site-packages"
+model_proof = root / "toolchains/cocoindex-code/model.json"
+prefixes = ["tools/_agent_tool_runtime.py", "tools/_native_benchmark_runtime.py", "tools/cocoindex_runtime.py",
+            "tools/search_semantic_corpus.py", "tools/verify_cocoindex_linux.py"]
+cocoindex_runtime.check_model_directory(home / "model")
+prepared = prepare_semantic_corpus.prepare(root, base, prefixes, check=False)
+if not prepared["ok"]:
+    raise SystemExit(prepared)
+cocoindex_runtime.configure(home, base, check=False)
+runtime = base / "runtime"
+runtime.mkdir()
+env = search_semantic_corpus.local_environment(root, base, provider_python, providers, model_proof)
+env.update(
+    COCOINDEX_CODE_DAEMON_SUPERVISED="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
+    MKL_NUM_THREADS="1", RAYON_NUM_THREADS="2", MALLOC_ARENA_MAX="2", HF_HOME=str(home / "huggingface")
+)
+os.environ.update(OPENBLAS_NUM_THREADS="1", HF_HOME=str(home / "huggingface"))
+socket = runtime / "daemon.sock"
+if len(str(socket).encode()) >= 108:
+    raise SystemExit("The task-owned socket path needs a shorter corpus root")
+search_command = [
+    sys.executable, str(root / "tools/search_semantic_corpus.py"), "--json", "--supervised-daemon",
+    "--corpus", str(base), "--python", str(provider_python), "--provider-dir", str(providers),
+    "--model-proof", str(model_proof), "--query",
+    "How does semantic search bind to an explicit private process and verified source?", "--limit", "5",
+]
+
+server = """
+import ctypes, os, resource, signal, sys
+libc = ctypes.CDLL(None, use_errno=True)
+if libc.prctl(1, signal.SIGTERM, 0, 0, 0) != 0 or os.getppid() != int(sys.argv[1]):
+    raise SystemExit(75)
+resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+resource.setrlimit(resource.RLIMIT_AS, (10 * 1024**3, 10 * 1024**3))
+resource.setrlimit(resource.RLIMIT_FSIZE, (128 * 1024**2, 128 * 1024**2))
+from cocoindex_code.daemon import run_daemon
+run_daemon()
+"""
+
+with (base / "daemon.log").open("xb") as log:
+    daemon = subprocess.Popen(
+        [str(provider_python), "-P", "-B", "-c", server, str(os.getpid())],
+        cwd=base / "tree",
+        env=env,
+        stdin=subprocess.DEVNULL,
+        stdout=log,
+        stderr=subprocess.STDOUT,
+    )
+    try:
+        deadline = time.monotonic() + 40
+        while not socket.is_socket():
+            if daemon.poll() is not None or time.monotonic() >= deadline:
+                raise RuntimeError("Private indexing service did not start")
+            time.sleep(0.1)
+        index_request = "from cocoindex_code.cli import app; app()"
+        with (base / "index.log").open("xb") as index_log:
+            subprocess.run(
+                [str(provider_python), "-P", "-B", "-c", index_request, "index"],
+                cwd=base / "tree",
+                env=env,
+                stdout=index_log,
+                stderr=subprocess.STDOUT,
+                check=True,
+                timeout=330,
+            )
+        with (base / "search.json").open("xb") as output:
+            subprocess.run(
+                search_command,
+                stdout=output,
+                check=True,
+                timeout=120,
+            )
+    finally:
+        if daemon.poll() is None:
+            daemon.terminate()
+        try:
+            daemon.wait(timeout=12)
+        except subprocess.TimeoutExpired:
+            daemon.kill()
+            daemon.wait(timeout=5)
+        if socket.exists() or (runtime / "daemon.pid").exists():
+            raise RuntimeError("Private service did not remove its listener and PID file")
+
+search = json.loads((base / "search.json").read_bytes())
+wait_started = time.monotonic()
+refused = subprocess.run(search_command, capture_output=True, check=False, timeout=75)
+(base / "missing-daemon-search.json").write_bytes(refused.stdout)
+assert refused.returncode == 1 and json.loads(refused.stdout)["ok"] is False
+assert not socket.exists() and not (runtime / "daemon.pid").exists()
+print(json.dumps({"versions": search["versions"], "checks": search["source_checks"],
+                  "daemon_exit": daemon.returncode, "missing_daemon_refused_without_autostart": True,
+                  "missing_daemon_seconds": round(time.monotonic() - wait_started, 2)}, indent=2))

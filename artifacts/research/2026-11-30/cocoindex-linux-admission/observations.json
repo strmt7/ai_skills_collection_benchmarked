@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-30",
+  "base_revision": "6fe376a70ad92e410d6deeb51e8576d3c80ec794",
+  "host": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "python": "3.13.18",
+    "uv": "0.13.9"
+  },
+  "provider": {
+    "cocoindex": "1.0.26",
+    "cocoindex-code": "0.2.44+catalog.local1",
+    "torch": "2.15.0+cpu",
+    "raw_linux_wheel_sha256": "41405e3ee776483413e9e73616924295d4ef6e018dea6f3dfaf34dde32f225b1",
+    "admitted_shared_wheel_sha256": "1862155df5d576043ea589747e752cf05cbd6962ac9db8e66c6004cae35e5752",
+    "linux_lock_sha256": "6da4099265d324b9bd12ed67e900cae8027175c4ee88505a433915cdfb4a6af6",
+    "installed_distributions": 74,
+    "installed_provider_files_checked": 126,
+    "model_revision": "d8c86521100d3556476a063fc2342036d45c106f",
+    "model_files_verified": 11,
+    "fresh_offline_sync": true,
+    "runtime_path_contains_space": true
+  },
+  "supervised_control": {
+    "indexed_files": 5,
+    "indexed_chunks": 106,
+    "verified_source_spans": 5,
+    "manifest_sha256": "b0e09dbc402752fc3c2f14fcbf0ea1c28ae3c3cc246d19239be19464c2c49c3f",
+    "search_sha256": "6b251e7faf14bbfac74e5d602384bb32b7d765209bff4068733d1c8b268d700e",
+    "absent_daemon_result_sha256": "06e699dd48feff0f93c24dcdc8bf0f85a1b0cccb7776af8bd04ee963b2eccff2",
+    "absent_daemon_seconds": 30.9,
+    "daemon_exit": 0,
+    "active_listener_after_cleanup": false,
+    "absent_daemon_refused_without_autostart": true
+  },
+  "earlier_observations": [
+    "The default command sandbox rejected a private Unix socket bind. The authorized run used the same isolated local socket without online inference.",
+    "A 6 GiB address-space ceiling prevented native thread creation. The passing control limited native worker threads and used a 10 GiB ceiling.",
+    "A 15-second outer observation interrupted the client before its 30-second native startup wait. The passing control waited for the native refusal."
+  ]
+}

@@ -140,6 +140,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--query", required=True)
     parser.add_argument("--path", action="append", default=[])
     parser.add_argument("--limit", type=int, choices=SEARCH_LIMITS, default=3)
+    parser.add_argument("--supervised-daemon", action="store_true", help="Use an already running private daemon")
     parser.add_argument("--json", action="store_true")
     return parser
 
@@ -163,6 +164,8 @@ def main(argv: list[str] | None = None) -> int:
             args.provider_dir.resolve(strict=True),
             args.model_proof.resolve(strict=True),
         )
+        if args.supervised_daemon:
+            env["COCOINDEX_CODE_DAEMON_SUPERVISED"] = "1"
         request = {
             "project_root": str(base / "tree"),
             "query": args.query,

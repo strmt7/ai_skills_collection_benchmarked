@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-30",
+  "scope": "Explicit Linux x86_64 CPU provider preparation, exact installed runtime and a bounded supervised CocoIndex search.",
+  "source_sha256": {
+    "docs/development-handoff.md": "a37264cc00fad4c3720d5f241d116b68e0d0e0b3868f1652dd985c520dcc70ba",
+    "tests/test_cocoindex_linux.py": "ac3d3314c550686d5e7d16194ee5a969ab8df0177ba1a00d4204fe9712ef78e7",
+    "tests/test_semantic_search.py": "aa0c9a1a9c0021bab5424856967fe068a1d89a6220cb6a21043255ac3526c353",
+    "toolchains/cocoindex-code/linux.json": "185569bc3bfec8aa15d2bf33e49021fe53738ac3455546b7221a7064b74892bb",
+    "toolchains/cocoindex-code/linux.md": "55fb813e8260f9163086fba064a947d078c9e612356fc1a0c2e03ff358fd4043",
+    "tools/search_semantic_corpus.py": "2b55121e6de346e81c2bec61dce41f5cc3900f24c2f06807c043c2a8d7e7fb54",
+    "tools/verify_cocoindex_linux.py": "ad4b409940ad5d62b6fe7521e10a425de0f1a4ab090fecb6b2585efb0ba3a6ec"
+  },
+  "artifacts": {
+    "observations.json": "aa62dad5b358e48a4636f54f16248fea2f5e891faddcf36cb10f3a64148204e9",
+    "controller.py.txt": "f726576dd450c98e5f3583e881c5af7edf2de8560f463a3725b483cd9d28be6f"
+  },
+  "limitations": [
+    "The reviewed host used the stated glibc and CPython versions. The component evidence covers staged installation and foreground search with an existing pinned model.",
+    "Detached Linux delivery, automated profile recovery and comparable model trials require separate acceptance."
+  ]
+}

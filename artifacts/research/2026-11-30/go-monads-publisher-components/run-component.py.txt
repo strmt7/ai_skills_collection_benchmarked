@@ -1,0 +1,43 @@
+import json
+import os
+import subprocess
+import uuid
+from pathlib import Path
+
+state = Path(__file__).parent
+token = uuid.uuid4().hex
+name = "aisc-go-control-" + token
+env = {key: value for key, value in os.environ.items()
+       if key not in {"DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_TLS", "DOCKER_TLS_VERIFY", "DOCKER_CERT_PATH"}}
+docker = ["/usr/local/bin/docker", "--host=unix:///var/run/docker.sock"]
+image = "docker.io/zhangyiiiiii/swe-skills-bench-golang@sha256:08a709af3502f43282367befe0ae3ba641efe7300cf9d2295c01eb12564c6180"
+args = [
+    *docker, "run", "--rm", "--interactive", "--pull=never", "--name", name,
+    "--label", "org.ai-skills-benchmarked.cloud-qualification=" + token,
+    "--network", "none", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+    "--read-only", "--cpus", "4", "--memory", "8g", "--pids-limit", "256",
+    "--tmpfs", "/workspace:rw,nosuid,nodev,exec,size=67108864,mode=1777",
+    "--tmpfs", "/tmp:rw,nosuid,nodev,exec,size=1073741824,mode=1777",
+    "--workdir", "/workspace", "--user", "dev", "--entrypoint", "/bin/sh",
+    image, "-c", (state / "control.sh").read_text(),
+]
+status = None
+try:
+    with (state / "inputs.tar").open("rb") as packet, (state / "run.log").open("xb") as log:
+        result = subprocess.run(args, env=env, stdin=packet, stdout=log, stderr=subprocess.STDOUT, timeout=950)
+        status = result.returncode
+finally:
+    inspect = [*docker, "container", "inspect", "--format",
+               '{{index .Config.Labels "org.ai-skills-benchmarked.cloud-qualification"}}', name]
+    found = subprocess.run(inspect, env=env, capture_output=True, text=True, timeout=20)
+    if found.returncode == 0:
+        if found.stdout.strip() != token:
+            raise RuntimeError("Unowned container name collision")
+        subprocess.run([*docker, "container", "rm", "-f", name], env=env, check=True, timeout=20)
+    owned = subprocess.check_output(
+        [*docker, "ps", "-aq", "--filter", "label=org.ai-skills-benchmarked.cloud-qualification=" + token],
+        env=env, text=True, timeout=20,
+    )
+    assert not owned.strip()
+    (state / "process.json").write_text(json.dumps({"exit_code": status, "owned_containers_after_cleanup": 0}) + "\n")
+print(json.dumps({"exit_code": status, "owned_containers_after_cleanup": 0}))
