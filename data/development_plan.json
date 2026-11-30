@@ -519,7 +519,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Track exact-head hosted acceptance for the qualified CocoIndex Code 0.2.44 Windows CPU build, public-page Crawl4AI capture policy, and source-bound coverage. Qualify remaining incompatible or untested dependency graphs through their actual producers. Verify isolated fresh, resumed and relocated setup, with attention to bootstrap write costs and automatic recovery. Preserve earlier evidence and keep held scanner results visible.",
+      "next_action": "Extend detached delivery beyond the three-skill Linux ZIP verification and the prior Windows installation. Complete live Linux CocoIndex indexing and search, then qualify isolated fresh setup, offline reuse and cleanup before claiming platform support. Follow exact-head hosted coverage and dependency gates. Keep held scanner results visible.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -594,6 +594,11 @@
           "path": "artifacts/research/2026-11-26/crawl4ai-public-page-policy/review.json",
           "sha256": "9c1214617d96045515507a5cf775316464242d0335f5ba206e9c11d81cb383f9",
           "scope": "Native public HTTPS captures through the Windows frontend and an owned browser fixture for robots advice and HTTP 403."
+        },
+        {
+          "path": "artifacts/research/2026-11-30/detached-skill-package-verification/review.json",
+          "sha256": "f1123566df132ef2cf7fa78b985e21f32f91af25a58b797bde8ae0dcbdc5d20d",
+          "scope": "Linux detached ZIP verification, recovery of the original archive bytes and extraction at paths with spaces and Unicode."
         }
       ]
     },
@@ -642,7 +647,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "b20d0e1c is published and all 19 observed hosted runs finished, including 17 successes and two held scanner failures. Finish full qualification for the separate scoped-study/frontmatter/verification-skill batch before the next cohesive connector publication. Preserve new and historical source-specific evidence and follow all triggered workflows.",
+      "next_action": "The cloud intake at fafd7c1 recorded ten terminal push-triggered runs, including seven successes. The hosted test matrix and coverage upload succeeded. The offline workflow failed on the CodeQL action pin freshness check alongside the separate CodeQL and secret-scan failures. Verify and publish each following scoped batch through the connector, then record its exact hosted results.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",
@@ -667,6 +672,11 @@
         {
           "path": "artifacts/research/2026-11-14/hosted-validation-b475adde/review.json",
           "sha256": "23588598db8b8cca442ea4a3e82e2d60758f3d2974f66fa384b782c97be79d32"
+        },
+        {
+          "path": "artifacts/research/2026-11-30/cloud-intake/hosted-runs.json",
+          "sha256": "27c00430802e2b2a10ee53b5c9f9c3e4fce6c63eb1d5dee8e48f26313d616b05",
+          "scope": "Exact cloud intake revision, push-triggered workflow conclusions, offline validation jobs and stable action drift."
         }
       ]
     },

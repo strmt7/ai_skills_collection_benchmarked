@@ -692,13 +692,32 @@
         "sha256": "978b33671eac7a58852eccfe41f70baa6718c4a3ae0ef147f152e7d0bb1b5945"
       },
       "sources": [
-        "docs/installation.md",
-        "tools/package_skills.py",
-        "tests/test_package_skills.py"
+        "docs/installation.md"
+      ]
+    },
+    {
+      "id": "detached-skill-package-verification",
+      "review": {
+        "path": "artifacts/research/2026-11-30/detached-skill-package-verification/review.json",
+        "sha256": "f1123566df132ef2cf7fa78b985e21f32f91af25a58b797bde8ae0dcbdc5d20d"
+      },
+      "sources": [
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
       ]
     }
   ],
   "historical_reviews": [
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-26/detached-skill-installation/review.json",
+        "sha256": "978b33671eac7a58852eccfe41f70baa6718c4a3ae0ef147f152e7d0bb1b5945"
+      },
+      "superseded_sources": [
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
     {
       "review": {
         "path": "artifacts/research/2026-11-13/windows-bootstrap-runtime/review.json",

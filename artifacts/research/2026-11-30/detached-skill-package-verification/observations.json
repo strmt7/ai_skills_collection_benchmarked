@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "base_revision": "fafd7c137cda6c618ab61770bab890491fcdbae3",
+  "runtime": {
+    "operating_system": "Linux x86_64",
+    "python": "3.12.14",
+    "git": "2.56.1"
+  },
+  "regressions": [
+    {
+      "control": "A self-consistent manifest includes an unlisted discoverable skill",
+      "base_verifier": "accepted",
+      "current_verifier": "rejected"
+    },
+    {
+      "control": "Two catalog IDs reuse one source and discovery route",
+      "base_verifier": "accepted",
+      "current_verifier": "rejected"
+    },
+    {
+      "control": "A source file's SHA-256 matches while its declared Git object ID differs",
+      "base_verifier": "accepted",
+      "current_verifier": "rejected"
+    }
+  ],
+  "package_tests_passed": 10,
+  "archive": {
+    "skill_ids": [
+      "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md"
+    ],
+    "files_in_manifest": 85,
+    "sha256": "dfc04d77dac7bcc6539ba5d60a0d55320aaf90a795c42d04e6d44e206f66165a",
+    "archive_bytes_equal_before_and_after": true,
+    "original_archive_accepted": true,
+    "extraction_path_classes": ["spaces", "Unicode"],
+    "extracted_file_digests_and_executable_modes_verified": true,
+    "resolved_catalog_source_routes": 3,
+    "mandatory_skill_routes": 3
+  }
+}

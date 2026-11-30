@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-30",
+  "base_revision": "fafd7c137cda6c618ab61770bab890491fcdbae3",
+  "scope": "Detached ZIP verification, default skill discovery inventory, and Git blob consistency through the Python exporter and verifier on Linux x86_64.",
+  "source_sha256": {
+    "tests/test_package_skills.py": "f6f6b1eb262a8d47b11b880c9ac2a71f01b79c357519e2b1cf90078fce086445",
+    "tools/package_skills.py": "66ed3631ab3c41313beb08f234c83f4fa720a268e619d766be9ffc72c4ea6e59"
+  },
+  "artifacts": {
+    "observations.json": "7627c92bf6b9daac1531c8a31fed48bac7149d8f40e81b36855c2e3fbb22f4be"
+  },
+  "limitations": [
+    "The archive checks establish internal byte consistency. Publisher identity requires an expected digest obtained through a trusted channel.",
+    "The Linux extraction controls inspect routes and filesystem data. Native client discovery and Windows provider setup retain their earlier qualification at its original source identity.",
+    "The review contains no comparative model evidence."
+  ]
+}

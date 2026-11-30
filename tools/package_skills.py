@@ -149,6 +149,10 @@ def json_bytes(value: Any) -> bytes:
     return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
 
 
+def git_blob_header(size: int) -> bytes:
+    return f"blob {size}\0".encode("ascii")
+
+
 def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str, str, bytes]]:
     """Read canonical Git blobs without checkout conversion or archive attributes."""
     expected: dict[str, tuple[str, str, int]] = {}
@@ -187,7 +191,7 @@ def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str,
         if raw[position:start] != header or raw[stop : stop + 1] != b"\n":
             raise ValueError(f"Git blob stream differs from its tree record: {name}")
         data = bytes(view[start:stop])
-        digest = hashlib.sha1(f"blob {size}\0".encode(), usedforsecurity=False)
+        digest = hashlib.sha1(git_blob_header(size), usedforsecurity=False)
         digest.update(data)
         if digest.hexdigest() != oid:
             raise ValueError(f"Git blob checksum differs from its tree record: {name}")
@@ -388,7 +392,8 @@ def verify(path: Path) -> dict[str, Any]:
         required = {*RUNTIME_PATHS, "README.md", "AGENTS.md", "docs/agent-tools.md", "docs/benchmark-results.md"}
         if required - files.keys():
             raise ValueError("The package is missing a required runtime or policy file")
-        identities = set()
+        identities: set[str] = set()
+        discovery = {f".agents/skills/{name}/SKILL.md" for name in TOOL_SKILLS}
         for skill in skills:
             identifier = skill["id"]
             entry = PurePosixPath(relative_path(skill["entrypoint"]))
@@ -401,7 +406,7 @@ def verify(path: Path) -> dict[str, Any]:
                 or mirror.as_posix() not in inventory
                 or entry.name != "SKILL.md"
                 or entry.parent.parent.as_posix() != ".agents/skills"
-                or entry.parent.name in TOOL_SKILLS
+                or entry.as_posix() in discovery
                 or len(entry.parent.name) > 64
                 or build_catalog.agent_ready_name(entry.parent.name) != entry.parent.name
                 or skill["source_entrypoint"] != mirror.as_posix()
@@ -409,17 +414,30 @@ def verify(path: Path) -> dict[str, Any]:
             ):
                 raise ValueError("A packaged skill has an inconsistent source or entrypoint")
             identities.add(identifier)
+            discovery.add(entry.as_posix())
+        if {name for name in files if name.startswith(".agents/skills/")} != discovery:
+            raise ValueError("Package skill discovery inventory differs from the selected and mandatory skills")
         for name, row in files.items():
             member = archive.getinfo(name)
             mode = member.external_attr >> 16
             if row["mode"] not in GIT_MODES or mode != int(row["mode"], 8) or member.file_size != row["bytes"]:
                 raise ValueError(f"Package file metadata differs: {name}")
+            blob = row.get("git_blob")
+            if (name in RUNTIME_PATHS or name.startswith(("sources/", "docs/source-notices/"))) and not isinstance(
+                blob, str
+            ):
+                raise ValueError(f"Package Git blob identity is missing: {name}")
             sha256 = hashlib.sha256()
+            sha1 = hashlib.sha1(git_blob_header(member.file_size), usedforsecurity=False) if blob is not None else None
             with archive.open(member) as source:
                 while block := source.read(1024 * 1024):
                     sha256.update(block)
+                    if sha1 is not None:
+                        sha1.update(block)
             if sha256.hexdigest() != row["sha256"]:
                 raise ValueError(f"Package file digest differs: {name}")
+            if sha1 is not None and sha1.hexdigest() != blob:
+                raise ValueError(f"Package Git blob checksum differs: {name}")
         raw.seek(0)
         digest = hashlib.file_digest(raw, "sha256").hexdigest()
         return {"collection_commit": revision, "skills": len(skills), "files": len(files), "sha256": digest}

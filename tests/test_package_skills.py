@@ -158,6 +158,41 @@ def test_verify_requires_exact_contents_and_runtime(published_source: Path, tmp_
         package_skills.verify(changed)
 
 
+@pytest.mark.parametrize(
+    ("defect", "error"),
+    [
+        ("extra-entrypoint", "skill discovery inventory"),
+        ("duplicate-route", "inconsistent source or entrypoint"),
+        ("wrong-git-blob", "Git blob checksum differs"),
+    ],
+)
+def test_verify_rejects_inconsistent_delivery_metadata(
+    published_source: Path, tmp_path: Path, defect: str, error: str
+) -> None:
+    clean, changed = tmp_path / "clean.zip", tmp_path / "changed.zip"
+    package_skills.export(published_source, ["example-skill"], clean)
+    with zipfile.ZipFile(clean) as original, zipfile.ZipFile(changed, "x") as replacement:
+        manifest = json.loads(original.read(package_skills.MANIFEST))
+        for item in original.infolist():
+            if item.filename != package_skills.MANIFEST:
+                replacement.writestr(item, original.read(item))
+
+        if defect == "extra-entrypoint":
+            path = ".agents/skills/unlisted/SKILL.md"
+            data = b"# Unlisted fixture\n"
+            manifest["files"][path] = {"mode": "100644", "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            package_skills.put(replacement, path, data, "100644")
+        elif defect == "duplicate-route":
+            manifest["skills"].append(dict(manifest["skills"][0], id="another-skill"))
+        else:
+            source = manifest["skills"][0]["source_entrypoint"]
+            manifest["files"][source]["git_blob"] = "0" * 40
+        package_skills.put(replacement, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
+
+    with pytest.raises(ValueError, match=error):
+        package_skills.verify(changed)
+
+
 def test_failed_export_leaves_existing_user_files_untouched(published_source: Path, tmp_path: Path) -> None:
     missing = tmp_path / "missing.zip"
     with pytest.raises(ValueError, match="catalog entry"):
