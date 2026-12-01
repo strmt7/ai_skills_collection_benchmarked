@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Public Linux index and search commands with exact source verification, isolated daemon lifecycle, long external Git paths, parallel callers and recovery after controller interruption.",
+  "source_sha256": {
+    "docs/agent-tools.md": "8e6f026984979c07a54994d1f7b9f09a132403b38e3f473b7ac7d7662cc213c9",
+    "tests/test_semantic_search.py": "1cba39626c815f63b3f9f641d1f50f4225c9e2195b3e09416bacfa8185bd700f",
+    "tests/test_setup_cocoindex_linux.py": "20985860afe16b1fd8cde0bbcb273256fccf6e9fb32e127f79b9422063514407",
+    "toolchains/cocoindex-code/linux.json": "185569bc3bfec8aa15d2bf33e49021fe53738ac3455546b7221a7064b74892bb",
+    "toolchains/cocoindex-code/linux.md": "8992d08cf7c3b94d133bfccfcbb66c8cf44b29a6428d453c495e00c695036aa7",
+    "toolchains/cocoindex-code/model.json": "89cff376a957b213f1d6ceb70d4d3780f885ba3a98f4bb78a0d1f1232c298f2f",
+    "tools/_linux_provider_process.py": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4",
+    "tools/cocoindex_linux_search.py": "1f9ce2afbef4e19a956b01c8eb2311086fc351868484c07d67866c75f8e8f05d",
+    "tools/cocoindex_runtime.py": "3c370bc0ea8dd6c6abc9fa498a1378c2e55e66e8ee4929ec89cfb0204d611ea0",
+    "tools/prepare_semantic_corpus.py": "04816795be92ecd6fa80091897ee9457861cb80a80272e2077d37f3a7b4159a6",
+    "tools/search_semantic_corpus.py": "26d4e01077b9befbf14b519ce26dc2dfc113ca14233e00cd8e5fb48fe7c044c4",
+    "tools/setup_cocoindex_linux.py": "b95149eb789f7fe2a97cea5d345e85f9b9178f8981b81db266fc8d347cfcf1ad"
+  },
+  "artifacts": {
+    "controls.py.txt": "4ded6fe4db3b43c7b67f39dd9f3abbbf4f4213441b7118b5ea37bbf6649ddfa8",
+    "current-search.native.json": "56619c81ec6cb03811cb510a091d33350fcd0d2094816601875cfc15beaead9c",
+    "external-search-a.native.json": "bba4141ad7d1e5294c1186b14fd4a273830b7a46f1716226db06b11cb91bcb20",
+    "interruption.py.txt": "fc1e4812f770e188921c7fa32ca3d1a500d915def41e94d8d0a80ee53273ae15",
+    "observations.json": "c598a3228c304842da5d5b4476106e351f643ba8d2ab35438c0d3480271ef5cb",
+    "previous-hosted.json": "95946a804da4516940c7eccdad8096a9e79ba675596d951b70760e74400fea42"
+  },
+  "limitations": [
+    "The native commands were exercised in the stated Linux x86_64 cloud environment. The hosted snapshot describes the earlier published setup batch.",
+    "An abruptly terminated operation may retain a stale socket file for diagnostics. The retained listener refused connections and the retry used a different private runtime directory.",
+    "Package integration and native Linux hosted controls have separate acceptance criteria. The local retrieval evidence establishes source binding and process behavior."
+  ]
+}

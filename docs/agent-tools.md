@@ -74,8 +74,9 @@ native runtime, complete hashed package graphs and the pinned model install
 without global provider changes or a preinstalled Python.
 
 On Linux x86_64, use `python3 tools/setup_cocoindex_linux.py setup` to provision
-the pinned CPU provider. The Linux guide covers the trusted uv prerequisite,
-offline verification, recovery and supervised search. [Linux CocoIndex guide](../toolchains/cocoindex-code/linux.md)
+the pinned CPU provider. Use the `index` and `search` commands in
+`tools/cocoindex_linux_search.py` to work with a private daemon and retain the
+native search receipt. [Linux CocoIndex guide](../toolchains/cocoindex-code/linux.md)
 
 For Crawl4AI, configure a reviewed, isolated provider and compatible interpreter
 explicitly; no machine path is built into this repository. Reuse a qualified

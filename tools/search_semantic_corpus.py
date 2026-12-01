@@ -8,14 +8,17 @@ import hashlib
 import json
 import math
 import os
+import re
 import sqlite3
 import subprocess
+import sys
 from contextlib import closing
 from pathlib import Path
 from typing import Any
 
 import prepare_semantic_corpus as corpus
 import yaml
+from _catalog_publication import checked_path
 from prepare_crawl4ai_source import runtime_sources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -129,6 +132,18 @@ def local_environment(root: Path, base: Path, python: Path, providers: Path, pro
     return env
 
 
+def relative_linux_runtime(base: Path, name: str) -> str:
+    if (
+        sys.platform != "linux"
+        or not re.fullmatch(r"runtime-[a-f0-9]{12}", name)
+        or not checked_path(base, name).is_dir()
+    ):
+        raise ValueError("Select an existing private Linux runtime directory inside the corpus")
+    # Both the daemon and search client start in base/tree. The relative socket
+    # address stays short even after the checkout or corpus is relocated.
+    return "../" + name
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
@@ -141,6 +156,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--path", action="append", default=[])
     parser.add_argument("--limit", type=int, choices=SEARCH_LIMITS, default=3)
     parser.add_argument("--supervised-daemon", action="store_true", help="Use an already running private daemon")
+    parser.add_argument("--linux-runtime-dir", help="Private runtime directory name for a supervised Linux daemon")
     parser.add_argument("--json", action="store_true")
     return parser
 
@@ -148,6 +164,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.linux_runtime_dir is not None and not args.supervised_daemon:
+            raise ValueError("A private Linux runtime directory requires supervised daemon mode")
         root = args.root.resolve(strict=True)
         provider_root = (args.provider_root or root).resolve(strict=True)
         base = corpus.checked_output(root, args.corpus)
@@ -166,6 +184,9 @@ def main(argv: list[str] | None = None) -> int:
         )
         if args.supervised_daemon:
             env["COCOINDEX_CODE_DAEMON_SUPERVISED"] = "1"
+        if args.linux_runtime_dir is not None:
+            env["COCOINDEX_CODE_RUNTIME_DIR"] = relative_linux_runtime(base, args.linux_runtime_dir)
+            env.update(OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
         request = {
             "project_root": str(base / "tree"),
             "query": args.query,

@@ -702,9 +702,7 @@
       },
       "sources": [
         "tests/test_cocoindex_linux.py",
-        "tests/test_semantic_search.py",
         "toolchains/cocoindex-code/linux.json",
-        "tools/search_semantic_corpus.py",
         "tools/verify_cocoindex_linux.py"
       ]
     },
@@ -715,12 +713,24 @@
         "sha256": "df54a94c560ea17f031f70353b12129d7ce04e8a571a504b8f26f2f817603231"
       },
       "sources": [
-        "docs/agent-tools.md",
         "docs/development-handoff.md",
+        "tools/setup_cocoindex_linux.py"
+      ]
+    },
+    {
+      "id": "linux-cocoindex-supervised-search",
+      "review": {
+        "path": "artifacts/research/2026-12-01/linux-cocoindex-supervised-search/review.json",
+        "sha256": "999dff4abb8320c128f167ae6ffeefd3d25cbb65f25c43e19af8115dcc873a2c"
+      },
+      "sources": [
+        "docs/agent-tools.md",
+        "tests/test_semantic_search.py",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
         "tools/_linux_provider_process.py",
-        "tools/setup_cocoindex_linux.py"
+        "tools/cocoindex_linux_search.py",
+        "tools/search_semantic_corpus.py"
       ]
     }
   ],
@@ -1431,7 +1441,22 @@
       },
       "superseded_sources": [
         "docs/development-handoff.md",
-        "toolchains/cocoindex-code/linux.md"
+        "tests/test_semantic_search.py",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/search_semantic_corpus.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/linux-cocoindex-managed-setup/review.json",
+        "sha256": "df54a94c560ea17f031f70353b12129d7ce04e8a571a504b8f26f2f817603231"
+      },
+      "superseded_sources": [
+        "docs/agent-tools.md",
+        "tests/test_setup_cocoindex_linux.py",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/_linux_provider_process.py",
+        "tools/search_semantic_corpus.py"
       ]
     }
   ],

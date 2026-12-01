@@ -1,0 +1,97 @@
+{
+  "response": {
+    "type": "search",
+    "success": true,
+    "results": [
+      {
+        "file_path": "tools/cocoindex_linux_search.py",
+        "language": "python",
+        "content": "\"\"\"Index or search a source-bound corpus with an owned Linux CPU daemon.\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport json\nimport os\nimport shutil\nimport subprocess\nimport sys\nimport time\nimport uuid\nfrom collections.abc import Iterator\nfrom contextlib import contextmanager, redirect_stdout\nfrom pathlib import Path\nfrom typing import Any\n\nimport _agent_tool_runtime as owned\nimport _linux_provider_process as process\nimport cocoindex_runtime\nimport prepare_semantic_corpus as corpus\nimport setup_cocoindex_linux as provider\nfrom _catalog_publication import checked_path\nfrom _provider_launch import write_json",
+        "start_line": 1,
+        "end_line": 25,
+        "score": 0.6418055693716109
+      },
+      {
+        "file_path": "tools/_linux_provider_process.py",
+        "language": "python",
+        "content": "\"\"\"Run trusted Linux provider setup phases under an owned process group.\"\"\"\n\nfrom __future__ import annotations\n\nimport math\nimport os\nimport selectors\nimport signal\nimport subprocess\nimport sys\nimport time\nfrom contextlib import suppress\nfrom pathlib import Path\nfrom typing import IO, Any, BinaryIO\n\nMEMORY_LIMIT = 4 * 1024**3\nOUTPUT_LIMIT = 4 * 1024**2\n\n\ndef kill_group(group: int) -> None:\n    if sys.platform == \"linux\":\n        from os import killpg\n\n        killpg(group, signal.SIGKILL)",
+        "start_line": 1,
+        "end_line": 24,
+        "score": 0.5968563919163312
+      },
+      {
+        "file_path": "tools/search_semantic_corpus.py",
+        "language": "python",
+        "content": "import sys\nfrom contextlib import closing\nfrom pathlib import Path\nfrom typing import Any\n\nimport prepare_semantic_corpus as corpus\nimport yaml\nfrom _catalog_publication import checked_path\nfrom prepare_crawl4ai_source import runtime_sources\n\nROOT = Path(__file__).resolve().parents[1]\nSEARCH_LIMITS = range(1, 21)\nCLIENT = \"\"\"import importlib.metadata,json,sys,msgspec\nfrom cocoindex_code.client import search,project_status,daemon_status\nrequest=json.load(sys.stdin)\nresponse=search(**request)\nprint(json.dumps({'response':msgspec.to_builtins(response),\n                  'project_status':msgspec.to_builtins(project_status(request['project_root'])),\n                  'daemon_status':msgspec.to_builtins(daemon_status()),\n                  'versions':{name:importlib.metadata.version(name) for name in ('cocoindex','cocoindex-code')},\n                  'python_version':sys.version.split()[0]}))\n\"\"\"",
+        "start_line": 14,
+        "end_line": 35,
+        "score": 0.5873210627319168
+      }
+    ],
+    "total_returned": 3,
+    "offset": 0,
+    "message": null
+  },
+  "project_status": {
+    "type": "project_status",
+    "indexing": false,
+    "total_chunks": 38,
+    "total_files": 3,
+    "languages": {
+      "python": 38
+    },
+    "progress": null,
+    "index_exists": true
+  },
+  "daemon_status": {
+    "type": "daemon_status",
+    "version": "0.2.44+catalog.local1",
+    "uptime_seconds": 10.535569593999753,
+    "projects": [
+      {
+        "project_root": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1-managed-current/tree",
+        "indexing": false
+      }
+    ],
+    "idle_seconds": 0.00033390499993402045,
+    "idle_timeout_minutes": 1
+  },
+  "versions": {
+    "cocoindex": "1.0.26",
+    "cocoindex-code": "0.2.44+catalog.local1"
+  },
+  "python_version": "3.13.18",
+  "ok": true,
+  "source_root": "/workspace/ai_skills_collection_benchmarked",
+  "provider_root": "/workspace/ai_skills_collection_benchmarked",
+  "source_checks": [
+    {
+      "path": "tools/cocoindex_linux_search.py",
+      "sha256": "1f9ce2afbef4e19a956b01c8eb2311086fc351868484c07d67866c75f8e8f05d",
+      "source_span_verified": true
+    },
+    {
+      "path": "tools/_linux_provider_process.py",
+      "sha256": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4",
+      "source_span_verified": true
+    },
+    {
+      "path": "tools/search_semantic_corpus.py",
+      "sha256": "26d4e01077b9befbf14b519ce26dc2dfc113ca14233e00cd8e5fb48fe7c044c4",
+      "source_span_verified": true
+    }
+  ],
+  "manifest_sha256": "3fdedf40ede09d08cee0bac96d00150c979e93555b0f591a67a3285be308335e",
+  "query": {
+    "project_root": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1-managed-current/tree",
+    "query": "How does the private Linux process and search operation bind current source?",
+    "paths": [
+      "tools/*.py"
+    ],
+    "limit": 3,
+    "offset": 0
+  },
+  "stderr": "",
+  "retrieval_quality_established": false,
+  "agent_efficacy_scored": false
+}

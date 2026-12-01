@@ -534,7 +534,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use the managed Linux CPU CocoIndex setup and supervised source verification for cloud work. Extend native controls to the Linux detached skill deliverable and maintain the applicable Linux, Windows and hosted gates. Keep held failures visible.",
+      "next_action": "Use the verified public Linux setup, index and search commands for cloud work. Qualify the Linux detached skill deliverable and native hosted Linux controls. Maintain the applicable Windows, Linux and hosted gates and retain the held failures.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -624,6 +624,11 @@
           "path": "artifacts/research/2026-12-01/linux-cocoindex-managed-setup/review.json",
           "sha256": "df54a94c560ea17f031f70353b12129d7ce04e8a571a504b8f26f2f817603231",
           "scope": "Automatic Linux CPU setup, one profile under concurrent cold callers, offline reuse, failed and successful recovery, source export and relocated path binding, and native source verification."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/linux-cocoindex-supervised-search/review.json",
+          "sha256": "999dff4abb8320c128f167ae6ffeefd3d25cbb65f25c43e19af8115dcc873a2c",
+          "scope": "Bound public Linux search and indexing to a verified provider and exact source across long external paths, stale-source rejection, concurrent calls, shutdown and interruption recovery."
         }
       ]
     },
@@ -672,7 +677,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The archive checkpoint at 6fe376a recorded seven successful push workflows out of ten. The hosted validation matrix and coverage succeeded. Stable action drift in CodeQL and the held release workflow prevented offline workflow acceptance. CodeQL was cancelled and Secret scan failed. Publish each following verified scoped batch and retain its exact hosted results.",
+      "next_action": "The d4cdaa8 setup checkpoint had eight successful push workflows out of eleven. The validation matrix, coverage and Windows CocoIndex controls passed. Keep the stable-action, CodeQL alert-budget and secret-history results in the record. Publish verified cohesive batches and inspect exact-revision hosted checks through completion.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",
@@ -707,6 +712,11 @@
           "path": "artifacts/research/2026-11-30/detached-skill-package-verification/hosted-runs.json",
           "sha256": "6fef918d605b8bb0c77f401e2598e1b24292a1da85aefde3065d7f4086d0c16b",
           "scope": "Terminal push runs and offline validation jobs for the verified archive checkpoint."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/linux-cocoindex-supervised-search/previous-hosted.json",
+          "sha256": "95946a804da4516940c7eccdad8096a9e79ba675596d951b70760e74400fea42",
+          "scope": "Terminal outcomes for all eleven push runs at d4cdaa8, including successful validation and coverage jobs and the three failed workflows."
         }
       ]
     },

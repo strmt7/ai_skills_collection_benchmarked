@@ -32,9 +32,12 @@ def run(
     *,
     timeout: float = 600,
     guard_fd: int | None = None,
+    memory_limit: int = MEMORY_LIMIT,
 ) -> dict[str, Any]:
     if sys.platform != "linux" or not command or not Path(command[0]).is_absolute() or not 0 < timeout < math.inf:
         raise ValueError("An owned Linux phase requires an absolute executable and a positive timeout")
+    if type(memory_limit) is not int or memory_limit <= 0:
+        raise ValueError("An owned Linux phase requires a positive memory limit")
     started = time.monotonic()
     receipt_read, receipt_write = os.pipe()
     try:
@@ -48,6 +51,7 @@ def run(
                     str(Path(__file__).resolve()),
                     str(timeout + 5),
                     str(receipt_write),
+                    str(memory_limit),
                     *command,
                 ],
                 cwd=cwd,
@@ -78,7 +82,7 @@ def run(
         "exit_code": exit_code,
         "termination_reason": reason,
         "output_limit_bytes": OUTPUT_LIMIT,
-        "per_process_memory_limit_bytes": MEMORY_LIMIT,
+        "per_process_memory_limit_bytes": memory_limit,
         "timeout_seconds": timeout,
         "elapsed_seconds": round(time.monotonic() - started, 3),
     }
@@ -103,7 +107,7 @@ def collect(output: IO[bytes], status_fd: int, log: BinaryIO, deadline: float) -
                 return None, "output_limit"
 
 
-def lead(timeout: float, status_fd: int, command: list[str]) -> None:
+def lead(timeout: float, status_fd: int, memory_limit: int, command: list[str]) -> None:
     if sys.platform == "linux":
         import resource
         from os import getpgrp, getsid
@@ -119,7 +123,7 @@ def lead(timeout: float, status_fd: int, command: list[str]) -> None:
             try:
                 resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
                 _, hard = resource.getrlimit(resource.RLIMIT_AS)
-                limit = MEMORY_LIMIT if hard == resource.RLIM_INFINITY else min(MEMORY_LIMIT, hard)
+                limit = memory_limit if hard == resource.RLIM_INFINITY else min(memory_limit, hard)
                 resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
                 child = subprocess.Popen(command, stdin=subprocess.DEVNULL)
                 while time.monotonic() < deadline and not selector.select(0.05):
@@ -136,4 +140,4 @@ def lead(timeout: float, status_fd: int, command: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    lead(float(sys.argv[1]), int(sys.argv[2]), sys.argv[3:])
+    lead(float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), sys.argv[4:])

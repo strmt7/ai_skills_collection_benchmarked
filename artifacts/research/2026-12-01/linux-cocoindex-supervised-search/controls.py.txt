@@ -1,0 +1,69 @@
+import hashlib,json,os,shutil,subprocess,sys,time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+repo=Path.cwd()
+state=Path(__file__).parent
+project=state/'long source checkout with spaces, Unicode café and a deliberately long path'
+project.mkdir()
+subprocess.run(['git','-C',str(project),'init','--quiet'],check=True,timeout=10)
+(project/'.gitignore').write_text('.venv/\n')
+sources=['tools/cocoindex_linux_search.py','tools/search_semantic_corpus.py','tools/_linux_provider_process.py']
+for name in sources:
+    path=project/name
+    path.parent.mkdir(exist_ok=True)
+    shutil.copyfile(repo/name,path)
+launcher=repo/'tools/cocoindex_linux_search.py'
+corpus='.venv/semantic/long corpus β for verified output'
+base=project/corpus
+assert len(os.fsencode(base/'runtime-000000000000/daemon.sock'))>108
+
+def call(label, project, operation, *args, expected=0, corpus_path=corpus):
+    start=time.monotonic()
+    r=subprocess.run([sys.executable,str(launcher),'--root',str(project),operation,'--corpus',corpus_path,*args],cwd=repo,capture_output=True,timeout=560)
+    (state/(label+'.json')).write_bytes(r.stdout)
+    (state/(label+'.stderr')).write_bytes(r.stderr)
+    result=json.loads(r.stdout)
+    assert r.returncode==expected and result['ok'] is (expected==0), (r.returncode,result)
+    return {'exit_code':r.returncode,'seconds':round(time.monotonic()-start,3),'result':result}
+
+records={}
+records['external_index']=call('external-index',project,'index','--prefix','tools')
+assert records['external_index']['result']['native_index_status']['index_exists'] is True
+args=('--query','How does the private Linux process and search operation bind current source?','--path','tools/*.py','--limit','3')
+with ThreadPoolExecutor(max_workers=2) as pool:
+    a=pool.submit(call,'external-search-a',project,'search',*args,'--output','.venv/receipts/search-a.json')
+    b=pool.submit(call,'external-search-b',project,'search',*args,'--output','.venv/receipts/search-b.json')
+    records['external_search_a']=a.result(timeout=565)
+    records['external_search_b']=b.result(timeout=565)
+for name in ('external_search_a','external_search_b'):
+    result=records[name]['result']
+    assert result['source_root']==str(project) and result['provider_root']==str(repo)
+    assert result['daemon_exit_code']==0 and len(result['source_checks'])==3
+    for hit in result['source_checks']:
+        assert hit['source_span_verified'] and hashlib.sha256((project/hit['path']).read_bytes()).hexdigest()==hit['sha256']
+raw=(project/'.venv/receipts/search-a.json').read_bytes()
+assert raw==(state/'external-search-a.json').read_bytes()
+before={path.name for path in (base/'operations').iterdir()}
+records['existing_output']=call('existing-output',project,'search',*args,'--output','.venv/receipts/search-a.json',expected=1)
+assert (project/'.venv/receipts/search-a.json').read_bytes()==raw
+with (project/sources[0]).open('ab') as stream:
+    stream.write(b'\n# Source freshness control\n')
+records['stale_source']=call('stale-source',project,'search',*args,expected=1)
+assert 'Stale corpus' in records['stale_source']['result']['errors'][0]
+assert before=={path.name for path in (base/'operations').iterdir()}
+assert not list(base.rglob('daemon.sock')) and not list(base.rglob('daemon.pid'))
+
+own_corpus='.venv/semantic/dec1-managed-current'
+records['current_index']=call('current-index',repo,'index',*(item for path in sources for item in ('--prefix',path)),corpus_path=own_corpus)
+records['current_search']=call('current-search',repo,'search',*args,corpus_path=own_corpus)
+assert records['current_search']['result']['source_root']==str(repo)
+assert records['current_search']['result']['daemon_exit_code']==0
+assert not list((repo/own_corpus).rglob('daemon.sock')) and not list((repo/own_corpus).rglob('daemon.pid'))
+for test in records.values():
+    if test['exit_code']==0:
+        diagnostics=Path(test['result']['diagnostics'])
+        process=json.loads((diagnostics/'process.json').read_bytes())
+        assert process['exit_code']==0 and process['per_process_memory_limit_bytes']==10*1024**3
+        assert (diagnostics/'runtime').is_dir()
+print(json.dumps({'socket_path_bytes':len(os.fsencode(base/'runtime-000000000000/daemon.sock')),'controls':records},indent=2))

@@ -101,6 +101,23 @@ def test_native_phase_bounds(tmp_path: Path, body: str, timeout: int, status: in
         assert output.read_bytes() in {b"started\n", b"native exit\n"}
 
 
+def test_native_phase_applies_operation_memory_budget(tmp_path: Path) -> None:
+    log = tmp_path / "phase.log"
+    limit = 192 * 1024**2
+    with log.open("xb") as stream:
+        result = process.run(
+            [sys.executable, "-I", "-c", "import resource; print(*resource.getrlimit(resource.RLIMIT_AS))"],
+            tmp_path,
+            {},
+            stream,
+            timeout=5,
+            memory_limit=limit,
+        )
+    assert result["exit_code"] == 0
+    assert result["per_process_memory_limit_bytes"] == limit
+    assert log.read_text(encoding="utf-8").split() == [str(limit), str(limit)]
+
+
 def test_native_phase_stops_after_controller_death(tmp_path: Path) -> None:
     started = tmp_path / "started.json"
     child = """

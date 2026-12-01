@@ -29,23 +29,32 @@ Requirements, installed source bytes and model files are verified again.
 
 ## Index and search
 
-Use the `model` directory under the reported profile and bind the selected source with
-[`prepare_semantic_corpus.py`](../../tools/prepare_semantic_corpus.py). The
-source-verifying [`search_semantic_corpus.py`](../../tools/search_semantic_corpus.py)
-accepts `--supervised-daemon` for an already running private daemon. Keep the
-daemon under an owned, bounded controller and retain the native search receipt.
-The adapter refuses retrieval if the daemon is absent.
-
-Run the end-to-end search control from a Git checkout with the
-[locked development environment](../../docs/development.md#set-up-validation-from-a-fresh-clone).
-Choose a new, short corpus name for each run. The controller indexes a small
-set of setup sources, verifies their returned spans and stops its private daemon.
+Run the Linux index and search commands with an admitted profile. Select the
+source needed for the task with repeated `--prefix` arguments.
 
 ```sh
-python3 tools/setup_cocoindex_linux.py check --offline > .venv/cocoindex-setup.json
-python3 artifacts/research/2026-12-01/linux-cocoindex-managed-setup/native-search.py.txt \
-  linux-check .venv/cocoindex-setup.json
+python3 tools/cocoindex_linux_search.py index --corpus .venv/semantic/task-a \
+  --prefix tools/search_semantic_corpus.py --prefix docs/agent-tools.md
+python3 tools/cocoindex_linux_search.py search --corpus .venv/semantic/task-a \
+  --query 'How are returned source spans verified?' --limit 5 \
+  --output .venv/research/task-a-search.json
 ```
+
+Each command checks the provider offline, starts a private daemon, and closes
+its listener when the operation completes. The JSON result names the corpus and
+diagnostic directory. Search verifies hits against exact source bytes. Supply a
+new receipt path when using `--output`. Changed source requires a new corpus to
+preserve the earlier binding.
+
+Use `--root /path/to/project` before `index` or `search` to select another Git
+checkout. Keep the corpus and optional output under that project's ignored
+`.venv`. The provider stays in the collection checkout. Both commands support
+paths with spaces and Unicode, including paths longer than the Unix socket
+address limit.
+
+For an already managed foreground daemon, the lower-level adapter accepts
+`--supervised-daemon` and refuses retrieval if the daemon is absent.
+[Source-verifying adapter](../../tools/search_semantic_corpus.py)
 
 [Windows setup guide](README.md)
 

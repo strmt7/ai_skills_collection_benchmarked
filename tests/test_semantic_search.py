@@ -16,6 +16,23 @@ import search_semantic_corpus as search
 import yaml
 
 
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux Unix socket addressing")
+def test_relative_linux_runtime_requires_owned_corpus_directory(tmp_path: Path) -> None:
+    base = tmp_path / ("portable corpus " * 12)
+    base.mkdir()
+    runtime = base / "runtime-0123456789ab"
+    runtime.mkdir()
+    assert len(os.fsencode(runtime / "daemon.sock")) > 108
+    assert search.relative_linux_runtime(base, runtime.name) == "../runtime-0123456789ab"
+    for rejected in ("../runtime-0123456789ab", "/tmp/runtime-0123456789ab", "runtime-012345678900"):
+        with pytest.raises(ValueError, match="private Linux runtime directory"):
+            search.relative_linux_runtime(base, rejected)
+    alias = base / "runtime-abcdefabcdef"
+    alias.symlink_to(runtime, target_is_directory=True)
+    with pytest.raises(ValueError, match="linked publication path"):
+        search.relative_linux_runtime(base, alias.name)
+
+
 @pytest.fixture
 def bound(tmp_path: Path) -> tuple[Path, Path, dict, dict]:
     root = tmp_path / "repo"
