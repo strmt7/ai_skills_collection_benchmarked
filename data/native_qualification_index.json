@@ -160,7 +160,6 @@
         "tools/_lib_b/__init__.py",
         "tools/_lib_b/frontmatter_utils.py",
         "tests/test_frontmatter_utils.py",
-        "CONTRIBUTING.md",
         "pyproject.toml",
         "tests/test_documentation_contracts.py"
       ]
@@ -530,7 +529,6 @@
         "sha256": "d65f0ba3b867d2a4f4cb98a6731b74be9163edb6031c5c01df15037c239527ec"
       },
       "sources": [
-        "docs/coverage.md",
         "tests/test_coverage_bundle.py",
         "tools/record_coverage_shard.py",
         "tools/validate_coverage_bundle.py"
@@ -830,7 +828,6 @@
       },
       "sources": [
         ".github/workflows/offline-validation.yml",
-        "docs/development.md",
         "requirements-dev-lock.txt",
         "requirements-lock.txt"
       ]
@@ -844,7 +841,6 @@
       "sources": [
         ".gitattributes",
         ".github/workflows/release.yml",
-        "AGENTS.md",
         "docs/agent-tools.md",
         "docs/installation.md",
         "docs/repository-architecture-review.md",
@@ -888,10 +884,23 @@
         "sha256": "c5ad7981bb03138c048611606fa6c98d47209b114021a9ed8d35ab0844f34d82"
       },
       "sources": [
-        "docs/development-status.md",
         "docs/publisher-aggregate.md",
         "tests/test_swe_skills_bench_aggregate.py",
         "tools/verify_swe_skills_bench_aggregate.py"
+      ]
+    },
+    {
+      "id": "release-distribution-scope",
+      "review": {
+        "path": "artifacts/research/2026-12-01/release-distribution-scope/review.json",
+        "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2"
+      },
+      "sources": [
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "docs/coverage.md",
+        "docs/development-status.md",
+        "docs/development.md"
       ]
     }
   ],
@@ -1181,6 +1190,7 @@
         ".github/workflows/offline-validation.yml",
         ".github/workflows/release.yml",
         "AGENTS.md",
+        "CONTRIBUTING.md",
         "docs/coverage.md",
         "docs/development.md",
         "docs/improvement-plan.md",
@@ -1753,7 +1763,8 @@
         "sha256": "d65f0ba3b867d2a4f4cb98a6731b74be9163edb6031c5c01df15037c239527ec"
       },
       "superseded_sources": [
-        ".github/workflows/offline-validation.yml"
+        ".github/workflows/offline-validation.yml",
+        "docs/coverage.md"
       ]
     },
     {
@@ -1862,6 +1873,7 @@
         "sha256": "4aaf62e3dc72d10b8f2a043b80cdc22fa3a130b048582e2146bc1f7cd6dc3f5b"
       },
       "superseded_sources": [
+        "docs/development.md",
         "tests/test_dependency_lock.py"
       ]
     },
@@ -1869,6 +1881,24 @@
       "review": {
         "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
         "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
+        "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126"
+      },
+      "superseded_sources": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/publisher-aggregate/review.json",
+        "sha256": "c5ad7981bb03138c048611606fa6c98d47209b114021a9ed8d35ab0844f34d82"
       },
       "superseded_sources": [
         "docs/development-status.md"

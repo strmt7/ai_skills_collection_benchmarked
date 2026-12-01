@@ -62,7 +62,7 @@ With a clean `tools/` checkout, run the full suite with the same producer
 used by CI. Choose a new output directory for every measurement.
 
 ```sh
-python tools/record_coverage_shard.py --directory .venv/reports/local-coverage --lane coverage-local --pytest-args -q -n 2
+python tools/record_coverage_shard.py --directory .venv/reports/local-coverage --lane coverage-local --pytest-args -q -n 0
 ```
 
 For normal development, run `python -m pytest -q` with a test path or node ID

@@ -187,7 +187,7 @@ python3 tools/check_no_secret_patterns.py --history
 ruff check tools tests
 ruff format --check tools tests
 mypy tools tests
-python3 -m pytest -q -n 2
+python3 -m pytest -q -n 0
 ```
 
 For a focused check, pass a test path or node ID. The standard test command
@@ -195,9 +195,8 @@ reports test outcomes without generating a coverage report. Use the
 [measured test command](coverage.md#run-tests-with-coverage) when you need to reproduce
 the coverage gate locally.
 
-Use fewer workers on constrained hosts. Increase concurrency only after checking
-available RAM, CPU and disk activity; do not use automatic host-wide parallelism
-by default on a shared workstation. Hosted CI sizes workers to its runner.
+Run local development checks serially. Hosted CI sets concurrency for its
+isolated runners.
 
 When starting managed native tools from Python, use their verified full paths.
 The frontend declares `AI_SKILLS_GIT`, `AI_SKILLS_BASH`, `AI_SKILLS_DASH` and

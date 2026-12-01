@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "collection_source_revision": "fdc191a9377da6f8fbc7706105ef375dd25f8491",
+  "scope": "Pinned source notice visibility, exact package and runtime notice bytes, hosted cohort evidence and single-worker development commands.",
+  "source_sha256": {
+    "AGENTS.md": "bd18e0abc848f1e5c923636c120de8e19f4d4e2cf0812483816d01cf2910ad3e",
+    "CONTRIBUTING.md": "2062300592545650d95417c02bd6ae43c536744c8e968b57ff2efee7a6e67102",
+    "data/improved_skills_manifest.json": "0951075e1200f83b6eb98b82f4aadca82a2cdc181a6c0e0e812261cb593d6297",
+    "data/skills_catalog.json": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+    "data/source_lock.json": "1b3a8c2615f839fbc8d1af9fbc115e6bdd15c050d90c2ceec3111c76efaf74e1",
+    "docs/coverage.md": "5ca5b7d85fa7284cd198b999496327bdf0d57156c939553376402a7c06609ad1",
+    "docs/development-status.md": "e7b4360f3af7665f5e7d73e4ed63e4e877ae820268f4598b7d654249afacb6ab",
+    "docs/development.md": "34c3afbdab3997b229a6097c01107d7f65ae927cced495d4647f723544ca4be5",
+    "pyproject.toml": "c7bd185a7c8d9d396c86d68d34c0c28ea0e248a2198a00b59b75347e744c24d8",
+    "tools/archive_catalog_source.py": "20daaf85f00e7bfd68cd597a8e7be6529670e9aa2c5da6a3d0de63560d138e7d",
+    "tools/build_catalog.py": "b451341d536abc9da96b7b88ac5cdf103fe1f852a818aaeb9185cd5fbc75a605",
+    "tools/package_skills.py": "60901e083194bac45ba3586161098d1e4e3abfaee2dcae304ce720a322980393",
+    "tools/validate_improved_skills.py": "a58f7712472a851b80a790c555983657f4eaad21bd97419b13735e3a7e04fa7c"
+  },
+  "artifacts": {
+    "distribution-inventory.json": "35ed52106c2325226c8b45707d1612f0691c338dfa4baed7c671d7d9acc0da34",
+    "hosted-cohort.json": "37359bd80e97a94b97b4fce50610a7c183a4a4c3f484cd7ff93975e2197130b8"
+  },
+  "limitations": [
+    "The distribution inventory records filename and declared-path evidence. Release scope, applicable terms and root project licensing require separate decisions.",
+    "The hosted receipt records the exact earlier publisher-cohort checkpoint, including the original held failures."
+  ]
+}

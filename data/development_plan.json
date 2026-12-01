@@ -506,6 +506,11 @@
           "path": "artifacts/research/2026-12-01/compact-agent-ready-entrypoints/review.json",
           "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e",
           "scope": "All 673 compact generated entrypoints, exact source routing and measured pinned-tokenizer context savings."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/release-distribution-scope/review.json",
+          "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2",
+          "scope": "Exact raw and normalized notices for 30 maintained overlays and conventional package notice paths for locked mirrors."
         }
       ]
     },
@@ -937,6 +942,11 @@
           "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
           "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
           "scope": "Exact compact-wrapper push job outcomes, five hosted Offline lanes, and six digest-identified coverage artifacts."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/release-distribution-scope/review.json",
+          "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2",
+          "scope": "Exact terminal cohort push evidence and source-bound single-worker development and coverage commands."
         }
       ]
     },
@@ -1045,6 +1055,11 @@
           "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
           "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
           "scope": "Detailed work-order status and acceptance sequence for the owner-controlled readiness audit."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/release-distribution-scope/review.json",
+          "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2",
+          "scope": "Notice inventory of all 31 pinned source scopes, current Python distribution declarations, and the owner-controlled release decision steps."
         }
       ]
     }

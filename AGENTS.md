@@ -74,9 +74,10 @@ Requalify affected components when runtime, source or evidence changes.
 
 ## Benchmark subjects
 
-Use one development session. Do not delegate development, research, review or
-verification to other AI agents. The owner authorizes serial isolated test subjects
-under the [benchmark-subject policy](docs/benchmark-subject-policy.md). Only declared
+Use one development worker and run local pytest with `-n 0`. Do not delegate
+development, research, review or verification to other AI agents. The owner
+authorizes serial isolated test subjects under the
+[benchmark-subject policy](docs/benchmark-subject-policy.md). Only declared
 experimental conditions may omit collection tools or instructions. The controller
 retains mandatory tools.
 

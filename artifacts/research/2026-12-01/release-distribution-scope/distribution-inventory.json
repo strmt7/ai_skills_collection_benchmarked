@@ -1,0 +1,847 @@
+{
+  "schema_version": 1,
+  "collection_source_revision": "c32d459b9fac0c6a8b10fb3bf2aab8842e533208",
+  "collection_source_tree": "bd1406aa1bc78b5441fa36b9ec88b8be44cf8cd8",
+  "catalog_entries": 673,
+  "pinned_source_scopes": 31,
+  "upstream_root_tree_inspected": 29,
+  "upstream_root_license_filename_candidates": 16,
+  "source_notice_bound_to_export_scopes": 2,
+  "skills_linked_to_preserved_source_notice": 27,
+  "skills_with_package_local_notice_candidate": 32,
+  "skills_matching_either_notice_signal": 59,
+  "skills_with_neither_notice_signal": 614,
+  "skills_with_license_frontmatter_key": 341,
+  "collection_root_notice_candidates": [],
+  "python_project_license_fields": [],
+  "python_package_settings": {
+    "packages": [],
+    "py-modules": []
+  },
+  "upstream_pinned_root_trees": [
+    {
+      "repo": "strmt7/simple_ai_bitcoin_trading_binance",
+      "commit_sha": "451d77df90621e3b666581d9835d246fb7147349",
+      "tree_sha": "7f26d9435f044ee8286858e40844b198d64b2370",
+      "skill_count": 2,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "9c4904f85a6434e3f43a17dabd29ee0fbd794301",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1063
+        }
+      ],
+      "relocated": true,
+      "tree_url": "https://api.github.com/repositories/1207987200/git/trees/7f26d9435f044ee8286858e40844b198d64b2370"
+    },
+    {
+      "repo": "strmt7/ome-zarr-C",
+      "commit_sha": "a9238a81742f96c89acf6d83fce6d6b882ac4d1c",
+      "tree_sha": "9d26d67fb070cabb8d494825240626aedc56bb87",
+      "skill_count": 17,
+      "status": "complete",
+      "candidates": []
+    },
+    {
+      "repo": "strmt7/project_air_defense",
+      "commit_sha": "77f082fe23a86ded15e696a22955b2a890da2fce",
+      "tree_sha": "bc5a1a621056d3eb70a61681c01f082a1d4c9d7e",
+      "skill_count": 18,
+      "status": "complete",
+      "candidates": []
+    },
+    {
+      "repo": "ZMB-UZH/omero-docker-extended",
+      "commit_sha": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+      "tree_sha": "d99734da473d05f128df4f502aad9030a6338e0e",
+      "skill_count": 43,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "1607c5d163ec37b474f177b1016e44d9f528d01c",
+          "mode": "100644",
+          "type": "blob",
+          "size": 34532
+        }
+      ]
+    },
+    {
+      "repo": "anthropics/skills",
+      "commit_sha": "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c",
+      "tree_sha": "bf1a1ea424fdf881bc8913852163b0d5b3b55d5e",
+      "skill_count": 17,
+      "status": "complete",
+      "candidates": []
+    },
+    {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "commit_sha": "eb20fb0dcb0b1dadaa3db2737188f0755bbc4770",
+      "tree_sha": "336d3f82c7139237934026e7ee2ddc1104711a58",
+      "skill_count": 134,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1068
+        }
+      ]
+    },
+    {
+      "repo": "microsoft/skills",
+      "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "tree_sha": "5fd13c5e1553b54ef9028ad9b1ab5a52f7f59c2b",
+      "skill_count": 177,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "79656060de00aa4659ad2c276d5be8830664d544",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1140
+        }
+      ]
+    },
+    {
+      "repo": "trailofbits/skills",
+      "commit_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+      "tree_sha": "590ad003fa607d6c48f8d5f3264b3e226d1ca194",
+      "skill_count": 73,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "mode": "100644",
+          "type": "blob",
+          "size": 20131
+        }
+      ]
+    },
+    {
+      "repo": "ahmedasmar/devops-claude-skills",
+      "commit_sha": "1489c33ad8829a11219e423327d6b59f8339cee4",
+      "tree_sha": "7abd5b000060311711f9a5b444d5702cc9a087f5",
+      "skill_count": 6,
+      "status": "complete",
+      "candidates": []
+    },
+    {
+      "repo": "akin-ozer/cc-devops-skills",
+      "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "tree_sha": "8f6c3f7246fa33d4c1a736f75fc499ae8688785e",
+      "skill_count": 31,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+          "mode": "100644",
+          "type": "blob",
+          "size": 11356
+        }
+      ]
+    },
+    {
+      "repo": "composio-community/support-skills",
+      "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+      "tree_sha": "bf36233fc8c708323fb0f404c64e7ed9528517bb",
+      "skill_count": 40,
+      "status": "complete",
+      "candidates": []
+    },
+    {
+      "repo": "browser-act/skills",
+      "commit_sha": "749ed52133b85606cf402b7fda95949542cbb8f8",
+      "tree_sha": "d858a0010fea64b8f735b4854aeec045e87eb63a",
+      "skill_count": 32,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "e82adce3905068d046d6e2c63ee087e4119f170c",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1067
+        }
+      ]
+    },
+    {
+      "repo": "lackeyjb/playwright-skill",
+      "commit_sha": "289abdea7df857dc7a6ece937dbe0c5ecc964ccd",
+      "tree_sha": "93d82c1ba05d02035591027cfb4c4b547828611a",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "5d40ba0e4e8be1cf170fb43e41ab5991ad7012b2",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1065
+        }
+      ]
+    },
+    {
+      "repo": "twwch/comfyui-workflow-skill",
+      "commit_sha": "61e6b7984de7f415a8df59c97522265cac6d3b1b",
+      "tree_sha": "b4e28441422bea4dd9ebdeb46884f54e7867461b",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": [],
+      "relocated": true,
+      "tree_url": "https://api.github.com/repositories/1201037376/git/trees/b4e28441422bea4dd9ebdeb46884f54e7867461b"
+    },
+    {
+      "repo": "EvoLinkAI/video-generation-skill-for-openclaw",
+      "commit_sha": "83723cdfa9d43eb8dd79287651f0e3e291802e90",
+      "tree_sha": "903e74d81b74ad6f47539674759577df6a78cb28",
+      "skill_count": 1,
+      "status": "unavailable",
+      "candidates": [],
+      "reason": "HTTP 404 for the pinned public tree"
+    },
+    {
+      "repo": "EvoLinkAI/music-generation-skill-for-openclaw",
+      "commit_sha": "a37e5b6ef986c952d0d5ba57ddc6e6f0c3abd858",
+      "tree_sha": "c9fe0016bcb35fe555bd8a968b99090b40ca1e44",
+      "skill_count": 1,
+      "status": "unavailable",
+      "candidates": [],
+      "reason": "HTTP 404 for the pinned public tree"
+    },
+    {
+      "repo": "designrique/ai-graphic-design-skill",
+      "commit_sha": "7d9d03b290f076e51d0b574659cda2ca9347651e",
+      "tree_sha": "982c3e2925d9968b5d717ddb28be36d4685c2202",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "e4fc6f3feef0fac4c4ce860f939d65c91f3ca312",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1065
+        }
+      ]
+    },
+    {
+      "repo": "yuvalsuede/agent-media-skill",
+      "commit_sha": "c37c209942bad44588f4d93b744473d733f95e6d",
+      "tree_sha": "b5e9e8231aa8ca799ace342f83d4f7797a7209b5",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "4da8dd087bc180b2471c300d4596bb36b55b0227",
+          "mode": "100644",
+          "type": "blob",
+          "size": 10775
+        }
+      ]
+    },
+    {
+      "repo": "Raven7979/ai-video-editing-skill",
+      "commit_sha": "9bf0a9c3396c181dca45ee969de72bfa57602d4c",
+      "tree_sha": "a623dc49cbd6b0aa6632ad2d2e1685021783b143",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": []
+    },
+    {
+      "repo": "ztj7728/gemini-image-generation",
+      "commit_sha": "9d2727cab3ab9e50d20f4ba4ae57aa57755edecd",
+      "tree_sha": "507b679f032b80e760b6d3804e354c1d151dd1e4",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": []
+    },
+    {
+      "repo": "fruteroclub/marketing-designer",
+      "commit_sha": "c8f65f94fc3a1b99bafcfe334d3fae3347d94433",
+      "tree_sha": "d8e868d79605f9f2e1c001f9f5fd90a606b41c00",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": []
+    },
+    {
+      "repo": "Bria-AI/bria-skill",
+      "commit_sha": "b0e107b0f4667f0e1c9177bcd491b7d436c6932d",
+      "tree_sha": "a27c76fe43ffc990f2b76b5667d4e233b8c269ba",
+      "skill_count": 4,
+      "status": "complete",
+      "candidates": []
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit_sha": "07f4ef3ac2568c25a3b0c8ef5165a86abc3e56e4",
+      "tree_sha": "cf20f8d008b9f29fc2760dcc50dd94c855a824e0",
+      "skill_count": 7,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "1e71cbf26660f31903807d099fe902c098fc7e4c",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1075
+        }
+      ]
+    },
+    {
+      "repo": "guinacio/claude-image-gen",
+      "commit_sha": "6f25d226f906db0420b2ceaa51f32de253eb2f22",
+      "tree_sha": "2f77cbf4f74f3b1b593cc2fc6cdd0876583e69b4",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "1d8c3e0aff1178ada84ca80a76eff92bdaac8df1",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1074
+        }
+      ]
+    },
+    {
+      "repo": "hugohe3/ppt-master",
+      "commit_sha": "a50758ac29ec027e85966db33e2ae80031446756",
+      "tree_sha": "dbb877cc24332a70613cf62b96e489e781aee3cd",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "9c261c3d9a1d3249fa8f18611c950d719d288560",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1069
+        }
+      ]
+    },
+    {
+      "repo": "aizzaku/create-infographics",
+      "commit_sha": "5c8c8821026e7ee5998c886780237e64193e54c3",
+      "tree_sha": "51ebefd37f59e9b4a888d0ba685e5ef72ba80a7a",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": [],
+      "relocated": true,
+      "tree_url": "https://api.github.com/repositories/1179864801/git/trees/51ebefd37f59e9b4a888d0ba685e5ef72ba80a7a"
+    },
+    {
+      "repo": "Varnan-Tech/opendirectory",
+      "commit_sha": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+      "tree_sha": "6743775246c30a176fcab15341f82fdd11bae83c",
+      "skill_count": 28,
+      "status": "complete",
+      "candidates": []
+    },
+    {
+      "repo": "supermemoryai/skills",
+      "commit_sha": "10d5e16780b446c5ce58968bcde528766699cdf2",
+      "tree_sha": "229086ecd29d38308e0891e955435f82bfb0a97d",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": []
+    },
+    {
+      "repo": "hardikpandya/stop-slop",
+      "commit_sha": "8da1f030185bdfe8471220585162991eaeb970e9",
+      "tree_sha": "ad0fbeffcd18b385764221d4de1ba3f1a3abaf2b",
+      "skill_count": 1,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "e0ede9b66618724f59a1bad9ef1681db43d0334c",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1070
+        }
+      ]
+    },
+    {
+      "repo": "affaan-m/everything-claude-code",
+      "commit_sha": "846ffb75da9a5f4e677d927af1ad4a1951652267",
+      "tree_sha": "7c25b0da160557a8fb352e73075f10b797d1a24c",
+      "skill_count": 4,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "b832b6f642312312367c07688dc7426db40a82ed",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1071
+        }
+      ],
+      "relocated": true,
+      "tree_url": "https://api.github.com/repositories/1136590548/git/trees/7c25b0da160557a8fb352e73075f10b797d1a24c"
+    },
+    {
+      "repo": "affaan-m/everything-claude-code",
+      "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "tree_sha": "ae3070ee183d0bae220745ec9120964e6b671175",
+      "skill_count": 26,
+      "status": "complete",
+      "candidates": [
+        {
+          "path": "LICENSE",
+          "sha": "b832b6f642312312367c07688dc7426db40a82ed",
+          "mode": "100644",
+          "type": "blob",
+          "size": 1071
+        }
+      ],
+      "relocated": true,
+      "tree_url": "https://api.github.com/repositories/1136590548/git/trees/ae3070ee183d0bae220745ec9120964e6b671175"
+    }
+  ],
+  "preserved_source_notices": [
+    {
+      "source": "lackeyjb/playwright-skill",
+      "revision": "289abdea7df857dc7a6ece937dbe0c5ecc964ccd",
+      "skill_count": 1,
+      "path": "artifacts/source-notices/lackeyjb-playwright-skill/289abdea7df857dc7a6ece937dbe0c5ecc964ccd/LICENSE",
+      "source_path": "LICENSE",
+      "sha256": "c9104b65859edbe0df0255c2adbad01b147b58a02fa2aff1c2e5736512e8a143",
+      "git_blob_sha1": "5d40ba0e4e8be1cf170fb43e41ab5991ad7012b2",
+      "upstream_blob_matches": true
+    },
+    {
+      "source": "affaan-m/everything-claude-code",
+      "revision": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "skill_count": 26,
+      "path": "artifacts/source-notices/ecc-MIT.txt",
+      "source_path": "LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "git_blob_sha1": "b832b6f642312312367c07688dc7426db40a82ed",
+      "upstream_blob_matches": true
+    }
+  ],
+  "package_local_text_notice_candidates": [
+    {
+      "path": "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "anthropics-skills-skills-mcp-builder-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/appinsights-instrumentation/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "8dfb11f8b3fd235fe83f30d9dbfe1644b584da2e",
+      "sha256": "cacacf3e9ede21a9237d9fdef6728ebe7a27d489f6df08cbf946f622ad9b834c",
+      "skills": [
+        "microsoft-skills-github-plugins-azure-skills-skills-appinsights-instrumentation-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/coding-refactoring-repository-automation/official-reference/claude-api-anthropics/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "anthropics-skills-skills-claude-api-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/communication-productivity-support/official-reference/internal-comms/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "anthropics-skills-skills-internal-comms-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/communication-productivity-support/reddit-verified-writing-skill/stop-slop/LICENSE",
+      "mode": "100644",
+      "git_blob_sha1": "e0ede9b66618724f59a1bad9ef1681db43d0334c",
+      "sha256": "2e2b2beaf41cc0ce28485455a62aed81777cdcdf68702e142427aef1cd720f2c",
+      "skills": [
+        "hardikpandya-stop-slop-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/creative-media-design/creative-reference/agent-media/LICENSE",
+      "mode": "100644",
+      "git_blob_sha1": "4da8dd087bc180b2471c300d4596bb36b55b0227",
+      "sha256": "fa9e26c6daeafe36a93b2975ddba6847701021b28c0725538acd957b59223cfb",
+      "skills": [
+        "yuvalsuede-agent-media-skill-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/creative-media-design/creative-reference/ai-graphic-design/LICENSE",
+      "mode": "100644",
+      "git_blob_sha1": "e4fc6f3feef0fac4c4ce860f939d65c91f3ca312",
+      "sha256": "25d9590514e67f4b30552329b07a07b9aae42c71669e1b6fabc661debbb282de",
+      "skills": [
+        "designrique-ai-graphic-design-skill-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/creative-media-design/creative-reference/evolink-music/LICENSE",
+      "mode": "100644",
+      "git_blob_sha1": "c5694bfef91ec2e6aa266783287e21f2fa2fb6fc",
+      "sha256": "fba33b7688eeaf49d7a1fe6ce21790feb84619c3de05ece090fbbb2ce7775b71",
+      "skills": [
+        "evolinkai-music-generation-skill-for-openclaw-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/creative-media-design/creative-reference/evolink-video/LICENSE",
+      "mode": "100644",
+      "git_blob_sha1": "c5694bfef91ec2e6aa266783287e21f2fa2fb6fc",
+      "sha256": "fba33b7688eeaf49d7a1fe6ce21790feb84619c3de05ece090fbbb2ce7775b71",
+      "skills": [
+        "evolinkai-video-generation-skill-for-openclaw-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/creative-media-design/latest-release-creative/bria-ai/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "64dd41c540b90651e46ce3d968692c61f9c5c593",
+      "sha256": "19e14842cc9480043c3afad5f7aaafd28fe91a13267fe16adf8e7f07d047fa13",
+      "skills": [
+        "bria-ai-bria-skill-skills-bria-ai-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/creative-media-design/latest-release-creative/ckm-ui-styling/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "nextlevelbuilder-ui-ux-pro-max-skill-claude-skills-ui-styling-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/creative-media-design/latest-release-creative/remove-background/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "64dd41c540b90651e46ce3d968692c61f9c5c593",
+      "sha256": "19e14842cc9480043c3afad5f7aaafd28fe91a13267fe16adf8e7f07d047fa13",
+      "skills": [
+        "bria-ai-bria-skill-skills-remove-background-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/creative-media-design/official-reference/algorithmic-art/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "anthropics-skills-skills-algorithmic-art-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/creative-media-design/official-reference/brand-guidelines/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "anthropics-skills-skills-brand-guidelines-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/creative-media-design/official-reference/slack-gif-creator/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "anthropics-skills-skills-slack-gif-creator-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/creative-media-design/reddit-verified-gtm-registry/blog-cover-image-cli/LICENSE",
+      "mode": "100644",
+      "git_blob_sha1": "bb5f0129d791999580651de7d7a3c447320ec469",
+      "sha256": "8b1855650f4439f83e80337656bf960fe5e06e6d8812ea30cae166e613d57304",
+      "skills": [
+        "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/latest-release-creative/ppt-master/LICENSE",
+      "mode": "100644",
+      "git_blob_sha1": "9c261c3d9a1d3249fa8f18611c950d719d288560",
+      "sha256": "80cefc234c1ec12a8cece4344f16300c634fa03df7891686fcf979e3828f0921",
+      "skills": [
+        "hugohe3-ppt-master-skills-ppt-master-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/latest-release-creative/ppt-master/scripts/pptx_shapes/data/LICENSE-APACHE-2.0.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "hugohe3-ppt-master-skills-ppt-master-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/latest-release-creative/ppt-master/scripts/pptx_shapes/data/LICENSE-OPEN-XML-SDK-MIT.txt",
+      "mode": "100644",
+      "git_blob_sha1": "984713a49622a96da110443c15477613bc12656b",
+      "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+      "skills": [
+        "hugohe3-ppt-master-skills-ppt-master-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/latest-release-creative/ppt-master/scripts/pptx_shapes/data/NOTICE.md",
+      "mode": "100644",
+      "git_blob_sha1": "0f1424823026959f8ba871dc8951c883f5cd53bc",
+      "sha256": "57f3e499fbf289e2d03a3a494ea69a5cd1685a707ad8f2618e46144ea1ec88cb",
+      "skills": [
+        "hugohe3-ppt-master-skills-ppt-master-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/latest-release-creative/ppt-master/templates/icons/tabler-outline/copyright-off.svg",
+      "mode": "100644",
+      "git_blob_sha1": "8a28cb60b4a04c5fa73e4d9044aacdb07ca25e91",
+      "sha256": "30d95d4c63c0a429fc7d4e52fbfbfa1531efcf4a10d7c2d91cfc28872efd141f",
+      "skills": [
+        "hugohe3-ppt-master-skills-ppt-master-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/latest-release-creative/ppt-master/templates/icons/tabler-outline/license-off.svg",
+      "mode": "100644",
+      "git_blob_sha1": "31545fedeba02ee5f5604e6c7f55dabb0af90f62",
+      "sha256": "f0e39679636cfc2cf1a33eaf545e0887018b3d079715069d40ba6754e940263c",
+      "skills": [
+        "hugohe3-ppt-master-skills-ppt-master-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/official-reference/canvas-design/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "anthropics-skills-skills-canvas-design-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/official-reference/docx-anthropics/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa",
+      "skills": [
+        "anthropics-skills-skills-docx-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/official-reference/pdf-anthropics/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa",
+      "skills": [
+        "anthropics-skills-skills-pdf-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/official-reference/pptx-anthropics/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa",
+      "skills": [
+        "anthropics-skills-skills-pptx-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/official-reference/theme-factory/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "anthropics-skills-skills-theme-factory-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/documents-spreadsheets-presentations/official-reference/xlsx-anthropics/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa",
+      "skills": [
+        "anthropics-skills-skills-xlsx-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/science-research-data-analysis/latest-release-community/docx-scientific-agent-skills/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa",
+      "skills": [
+        "k-dense-ai-scientific-agent-skills-scientific-skills-docx-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/science-research-data-analysis/latest-release-community/pdf-scientific-agent-skills/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa",
+      "skills": [
+        "k-dense-ai-scientific-agent-skills-scientific-skills-pdf-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/science-research-data-analysis/latest-release-community/pptx-scientific-agent-skills/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa",
+      "skills": [
+        "k-dense-ai-scientific-agent-skills-scientific-skills-pptx-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/science-research-data-analysis/latest-release-community/xlsx-scientific-agent-skills/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa",
+      "skills": [
+        "k-dense-ai-scientific-agent-skills-scientific-skills-xlsx-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/search-retrieval-web-automation/official-reference/frontend-design/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "skills": [
+        "anthropics-skills-skills-frontend-design-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/search-retrieval-web-automation/official-reference/web-artifacts-builder/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "anthropics-skills-skills-web-artifacts-builder-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/security-compliance-risk/latest-release-devops/ansible-validator/test/roles/geerlingguy.mysql/LICENSE",
+      "mode": "100644",
+      "git_blob_sha1": "4275cf3c10aae9c3992998fbf54f90bae9615960",
+      "sha256": "aff188fd2c8a8fc857055144751406b7733429ac82aa14e8dd4898b5703bd881",
+      "skills": [
+        "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-validator-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/testing-qa-benchmarking/official-reference/skill-creator-anthropics/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "anthropics-skills-skills-skill-creator-skill-md"
+      ]
+    },
+    {
+      "path": "included/skills/by-category/testing-qa-benchmarking/official-reference/webapp-testing/LICENSE.txt",
+      "mode": "100644",
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "skills": [
+        "anthropics-skills-skills-webapp-testing-skill-md"
+      ]
+    }
+  ],
+  "runtime_notice_files": [
+    {
+      "path": "toolchains/bootstrap/FRAMEWORK-REFERENCES-LICENSE.txt",
+      "sha256": "d4610d405ef708b4af60529fcbe8e61ece6f8a3b9ed1988b6cd0274abd406f97",
+      "git_blob_sha1": "b73b4a1293c328fdb684ee285e2039f72f4f1c4c"
+    },
+    {
+      "path": "toolchains/cocoindex-code/CATALOG_BUILD_NOTICE.txt",
+      "sha256": "b42d14d16771724123ad2009f9044d4764f77513b266dbd4b22041e1558673be",
+      "git_blob_sha1": "f20bd4f19295186e1bb0dd039929c95fefbec112"
+    },
+    {
+      "path": "toolchains/cocoindex-code/LICENSE",
+      "sha256": "5e8c0ba20456f84943cba547175e212962117b43ad1b20c877aa983429eb256c",
+      "git_blob_sha1": "748584242d202bb7aa5f3ca53d6a4baef81dc4c1"
+    },
+    {
+      "path": "toolchains/crawl4ai/CATALOG_BUILD_NOTICE.txt",
+      "sha256": "4142b3a935875279c35a89d45c333833e7e0ecc7663beed894c220a40f428b4a",
+      "git_blob_sha1": "9f63be2a65598d83ac026bb3339541edbd34b87e"
+    },
+    {
+      "path": "toolchains/crawl4ai/vendor/LICENSE",
+      "sha256": "193fe32704bee15cd74f5153e569cdf830e26445e19798a55daee32da40758aa",
+      "git_blob_sha1": "ade44a7824869fe57a3dfa98ad4b7ffb764c3cb0"
+    }
+  ],
+  "maintained_overlay_count": 30,
+  "maintained_notice_raw_normalized_differences": [
+    {
+      "path": "included/improved/skills/makefile-generator-cpp/LICENSE",
+      "raw_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "normalized_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "git_blob_sha1": "f49a4e16e68b128803cc2dcea614603632b04eac"
+    },
+    {
+      "path": "included/improved/skills/workflow-call-inputs/LICENSE",
+      "raw_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "normalized_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "git_blob_sha1": "f49a4e16e68b128803cc2dcea614603632b04eac"
+    }
+  ],
+  "maintained_overlay_license_counts": {
+    "Apache-2.0": 5,
+    "CC-BY-SA-4.0": 12,
+    "ISC": 1,
+    "MIT": 12
+  },
+  "scope": "Exact source notice inventory for the selected locked payloads, using conventional names and declared paths.",
+  "limitations": [
+    "A filename, license frontmatter key or root tree observation does not establish a license grant or all applicable source terms.",
+    "Root Git trees exclude notice text present only in nested paths, source files, external archives or other upstream revisions.",
+    "The two unavailable public source trees returned HTTP 404. Repository availability and rights remain unresolved.",
+    "Current root Python metadata declares no packages or Python modules. Distribution form and root maintained-code terms require the owner's decision."
+  ],
+  "native_notice_zip": {
+    "collection_commit": "fdc191a9377da6f8fbc7706105ef375dd25f8491",
+    "skills": 3,
+    "files": 89,
+    "sha256": "10826842058d851f23fb7b9aa8d4a3ae198a50043a68812ef97f53ce5732dd38",
+    "extracted_notice_files": [
+      {
+        "path": "docs/source-notices/326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2/ecc-MIT.txt",
+        "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "git_blob_sha1": "b832b6f642312312367c07688dc7426db40a82ed"
+      },
+      {
+        "path": "docs/source-notices/c9104b65859edbe0df0255c2adbad01b147b58a02fa2aff1c2e5736512e8a143/LICENSE",
+        "sha256": "c9104b65859edbe0df0255c2adbad01b147b58a02fa2aff1c2e5736512e8a143",
+        "git_blob_sha1": "5d40ba0e4e8be1cf170fb43e41ab5991ad7012b2"
+      },
+      {
+        "path": "sources/mcp-builder-anthropics/LICENSE.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      }
+    ],
+    "relocated_with_spaces_and_unicode": true
+  }
+}
