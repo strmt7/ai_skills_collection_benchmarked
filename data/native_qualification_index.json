@@ -747,10 +747,7 @@
       },
       "sources": [
         "docs/agent-tools.md",
-        "docs/skill-improvement-method.md",
-        "tests/test_evidence_git_transport.py",
-        "tests/test_improvement_ledger.py",
-        "tools/manage_improvement_ledger.py"
+        "tests/test_evidence_git_transport.py"
       ]
     },
     {
@@ -786,6 +783,18 @@
         "tests/test_workflow_contracts.py",
         "tools/audit_workflow_versions.py",
         "tools/report_workflow_contracts.py"
+      ]
+    },
+    {
+      "id": "improvement-ledger-review-queue",
+      "review": {
+        "path": "artifacts/research/2026-12-01/skill-review-queue/review.json",
+        "sha256": "5c174066b72b4a0a11fa7f7f1353e58eaa20be1bffda1119a0e8065b57ed3336"
+      },
+      "sources": [
+        "docs/skill-improvement-method.md",
+        "tests/test_improvement_ledger.py",
+        "tools/manage_improvement_ledger.py"
       ]
     }
   ],
@@ -879,10 +888,10 @@
         ".github/workflows/offline-validation.yml",
         "CONTRIBUTING.md",
         "docs/improvement-plan.md",
-        "docs/skill-improvement-method.md",
         "tests/test_native_qualification_index.py",
         "tests/test_windows_trial_process.py",
-        "tools/validate_native_qualification_index.py"
+        "tools/validate_native_qualification_index.py",
+        "docs/skill-improvement-method.md"
       ]
     },
     {
@@ -1589,6 +1598,17 @@
         "tests/test_package_skills.py",
         "tools/_linux_provider_process.py",
         "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/per-skill-ledger-reviews/review.json",
+        "sha256": "2dec90fe25be6afcbd825d17c63031cee3faa3cfc4ce04838f32162150571c7f"
+      },
+      "superseded_sources": [
+        "docs/skill-improvement-method.md",
+        "tests/test_improvement_ledger.py",
+        "tools/manage_improvement_ledger.py"
       ]
     }
   ],

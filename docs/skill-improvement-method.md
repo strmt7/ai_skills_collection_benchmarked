@@ -26,10 +26,19 @@ custom `--ledger`, it finds review files in the sibling `<ledger-stem>_reviews`
 directory.
 
 ```sh
+python tools/manage_improvement_ledger.py --list-open research --limit 25
 python tools/manage_improvement_ledger.py --show-skill <skill-id>
 python tools/manage_improvement_ledger.py --inventory-skill <skill-id> --json
 python tools/manage_improvement_ledger.py --check --json
 ```
+
+Choose `research`, `revision`, or `evaluation` to see the unfinished records for
+that phase. The list puts in-progress work first and sorts rows within each
+status by category and skill ID. Use `--category` with the exact catalog title
+and `--offset` to page through an unchanged ledger. Each row has its source
+signature and counts for inventoried and reviewed research resources.
+Resource counts are null until an inventory exists. Use `--show-skill` for the
+complete phase and evidence records.
 
 With a review directory present, the inventory command records new inventories
 in `<skill-id>.json`. Update its `phases` with reviewed resources and evidence

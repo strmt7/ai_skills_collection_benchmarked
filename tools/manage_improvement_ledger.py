@@ -386,6 +386,49 @@ def summary(ledger: dict[str, Any]) -> dict[str, Any]:
     return {"skill_count": len(ledger["skills"]), "category_count": len(categories), "categories": categories}
 
 
+def open_reviews(ledger: dict[str, Any], phase: str, category: str | None, offset: int, limit: int) -> dict[str, Any]:
+    skills = ledger["skills"]
+    if category is not None and not any(state["category"] == category for state in skills.values()):
+        raise ValueError("Unknown or empty category")
+    remaining = [
+        (skill_id, state)
+        for skill_id, state in skills.items()
+        if (category is None or state["category"] == category) and state[phase]["status"] in {"in_progress", "pending"}
+    ]
+    remaining.sort(key=lambda item: (item[1][phase]["status"], item[1]["category"], item[0]))
+    rows = []
+    for skill_id, state in remaining[offset : offset + limit]:
+        resources = state["research"].get("resources")
+        rows.append(
+            {
+                "id": skill_id,
+                "category": state["category"],
+                "source_repo": state["source_repo"],
+                "source_signature": state["source_signature"],
+                "mirrored_path": state["mirrored_path"],
+                "status": state[phase]["status"],
+                "research_resources": None
+                if resources is None
+                else {
+                    "inventoried": len(resources),
+                    "reviewed": sum(record["status"] == "reviewed" for record in resources.values()),
+                },
+            }
+        )
+    return {
+        "phase": phase,
+        "category": category,
+        "total": len(remaining),
+        "offset": offset,
+        "limit": limit,
+        "skills": rows,
+    }
+
+
+def is_read_only(args: argparse.Namespace) -> bool:
+    return args.check or args.show_skill is not None or args.list_open is not None
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ledger", type=Path, default=ROOT / "data/improvement_ledger.json")
@@ -393,12 +436,16 @@ def build_parser() -> argparse.ArgumentParser:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Check coverage and evidence without changing files")
     mode.add_argument("--show-skill", help="Print the effective record for one skill as JSON")
+    mode.add_argument("--list-open", choices=PHASES, help="List unfinished work for one phase as JSON")
     mode.add_argument("--inventory-category", help="Add pending resource records for a category")
     mode.add_argument(
         "--inventory-skill",
         action="append",
         help="Add pending resource records for a skill ID; repeat to select several",
     )
+    parser.add_argument("--category", help="Exact category for --list-open")
+    parser.add_argument("--limit", type=int, help="Maximum number of rows for --list-open (default: 25)")
+    parser.add_argument("--offset", type=int, help="Number of rows to skip for --list-open (default: 0)")
     parser.add_argument("--json", action="store_true", help="Print machine-readable coverage and errors")
     parser.add_argument("--gate", help="Check a named time gate; exit 3 while it is closed")
     parser.add_argument("--at", help="UTC time for an explicit gate check (default: current UTC)")
@@ -426,13 +473,17 @@ def run(args: argparse.Namespace, directory: Path) -> int:
         else:
             updated, added = inventory_skills(updated, ROOT, args.inventory_skill)
         errors = validate(updated, ROOT)
-    read_only = args.check or args.show_skill is not None
+    read_only = is_read_only(args)
     if read_only and updated != previous:
         errors.append("ledger coverage is stale; synchronize before recording new research")
     if args.show_skill is not None and not errors:
         if args.show_skill not in updated["skills"]:
             raise ValueError("Unknown skill ID")
         print(dumps_deterministic(updated["skills"][args.show_skill]), end="")
+        return 0
+    if args.list_open is not None and not errors:
+        report = open_reviews(updated, args.list_open, args.category, args.offset, args.limit)
+        print(dumps_deterministic(report), end="")
         return 0
     if not read_only and not errors:
         if inventory and directory.is_dir():
@@ -446,18 +497,29 @@ def run(args: argparse.Namespace, directory: Path) -> int:
         report.update(summary(updated))
     print(
         json.dumps(report, indent=2, sort_keys=True)
-        if args.json
+        if args.json or args.list_open is not None
         else f"{report['skill_count']} skills; {len(errors)} errors"
     )
     return 1 if errors else 0
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.list_open is None:
+        if any(value is not None for value in (args.category, args.limit, args.offset)):
+            parser.error("--category, --limit and --offset require --list-open")
+    else:
+        if args.gate or args.at:
+            parser.error("--list-open cannot be combined with --gate or --at")
+        args.limit = 25 if args.limit is None else args.limit
+        args.offset = 0 if args.offset is None else args.offset
+        if args.limit < 1 or args.offset < 0:
+            parser.error("--limit must be positive and --offset must be nonnegative")
     try:
         directory = review_directory(args.ledger)
         guard: AbstractContextManager[None] = nullcontext()
-        if not (args.check or args.show_skill is not None or args.gate) and directory.is_dir():
+        if not (is_read_only(args) or args.gate) and directory.is_dir():
             staging = directory.parent / ".venv" / directory.name
             staging.mkdir(parents=True, exist_ok=True)
             guard = _writer_guard(staging)

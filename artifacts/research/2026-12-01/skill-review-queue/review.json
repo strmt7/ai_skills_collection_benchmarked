@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Compare the read-only queue with independent ledger totals and verify the existing check and source evidence bytes.",
+  "source_sha256": {
+    "docs/skill-improvement-method.md": "1169ffe67644a5b37f5c31bc038eb5ab447e5c0ae13c5598ad78c4d9e4118c5d",
+    "tests/test_improvement_ledger.py": "7e97f2448da38c992e6dd5c7bfcb2516288b4488346e421ccf62ea45b1e291ad",
+    "tools/manage_improvement_ledger.py": "67bc39b1fdeee0f14579ca7b753d97e0f84b9bfdef3bc69dac7fc21c20a847cc"
+  },
+  "artifacts": {
+    "observations.json": "8ede5528c6d1fc612daec0eaa963e5a659fc2e83d2aa2f37a1ca609d35c5dd3a"
+  },
+  "limitations": [
+    "The counts describe the effective ledger at the recorded collection revision.",
+    "The queue lists work by phase, category and status. Qualification still uses exact source reviews and their evidence."
+  ]
+}

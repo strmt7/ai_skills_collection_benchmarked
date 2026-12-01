@@ -27,6 +27,33 @@ def test_inventory_covers_each_skill_without_claiming_research():
     assert ledger.synchronize([entry(), entry("two")], result) == result
 
 
+def test_open_reviews_filters_phase_category_and_pages_in_progress_first():
+    data = ledger.synchronize(
+        [entry("first"), entry("second"), entry("third"), {**entry("fourth"), "category": "documents"}], {}
+    )
+    skills = data["skills"]
+    skills["third"]["revision"]["status"] = "in_progress"
+    skills["first"]["revision"]["status"] = "complete"
+    report = ledger.open_reviews(data, "revision", "coding", 0, 1)
+    assert report["total"] == 2
+    assert report["skills"] == [
+        {
+            "id": "third",
+            "category": "coding",
+            "source_repo": "example/skills",
+            "source_signature": skills["third"]["source_signature"],
+            "mirrored_path": "included/skills/third",
+            "status": "in_progress",
+            "research_resources": None,
+        }
+    ]
+    assert [row["id"] for row in ledger.open_reviews(data, "revision", "coding", 1, 1)["skills"]] == ["second"]
+    assert ledger.open_reviews(data, "revision", "coding", 2, 1)["skills"] == []
+    assert ledger.open_reviews(data, "research", None, 0, 25)["total"] == 4
+    with pytest.raises(ValueError, match="Unknown or empty category"):
+        ledger.open_reviews(data, "research", "missing", 0, 25)
+
+
 def test_changed_inputs_invalidate_reviews_without_losing_previous_work():
     previous = ledger.synchronize([entry()], {})
     previous["skills"]["one"]["research"] = {"status": "complete", "evidence": [{"path": "evidence.json"}]}
@@ -319,6 +346,51 @@ def review_workspace(tmp_path, monkeypatch):
     directory.mkdir()
     monkeypatch.setattr(ledger, "ROOT", tmp_path)
     return data, path, catalog, directory, ["--ledger", str(path), "--catalog", str(catalog)]
+
+
+def test_list_open_uses_effective_reviews_without_writing(review_workspace, tmp_path, capsys):
+    data, path, catalog, directory, args = review_workspace
+    updated, _ = ledger.inventory_skills(data, tmp_path, ["one"])
+    research = updated["skills"]["one"]["research"]
+    research["status"] = "in_progress"
+    research["resources"]["SKILL.md"].update(status="reviewed", review_scope="Read the exact fixture source")
+    review_path = directory / "one.json"
+    ledger.write_json(review_path, ledger.review_record(data["skills"]["one"], {"research": research}))
+    ledger_bytes, review_bytes = path.read_bytes(), review_path.read_bytes()
+
+    assert ledger.main([*args, "--list-open", "research"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["total"] == 1
+    assert report["limit"] == 25
+    [row] = report["skills"]
+    assert row["status"] == "in_progress"
+    assert row["research_resources"] == {"inventoried": 1, "reviewed": 1}
+
+    ledger.write_json(catalog, [entry(commit="d" * 40)])
+    assert ledger.main([*args, "--list-open", "research"]) == 1
+    assert "ledger coverage is stale" in json.loads(capsys.readouterr().out)["errors"][0]
+    assert path.read_bytes() == ledger_bytes and review_path.read_bytes() == review_bytes
+    assert not (tmp_path / ".venv").exists()
+
+
+@pytest.mark.parametrize(
+    "flags",
+    [
+        ["--limit", "3"],
+        ["--list-open", "revision", "--limit", "0"],
+        ["--list-open", "evaluation", "--offset", "-1"],
+        ["--list-open", "research", "--gate", "example"],
+    ],
+)
+def test_list_open_rejects_misused_filters_before_any_write(flags, review_workspace, tmp_path, capsys):
+    _, path, _, directory, args = review_workspace
+    original = path.read_bytes()
+    with pytest.raises(SystemExit) as exc:
+        ledger.main([*args, *flags])
+    assert exc.value.code == 2
+    assert "error:" in capsys.readouterr().err
+    assert path.read_bytes() == original
+    assert not list(directory.iterdir()) and not (tmp_path / ".venv").exists()
 
 
 def test_review_file_activates_complete_research_and_validates_evidence(review_workspace, tmp_path, capsys):

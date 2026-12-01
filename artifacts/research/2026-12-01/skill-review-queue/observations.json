@@ -1,0 +1,46 @@
+{
+  "collection_source_revision": "4a1e6774c809140b18c1917def84396c36cd6c08",
+  "read_only_inputs": {
+    "ledger": "151a4a8d2833b70abd789400e50e16b2602ffcf3bc51c191c5eabce71125039e",
+    "catalog": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+    "review_files": 6,
+    "review_digest": "1e00e2f543b74bb647f96a85108bb5cc10e725b1f756f9cc64b5a476c1b9c1d7"
+  },
+  "baseline_check_sha256": "d828a9ef4babb4f21f4101bacdc204366494989b9b949f07113f1ce751e570a8",
+  "phases": {
+    "research": {
+      "matches": 649,
+      "statuses": {
+        "in_progress": 285,
+        "pending": 364
+      },
+      "report_sha256": "9d844d59a5168bb090ae9b700e1d27f36182d1d1b90859fed1caf52730af98bc"
+    },
+    "revision": {
+      "matches": 656,
+      "statuses": {
+        "in_progress": 49,
+        "pending": 607
+      },
+      "report_sha256": "0a610cbc443eb22ca426f9ac4682ef098122fec2d131deed93065208535386d5"
+    },
+    "evaluation": {
+      "matches": 673,
+      "statuses": {
+        "in_progress": 6,
+        "pending": 667
+      },
+      "report_sha256": "4a3aac523c796bdbe4d213cfa98072830c65203b757837a1c83fd5594d6a799a"
+    }
+  },
+  "sample": {
+    "category": "Frontend, UI & browser automation",
+    "total": 3,
+    "offset": 2,
+    "ids": [
+      "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md"
+    ],
+    "report_sha256": "27510e11c9f7c17f3e1cb4e11c02f855f3636155a20228236ee3fbfd683c2a57"
+  },
+  "focused_cases_passed": 48
+}

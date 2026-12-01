@@ -367,7 +367,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Continue bounded per-skill reviews from the effective ledger. Qualify explicit client activation and comparative behavior for the portable versioned-documentation revision and other maintained adaptations.",
+      "next_action": "Use the effective review queue to select the next source-bound package batch. Continue complete package and detached consumer checks, and qualify client activation and comparative behavior for the maintained revisions.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -451,6 +451,11 @@
           "path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json",
           "sha256": "fbd00fb9dc9b59f68695f3d8244deee50ec8fb8e02d7c009d295287be863cc5f",
           "scope": "Three documentation-lookup source packages, detached baseline resolution, and a version-aware skill with native Python controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/skill-review-queue/review.json",
+          "sha256": "5c174066b72b4a0a11fa7f7f1353e58eaa20be1bffda1119a0e8065b57ed3336",
+          "scope": "Read-only, source-bound phase and category worklists against all 673 catalog entries."
         }
       ]
     },
@@ -797,7 +802,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The e40c2cd8 and 2fb565f8 Linux and documentation checkpoints passed their supported validation matrices and coverage uploads. Retain the held scanner outcomes and verify the release-action maintenance checkpoint.",
+      "next_action": "The 061036fd release-pin maintenance checkpoint passed its five validation lanes and coverage upload. Verify the workflow-map and review-queue checkpoints on main and retain the held scanner outcomes.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",
