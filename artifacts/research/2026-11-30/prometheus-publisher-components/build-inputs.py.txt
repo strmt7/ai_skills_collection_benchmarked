@@ -1,0 +1,50 @@
+import hashlib
+import io
+import re
+import subprocess
+import tarfile
+from pathlib import Path
+
+state = Path(__file__).parent
+scratch = state.parents[1]
+source = scratch / "prometheus"
+commit = "df61021436e3aa53917a76ae8a4599d2c7fe6097"
+project = state / "project.tar"
+subprocess.run(["git", "-C", str(source), "archive", "--format=tar", "--output", str(project), commit],
+               check=True, timeout=30)
+assert project.stat().st_size < 60 * 1024**2
+download = scratch / "go/prometheus-module-cache/cache/download"
+proxy = state / "go-proxy.tar"
+record_name = re.compile(r"(?:[A-Za-z0-9._~!-]+/)+@v/v[0-9][A-Za-z0-9.+!-]*[.](info|mod|zip)")
+records = [file for file in download.rglob("*")
+           if file.is_file() and record_name.fullmatch(file.relative_to(download).as_posix())]
+assert records and sum(file.stat().st_size for file in records) < 256 * 1024**2
+with tarfile.open(proxy, "x") as dest:
+    for file in sorted(records):
+        item = tarfile.TarInfo(file.relative_to(download).as_posix())
+        item.mode, item.size = 0o600, file.stat().st_size
+        with file.open("rb") as data:
+            dest.addfile(item, data)
+
+inputs = {
+    "project.tar": project,
+    "go-proxy.tar": proxy,
+    "go-sdk.tar.gz": scratch / "go/go1.27.4.linux-amd64.tar.gz",
+    "tests/test_prometheus_configuration.py": state / "test_prometheus_configuration.py",
+}
+hashes = {}
+with tarfile.open(state / "inputs.tar", "x") as dest:
+    for name, file in sorted(inputs.items()):
+        item = tarfile.TarInfo(name)
+        item.mode, item.size = 0o600, file.stat().st_size
+        with file.open("rb") as data:
+            hashes[name] = hashlib.file_digest(data, "sha256").hexdigest()
+            data.seek(0)
+            dest.addfile(item, data)
+    assert hashes["go-sdk.tar.gz"] == "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
+    assert hashes["tests/test_prometheus_configuration.py"] == "05708b4e42ba188e02b53f7c43fe43002d124961e4c7a94ab15390206d700e33"
+    checks = "".join(f"{value}  {name}\n" for name, value in hashes.items()).encode()
+    entry = tarfile.TarInfo("inputs.sha256")
+    entry.mode, entry.size = 0o600, len(checks)
+    dest.addfile(entry, io.BytesIO(checks))
+print("Staged", len(records), "module proxy records")

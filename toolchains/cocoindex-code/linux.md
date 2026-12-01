@@ -1,10 +1,60 @@
-# Prepare the Linux CPU CocoIndex provider
+# Set up the Linux CPU CocoIndex provider
 
-This procedure prepares and verifies the CPU provider on Linux x86_64 with
-glibc 2.28 or later. Use CPython 3.13.18, the repository's pinned uv, and the
+## Automatic setup and recovery
+
+Use Linux x86_64 with glibc 2.28 or later, a trusted Python 3.11–3.14 launcher,
+and the version of uv pinned in the
+[bootstrap manifest](../bootstrap/manifest.json). Run these commands from the
+collection root.
+
+```sh
+python3 tools/setup_cocoindex_linux.py setup
+python3 tools/setup_cocoindex_linux.py check --offline
+```
+
+`setup` provisions CPython 3.13.18 in the checkout, builds the admitted wheel,
+installs the full hash-locked CPU dependency graph, and verifies the local model.
+Use `--uv` to select the trusted uv executable explicitly. The initial setup
+fetches pinned public artifacts and needs a few GiB of free space.
+
+The JSON receipt gives the admitted profile, its Python executable and the
+verification logs. `check` verifies an existing profile without downloading
+dependencies. Use `setup --offline` to rebuild from previously populated,
+verified checkout caches. `setup` retains rejected profiles and activates a
+replacement after full verification. Concurrent callers share the setup lock.
+
+Run `setup` again after moving the checkout. The new path gets a separate
+cache because Python virtual environments refer to their original location.
+Requirements, installed source bytes and model files are verified again.
+
+## Index and search
+
+Use the `model` directory under the reported profile and bind the selected source with
+[`prepare_semantic_corpus.py`](../../tools/prepare_semantic_corpus.py). The
+source-verifying [`search_semantic_corpus.py`](../../tools/search_semantic_corpus.py)
+accepts `--supervised-daemon` for an already running private daemon. Keep the
+daemon under an owned, bounded controller and retain the native search receipt.
+The adapter refuses retrieval if the daemon is absent.
+
+Run the end-to-end search control from a Git checkout with the
 [locked development environment](../../docs/development.md#set-up-validation-from-a-fresh-clone).
-Keep the build, runtime, model, and corpus in dedicated directories under the
-checkout's `.venv`. Use an independent private daemon for retrieval.
+Choose a new, short corpus name for each run. The controller indexes a small
+set of setup sources, verifies their returned spans and stops its private daemon.
+
+```sh
+python3 tools/setup_cocoindex_linux.py check --offline > .venv/cocoindex-setup.json
+python3 artifacts/research/2026-12-01/linux-cocoindex-managed-setup/native-search.py.txt \
+  linux-check .venv/cocoindex-setup.json
+```
+
+[Windows setup guide](README.md)
+
+## Explicit wheel preparation
+
+For standalone wheel and dependency qualification, use CPython 3.13.18, the
+repository's pinned uv and the
+[locked development environment](../../docs/development.md#set-up-validation-from-a-fresh-clone).
+Keep the build, runtime and model in dedicated directories under `.venv`.
 
 Download the pinned source archive from [`source.json`](source.json) and the
 Linux CocoIndex core wheel from [`linux.json`](linux.json). Keep their original
@@ -46,11 +96,4 @@ uv pip check --python "$cocoindex_profile/runtime/bin/python"
 If all exact wheels are cached, add `--offline` to the runtime sync. Use a new
 profile after a failed preparation and retain its diagnostic output.
 
-Use the pinned [local model](model.json) and bind the index with
-[`prepare_semantic_corpus.py`](../../tools/prepare_semantic_corpus.py). The
-source-verifying [`search_semantic_corpus.py`](../../tools/search_semantic_corpus.py)
-accepts `--supervised-daemon` for an already running private daemon. That mode
-refuses retrieval when the daemon is absent. Keep the daemon under an owned,
-bounded controller and retain the native receipt. The qualification covers
-explicit profile preparation and supervised search on the reported Linux host.
-See the [Windows setup guide](README.md) for the automatic Windows frontend.
+Use the pinned [local model](model.json) for retrieval.

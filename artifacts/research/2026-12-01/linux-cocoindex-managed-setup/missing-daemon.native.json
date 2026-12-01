@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "errors": [
+    "Command '['/workspace/ai_skills_collection_benchmarked/.venv/agent-tools/cocoindex-linux-8e3ba0e092b38c0b/profile-dd7795b18b89/runtime/bin/python', '-P', '-B', '-c', \"import importlib.metadata,json,sys,msgspec\\nfrom cocoindex_code.client import search,project_status,daemon_status\\nrequest=json.load(sys.stdin)\\nresponse=search(**request)\\nprint(json.dumps({'response':msgspec.to_builtins(response),\\n                  'project_status':msgspec.to_builtins(project_status(request['project_root'])),\\n                  'daemon_status':msgspec.to_builtins(daemon_status()),\\n                  'versions':{name:importlib.metadata.version(name) for name in ('cocoindex','cocoindex-code')},\\n                  'python_version':sys.version.split()[0]}))\\n\"]' returned non-zero exit status 1."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Automatic Linux x86_64 CPU setup, cold concurrent installation from an exported source tree, bounded phase ownership, offline reuse and recovery, detached path binding and source-verified retrieval.",
+  "source_sha256": {
+    "docs/agent-tools.md": "c9785775eb7a7e3df40542433598d84e009e5464e74d7468d4a5bdfd29d54496",
+    "docs/development-handoff.md": "185b69f547f9d5c745c863f36b6a54a4071809036834133c6f4b9ebb0b96081c",
+    "tests/test_setup_cocoindex_linux.py": "cc6ca69bcac9a2b0096501e68454dc966f36bcb98d69ad58fe082189523d9032",
+    "toolchains/bootstrap/manifest.json": "a56d0c9b56caac4e621af983f443786a891d4d64c27449761f073143a462aaa5",
+    "toolchains/cocoindex-code/CATALOG_BUILD_NOTICE.txt": "b42d14d16771724123ad2009f9044d4764f77513b266dbd4b22041e1558673be",
+    "toolchains/cocoindex-code/LICENSE": "5e8c0ba20456f84943cba547175e212962117b43ad1b20c877aa983429eb256c",
+    "toolchains/cocoindex-code/linux.json": "185569bc3bfec8aa15d2bf33e49021fe53738ac3455546b7221a7064b74892bb",
+    "toolchains/cocoindex-code/linux.md": "5cc0abf5d4660047fb83bf85d46bc893bf354d95e1f0d520210b32ec2177b245",
+    "toolchains/cocoindex-code/model.json": "89cff376a957b213f1d6ceb70d4d3780f885ba3a98f4bb78a0d1f1232c298f2f",
+    "toolchains/cocoindex-code/requirements-bootstrap.txt": "40b9b3f1c8bb32d056afa33effd956ae035798c04a14d5939da7dd86cad3feac",
+    "toolchains/cocoindex-code/requirements-build.txt": "759ec80cf4365dc1b24de8472e62ae0e2b09f21501224ca0c76ba6aaa9933ad6",
+    "toolchains/cocoindex-code/requirements.txt": "d2037e6467d1c50cd2b788f6b5142f34cbb255a636291f5d9ddd34a8972d67a8",
+    "toolchains/cocoindex-code/source.json": "72d1dc1a2f8e7a19ae7f83d7b5ed3125cdf10952d4e90b72fb1903eaa9610616",
+    "tools/_agent_tool_runtime.py": "6358b29b2eb880790294c0ae3ba69a36097213dfa751ee511afec74d60027f8f",
+    "tools/_catalog_publication.py": "e6cdd657a3e77c2246db90ec9ee7368feb787210631ce1a433e978c33209aaac",
+    "tools/_linux_provider_process.py": "f9517c8103737a5f597bceb5b9855cdb9406be2623dac5fecf93bd5397a0451d",
+    "tools/_provider_launch.py": "235bff432d6fce85af95a8806d8baecb963ae1cbfc556f084a1a5a596d1ec57d",
+    "tools/cocoindex_runtime.py": "3c370bc0ea8dd6c6abc9fa498a1378c2e55e66e8ee4929ec89cfb0204d611ea0",
+    "tools/prepare_cocoindex_source.py": "3cac6043b277eeb8e39d7872cda58d29688dd7baf51a26e7845d889ee445aeb3",
+    "tools/prepare_crawl4ai_source.py": "5a2f821b20f1424fa6fb8582bab6791eec1c2d0f4a159d8b9509d800689f5dcd",
+    "tools/prepare_semantic_corpus.py": "04816795be92ecd6fa80091897ee9457861cb80a80272e2077d37f3a7b4159a6",
+    "tools/search_semantic_corpus.py": "2b55121e6de346e81c2bec61dce41f5cc3900f24c2f06807c043c2a8d7e7fb54",
+    "tools/setup_cocoindex_linux.py": "b95149eb789f7fe2a97cea5d345e85f9b9178f8981b81db266fc8d347cfcf1ad",
+    "tools/verify_cocoindex_linux.py": "ad4b409940ad5d62b6fe7521e10a425de0f1a4ab090fecb6b2585efb0ba3a6ec",
+    "tools/verify_cocoindex_wheel.py": "e87919cdee0b0405f9edb546b3490e819b63362f3ae6b2e3604202d377e9aa32"
+  },
+  "artifacts": {
+    "cold.py.txt": "66f1c522e9639874362e4677a5b01a61ea3259efa762196f14bdeabce1febd4e",
+    "missing-daemon.native.json": "5ae780e2b4008f039c9c43befab4d79d425fcae464aa654330c700c6dbf7fe6f",
+    "native-search.py.txt": "dcd7c3b58edbde85113dee8757d8a62eb42d0a8d5f5ca8407544110125942e2a",
+    "observations.json": "a79673e1b08a1f5b01b7e9fb641e8a7c64212c8e07c0078400afdd5a085cde39",
+    "offline.py.txt": "3dc55218763ffa86850d4f93b329535e51a4656d4e1e51ff2063df47018d6364",
+    "search.native.json": "737d338a5b5dfd5272fc53e671d40214d55504d131f869707dc4da9921e05d8b"
+  },
+  "limitations": [
+    "Native controls used the stated Linux glibc release and a trusted preinstalled uv. Other Linux distributions and architecture variants have separate qualification requirements.",
+    "The source export qualified provider setup. Installations from the detached skill ZIP and automatic Linux daemon startup have separate acceptance criteria.",
+    "Setup phases supervise trusted pinned workers in a private process group with a per-process memory bound. Search used the separate foreground native controller."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-30",
+  "scope": "Frozen Prometheus source and original publisher build and scoring controls with a staged Go SDK in the pinned Linux image.",
+  "source_sha256": {
+    "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+    "artifacts/research/2026-11-13/swe-toolchain-capsule/selected-environment-metadata.json": "9ab22feb0e7151ad3f2b77280bb82a499a954771d8bfadcaa4620493a0d99fbd"
+  },
+  "artifacts": {
+    "build-inputs.py.txt": "f5b50acaca9075efea0cf6e032a7ecea201c9c1ee3eb2998e2c804271def6d19",
+    "control.sh.txt": "0001e005a8fdb234bc4da3a16e3ce5e9988708196163e9bcf353dfb39a8a6209",
+    "observations.json": "f608b64b01eaba09c541502b7a76f7a346c43dd40e9884b6982d3344f75b734f",
+    "run-control.py.txt": "ead3f1c979531d0c1c4ce4f65d9accd8f1684aea09a06cf6b287ef78c1078cd3"
+  },
+  "limitations": [
+    "The unmodified publisher image fails the Go 1.25.0 floor. The supplemental control supplies Go 1.27.4 and a bounded writable dependency and build cache.",
+    "The original task grader ran all 19 cases on the unchanged starting tree. Two passed and 17 failed. The earlier tmpfs failures remain in the observations.",
+    "Positive submissions, runner and collector admission, and comparative model acceptance require separate qualification."
+  ]
+}

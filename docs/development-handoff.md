@@ -26,9 +26,10 @@ python tools/manage_improvement_ledger.py --check --json
 ```
 
 On Linux, use the portable Python and documentation checks in the development
-guide. Use the [Linux CPU CocoIndex procedure](../toolchains/cocoindex-code/linux.md)
-for an explicit Linux provider profile. Qualify the Windows x64 bootstrap,
-bundled Windows providers, and native
+guide. The Linux CPU provider has automatic setup, offline checks and profile
+recovery. [Linux CocoIndex guide](../toolchains/cocoindex-code/linux.md)
+
+Qualify the Windows x64 bootstrap, bundled Windows providers, and native
 Windows benchmark subjects on a Windows executor. Apply the
 [mandatory tool policy](agent-tools.md) in every environment. Before broad code
 navigation, verify that the reviewed CocoIndex provider binds to the current
@@ -47,6 +48,9 @@ tasks as the repository rules allow.
   a source-bound search in a separate Git project. Use the
   [package instructions](installation.md#export-a-portable-installation) to extend
   qualification to more skills and supported clients.
+- The frozen Prometheus source builds offline with the staged Go SDK. The
+  original publisher verifier ran all 19 cases on the starting tree, with two
+  passes and 17 failures. [Prometheus component evidence](../artifacts/research/2026-11-30/prometheus-publisher-components/review.json)
 - The comparison target is **GPT-6.2 Sol at `max`** across default, Karpathy, and
   collection conditions. A clean signed-in subject and a completed, independently
   scored calibration are the next benchmark gates. Follow the

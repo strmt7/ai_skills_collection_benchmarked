@@ -642,7 +642,6 @@
         "data/skill_risk_audit.json",
         "data/skills_catalog.json",
         "data/static_benchmark_results.json",
-        "docs/agent-tools.md",
         "docs/catalog/by-category/omero-django-docker-lab-infrastructure.md",
         "docs/catalog/skills/by-category/omero-django-docker-lab-infrastructure/selected-omero-reference/ai-regression-testing-third-party-ecc-v1-10-0-ai-regression-testing.md",
         "docs/catalog/skills/by-category/omero-django-docker-lab-infrastructure/selected-omero-reference/documentation-lookup-third-party-ecc-v1-10-0-documentation-lookup.md",
@@ -702,13 +701,26 @@
         "sha256": "0ed7ac109dd429acd12065fb4a907a33955acc58f4231c29ddd609cf92fbc209"
       },
       "sources": [
-        "docs/development-handoff.md",
         "tests/test_cocoindex_linux.py",
         "tests/test_semantic_search.py",
         "toolchains/cocoindex-code/linux.json",
-        "toolchains/cocoindex-code/linux.md",
         "tools/search_semantic_corpus.py",
         "tools/verify_cocoindex_linux.py"
+      ]
+    },
+    {
+      "id": "linux-cocoindex-managed-setup",
+      "review": {
+        "path": "artifacts/research/2026-12-01/linux-cocoindex-managed-setup/review.json",
+        "sha256": "df54a94c560ea17f031f70353b12129d7ce04e8a571a504b8f26f2f817603231"
+      },
+      "sources": [
+        "docs/agent-tools.md",
+        "docs/development-handoff.md",
+        "tests/test_setup_cocoindex_linux.py",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/_linux_provider_process.py",
+        "tools/setup_cocoindex_linux.py"
       ]
     }
   ],
@@ -1385,6 +1397,7 @@
         "sha256": "99e0528e69f4f86f1ce0e2a365d88de8d276c6b60c5d8c1699c4a2b20921bd8d"
       },
       "superseded_sources": [
+        "docs/agent-tools.md",
         "docs/installation.md",
         "tests/test_catalog_data.py",
         "tools/build_catalog.py",
@@ -1409,6 +1422,16 @@
       },
       "superseded_sources": [
         "tests/test_semantic_search.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-30/cocoindex-linux-admission/review.json",
+        "sha256": "0ed7ac109dd429acd12065fb4a907a33955acc58f4231c29ddd609cf92fbc209"
+      },
+      "superseded_sources": [
+        "docs/development-handoff.md",
+        "toolchains/cocoindex-code/linux.md"
       ]
     }
   ],

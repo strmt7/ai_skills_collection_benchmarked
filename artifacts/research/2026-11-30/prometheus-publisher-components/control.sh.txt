@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+test "$(id -u)" -ne 0
+cd /workspace
+tar -xf -
+sha256sum --strict --check --quiet inputs.sha256
+mkdir prometheus toolchain go-proxy
+tar -xf project.tar -C prometheus
+rm project.tar
+tar -xf go-proxy.tar -C go-proxy
+rm go-proxy.tar
+tar -xzf go-sdk.tar.gz -C toolchain
+rm go-sdk.tar.gz
+export PATH=/workspace/toolchain/go/bin:$PATH
+export GOENV=off GOWORK=off GOTOOLCHAIN=local GOPROXY=file:///workspace/go-proxy
+export GOSUMDB=off GOPRIVATE='' GONOPROXY=none GOVCS='*:off' GOMAXPROCS=3
+export GOCACHE=/build-cache GOMODCACHE=/tmp/go-modules GOMEMLIMIT=1200MiB
+test "$(go version)" = 'go version go1.27.4 linux/amd64'
+cd /workspace/prometheus
+sha256sum go.mod go.sum
+printf 'Publisher build stage under the staged Go SDK\n'
+timeout -k 10s 600s go build ./...
+go mod verify
+sha256sum go.mod go.sum
+set +e
+timeout -k 8s 300s python -m pytest /workspace/tests/test_prometheus_configuration.py -v --tb=short --junitxml=/tmp/publisher.xml
+grader_exit=$?
+set -e
+printf 'Publisher pytest status %s\n' "$grader_exit"
+test ! -f /tmp/publisher.xml || cat /tmp/publisher.xml
+exit "$grader_exit"

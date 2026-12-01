@@ -1,0 +1,122 @@
+{
+  "response": {
+    "type": "search",
+    "success": true,
+    "results": [
+      {
+        "file_path": "toolchains/cocoindex-code/linux.md",
+        "language": "markdown",
+        "content": "# Set up the Linux CPU CocoIndex provider\n\n## Automatic setup and recovery\n\nUse Linux x86_64 with glibc 2.28 or later, a trusted Python 3.11\u20133.14 launcher,\nand the version of uv pinned in the\n[bootstrap manifest](../bootstrap/manifest.json). Run these commands from the\ncollection root.\n\n```sh\npython3 tools/setup_cocoindex_linux.py setup\npython3 tools/setup_cocoindex_linux.py check --offline\n```\n\n`setup` provisions CPython 3.13.18 in the checkout, builds the admitted wheel,\ninstalls the full hash-locked CPU dependency graph, and verifies the local model.\nUse `--uv` to select the trusted uv executable explicitly. The initial setup\nfetches pinned public artifacts and needs a few GiB of free space.",
+        "start_line": 1,
+        "end_line": 18,
+        "score": 0.7412870112424272
+      },
+      {
+        "file_path": "tools/verify_cocoindex_linux.py",
+        "language": "python",
+        "content": "\"\"\"Prepare and verify the pinned Linux CPU variant of the CocoIndex provider.\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport io\nimport json\nimport platform\nimport struct\nimport sys\nimport zipfile\nfrom pathlib import Path\nfrom typing import Any\n\nimport verify_cocoindex_wheel as wheel\nfrom prepare_cocoindex_source import INPUTS, ROOT\nfrom prepare_crawl4ai_source import digest, files\nfrom prepare_semantic_corpus import checked_output",
+        "start_line": 1,
+        "end_line": 18,
+        "score": 0.7318197404702982
+      },
+      {
+        "file_path": "toolchains/cocoindex-code/linux.md",
+        "language": "markdown",
+        "content": "  --wheel \"$cocoindex_wheel\" --core-wheel \"$core_wheel\" --stage \"$cocoindex_profile/admission\"\n```\n\nIf all exact wheels are cached, add `--offline` to the runtime sync. Use a new\nprofile after a failed preparation and retain its diagnostic output.\n\nUse the pinned [local model](model.json) for retrieval.",
+        "start_line": 93,
+        "end_line": 99,
+        "score": 0.6930622281605565
+      },
+      {
+        "file_path": "toolchains/cocoindex-code/linux.md",
+        "language": "markdown",
+        "content": "```sh\ncocoindex_profile=.venv/cocoindex-linux\npython tools/prepare_cocoindex_source.py --archive \"$source_archive\" \\\n  --stage \"$cocoindex_profile/source\" --json\npython3.13 -m venv --copies --without-pip \"$cocoindex_profile/build\"\nuv pip sync --python \"$cocoindex_profile/build/bin/python\" \\\n  --require-hashes --only-binary=:all: toolchains/cocoindex-code/requirements-build.txt\ncocoindex_epoch=$(python -c 'import json; print(json.load(open(\"toolchains/cocoindex-code/source.json\"))[\"source_date_epoch\"])')\nSOURCE_DATE_EPOCH=\"$cocoindex_epoch\" \"$cocoindex_profile/build/bin/python\" \\\n  -I -m build --wheel --no-isolation --outdir \"$cocoindex_profile/wheel\" \"$cocoindex_profile/source\"\n```\n\nThe verifier normalizes the ZIP creator-platform field and requires the exact\nshared wheel digest. The Linux install lock keeps the shared dependency pins\nand selects the CPU-only PyTorch wheel from the pinned Linux manifest.",
+        "start_line": 66,
+        "end_line": 80,
+        "score": 0.6928172358813196
+      },
+      {
+        "file_path": "toolchains/cocoindex-code/linux.md",
+        "language": "markdown",
+        "content": "```sh\ncocoindex_wheel=\"$cocoindex_profile/wheel/cocoindex_code-0.2.44+catalog.local1-py3-none-any.whl\"\npython tools/verify_cocoindex_linux.py --wheel \"$cocoindex_wheel\" \\\n  --core-wheel \"$core_wheel\" --stage \"$cocoindex_profile/admission\"\npython3.13 -m venv --copies --without-pip \"$cocoindex_profile/runtime\"\nuv pip sync --python \"$cocoindex_profile/runtime/bin/python\" \\\n  --require-hashes --only-binary=:all: --find-links \"$cocoindex_profile/admission\" \\\n  --find-links \"$(dirname \"$core_wheel\")\" \\\n  \"$cocoindex_profile/admission/requirements.txt\" toolchains/cocoindex-code/requirements-bootstrap.txt\nuv pip check --python \"$cocoindex_profile/runtime/bin/python\"\n\"$cocoindex_profile/runtime/bin/python\" -B tools/verify_cocoindex_linux.py --installed \\\n  --wheel \"$cocoindex_wheel\" --core-wheel \"$core_wheel\" --stage \"$cocoindex_profile/admission\"",
+        "start_line": 82,
+        "end_line": 93,
+        "score": 0.6692093457659762
+      }
+    ],
+    "total_returned": 5,
+    "offset": 0,
+    "message": null
+  },
+  "project_status": {
+    "type": "project_status",
+    "indexing": false,
+    "total_chunks": 62,
+    "total_files": 5,
+    "languages": {
+      "python": 54,
+      "markdown": 8
+    },
+    "progress": null,
+    "index_exists": true
+  },
+  "daemon_status": {
+    "type": "daemon_status",
+    "version": "0.2.44+catalog.local1",
+    "uptime_seconds": 17.124387555999874,
+    "projects": [
+      {
+        "project_root": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1-final/tree",
+        "indexing": false
+      }
+    ],
+    "idle_seconds": 0.00028213399991727783,
+    "idle_timeout_minutes": 1
+  },
+  "versions": {
+    "cocoindex": "1.0.26",
+    "cocoindex-code": "0.2.44+catalog.local1"
+  },
+  "python_version": "3.13.18",
+  "ok": true,
+  "source_root": "/workspace/ai_skills_collection_benchmarked",
+  "provider_root": "/workspace/ai_skills_collection_benchmarked",
+  "source_checks": [
+    {
+      "path": "toolchains/cocoindex-code/linux.md",
+      "sha256": "5cc0abf5d4660047fb83bf85d46bc893bf354d95e1f0d520210b32ec2177b245",
+      "source_span_verified": true
+    },
+    {
+      "path": "tools/verify_cocoindex_linux.py",
+      "sha256": "ad4b409940ad5d62b6fe7521e10a425de0f1a4ab090fecb6b2585efb0ba3a6ec",
+      "source_span_verified": true
+    },
+    {
+      "path": "toolchains/cocoindex-code/linux.md",
+      "sha256": "5cc0abf5d4660047fb83bf85d46bc893bf354d95e1f0d520210b32ec2177b245",
+      "source_span_verified": true
+    },
+    {
+      "path": "toolchains/cocoindex-code/linux.md",
+      "sha256": "5cc0abf5d4660047fb83bf85d46bc893bf354d95e1f0d520210b32ec2177b245",
+      "source_span_verified": true
+    },
+    {
+      "path": "toolchains/cocoindex-code/linux.md",
+      "sha256": "5cc0abf5d4660047fb83bf85d46bc893bf354d95e1f0d520210b32ec2177b245",
+      "source_span_verified": true
+    }
+  ],
+  "manifest_sha256": "b578158c039d8d2809542ff4a03d49e4240218a3e1b9950bef9b392378bdfc21",
+  "query": {
+    "project_root": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1-final/tree",
+    "query": "How does the Linux CocoIndex setup verify pinned inputs and recover a damaged profile?",
+    "paths": null,
+    "limit": 5,
+    "offset": 0
+  },
+  "stderr": "",
+  "retrieval_quality_established": false,
+  "agent_efficacy_scored": false
+}

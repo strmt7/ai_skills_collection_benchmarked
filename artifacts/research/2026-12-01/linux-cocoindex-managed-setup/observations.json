@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "base_commit": "b612d51b8fd608a6022de155c11a62eaa67840ad",
+  "linux": {
+    "architecture": "x86_64",
+    "libc": "glibc 2.41",
+    "launcher_python": "3.12.14",
+    "uv": "0.13.9",
+    "cpython": "3.13.18",
+    "torch": "2.15.0+cpu"
+  },
+  "input_identity": "7db466491b2d3a99b472b96683b1284dff8cd1b5f3a7baa2f5906f05b9042323",
+  "verified_runtime": {
+    "provider_version": "0.2.44+catalog.local1",
+    "wheel_sha256": "1862155df5d576043ea589747e752cf05cbd6962ac9db8e66c6004cae35e5752",
+    "core_wheel_sha256": "551d06cd47493c6e14b780cdc2e523d1d51e5e7089a6a68f4f18d543633d34af",
+    "runtime_lock_sha256": "6da4099265d324b9bd12ed67e900cae8027175c4ee88505a433915cdfb4a6af6",
+    "runtime_distributions": 74,
+    "installed_source_files_checked": 126,
+    "model_files_admitted": 11,
+    "model_revision": "d8c86521100d3556476a063fc2342036d45c106f"
+  },
+  "cold_detached_source_export": {
+    "path_contains_spaces_and_unicode": true,
+    "source_export_paths": [
+      "tools",
+      "toolchains/cocoindex-code",
+      "toolchains/bootstrap/manifest.json"
+    ],
+    "new_launcher_and_supervisor_bytes_verified_against_repo": true,
+    "checkout_git_metadata_present": false,
+    "concurrent_exit_codes": [
+      0,
+      0
+    ],
+    "unique_admitted_profiles": 1,
+    "installers": 1,
+    "elapsed_seconds": 45.129
+  },
+  "offline_controls": {
+    "offline_check": {
+      "exit_code": 0,
+      "elapsed_seconds": 1.495
+    },
+    "model_damage": {
+      "exit_code": 1,
+      "elapsed_seconds": 1.114
+    },
+    "failed_recovery": {
+      "exit_code": 1,
+      "elapsed_seconds": 1.168
+    },
+    "offline_recovery": {
+      "exit_code": 0,
+      "elapsed_seconds": 6.137
+    },
+    "recovered_check": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.974
+    },
+    "moved_cache_refused": {
+      "exit_code": 1,
+      "elapsed_seconds": 0.165
+    }
+  },
+  "preservation_checks": {
+    "failed_retry_left_active_pointer_and_old_model_intact": true,
+    "successful_recovery_exposed_new_profile_and_retained_old_model_and_pointer_evidence": true,
+    "moved_checkout_refused_prior_absolute_venv_binding_and_preserved_original_pointer": true
+  },
+  "process_controls": {
+    "nonzero_status_preserved": true,
+    "output_limit_tested": true,
+    "timeout_tested": true,
+    "sigkill_of_controller_stopped_leader_child_and_grandchild": true,
+    "streamed_log_preserved_after_controller_death": true
+  },
+  "native_search": {
+    "versions": {
+      "cocoindex": "1.0.26",
+      "cocoindex-code": "0.2.44+catalog.local1"
+    },
+    "checks": [
+      {
+        "path": "toolchains/cocoindex-code/linux.md",
+        "sha256": "5cc0abf5d4660047fb83bf85d46bc893bf354d95e1f0d520210b32ec2177b245",
+        "source_span_verified": true
+      },
+      {
+        "path": "tools/verify_cocoindex_linux.py",
+        "sha256": "ad4b409940ad5d62b6fe7521e10a425de0f1a4ab090fecb6b2585efb0ba3a6ec",
+        "source_span_verified": true
+      },
+      {
+        "path": "toolchains/cocoindex-code/linux.md",
+        "sha256": "5cc0abf5d4660047fb83bf85d46bc893bf354d95e1f0d520210b32ec2177b245",
+        "source_span_verified": true
+      },
+      {
+        "path": "toolchains/cocoindex-code/linux.md",
+        "sha256": "5cc0abf5d4660047fb83bf85d46bc893bf354d95e1f0d520210b32ec2177b245",
+        "source_span_verified": true
+      },
+      {
+        "path": "toolchains/cocoindex-code/linux.md",
+        "sha256": "5cc0abf5d4660047fb83bf85d46bc893bf354d95e1f0d520210b32ec2177b245",
+        "source_span_verified": true
+      }
+    ],
+    "daemon_exit": 0,
+    "missing_daemon_refused_without_autostart": true,
+    "missing_daemon_seconds": 30.73
+  },
+  "native_phase_receipts_retained_locally": 36,
+  "native_cli_receipt_sha256": {
+    "cold-a.json": "b35886c0fb8b882f21a730df089d4d90bf866bb60d59399fd275b8c605bbc337",
+    "cold-b.json": "670d7a427011f81a38d44db25bf958b1fff2a72dded4320a31d145c643b43efc",
+    "cold-summary.json": "f3b174b215d2f7dc06a76067bee47cff3022c4c936bab965ef0f396ce625684e",
+    "current-setup.json": "891a48be81c06678af4927e992b65613660077a4bcb3ccdb66954e0f725cf3f4",
+    "damaged-model.json": "64abd1bdda9e521f1ddacbf8aeb35ca06a65dbc131e49b82b0d70af4105da4f1",
+    "failed-recovery.json": "df36763733532d6eb77a1419e2e2da453db8aafb53fc486db0d846d89f74f6a7",
+    "moved-check.json": "9ae2a2e918df346be1f1bb7475c6652103979e2543d9876ce2edd4e7d166982b",
+    "offline-recovery.json": "6a16983002eb812b83f833e7efc6422a7144ab64af177e983deb8541b4106dcc",
+    "offline-reuse.json": "33ad5da31728fbc7bfcd11ac10f555f7f14282a89a62afa701006b8a22334e03",
+    "offline-summary.json": "7f494c6d05e52ba4dd927c3855ef957146a557f51ebabf8d0a353cce5c6c3568",
+    "recovered-check.json": "fe9492f10dd2af665c107be565a097d0deb75794169714fd580afe09fdfc90bb",
+    "search-summary.json": "c0c30387828f1b1e5381300a8740fa1a4a678482f06dfb590dc25dbf899ff22d"
+  },
+  "external_inference_invocations": 0
+}

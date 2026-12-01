@@ -1,0 +1,67 @@
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+checkout, output = (Path(arg).resolve(strict=True) for arg in sys.argv[1:])
+entry = Path('tools/setup_cocoindex_linux.py')
+sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+
+def call(root, label, command, status):
+    start = time.monotonic()
+    r = subprocess.run([sys.executable, str(root / entry), command, '--offline'], cwd=root, capture_output=True, timeout=360)
+    (output / (label + '.json')).write_bytes(r.stdout)
+    (output / (label + '.stderr')).write_bytes(r.stderr)
+    result = json.loads(r.stdout)
+    assert r.returncode == status and result['ok'] is (status == 0), (r.returncode, result)
+    return {'status': r.returncode, 'seconds': round(time.monotonic() - start, 3), 'result': result}
+
+cold = json.loads((output / 'cold-summary.json').read_bytes())
+home = Path(cold['results'][0]['home'])
+base = home.parent
+pointer = base / 'active.json'
+original_pointer = sha(pointer)
+observed = {'offline_check': call(checkout, 'offline-reuse', 'check', 0)}
+assert observed['offline_check']['result']['home'] == str(home)
+model_part = home / 'model/config.json'
+original_model = sha(model_part)
+with model_part.open('ab') as stream:
+    stream.write(b'\n')
+changed_model = sha(model_part)
+assert original_model != changed_model
+observed['model_damage'] = call(checkout, 'damaged-model', 'check', 1)
+assert 'verify-runtime failed' in observed['model_damage']['result']['errors'][0]
+assert sha(pointer) == original_pointer
+
+source = next(base.glob('inputs/*/cocoindex_code-*.tar.gz'))
+preserved = source.with_suffix('.temporarily-unavailable')
+source.rename(preserved)
+try:
+    observed['failed_recovery'] = call(checkout, 'failed-recovery', 'setup', 1)
+    assert 'Pinned artifact is missing' in observed['failed_recovery']['result']['errors'][0]
+    assert sha(pointer) == original_pointer and sha(model_part) == changed_model
+finally:
+    preserved.rename(source)
+
+observed['offline_recovery'] = call(checkout, 'offline-recovery', 'setup', 0)
+new = observed['offline_recovery']['result']
+assert new['newly_installed'] and new['recovered_previous_profile']
+assert new['home'] != str(home) and sha(Path(new['home']) / 'model/config.json') == original_model
+assert sha(model_part) == changed_model and sha(pointer) != original_pointer
+assert sha(Path(new['diagnostics']) / 'rejected-pointer.json.txt') == original_pointer
+observed['recovered_check'] = call(checkout, 'recovered-check', 'check', 0)
+assert observed['recovered_check']['result']['home'] == new['home']
+
+previous = sha(pointer)
+moved = checkout.with_name(checkout.name + ' déplacé')
+checkout.rename(moved)
+try:
+    observed['moved_cache_refused'] = call(moved, 'moved-check', 'check', 1)
+    assert 'No active Linux provider profile' in observed['moved_cache_refused']['result']['errors'][0]
+    old_pointer = moved / pointer.relative_to(checkout)
+    assert sha(old_pointer) == previous
+finally:
+    moved.rename(checkout)
+print(json.dumps(observed, indent=2))

@@ -1,0 +1,80 @@
+{
+  "source_commit": "df61021436e3aa53917a76ae8a4599d2c7fe6097",
+  "source_tree": "f69e16e28bfbbcf86331c9b8ab92cade8cd86c22",
+  "go_mod_sha256": "645ca55b5fe9ebe019083dcc5bbe5f89208e4848712941687f0160d057591eca",
+  "go_sum_sha256": "b839f0139e6c83e1e4ad8b93f6508c58c2e48b9a3842f5af7986fa6fe69b24d9",
+  "publisher_image_digest": "sha256:08a709af3502f43282367befe0ae3ba641efe7300cf9d2295c01eb12564c6180",
+  "publisher_toolchain": "go1.22.5 linux/amd64",
+  "minimum_source_go": "1.25.0",
+  "publisher_version_control_exit": 1,
+  "publisher_version_control_sha256": "dc3e33056cb6573937f0aa2b06ced7c10c7cf6f8c336d2ff3697809c4f9d96d3",
+  "host_go": "go1.27.4 linux/amd64",
+  "host_module_records": 250,
+  "host_module_verify_passed": true,
+  "host_offline_build": {
+    "argv": [
+      "go",
+      "build",
+      "./..."
+    ],
+    "go_flags": "-mod=readonly -p=2",
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "original_grader_admitted": false,
+  "staged_sdk_control": {
+    "publisher_verifier_blob": "b6ecec483548a178d4efe6b3a07dd53479ac95b1",
+    "verifier_sha256": "05708b4e42ba188e02b53f7c43fe43002d124961e4c7a94ab15390206d700e33",
+    "input_sha256": "eab9f27f2e4960d70f7b2c469055daab12767e01a07c1ca60754ab4a22f96205",
+    "go_version": "go1.27.4 linux/amd64",
+    "build_exit_code": 0,
+    "module_verification_passed": true,
+    "network": "none",
+    "pytest": {
+      "tests": 19,
+      "failures": 17,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "native_log_sha256": "60dff44c8855bc7763f77c0197e31efde966df37fc6db30e45bcca80d682c30e",
+    "owned_containers_after_cleanup": 0,
+    "temporary_cache_removed": true,
+    "initial_tmpfs_exhaustion_logs": [
+      "61eb665dcda54768f8b5a30c20879b5d085433673c690b46351b36ef5a8534b6",
+      "b209563ee3bff1cc6ae46fa1b9af71c11adb5d07879b96fb38e633cf2904dc8a"
+    ],
+    "model_invocations": 0,
+    "publisher_image": "docker.io/zhangyiiiiii/swe-skills-bench-golang@sha256:08a709af3502f43282367befe0ae3ba641efe7300cf9d2295c01eb12564c6180",
+    "sdk_url": "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz",
+    "input_members": {
+      "go-proxy.tar": {
+        "bytes": 190085120,
+        "sha256": "bddd7e93af4fa0d6056b3bd249b66f611df47de371243df662df665530cd96fd"
+      },
+      "go-sdk.tar.gz": {
+        "bytes": 70680823,
+        "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
+      },
+      "project.tar": {
+        "bytes": 29327360,
+        "sha256": "188fe523a8cd28ba84dcd5dd1014f7bf35e8092b6583a2932a7e5bfe7658bd74"
+      },
+      "tests/test_prometheus_configuration.py": {
+        "bytes": 10638,
+        "sha256": "05708b4e42ba188e02b53f7c43fe43002d124961e4c7a94ab15390206d700e33"
+      }
+    },
+    "offline_proxy_records": 982,
+    "publisher_result_exit": 1,
+    "native_pytest_xml_sha256": "61f65d87e3447db3cece1a805ec3ad969230cb5c6335e1de34a7e0d7489d761a",
+    "go_mod_and_sum_identical_before_and_after_build": true,
+    "temporary_build_cache": "Owned disk-backed volume mounted as /build-cache; removed after scoring."
+  },
+  "schema_version": 1,
+  "observed_on": "2026-11-30",
+  "case": "swe-skills-bench/batch10/prometheus-configuration",
+  "publisher_source_commit": "4d3450d9216a590a8726fcb3604b5143daca776b",
+  "publisher_original_toolchain_failure": "go: go.mod requires go >= 1.25.0 (running go 1.22.5; GOTOOLCHAIN=local)",
+  "maintained_runner_and_collector_admitted": false
+}

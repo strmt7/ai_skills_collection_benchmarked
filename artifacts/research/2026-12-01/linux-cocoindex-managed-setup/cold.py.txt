@@ -1,0 +1,31 @@
+import json
+import subprocess
+import sys
+import time
+from contextlib import ExitStack
+from pathlib import Path
+
+checkout, output = (Path(arg).resolve(strict=True) for arg in sys.argv[1:])
+launcher = checkout / 'tools/setup_cocoindex_linux.py'
+processes = []
+start = time.monotonic()
+with ExitStack() as stack:
+    try:
+        for suffix in ('a', 'b'):
+            report = stack.enter_context((output / f'cold-{suffix}.json').open('xb'))
+            processes.append(subprocess.Popen([sys.executable, str(launcher), 'setup'], cwd=checkout, stdout=report))
+        statuses = [proc.wait(timeout=max(1, start + 1200 - time.monotonic())) for proc in processes]
+    finally:
+        for proc in processes:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=5)
+results = [json.loads((output / f'cold-{suffix}.json').read_bytes()) for suffix in ('a', 'b')]
+print(json.dumps({'statuses': statuses, 'results': results, 'seconds': round(time.monotonic() - start, 3)}, indent=2))
+assert statuses == [0, 0] and all(result['ok'] for result in results)
+assert len({result['home'] for result in results}) == 1
+assert sorted(result['newly_installed'] for result in results) == [False, True]
