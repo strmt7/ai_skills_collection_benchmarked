@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Qualify the stable setup-uv archive checksum update and all 31 pinned application sites.",
+  "source_sha256": {
+    ".github/workflows/anndata-general-io.yml": "c1d791e6d3964007db7c06e96fb4f7cc714f36205163688a1533a5b54dfce391",
+    ".github/workflows/anndata-io-controls.yml": "720dacffc6417c9ccf4198308a8c6e5294edb85377bf29f1bc3f1ff2146874fd",
+    ".github/workflows/census-ml-streaming.yml": "a32d5113e726bd11e737eef300f8ccf97184fa6ac820ec0974f7a6ce640d6826",
+    ".github/workflows/census-summary-mean-controls.yml": "25507ee937c4bd3746294a4601d54c53159140dfa1710c6af51ffba3db698b6f",
+    ".github/workflows/cocoindex-provider.yml": "63f275920ec1c5d2268a44a644faf98be098b203bb0ebc96fb9c4e407bbe6a11",
+    ".github/workflows/crawl4ai-provider.yml": "4efae18b45b2114b83499fd3cc2d633d89dd4dcc88dbfedd9239aa3d50d87c4f",
+    ".github/workflows/dataframe-controls.yml": "725de3325302b9769200884368c9c5f8fc1e5b00206478288bea01d7199ab7a6",
+    ".github/workflows/design-search.yml": "85d5ff72262eb449cca7ffa48bf770870eda872f65af3a5c79d37d799c746fdc",
+    ".github/workflows/docs-js-inventory.yml": "9001ba21c928e6f707621cde729dd29ca322abbaf4495e17b9d6baa0a26293d3",
+    ".github/workflows/docs-python-inventory.yml": "6f28e7bb829b23b1c0a5aa74e46dee496102191eeacb6eec1026c0a661e90de0",
+    ".github/workflows/flowio-controls.yml": "10e71d8dc347406c4d4f5ad0fa7dc33236c7da1e785f2266c75d07ba0b2ea5b7",
+    ".github/workflows/makefile-c.yml": "04b098e010178c4e470ccdb7f45b3da23d885bf2acb9eb34eee44b5731387bed",
+    ".github/workflows/mcp-python-sdk.yml": "d658974e5f3ac1598e7ad965e00bc21a9cd8eac14d19fec4e66c3de1751127bf",
+    ".github/workflows/mypy.yml": "9657ab64a14db621bb63f56c756eb0ff7745c037b482c2f58a71ee35db880922",
+    ".github/workflows/npm-cache-install.yml": "46e2bf2edc40f3e6c9354d6f7c484a46b10c56680ab80bd2d0322f1c81984dc1",
+    ".github/workflows/offline-validation.yml": "0445bda03db4f16afcb30b77faad328f028222facbf9e58d34720c45de7c9bac",
+    ".github/workflows/pnpm-cache-install.yml": "d07231ede6395d44606ac0c59e18b4ac7137c9322b43d61258e54c3805604044",
+    ".github/workflows/pytest-pdb-task.yml": "850423e8c2117430a23da19beb99d9b7d09eb4950f6862f50a39c22afbee19dd",
+    ".github/workflows/ruff.yml": "1f31b8dbd187aae13ee88f1e9f0f39d94b8ebe48c8445c87b62718630430665a",
+    ".github/workflows/scanpy-clustering-controls.yml": "9cd0314979f499c52ef46b2a3ab41ae33cf2902bed2ff4422e4ec93bf8f8fc62",
+    ".github/workflows/scvi-input-controls.yml": "d9fbced193e7a81961ae80e862e4f6b740202faddd0b1f245ae35073b85b14a7",
+    ".github/workflows/simpo-postrun.yml": "8182769749eef53a5f2ded6c5e0f21b7c0af7f0e218e121159028bf7d12a4c49",
+    ".github/workflows/simpo-verifier-task.yml": "3206fad8e13cfa08b388d1e42b38352d7239c83bf88fe67a721c7eb50f946069",
+    ".github/workflows/soma-anndata-ingestion.yml": "cb06272887c20b6eeb9f3a58df20ed367ecbc1a6227505f41707f6e841189e22",
+    ".github/workflows/workflow-call-inputs.yml": "09599f6cbe343c6438bdba908c2df21575eb4e0e967734b92f730cf06c7157f0",
+    ".github/workflows/yarn-cache-install.yml": "e38543df52401fd5d51014a76f6b220d315e5269d3130833b185fbcfc5277703",
+    ".github/workflows/zarr-python-basics.yml": "701427f4ca40d9df91ee993db43b5fd13c7acaa4b8260f4c80f0b500fcaf3d6b",
+    "toolchains/bootstrap/uv.toml": "37df1ac279bdbe85c7876a3494789bdf113e9eb3ef798749cec46a625dd97525",
+    "tools/audit_workflow_versions.py": "cc9a7364693abde57ec40d903d2bbce5f164d9087fe47ac7eaa5635171d97706"
+  },
+  "artifacts": {
+    "native-action-controls.json": "af972123890fbcaf52e6213320b83e170518845d448b9e0a61fc744bc3904f67",
+    "no-network.cjs.txt": "c1a53d1cf51229dbea7fbc87ddfa27f507edf7ad451891e2f6f7f07311485349",
+    "update-workflows.py.txt": "06ae2e8fbb67885e603034910ef30f77db6b7145ae4a977555eef58d86c8fa49",
+    "upstream-release.json": "0e0c2fe8ebad5d11455ed69a6e06d736c02824114eb1a02e87182a8a55a5c249",
+    "verify-action.py.txt": "3f1641f1305c98b96a60f7d60b4acabeed1c7efe91df131cbb353f4b6a7e0db9",
+    "workflow-changes.json": "65ee64132a67a77137a064b91fe18fbf0ff66b1888b0062ce8ab2ae2db980f87"
+  },
+  "limitations": [
+    "The exact Node 24 setup bundles ran three Linux controls each with the pinned uv 0.13.9.",
+    "The current action bundle inserts the 36 checksum entries released for uv 0.13.10 and 0.13.11.",
+    "The offline audit replay resolves all 31 setup-uv findings from the preceding hosted job. The two CodeQL pin findings remain held.",
+    "Hosted runs supply exact-revision operating system and workflow acceptance."
+  ]
+}

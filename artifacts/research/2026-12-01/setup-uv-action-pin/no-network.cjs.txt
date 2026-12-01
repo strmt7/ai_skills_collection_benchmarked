@@ -1,0 +1,5 @@
+const net = require("node:net");
+const tls = require("node:tls");
+const deny = () => { throw new Error("Network access is outside this cached-action fixture"); };
+net.Socket.prototype.connect = deny;
+tls.connect = deny;

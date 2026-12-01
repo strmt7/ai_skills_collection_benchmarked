@@ -1,0 +1,166 @@
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tarfile
+from pathlib import Path
+
+import yaml
+
+root = Path.cwd()
+state = Path(__file__).parent
+fixture_root = state / "cached-action-fixtures"
+fixture_root.mkdir()
+version_file = root / "toolchains/bootstrap/uv.toml"
+version = "0.13.9"
+assert version_file.read_text(encoding="utf-8").strip() == f'required-version = "=={version}"'
+node = Path("/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node")
+python = Path(sys.executable).resolve()
+node_version = subprocess.check_output([node, "--version"], text=True, timeout=10).strip()
+assert node_version.startswith("v24.")
+declaration = yaml.safe_load((state / "new/action.yml").read_text(encoding="utf-8"))
+assert declaration["runs"] == {
+    "using": "node24",
+    "main": "dist/setup/index.cjs",
+    "post": "dist/save-cache/index.cjs",
+    "post-if": "success()",
+}
+assert (state / "old/action.yml").read_bytes() == (state / "new/action.yml").read_bytes()
+
+archive_path = state / "uv-linux-frozen.tar.gz"
+checksum = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+with tarfile.open(archive_path, "r:gz") as archive:
+    binaries = {
+        name: archive.extractfile(f"uv-x86_64-unknown-linux-gnu/{name}").read() for name in ("uv", "uvx")
+    }
+official_tools = fixture_root / "uv"
+official_tools.mkdir()
+for name, body in binaries.items():
+    exe = official_tools / name
+    exe.write_bytes(body)
+    exe.chmod(0o700)
+
+
+def decode_outputs(path):
+    lines = iter(path.read_text(encoding="utf-8").splitlines())
+    values = {}
+    for line in lines:
+        key, delimiter = line.split("<<", 1)
+        value = []
+        for part in lines:
+            if part == delimiter:
+                break
+            value.append(part)
+        values[key] = "\n".join(value)
+    return values
+
+
+def run_case(label, scenario):
+    work = fixture_root / f"{label} {scenario} Δ"
+    work.mkdir()
+    activate = scenario == "activate"
+    cached = work / "tool-cache" / ("uv-" + checksum) / version / "x86_64"
+    cached.mkdir(parents=True)
+    cached.with_suffix(".complete").touch()
+    for name in binaries:
+        os.link(official_tools / name, cached / name)
+    declared = work / "uv.toml"
+    if scenario != "missing":
+        declared.write_bytes(version_file.read_bytes())
+    (work / "runner-temp").mkdir()
+    fields = {name: work / name for name in ("GITHUB_ENV", "GITHUB_PATH", "GITHUB_OUTPUT", "GITHUB_STATE")}
+    for path in fields.values():
+        path.touch()
+    inputs = {
+        name: str(data.get("default", "")) for name, data in declaration["inputs"].items()
+    }
+    inputs.update({
+        "version-file": str(declared),
+        "working-directory": str(work),
+        "github-token": "",
+        "enable-cache": "false",
+        "add-problem-matchers": "false",
+        "require-checksums": "true",
+        "activate-environment": "true" if activate else "false",
+        "no-project": "true",
+        "python-version": str(python) if activate else "",
+        "venv-path": str(work / "project environment"),
+        "cache-local-path": str(work / "uv-cache"),
+    })
+    environment = {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "GITHUB_ACTIONS": "true",
+        "GITHUB_WORKSPACE": str(work),
+        "GITHUB_EVENT_NAME": "push",
+        "RUNNER_NAME": "owned-local-cpu-fixture",
+        "RUNNER_OS": "Linux",
+        "RUNNER_ARCH": "X64",
+        "RUNNER_TEMP": str(work / "runner-temp"),
+        "RUNNER_TOOL_CACHE": str(work / "tool-cache"),
+        "UV_OFFLINE": "1",
+        "UV_NO_PROGRESS": "1",
+        "UV_NATIVE_TLS": "1",
+        "XDG_DATA_HOME": str(work / "data"),
+        "XDG_BIN_HOME": str(work / "bin"),
+        "XDG_CACHE_HOME": str(work / "cache"),
+        **{name: str(path) for name, path in fields.items()},
+        **{"INPUT_" + name.replace(" ", "_").upper(): value for name, value in inputs.items()},
+    }
+    bundle = state / label / declaration["runs"]["main"]
+    result = subprocess.run(
+        [node, "--require", state / "no-network.cjs", bundle],
+        cwd=work,
+        env=environment,
+        capture_output=True,
+        timeout=45,
+        check=False,
+    )
+    (work / "stdout.native").write_bytes(result.stdout)
+    (work / "stderr.native").write_bytes(result.stderr)
+    log = (result.stdout + result.stderr).decode("utf-8", errors="replace")
+    if scenario == "missing":
+        assert result.returncode != 0 and "uv.toml" in log and "Network access" not in log, log[-1200:]
+        assert fields["GITHUB_OUTPUT"].stat().st_size == 0
+    else:
+        assert result.returncode == 0 and "Found uv in tool-cache" in log, log[-1600:]
+        outputs = decode_outputs(fields["GITHUB_OUTPUT"])
+        assert outputs["uv-version"] == version
+        assert Path(outputs["uv-path"]) == cached / "uv" and Path(outputs["uvx-path"]) == cached / "uvx"
+        assert str(cached) in fields["GITHUB_PATH"].read_text()
+        if activate:
+            venv = work / "project environment"
+            assert Path(outputs["venv"]) == venv
+            assert str(venv / "bin") in fields["GITHUB_PATH"].read_text() and outputs["python-runtime-id"]
+            python_output = subprocess.check_output([venv / "bin/python", "--version"], text=True, timeout=10).strip()
+            assert re.fullmatch(r"Python \d+\.\d+\.\d+", python_output) and outputs["python-version"] == str(python)
+            detected = python_output.removeprefix("Python ")
+        else:
+            assert outputs["python-runtime-id"] == ""
+            detected = None
+    return {
+        "bundle": label,
+        "case": scenario,
+        "exit_code": result.returncode,
+        "checksum_cache_used": scenario != "missing",
+        "activated_python_version": detected if scenario != "missing" else None,
+        "stdout_sha256": hashlib.sha256(result.stdout).hexdigest(),
+        "stderr_sha256": hashlib.sha256(result.stderr).hexdigest(),
+    }
+
+
+for label in ("old", "new"):
+    subprocess.run([node, "--check", state / label / declaration["runs"]["main"]], check=True, timeout=20)
+subprocess.run([node, "--check", state / "new" / declaration["runs"]["post"]], check=True, timeout=20)
+control = [run_case(label, case) for label in ("old", "new") for case in ("cached", "activate", "missing")]
+semantics = [(row["case"], row["exit_code"], row["activated_python_version"]) for row in control]
+assert semantics[:3] == semantics[3:]
+print(json.dumps({
+    "node": node_version,
+    "uv_version": version,
+    "uv_binary_sha256": {name: hashlib.sha256(body).hexdigest() for name, body in binaries.items()},
+    "source_version_file_sha256": hashlib.sha256(version_file.read_bytes()).hexdigest(),
+    "cases": control,
+}, indent=2))

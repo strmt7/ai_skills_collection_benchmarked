@@ -208,8 +208,6 @@
         "sha256": "4152ad5f4e015b7928fddc95d13ea0f002031079695205b0bb2a4a4f2ad60907"
       },
       "sources": [
-        ".github/workflows/mcp-python-sdk.yml",
-        ".github/workflows/pnpm-cache-install.yml",
         "tests/test_frontend_ownership.py"
       ]
     },
@@ -536,7 +534,6 @@
         "sha256": "d65f0ba3b867d2a4f4cb98a6731b74be9163edb6031c5c01df15037c239527ec"
       },
       "sources": [
-        ".github/workflows/offline-validation.yml",
         "docs/coverage.md",
         "tests/test_coverage_bundle.py",
         "tools/record_coverage_shard.py",
@@ -711,8 +708,8 @@
     {
       "id": "linux-cocoindex-hosted-workflow",
       "review": {
-        "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-result/review.json",
-        "sha256": "bbc221ce44fce6470db669f82c00599c09aae9d62a5e63c890499e3425bbc8a6"
+        "path": "artifacts/research/2026-12-01/setup-uv-action-pin/review.json",
+        "sha256": "0fbc116ab157cbd354fac467b8addc509bc78ede7b1c8e62cea2b103c9397942"
       },
       "sources": [
         ".github/workflows/cocoindex-provider.yml"
@@ -807,6 +804,41 @@
         "included/improved/skills/coding-standards-current/SKILL.md",
         "included/improved/skills/frontend-patterns-current/SKILL.md",
         "included/improved/skills/nextjs-turbopack-cache/SKILL.md"
+      ]
+    },
+    {
+      "id": "setup-uv-workflow-pins",
+      "review": {
+        "path": "artifacts/research/2026-12-01/setup-uv-action-pin/review.json",
+        "sha256": "0fbc116ab157cbd354fac467b8addc509bc78ede7b1c8e62cea2b103c9397942"
+      },
+      "sources": [
+        ".github/workflows/anndata-general-io.yml",
+        ".github/workflows/anndata-io-controls.yml",
+        ".github/workflows/census-ml-streaming.yml",
+        ".github/workflows/census-summary-mean-controls.yml",
+        ".github/workflows/crawl4ai-provider.yml",
+        ".github/workflows/dataframe-controls.yml",
+        ".github/workflows/design-search.yml",
+        ".github/workflows/docs-js-inventory.yml",
+        ".github/workflows/docs-python-inventory.yml",
+        ".github/workflows/flowio-controls.yml",
+        ".github/workflows/makefile-c.yml",
+        ".github/workflows/mcp-python-sdk.yml",
+        ".github/workflows/mypy.yml",
+        ".github/workflows/npm-cache-install.yml",
+        ".github/workflows/offline-validation.yml",
+        ".github/workflows/pnpm-cache-install.yml",
+        ".github/workflows/pytest-pdb-task.yml",
+        ".github/workflows/ruff.yml",
+        ".github/workflows/scanpy-clustering-controls.yml",
+        ".github/workflows/scvi-input-controls.yml",
+        ".github/workflows/simpo-postrun.yml",
+        ".github/workflows/simpo-verifier-task.yml",
+        ".github/workflows/soma-anndata-ingestion.yml",
+        ".github/workflows/workflow-call-inputs.yml",
+        ".github/workflows/yarn-cache-install.yml",
+        ".github/workflows/zarr-python-basics.yml"
       ]
     }
   ],
@@ -1412,7 +1444,32 @@
         "sha256": "4152ad5f4e015b7928fddc95d13ea0f002031079695205b0bb2a4a4f2ad60907"
       },
       "superseded_sources": [
-        ".github/workflows/offline-validation.yml"
+        ".github/workflows/anndata-general-io.yml",
+        ".github/workflows/anndata-io-controls.yml",
+        ".github/workflows/census-ml-streaming.yml",
+        ".github/workflows/census-summary-mean-controls.yml",
+        ".github/workflows/crawl4ai-provider.yml",
+        ".github/workflows/dataframe-controls.yml",
+        ".github/workflows/design-search.yml",
+        ".github/workflows/docs-js-inventory.yml",
+        ".github/workflows/docs-python-inventory.yml",
+        ".github/workflows/flowio-controls.yml",
+        ".github/workflows/makefile-c.yml",
+        ".github/workflows/mcp-python-sdk.yml",
+        ".github/workflows/mypy.yml",
+        ".github/workflows/npm-cache-install.yml",
+        ".github/workflows/offline-validation.yml",
+        ".github/workflows/pnpm-cache-install.yml",
+        ".github/workflows/pytest-pdb-task.yml",
+        ".github/workflows/ruff.yml",
+        ".github/workflows/scanpy-clustering-controls.yml",
+        ".github/workflows/scvi-input-controls.yml",
+        ".github/workflows/simpo-postrun.yml",
+        ".github/workflows/simpo-verifier-task.yml",
+        ".github/workflows/soma-anndata-ingestion.yml",
+        ".github/workflows/workflow-call-inputs.yml",
+        ".github/workflows/yarn-cache-install.yml",
+        ".github/workflows/zarr-python-basics.yml"
       ]
     },
     {
@@ -1558,6 +1615,7 @@
         "sha256": "7e67b337b54b3fbdddf6aec42626e678d3b7964bdc50791cd821347c44520b93"
       },
       "superseded_sources": [
+        ".github/workflows/cocoindex-provider.yml",
         "tools/_linux_provider_process.py"
       ]
     },
@@ -1621,6 +1679,25 @@
         "docs/skill-improvement-method.md",
         "tests/test_improvement_ledger.py",
         "tools/manage_improvement_ledger.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-26/coverage-producer-binding/review.json",
+        "sha256": "d65f0ba3b867d2a4f4cb98a6731b74be9163edb6031c5c01df15037c239527ec"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-result/review.json",
+        "sha256": "bbc221ce44fce6470db669f82c00599c09aae9d62a5e63c890499e3425bbc8a6"
+      },
+      "superseded_sources": [
+        ".github/workflows/cocoindex-provider.yml",
+        "tools/_linux_provider_process.py"
       ]
     }
   ],

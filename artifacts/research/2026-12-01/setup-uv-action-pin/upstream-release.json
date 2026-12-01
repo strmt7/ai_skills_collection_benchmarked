@@ -1,0 +1,191 @@
+{
+  "action": {
+    "tag": "v10.4.1",
+    "source": "https://github.com/astral-sh/setup-uv/releases/tag/v10.4.1",
+    "published_at_utc": "2026-12-01T19:17:13Z",
+    "commit": "2a39bcff78b189a5800d31cfcf0205c7a3e8381e",
+    "prior_commit": "1db35dd8eee11c5894872e0b383ae6c406cf738d"
+  },
+  "uv_releases": {
+    "0.13.9": {
+      "release": "https://github.com/astral-sh/uv/releases/tag/0.13.9",
+      "assets": [
+        {
+          "name": "uv-x86_64-pc-windows-msvc.zip",
+          "digest": "sha256:edd61f7f5728a56cc62455386661860bdfc7bab65872f39b0c25bdcc1d8e1beb",
+          "size": 15567875,
+          "url": "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-pc-windows-msvc.zip"
+        },
+        {
+          "name": "uv-x86_64-unknown-linux-gnu.tar.gz",
+          "digest": "sha256:a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5",
+          "size": 17068176,
+          "url": "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-unknown-linux-gnu.tar.gz"
+        }
+      ]
+    },
+    "0.13.10": {
+      "release": "https://github.com/astral-sh/uv/releases/tag/0.13.10",
+      "assets": [
+        {
+          "name": "uv-x86_64-pc-windows-msvc.zip",
+          "digest": "sha256:297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683",
+          "size": 15641577,
+          "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-pc-windows-msvc.zip"
+        },
+        {
+          "name": "uv-x86_64-unknown-linux-gnu.tar.gz",
+          "digest": "sha256:bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c",
+          "size": 17113138,
+          "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz"
+        }
+      ]
+    },
+    "0.13.11": {
+      "release": "https://github.com/astral-sh/uv/releases/tag/0.13.11",
+      "assets": [
+        {
+          "name": "uv-x86_64-pc-windows-msvc.zip",
+          "digest": "sha256:a3d41202a941be98284f1bd00dd469e9a2450e2207885b1db85b8680ba843b8b",
+          "size": 15715092,
+          "url": "https://github.com/astral-sh/uv/releases/download/0.13.11/uv-x86_64-pc-windows-msvc.zip"
+        },
+        {
+          "name": "uv-x86_64-unknown-linux-gnu.tar.gz",
+          "digest": "sha256:302504ac093f11a479d0618c2ebacd08ebeae16eb396b95a306a303a1a5ae6e3",
+          "size": 17189222,
+          "url": "https://github.com/astral-sh/uv/releases/download/0.13.11/uv-x86_64-unknown-linux-gnu.tar.gz"
+        }
+      ]
+    }
+  },
+  "native_byte_inputs": {
+    "files": [
+      {
+        "label": "old/action.yml",
+        "url": "https://raw.githubusercontent.com/astral-sh/setup-uv/1db35dd8eee11c5894872e0b383ae6c406cf738d/action.yml",
+        "git_blob": "cc629f61683c6cec53ff978d0896e2a8dd9b9f84",
+        "bytes": 5104,
+        "sha256": "19a6a5262318d8cb18cc75c53f319a53c54101e9ff77639fb60de4f466be6c12"
+      },
+      {
+        "label": "old/src/setup-uv.ts",
+        "url": "https://raw.githubusercontent.com/astral-sh/setup-uv/1db35dd8eee11c5894872e0b383ae6c406cf738d/src/setup-uv.ts",
+        "git_blob": "f87404a071508fc2d4695379c9c166c56c5446aa",
+        "bytes": 9674,
+        "sha256": "2074cfd3b157eee9fc31a3817765ac6bde275d4a4b3aff467005e3c1964b076e"
+      },
+      {
+        "label": "old/src/download/download-version.ts",
+        "url": "https://raw.githubusercontent.com/astral-sh/setup-uv/1db35dd8eee11c5894872e0b383ae6c406cf738d/src/download/download-version.ts",
+        "git_blob": "4ba9e1b91249b159e26516e8e6a797e39766f2ab",
+        "bytes": 6464,
+        "sha256": "388bb3915fcaa5f5278a0dda9efef61b8bcd021b42041d36531d00b92ce23410"
+      },
+      {
+        "label": "old/src/download/checksum/known-checksums.json",
+        "url": "https://raw.githubusercontent.com/astral-sh/setup-uv/1db35dd8eee11c5894872e0b383ae6c406cf738d/src/download/checksum/known-checksums.json",
+        "git_blob": "d70fb3fc667cb44a347c9d350471076991641d80",
+        "bytes": 599460,
+        "sha256": "dd91fea9eb132b71ece5118d98b661adc0fd0934fbd1b47447c6395940fb2d6a"
+      },
+      {
+        "label": "old/dist/setup/index.cjs",
+        "url": "https://raw.githubusercontent.com/astral-sh/setup-uv/1db35dd8eee11c5894872e0b383ae6c406cf738d/dist/setup/index.cjs",
+        "git_blob": "11131ce1c657c1767d80113f06a7f3a4abf32719",
+        "bytes": 4201078,
+        "sha256": "6ba356c9e5dcace8477725a82836ac1da760a7081cfd3ef6d973d366d2f6ed24"
+      },
+      {
+        "label": "new/action.yml",
+        "url": "https://raw.githubusercontent.com/astral-sh/setup-uv/2a39bcff78b189a5800d31cfcf0205c7a3e8381e/action.yml",
+        "git_blob": "cc629f61683c6cec53ff978d0896e2a8dd9b9f84",
+        "bytes": 5104,
+        "sha256": "19a6a5262318d8cb18cc75c53f319a53c54101e9ff77639fb60de4f466be6c12"
+      },
+      {
+        "label": "new/src/setup-uv.ts",
+        "url": "https://raw.githubusercontent.com/astral-sh/setup-uv/2a39bcff78b189a5800d31cfcf0205c7a3e8381e/src/setup-uv.ts",
+        "git_blob": "f87404a071508fc2d4695379c9c166c56c5446aa",
+        "bytes": 9674,
+        "sha256": "2074cfd3b157eee9fc31a3817765ac6bde275d4a4b3aff467005e3c1964b076e"
+      },
+      {
+        "label": "new/src/download/download-version.ts",
+        "url": "https://raw.githubusercontent.com/astral-sh/setup-uv/2a39bcff78b189a5800d31cfcf0205c7a3e8381e/src/download/download-version.ts",
+        "git_blob": "4ba9e1b91249b159e26516e8e6a797e39766f2ab",
+        "bytes": 6464,
+        "sha256": "388bb3915fcaa5f5278a0dda9efef61b8bcd021b42041d36531d00b92ce23410"
+      },
+      {
+        "label": "new/src/download/checksum/known-checksums.json",
+        "url": "https://raw.githubusercontent.com/astral-sh/setup-uv/2a39bcff78b189a5800d31cfcf0205c7a3e8381e/src/download/checksum/known-checksums.json",
+        "git_blob": "1af35d6c08a11249984347da60e052e1c66ad59a",
+        "bytes": 603298,
+        "sha256": "079ffc69d5f6954786d7f49c8e722269d60a89e9bad816adc198d4dea38a4bce"
+      },
+      {
+        "label": "new/dist/setup/index.cjs",
+        "url": "https://raw.githubusercontent.com/astral-sh/setup-uv/2a39bcff78b189a5800d31cfcf0205c7a3e8381e/dist/setup/index.cjs",
+        "git_blob": "4d84ad8176fb644da64e48632044740573ffb8f3",
+        "bytes": 4204916,
+        "sha256": "1f7f60f9aedbb0abc1e3306ba0bb6ce7a80f7e030676a8808a1039c887072a12"
+      },
+      {
+        "label": "new/dist/save-cache/index.cjs",
+        "url": "https://raw.githubusercontent.com/astral-sh/setup-uv/2a39bcff78b189a5800d31cfcf0205c7a3e8381e/dist/save-cache/index.cjs",
+        "git_blob": "f1b81b57809f8444ed149220ffe98b7a612ea9d4",
+        "bytes": 2360902,
+        "sha256": "98d649f728898fa38cea89485995acb8b56d821d1608e2bae2b606be1ac8bce8"
+      }
+    ],
+    "uv": {
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-unknown-linux-gnu.tar.gz",
+      "bytes": 17068176,
+      "digest": "sha256:a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5"
+    }
+  },
+  "bundle_comparison": {
+    "offset": 3516290,
+    "inserted_bytes": 3838,
+    "inserted_sha256": "51548ad4f90c4a317b2007024bbef3cf5d522f6727287aaef92c435fb6bb1699",
+    "checksum_entries": {
+      "aarch64-apple-darwin-0.13.11": "616883f2325f29ae6788147da00ad262cadd54eae17c8c79c61f848697deefbd",
+      "aarch64-pc-windows-msvc-0.13.11": "5713e09f307eca35e4dbf01decf0890938286837746995b43c818f2ad9930ab0",
+      "aarch64-unknown-linux-gnu-0.13.11": "93abb5e26e6230ed38085027eb0bea73304c157d0313607a662bc92dbdd1b64c",
+      "aarch64-unknown-linux-musl-0.13.11": "8df6512348fef63198c105f57bf413bb87b90ecef431663e1ad838906be38929",
+      "arm-unknown-linux-musleabihf-0.13.11": "6a8121c2e27f6a064f1ff2c409efc067d27eb33d8840d507debee46a1b9ca88e",
+      "armv7-unknown-linux-gnueabihf-0.13.11": "ce03fe2f466697b98a93160071a5d2b17786299ee65828991cd32f44d5409272",
+      "armv7-unknown-linux-musleabihf-0.13.11": "9141c9837f24954d42a09fe1c20c006073e2ac0320d54c1893859e996c597d04",
+      "i686-pc-windows-msvc-0.13.11": "06cc6bedb38929eb50073f93ef47af13c6e1cc83b7b77a66f1020ecd49dde5e9",
+      "i686-unknown-linux-gnu-0.13.11": "5f0c33eeb542975d2b717ca3ae12ac1d97153e52f7e0da98fc0430cfbb3c9220",
+      "i686-unknown-linux-musl-0.13.11": "2ea3656dbba9fb7688da4e062cd74606cd868d360b3661c0493a1b8cee026e4e",
+      "powerpc64le-unknown-linux-gnu-0.13.11": "b820136eec9f2bfb07e7e636913f761362a9c20225243249a1d1957a20b4b839",
+      "riscv64gc-unknown-linux-gnu-0.13.11": "855de3eaf539915580ac47f0782ceae644545fd7cd52e35a4ecf3ba3980475e0",
+      "riscv64gc-unknown-linux-musl-0.13.11": "f0fcb13d128a65f02bdd21d38e30f17476f44e119e24701a30b90befb34c19c3",
+      "s390x-unknown-linux-gnu-0.13.11": "c349bdffb298217df4f0333011a33d32f0f9da0ce7631b91aef745940d621f58",
+      "x86_64-apple-darwin-0.13.11": "f93134a5a7dd5b7f157e90c7ba1658576f8dabeb30783f24db33d933dae92ac7",
+      "x86_64-pc-windows-msvc-0.13.11": "a3d41202a941be98284f1bd00dd469e9a2450e2207885b1db85b8680ba843b8b",
+      "x86_64-unknown-linux-gnu-0.13.11": "302504ac093f11a479d0618c2ebacd08ebeae16eb396b95a306a303a1a5ae6e3",
+      "x86_64-unknown-linux-musl-0.13.11": "f6cdb8acb566d9d6fa1a700ec4ad8de35f2b6a3a8fe20d8f28774a1972ca694f",
+      "aarch64-apple-darwin-0.13.10": "e419bf07533bdbf48795fc793601c834dd79db57a8c49ce8e25cfe3a8639958d",
+      "aarch64-pc-windows-msvc-0.13.10": "f223bcd3fa010174ffeeb885cc1d5334bb81388640c65baa5b8b42b47017337e",
+      "aarch64-unknown-linux-gnu-0.13.10": "14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2",
+      "aarch64-unknown-linux-musl-0.13.10": "68174084fe40b6300361c5b2038066120dc62c92920c22a0f31f6fc74b066b57",
+      "arm-unknown-linux-musleabihf-0.13.10": "804708f73ca25cbb63ec63fe645b7eaa84b5abf05c2035191434e4417d2cc38e",
+      "armv7-unknown-linux-gnueabihf-0.13.10": "ab7a68a76962f7403fe66418c4a005e0b17d822518f7fea9d3c1bd036e8f530f",
+      "armv7-unknown-linux-musleabihf-0.13.10": "f6980b09607379c9974241da2ae11bde7960010d2f9b7a21099fae67ffbad30a",
+      "i686-pc-windows-msvc-0.13.10": "ea400c4d77a201e300b986387d83a65b26080bd5154b90e339de73395b08ce84",
+      "i686-unknown-linux-gnu-0.13.10": "621ae75ab65facd2c6eec13b73173f726a0aa1ddc8133b4047d1423a6c33e55c",
+      "i686-unknown-linux-musl-0.13.10": "f33b8e6753bc873e047fe58e48edddd42cca82d528648810031dd4b0b44c3170",
+      "powerpc64le-unknown-linux-gnu-0.13.10": "4173e6edf7630a655497969dad32cf7788f6a7b4f0d8d51b654650ea0b16ddb1",
+      "riscv64gc-unknown-linux-gnu-0.13.10": "cad2291ff12d9adee6673be5c5389eecf86d2a92d8d227826fbfe66462aebe5c",
+      "riscv64gc-unknown-linux-musl-0.13.10": "1f177435625d0e56aafb565f8ffbabb18fa3cf76364f57eec4cc1d606f51df35",
+      "s390x-unknown-linux-gnu-0.13.10": "175449a8d5dca11f3f964afe712c63f0db966da0ea7ecf500b6cb7913c9f1b23",
+      "x86_64-apple-darwin-0.13.10": "153e03197588204c04fc4c81cc4bafbfa4280222a385e4ee36a87aeec0ae63b4",
+      "x86_64-pc-windows-msvc-0.13.10": "297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683",
+      "x86_64-unknown-linux-gnu-0.13.10": "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c",
+      "x86_64-unknown-linux-musl-0.13.10": "5597970380083a340b7983af05a84824b4db1c62b7059c796935b7fd6dc95fd2"
+    }
+  }
+}

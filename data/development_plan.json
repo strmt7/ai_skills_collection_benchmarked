@@ -619,7 +619,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use the workflow contract map to qualify latest-compatible canaries and external reusable-workflow fixtures. Extend detached acceptance and provider portability, and retain the held workflow results and disabled release state.",
+      "next_action": "Verify the updated setup-uv action in the applicable hosted workflows. Continue original publisher archive recovery, portable provider acceptance and latest-compatible runtime qualification.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -759,6 +759,11 @@
           "path": "artifacts/research/2026-12-01/workflow-contract-map/review.json",
           "sha256": "67c317c4c3cae384a63724cacea724771a82957506469d5eb27d6c7df8ec9568",
           "scope": "All 46 checked-in workflows, 64 jobs, their declared dependencies and artifacts, and the public workflow states."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/setup-uv-action-pin/review.json",
+          "sha256": "0fbc116ab157cbd354fac467b8addc509bc78ede7b1c8e62cea2b103c9397942",
+          "scope": "Stable setup-uv v10.4.1 across 27 definitions, exact bundle checks and pinned uv 0.13.9 native controls."
         }
       ]
     },
@@ -807,7 +812,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The 4a1e6774 workflow-map checkpoint passed its five validation lanes and coverage. Verify the review queue and detached frontend guide checkpoints and retain the held scanner outcomes.",
+      "next_action": "Retain the frontend checkpoint's hosted results and verify the setup-uv update across all applicable workflows. Track the existing held scanner outcomes separately.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",

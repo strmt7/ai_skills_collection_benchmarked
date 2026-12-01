@@ -1,0 +1,65 @@
+{
+  "node": "v24.22.3",
+  "uv_version": "0.13.9",
+  "uv_binary_sha256": {
+    "uv": "b73acdf73b96c3ac9e56d2fa933427b3ee6a901e3cce6ba1e3ecb3f91ca0d86a",
+    "uvx": "d5fbc16089c2c31c076b2d61b4f1f455cdebcdef16f5306d4852ef2ce6e117bc"
+  },
+  "source_version_file_sha256": "37df1ac279bdbe85c7876a3494789bdf113e9eb3ef798749cec46a625dd97525",
+  "cases": [
+    {
+      "bundle": "old",
+      "case": "cached",
+      "exit_code": 0,
+      "checksum_cache_used": true,
+      "activated_python_version": null,
+      "stdout_sha256": "cb6b98a9c9df23e560666f9377044aab2e0abef7ba43157ff9f9002e0819948c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bundle": "old",
+      "case": "activate",
+      "exit_code": 0,
+      "checksum_cache_used": true,
+      "activated_python_version": "3.12.14",
+      "stdout_sha256": "18f6e628cdc83b88e0b068f9eb313e1af0c190af694173f0e92123b6012344d7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bundle": "old",
+      "case": "missing",
+      "exit_code": 1,
+      "checksum_cache_used": false,
+      "activated_python_version": null,
+      "stdout_sha256": "f8a26acc5553311d5e235b3562fb46c9ef55ec7613f809d00d577a229a2411b8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bundle": "new",
+      "case": "cached",
+      "exit_code": 0,
+      "checksum_cache_used": true,
+      "activated_python_version": null,
+      "stdout_sha256": "2dfcc44beb36c6543aaf1c7e5ba0a2f4bef573614d29b71f4a3cfc0215b4d7c2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bundle": "new",
+      "case": "activate",
+      "exit_code": 0,
+      "checksum_cache_used": true,
+      "activated_python_version": "3.12.14",
+      "stdout_sha256": "5bd2458abd22a27708b8ac5181591f23c000317cd0d9d23233aebab5aa7f75c8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bundle": "new",
+      "case": "missing",
+      "exit_code": 1,
+      "checksum_cache_used": false,
+      "activated_python_version": null,
+      "stdout_sha256": "29c2183d9b9fd39bea06fcd182309835367441f2087e031090359154331ea126",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

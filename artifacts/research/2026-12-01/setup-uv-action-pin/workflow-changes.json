@@ -1,0 +1,154 @@
+{
+  "collection_source_revision": "1b206df69196c2b73717c8d3b9d0a367e8c83137",
+  "old_reference": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+  "new_reference": "astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e",
+  "old_version": "v10.4.0",
+  "new_version": "v10.4.1",
+  "changes": {
+    ".github/workflows/anndata-general-io.yml": {
+      "uses": 1,
+      "prior_sha256": "59ed57b60023d8a4ba01f89ccb023d02431e5ec3dbb94c7b4d758352591a1fb7",
+      "updated_sha256": "c1d791e6d3964007db7c06e96fb4f7cc714f36205163688a1533a5b54dfce391"
+    },
+    ".github/workflows/anndata-io-controls.yml": {
+      "uses": 1,
+      "prior_sha256": "292eb9774e185bf2fc94a612fc08432718e809b1e35ef345585c9a49986f4361",
+      "updated_sha256": "720dacffc6417c9ccf4198308a8c6e5294edb85377bf29f1bc3f1ff2146874fd"
+    },
+    ".github/workflows/census-ml-streaming.yml": {
+      "uses": 1,
+      "prior_sha256": "992fadd527a132159e825cff3c3c0b427abc43315dabc4250f0bb5b1914703dc",
+      "updated_sha256": "a32d5113e726bd11e737eef300f8ccf97184fa6ac820ec0974f7a6ce640d6826"
+    },
+    ".github/workflows/census-summary-mean-controls.yml": {
+      "uses": 1,
+      "prior_sha256": "84e28201744a35e5a70cb0e5150831acee8198d660aedda3fceb1155c5802bb1",
+      "updated_sha256": "25507ee937c4bd3746294a4601d54c53159140dfa1710c6af51ffba3db698b6f"
+    },
+    ".github/workflows/cocoindex-provider.yml": {
+      "uses": 1,
+      "prior_sha256": "2dc6a4c2f8859bf0fb3fd58f7c380c3da8f11c917b44e3a39c0ff506ff2e0fec",
+      "updated_sha256": "63f275920ec1c5d2268a44a644faf98be098b203bb0ebc96fb9c4e407bbe6a11"
+    },
+    ".github/workflows/crawl4ai-provider.yml": {
+      "uses": 1,
+      "prior_sha256": "a431818b6055ce8979965d429a7728be9391d4fc00da6c29702c6657c3747647",
+      "updated_sha256": "4efae18b45b2114b83499fd3cc2d633d89dd4dcc88dbfedd9239aa3d50d87c4f"
+    },
+    ".github/workflows/dataframe-controls.yml": {
+      "uses": 3,
+      "prior_sha256": "df3ed57de86d25f4141d6c0af77722e7d8695d5a03018bb93a3d4e79ddd5970b",
+      "updated_sha256": "725de3325302b9769200884368c9c5f8fc1e5b00206478288bea01d7199ab7a6"
+    },
+    ".github/workflows/design-search.yml": {
+      "uses": 1,
+      "prior_sha256": "d56fe008ee08350352be8478a4de0ec08656af82fc4b569090c33b17a8d91ff8",
+      "updated_sha256": "85d5ff72262eb449cca7ffa48bf770870eda872f65af3a5c79d37d799c746fdc"
+    },
+    ".github/workflows/docs-js-inventory.yml": {
+      "uses": 1,
+      "prior_sha256": "1671bb0c4a2935199bb7e32fa7468aed4ccd486261f75e3e81413270ff5743cc",
+      "updated_sha256": "9001ba21c928e6f707621cde729dd29ca322abbaf4495e17b9d6baa0a26293d3"
+    },
+    ".github/workflows/docs-python-inventory.yml": {
+      "uses": 1,
+      "prior_sha256": "bb82f1fafa6d68de27a29250a9475578d3c565656cddb60b6dd0c138df217671",
+      "updated_sha256": "6f28e7bb829b23b1c0a5aa74e46dee496102191eeacb6eec1026c0a661e90de0"
+    },
+    ".github/workflows/flowio-controls.yml": {
+      "uses": 1,
+      "prior_sha256": "797e43737035bf5217415d86649e3389136ddef01a3a6e1408edc6592e6084a4",
+      "updated_sha256": "10e71d8dc347406c4d4f5ad0fa7dc33236c7da1e785f2266c75d07ba0b2ea5b7"
+    },
+    ".github/workflows/makefile-c.yml": {
+      "uses": 1,
+      "prior_sha256": "07c00174a5592891270be2692e252d78e6d5d3349e2e34e3f87bcaf0c80420f9",
+      "updated_sha256": "04b098e010178c4e470ccdb7f45b3da23d885bf2acb9eb34eee44b5731387bed"
+    },
+    ".github/workflows/mcp-python-sdk.yml": {
+      "uses": 1,
+      "prior_sha256": "af86a05cf357ce73f3a04b5c943caaf913ee667504c94d52ac454c9694b4b975",
+      "updated_sha256": "d658974e5f3ac1598e7ad965e00bc21a9cd8eac14d19fec4e66c3de1751127bf"
+    },
+    ".github/workflows/mypy.yml": {
+      "uses": 1,
+      "prior_sha256": "18d7a47b5cc517871a2c7e8a14f98e96a9ec9e4ade9cb9a136ba3f7789922a4c",
+      "updated_sha256": "9657ab64a14db621bb63f56c756eb0ff7745c037b482c2f58a71ee35db880922"
+    },
+    ".github/workflows/npm-cache-install.yml": {
+      "uses": 1,
+      "prior_sha256": "8be012ab40d37b487a27503bcee94c2261a0084afb33ab31caffd59478392494",
+      "updated_sha256": "46e2bf2edc40f3e6c9354d6f7c484a46b10c56680ab80bd2d0322f1c81984dc1"
+    },
+    ".github/workflows/offline-validation.yml": {
+      "uses": 3,
+      "prior_sha256": "805aa30ef6896975b18ff6bfad39490138c505d881f433615fb80450a5421d58",
+      "updated_sha256": "0445bda03db4f16afcb30b77faad328f028222facbf9e58d34720c45de7c9bac"
+    },
+    ".github/workflows/pnpm-cache-install.yml": {
+      "uses": 1,
+      "prior_sha256": "d22e4003964b484c4865fe6478e4f3e59992e702e334cdb3cf80b46583f32f0d",
+      "updated_sha256": "d07231ede6395d44606ac0c59e18b4ac7137c9322b43d61258e54c3805604044"
+    },
+    ".github/workflows/pytest-pdb-task.yml": {
+      "uses": 1,
+      "prior_sha256": "3aa16df2a76b19f6760b413544ff5032a805ead5c3f9a22f12f9457f21a476e8",
+      "updated_sha256": "850423e8c2117430a23da19beb99d9b7d09eb4950f6862f50a39c22afbee19dd"
+    },
+    ".github/workflows/ruff.yml": {
+      "uses": 1,
+      "prior_sha256": "55a67bfec5a64372435524e3f4ed15ba422e86e63d65140d79c0c8ce9bac6737",
+      "updated_sha256": "1f31b8dbd187aae13ee88f1e9f0f39d94b8ebe48c8445c87b62718630430665a"
+    },
+    ".github/workflows/scanpy-clustering-controls.yml": {
+      "uses": 1,
+      "prior_sha256": "ee40776f4a4ad284be8fb7641a0ba9326603b1f1e0da37ce716a75112d46138f",
+      "updated_sha256": "9cd0314979f499c52ef46b2a3ab41ae33cf2902bed2ff4422e4ec93bf8f8fc62"
+    },
+    ".github/workflows/scvi-input-controls.yml": {
+      "uses": 1,
+      "prior_sha256": "a78eb0d13a65834640e3ebf268041606958f59196e2a6837e9ff8f4cd7ba6ffc",
+      "updated_sha256": "d9fbced193e7a81961ae80e862e4f6b740202faddd0b1f245ae35073b85b14a7"
+    },
+    ".github/workflows/simpo-postrun.yml": {
+      "uses": 1,
+      "prior_sha256": "bf81dd8a1b007bb48458b4d80d38ada20836b79be2fdf420356f792e095578c6",
+      "updated_sha256": "8182769749eef53a5f2ded6c5e0f21b7c0af7f0e218e121159028bf7d12a4c49"
+    },
+    ".github/workflows/simpo-verifier-task.yml": {
+      "uses": 1,
+      "prior_sha256": "e928a1dd9feff1e45fa2865cf4e3ff62431cec3acb74c6c857f8affbe7da3a7f",
+      "updated_sha256": "3206fad8e13cfa08b388d1e42b38352d7239c83bf88fe67a721c7eb50f946069"
+    },
+    ".github/workflows/soma-anndata-ingestion.yml": {
+      "uses": 1,
+      "prior_sha256": "b6ac6b5f2b07664961f54544e91ea5a5cc84ea0d09ebfee5607886e7d622159b",
+      "updated_sha256": "cb06272887c20b6eeb9f3a58df20ed367ecbc1a6227505f41707f6e841189e22"
+    },
+    ".github/workflows/workflow-call-inputs.yml": {
+      "uses": 1,
+      "prior_sha256": "7723de2d3435cc21d4171137ed9e30fb3414316e4e1785d51bf8c43baa1a4658",
+      "updated_sha256": "09599f6cbe343c6438bdba908c2df21575eb4e0e967734b92f730cf06c7157f0"
+    },
+    ".github/workflows/yarn-cache-install.yml": {
+      "uses": 1,
+      "prior_sha256": "e68f0a8656532883e32214fbf31b2b4a8dda570ba972679f83f7031412d834f6",
+      "updated_sha256": "e38543df52401fd5d51014a76f6b220d315e5269d3130833b185fbcfc5277703"
+    },
+    ".github/workflows/zarr-python-basics.yml": {
+      "uses": 1,
+      "prior_sha256": "9b7ae26ebc9716fdbb0ca28af61a03d11034a920ed32e5f59748c4ced5adc740",
+      "updated_sha256": "701427f4ca40d9df91ee993db43b5fd13c7acaa4b8260f4c80f0b500fcaf3d6b"
+    }
+  },
+  "hosted_pin_audit": {
+    "parent_job_id": 142918615451,
+    "observed_action_count": 13,
+    "observed_errors": 33,
+    "replay_held_errors": [
+      ".github/workflows/codeql.yml: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934",
+      ".github/workflows/codeql.yml: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934"
+    ]
+  },
+  "scope": "Exact annotated action pins with equal workflow contracts after normalizing those references."
+}

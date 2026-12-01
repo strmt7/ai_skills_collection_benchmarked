@@ -1,0 +1,75 @@
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+root = Path.cwd()
+state = Path(__file__).parent
+sys.path.insert(0, str(root / "tools"))
+from audit_workflow_versions import inventory, pin_errors
+from report_workflow_contracts import report
+
+source_revision = "1b206df69196c2b73717c8d3b9d0a367e8c83137"
+assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == source_revision
+assert not subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all"])
+prior = b"astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0"
+current = b"astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1"
+changes = {}
+original_inventory = inventory(root)
+original_report = report(root)
+prior_audit = json.loads((state / "p6-hosted-audit.normalized.json").read_bytes())
+assert len(prior_audit["actions"]) == 13
+assert pin_errors(original_inventory, prior_audit["actions"]) == prior_audit["errors"]
+for path in sorted((root / ".github/workflows").glob("*.y*ml")):
+    body = path.read_bytes()
+    uses = body.count(prior)
+    if not uses:
+        continue
+    assert current not in body
+    updated = body.replace(prior, current)
+    assert updated.replace(current, prior) == body
+    relative = path.relative_to(root).as_posix()
+    changes[relative] = {
+        "uses": uses,
+        "prior_sha256": hashlib.sha256(body).hexdigest(),
+        "updated_sha256": hashlib.sha256(updated).hexdigest(),
+    }
+    path.write_bytes(updated)
+
+assert len(changes) == 27 and sum(x["uses"] for x in changes.values()) == 31
+assert ".github/workflows/release.yml" not in changes and ".github/workflows/codeql.yml" not in changes
+after = inventory(root)
+errors = pin_errors(after, prior_audit["actions"])
+assert len(errors) == 2 and all("github/codeql-action" in x for x in errors)
+updated_report = report(root)
+current_ref = current.decode().split()[0]
+prior_ref = prior.decode().split()[0]
+normalized = updated_report
+for name, row in changes.items():
+    observed = normalized["workflows"][name]
+    assert observed["sha256"] == row["updated_sha256"]
+    observed["sha256"] = row["prior_sha256"]
+    found = 0
+    for job in observed["jobs"].values():
+        for step in job["steps"]:
+            if step.get("uses") == current_ref:
+                step["uses"] = prior_ref
+                found += 1
+    assert found == row["uses"]
+assert normalized == original_report
+print(json.dumps({
+    "collection_source_revision": source_revision,
+    "old_reference": prior_ref,
+    "new_reference": current_ref,
+    "old_version": "v10.4.0",
+    "new_version": "v10.4.1",
+    "changes": changes,
+    "hosted_pin_audit": {
+        "parent_job_id": prior_audit["job"],
+        "observed_action_count": len(prior_audit["actions"]),
+        "observed_errors": len(prior_audit["errors"]),
+        "replay_held_errors": errors,
+    },
+    "scope": "Exact annotated action pins with equal workflow contracts after normalizing those references.",
+}, indent=2))
