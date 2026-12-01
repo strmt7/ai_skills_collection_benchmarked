@@ -7,16 +7,145 @@ import argparse
 import copy
 import hashlib
 import json
+import re
+from contextlib import AbstractContextManager, nullcontext
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from _lib_b.io_utils import read_json, write_json
+from _catalog_publication import _writer_guard
+from _lib_b.io_utils import dumps_deterministic, read_json, write_json
 from build_catalog import sha256_file
 
 ROOT = Path(__file__).resolve().parents[1]
 PHASES = ("research", "revision", "evaluation")
 STATUSES = {"pending", "in_progress", "complete", "not_applicable"}
+
+
+def review_directory(path: Path) -> Path:
+    return path.with_name(path.stem + "_reviews")
+
+
+def read_reviews(directory: Path) -> dict[str, dict[str, Any]]:
+    if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
+        raise ValueError("Review records require a regular directory")
+    if not directory.is_dir():
+        return {}
+    if directory.resolve().parent != directory.parent.resolve():
+        raise ValueError("Review directory must stay beside its ledger")
+    reviews = {}
+    for path in sorted(directory.iterdir()):
+        if path.suffix != ".json":
+            continue
+        if path.is_symlink() or not path.is_file() or path.resolve().parent != directory.resolve():
+            raise ValueError(f"{path.name}: expected a regular review file")
+        value = read_json(path)
+        if (
+            not isinstance(value, dict)
+            or set(value) != {"schema_version", "source_signature", "base_phases_sha256", "phases"}
+            or type(value["schema_version"]) is not int
+            or value["schema_version"] != 1
+            or not isinstance(value["source_signature"], dict)
+            or not isinstance(value["base_phases_sha256"], str)
+            or not re.fullmatch(r"[a-f0-9]{64}", value["base_phases_sha256"])
+            or not isinstance(value["phases"], dict)
+            or not value["phases"]
+            or not set(value["phases"]).issubset(PHASES)
+            or any(not isinstance(phase, dict) for phase in value["phases"].values())
+        ):
+            raise ValueError(f"{path.name}: invalid review record")
+        reviews[path.stem] = value
+    return reviews
+
+
+def phase_digest(base: dict[str, Any]) -> str:
+    baseline = dumps_deterministic({phase: base[phase] for phase in PHASES})
+    return hashlib.sha256(baseline.encode("utf-8")).hexdigest()
+
+
+def review_record(base: dict[str, Any], phases: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "schema_version": 1,
+        "source_signature": base["source_signature"],
+        "base_phases_sha256": phase_digest(base),
+        "phases": phases,
+    }
+
+
+def contains_review(state: Any, review: dict[str, Any]) -> bool:
+    return (
+        isinstance(state, dict)
+        and state.get("source_signature") == review["source_signature"]
+        and all(state.get(phase) == record for phase, record in review["phases"].items())
+    )
+
+
+def apply_reviews(base: dict[str, Any], reviews: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    if not reviews:
+        return base
+    if not isinstance(base, dict):
+        raise ValueError("ledger root must be an object")
+    result = copy.deepcopy(base)
+    skills, retired = result.get("skills", {}), result.get("retired_skills", {})
+    history = result.get("superseded_reviews", [])
+    if not isinstance(skills, dict) or not isinstance(retired, dict) or not isinstance(history, list):
+        raise ValueError("Invalid ledger skill or review history records")
+    for skill_id, review in reviews.items():
+        state = skills.get(skill_id)
+        if isinstance(state, dict) and state.get("source_signature") == review["source_signature"]:
+            if not contains_review(state, review) and phase_digest(state) != review["base_phases_sha256"]:
+                raise ValueError(f"{skill_id}: review would replace changed baseline phases")
+            state.update(copy.deepcopy(review["phases"]))
+            continue
+        archived = [retired.get(skill_id)]
+        archived.extend(
+            item.get("review") for item in history if isinstance(item, dict) and item.get("skill_id") == skill_id
+        )
+        if not any(contains_review(state, review) for state in archived):
+            raise ValueError(f"{skill_id}: review does not match an active or archived source")
+    return result
+
+
+def read_ledger(path: Path) -> dict[str, Any]:
+    return apply_reviews(read_json(path), read_reviews(review_directory(path)))
+
+
+def without_active_reviews(
+    updated: dict[str, Any], base: dict[str, Any], reviews: dict[str, dict[str, Any]]
+) -> dict[str, Any]:
+    """Keep active records separate while retaining superseded and retired states."""
+    if not reviews:
+        return updated
+    projected = copy.deepcopy(updated)
+    for skill_id, review in reviews.items():
+        state = projected["skills"].get(skill_id)
+        prior = base["skills"].get(skill_id)
+        if contains_review(state, review) and prior and prior["source_signature"] == review["source_signature"]:
+            for phase in review["phases"]:
+                state[phase] = prior[phase]
+    return projected
+
+
+def write_review_inventories(
+    directory: Path,
+    base: dict[str, Any],
+    previous: dict[str, Any],
+    updated: dict[str, Any],
+    reviews: dict[str, dict[str, Any]],
+) -> None:
+    pending = {}
+    for skill_id, state in updated["skills"].items():
+        if state["research"] == previous["skills"][skill_id]["research"]:
+            continue
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", skill_id):
+            raise ValueError(f"{skill_id}: skill ID cannot name a review file")
+        review = reviews.get(skill_id)
+        phases = review["phases"] if review and review["source_signature"] == state["source_signature"] else {}
+        pending[directory / (skill_id + ".json")] = review_record(
+            base["skills"][skill_id], {**phases, "research": state["research"]}
+        )
+    for path, value in pending.items():
+        write_json(path, value)
 
 
 def synchronize(catalog: list[dict[str, Any]], previous: dict[str, Any]) -> dict[str, Any]:
@@ -263,6 +392,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--catalog", type=Path, default=ROOT / "data/skills_catalog.json")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Check coverage and evidence without changing files")
+    mode.add_argument("--show-skill", help="Print the effective record for one skill as JSON")
     mode.add_argument("--inventory-category", help="Add pending resource records for a category")
     mode.add_argument(
         "--inventory-skill",
@@ -275,41 +405,64 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def run(args: argparse.Namespace, directory: Path) -> int:
+    base = read_json(args.ledger) if args.ledger.exists() else {"ledger_version": 1}
+    if args.gate:
+        at = parse_utc(args.at) if args.at else datetime.now(UTC)
+        eligible = gate_open(base, args.gate, at)
+        print(json.dumps({"gate": args.gate, "eligible": eligible}, sort_keys=True))
+        return 0 if eligible else 3
+    reviews = read_reviews(directory)
+    previous = apply_reviews(base, reviews)
+    updated = synchronize(read_json(args.catalog), previous)
+    errors = validate(updated, ROOT)
+    added = 0
+    inventory = args.inventory_category is not None or args.inventory_skill is not None
+    if inventory and not errors:
+        if updated != previous:
+            raise ValueError("Ledger is stale; synchronize it before inventory")
+        if args.inventory_category is not None:
+            updated, added = inventory_category(updated, ROOT, args.inventory_category)
+        else:
+            updated, added = inventory_skills(updated, ROOT, args.inventory_skill)
+        errors = validate(updated, ROOT)
+    read_only = args.check or args.show_skill is not None
+    if read_only and updated != previous:
+        errors.append("ledger coverage is stale; synchronize before recording new research")
+    if args.show_skill is not None and not errors:
+        if args.show_skill not in updated["skills"]:
+            raise ValueError("Unknown skill ID")
+        print(dumps_deterministic(updated["skills"][args.show_skill]), end="")
+        return 0
+    if not read_only and not errors:
+        if inventory and directory.is_dir():
+            write_review_inventories(directory, base, previous, updated, reviews)
+        else:
+            write_json(args.ledger, without_active_reviews(updated, base, reviews))
+    report = {"errors": errors, "skill_count": len(updated["skills"])}
+    if inventory:
+        report["resource_inventories_added"] = added
+    if not errors:
+        report.update(summary(updated))
+    print(
+        json.dumps(report, indent=2, sort_keys=True)
+        if args.json
+        else f"{report['skill_count']} skills; {len(errors)} errors"
+    )
+    return 1 if errors else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        previous = read_json(args.ledger) if args.ledger.exists() else {"ledger_version": 1}
-        if args.gate:
-            at = parse_utc(args.at) if args.at else datetime.now(UTC)
-            eligible = gate_open(previous, args.gate, at)
-            print(json.dumps({"gate": args.gate, "eligible": eligible}, sort_keys=True))
-            return 0 if eligible else 3
-        updated = synchronize(read_json(args.catalog), previous)
-        errors = validate(updated, ROOT)
-        added = 0
-        if (args.inventory_category is not None or args.inventory_skill is not None) and not errors:
-            if updated != previous:
-                raise ValueError("Ledger is stale; synchronize it before inventory")
-            if args.inventory_category is not None:
-                updated, added = inventory_category(updated, ROOT, args.inventory_category)
-            else:
-                updated, added = inventory_skills(updated, ROOT, args.inventory_skill)
-            errors = validate(updated, ROOT)
-        if args.check and updated != previous:
-            errors.append("ledger coverage is stale; synchronize before recording new research")
-        if not args.check and not errors:
-            write_json(args.ledger, updated)
-        report = {"errors": errors, "skill_count": len(updated["skills"])}
-        if args.inventory_category is not None or args.inventory_skill is not None:
-            report["resource_inventories_added"] = added
-        if not errors:
-            report.update(summary(updated))
-        print(
-            json.dumps(report, indent=2, sort_keys=True)
-            if args.json
-            else f"{report['skill_count']} skills; {len(errors)} errors"
-        )
-        return 1 if errors else 0
+        directory = review_directory(args.ledger)
+        guard: AbstractContextManager[None] = nullcontext()
+        if not (args.check or args.show_skill is not None or args.gate) and directory.is_dir():
+            staging = directory.parent / ".venv" / directory.name
+            staging.mkdir(parents=True, exist_ok=True)
+            guard = _writer_guard(staging)
+        with guard:
+            return run(args, directory)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(json.dumps({"errors": [str(exc)]}, sort_keys=True))
         return 1

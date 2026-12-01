@@ -303,3 +303,114 @@ def test_selected_skill_inventory_cli_refuses_unknown_without_writing(tmp_path, 
     assert ledger.main([*arguments, "--inventory-skill", "one", "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["resource_inventories_added"] == 1
     assert ledger.main([*arguments, "--check", "--json"]) == 0
+
+
+@pytest.fixture
+def review_workspace(tmp_path, monkeypatch):
+    data = ledger.synchronize([entry()], {})
+    mirror = tmp_path / data["skills"]["one"]["mirrored_path"]
+    mirror.mkdir(parents=True)
+    (mirror / "SKILL.md").write_text("First source\n", encoding="utf-8")
+    path = tmp_path / "ledger.json"
+    catalog = tmp_path / "catalog.json"
+    ledger.write_json(path, data)
+    ledger.write_json(catalog, [entry()])
+    directory = ledger.review_directory(path)
+    directory.mkdir()
+    monkeypatch.setattr(ledger, "ROOT", tmp_path)
+    return data, path, catalog, directory, ["--ledger", str(path), "--catalog", str(catalog)]
+
+
+def test_review_file_activates_complete_research_and_validates_evidence(review_workspace, tmp_path, capsys):
+    data, path, _, directory, args = review_workspace
+    updated, _ = ledger.inventory_skills(data, tmp_path, ["one"])
+    research = updated["skills"]["one"]["research"]
+    proof = tmp_path / "review.txt"
+    proof.write_bytes(b"Scoped review")
+    research["resources"]["SKILL.md"].update(status="reviewed", review_scope="Read the exact fixture source")
+    research.update(
+        status="complete", evidence=[{"path": proof.name, "sha256": hashlib.sha256(proof.read_bytes()).hexdigest()}]
+    )
+    record = ledger.review_record(data["skills"]["one"], {"research": research})
+    ledger.write_json(directory / "one.json", record)
+    before = path.read_bytes()
+
+    assert ledger.main([*args, "--show-skill", "one"]) == 0
+    assert json.loads(capsys.readouterr().out)["research"] == research
+    assert ledger.main([*args, "--check", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["categories"]["coding"]["research"] == {"complete": 1}
+    assert ledger.main(args) == 0
+    assert path.read_bytes() == before
+    assert ledger.read_ledger(path) == updated
+    capsys.readouterr()
+    proof.write_bytes(b"Unreviewed replacement")
+    assert ledger.main([*args, "--check", "--json"]) == 1
+    assert "evidence hash mismatch" in capsys.readouterr().out
+
+
+def test_review_file_rejects_a_conflicting_baseline_or_unknown_source(review_workspace, capsys):
+    data, path, _, directory, args = review_workspace
+    state = data["skills"]["one"]
+    record = ledger.review_record(state, {"revision": {"status": "in_progress", "evidence": []}})
+    review_path = directory / "one.json"
+    ledger.write_json(review_path, record)
+    state["revision"]["status"] = "complete"
+    ledger.write_json(path, data)
+    before = path.read_bytes()
+    assert ledger.main(args) == 1
+    assert "changed baseline phases" in capsys.readouterr().out
+    assert path.read_bytes() == before
+
+    record["source_signature"] = {**record["source_signature"], "commit_sha": "d" * 40}
+    ledger.write_json(review_path, record)
+    assert ledger.main([*args, "--check", "--json"]) == 1
+    assert "active or archived source" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("remove", [False, True])
+def test_source_synchronization_keeps_the_review_in_history(review_workspace, remove, capsys):
+    data, path, catalog, directory, args = review_workspace
+    revision = {"status": "in_progress", "evidence": []}
+    review_path = directory / "one.json"
+    ledger.write_json(review_path, ledger.review_record(data["skills"]["one"], {"revision": revision}))
+    original_review = review_path.read_bytes()
+    ledger.write_json(catalog, [] if remove else [entry(commit="d" * 40)])
+    assert ledger.main([*args, "--check"]) == 1
+    assert "error" in capsys.readouterr().out
+    assert ledger.main(args) == 0
+    effective = ledger.read_ledger(path)
+    if remove:
+        assert effective["retired_skills"]["one"]["revision"] == revision
+        ledger.write_json(catalog, [entry()])
+        assert ledger.main(args) == 0
+        assert ledger.read_ledger(path)["skills"]["one"]["revision"] == revision
+    else:
+        assert effective["skills"]["one"]["revision"]["status"] == "pending"
+        assert effective["superseded_reviews"][0]["review"]["revision"] == revision
+    assert ledger.main([*args, "--check"]) == 0
+    assert review_path.read_bytes() == original_review
+
+
+def test_review_inventory_updates_one_record_and_serializes_writers(review_workspace, capsys):
+    data, path, _, directory, args = review_workspace
+    revision = {"status": "in_progress", "evidence": []}
+    review_path = directory / "one.json"
+    ledger.write_json(review_path, ledger.review_record(data["skills"]["one"], {"revision": revision}))
+    before = (path.read_bytes(), review_path.read_bytes())
+    staging = directory.parent / ".venv" / directory.name
+    staging.mkdir(parents=True)
+    with ledger._writer_guard(staging):
+        assert ledger.main([*args, "--inventory-skill", "one"]) == 1
+    assert (path.read_bytes(), review_path.read_bytes()) == before
+    capsys.readouterr()
+
+    assert ledger.main([*args, "--inventory-skill", "one", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["resource_inventories_added"] == 1
+    after = review_path.read_bytes()
+    assert path.read_bytes() == before[0]
+    effective = ledger.read_ledger(path)["skills"]["one"]
+    assert effective["revision"] == revision
+    assert effective["research"]["resources"]["SKILL.md"]["status"] == "pending"
+    assert ledger.main([*args, "--inventory-skill", "one", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["resource_inventories_added"] == 0
+    assert review_path.read_bytes() == after

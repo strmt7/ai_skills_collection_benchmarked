@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "observations.json": "a769142d921e927d193df9f003335adf396e75c1431cf5fca23fe99e069e6184"
+  },
+  "limitations": [
+    "The effective ledger includes the completed Strategic Compact source review and preserves its in-progress revision.",
+    "Source coverage, stale phase rejection, historical retention, atomic inventories and writer exclusion were exercised by the focused suite.",
+    "Client activation and independent comparisons remain separate qualification gates."
+  ],
+  "observed_on": "2026-12-01",
+  "schema_version": 1,
+  "scope": "Independent publication and effective validation of source-bound per-skill improvement records.",
+  "source_sha256": {
+    "data/improvement_ledger.json": "151a4a8d2833b70abd789400e50e16b2602ffcf3bc51c191c5eabce71125039e",
+    "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md.json": "cddd3c785ec1952e991b4f28c9a8007c1da68178f941d4aa5b43c8045475c8f1",
+    "docs/agent-tools.md": "adffaa497015aa52447d883e911e0ee39c1f93404ac7e94e81db27ce8a97cdc1",
+    "docs/skill-improvement-method.md": "5ec4c8809bce6e26874824d01cf67b53a35274e61bc34b5d808f4d54fc8f16e2",
+    "tests/test_evidence_git_transport.py": "a0626f4d39b1fcd9c9c7f15d8b8b7b9f3848ce82c537c6e53175d9eb35dcce9f",
+    "tests/test_improvement_ledger.py": "cef059ea707ad1b356c5369d5079ba8a4d0fc2af92e7b9f62244df38b7a09f3c",
+    "tools/manage_improvement_ledger.py": "6536a85d407be12aa4ae7e3c09ea9d98299dab7ad66fe21d8cf57e93ffeaec88"
+  }
+}

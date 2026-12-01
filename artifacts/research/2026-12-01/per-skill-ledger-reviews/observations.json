@@ -1,0 +1,22 @@
+{
+  "baseline_bytes": 1330569,
+  "baseline_git_blob": "05157f135927b9d3741dc85c13daeb70bfdb23de",
+  "effective_ledger_equal_to_validated_candidate": "9324ecbf0a01e202c66619a379a2c92f10c10596",
+  "focused_test_files": [
+    "tests/test_improvement_ledger.py",
+    "tests/test_evidence_git_transport.py"
+  ],
+  "focused_tests_passed": 43,
+  "model_invocations": 0,
+  "observed_on": "2026-12-01",
+  "research_reviews_complete": 19,
+  "research_reviews_remaining": 654,
+  "review_file_bytes": 1772,
+  "schema_version": 1,
+  "skill_id": "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+  "skills_validated": 673,
+  "type_checks_passed": [
+    "linux",
+    "win32"
+  ]
+}

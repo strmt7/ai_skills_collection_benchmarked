@@ -2,7 +2,7 @@
 
 The redesign covers every catalog skill and maintained tool. Work remains
 incomplete until each has a source-bound disposition in the
-[improvement ledger](../data/improvement_ledger.json) or maintained-tool review.
+[improvement ledger](#record-individual-skill-reviews) or maintained-tool review.
 Inventory, readable prose and passing packaging checks do not establish utility.
 A common template pasted across the catalog is not a redesign.
 
@@ -16,6 +16,30 @@ supports promotion. A frozen comparison protects that comparison's inputs;
 ordinary development may continue in a separately identified revision. Preserve
 the earlier bytes and outcomes instead of making the entire catalog wait for
 one runner or model-access dependency.
+
+## Record individual skill reviews
+
+The [base ledger](../data/improvement_ledger.json) tracks source identities and
+existing phase records. The ledger command also reads per-skill records from
+`data/improvement_ledger_reviews/` and verifies the combined result. For a
+custom `--ledger`, it finds review files in the sibling `<ledger-stem>_reviews`
+directory.
+
+```sh
+python tools/manage_improvement_ledger.py --show-skill <skill-id>
+python tools/manage_improvement_ledger.py --inventory-skill <skill-id> --json
+python tools/manage_improvement_ledger.py --check --json
+```
+
+With a review directory present, the inventory command records new inventories
+in `<skill-id>.json`. Update its `phases` with reviewed resources and evidence
+digests as the work progresses. Each file binds its phases to the exact source
+signature and baseline phase digest. For an example, see the
+[Strategic Compact record](../data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md.json).
+
+Run the ledger command without a mode after updating catalog pins. It keeps
+superseded or retired reviews in the ledger's history and validates the current
+reviews against their own source revisions.
 
 ## Design from the work
 

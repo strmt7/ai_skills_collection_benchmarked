@@ -25,16 +25,6 @@
       ]
     },
     {
-      "id": "operating-policy",
-      "review": {
-        "path": "artifacts/research/2026-11-13/current-development-qualification/review.json",
-        "sha256": "f04a82d9d333212282a865dd78af3920ae0f38d3d4616ea2f30100b9a37b871e"
-      },
-      "sources": [
-        "docs/skill-improvement-method.md"
-      ]
-    },
-    {
       "id": "publication-byte-retention",
       "review": {
         "path": "artifacts/research/2026-11-24/development-qualification/review.json",
@@ -184,9 +174,7 @@
         "sha256": "d7be0e096565bfc9122823d9a4e28c68877b63551f6d7364fd9df93abb966050"
       },
       "sources": [
-        "included/improved/skills/e2e-testing-current/references/out-of-order-results.md",
-        "tools/manage_improvement_ledger.py",
-        "tests/test_improvement_ledger.py"
+        "included/improved/skills/e2e-testing-current/references/out-of-order-results.md"
       ]
     },
     {
@@ -703,7 +691,6 @@
         "sha256": "999dff4abb8320c128f167ae6ffeefd3d25cbb65f25c43e19af8115dcc873a2c"
       },
       "sources": [
-        "docs/agent-tools.md",
         "tests/test_semantic_search.py",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
@@ -754,6 +741,20 @@
       "sources": [
         "tests/test_appcontainer_modern_grader.py",
         "tools/grade_validator_appcontainer_modern.py"
+      ]
+    },
+    {
+      "id": "improvement-ledger-review-files",
+      "review": {
+        "path": "artifacts/research/2026-12-01/per-skill-ledger-reviews/review.json",
+        "sha256": "2dec90fe25be6afcbd825d17c63031cee3faa3cfc4ce04838f32162150571c7f"
+      },
+      "sources": [
+        "docs/agent-tools.md",
+        "docs/skill-improvement-method.md",
+        "tests/test_evidence_git_transport.py",
+        "tests/test_improvement_ledger.py",
+        "tools/manage_improvement_ledger.py"
       ]
     }
   ],
@@ -847,6 +848,7 @@
         ".github/workflows/offline-validation.yml",
         "CONTRIBUTING.md",
         "docs/improvement-plan.md",
+        "docs/skill-improvement-method.md",
         "tests/test_native_qualification_index.py",
         "tests/test_windows_trial_process.py",
         "tools/validate_native_qualification_index.py"
@@ -1236,7 +1238,9 @@
         "included/improved/skills/e2e-testing-current/SKILL.md",
         "included/improved/skills/eval-harness-integrity/SKILL.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
-        "included/improved/skills/verification-loop-shell-status/SKILL.md"
+        "included/improved/skills/verification-loop-shell-status/SKILL.md",
+        "tests/test_improvement_ledger.py",
+        "tools/manage_improvement_ledger.py"
       ]
     },
     {
@@ -1501,6 +1505,15 @@
         "sha256": "7e67b337b54b3fbdddf6aec42626e678d3b7964bdc50791cd821347c44520b93"
       },
       "superseded_sources": []
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/linux-cocoindex-supervised-search/review.json",
+        "sha256": "999dff4abb8320c128f167ae6ffeefd3d25cbb65f25c43e19af8115dcc873a2c"
+      },
+      "superseded_sources": [
+        "docs/agent-tools.md"
+      ]
     }
   ],
   "schema_version": 2

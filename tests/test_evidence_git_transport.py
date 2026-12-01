@@ -7,6 +7,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from manage_improvement_ledger import read_reviews, review_directory
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -24,7 +26,10 @@ def evidence_paths(node: Any) -> set[str]:
 
 
 def test_all_ledger_evidence_survives_git_clean_filters() -> None:
-    names = sorted(evidence_paths(json.loads((ROOT / "data/improvement_ledger.json").read_bytes())))
+    ledger = ROOT / "data/improvement_ledger.json"
+    names = sorted(
+        evidence_paths(json.loads(ledger.read_bytes())) | evidence_paths(read_reviews(review_directory(ledger)))
+    )
     assert names
     inputs = "".join(json.dumps(name, ensure_ascii=False) + "\n" for name in names)
     hashes = []

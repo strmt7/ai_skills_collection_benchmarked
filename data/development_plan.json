@@ -352,7 +352,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Publish the validated Strategic Compact ledger patch when the connector can deliver the candidate blob. Continue bounded resource reviews and qualify client activation and comparative effectiveness independently.",
+      "next_action": "Continue bounded resource reviews using per-skill ledger files. The Strategic Compact source review is active and its maintained revision remains in progress. Qualify client activation and comparative effectiveness independently.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -421,6 +421,11 @@
           "path": "artifacts/research/2026-12-01/strategic-compact-ledger-disposition/review.json",
           "sha256": "cc7b45dbf1d5e105b0db127748de2012f955fbe7bb5ff5fa5a75dcc4bf9f6758",
           "scope": "Exact Strategic Compact patch and full-catalog check of the prospective ledger."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/per-skill-ledger-reviews/review.json",
+          "sha256": "2dec90fe25be6afcbd825d17c63031cee3faa3cfc4ce04838f32162150571c7f",
+          "scope": "Per-skill review storage, validated Strategic Compact promotion into the effective ledger and preserved source history."
         }
       ]
     },
@@ -737,7 +742,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The 1204119 checkpoint completed eleven push workflows with seven successes. The 7f1aaaba native Windows replay qualified the confined validator repair and profile cleanup. Continue exact-revision validation, retain held gate failures and preserve completed evidence with the next checkpoint.",
+      "next_action": "The 7c0affef checkpoint completed ten push workflows with seven successes. All five validation lanes and coverage passed. Retain the stable-action pin, CodeQL alert-budget and Gitleaks history results and verify subsequent exact revisions.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",
