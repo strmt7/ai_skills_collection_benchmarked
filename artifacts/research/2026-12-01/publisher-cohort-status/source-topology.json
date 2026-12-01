@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "scope": "Git mode inventory for the full pinned source tree of each selected task",
+  "selection_sha256": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+  "publisher_revision": "4d3450d9216a590a8726fcb3604b5143daca776b",
+  "projects": [
+    {
+      "task_id": "swe-skills-bench/batch8/clap-cli-patterns",
+      "source_repository": "burntsushi/ripgrep",
+      "source_commit": "4519153e5e461527f4bca45b042fff45c4ec6fb9",
+      "source_sparse_checkout": [],
+      "tree": "0e1c3a9e3e85a65799d9dbf15aa4743ad18cbc3f",
+      "complete": true,
+      "source": "GitHub Git trees API",
+      "modes": {
+        "100644": 214,
+        "100755": 5,
+        "120000": 1,
+        "040000": 58
+      },
+      "entries": 278
+    },
+    {
+      "task_id": "swe-skills-bench/batch10/prometheus-configuration",
+      "source_repository": "prometheus/prometheus",
+      "source_commit": "df61021436e3aa53917a76ae8a4599d2c7fe6097",
+      "source_sparse_checkout": [],
+      "tree": "f69e16e28bfbbcf86331c9b8ab92cade8cd86c22",
+      "complete": true,
+      "source": "GitHub Git trees API",
+      "modes": {
+        "100644": 1564,
+        "100755": 25,
+        "040000": 266
+      },
+      "entries": 1855
+    },
+    {
+      "task_id": "swe-skills-bench/batch1/vector-index-tuning",
+      "source_repository": "facebookresearch/faiss",
+      "source_commit": "0759009bd7ddf290170c930c70a722badd05aa7d",
+      "source_sparse_checkout": [],
+      "tree": "23c96d48736fbd05bafd88f14ba56027032c2c27",
+      "complete": true,
+      "source": "GitHub Git trees API",
+      "modes": {
+        "100644": 912,
+        "100755": 24,
+        "040000": 64
+      },
+      "entries": 1000
+    },
+    {
+      "task_id": "swe-skills-bench/batch5/clojure-write",
+      "source_repository": "metabase/metabase",
+      "source_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+      "source_sparse_checkout": [],
+      "tree": "a7522cd34cdf39dee3fcb0a198cd87a9898a44ed",
+      "complete": true,
+      "source": "Git protocol v2, depth one and blobless",
+      "modes": {
+        "040000": 4485,
+        "100644": 17843,
+        "100755": 54
+      },
+      "entries": 22382,
+      "inventory_sha256": "9243bc1a35bc120baad205ea8c68c98850dfdd96065a46bbe49c2b495a96bcf5"
+    },
+    {
+      "task_id": "swe-skills-bench/batch4/pydicom-dicom-parsing",
+      "source_repository": "pydicom/pydicom",
+      "source_commit": "f15214fb9bc83d063f481552c487b02b28bfb7cc",
+      "source_sparse_checkout": [],
+      "tree": "77cf924c4d3b0150d05345d20d561eed731a6f8b",
+      "complete": true,
+      "source": "GitHub Git trees API",
+      "modes": {
+        "100644": 535,
+        "100755": 6,
+        "040000": 69
+      },
+      "entries": 610
+    },
+    {
+      "task_id": "swe-skills-bench/batch4/nx-workspace-patterns",
+      "source_repository": "nrwl/nx",
+      "source_commit": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+      "source_sparse_checkout": [],
+      "tree": "e002b21d07f038965e68cec45cffd0e165e2dd40",
+      "complete": true,
+      "source": "GitHub Git trees API",
+      "modes": {
+        "100644": 10544,
+        "100755": 23,
+        "040000": 2812
+      },
+      "entries": 13379
+    },
+    {
+      "task_id": "swe-skills-bench/batch3/go-monads-mo",
+      "source_repository": "samber/mo",
+      "source_commit": "35a143a391a281ca954b388bd8c6795ea1ee1955",
+      "source_sparse_checkout": [],
+      "tree": "f90362b5f462500075a988795f4486da3f3593af",
+      "complete": true,
+      "source": "GitHub Git trees API",
+      "modes": {
+        "100644": 82,
+        "040000": 9
+      },
+      "entries": 91
+    },
+    {
+      "task_id": "swe-skills-bench/batch4/bats-shell-testing",
+      "source_repository": "bats-core/bats-core",
+      "source_commit": "d9faff0d7bc32e7adebc6552446f978118d3ab3b",
+      "source_sparse_checkout": [],
+      "tree": "6a36de030cfb0accc8da2045063222fb4af54603",
+      "complete": true,
+      "source": "GitHub Git trees API",
+      "modes": {
+        "100644": 334,
+        "100755": 32,
+        "120000": 10,
+        "040000": 83
+      },
+      "entries": 459
+    },
+    {
+      "task_id": "swe-skills-bench/batch3/tanstack-query-patterns",
+      "source_repository": "tanstack/query",
+      "source_commit": "763782a2403aefaa52ce76601cf0f4912045be34",
+      "source_sparse_checkout": [],
+      "tree": "5260e8126438868b45cf8eceaac4d0a6788c841b",
+      "complete": true,
+      "source": "GitHub Git trees API",
+      "modes": {
+        "100644": 2309,
+        "100755": 3,
+        "120000": 37,
+        "040000": 511
+      },
+      "entries": 2860
+    },
+    {
+      "task_id": "swe-skills-bench/batch8/graphql-schema-design",
+      "source_repository": "apollographql/apollo-server",
+      "source_commit": "64c0e1bb5d79d571bf448c35aea0b31097e6ce9d",
+      "source_sparse_checkout": [],
+      "tree": "669a7da5941a89b90929e724559082c87a1e3930",
+      "complete": true,
+      "source": "GitHub Git trees API",
+      "modes": {
+        "100644": 303,
+        "100755": 3,
+        "120000": 1,
+        "040000": 96
+      },
+      "entries": 403
+    },
+    {
+      "task_id": "swe-skills-bench/batch7/gitlab-ci-patterns",
+      "source_repository": "gitlabhq/gitlabhq",
+      "source_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+      "source_sparse_checkout": [],
+      "tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+      "complete": true,
+      "source": "GitHub Git trees API partitioned by subtree",
+      "modes": {
+        "040000": 12102,
+        "100644": 65492,
+        "100755": 282,
+        "120000": 12
+      },
+      "entries": 77888,
+      "inventory_sha256": "2ad6fc226ec4b02a226ac18b573cdea17d2eed96202535dc8fc6741972f4dbc7",
+      "requests": 42
+    },
+    {
+      "task_id": "swe-skills-bench/batch2/mypy-type-checking",
+      "source_repository": "psf/black",
+      "source_commit": "8dcc4865c8f9a2769411db5638927696172cdf75",
+      "source_sparse_checkout": [],
+      "tree": "15bacf54c6999bb03e74464cd5c76420aad955ea",
+      "complete": true,
+      "source": "GitHub Git trees API",
+      "modes": {
+        "100644": 453,
+        "100755": 3,
+        "040000": 56
+      },
+      "entries": 512
+    }
+  ],
+  "executables_present_in_projects": 11,
+  "symlinks_present_in_projects": 5,
+  "submodules_present_in_projects": 0,
+  "model_invocations": 0,
+  "scope_notes": [
+    "Counts describe the pinned Git trees. Each task needs its own native restoration and evaluator checks.",
+    "The collection used authenticated official public GitHub tree metadata, public partitioned GitHub tree reads, or a shallow blobless Git fetch."
+  ]
+}

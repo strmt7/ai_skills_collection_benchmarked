@@ -869,6 +869,18 @@
       "sources": [
         "tools/build_catalog.py"
       ]
+    },
+    {
+      "id": "publisher-cohort-status",
+      "review": {
+        "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
+        "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "tests/test_report_publisher_cohort.py",
+        "tools/report_publisher_cohort.py"
+      ]
     }
   ],
   "historical_reviews": [

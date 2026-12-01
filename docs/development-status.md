@@ -1,0 +1,151 @@
+# Development status and implementation handoff
+
+This handoff uses `cadedb7fecb3d885b2caf5b4b41b4b89f202507b` as its published code baseline. It also records the CPU-only publisher cohort work shipped with this document. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/cadedb7fecb3d885b2caf5b4b41b4b89f202507b) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+
+## Current position
+
+- The catalog contains 673 skills across 15 categories. The maintained manifest covers 30 overlays and 170 files. The effective ledger records 29 completed, 284 active, and 360 pending research reviews. Revision has 10 completed, 52 active, 604 pending, and seven inapplicable entries. Evaluation has six active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
+- The detached baseline ZIP export, verification, and relocation paths have native CPU evidence. An inventory command supplies the raw Git bytes, modes, provenance, and existing normalized hashes for a selected maintained overlay. Aggregate distribution licensing and the intended Python distribution contents remain release decisions. [Architecture review](repository-architecture-review.md) · [Delivery evidence](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json)
+- Release publishing is manually disabled. The owner separately authorizes any release, tag, or reactivation. P8 retains the scanner, alert, and history hold. [Release workflow](../.github/workflows/release.yml) · [Release criteria](improvement-plan.md#p11--exact-revision-readiness-evaluation-without-releasing)
+
+## Published development checkpoints
+
+| Commit | Completed work | Verification or result |
+| --- | --- | --- |
+| `e40c2cd8` | Reap Linux provider worker groups before reporting command status. | Native exit and timeout controls verified normal command status, scoped cleanup, and retrieval. |
+| `2fb565f8` | Add portable versioned-documentation guidance and complete three source reviews. | Real CPython 3.12 and 3.13 path behavior and a detached package were checked. |
+| `061036fd` | Refresh the action pin in the disabled release workflow. | Local action controls used a private HTTP fixture. The workflow retained its manual owner-controlled path. |
+| `4a1e6774` | Map workflow declarations, runtime setup, artifact transfers, and hosted settings. | The inventory covered 46 checked-in workflows, 64 jobs, and 417 steps on that revision. |
+| `41a14ee3` | Add a source-bound queue for unfinished research, revision, and evaluation. | The queue matched independent counts and preserved the ledger and review inputs. |
+| `1b206df6` | Review four ECC frontend packages and repair detached guide links. | Native Node, Next.js, and Chromium controls covered the documented sample behavior. |
+| `1a444601` | Refresh the setup-uv pin at 31 uses across 27 workflows. | Twenty-nine of 32 exact workflows passed. All five offline lanes, coverage, and both CocoIndex jobs passed. |
+| `c5266460` | Accept qualifying Docker OCI saves and bind both archive verifiers into grader and trial evidence. | The retained Go archive matched all 14 layer identities. Two small OCI fixtures loaded and cleaned up on the local engine. |
+| `715cb35f` | Add an atomic selected-overlay hash refresh and record Explain This PR and Makefile research. | The refresh reproduced the historical three-overlay manifest exactly. Native C controls verified include paths and header-triggered rebuilds. |
+| `4c38b3d8` | Align coverage and Hypothesis pins and isolate Offline cancellation groups by event. | The full locked Linux suite and the Windows seeded audit passed. Windows Offline caught the audit lock checkout-byte difference. |
+| `79aabdac` | Preserve checkout bytes and historical ZIPs, expose committed overlay inventories, shorten installation and search context, and fix disabled-workflow changelog selection. | All five hosted validation lanes and coverage passed. The Windows Java retry succeeded after its first download returned HTTP 500. |
+| `cadedb7f` | Shorten all 673 generated agent-ready entrypoints. | The full local suite passed with 3,577 tests and 202 skips. Real package export and extraction used the exact commit. |
+
+The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
+
+## Integration evidence
+
+- The `79aabdac` push completed 32 workflows with 29 successful workflows. All five Offline lanes and the coverage collector passed. The Windows lane accepted the audit lock's qualified bytes. The Java Windows retry used the same pinned JDK and completed successfully. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46748601105) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46748601105/job/143016447658) · [Java run](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46748601195)
+- The exact `cadedb7f` wrapper rollout completed 10 hosted workflows and 57 jobs. Seven workflows succeeded. All five Offline lanes and coverage passed, with six digest-identified coverage artifacts. The three held gates retained their failures. A real MCP Builder archive from that commit verified all 82 manifested files and extracted into a path with spaces and Unicode. The older three-skill ZIP also reproduced byte for byte after the renderer change. [Hosted run and artifact inventory](../artifacts/research/2026-12-01/publisher-cohort-status/hosted-wrappers.json) · [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46752301518) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46752301518/job/143028079454) · [Archived delivery controls](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json)
+- Development now pins coverage 7.18.0 and Hypothesis 6.170.27 in both shared graphs. A fresh Linux environment installed all 29 active development packages using verified hashes. A Windows-target resolver checked the combined 67-package audit, report, and coverage-parser graph. The Windows runner separately passed both seeded lock checks. [Dependency evidence](../artifacts/research/2026-12-01/dependency-lock-alignment/review.json)
+- The established held failures cover the two CodeQL action pin discrepancies, the CodeQL open-alert budget, and Gitleaks patch-history findings. Preserve the exact outcomes and their source revisions in later acceptance reports. [Held work](improvement-plan.md#p8--held-security-and-scanner-work) · [Hosted checks](https://github.com/strmt7/ai_skills_collection_benchmarked/actions)
+
+## Work-order status
+
+| Package | Status | Next acceptance evidence |
+| --- | --- | --- |
+| P0 Baseline and scope | Complete | Retain the original assessment and update exact-revision observations alongside new checkpoints. |
+| P1 Representative execution | Active | An instruction-clean, officially signed-in harness with a retained native calibration and recorded resource and usage policy. |
+| P2 Publisher task admission | Active | Complete source-tree restoration, publisher image and dependency identity, every original evaluator stage, and common admission for all retained task conditions. |
+| P3 Whole-skill improvement | Active | Source-bound resource dispositions, portable supported changes, exact client activation, and independent evidence per maintained candidate. |
+| P4 Native comparison tooling | Active | A separate public task and its independent scorer through the actual native boundaries, with every setup and execution outcome retained. |
+| P5 Development comparison | Active | A separately frozen candidate, prospective paired blocks, two baselines, and independent scores that account for failures and missing attempts. |
+| P6 Untouched confirmation | Pending | Frozen independent confirmation once its candidate's P3 and P5 gates are met. |
+| P7 Dependency and integration work | Active | An exact platform graph and native compatibility evidence per changed dependency, with continuing true latest-compatible results. |
+| P8 Scanner and history work | Held | Explicit owner scope restoration, then exact official inventories and verified remediation within the granted scope. |
+| P9 Development publication | Active | Exact prepared tree, connector identity and expected-head update, plus terminal job and artifact evidence. |
+| P10 Final architecture pass | Pending | Closure of the plan's prerequisites, observed consumer edges, and verified compatibility migrations. |
+| P11 Release-readiness audit | Pending | Exact final evidence across requirements, native confirmation, distribution, protections, held gates, and owner decision. |
+
+The effective ledger and the work order distinguish research, implementation, and model evaluation. Each review remains bound to its source signature. Use the executable queue when adding evidence or selecting the next reviewed package. [Skill improvement method](skill-improvement-method.md) · [Work order](../data/development_plan.json)
+
+## Publisher cohort follow-through
+
+Run the CPU-only cohort report to inspect exact task identities, original evaluator order, and scheduled conditions. The JSON can support a per-task checklist without reopening the large preflight matrix. [Cohort command](../tools/report_publisher_cohort.py) · [Recorded report](../artifacts/research/2026-12-01/publisher-cohort-status/cohort-report.json) · [Pinned source-tree inspection](../artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json)
+
+```sh
+python tools/report_publisher_cohort.py
+python tools/report_publisher_cohort.py --json > .venv/publisher-cohort.json
+```
+
+### Restore the original filesystem contract
+
+1. Bind each admitted source snapshot to the original repository, commit, tree, paths, and mode inventory. The full pinned trees contain executables in 11 projects and symlinks in five, with zero Git submodule entries. Metabase has 17,897 tracked leaves and GitLab has 65,786. Both exceed the current 16,384-file capture ceiling before declared exclusions. Check the complete effective capture and qualify a revised bounded contract where a required source scope exceeds it.
+2. Keep the existing v1 byte-inventory evidence readable. Add a versioned native projection that can represent tracked executable modes and validated links separately from the submitted mutable file bytes. Make source-tree mode and link identity part of the restored receipt when a task requires them.
+3. Confirm actual restoration with an ordinary executable and an in-tree link on both relevant sides of the boundary. Check the final tree identity and the task's normal invocation. Preserve clear errors for a scope that the selected runtime cannot reproduce.
+4. Use only the selected source scope and original dependency graph. Treat full-source path handling, managed runtime ownership, and original evaluator behavior as independent controls. [Transfer implementation](../tools/transfer_benchmark_submission.py) · [Native trial planning](../tools/_native_trial_plan.py) · [Filesystem controls](../artifacts/research/2026-12-01/repository-architecture-review/benchmark-controls.json)
+
+### Complete the runtime and evaluator evidence
+
+1. Use the exact cached publisher Python image for eligible CPU work. Check native tool and dependency identities under the original setup commands. The retained Go OCI archive has 1,734,397,952 bytes of expanded layer tar data. Restore it on an isolated engine with additional importer working space, then verify the expected image ID and ordered layer identities before building.
+2. Resolve the two publisher Node image references through an authorized source. Retain original manifest and configuration digests, dependency lock bytes, and actual native versions. The qualified modern Node replay has its own identity and evidence.
+3. Qualify each ordered stage on the same restored submission tree. Retain raw build exit and timeout evidence, complete pytest console and JUnit, the original evaluator outputs, and independent replay receipts. For tasks with multiple enabled stages, bind all stage evidence to the same task, original configuration, and submission inventory before applying the publisher's mean and three-decimal rounding.
+4. Observe the original Bats verifier defect as a blocked condition. Its purity test rejects the required function name's substring and its dynamic test reads an array after mutating it in a subshell. Preserve the frozen task, verifier, and slots. If a publisher-corrected verifier becomes available, qualify it under a separately frozen prospective protocol.
+5. Keep the configured Faiss GPU build in its original scope. The development CPU host covers source and replay controls. Complete the actual GPU target, original build score, and original unit-test score under a qualified compatible profile when that hardware is available. [Publisher execution plan](benchmark-execution-plan.md) · [Build score validation](benchmark-build-results.md) · [OCI recovery evidence](../artifacts/research/2026-12-01/native-oci-archive-recovery/review.json)
+
+### Per-task implementation priorities
+
+| Frozen task | Ordered publisher stages | Next native work |
+| --- | --- | --- |
+| Clap CLI patterns | Unit test | Qualify the pinned Rust image and exact source topology, then run and independently replay the original verifier. |
+| Prometheus configuration | Build and unit test | Finish the original Go build and test graph and bind both stage receipts to the same restored tree. |
+| Vector index tuning | Build and unit test | Complete the original Faiss GPU-enabled build and scorer under a compatible GPU profile. |
+| Clojure write | Unit test | Qualify the publisher Java and Clojure graph against the full pinned Metabase source and exact verifier. |
+| pydicom DICOM parsing | Unit test | Extend the retained diagnostic to a complete original stage and independent score after source and environment checks. |
+| Nx workspace patterns | Build and unit test | Resolve the original Node image, preserve pnpm 10.28.2 and the complete workspace, and qualify both evaluator stages. |
+| Go monads | Unit test | Restore the exact publisher Go archive, run the original locked setup, and verify its native package graph and score. |
+| Bats shell testing | Unit test | Record the source topology and verifier blockers. Qualify any future corrected publisher protocol separately. |
+| TanStack Query patterns | Unit test | Resolve the exact Node image, preserve links and workspace identity, and qualify the full original test graph. |
+| GraphQL schema design | Unit test | Reconcile original publisher execution with the retained Apollo dependency and compile controls, and replay the original score. |
+| GitLab CI patterns | Unit test | Preserve the entire pinned source tree and qualify the publisher Ruby and task dependency graph. |
+| Mypy type checking | Unit test | Qualify the exact Python publisher task dependencies, full pinned project source, and original native verifier. |
+
+The source mode inventory describes the files at each pinned project tree. A mode count is an input to native qualification. Required execution semantics depend on the task's actual commands. [Mode inventory](../artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json) · [Recorded cohort](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
+
+## Other implementation work in order
+
+### P1, P4, P5, and P6
+
+1. Verify the official signed-in environment and resource policy using the documented instruction-clean profile. Keep personal files, credentials, and development history outside that profile. Retain isolated cleanup and teardown evidence. [Benchmark subject policy](benchmark-subject-policy.md)
+2. Finish one representative native calibration from setup through independent scoring. Retain original command outcomes even when the subject fails or a dependency blocks execution. [Native benchmark controller](native-benchmark-controller.md)
+3. Select an independent public development task that exercises the general skill behavior. Qualify its original task and scorer, then freeze matched comparison conditions and exposure rules prospectively. Run the conditions serially and retain the complete planned table. [Benchmark execution plan](benchmark-execution-plan.md)
+4. Once the candidate passes its scoped development criteria, run confirmation on untouched tasks with the same independent score rules. Recompute comparisons and retained plots from source-bound native outcomes. [Improvement plan](improvement-plan.md)
+
+### P3 and delivery
+
+1. Start from the bounded queue. Use the exact source signature for the next review and inspect every declared file, required resource, provider dependency, and license. Link the evidence to the current Git revision. [Review method](skill-improvement-method.md)
+2. Keep provenance and notices beside each maintained change. After edits, run the selected package hash refresh. Use the committed inventory report when a transfer or detached client needs raw bytes and Git modes. [Overlay CLI](../tools/validate_improved_skills.py)
+3. Run a real native client or CLI against the isolated package and a deliberate relocation case. Verify discovery, complete resources, and expected errors. Bind any score or comparative outcome separately through the existing evaluation protocol. [Installation](installation.md)
+4. For a maintained ZIP variant, begin with one explicitly selected owned package. Bind its raw tree, recorded normalized hashes, provenance, notice, and one discovery route to the archive manifest. Exercise export, verification, extraction, and activation. Keep the baseline v1 archive reader and historical replay fixtures available. Aggregate licensing and the intended Python distribution remain explicit owner decisions. [Architecture review](repository-architecture-review.md)
+
+```sh
+python tools/manage_improvement_ledger.py --list-open research --limit 3
+python tools/validate_improved_skills.py --package-inventory anthropics-skills-skills-mcp-builder-skill-md --json
+```
+
+### P7 dependency and workflow maintenance
+
+1. Resolve the exact official release, platform artifacts, and verify all expected hashes. Preserve unrelated pins. Run the shared-pin test in a locked environment, then verify the audit, reporting, runtime, and bootstrap graph in the platform where each applies. [Dependency procedure](development.md)
+2. Retain exact installed versions and source identities in any future canary artifact. The scheduled floating graph and the locked push matrix have distinct evidence. The prior full floating matrix observed Hypothesis 6.170.26. The currently installed pinned graph uses 6.170.27. [Dependency alignment](../artifacts/research/2026-12-01/dependency-lock-alignment/review.json)
+3. Treat uv 0.13.11 as a qualified Linux candidate for the measured development and runtime graph. Complete native Windows and CocoIndex profile verification before changing the shared binary pin. Keep the existing qualified 0.13.9 path available during verification. [Bootstrap manifest](../toolchains/bootstrap/manifest.json) · [Provider setup](../toolchains/cocoindex-code/README.md)
+4. Keep the existing runtime setup and archive controls bound to their exact scripts and task inputs. Use the static workflow map to trace a job's triggers, artifacts, and cross-workflow contracts when the implementation changes. [Workflow map](../tools/report_workflow_contracts.py)
+
+### P8, P9, P10, and P11
+
+1. Retain the scanner and history hold. Once the owner restores scope, capture current official inventories and reconcile the action pin misses, alert budget, and historical findings at an exact revision. Keep all pre-change and post-change evidence linked. [Held scope](improvement-plan.md#p8--held-security-and-scanner-work)
+2. Check deterministic output and line endings before freezing a cohesive batch. Verify local tooling, native tests, and catalog and qualification validators. Prepare an explicit file inventory and compare Git blobs and the complete tree before updating the expected `main` head through the approved connector. Verify the published SHA and sync the local checkout. [Publication and checks](../CONTRIBUTING.md#quality-gates-must-pass-before-push)
+3. Verify all triggered hosted runs for the exact push and record the attempts used. Check the five platform reports and bound coverage bundle when that matrix runs. Record held failures, retried infrastructure failures, and omitted path-filtered workflows with their actual outcomes. [Coverage evidence](coverage.md)
+4. Use the architecture consumer map for the final consolidation after the required stages close. Preserve reproducible exports, schemas and unchanged output contracts. Verify actual clients and generated artifacts before migrating paths or rewriting the public instructions. [Architecture review](repository-architecture-review.md)
+5. Audit R1–R12, the manual S01–S15 and AISC-01–AISC-06 dispositions, the full catalog and license scope, and current hosted and independent model evidence at the exact proposed revision. Record what remains open, and give the owner an explicit readiness finding. [Release criteria](improvement-plan.md#p11--exact-revision-readiness-evaluation-without-releasing)
+
+## Single-worker verification commands
+
+Use the pinned environment from the development guide. Local tests run without xdist workers. Keep complete reports and native receipts in ignored owned paths. [Development environment](development.md) · [Agent tool policy](agent-tools.md)
+
+```sh
+git fetch --no-tags origin main
+git status --short --branch
+git rev-parse HEAD origin/main
+python -m pytest -q -n 0
+python tools/validate_catalog.py
+python tools/validate_source_lock.py --json
+python tools/validate_native_qualification_index.py --check --json
+python tools/manage_improvement_ledger.py --check --json
+```
+
+After each change, confirm the exact expected Git state, source signatures, and owned-process cleanup. Use compact search results to select the source locations, then retain the complete verified receipt. [Linux search and receipts](../toolchains/cocoindex-code/linux.md)

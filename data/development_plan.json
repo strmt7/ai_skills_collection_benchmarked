@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Use the verified Python image and preserved Go OCI archive for authorized publisher replays. Resolve the two Node publisher images through an authorized source, finish the full publisher builds and retain the separate scorer, runner and hardware admission evidence.",
+      "next_action": "Use the exact source inventories to qualify a versioned native handoff and same-submission ordered stages. Keep the frozen scopes and capture limits intact while qualifying any revised contract. Use the verified Python image and preserved Go archive, resolve the two original Node images, and complete runtime, hardware and scorer evidence.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -356,6 +356,11 @@
           "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
           "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
           "scope": "Publisher Bats positive-control blocker and native filesystem and evaluator composition evidence."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
+          "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
+          "scope": "All 12 pinned source tree inventories, the 36 scheduled slots, the original evaluator order, and capture ceiling comparisons."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -922,6 +927,11 @@
           "path": "artifacts/research/2026-12-01/repository-architecture-review/hosted-oci.json",
           "sha256": "75bdd30957297191851deb3801494197a27bfe4c5cda3fb194a9829c95ec0d7e",
           "scope": "Exact terminal OCI checkpoint workflow, held gate and coverage summary."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
+          "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
+          "scope": "Exact compact-wrapper push job outcomes, five hosted Offline lanes, and six digest-identified coverage artifacts."
         }
       ]
     },
@@ -967,6 +977,11 @@
           "path": "artifacts/research/2026-12-01/compact-agent-ready-entrypoints/review.json",
           "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e",
           "scope": "All 673 compact generated entrypoints, exact source routing and measured pinned-tokenizer context savings."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
+          "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
+          "scope": "Current implementation handoff with source-bound architecture, portability, and continuation steps."
         }
       ]
     },
@@ -1015,6 +1030,11 @@
           "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
           "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
           "scope": "Offline source and wheel inventory, relocated locked-skill ZIP delivery and exact disabled-workflow changelog controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
+          "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
+          "scope": "Detailed work-order status and acceptance sequence for the owner-controlled readiness audit."
         }
       ]
     }

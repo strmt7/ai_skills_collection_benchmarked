@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "scope": "Recorded publisher preflight and frozen schedule",
+  "selection_sha256": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+  "preflight_sha256": "20b5e30a1b5105a72488349773fb29f46f7b63b8d750af2a7a4c58b70afb36fa",
+  "topology_sha256": "62f2204b6e51314e20df448f1e5c6e8d7cbf1dd513954f987dc1407a1c324b46",
+  "publisher_revision": "4d3450d9216a590a8726fcb3604b5143daca776b",
+  "publisher_config_sha256": "f658aca6273493e179b592e650341bc2cf76b1c48002633e592ab68c6cef212b",
+  "planned_tasks": 12,
+  "planned_slots": 36,
+  "tasks_admitted_in_preflight": 0,
+  "counted_attempts_in_preflight": 0,
+  "capture_file_ceiling": 16384,
+  "source_trees_over_capture_file_ceiling": [
+    "swe-skills-bench/batch5/clojure-write",
+    "swe-skills-bench/batch7/gitlab-ci-patterns"
+  ],
+  "tasks": [
+    {
+      "task_id": "swe-skills-bench/batch8/clap-cli-patterns",
+      "skill_id": "clap-cli-patterns",
+      "repository": "burntsushi/ripgrep",
+      "source_commit": "4519153e5e461527f4bca45b042fff45c4ec6fb9",
+      "source_tree": "0e1c3a9e3e85a65799d9dbf15aa4743ad18cbc3f",
+      "source_modes": {
+        "100644": 214,
+        "100755": 5,
+        "120000": 1,
+        "040000": 58
+      },
+      "tracked_leaves": 220,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-rust",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "collection"
+        },
+        {
+          "position": 2,
+          "condition": "karpathy"
+        },
+        {
+          "position": 3,
+          "condition": "default"
+        }
+      ]
+    },
+    {
+      "task_id": "swe-skills-bench/batch10/prometheus-configuration",
+      "skill_id": "prometheus-configuration",
+      "repository": "prometheus/prometheus",
+      "source_commit": "df61021436e3aa53917a76ae8a4599d2c7fe6097",
+      "source_tree": "f69e16e28bfbbcf86331c9b8ab92cade8cd86c22",
+      "source_modes": {
+        "100644": 1564,
+        "100755": 25,
+        "040000": 266
+      },
+      "tracked_leaves": 1589,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-golang",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L1",
+          "method": "build_check"
+        },
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "karpathy"
+        },
+        {
+          "position": 2,
+          "condition": "default"
+        },
+        {
+          "position": 3,
+          "condition": "collection"
+        }
+      ]
+    },
+    {
+      "task_id": "swe-skills-bench/batch1/vector-index-tuning",
+      "skill_id": "vector-index-tuning",
+      "repository": "facebookresearch/faiss",
+      "source_commit": "0759009bd7ddf290170c930c70a722badd05aa7d",
+      "source_tree": "23c96d48736fbd05bafd88f14ba56027032c2c27",
+      "source_modes": {
+        "100644": 912,
+        "100755": 24,
+        "040000": 64
+      },
+      "tracked_leaves": 936,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-python",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L1",
+          "method": "build_check"
+        },
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "collection"
+        },
+        {
+          "position": 2,
+          "condition": "default"
+        },
+        {
+          "position": 3,
+          "condition": "karpathy"
+        }
+      ]
+    },
+    {
+      "task_id": "swe-skills-bench/batch5/clojure-write",
+      "skill_id": "clojure-write",
+      "repository": "metabase/metabase",
+      "source_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+      "source_tree": "a7522cd34cdf39dee3fcb0a198cd87a9898a44ed",
+      "source_modes": {
+        "040000": 4485,
+        "100644": 17843,
+        "100755": 54
+      },
+      "tracked_leaves": 17897,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-clojure",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "karpathy"
+        },
+        {
+          "position": 2,
+          "condition": "collection"
+        },
+        {
+          "position": 3,
+          "condition": "default"
+        }
+      ]
+    },
+    {
+      "task_id": "swe-skills-bench/batch4/pydicom-dicom-parsing",
+      "skill_id": "pydicom-dicom-parsing",
+      "repository": "pydicom/pydicom",
+      "source_commit": "f15214fb9bc83d063f481552c487b02b28bfb7cc",
+      "source_tree": "77cf924c4d3b0150d05345d20d561eed731a6f8b",
+      "source_modes": {
+        "100644": 535,
+        "100755": 6,
+        "040000": 69
+      },
+      "tracked_leaves": 541,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-python",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "default"
+        },
+        {
+          "position": 2,
+          "condition": "collection"
+        },
+        {
+          "position": 3,
+          "condition": "karpathy"
+        }
+      ]
+    },
+    {
+      "task_id": "swe-skills-bench/batch4/nx-workspace-patterns",
+      "skill_id": "nx-workspace-patterns",
+      "repository": "nrwl/nx",
+      "source_commit": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+      "source_tree": "e002b21d07f038965e68cec45cffd0e165e2dd40",
+      "source_modes": {
+        "100644": 10544,
+        "100755": 23,
+        "040000": 2812
+      },
+      "tracked_leaves": 10567,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-python",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L1",
+          "method": "build_check"
+        },
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "default"
+        },
+        {
+          "position": 2,
+          "condition": "karpathy"
+        },
+        {
+          "position": 3,
+          "condition": "collection"
+        }
+      ]
+    },
+    {
+      "task_id": "swe-skills-bench/batch3/go-monads-mo",
+      "skill_id": "go-monads-mo",
+      "repository": "samber/mo",
+      "source_commit": "35a143a391a281ca954b388bd8c6795ea1ee1955",
+      "source_tree": "f90362b5f462500075a988795f4486da3f3593af",
+      "source_modes": {
+        "100644": 82,
+        "040000": 9
+      },
+      "tracked_leaves": 82,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-golang",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "collection"
+        },
+        {
+          "position": 2,
+          "condition": "karpathy"
+        },
+        {
+          "position": 3,
+          "condition": "default"
+        }
+      ]
+    },
+    {
+      "task_id": "swe-skills-bench/batch4/bats-shell-testing",
+      "skill_id": "bats-shell-testing",
+      "repository": "bats-core/bats-core",
+      "source_commit": "d9faff0d7bc32e7adebc6552446f978118d3ab3b",
+      "source_tree": "6a36de030cfb0accc8da2045063222fb4af54603",
+      "source_modes": {
+        "100644": 334,
+        "100755": 32,
+        "120000": 10,
+        "040000": 83
+      },
+      "tracked_leaves": 376,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-python",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "karpathy"
+        },
+        {
+          "position": 2,
+          "condition": "default"
+        },
+        {
+          "position": 3,
+          "condition": "collection"
+        }
+      ]
+    },
+    {
+      "task_id": "swe-skills-bench/batch3/tanstack-query-patterns",
+      "skill_id": "tanstack-query-patterns",
+      "repository": "tanstack/query",
+      "source_commit": "763782a2403aefaa52ce76601cf0f4912045be34",
+      "source_tree": "5260e8126438868b45cf8eceaac4d0a6788c841b",
+      "source_modes": {
+        "100644": 2309,
+        "100755": 3,
+        "120000": 37,
+        "040000": 511
+      },
+      "tracked_leaves": 2349,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-node22-ext",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "collection"
+        },
+        {
+          "position": 2,
+          "condition": "default"
+        },
+        {
+          "position": 3,
+          "condition": "karpathy"
+        }
+      ]
+    },
+    {
+      "task_id": "swe-skills-bench/batch8/graphql-schema-design",
+      "skill_id": "graphql-schema-design",
+      "repository": "apollographql/apollo-server",
+      "source_commit": "64c0e1bb5d79d571bf448c35aea0b31097e6ce9d",
+      "source_tree": "669a7da5941a89b90929e724559082c87a1e3930",
+      "source_modes": {
+        "100644": 303,
+        "100755": 3,
+        "120000": 1,
+        "040000": 96
+      },
+      "tracked_leaves": 307,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-node-ext",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "karpathy"
+        },
+        {
+          "position": 2,
+          "condition": "collection"
+        },
+        {
+          "position": 3,
+          "condition": "default"
+        }
+      ]
+    },
+    {
+      "task_id": "swe-skills-bench/batch7/gitlab-ci-patterns",
+      "skill_id": "gitlab-ci-patterns",
+      "repository": "gitlabhq/gitlabhq",
+      "source_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+      "source_tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+      "source_modes": {
+        "040000": 12102,
+        "100644": 65492,
+        "100755": 282,
+        "120000": 12
+      },
+      "tracked_leaves": 65786,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-ruby",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "default"
+        },
+        {
+          "position": 2,
+          "condition": "collection"
+        },
+        {
+          "position": 3,
+          "condition": "karpathy"
+        }
+      ]
+    },
+    {
+      "task_id": "swe-skills-bench/batch2/mypy-type-checking",
+      "skill_id": "mypy-type-checking",
+      "repository": "psf/black",
+      "source_commit": "8dcc4865c8f9a2769411db5638927696172cdf75",
+      "source_tree": "15bacf54c6999bb03e74464cd5c76420aad955ea",
+      "source_modes": {
+        "100644": 453,
+        "100755": 3,
+        "040000": 56
+      },
+      "tracked_leaves": 456,
+      "publisher_image_reference": "zhangyiiiiii/swe-skills-bench-python",
+      "common_execution_admitted_in_preflight": false,
+      "ordered_evaluators": [
+        {
+          "level": "L2",
+          "method": "unit_test"
+        }
+      ],
+      "scheduled_slots": [
+        {
+          "position": 1,
+          "condition": "default"
+        },
+        {
+          "position": 2,
+          "condition": "karpathy"
+        },
+        {
+          "position": 3,
+          "condition": "collection"
+        }
+      ]
+    }
+  ]
+}

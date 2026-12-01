@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "collection_source_revision": "cadedb7fecb3d885b2caf5b4b41b4b89f202507b",
+  "scope": "Complete pinned source tree mode inventories, frozen schedule and recorded publisher preflight, exact wrapper push evidence, and implementation handoff.",
+  "source_sha256": {
+    "artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json": "20b5e30a1b5105a72488349773fb29f46f7b63b8d750af2a7a4c58b70afb36fa",
+    "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+    "docs/development-status.md": "d88bd39f2dc31d29f1a25a632e25e6d4193613ca2228c1af4a2a28e93c42f1b5",
+    "tests/test_report_publisher_cohort.py": "1bf9068e2b76243d363ed6f3a9ed8ee3617847b003b043a07512f7be5c179325",
+    "tools/_trial_collection_policy.py": "ff2b6163130348c7f5c6a1315c3b93e94abd1e93e607d6759e73ab1df88ee2c8",
+    "tools/_trial_transcript.py": "5d27850c37e4bcc99c5d1bbc7d47cb81ac74b7dd94dd2af17dffc36f953d38ec",
+    "tools/report_publisher_cohort.py": "f5e5c79049ac25c5844794f9ba22443495b62852a047f2f69cca3843866638ad"
+  },
+  "artifacts": {
+    "cohort-report.json": "fb8d5e12b56f0f2ee905e9d340d213b837bf0f28ac2c9627b2c5ccefcba56ea7",
+    "hosted-wrappers.json": "aa8b56cf466d2a70072d7ed9ea60e493eca0a0c46aa87d4710ce02e3cf1d1d60",
+    "source-topology.json": "62f2204b6e51314e20df448f1e5c6e8d7cbf1dd513954f987dc1407a1c324b46"
+  },
+  "limitations": [
+    "Git metadata describes full pinned source scope. Native restoration, access to original runtimes, and original ordered evaluator composition require separate qualification.",
+    "The file ceiling comparison counts tracked leaves before exclusions. It does not measure actual capture use or change any limit.",
+    "The 36 slots are the frozen schedule. The retained preflight has zero admissions and zero counted attempts.",
+    "The hosted evidence is scoped to the exact wrapper rollout predecessor. Three established scanner and current-action failures remain held."
+  ]
+}
