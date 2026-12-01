@@ -163,7 +163,6 @@
         "tests/test_frontmatter_utils.py",
         "CONTRIBUTING.md",
         "pyproject.toml",
-        ".github/workflows/release.yml",
         "tests/test_documentation_contracts.py"
       ]
     },
@@ -765,6 +764,16 @@
         "tools/qualify_trial_profile_cleanup.py",
         "tests/test_trial_context.py"
       ]
+    },
+    {
+      "id": "disabled-release-action-pin",
+      "review": {
+        "path": "artifacts/research/2026-12-01/disabled-release-action-pin/review.json",
+        "sha256": "400f04d673c15b9f4745c24fc433ca6c21f61a4cde64a88f45e251ea66efa43a"
+      },
+      "sources": [
+        ".github/workflows/release.yml"
+      ]
     }
   ],
   "historical_reviews": [
@@ -1046,6 +1055,7 @@
       },
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
+        ".github/workflows/release.yml",
         "docs/coverage.md",
         "docs/development.md",
         "docs/improvement-plan.md",

@@ -1,0 +1,11 @@
+const net = require('node:net');
+const original = net.Socket.prototype.connect;
+net.Socket.prototype.connect = function (...args) {
+  const values = Array.isArray(args[0]) ? args[0] : args;
+  const options = typeof values[0] === 'object' ? values[0] : { port: values[0], host: values[1] };
+  const host = options.hostname || options.host;
+  if (host !== '127.0.0.1' || String(options.port) !== process.env.FIXTURE_PORT) {
+    throw new Error('The local fixture only permits its reserved loopback endpoint');
+  }
+  return original.apply(this, args);
+};

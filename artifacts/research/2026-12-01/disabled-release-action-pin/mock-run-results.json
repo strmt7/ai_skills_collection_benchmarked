@@ -1,0 +1,338 @@
+{
+  "node_version": "v24.22.3",
+  "declared_action_runtime": "node24",
+  "workflow_inputs": {
+    "tag_name": "${{ github.event.inputs.tag || github.ref_name }}",
+    "name": "${{ github.event.inputs.tag || github.ref_name }}",
+    "body_path": "release-notes.md",
+    "draft": "false",
+    "prerelease": "${{ contains(github.event.inputs.tag || github.ref_name, '-') }}",
+    "files": "dist/*.tar.gz\ndist/*.whl\nrequirements-lock.txt\ncoverage.xml\n",
+    "fail_on_unmatched_files": "false"
+  },
+  "controls": {
+    "old": {
+      "fresh": {
+        "process": {
+          "exit_code": 0,
+          "termination_reason": null,
+          "output_limit_bytes": 4194304,
+          "per_process_memory_limit_bytes": 4294967296,
+          "timeout_seconds": 22,
+          "elapsed_seconds": 2.396
+        },
+        "trace_sha256": "a80e50dddc0862783469b98f951f5910bf7e7908997544e54b0a0cecd24155f7",
+        "log_sha256": "f353515901302db01aac610aa398e3da00f7a8083bd8baa0f72952b832f18cdd",
+        "calls": [
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases/tags/v9.0.0"
+          },
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases"
+          },
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases"
+          },
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases"
+          },
+          {
+            "method": "POST",
+            "path": "/repos/fixture-owner/fixture-repo/releases",
+            "body": {
+              "tag_name": "v9.0.0",
+              "name": "v9.0.0",
+              "body": "Fixture release notes\n",
+              "draft": true,
+              "prerelease": false,
+              "generate_release_notes": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases/tags/v9.0.0"
+          },
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "demo.tar.gz",
+            "bytes": 35,
+            "sha256": "6d570ba44b9223094b7c6ca3d0153b64146382ce4f947ebbbe8bc7b4fff53122"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "demo.whl",
+            "bytes": 32,
+            "sha256": "7807d489db1371e1a8847642c95cca5ab4cbe9f50d6bb7c75638c116b01f026c"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "coverage.xml",
+            "bytes": 31,
+            "sha256": "d46f48c844e2efdae8ed673bebf115441b30d0578b55ead0f364f1f1092c436d"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "requirements-lock.txt",
+            "bytes": 40,
+            "sha256": "69fe3f282d34394f6879d9aaf1f34635e6a4a633ae1d75ff6197503abe7b1f6a"
+          },
+          {
+            "method": "PATCH",
+            "path": "/repos/fixture-owner/fixture-repo/releases/42",
+            "body": {
+              "draft": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases/42/assets"
+          }
+        ]
+      },
+      "existing": {
+        "process": {
+          "exit_code": 0,
+          "termination_reason": null,
+          "output_limit_bytes": 4194304,
+          "per_process_memory_limit_bytes": 4294967296,
+          "timeout_seconds": 22,
+          "elapsed_seconds": 0.399
+        },
+        "trace_sha256": "707071f2945086ee709d75bc0fd71548ec057e5d9647a762a0d3cec79feb4648",
+        "log_sha256": "0d820b3f92d01e21ace34b3d3699cdf8182138e2b1e0a76b41e9931a3d635eb9",
+        "calls": [
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases/tags/v9.0.0"
+          },
+          {
+            "method": "PATCH",
+            "path": "/repos/fixture-owner/fixture-repo/releases/42",
+            "body": {
+              "tag_name": "v9.0.0",
+              "target_commitish": "main",
+              "name": "v9.0.0",
+              "body": "Fixture release notes\n",
+              "draft": false,
+              "prerelease": false,
+              "generate_release_notes": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "demo.tar.gz",
+            "bytes": 35,
+            "sha256": "6d570ba44b9223094b7c6ca3d0153b64146382ce4f947ebbbe8bc7b4fff53122"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "demo.whl",
+            "bytes": 32,
+            "sha256": "7807d489db1371e1a8847642c95cca5ab4cbe9f50d6bb7c75638c116b01f026c"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "requirements-lock.txt",
+            "bytes": 40,
+            "sha256": "69fe3f282d34394f6879d9aaf1f34635e6a4a633ae1d75ff6197503abe7b1f6a"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "coverage.xml",
+            "bytes": 31,
+            "sha256": "d46f48c844e2efdae8ed673bebf115441b30d0578b55ead0f364f1f1092c436d"
+          },
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases/42/assets"
+          }
+        ]
+      },
+      "missing-tag": {
+        "process": {
+          "exit_code": 1,
+          "termination_reason": null,
+          "output_limit_bytes": 4194304,
+          "per_process_memory_limit_bytes": 4294967296,
+          "timeout_seconds": 22,
+          "elapsed_seconds": 0.294
+        },
+        "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_sha256": "9bbacc852e38302740ace5c098c74730ec4feacbddb01a8bf0a3c92db2c95021",
+        "calls": []
+      }
+    },
+    "current": {
+      "fresh": {
+        "process": {
+          "exit_code": 0,
+          "termination_reason": null,
+          "output_limit_bytes": 4194304,
+          "per_process_memory_limit_bytes": 4294967296,
+          "timeout_seconds": 22,
+          "elapsed_seconds": 2.342
+        },
+        "trace_sha256": "530b9a91a2cf8cd3bcddd153d3851f4061bccd616a7b552221376cf94b8fbacd",
+        "log_sha256": "dc8975cd6cab5bd7ef6e6e61214fecd7438606b2dbcc4bb24a867ece1f4fd35f",
+        "calls": [
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases/tags/v9.0.0"
+          },
+          {
+            "method": "POST",
+            "path": "/graphql"
+          },
+          {
+            "method": "POST",
+            "path": "/graphql"
+          },
+          {
+            "method": "POST",
+            "path": "/graphql"
+          },
+          {
+            "method": "POST",
+            "path": "/repos/fixture-owner/fixture-repo/releases",
+            "body": {
+              "tag_name": "v9.0.0",
+              "name": "v9.0.0",
+              "body": "Fixture release notes\n",
+              "draft": true,
+              "prerelease": false,
+              "generate_release_notes": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases/tags/v9.0.0"
+          },
+          {
+            "method": "POST",
+            "path": "/graphql"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "demo.tar.gz",
+            "bytes": 35,
+            "sha256": "6d570ba44b9223094b7c6ca3d0153b64146382ce4f947ebbbe8bc7b4fff53122"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "demo.whl",
+            "bytes": 32,
+            "sha256": "7807d489db1371e1a8847642c95cca5ab4cbe9f50d6bb7c75638c116b01f026c"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "requirements-lock.txt",
+            "bytes": 40,
+            "sha256": "69fe3f282d34394f6879d9aaf1f34635e6a4a633ae1d75ff6197503abe7b1f6a"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "coverage.xml",
+            "bytes": 31,
+            "sha256": "d46f48c844e2efdae8ed673bebf115441b30d0578b55ead0f364f1f1092c436d"
+          },
+          {
+            "method": "PATCH",
+            "path": "/repos/fixture-owner/fixture-repo/releases/42",
+            "body": {
+              "draft": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases/42/assets"
+          }
+        ]
+      },
+      "existing": {
+        "process": {
+          "exit_code": 0,
+          "termination_reason": null,
+          "output_limit_bytes": 4194304,
+          "per_process_memory_limit_bytes": 4294967296,
+          "timeout_seconds": 22,
+          "elapsed_seconds": 0.339
+        },
+        "trace_sha256": "527f42bbe3fb6f2bf2072c31ded75c40aa9e021d31044c2aaeb3e6f8faa03b7e",
+        "log_sha256": "0737eb9d72dee498b16a624fb2e4024b86188953cd2803fbb46b01a8ef5ce844",
+        "calls": [
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases/tags/v9.0.0"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "demo.tar.gz",
+            "bytes": 35,
+            "sha256": "6d570ba44b9223094b7c6ca3d0153b64146382ce4f947ebbbe8bc7b4fff53122"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "demo.whl",
+            "bytes": 32,
+            "sha256": "7807d489db1371e1a8847642c95cca5ab4cbe9f50d6bb7c75638c116b01f026c"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "requirements-lock.txt",
+            "bytes": 40,
+            "sha256": "69fe3f282d34394f6879d9aaf1f34635e6a4a633ae1d75ff6197503abe7b1f6a"
+          },
+          {
+            "method": "POST",
+            "path": "/uploads/releases/42/assets",
+            "asset": "coverage.xml",
+            "bytes": 31,
+            "sha256": "d46f48c844e2efdae8ed673bebf115441b30d0578b55ead0f364f1f1092c436d"
+          },
+          {
+            "method": "GET",
+            "path": "/repos/fixture-owner/fixture-repo/releases/42/assets"
+          }
+        ]
+      },
+      "missing-tag": {
+        "process": {
+          "exit_code": 1,
+          "termination_reason": null,
+          "output_limit_bytes": 4194304,
+          "per_process_memory_limit_bytes": 4294967296,
+          "timeout_seconds": 22,
+          "elapsed_seconds": 0.234
+        },
+        "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_sha256": "9bbacc852e38302740ace5c098c74730ec4feacbddb01a8bf0a3c92db2c95021",
+        "calls": []
+      }
+    }
+  },
+  "remote_socket_connections_allowed": false,
+  "model_invocations": 0
+}

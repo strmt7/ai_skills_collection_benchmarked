@@ -1,0 +1,17 @@
+{
+  "repository": "softprops/action-gh-release",
+  "observed_latest_release": {
+    "name": "v3.0.5",
+    "tag": "v3.0.5",
+    "published": "2026-11-30T04:58:51Z",
+    "prerelease": false,
+    "draft": false
+  },
+  "annotated_tag": "bf086daee56da7ada83549cda7cd1bdfa0780815",
+  "tag_target": {
+    "tag": "v3.0.5",
+    "commit": "88b783939ccdbabad21b9a37510aed7fad5f2e60",
+    "type": "commit"
+  },
+  "previous_pinned_commit": "8a0cd651e5b2365bd640854a3fa5dfc70e4875f3"
+}

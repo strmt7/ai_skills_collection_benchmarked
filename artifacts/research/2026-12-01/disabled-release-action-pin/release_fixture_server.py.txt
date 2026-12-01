@@ -1,0 +1,114 @@
+import hashlib
+import json
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Lock, Thread
+from urllib.parse import parse_qs, urlsplit
+
+REPO = "/repos/fixture-owner/fixture-repo"
+TAG = "v9.0.0"
+NOTES = "Fixture release notes\n"
+
+
+class ReleaseFixture:
+    def __init__(self, mode):
+        self.mode = mode
+        self.origin = ""
+        self.assets = []
+        self.calls = []
+        self.release = None
+        self.lock = Lock()
+
+    def release_data(self, **fields):
+        return {
+            "id": 42,
+            "assets": self.assets,
+            "target_commitish": "main",
+            "draft": True,
+            "prerelease": False,
+            "upload_url": self.origin + "/uploads/releases/42/assets{?name,label}",
+            "html_url": self.origin + "/fixture-owner/fixture-repo/releases/tag/" + TAG,
+            **fields,
+        }
+
+    def respond(self, method, url, data):
+        with self.lock:
+            path = url.path
+            item = {"method": method, "path": path}
+            self.calls.append(item)
+            if method == "POST" and path == "/uploads/releases/42/assets":
+                name = parse_qs(url.query)["name"][0]
+                item.update(asset=name, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+                asset = {
+                    "id": 100 + len(self.assets),
+                    "name": name,
+                    "label": None,
+                    "browser_download_url": self.origin + "/downloads/" + name,
+                }
+                self.assets.append(asset)
+                return 201, asset
+            body = json.loads(data) if data else None
+            if body is not None and path != "/graphql":
+                item["body"] = body
+            if method == "GET" and path == REPO + "/releases/tags/" + TAG:
+                return (200, self.release) if self.release else (404, {"message": "Not Found"})
+            if method == "POST" and path == "/graphql":
+                assert body["variables"]["owner"] == "fixture-owner" and body["variables"]["repo"] == "fixture-repo"
+                return 200, {
+                    "data": {
+                        "repository": {"releases": {"nodes": [], "pageInfo": {"hasNextPage": False, "endCursor": None}}}
+                    }
+                }
+            if method == "GET" and path == REPO + "/releases":
+                return 200, [self.release] if self.release else []
+            if method == "GET" and path == REPO:
+                return 200, {"id": 1, "default_branch": "main"}
+            if method == "POST" and path == REPO + "/releases":
+                assert self.release is None
+                self.release = self.release_data(**body)
+                return 201, self.release
+            if method == "PATCH" and path == REPO + "/releases/42":
+                assert self.release
+                self.release.update(body)
+                return 200, self.release
+            if method == "GET" and path == REPO + "/releases/42/assets":
+                return 200, self.assets
+            if method == "GET" and path == REPO + "/releases/42":
+                return 200, self.release
+            return 500, {"message": f"Unexpected local fixture request {method} {path}"}
+
+
+@contextmanager
+def start(mode):
+    fixture = ReleaseFixture(mode)
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *_):
+            pass
+
+        def serve(self):
+            data = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            status, body = fixture.respond(self.command, urlsplit(self.path), data)
+            raw = json.dumps(body).encode()
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        do_GET = do_POST = do_PATCH = serve
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        port = server.server_port
+        assert port not in {22, 8000, 8001, 8080, 8081, 8082, 8083, 8085, 9222, 31460, 50002}
+        fixture.origin = f"http://127.0.0.1:{port}"
+        if mode == "existing":
+            fixture.release = fixture.release_data(draft=False, body=NOTES, name=TAG, tag_name=TAG)
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield fixture, port
+        finally:
+            server.shutdown()
+            thread.join(timeout=3)
+            assert not thread.is_alive()

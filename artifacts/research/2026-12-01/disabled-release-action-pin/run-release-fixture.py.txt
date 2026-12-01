@@ -1,0 +1,132 @@
+import hashlib, json, subprocess, sys
+from pathlib import Path
+import yaml
+from release_fixture_server import start
+
+root = Path.cwd()
+state = Path(__file__).parent
+run_root = state / "fixture-runs"
+run_root.mkdir(mode=0o700)
+sys.path.insert(0, str(root / "tools"))
+import _linux_provider_process as supervisor
+
+node = Path("/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node")
+observed_node = subprocess.check_output([str(node), "--version"], text=True, timeout=10).strip()
+assert observed_node.startswith("v24.")
+workflow = yaml.load((root / ".github/workflows/release.yml").read_bytes(), Loader=yaml.BaseLoader)
+assert set(workflow["on"]) == {"workflow_dispatch"}
+assert workflow["on"]["workflow_dispatch"]["inputs"]["tag"]["required"] == "true"
+step = next(step for step in workflow["jobs"]["release"]["steps"] if step.get("name") == "Create GitHub Release")
+inputs = step["with"]
+assert set(inputs) == {"tag_name", "name", "body_path", "draft", "prerelease", "files", "fail_on_unmatched_files"}
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+files = {
+    name: (f"fixture bytes for {name}\n").encode()
+    for name in ("dist/demo.tar.gz", "dist/demo.whl", "requirements-lock.txt", "coverage.xml")
+}
+notes = "Fixture release notes\n"
+out = {}
+for role in ("old", "current"):
+    declaration = yaml.load((state / role / "action.yml").read_bytes(), Loader=yaml.BaseLoader)
+    assert declaration["runs"] == {"using": "node24", "main": "dist/index.js"}
+    assert set(inputs) <= set(declaration["inputs"])
+    out[role] = {}
+    for mode in ("fresh", "existing", "missing-tag"):
+        work = run_root / f"{role}-{mode}"
+        work.mkdir(mode=0o700)
+        for name, data in files.items():
+            path = work / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        (work / inputs["body_path"]).write_text(notes)
+        output = work / "workflow-output.txt"
+        output.touch()
+        trace = work / "trace.jsonl"
+        trace.touch()
+        env = {
+            "PATH": str(node.parent) + ":/usr/bin:/bin",
+            "CI": "true",
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "fixture-owner/fixture-repo",
+            "GITHUB_REF": "refs/heads/main",
+            "GITHUB_API_URL": "https://api.fixture.invalid",
+            "GITHUB_GRAPHQL_URL": "https://api.fixture.invalid/graphql",
+            "GITHUB_SERVER_URL": "https://api.fixture.invalid",
+            "GITHUB_WORKSPACE": str(work),
+            "GITHUB_OUTPUT": str(output),
+            "INPUT_TOKEN": "fixture",
+            "INPUT_NAME": "v9.0.0",
+            "INPUT_BODY_PATH": inputs["body_path"],
+            "INPUT_DRAFT": inputs["draft"],
+            "INPUT_PRERELEASE": "false",
+            "INPUT_FILES": inputs["files"],
+            "INPUT_FAIL_ON_UNMATCHED_FILES": inputs["fail_on_unmatched_files"],
+        }
+        if mode != "missing-tag":
+            env["INPUT_TAG_NAME"] = "v9.0.0"
+        log = work / "action.log"
+        with start(mode) as (fixture, port):
+            env.update(
+                FIXTURE_PORT=str(port),
+                GITHUB_API_URL=fixture.origin,
+                GITHUB_SERVER_URL=fixture.origin,
+                GITHUB_GRAPHQL_URL=fixture.origin + "/graphql",
+            )
+            with log.open("xb") as stream:
+                proc = supervisor.run(
+                    [str(node), "--require", str(state / "only-loopback.cjs"), str(state / role / "dist/index.js")],
+                    work,
+                    env,
+                    stream,
+                    timeout=22,
+                )
+        calls = fixture.calls
+        trace.write_text("".join(json.dumps(call) + "\n" for call in calls))
+        if mode == "missing-tag":
+            assert proc["exit_code"] == 1 and not calls and "requires a tag" in log.read_text()
+        else:
+            assert proc["exit_code"] == 0, (role, mode, log.read_text())
+            uploads = {e["asset"]: e for e in calls if "asset" in e}
+            assert len(uploads) == sum("asset" in e for e in calls) == len(files)
+            assert all(
+                uploads[Path(name).name]["sha256"] == hashlib.sha256(data).hexdigest() for name, data in files.items()
+            )
+            mutations = [
+                call for call in calls if call["method"] in ("POST", "PATCH") and call["path"].startswith("/repos/")
+            ]
+            if mode == "fresh":
+                created = [call["body"] for call in mutations if call["method"] == "POST"]
+                assert len(created) == 1 and all(
+                    created[0][field] == value
+                    for field, value in {
+                        "tag_name": "v9.0.0",
+                        "name": "v9.0.0",
+                        "body": notes,
+                        "draft": True,
+                        "prerelease": False,
+                    }.items()
+                )
+                assert any(call["method"] == "PATCH" and call["body"].get("draft") is False for call in mutations)
+            else:
+                assert not any(call["method"] == "POST" for call in mutations)
+                if role == "current":
+                    assert not mutations
+            assert fixture.origin + "/fixture-owner/fixture-repo/releases/tag/v9.0.0" in output.read_text()
+        out[role][mode] = {"process": proc, "trace_sha256": sha(trace), "log_sha256": sha(log), "calls": calls}
+report = {
+    "node_version": observed_node,
+    "declared_action_runtime": "node24",
+    "workflow_inputs": inputs,
+    "controls": out,
+    "remote_socket_connections_allowed": False,
+    "model_invocations": 0,
+}
+(state / "mock-run-results.json").write_text(json.dumps(report, indent=2) + "\n")
+print(
+    {
+        "lanes": list(out),
+        "native_scenarios_per_lane": len(out["current"]),
+        "asset_paths_verified": len(files),
+        "current_scenario_exit_codes": {name: value["process"]["exit_code"] for name, value in out["current"].items()},
+    }
+)

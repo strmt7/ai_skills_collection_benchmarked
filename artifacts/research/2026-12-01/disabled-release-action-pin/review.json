@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Qualify the stable release action pin with the disabled workflow’s exact inputs and a local Node 24 fixture.",
+  "source_sha256": {
+    ".github/workflows/release.yml": "420166975d956275f203cbf2cd072dab556ad1a6a62948fde48cb7057588df0e",
+    "tools/audit_workflow_versions.py": "743ec7193490751d5ab423a1bcc5de53c2af7f7a199a53608cc1dbed9ba1f8dc",
+    "tests/test_workflow_versions.py": "5e9ea9fb49e422f1593e721131acaefefa2f2ff72a0f994c9ff96d8c4ca9d425"
+  },
+  "artifacts": {
+    "action-audit.json": "e76ca5bafc9dbb4281972355b89d57ef5ffa035da4d8f61e24923c4f25528a20",
+    "bundle-inputs.json": "feed7a129a4ee619c1e3d812ca8d1008da485bf4e531032ee7aa4f8808cdc528",
+    "mock-run-results.json": "5ed071c01345dcc2e8e031fa2079e5855be561c92a4e7bede5e0484a8bf7144c",
+    "observations.json": "abcf6cf0a1583daf7c889a31e0724af2987f3c42a18107b5d56501e409092d3a",
+    "only-loopback.cjs.txt": "94c8cc22857288d1d1e891173529d1346e8075699180f99728a6f1cbfa316858",
+    "release_fixture_server.py.txt": "0f21c1e8338f51d84f32a6e08cd09cb45d4f2b43e857427bb3c357ee0ba92955",
+    "repository-workflow-before.json": "841fd0a47dc0b8bd121d4bbf205da39c52f17e477823dbd45fdc61ac94e1a7b2",
+    "run-release-fixture.py.txt": "7a1c720cfe620da5a1a6d25cc5ec2f354bdee7517e7fa245b9fe07860561ba7f",
+    "upstream-release.json": "1b6d079752f2edc17652cb2c4e2281fe0ccd27709530155af92682b6b77423ad"
+  },
+  "limitations": [
+    "Six controls executed the two exact published bundles against synthetic release metadata and four synthetic assets on a private loopback endpoint.",
+    "The GitHub workflow was manually disabled at the read-only settings check. The source change updates the immutable dependency pin and keeps the existing manual dispatch input contract.",
+    "The pin comparison replays the thirteen action resolutions from the preceding hosted read. Actual GitHub publication and release readiness require separate owner authorization and evidence."
+  ]
+}

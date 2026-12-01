@@ -1,0 +1,98 @@
+[
+  {
+    "version": "old",
+    "commit": "8a0cd651e5b2365bd640854a3fa5dfc70e4875f3",
+    "path": "LICENSE",
+    "sha": "2c072b8a8eab7b6d7bea78bfe4ccdeb1a9f5fa90",
+    "size": 1064,
+    "sha256": "4f07d568da0741c63bfa76f151be44d77d7b0d6f16efa09ae1a0d3f284257da6"
+  },
+  {
+    "version": "old",
+    "commit": "8a0cd651e5b2365bd640854a3fa5dfc70e4875f3",
+    "path": "action.yml",
+    "sha": "ee219b7b52a2b6ed7e05142e004a85bd66db7caa",
+    "size": 4729,
+    "sha256": "01a00e808b3760bedfc104e8b97354f835c5ff927748af9093aa80da8213a29d"
+  },
+  {
+    "version": "old",
+    "commit": "8a0cd651e5b2365bd640854a3fa5dfc70e4875f3",
+    "path": "dist/index.js",
+    "sha": "b0900e618e5ef979f53b9db9706b8397c788a5fb",
+    "size": 808878,
+    "sha256": "5eae738ba4e7f70d40b6d30b7de70a53daa781270f3febf4abe6593026d360a2"
+  },
+  {
+    "version": "old",
+    "commit": "8a0cd651e5b2365bd640854a3fa5dfc70e4875f3",
+    "path": "package.json",
+    "sha": "9eeb0e0855dd7ef15ed3193b38bcf7b31ff0b9a9",
+    "size": 1466,
+    "sha256": "bee81d78e36576d239d8e80882a6fcf4e688878559031b0bfe0a193d984dca48"
+  },
+  {
+    "version": "old",
+    "commit": "8a0cd651e5b2365bd640854a3fa5dfc70e4875f3",
+    "path": "src/github.ts",
+    "sha": "c2bb9e51293cba5a89e8f8863ced6d56098b5837",
+    "size": 34734,
+    "sha256": "b6c3d7c99e75ab14f67fb95f60ed7e0df0c197338f3d8b23b40cbb8063152dc4"
+  },
+  {
+    "version": "old",
+    "commit": "8a0cd651e5b2365bd640854a3fa5dfc70e4875f3",
+    "path": "src/util.ts",
+    "sha": "112c5f00a3fb5ffb90d7561a5165e3d5a38c0477",
+    "size": 6646,
+    "sha256": "3530b8ea1e8918a04699eec0f6a124383fc5e921364b101dc6bfa89f89fca979"
+  },
+  {
+    "version": "current",
+    "commit": "88b783939ccdbabad21b9a37510aed7fad5f2e60",
+    "path": "LICENSE",
+    "sha": "2c072b8a8eab7b6d7bea78bfe4ccdeb1a9f5fa90",
+    "size": 1064,
+    "sha256": "4f07d568da0741c63bfa76f151be44d77d7b0d6f16efa09ae1a0d3f284257da6"
+  },
+  {
+    "version": "current",
+    "commit": "88b783939ccdbabad21b9a37510aed7fad5f2e60",
+    "path": "action.yml",
+    "sha": "bc396a22224d01e2eb36166cd72c40fb06b44024",
+    "size": 4934,
+    "sha256": "bbbb1a43128b03cfc7cadce636efc4ac0efbed5ce52cea00d2d0cfca06578ffa"
+  },
+  {
+    "version": "current",
+    "commit": "88b783939ccdbabad21b9a37510aed7fad5f2e60",
+    "path": "dist/index.js",
+    "sha": "b71d54a0dee5b92d6c22afc9b7b0560ec2ddd26f",
+    "size": 812559,
+    "sha256": "522e1bcf709b6da20984dd112ceed1e8c5feaa1b18036662883f383ce8e43fce"
+  },
+  {
+    "version": "current",
+    "commit": "88b783939ccdbabad21b9a37510aed7fad5f2e60",
+    "path": "package.json",
+    "sha": "45a2e684df3911733b1ed87736088e113ff2e2c1",
+    "size": 1466,
+    "sha256": "549c510e561c47674ea5647cf71fb114f0a591d0dd6bca02e10505faa3186073"
+  },
+  {
+    "version": "current",
+    "commit": "88b783939ccdbabad21b9a37510aed7fad5f2e60",
+    "path": "src/github.ts",
+    "sha": "229b9456a573690bf2edee6fa4631f2065de2895",
+    "size": 37966,
+    "sha256": "47199b1100ff3868a03f42a158fb2b3e766b41a0dfa4fd53e1cd0b19894b2f29"
+  },
+  {
+    "version": "current",
+    "commit": "88b783939ccdbabad21b9a37510aed7fad5f2e60",
+    "path": "src/util.ts",
+    "sha": "8919f06f82db91488d1195eda340cc7522da4c34",
+    "size": 6377,
+    "sha256": "80bc59ef244727487ef021f134fadc6357941a1728a7863551b78dca834cdba3"
+  }
+]

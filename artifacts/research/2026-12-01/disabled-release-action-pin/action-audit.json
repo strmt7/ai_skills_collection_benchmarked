@@ -1,0 +1,94 @@
+{
+  "revision": "2fb565f8dc62926ff36e488e279a1d48ec67b3e4",
+  "workflow_run": 46705193148,
+  "job_id": 142849271897,
+  "actions": [
+    {
+      "repo": "actions/checkout",
+      "status": "resolved",
+      "stable_tag": "v7.0.1",
+      "commit_sha": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    {
+      "repo": "actions/download-artifact",
+      "status": "resolved",
+      "stable_tag": "v8.0.2",
+      "commit_sha": "9000827ccba6bdab643e8b6fd33ac0654aef8333"
+    },
+    {
+      "repo": "actions/setup-dotnet",
+      "status": "resolved",
+      "stable_tag": "v6.1.0",
+      "commit_sha": "0f4a354dd5547a28c70b7853dbd95d5b67886e73"
+    },
+    {
+      "repo": "actions/setup-go",
+      "status": "resolved",
+      "stable_tag": "v7.1.0",
+      "commit_sha": "d8cbb8045d7f43706b9177cceb36c1f91a6644d5"
+    },
+    {
+      "repo": "actions/setup-node",
+      "status": "resolved",
+      "stable_tag": "v7.1.0",
+      "commit_sha": "949feb2413d6458794dcd2491c4babbbce0c15c1"
+    },
+    {
+      "repo": "actions/setup-python",
+      "status": "resolved",
+      "stable_tag": "v7.1.0",
+      "commit_sha": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    {
+      "repo": "actions/upload-artifact",
+      "status": "resolved",
+      "stable_tag": "v7.0.2",
+      "commit_sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    {
+      "repo": "akin-ozer/cc-devops-skills",
+      "status": "resolved",
+      "stable_tag": "v1.0.0",
+      "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1"
+    },
+    {
+      "repo": "astral-sh/setup-uv",
+      "status": "resolved",
+      "stable_tag": "v10.4.0",
+      "commit_sha": "1db35dd8eee11c5894872e0b383ae6c406cf738d"
+    },
+    {
+      "repo": "codecov/codecov-action",
+      "status": "resolved",
+      "stable_tag": "v7.1.1",
+      "commit_sha": "303a32d7a59b442fa8d48b6a1cc6825c09c847a5"
+    },
+    {
+      "repo": "github/codeql-action",
+      "status": "resolved",
+      "stable_tag": "v4.39.5",
+      "commit_sha": "915412ff23e8b7659517e607487dbeae018f2934"
+    },
+    {
+      "repo": "pnpm/setup",
+      "status": "resolved",
+      "stable_tag": "v3.2.0",
+      "commit_sha": "731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1"
+    },
+    {
+      "repo": "softprops/action-gh-release",
+      "status": "resolved",
+      "stable_tag": "v3.0.5",
+      "commit_sha": "88b783939ccdbabad21b9a37510aed7fad5f2e60"
+    }
+  ],
+  "errors": [
+    ".github/workflows/codeql.yml: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934",
+    ".github/workflows/codeql.yml: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934",
+    ".github/workflows/release.yml: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 differs from latest stable v3.0.5@88b783939ccdbabad21b9a37510aed7fad5f2e60"
+  ],
+  "after_using_same_published_action_observations": [
+    ".github/workflows/codeql.yml: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934",
+    ".github/workflows/codeql.yml: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934"
+  ]
+}

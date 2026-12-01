@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "workflow_state_from_github_before_edit": "disabled_manually",
+  "release_trigger": "workflow_dispatch",
+  "required_tag_input_preserved": true,
+  "workflow_diff_limited_to_action_pin_and_its_annotations": true,
+  "new_release_action_version": "v3.0.5",
+  "new_release_action_commit": "88b783939ccdbabad21b9a37510aed7fad5f2e60",
+  "native_node_version": "v24.22.3",
+  "local_fixture_results": {
+    "old": {
+      "fresh": {
+        "exit_code": 0,
+        "asset_uploads": 4,
+        "release_updates": 1,
+        "requests": 13
+      },
+      "existing": {
+        "exit_code": 0,
+        "asset_uploads": 4,
+        "release_updates": 1,
+        "requests": 7
+      },
+      "missing-tag": {
+        "exit_code": 1,
+        "asset_uploads": 0,
+        "release_updates": 0,
+        "requests": 0
+      }
+    },
+    "current": {
+      "fresh": {
+        "exit_code": 0,
+        "asset_uploads": 4,
+        "release_updates": 1,
+        "requests": 13
+      },
+      "existing": {
+        "exit_code": 0,
+        "asset_uploads": 4,
+        "release_updates": 0,
+        "requests": 6
+      },
+      "missing-tag": {
+        "exit_code": 1,
+        "asset_uploads": 0,
+        "release_updates": 0,
+        "requests": 0
+      }
+    }
+  },
+  "socket_scope": "single owned loopback endpoint per control",
+  "github_release_or_tag_mutations": 0,
+  "remaining_action_pin_errors_in_same_audit_inventory": 2
+}

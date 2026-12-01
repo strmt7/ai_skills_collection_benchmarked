@@ -609,7 +609,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use the verified Linux phase cleanup and offline CocoIndex profile recovery. Extend detached acceptance to further skills and clients, complete provider portability and dependency gates, and retain the held workflow results.",
+      "next_action": "Use the verified Linux phase cleanup and refreshed action pin while keeping the release hold in place. Extend detached acceptance to further skills and clients, complete provider portability and dependency gates, and retain the held workflow results.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -739,6 +739,11 @@
           "path": "artifacts/research/2026-12-01/linux-provider-phase-reaping/review.json",
           "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab",
           "scope": "Offline CocoIndex profile rebuild, native indexed retrieval, exact exit status, private worker reaping and cache-lock release."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/disabled-release-action-pin/review.json",
+          "sha256": "400f04d673c15b9f4745c24fc433ca6c21f61a4cde64a88f45e251ea66efa43a",
+          "scope": "Disabled release workflow, exact stable action tag, and local Node 24 bundle controls."
         }
       ]
     },
@@ -787,7 +792,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The d78266df Apollo checkpoint completed ten GitHub push workflows with seven successes. The Linux and Windows validation matrix and coverage passed. Verify the next exact revision while retaining the held gate failures.",
+      "next_action": "The e40c2cd8 and 2fb565f8 Linux and documentation checkpoints passed their supported validation matrices and coverage uploads. Retain the held scanner outcomes and verify the release-action maintenance checkpoint.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",
