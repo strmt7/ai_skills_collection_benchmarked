@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Continue the Nx full build from the verified offline install, Gradle configuration, Cargo dependencies and writable Maven wrapper cache. Stage the Java 17 compiler, Maven project dependencies and .NET SDK on a host with sufficient build storage. Qualify an original build and positive verifier control alongside the remaining Node and Faiss/CUDA tasks and maintained runner and collector.",
+      "next_action": "Continue the frozen Nx build with the verified offline pnpm, Cargo, Gradle and Maven components. Qualify the .NET analyzer target and original full build in sufficient storage. Then qualify a positive original verifier control, the remaining Node and Faiss/CUDA tasks and maintained runner and collector.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -321,6 +321,11 @@
           "path": "artifacts/research/2026-12-01/nx-offline-build-prerequisites/review.json",
           "sha256": "1504c6a0a4dc30d630efb8e225553c48f2dadaae1754e7b3a8fe2b2cc03bec47",
           "scope": "Offline Cargo graph and the three pinned Git revisions, verified Maven distribution and private wrapper cache replay."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/nx-java-offline-components/review.json",
+          "sha256": "77c1da599d73b2113f85d4095d859c89e8f1cfa21bb4e30d639d70c40d4f8526",
+          "scope": "Verified Java 17, offline Gradle Kotlin compilation and a seven-module original offline Maven reactor."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -342,7 +347,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Strategic Compact has a complete two-file source review and a Linux checkpoint control for the maintained alternative. Bind the reviewed resource dispositions to the improvement ledger and continue bounded resource reviews. Keep candidate activation and comparative effectiveness tied to their own evidence.",
+      "next_action": "Publish the validated Strategic Compact ledger patch when the connector can deliver the candidate blob. Continue bounded resource reviews and qualify client activation and comparative effectiveness independently.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -406,6 +411,11 @@
           "path": "artifacts/research/2026-11-30/strategic-compact-linux/review.json",
           "sha256": "8930fe8a03e97721cc474b07c640c1dcee3fd14f7eda3a647c73d888802ea010",
           "scope": "Pinned Strategic Compact resource inventory, current upstream comparison and Linux process-resumption controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/strategic-compact-ledger-disposition/review.json",
+          "sha256": "cc7b45dbf1d5e105b0db127748de2012f955fbe7bb5ff5fa5a75dcc4bf9f6758",
+          "scope": "Exact Strategic Compact patch and full-catalog check of the prospective ledger."
         }
       ]
     },
@@ -423,7 +433,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Run the new hosted native Windows profile handle control and verify ordered cleanup after a sharing violation. Use the reconciled nine-slot TestEval pilot and the separate nine setup failures. Qualify a different public task before an independent comparison.",
+      "next_action": "Use the verified native Windows handle controls to investigate the original TestEval profile holder. Use the reconciled nine-slot pilot and its nine separate setup failures. Qualify any cleanup change and a different public task before an independent comparison.",
       "deliverables": [
         "All attempt transcripts and native results",
         "Usage and failure accounting",
@@ -462,6 +472,11 @@
           "path": "artifacts/research/2026-12-01/testeval-pilot-reconciliation/review.json",
           "sha256": "f4a984964de40409dc34484d44052a36406bb49308b8e54fd318baf924a089d8",
           "scope": "Five final messages and four timeouts across three matched tasks, zero exposures in nine separate setup-only failures, and the outstanding native Windows cleanup reproduction."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/windows-trial-profile-handle-control/review.json",
+          "sha256": "e26eb87d47566433751fa781c58aed59f452786547899dcb806fda7843ba4a21",
+          "scope": "Hosted native Windows handle control covering timeout cleanup, WinError 32 after job closure and profile removal after handle release."
         }
       ],
       "dependency_scope": "Per study"
@@ -549,7 +564,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use the verified Linux source-clone, detached, and hosted CocoIndex routes. Extend detached acceptance to additional skills and clients and complete the remaining provider portability and dependency gates. Keep failed held workflows in the record.",
+      "next_action": "Verify the repaired confined modern validator in hosted Windows controls. Extend detached acceptance from the admitted Linux CocoIndex route to further skills and clients. Retain the portability, dependency and held workflow results.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -659,6 +674,11 @@
           "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-result/review.json",
           "sha256": "bbc221ce44fce6470db669f82c00599c09aae9d62a5e63c890499e3425bbc8a6",
           "scope": "First successful native Linux and Windows CocoIndex job pair. The downloaded Linux artifact was verified against its exact commit, corpus, receipt hashes and five source spans."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/modern-grader-staged-import/review.json",
+          "sha256": "f82883273903f8bb1b6d95834742058e691843578f7c9f09820d8c1a08655432",
+          "scope": "Native pre-fix failure, reproduced staged import and post-fix portable replay for all 17 validator contracts."
         }
       ]
     },

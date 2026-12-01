@@ -1,0 +1,64 @@
+import hashlib
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+from pathlib import Path
+from urllib.parse import urlsplit
+
+state = Path(__file__).parent
+repo = Path.cwd()
+sys.path.insert(0, str(repo / 'tools'))
+import _linux_provider_process as supervisor
+
+source=state/'frozen-source'
+java = state/'java-21'
+compiler = state/'java-17'
+cache = state/'gradle-home'
+distribution = json.loads((state/'gradle-distribution.json').read_bytes())
+runner = cache/'wrapper/dists/gradle-8.14.3-bin'/distribution['distribution_cache_key']/'gradle-8.14.3/bin/gradle'
+assert runner.is_file() and os.access(runner,os.X_OK)
+status = lambda: subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=no'],timeout=20)
+assert status()==b'' and shutil.disk_usage(state).free>2*1024**3
+env={'PATH':str(java/'bin')+':/usr/bin:/bin','JAVA_HOME':str(java),'GRADLE_USER_HOME':str(cache)}
+proxy=[]
+for scheme in ('https','http'):
+    value=os.environ.get(scheme+'_proxy') or os.environ.get(scheme.upper()+'_PROXY')
+    if value:
+        url=urlsplit(value)
+        assert url.hostname and not url.username and not url.password
+        proxy.extend([f'-D{scheme}.proxyHost={url.hostname}',f'-D{scheme}.proxyPort={url.port or 80}'])
+command=[str(runner),'--no-daemon','--rerun-tasks','--max-workers=2','--console=plain','-Dorg.gradle.jvmargs=-Xmx768m',
+         '-Porg.gradle.java.installations.auto-download=false','-Porg.gradle.java.installations.paths='+str(compiler)]
+task=':gradle-batch-runner:compileJava'
+stop, low=threading.Event(),threading.Event()
+def watch():
+    while not stop.wait(1):
+        if shutil.disk_usage(state).free<1600*1024**2:
+            low.set()
+            os.kill(os.getpid(),signal.SIGINT)
+            break
+thread=threading.Thread(target=watch,daemon=True)
+thread.start()
+stages=[]
+try:
+    for stage,options in (('online',proxy),('offline',['--offline'])):
+        log=state/f'gradle-compile-cache-{stage}.log'
+        try:
+            with log.open('xb') as stream:
+                result=supervisor.run([*command,*options,task],source,env,stream,timeout=240,memory_limit=10*1024**3)
+        except KeyboardInterrupt:
+            if not low.is_set():
+                raise
+            result={'exit_code':None,'termination_reason':'disk_reserve'}
+        stages.append({'stage':stage,'task':task,'process':result,'native_log_sha256':hashlib.sha256(log.read_bytes()).hexdigest()})
+        if result['exit_code']!=0 or low.is_set():
+            break
+finally:
+    stop.set()
+    thread.join(timeout=3)
+assert status()==b''
+print(json.dumps({'gradle_version':'8.14.3','source_inputs_unchanged':True,'controls':stages},indent=2))

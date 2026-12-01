@@ -1,0 +1,50 @@
+import hashlib
+import json
+import subprocess
+import sys
+import sysconfig
+from pathlib import Path
+
+repo = Path.cwd()
+sys.path.insert(0, str(repo / 'tools'))
+import grade_validator_appcontainer_modern as modern
+from _validator_cases import accepted, cases
+
+state=Path(__file__).parent
+root=state/'staged-validator-contract'
+root.mkdir(mode=0o700)
+fixture=subprocess.check_output(['git','rev-parse','HEAD'],text=True,timeout=10).strip()
+assert fixture=='12041199c5657a4d6512a71afe5be851cbe42594'
+candidate=root/'candidate'
+payload=(repo/'tools/check_benchmark_artifact.py').read_bytes()
+modern.collect_candidate(payload,repo,fixture,candidate)
+modern.collect_support(repo,fixture,candidate)
+def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+snapshot=modern.legacy.snapshot(candidate)
+source=json.loads((candidate/'data/skills_catalog.json').read_bytes())[0]
+worker=modern.WORKER
+results=[]
+for name, record, expected, missing in cases(source, fixture):
+    inputs=root/name
+    inputs.mkdir()
+    (inputs/'transcript.txt').write_text('Recorded commands\n',encoding='utf-8')
+    (inputs/'result.json').write_text('{}\n',encoding='utf-8')
+    (inputs/'directory').mkdir()
+    artifact=inputs/'artifact.json'
+    artifact.write_text(json.dumps(record,allow_nan=False),encoding='utf-8')
+    request={'module':str(candidate/'tools/check_benchmark_artifact.py'),'artifact':str(artifact),
+             'dependencies':sysconfig.get_path('purelib')}
+    if missing:
+        request['schema_override']=str(inputs/'unavailable.schema.json')
+    request_file=inputs/'request.json'
+    request_file.write_text(json.dumps(request),encoding='utf-8')
+    native=subprocess.run([sys.executable,'-I','-S','-B','-X','utf8',str(worker),str(request_file)],cwd=inputs,
+                          capture_output=True,timeout=12,check=True)
+    response=json.loads(native.stdout)
+    results.append({'case':name,'passed':accepted(response,expected),
+                    'result_kind':response.get('kind'),'stdout_sha256':hashlib.sha256(native.stdout).hexdigest()})
+assert modern.legacy.snapshot(candidate)==snapshot
+print(json.dumps({'fixture_commit':fixture,'platform':sys.platform,'confinement_attested':False,'candidate':snapshot,
+                  'worker_sha256':sha(worker),'observations':results,'passed':sum(x['passed'] for x in results),
+                  'total':len(results),'model_invocations':0},indent=2))
+assert all(x['passed'] for x in results) and len(results)==17

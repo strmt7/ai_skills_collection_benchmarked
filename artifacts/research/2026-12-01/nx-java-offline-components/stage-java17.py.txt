@@ -1,0 +1,73 @@
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlparse
+
+state = Path(__file__).parent
+repo = Path.cwd()
+sys.path.insert(0, str(repo / 'tools'))
+import _linux_provider_process as supervisor
+
+metadata = json.loads((state / 'temurin-17-metadata.json').read_bytes())
+assert len(metadata) == 1
+release = metadata[0]
+binary = release['binary']
+package = binary['package']
+assert release['version']['major'] == 17 and release['vendor'] == 'eclipse'
+assert release['release_name'] == 'jdk-' + release['version']['openjdk_version']
+assert (binary['os'], binary['architecture'], binary['image_type'], binary['jvm_impl']) == ('linux','x64','jdk','hotspot')
+expected = package['checksum']
+curl = str(Path(shutil.which('curl')).resolve())
+archive = state / 'temurin-17-publisher.tar.gz'
+checksum_file = state / 'temurin-17-publisher.sha256'
+for path, field, limit in [(checksum_file, 'checksum_link', 2048), (archive, 'link', package['size'])]:
+    url = package[field]
+    parsed = urlparse(url)
+    assert parsed.scheme == 'https' and parsed.hostname == 'github.com'
+    assert parsed.path.startswith('/adoptium/temurin17-binaries/releases/download/')
+    subprocess.run([curl, '--fail', '--silent', '--show-error', '--location', '--proto', '=https', '--proto-redir', '=https',
+                    '--max-time', '180', '--max-filesize', str(limit), '--output', str(path), url], check=True, timeout=190)
+assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected == checksum_file.read_text().split()[0]
+assert archive.stat().st_size == package['size']
+unpack = state / 'temurin-17-extract'
+unpack.mkdir(mode=0o700)
+with tarfile.open(archive, 'r:gz') as distribution:
+    members = distribution.getmembers()
+    assert sum(member.size for member in members) < 450 * 1024**2
+    roots = set()
+    for member in members:
+        parts = PurePosixPath(member.name).parts
+        assert parts and parts[0].startswith('jdk-17.') and '..' not in parts
+        roots.add(parts[0])
+    assert len(roots) == 1
+    distribution.extractall(unpack, members=members, filter='data')
+java = state / 'java-17'
+(unpack / roots.pop()).rename(java)
+unpack.rmdir()
+control = state / 'java17-compilation'
+control.mkdir(mode=0o700)
+source = control / 'Verify17.java'
+source.write_text('public class Verify17 { public static void main(String[] args) { '
+                  'if (Runtime.version().feature() != 17) throw new IllegalStateException(); '
+                  'System.out.println("verified Java 17"); }}\n')
+env = {key:value for key,value in os.environ.items() if key not in {'JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','CLASSPATH'}}
+env['JAVA_HOME'] = str(java)
+commands = [('compiler-version', ['javac','-version']), ('compile', ['javac','--release','17',source.name]),
+            ('run', ['java','-cp',str(control),'Verify17'])]
+results = {}
+for phase, (command, *args) in commands:
+    log = control / (phase + '.log')
+    with log.open('xb') as stream:
+        receipt = supervisor.run([str(java/'bin'/command), *args], control, env, stream, timeout=45,
+                                 memory_limit=10 * 1024**3)
+    assert receipt['exit_code'] == 0
+    results[phase] = {'process':receipt,'output':log.read_text().strip()}
+assert results['compiler-version']['output'].startswith('javac 17.')
+assert results['run']['output'] == 'verified Java 17'
+print(json.dumps({'release':release['release_name'],'publisher_sha256':expected,'archive_bytes':archive.stat().st_size,
+                  'origin':package['link'],'native_linux_x86_64':True,'controls':results},indent=2))

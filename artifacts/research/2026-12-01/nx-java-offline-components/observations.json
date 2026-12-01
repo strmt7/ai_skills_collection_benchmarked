@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "frozen_nx_git_commit": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+  "java17_verified_compile_and_run": true,
+  "gradle_java17_detected": true,
+  "gradle_offline_compile_kotlin": true,
+  "gradle_compile_java_disposition": "NO-SOURCE",
+  "maven_offline_reactor_modules": 7,
+  "maven_initial_failure": "Java trust store rejected the approved proxy certificate. The system Java trust store succeeded with strict checksums.",
+  "dotnet_analyzer_source_sha256": "71da0149b14ce5a5fc52c9a01880430dc927491d7de83e9bd800209539dd5317",
+  "dotnet_analyzer_target": "net8.0",
+  "dotnet_8_feed_support_phase": "eol",
+  "dotnet_8_feed_latest_sdk": "8.0.428",
+  "full_build_rerun": false,
+  "model_invocations": 0
+}

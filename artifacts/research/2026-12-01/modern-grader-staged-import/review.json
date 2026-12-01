@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Hosted failure reproduced with staged helper files, restored source-lock support and isolated portable contract replay.",
+  "source_sha256": {
+    "tools/grade_validator_appcontainer_modern.py": "fbdfe982cf66ed2d77dbb3dc4ea81a346e5ae71de2654baca7c529725e04eb89",
+    "tools/appcontainer_validator_worker_modern.py": "cd0b687c96263680590cd23a3818710c97510b89ef9555a17d11e9a3d4d1bdb2",
+    "tools/_lib_b/source_lock.py": "8043574e0674a34726949b5005752f670e3c55917ca7b49739e607c8fa4df044",
+    "tools/check_benchmark_artifact.py": "d2b026bab5c9b04734690a2985b4be12e0b7d4fdb125c532f357ff23503da58d",
+    "tests/test_appcontainer_modern_grader.py": "e44ce5762c433434f9b95d56bbfd1162b65b19156c6cab08c46402e94c45a9b6"
+  },
+  "artifacts": {
+    "observations.json": "7ec88b0aa396f302e75e1333497389fb952859cb78476af1bffa3387270a35d3",
+    "portable-replay.json": "cd48ca2e9ea8c15fab2833a7de2fb10876b85b1490a9811f620732b8d61b530c",
+    "portable-replay.py.txt": "1ef638dc0daab3830b29e65a2e139e35086d5103ee0c1834ac7a3eb5aa347e7e"
+  },
+  "limitations": [
+    "The reference candidate passed 17 hosted checks; the current candidate encountered 17 import errors before the repair.",
+    "All 17 unchanged cases passed the portable replay after the repair. Native Windows acceptance of this revision is pending."
+  ]
+}

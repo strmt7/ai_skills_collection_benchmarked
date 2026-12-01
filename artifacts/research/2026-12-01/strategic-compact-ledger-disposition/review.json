@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Validated Strategic Compact ledger disposition and exact patch preserved for publication.",
+  "source_sha256": {
+    "data/improvement_ledger.json": "151a4a8d2833b70abd789400e50e16b2602ffcf3bc51c191c5eabce71125039e",
+    "artifacts/research/2026-11-30/strategic-compact-linux/review.json": "8930fe8a03e97721cc474b07c640c1dcee3fd14f7eda3a647c73d888802ea010"
+  },
+  "artifacts": {
+    "ledger.patch.txt": "1de00e9de22d1f9718c0a6900c558e0a578a3386419499856000bd1092729a27",
+    "observations.json": "06137d5669175dd1c51e5b590ecbcb59c213142433fc490709f64a2852997a91"
+  },
+  "limitations": [
+    "The candidate ledger passed all 673 catalog checks. The complete candidate blob did not reach GitHub through the connector.",
+    "The published ledger has 18 completed reviews. The retained patch preserves the validated update."
+  ]
+}

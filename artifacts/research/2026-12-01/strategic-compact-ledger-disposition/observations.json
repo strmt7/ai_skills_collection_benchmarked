@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "catalog_skills_checked": 673,
+  "candidate_completed_reviews": 19,
+  "validation_errors": [],
+  "candidate_git_blob": "9324ecbf0a01e202c66619a379a2c92f10c10596",
+  "candidate_bytes": 1331830,
+  "ledger_publication_status": "verified_patch_pending"
+}

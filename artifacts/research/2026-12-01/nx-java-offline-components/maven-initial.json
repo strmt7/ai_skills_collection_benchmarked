@@ -1,0 +1,25 @@
+{
+  "maven_version": "4.0.0-rc-5",
+  "source_inputs_unchanged": true,
+  "targets": [
+    "clean",
+    "package",
+    "-am",
+    "-pl",
+    "dev.nx.maven:maven-batch-runner,dev.nx.maven:maven3-adapter,dev.nx.maven:maven4-adapter"
+  ],
+  "controls": [
+    {
+      "stage": "online",
+      "process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 10737418240,
+        "timeout_seconds": 240,
+        "elapsed_seconds": 3.499
+      },
+      "native_log_sha256": "76b4fa0f176bb1d652e2f98bbe7e169b63f6cdcbfb865f2d92723ac4f7776215"
+    }
+  ]
+}

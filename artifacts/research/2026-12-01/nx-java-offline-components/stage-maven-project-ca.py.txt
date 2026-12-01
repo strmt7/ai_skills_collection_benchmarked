@@ -1,0 +1,68 @@
+import hashlib
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+from pathlib import Path
+from urllib.parse import urlsplit
+from xml.sax.saxutils import escape
+
+state = Path(__file__).parent
+repo = Path.cwd()
+sys.path.insert(0,str(repo/'tools'))
+import _linux_provider_process as supervisor
+
+source=state/'frozen-source'
+cache=state/'maven-user-home'
+local=cache/'repository'
+tmp=cache/'temporary'
+local.mkdir(exist_ok=True)
+tmp.mkdir(exist_ok=True)
+status=lambda: subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=no'],timeout=20)
+assert status()==b'' and shutil.disk_usage(state).free>2*1024**3
+env={'PATH':str(state/'java-17'/'bin')+':/usr/bin:/bin','JAVA_HOME':str(state/'java-17'),
+     'MAVEN_USER_HOME':str(cache),'MAVEN_SKIP_RC':'true',
+     'MAVEN_OPTS':f'-Duser.home={cache} -Djava.io.tmpdir={tmp} -Xmx768m -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts'}
+proxy=os.environ.get('https_proxy') or os.environ.get('HTTPS_PROXY')
+proxy_data=''
+if proxy:
+    endpoint=urlsplit(proxy)
+    assert endpoint.hostname and endpoint.scheme in {'http','https'} and not endpoint.username and not endpoint.password
+    proxy_data=(f'<proxies><proxy><id>environment</id><active>true</active><protocol>{endpoint.scheme}</protocol>'
+                f'<host>{escape(endpoint.hostname)}</host><port>{endpoint.port or 80}</port></proxy></proxies>')
+settings=cache/'project-settings.xml'
+settings.write_text('<settings>'+proxy_data+'</settings>\n',encoding='utf-8')
+command=['/bin/sh',str(source/'mvnw'),'--batch-mode','--no-transfer-progress','--strict-checksums',
+         '--settings',str(settings),'-Dmaven.repo.local='+str(local)]
+targets=['clean','package','-am','-pl','dev.nx.maven:maven-batch-runner,dev.nx.maven:maven3-adapter,dev.nx.maven:maven4-adapter']
+stop, low=threading.Event(),threading.Event()
+def watch():
+    while not stop.wait(1):
+        if shutil.disk_usage(state).free<1600*1024**2:
+            low.set()
+            os.kill(os.getpid(),signal.SIGINT)
+            break
+thread=threading.Thread(target=watch,daemon=True)
+thread.start()
+controls=[]
+try:
+    for stage,options in (('online',[]),('offline',['--offline'])):
+        log=state/f'maven-project-ca-{stage}.log'
+        try:
+            with log.open('xb') as stream:
+                result=supervisor.run([*command,*options,*targets],source,env,stream,timeout=240,memory_limit=10*1024**3)
+        except KeyboardInterrupt:
+            if not low.is_set():
+                raise
+            result={'exit_code':None,'termination_reason':'disk_reserve'}
+        controls.append({'stage':stage,'process':result,'native_log_sha256':hashlib.sha256(log.read_bytes()).hexdigest()})
+        if result['exit_code']!=0 or low.is_set():
+            break
+finally:
+    stop.set()
+    thread.join(timeout=3)
+assert status()==b''
+print(json.dumps({'maven_version':'4.0.0-rc-5','source_inputs_unchanged':True,'targets':targets,'controls':controls},indent=2))

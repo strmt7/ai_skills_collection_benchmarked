@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "revision": "12041199c5657a4d6512a71afe5be851cbe42594",
+  "run_id": 46637301829,
+  "job_id": 142607068652,
+  "artifact_id": 15482076040,
+  "archive_sha256": "dc593d419b1e1ffd3fd1889ff56fb1ab822a73d5b4cc2adc490f0b9b7ffc921a",
+  "source_paths_verified": 6,
+  "job_owned_timeout_cleanup_passed": true,
+  "controller_handle_winerror_after_closed_job": 32,
+  "profile_removed_after_handle_release": true,
+  "modern_grader_step_status": "failure",
+  "profile_control_step_status": "success",
+  "model_invocations": 0
+}

@@ -1,0 +1,32 @@
+{
+  "gradle_version": "8.14.3",
+  "source_inputs_unchanged": true,
+  "controls": [
+    {
+      "stage": "online",
+      "task": ":gradle-batch-runner:compileJava",
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 10737418240,
+        "timeout_seconds": 240,
+        "elapsed_seconds": 24.125
+      },
+      "native_log_sha256": "a5c9ef9d59945158fe9c581e8303b6cc1c87abff1ea1f24ad098b3074558c5a4"
+    },
+    {
+      "stage": "offline",
+      "task": ":gradle-batch-runner:compileJava",
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 10737418240,
+        "timeout_seconds": 240,
+        "elapsed_seconds": 16.422
+      },
+      "native_log_sha256": "9831c99e2a70c076f04b36b1487d7a66ba811c080dead6ed9f648db850494f92"
+    }
+  ]
+}

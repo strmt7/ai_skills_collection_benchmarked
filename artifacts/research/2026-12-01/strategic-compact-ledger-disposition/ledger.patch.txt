@@ -1,0 +1,44 @@
+diff --git a/data/improvement_ledger.json b/data/improvement_ledger.json
+index 05157f13..9324ecbf 100644
+--- a/data/improvement_ledger.json
++++ b/data/improvement_ledger.json
+@@ -857,12 +857,35 @@
+       },
+       "mirrored_path": "included/skills/by-category/agent-infrastructure-skill-creation/selected-structure-reference/strategic-compact",
+       "research": {
+-        "evidence": [],
+-        "status": "pending"
++        "evidence": [
++          {
++            "path": "artifacts/research/2026-11-30/strategic-compact-linux/review.json",
++            "sha256": "8930fe8a03e97721cc474b07c640c1dcee3fd14f7eda3a647c73d888802ea010"
++          }
++        ],
++        "resource_hash_policy": "catalog-canonical-v1",
++        "resources": {
++          "SKILL.md": {
++            "review_scope": "Read the locked instructions and verified the source against the current upstream package. The advertised hook is absent from the two-file package. A Linux control exercised the separate maintained checkpoint workflow.",
++            "sha256": "bf1429dbc4ece055ba2ff79b9dc3e926cfa1a39101a88ee8467de062d1a0e7f3",
++            "status": "reviewed"
++          },
++          "agents/openai.yaml": {
++            "review_scope": "Verified the source bytes, displayed name, default prompt, and implicit invocation policy. Activation behavior depends on the client.",
++            "sha256": "a91a8a63ad957b1d2429881a8d26d074b450179cc4ad1a5661797f06d0913a1c",
++            "status": "reviewed"
++          }
++        },
++        "status": "complete"
+       },
+       "revision": {
+-        "evidence": [],
+-        "status": "pending"
++        "evidence": [
++          {
++            "path": "artifacts/research/2026-11-30/strategic-compact-linux/review.json",
++            "sha256": "8930fe8a03e97721cc474b07c640c1dcee3fd14f7eda3a647c73d888802ea010"
++          }
++        ],
++        "status": "in_progress"
+       },
+       "source_repo": "affaan-m/everything-claude-code",
+       "source_signature": {

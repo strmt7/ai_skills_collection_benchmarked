@@ -1,0 +1,42 @@
+{
+  "release": "jdk-17.0.21.1+2",
+  "publisher_sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4",
+  "archive_bytes": 193630735,
+  "origin": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+  "native_linux_x86_64": true,
+  "controls": {
+    "compiler-version": {
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 10737418240,
+        "timeout_seconds": 45,
+        "elapsed_seconds": 0.181
+      },
+      "output": "javac 17.0.21.1"
+    },
+    "compile": {
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 10737418240,
+        "timeout_seconds": 45,
+        "elapsed_seconds": 0.795
+      },
+      "output": ""
+    },
+    "run": {
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 10737418240,
+        "timeout_seconds": 45,
+        "elapsed_seconds": 0.101
+      },
+      "output": "verified Java 17"
+    }
+  }
+}

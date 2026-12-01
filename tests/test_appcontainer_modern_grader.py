@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
+import sys
+import sysconfig
 
 import grade_validator_appcontainer as legacy
 import grade_validator_appcontainer_modern as modern
@@ -43,6 +46,29 @@ def test_support_files_come_from_the_selected_git_commit(tmp_path):
     with pytest.raises(ValueError, match="exact lowercase"):
         modern.collect_support(fixture, "HEAD", tmp_path / "other")
     assert not (tmp_path / "other").exists()
+
+
+def test_current_validator_imports_with_staged_support_only(tmp_path):
+    for name in (*modern.SUPPORT_FILES, "tools/check_benchmark_artifact.py"):
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(modern.ROOT / name, target)
+    dependencies = tuple(dict.fromkeys(sysconfig.get_path(name) for name in ("purelib", "platlib")))
+    subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-S",
+            "-c",
+            "import sys; sys.path[:0] = sys.argv[1:]; "
+            "from check_benchmark_artifact import validate_artifact; assert callable(validate_artifact)",
+            str(tmp_path / "tools"),
+            *dependencies,
+        ],
+        cwd=tmp_path,
+        check=True,
+        timeout=20,
+    )
 
 
 def test_overlapping_runtime_dependency_and_output_are_refused(tmp_path, monkeypatch):

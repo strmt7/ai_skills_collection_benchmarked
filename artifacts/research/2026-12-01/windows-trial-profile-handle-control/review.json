@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Native GitHub Windows control of trial profile cleanup after job closure.",
+  "source_sha256": {
+    ".github/workflows/appcontainer-controls.yml": "d695c29dfd188e65d8db3c01e5a22ead698bce3eb4329fb514949fa58ee3de48",
+    "tools/_trial_context.py": "21d2dc1c1e6951825b7f77c0cd71305e20ba7383c28e660084a51f0db013071f",
+    "tools/_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+    "tools/_windows_owned_python.py": "acf5b4e2d94758065cef125e5d6386ff741fe75e80bde2e66e0e67ac5e4a2651",
+    "tools/_windows_trial_process.py": "ab73c62bb12bb9e255bc321694860168b1cf9f555ffa3c589192ec0ac08aa9e2",
+    "tools/qualify_trial_profile_cleanup.py": "770a3b9d010cb250526dd120e9a6c835b8cbdf428ad213963051798b3676422b"
+  },
+  "artifacts": {
+    "native.json": "b98cae27f09e6c2d8857271ce27f706114875938e9fbd7a7346ca02cd25cb26e",
+    "observations.json": "3f2f0b7f8b53d081f8f819a19988645a8809a40b4dfa157db03fed715a7cdd5d"
+  },
+  "limitations": [
+    "The owned-process timeout released its file before the trial profile was removed.",
+    "A controller-owned handle induced WinError 32 after normal job closure. Closing it allowed removal.",
+    "The holder from the historical TestEval failure remains unidentified. This control made zero model invocations."
+  ]
+}

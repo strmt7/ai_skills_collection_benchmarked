@@ -733,6 +733,17 @@
       "sources": [
         ".github/workflows/cocoindex-provider.yml"
       ]
+    },
+    {
+      "id": "trial-profile-cleanup-windows",
+      "review": {
+        "path": "artifacts/research/2026-12-01/windows-trial-profile-handle-control/review.json",
+        "sha256": "e26eb87d47566433751fa781c58aed59f452786547899dcb806fda7843ba4a21"
+      },
+      "sources": [
+        ".github/workflows/appcontainer-controls.yml",
+        "tools/qualify_trial_profile_cleanup.py"
+      ]
     }
   ],
   "historical_reviews": [

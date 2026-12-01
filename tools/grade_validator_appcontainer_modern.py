@@ -41,6 +41,7 @@ SUPPORT_FILES = (
             "hashing",
             "io_utils",
             "logging_utils",
+            "source_lock",
         )
     ),
 )

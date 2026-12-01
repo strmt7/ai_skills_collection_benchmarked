@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Verified Java 17 compiler, original Gradle batch-runner compilation target and seven-module original Maven offline package run.",
+  "source_sha256": {
+    "artifacts/research/2026-12-01/nx-offline-build-prerequisites/review.json": "1504c6a0a4dc30d630efb8e225553c48f2dadaae1754e7b3a8fe2b2cc03bec47",
+    "tools/_linux_provider_process.py": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4"
+  },
+  "artifacts": {
+    "gradle-compile.json": "794e99a69bcfe250b17697118e20b16ca9c44632d304514f47006edc38ac39f6",
+    "gradle-toolchain.json": "e95d807cbf651f6fec2d45e21ca832868214d284d25833b6d393ec30a9484cab",
+    "java17.json": "024a7261104b07f4d7079d393199d799a7d389416c1b866f3ed58d86189e0bfe",
+    "maven-initial.json": "b8d7b4eebcb416717d12869265779d1e886fa88ef2c5b7a8e10ccb75cfea2035",
+    "maven-package.json": "5c3fb683b87f5fb0a1e06fe6f180d3327ac0b740c5dc2c24b1ce5205e35988b7",
+    "observations.json": "a8cae67df85ad91e565502d182d68c8819457fe34c960ab9c9f0e89162f850eb",
+    "stage-gradle-compile-cache.py.txt": "0a8275852d777dbe444f6c35e54166624a2397008520b11d098c4874b883424c",
+    "stage-java17.py.txt": "acbedad10d30b35f50bd7f3a4c97239c47b198956b48365f5cfdec6d7d4e142b",
+    "stage-maven-project-ca.py.txt": "177dc4318061476fb8e83628f2c34efbbdf216af756e2322653c8ea6a1cb8010"
+  },
+  "limitations": [
+    "The Gradle Kotlin prerequisite compiled offline. Gradle classified the Java task as NO-SOURCE.",
+    "All seven original Maven reactor modules passed an offline clean package command.",
+    "The full frozen Nx publisher build, .NET analyzer and positive verifier remain open. The native container staging budget exceeds available volume space."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "pre_fix_revision": "12041199c5657a4d6512a71afe5be851cbe42594",
+  "run_id": 46637301829,
+  "pre_fix_native_reference_passed": 17,
+  "pre_fix_native_current_passed": 0,
+  "pre_fix_native_current_total": 17,
+  "pre_fix_failure": "ImportError in the confined worker for every current validator case.",
+  "isolated_import_diagnosis": "The staged build_catalog imported _lib_b.source_lock, which was absent from SUPPORT_FILES.",
+  "pre_fix_regression_log_sha256": "703fe8a88a74219072b497f31fec3cc062082bc6693faf930ac1bc295d5e3158",
+  "portable_replay_passed": 17,
+  "portable_replay_total": 17,
+  "post_fix_windows_result_pending": true
+}
