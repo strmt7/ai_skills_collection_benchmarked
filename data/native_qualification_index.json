@@ -700,8 +700,8 @@
     {
       "id": "linux-detached-skill-package",
       "review": {
-        "path": "artifacts/research/2026-12-01/linux-detached-skill-package/review.json",
-        "sha256": "92e21f5f24502461b77cbeeb2da7329589aa73f5ccfbd30d60631f837d4f4428"
+        "path": "artifacts/research/2026-12-01/portable-skill-package-extraction/review.json",
+        "sha256": "3af9d0524b2744dc7ef0dae0555ce5c1d3303b4f846081dcd6f10a5620d4469d"
       },
       "sources": [
         "docs/installation.md",
@@ -1550,6 +1550,17 @@
         "sha256": "1798848a071da05b6b1d33ac623877693649f9cdc29536b65c3eda5805b99c6d"
       },
       "superseded_sources": []
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/linux-detached-skill-package/review.json",
+        "sha256": "92e21f5f24502461b77cbeeb2da7329589aa73f5ccfbd30d60631f837d4f4428"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
   "schema_version": 2

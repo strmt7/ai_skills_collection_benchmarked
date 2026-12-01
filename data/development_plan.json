@@ -599,7 +599,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use the verified native confined Windows validator and the admitted Linux CocoIndex delivery routes. Extend detached acceptance to further skills and clients, complete provider portability and dependency gates, and retain the held workflow results.",
+      "next_action": "Use verified skill ZIP installation that preserves executable modes for Unix resources. Extend detached acceptance to further skills and clients, complete provider portability and dependency gates, and retain the held workflow results.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -719,6 +719,11 @@
           "path": "artifacts/research/2026-12-01/modern-grader-hosted-repair/review.json",
           "sha256": "3a1fdc325c8bcc60380b2dd9f38ad4c1aa3855e01bfb95bb4ffaba136e32cd54",
           "scope": "Hosted current and reference 17-case controls, exact staged source-lock identity, and successful isolation and dependency integrity gates."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/portable-skill-package-extraction/review.json",
+          "sha256": "3af9d0524b2744dc7ef0dae0555ce5c1d3303b4f846081dcd6f10a5620d4469d",
+          "scope": "Verified staging, Unix permission fidelity, and concurrent installation refusal for portable skill ZIPs."
         }
       ]
     },

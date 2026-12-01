@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "python_version": "3.12.14",
+  "skill": "docx-anthropics",
+  "previous_archive_extraction": {
+    "archive": {
+      "collection_commit": "9a20ac60f4305e4b08df790b34f4d6d6fc15bbe6",
+      "skills": 1,
+      "files": 133,
+      "sha256": "84bf7f4396bc47003b9ba6e19947281588f5d02faf2cf8dced7227dfce2ed9f9",
+      "linux_cocoindex": true
+    },
+    "same_verified_archive": true,
+    "archive_members_exact_bytes_and_modes": 134,
+    "counts": {
+      "regular": 128,
+      "executable": 6
+    },
+    "mirrored_executable_members_restored": 6,
+    "destination_contains_spaces_and_unicode": true,
+    "previous_default_extract": {
+      "zip_executable_members": 6,
+      "python_zipfile_extracted_executable_members": 0,
+      "example_file": "sources/docx-anthropics/scripts/__init__.py",
+      "mode_on_disk": "0o600"
+    }
+  },
+  "current_export_and_extraction": {
+    "archive": {
+      "collection_commit": "d0f085a21429e09b3f19b5d634a6499d931cbfb5",
+      "skills": 1,
+      "files": 133,
+      "sha256": "3a086272993992bf41f58ad7fc6ab922f31364f196a85a86957a898c913cd705",
+      "linux_cocoindex": true
+    },
+    "archive_members_exact_bytes_and_modes": 134,
+    "file_modes": {
+      "0644": 128,
+      "0755": 6
+    },
+    "destination_contains_spaces_and_unicode": true
+  },
+  "focused_package_tests": {
+    "passed": 15,
+    "failed": 0,
+    "concurrent_extraction_single_destination": true,
+    "invalid_archive_left_no_installation": true,
+    "existing_installation_preserved": true
+  },
+  "model_invocations": 0
+}

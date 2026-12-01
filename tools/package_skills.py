@@ -12,6 +12,7 @@ import sys
 import tempfile
 import zipfile
 from collections.abc import Iterable, Iterator
+from contextlib import nullcontext
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -399,7 +400,7 @@ def assemble(root: Path, revision: str, identifiers: list[str], output: Path, *,
         put(archive, MANIFEST, manifest, "100644")
 
 
-def verify(path: Path) -> dict[str, Any]:
+def _verify_package(path: Path, destination: Path | None = None) -> dict[str, Any]:
     with path.open("rb") as raw, zipfile.ZipFile(raw) as archive:
         entries = archive.infolist()
         if len(entries) > MAX_FILES + 1 or sum(item.file_size for item in entries) > MAX_BYTES:
@@ -410,7 +411,8 @@ def verify(path: Path) -> dict[str, Any]:
         ):
             raise ValueError("Package members must be regular files with portable modes")
         inventory = portable_inventory(item.filename for item in entries)
-        manifest = strict_json(archive.read(MANIFEST).decode("utf-8"))
+        manifest_bytes = archive.read(MANIFEST)
+        manifest = strict_json(manifest_bytes.decode("utf-8"))
         if not isinstance(manifest, dict):
             raise ValueError("Package manifest must be a JSON object")
         files, skills, revision = (manifest.get(key) for key in ("files", "skills", "collection_commit"))
@@ -471,17 +473,30 @@ def verify(path: Path) -> dict[str, Any]:
                 raise ValueError(f"Package Git blob identity is missing: {name}")
             sha256 = hashlib.sha256()
             sha1 = hashlib.sha1(git_blob_header(member.file_size), usedforsecurity=False) if blob is not None else None
-            with archive.open(member) as source:
+            target = destination / name if destination is not None else None
+            if target is not None:
+                target.parent.mkdir(parents=True, exist_ok=True)
+            with archive.open(member) as source, target.open("xb") if target is not None else nullcontext() as copy:
                 while block := source.read(1024 * 1024):
                     sha256.update(block)
                     if sha1 is not None:
                         sha1.update(block)
+                    if copy is not None:
+                        copy.write(block)
             if sha256.hexdigest() != row["sha256"]:
                 raise ValueError(f"Package file digest differs: {name}")
             if sha1 is not None and sha1.hexdigest() != blob:
                 raise ValueError(f"Package Git blob checksum differs: {name}")
+            if target is not None and os.name != "nt":
+                target.chmod(mode & 0o777)
         raw.seek(0)
         digest = hashlib.file_digest(raw, "sha256").hexdigest()
+        if destination is not None:
+            target = destination / MANIFEST
+            with target.open("xb") as copy:
+                copy.write(manifest_bytes)
+            if os.name != "nt":
+                target.chmod((archive.getinfo(MANIFEST).external_attr >> 16) & 0o777)
         report: dict[str, Any] = {
             "collection_commit": revision,
             "skills": len(skills),
@@ -491,6 +506,31 @@ def verify(path: Path) -> dict[str, Any]:
         if linux_cocoindex:
             report["linux_cocoindex"] = True
         return report
+
+
+def verify(path: Path) -> dict[str, Any]:
+    return _verify_package(path)
+
+
+def extract(package: Path, destination: Path) -> dict[str, Any]:
+    if destination.exists() or destination.is_symlink():
+        raise ValueError("Choose a new installation directory")
+    with tempfile.TemporaryDirectory(prefix=".skill-install-", dir=destination.parent) as scratch:
+        staging = Path(scratch) / "package"
+        staging.mkdir(mode=0o700)
+        report = _verify_package(package, staging)
+        # Windows rename refuses an existing destination. On POSIX, reserve
+        # the name exclusively and then replace only our empty directory.
+        if os.name == "nt":
+            staging.rename(destination)
+        else:
+            destination.mkdir(mode=0o700)
+            try:
+                staging.replace(destination)
+            except BaseException:
+                destination.rmdir()
+                raise
+    return report
 
 
 def export(root: Path, identifiers: list[str], output: Path, *, linux_cocoindex: bool = False) -> dict[str, Any]:
@@ -525,6 +565,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     verifier = operation.add_parser("verify", help="Verify the file inventory and digests of a skill ZIP")
     verifier.add_argument("package", type=Path)
+    extractor = operation.add_parser("extract", help="Verify a skill ZIP and install it into a new directory")
+    extractor.add_argument("package", type=Path)
+    extractor.add_argument("--destination", type=Path, required=True)
     return parser
 
 
@@ -533,6 +576,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.operation == "export":
             result = export(ROOT, args.skill, args.output, linux_cocoindex=args.linux_cocoindex)
+        elif args.operation == "extract":
+            result = extract(args.package, args.destination)
         else:
             result = verify(args.package)
     except (

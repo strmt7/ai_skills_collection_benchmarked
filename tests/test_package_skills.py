@@ -3,9 +3,12 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import stat
 import subprocess
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Barrier
 from typing import Any
 
 import package_skills
@@ -109,6 +112,7 @@ def published_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 def test_export_uses_lock_and_resolves_all_delivered_routes(published_source: Path, tmp_path: Path) -> None:
     first, second = tmp_path / "one.zip", tmp_path / "another path.zip"
+    scratch = tmp_path / "detached workspace"
     report = package_skills.export(published_source, ["example-skill"], first)
     assert package_skills.export(published_source, ["example-skill"], second) == report
     assert first.read_bytes() == second.read_bytes()
@@ -123,8 +127,11 @@ def test_export_uses_lock_and_resolves_all_delivered_routes(published_source: Pa
         script = "sources/example-skill/scripts/run.sh"
         assert package.getinfo(script).external_attr >> 16 == 0o100755
         assert manifest["files"][script]["mode"] == "100755"
-        scratch = tmp_path / "detached"
-        package.extractall(scratch)
+    assert package_skills.extract(first, scratch) == report
+    assert (scratch / package_skills.MANIFEST).is_file()
+    if os.name != "nt":
+        assert stat.S_IMODE((scratch / script).stat().st_mode) == 0o755
+        assert stat.S_IMODE((scratch / "README.md").stat().st_mode) == 0o644
     entry = scratch / skill["entrypoint"]
     text = entry.read_text(encoding="utf-8")
     header = yaml.safe_load(text.split("---\n", 2)[1])
@@ -191,6 +198,10 @@ def test_verify_requires_exact_contents_and_runtime(published_source: Path, tmp_
     error = "required runtime" if removed else "file digest differs"
     with pytest.raises(ValueError, match=error):
         package_skills.verify(changed)
+    destination = tmp_path / "installation"
+    with pytest.raises(ValueError, match=error):
+        package_skills.extract(changed, destination)
+    assert not destination.exists() and not list(tmp_path.glob(".skill-install-*"))
 
 
 @pytest.mark.parametrize(
@@ -238,6 +249,49 @@ def test_failed_export_leaves_existing_user_files_untouched(published_source: Pa
     with pytest.raises(ValueError, match="new .zip"):
         package_skills.export(published_source, ["example-skill"], existing)
     assert existing.read_bytes() == b"user content"
+
+
+def test_extract_does_not_replace_an_existing_installation(published_source: Path, tmp_path: Path) -> None:
+    path = tmp_path / "skills.zip"
+    destination = tmp_path / "installation"
+    package_skills.export(published_source, ["example-skill"], path)
+    destination.mkdir()
+    marker = destination / "local.txt"
+    marker.write_bytes(b"user content")
+    with pytest.raises(ValueError, match="new installation directory"):
+        package_skills.extract(path, destination)
+    assert set(destination.iterdir()) == {marker}
+    assert marker.read_bytes() == b"user content"
+
+
+def test_concurrent_extract_publishes_one_installation(
+    published_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    package = tmp_path / "skills.zip"
+    destination = tmp_path / "installation"
+    expected = package_skills.export(published_source, ["example-skill"], package)
+    prepared = Barrier(2, timeout=10)
+    verify_package = package_skills._verify_package
+
+    def wait_for_both_extractions(path: Path, staging: Path | None = None) -> dict[str, Any]:
+        result = verify_package(path, staging)
+        prepared.wait()
+        return result
+
+    def extract() -> dict[str, Any] | None:
+        try:
+            return package_skills.extract(package, destination)
+        except FileExistsError:
+            return None
+
+    monkeypatch.setattr(package_skills, "_verify_package", wait_for_both_extractions)
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        first = executor.submit(extract)
+        second = executor.submit(extract)
+        results = [first.result(), second.result()]
+    assert results.count(expected) == 1 and results.count(None) == 1
+    assert (destination / package_skills.MANIFEST).is_file()
+    assert not list(tmp_path.glob(".skill-install-*"))
 
 
 @pytest.mark.parametrize("paths", [("Readme", "README"), ("Tools/a", "tools/b"), ("a", "A/b")])

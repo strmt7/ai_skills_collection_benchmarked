@@ -265,7 +265,7 @@ Retain the output SHA-256 to verify a copy before extraction.
 
 ```powershell
 $installation = Join-Path $env:TEMP 'ai-skills-installation'
-Expand-Archive -LiteralPath $package -DestinationPath $installation
+.\dev.ps1 python tools/package_skills.py extract $package --destination $installation
 ```
 
 On Linux x86_64, export and verify a package with the Linux CPU CocoIndex tools
@@ -275,15 +275,17 @@ from a locked development environment. Use a new destination for extraction.
 ```sh
 python3 tools/package_skills.py export --linux-cocoindex --skill '<catalog-id>' --output ai-skills-package.zip
 python3 tools/package_skills.py verify ai-skills-package.zip
-python3 -m zipfile -e ai-skills-package.zip ai-skills-installation
+python3 tools/package_skills.py extract ai-skills-package.zip --destination ai-skills-installation
 ```
 
 The extracted `README.md` gives the Linux setup and search commands. The
 provider installs in the extracted package, and search binds to a separately
 selected Git project. Page research requires an admitted Crawl4AI provider.
 
-Extract into a new directory. Open it in an agent that discovers
-`.agents/skills`, or provide the extracted `SKILL.md` path to your agent.
+`extract` verifies the archive while installing it into a new directory. On
+Linux it preserves executable permissions from the package. Open the directory
+in an agent that discovers `.agents/skills`, or provide the extracted `SKILL.md`
+path to your agent.
 Keep the package together so the agent can read the source material and
 mandatory policy. The extracted `README.md` explains provider setup.
 On Windows x64, the included launcher provisions missing mandatory tools

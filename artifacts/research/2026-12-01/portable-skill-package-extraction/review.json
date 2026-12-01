@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Verify and stage a portable skill ZIP before publishing its installation directory, and preserve declared Unix file modes.",
+  "source_sha256": {
+    "docs/installation.md": "d7a1b99b94819e654d592fc3d1c01af16da171a1d2ea5c19c434efd403ca101c",
+    "tests/test_package_skills.py": "4632c65f24481e4a65a41a5b2e4537ef5f02fe17d26675b990c286674753fc9d",
+    "tools/package_skills.py": "60d92b627fb94fe0e8c967fe124ed1a576273f25dd3b228184028544a65f2fcc"
+  },
+  "artifacts": {
+    "observations.json": "79dfbf820b613e71a61c4a33200a9a1c74fd682fcb0caa245030ff57f18122aa"
+  },
+  "limitations": [
+    "Local native verification used Linux x86_64. The Windows installation path is exercised by the regular hosted suite.",
+    "The sampled DOCX package has 134 files including its manifest. All matched the archive bytes and modes after installation, including six executable upstream resource files.",
+    "Reusing a prior ZIP required no archive conversion. Extraction checked archive integrity and file modes. Resource runtime compatibility requires separate execution controls."
+  ]
+}
