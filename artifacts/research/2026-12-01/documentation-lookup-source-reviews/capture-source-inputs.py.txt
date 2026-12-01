@@ -1,0 +1,46 @@
+import concurrent.futures
+import hashlib
+import json
+import subprocess
+import urllib.request
+from pathlib import Path
+
+root = Path.cwd()
+state = Path(__file__).parent
+capture = state / 'source-inputs'
+capture.mkdir(mode=0o700)
+omero = 'ZMB-UZH/omero-docker-extended'
+ecc = 'affaan-m/ECC'
+omero_pin = 'b7c7cfa2a057f08eb872aadae49d89f521480114'
+ecc_pin = 'c05b2d6614f62f6db0047669aa4eefb223d478f9'
+local_path = '.agents/skills/documentation-lookup'
+files = {
+    'omero-pinned-skill.md': (omero, omero_pin, local_path + '/SKILL.md', '47877a5ff0a0383f65881a29fa071b9357df53fd'),
+    'omero-pinned-interface.yaml': (omero, omero_pin, local_path + '/agents/openai.yaml', '8fb189c584e56d7809e3dcc8db57fb9e5eeaabea'),
+    'omero-pinned-baseline.md': (omero, omero_pin, 'third_party/ecc-v1.10.0/skills/documentation-lookup/SKILL.md', '148ac841f12fbb69b7e2efb2789d4f64db507f20'),
+    'ecc-pinned-skill.md': (ecc, ecc_pin, local_path + '/SKILL.md', 'e29e685256c001a61fa726477f77117cb78917e1'),
+    'ecc-pinned-interface.yaml': (ecc, ecc_pin, local_path + '/agents/openai.yaml', 'ea1a69370fcce6c69b77851af18c9f03e7e3c61c'),
+    'omero-current-skill.md': (omero, '269bd4b7545813b2bf367fa279686213392d95a3', local_path + '/SKILL.md', 'a78e447316cf846642e48e6bc32356c92408b1ea'),
+    'python-3.12.14-pathlib.rst': ('python/cpython', '2abcf904b8dac8c999d2b3aac76681abb333798a', 'Doc/library/pathlib.rst', None),
+    'python-3.13.5-pathlib.rst': ('python/cpython', '6cb20a219a860eaf687b2d968b41c480c7461909', 'Doc/library/pathlib.rst', None),
+}
+
+
+def acquire(item):
+    filename, (repo, commit, file, expected) = item
+    url = f'https://raw.githubusercontent.com/{repo}/{commit}/{file}'
+    with urllib.request.urlopen(url,timeout=20) as response:
+        data = response.read(180001)
+        assert response.status == 200 and 0 < len(data) <= 180000
+    path=capture/filename
+    with path.open('xb') as entry:
+        entry.write(data)
+    observed=subprocess.check_output(['git', 'hash-object', '--no-filters', str(path)],text=True,timeout=10).strip()
+    assert expected is None or expected==observed, (file,observed)
+    return filename, {'source':url,'repository':repo,'commit':commit,'path':file,'git_blob':observed,'bytes':len(data),
+                      'sha256':hashlib.sha256(data).hexdigest(),'git_inventory_match': expected is not None}
+
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+    record=dict(executor.map(acquire,files.items()))
+print(json.dumps(record,indent=2))

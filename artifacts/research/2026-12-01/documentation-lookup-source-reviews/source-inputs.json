@@ -1,0 +1,82 @@
+{
+  "omero-pinned-skill.md": {
+    "source": "https://raw.githubusercontent.com/ZMB-UZH/omero-docker-extended/b7c7cfa2a057f08eb872aadae49d89f521480114/.agents/skills/documentation-lookup/SKILL.md",
+    "repository": "ZMB-UZH/omero-docker-extended",
+    "commit": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+    "path": ".agents/skills/documentation-lookup/SKILL.md",
+    "git_blob": "47877a5ff0a0383f65881a29fa071b9357df53fd",
+    "bytes": 2587,
+    "sha256": "41aa4779225223a2d8399f7b549d9ca27851807f08c6e0254d4f525ce62400b4",
+    "git_inventory_match": true
+  },
+  "omero-pinned-interface.yaml": {
+    "source": "https://raw.githubusercontent.com/ZMB-UZH/omero-docker-extended/b7c7cfa2a057f08eb872aadae49d89f521480114/.agents/skills/documentation-lookup/agents/openai.yaml",
+    "repository": "ZMB-UZH/omero-docker-extended",
+    "commit": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+    "path": ".agents/skills/documentation-lookup/agents/openai.yaml",
+    "git_blob": "8fb189c584e56d7809e3dcc8db57fb9e5eeaabea",
+    "bytes": 265,
+    "sha256": "0bc973b71f294d112c53cb26e9b141d831ba54311c59796c2029fa52e2c018fe",
+    "git_inventory_match": true
+  },
+  "omero-pinned-baseline.md": {
+    "source": "https://raw.githubusercontent.com/ZMB-UZH/omero-docker-extended/b7c7cfa2a057f08eb872aadae49d89f521480114/third_party/ecc-v1.10.0/skills/documentation-lookup/SKILL.md",
+    "repository": "ZMB-UZH/omero-docker-extended",
+    "commit": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+    "path": "third_party/ecc-v1.10.0/skills/documentation-lookup/SKILL.md",
+    "git_blob": "148ac841f12fbb69b7e2efb2789d4f64db507f20",
+    "bytes": 4900,
+    "sha256": "89cc655f72a5e3a947e88b7bae419c068f9ea34101b3fc9e7129184432b507cd",
+    "git_inventory_match": true
+  },
+  "ecc-pinned-skill.md": {
+    "source": "https://raw.githubusercontent.com/affaan-m/ECC/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/documentation-lookup/SKILL.md",
+    "repository": "affaan-m/ECC",
+    "commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "path": ".agents/skills/documentation-lookup/SKILL.md",
+    "git_blob": "e29e685256c001a61fa726477f77117cb78917e1",
+    "bytes": 4901,
+    "sha256": "e171317c95add368192bfe127eff5873dacc55c7669db4e12b0bf03277ea9e67",
+    "git_inventory_match": true
+  },
+  "ecc-pinned-interface.yaml": {
+    "source": "https://raw.githubusercontent.com/affaan-m/ECC/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/documentation-lookup/agents/openai.yaml",
+    "repository": "affaan-m/ECC",
+    "commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "path": ".agents/skills/documentation-lookup/agents/openai.yaml",
+    "git_blob": "ea1a69370fcce6c69b77851af18c9f03e7e3c61c",
+    "bytes": 273,
+    "sha256": "84b64c4a05c6b142a522def6aad665ef1ac21c23c74785c6eac2f4a933e14e8b",
+    "git_inventory_match": true
+  },
+  "omero-current-skill.md": {
+    "source": "https://raw.githubusercontent.com/ZMB-UZH/omero-docker-extended/269bd4b7545813b2bf367fa279686213392d95a3/.agents/skills/documentation-lookup/SKILL.md",
+    "repository": "ZMB-UZH/omero-docker-extended",
+    "commit": "269bd4b7545813b2bf367fa279686213392d95a3",
+    "path": ".agents/skills/documentation-lookup/SKILL.md",
+    "git_blob": "a78e447316cf846642e48e6bc32356c92408b1ea",
+    "bytes": 2881,
+    "sha256": "0e002ca3adfbbbaef222bb10614f9c2f0a41e66f6595b0f446c05dd01abc12e2",
+    "git_inventory_match": true
+  },
+  "python-3.12.14-pathlib.rst": {
+    "source": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/library/pathlib.rst",
+    "repository": "python/cpython",
+    "commit": "2abcf904b8dac8c999d2b3aac76681abb333798a",
+    "path": "Doc/library/pathlib.rst",
+    "git_blob": "c5cf406372d90edfb9d444e61e6c8780deb43b06",
+    "bytes": 51821,
+    "sha256": "1c4ba9aabc2e36321dcfdc3b86daebace41aa39969eaedb449e4a385d6011af1",
+    "git_inventory_match": true
+  },
+  "python-3.13.5-pathlib.rst": {
+    "source": "https://raw.githubusercontent.com/python/cpython/6cb20a219a860eaf687b2d968b41c480c7461909/Doc/library/pathlib.rst",
+    "repository": "python/cpython",
+    "commit": "6cb20a219a860eaf687b2d968b41c480c7461909",
+    "path": "Doc/library/pathlib.rst",
+    "git_blob": "0e009e4337cdb8dfe01f01e70b74c4a97d345ec8",
+    "bytes": 61365,
+    "sha256": "d499cd5f56895cef6d145bd9f57b4400e556326ea10b1ebc9e75db42988ff459",
+    "git_inventory_match": true
+  }
+}

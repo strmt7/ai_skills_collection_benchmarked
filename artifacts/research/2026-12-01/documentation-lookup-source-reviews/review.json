@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Review three pinned documentation-lookup packages and qualify a portable version-check procedure with exact Git and CPU runtime observations.",
+  "source_sha256": {
+    "included/improved/skills/verify-versioned-documentation/SKILL.md": "25cfa1dd6a5dcab01111e707f2d49626a61d7d05bac7bb9a94a698fb3e4bce79",
+    "included/skills/by-category/omero-django-docker-lab-infrastructure/selected-omero-reference/documentation-lookup-omero-docker-extended/SKILL.md": "41aa4779225223a2d8399f7b549d9ca27851807f08c6e0254d4f525ce62400b4",
+    "included/skills/by-category/omero-django-docker-lab-infrastructure/selected-omero-reference/documentation-lookup-omero-docker-extended/agents/openai.yaml": "0bc973b71f294d112c53cb26e9b141d831ba54311c59796c2029fa52e2c018fe",
+    "included/skills/by-category/omero-django-docker-lab-infrastructure/selected-omero-reference/documentation-lookup-third-party-ecc-v1-10-0-documentation-lookup/SKILL.md": "89cc655f72a5e3a947e88b7bae419c068f9ea34101b3fc9e7129184432b507cd",
+    "included/skills/by-category/search-retrieval-web-automation/selected-structure-reference/documentation-lookup-everything-claude-code/SKILL.md": "e171317c95add368192bfe127eff5873dacc55c7669db4e12b0bf03277ea9e67",
+    "included/skills/by-category/search-retrieval-web-automation/selected-structure-reference/documentation-lookup-everything-claude-code/agents/openai.yaml": "84b64c4a05c6b142a522def6aad665ef1ac21c23c74785c6eac2f4a933e14e8b"
+  },
+  "artifacts": {
+    "capture-source-inputs.py.txt": "b4afa02578f531698dcb544918b0168ac2c476dd6d57e5a70d44896ff8fe1093",
+    "detached-observations.json": "481aa7c85944fe17e0d18a5c1e7a408b29b0bdaea8cbc3b06dedda82f20f120f",
+    "observations.json": "5f073ee33d100c82ab52b10d7c7fbcdfaa80ab3ba9f05572fc229588c136b763",
+    "source-inputs.json": "b69012d9e8b61d585e68a78741b212a1cb8c73e808f5c25733f8891e4735c45d",
+    "upstream-git.json": "52d2ac527c46ca9718b75b99d4662e169805c615790720d2be8520b078e032f8",
+    "verify-versioned-api.py.txt": "79e47943081df3f119bb6200e3ebed78836ecd81bffada372753f0824940c739",
+    "version-specific-pathlib.json": "2d94ec7749be829778f5064209c5ab44866fb614817ecd9c9e39cc3b222edb4f"
+  },
+  "limitations": [
+    "Source package reviews cover all five files reachable in the three pinned skill directories. The current Git heads and latest published release labels are recorded as separate observations.",
+    "The detached archive check covered file integrity and resolution of the original repository-relative baseline. The maintained skill was read separately through its standalone skill file.",
+    "The native Python test exercises one version-sensitive API decision. Automatic client activation, live Context7 calls, and comparative agent performance require separate qualification."
+  ]
+}

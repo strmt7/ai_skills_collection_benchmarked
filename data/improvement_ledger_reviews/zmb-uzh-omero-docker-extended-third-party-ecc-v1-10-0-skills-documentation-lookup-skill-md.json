@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+    "skill_dir_sha256": "25788c9865903341383116f71886102e6b67fa4d549b1a5a7ad1c8e581252700",
+    "skill_file_sha256": "89cc655f72a5e3a947e88b7bae419c068f9ea34101b3fc9e7129184432b507cd"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json",
+          "sha256": "fbd00fb9dc9b59f68695f3d8244deee50ec8fb8e02d7c009d295287be863cc5f"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "status": "reviewed",
+          "sha256": "89cc655f72a5e3a947e88b7bae419c068f9ea34101b3fc9e7129184432b507cd",
+          "review_scope": "Reviewed the complete Context7 resolution workflow, request scope, activation examples, and three-call budget. The package has one resource and its bytes matched the v2.0.0 vendored copy in the current OMERO Git tree. Live Context7 behavior requires separate qualification."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/verify-versioned-documentation/SKILL.md",
+          "sha256": "25cfa1dd6a5dcab01111e707f2d49626a61d7d05bac7bb9a94a698fb3e4bce79"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json",
+          "sha256": "fbd00fb9dc9b59f68695f3d8244deee50ec8fb8e02d7c009d295287be863cc5f"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "e95e18e3f0f23a5fec524f754a9cfb6421c043b83d2cb699b344bd3e16da0b18",
+    "skill_file_sha256": "e171317c95add368192bfe127eff5873dacc55c7669db4e12b0bf03277ea9e67"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json",
+          "sha256": "fbd00fb9dc9b59f68695f3d8244deee50ec8fb8e02d7c009d295287be863cc5f"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "status": "reviewed",
+          "sha256": "e171317c95add368192bfe127eff5873dacc55c7669db4e12b0bf03277ea9e67",
+          "review_scope": "Reviewed the complete Context7-only procedure, version matching and query/redaction instructions. Both package blobs are unchanged in the current canonical ECC repository. The maintained procedure uses official versioned evidence and sends a minimal external query."
+        },
+        "agents/openai.yaml": {
+          "status": "reviewed",
+          "sha256": "84b64c4a05c6b142a522def6aad665ef1ac21c23c74785c6eac2f4a933e14e8b",
+          "review_scope": "Checked the display fields, explicit Context7 prompt and implicit invocation flag. Live client activation and Context7 execution require separate controls."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/verify-versioned-documentation/SKILL.md",
+          "sha256": "25cfa1dd6a5dcab01111e707f2d49626a61d7d05bac7bb9a94a698fb3e4bce79"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json",
+          "sha256": "fbd00fb9dc9b59f68695f3d8244deee50ec8fb8e02d7c009d295287be863cc5f"
+        }
+      ]
+    }
+  }
+}

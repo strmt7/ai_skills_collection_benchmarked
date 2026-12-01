@@ -1,0 +1,143 @@
+{
+  "omero_pinned": {
+    "repo": "ZMB-UZH/omero-docker-extended",
+    "commit": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+    "truncated": false,
+    "all_entries": 769,
+    "items": [
+      {
+        "path": ".agents/skills/documentation-lookup/SKILL.md",
+        "sha": "47877a5ff0a0383f65881a29fa071b9357df53fd",
+        "size": 2587,
+        "mode": "100644"
+      },
+      {
+        "path": ".agents/skills/documentation-lookup/agents/openai.yaml",
+        "sha": "8fb189c584e56d7809e3dcc8db57fb9e5eeaabea",
+        "size": 265,
+        "mode": "100644"
+      },
+      {
+        "path": "third_party/ecc-v1.10.0/skills/documentation-lookup/SKILL.md",
+        "sha": "148ac841f12fbb69b7e2efb2789d4f64db507f20",
+        "size": 4900,
+        "mode": "100644"
+      }
+    ]
+  },
+  "omero_current": {
+    "repo": "ZMB-UZH/omero-docker-extended",
+    "commit": "269bd4b7545813b2bf367fa279686213392d95a3",
+    "truncated": false,
+    "allEntries": 1061,
+    "items": [
+      {
+        "path": ".agents/skills/documentation-lookup/SKILL.md",
+        "sha": "a78e447316cf846642e48e6bc32356c92408b1ea",
+        "size": 2881,
+        "mode": "100644"
+      },
+      {
+        "path": ".agents/skills/documentation-lookup/agents/openai.yaml",
+        "sha": "8fb189c584e56d7809e3dcc8db57fb9e5eeaabea",
+        "size": 265,
+        "mode": "100644"
+      },
+      {
+        "path": "third_party/ecc-v2.0.0/skills/documentation-lookup/SKILL.md",
+        "sha": "148ac841f12fbb69b7e2efb2789d4f64db507f20",
+        "size": 4900,
+        "mode": "100644"
+      }
+    ]
+  },
+  "omero_published_release_observed": {
+    "tag": "1.4.0-main.1",
+    "published": "2026-11-20T01:48:12Z"
+  },
+  "ecc_pinned": {
+    "truncated": false,
+    "fileCount": 5768,
+    "items": [
+      {
+        "path": ".agents/skills/documentation-lookup/SKILL.md",
+        "sha": "e29e685256c001a61fa726477f77117cb78917e1",
+        "size": 4901,
+        "mode": "100644"
+      },
+      {
+        "path": ".agents/skills/documentation-lookup/agents/openai.yaml",
+        "sha": "ea1a69370fcce6c69b77851af18c9f03e7e3c61c",
+        "size": 273,
+        "mode": "100644"
+      }
+    ]
+  },
+  "ecc_current": {
+    "repo": "affaan-m/ECC",
+    "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "truncated": false,
+    "allEntries": 6756,
+    "items": [
+      {
+        "path": ".agents/skills/documentation-lookup/SKILL.md",
+        "sha": "e29e685256c001a61fa726477f77117cb78917e1",
+        "size": 4901,
+        "mode": "100644"
+      },
+      {
+        "path": ".agents/skills/documentation-lookup/agents/openai.yaml",
+        "sha": "ea1a69370fcce6c69b77851af18c9f03e7e3c61c",
+        "size": 273,
+        "mode": "100644"
+      },
+      {
+        "path": ".cursor/skills/documentation-lookup/SKILL.md",
+        "sha": "148ac841f12fbb69b7e2efb2789d4f64db507f20",
+        "size": 4900,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/ja-JP/skills/documentation-lookup/SKILL.md",
+        "sha": "4b21510ab407247ffa9de1c95dc2cccc7b03f19c",
+        "size": 5349,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/zh-CN/skills/documentation-lookup/SKILL.md",
+        "sha": "a41bd1ecef3bf640848d28e3ca4c1803e3a020fc",
+        "size": 4828,
+        "mode": "100644"
+      },
+      {
+        "path": "skills/documentation-lookup/SKILL.md",
+        "sha": "8bb9de6232d1693cd19a8e035712371e7c0e4769",
+        "size": 4912,
+        "mode": "100644"
+      }
+    ]
+  },
+  "ecc_published_release_observed": {
+    "tag": "v2.2.3",
+    "published": "2026-10-01T23:00:36Z"
+  },
+  "ecc_canonical_name": {
+    "original": "affaan-m/everything-claude-code",
+    "canonical": "affaan-m/ECC",
+    "github_repository_id": 1136590548
+  },
+  "cpython_releases": [
+    {
+      "commit": "2abcf904b8dac8c999d2b3aac76681abb333798a",
+      "path": "Doc/library/pathlib.rst",
+      "bytes": 51821,
+      "git_blob": "c5cf406372d90edfb9d444e61e6c8780deb43b06"
+    },
+    {
+      "commit": "6cb20a219a860eaf687b2d968b41c480c7461909",
+      "path": "Doc/library/pathlib.rst",
+      "bytes": 61365,
+      "git_blob": "0e009e4337cdb8dfe01f01e70b74c4a97d345ec8"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+import json
+import re
+import subprocess
+from pathlib import Path
+
+state = Path(__file__).parent
+capture = state / 'source-inputs'
+versions = {'3.12.14': state.parent / 'dev-env/bin/python', '3.13.5': Path('/usr/bin/python3')}
+example = '''
+import json, sys
+from pathlib import Path
+path = Path(sys.argv[1]) / 'a file.txt'
+probe = getattr(Path,'from_uri',None)
+print(json.dumps({'version':sys.version.split()[0], 'api_present':probe is not None,
+                  'space_round_trip':(probe(path.as_uri()) == path) if probe else None}))
+'''
+observations={}
+for version,executable in versions.items():
+    docs=(capture/f'python-{version}-pathlib.rst').read_text()
+    directive=re.search(r'^\.\. classmethod:: Path\.from_uri\(uri\).*?(?=^\.\. |\Z)',docs,re.M|re.S)
+    observed=dict(json.loads(subprocess.check_output([str(executable),'-I','-c',example,str(state)],timeout=12)))
+    assert observed['version']==version
+    observed['documentation_directive']=directive is not None
+    observed['added_version_marker']= bool(directive and '.. versionadded:: 3.13' in directive.group())
+    observations[version]=observed
+assert not observations['3.12.14']['api_present'] and not observations['3.12.14']['documentation_directive']
+assert all(observations['3.13.5'][key] for key in ('api_present','space_round_trip','documentation_directive','added_version_marker'))
+print(json.dumps(observations,indent=2))

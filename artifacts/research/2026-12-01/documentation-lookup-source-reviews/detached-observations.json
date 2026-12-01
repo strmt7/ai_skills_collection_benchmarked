@@ -1,0 +1,19 @@
+{
+  "archive": {
+    "collection_commit": "d78266dfa6da922322ce6a93b1737facec18e96d",
+    "skills": 3,
+    "files": 80,
+    "sha256": "cd56d59acf06252bfb1b406f710674416eb9309077f03abdcf566fd40d169236",
+    "linux_cocoindex": true
+  },
+  "entrypoints": [
+    ".agents/skills/documentation-lookup-everything-claude-code/SKILL.md",
+    ".agents/skills/documentation-lookup-omero-docker-extended/SKILL.md",
+    ".agents/skills/documentation-lookup-third-party-ecc-v1-10-0-docume-4378a675a868/SKILL.md"
+  ],
+  "adapted_skill_baseline_reference": "third_party/ecc-v1.10.0/skills/documentation-lookup/SKILL.md",
+  "reference_resolves_from_detached_workspace": false,
+  "baseline_delivered_as_separate_catalog_entrypoint": true,
+  "baseline_delivered_source": "sources/documentation-lookup-third-party-ecc-v1-10-0-docume-4378a675a868/SKILL.md",
+  "model_invocations": 0
+}

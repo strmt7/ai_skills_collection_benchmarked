@@ -1,0 +1,16 @@
+{
+  "3.12.14": {
+    "version": "3.12.14",
+    "api_present": false,
+    "space_round_trip": null,
+    "documentation_directive": false,
+    "added_version_marker": false
+  },
+  "3.13.5": {
+    "version": "3.13.5",
+    "api_present": true,
+    "space_round_trip": true,
+    "documentation_directive": true,
+    "added_version_marker": true
+  }
+}

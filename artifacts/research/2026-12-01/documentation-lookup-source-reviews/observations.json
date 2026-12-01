@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "catalog_packages_reviewed": 3,
+  "pinned_files_verified": 5,
+  "reviewed_ids": [
+    "zmb-uzh-omero-docker-extended-agents-skills-documentation-lookup-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-documentation-lookup-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-documentation-lookup-skill-md"
+  ],
+  "omero_current_baseline_same_blob_after_move": true,
+  "ecc_current_package_bytes_unchanged": true,
+  "ecc_vendored_and_catalog_instruction_bodies_equal": true,
+  "detached_original_lookup_reference_missing": true,
+  "candidate": "included/improved/skills/verify-versioned-documentation/SKILL.md",
+  "candidate_sha256": "25cfa1dd6a5dcab01111e707f2d49626a61d7d05bac7bb9a94a698fb3e4bce79",
+  "candidate_loaded_from_standalone_path": true,
+  "candidate_pinned_source_links_checked": 4,
+  "exact_version_boundary_replayed": true,
+  "live_agent_activation_measured": false,
+  "model_invocations": 0
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+    "skill_dir_sha256": "e882cc097925f4e8a7a4353b05aad3b96374e2aefda900d7fef11a7b89f08492",
+    "skill_file_sha256": "41aa4779225223a2d8399f7b549d9ca27851807f08c6e0254d4f525ce62400b4"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json",
+          "sha256": "fbd00fb9dc9b59f68695f3d8244deee50ec8fb8e02d7c009d295287be863cc5f"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "status": "reviewed",
+          "sha256": "41aa4779225223a2d8399f7b549d9ca27851807f08c6e0254d4f525ce62400b4",
+          "review_scope": "Complete source hierarchy, workflow and secret-redaction guidance reviewed. The original workspace-relative baseline was absent after a verified detached installation. The current upstream version points to relocated baseline bytes and treats the link as provenance."
+        },
+        "agents/openai.yaml": {
+          "status": "reviewed",
+          "sha256": "0bc973b71f294d112c53cb26e9b141d831ba54311c59796c2029fa52e2c018fe",
+          "review_scope": "Checked the complete display, description, prompt and implicit invocation fields. The Git object is unchanged at the observed current source revision. Client activation remains unmeasured."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/verify-versioned-documentation/SKILL.md",
+          "sha256": "25cfa1dd6a5dcab01111e707f2d49626a61d7d05bac7bb9a94a698fb3e4bce79"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json",
+          "sha256": "fbd00fb9dc9b59f68695f3d8244deee50ec8fb8e02d7c009d295287be863cc5f"
+        }
+      ]
+    }
+  }
+}

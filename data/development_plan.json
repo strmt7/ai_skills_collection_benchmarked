@@ -367,7 +367,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Continue bounded per-skill reviews from the effective ledger. Include client activation controls and maintained portability revisions for source packages with unresolved limitations, then qualify comparative effectiveness separately.",
+      "next_action": "Continue bounded per-skill reviews from the effective ledger. Qualify explicit client activation and comparative behavior for the portable versioned-documentation revision and other maintained adaptations.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -446,6 +446,11 @@
           "path": "artifacts/research/2026-12-01/trailofbits-skill-source-reviews/review.json",
           "sha256": "352f972f22f016d144035da8d8c0be5a08125a21b1ba593577b0269220e9a1ae",
           "scope": "Two complete pinned one-file source reviews and a verified Linux-capable archive."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json",
+          "sha256": "fbd00fb9dc9b59f68695f3d8244deee50ec8fb8e02d7c009d295287be863cc5f",
+          "scope": "Three documentation-lookup source packages, detached baseline resolution, and a version-aware skill with native Python controls."
         }
       ]
     },
