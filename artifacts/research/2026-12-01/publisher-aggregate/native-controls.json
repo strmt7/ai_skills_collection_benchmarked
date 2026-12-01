@@ -1,0 +1,158 @@
+{
+  "publisher_revision": "4d3450d9216a590a8726fcb3604b5143daca776b",
+  "publisher_sha256": {
+    "evaluator/__init__.py": "54e9c140ed7500711f6e340c487e1a175d72cdffad3f27747fefc7461a13dadc",
+    "evaluator/base_evaluator.py": "7d8d4cce9d37a726f5fcdb26b42c05f70526dbab6062709cf4ac108d5f178f3a",
+    "evaluator/build_checker.py": "55ffa6288278d5329f85231098c0b1d470bc182c9b40dc13fa2a8671a9b3a96d",
+    "evaluator/unit_test_runner.py": "4eb50a5da8e47ba6d5cb1fa6b41de11011c5623be834ae9aabd6672d293d8d2c",
+    "evaluator/quality_analyzer.py": "d2221852687d27713f14d160698c711519aec90f4968e7912c472b1588962936"
+  },
+  "python": "3.12.14",
+  "pytest": "9.2.0",
+  "verification": "Original ModularEvaluator.evaluate_all against localized native command transport",
+  "controls": [
+    {
+      "case": "all-pass",
+      "task_scope": "Synthetic native control",
+      "status": "passed",
+      "score": 1.0,
+      "publisher_aggregate_sha256": "5765e0fa0433bb48d34f75f68158dba6f402ffb3558e417e490c0790db1a932e",
+      "receipt_sha256": "cf73d7af2f767684d82a7a71e1bfd33532fc26cab551079a92faf11495948645",
+      "submission_sha256": "db3a2901c965e80199532f9783cb0dff98d5ba76afc5629e7bceac83f7b608ac",
+      "reconstruction_sha256": "873f96e3ea717cc02c3bcadbadba23ace87f3ce010700777dc252d3044313fa3",
+      "source_unchanged": true,
+      "native_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "stage_status": [
+        "passed",
+        "passed"
+      ],
+      "stage_scores": [
+        1.0,
+        1.0
+      ],
+      "disabled_stage_omitted": true
+    },
+    {
+      "case": "fractional-unit",
+      "task_scope": "Synthetic native control",
+      "status": "passed",
+      "score": 0.833,
+      "publisher_aggregate_sha256": "b7000d0f88790e4dafc4c2d2c687848ad25d3b3c4ed84b86f9cb8658d1d7e692",
+      "receipt_sha256": "db87b712e9c3447c3e508467bceefb4966b1d55657ee81852d978bca82f3e9b3",
+      "submission_sha256": "530a5284a6bc07c369112477d1de23993cafb6d01c3e2ec992f3b850fa3b6120",
+      "reconstruction_sha256": "636232905dec232ba2e6b939fa4c1d174960f3789a9519843f3f6c638489b759",
+      "source_unchanged": true,
+      "native_exit_codes": [
+        0,
+        0,
+        1
+      ],
+      "stage_status": [
+        "passed",
+        "passed"
+      ],
+      "stage_scores": [
+        1.0,
+        0.6666666666666666
+      ],
+      "disabled_stage_omitted": true
+    },
+    {
+      "case": "build-failure",
+      "task_scope": "Synthetic native control",
+      "status": "failed",
+      "score": 0.333,
+      "publisher_aggregate_sha256": "3c119edd26b1d2b4aaebae3f9924e22ec1bf370f715c6b125336e1bb11e9fc4a",
+      "receipt_sha256": "792f5c45d16094f584ea75a99ef195bec5937bd548230c45fc132cc21bde6244",
+      "submission_sha256": "6aebaee62f7a7297d423646811a3ad654cc2e0858ed0555827c500889986693d",
+      "reconstruction_sha256": "6f73d4101dd15828e59ec819cc43f540b7533ae1b81c2b83321d3ab8c257f02b",
+      "source_unchanged": true,
+      "native_exit_codes": [
+        1,
+        0,
+        1
+      ],
+      "stage_status": [
+        "failed",
+        "failed"
+      ],
+      "stage_scores": [
+        0.0,
+        0.6666666666666666
+      ],
+      "disabled_stage_omitted": true
+    },
+    {
+      "case": "build-timeout",
+      "task_scope": "Synthetic native control",
+      "status": "failed",
+      "score": 0.5,
+      "publisher_aggregate_sha256": "5ece19dc202c5f556f6caa553a61dc06f07a49cef9d4fabbac457c95b8246927",
+      "receipt_sha256": "881b497425055744eb45925a5d53c641c72897c2e1e2bf46a1c78672400ad07f",
+      "submission_sha256": "db3a2901c965e80199532f9783cb0dff98d5ba76afc5629e7bceac83f7b608ac",
+      "reconstruction_sha256": "873f96e3ea717cc02c3bcadbadba23ace87f3ce010700777dc252d3044313fa3",
+      "source_unchanged": true,
+      "native_exit_codes": [
+        124,
+        0,
+        0
+      ],
+      "stage_status": [
+        "failed",
+        "passed"
+      ],
+      "stage_scores": [
+        0.0,
+        1.0
+      ],
+      "disabled_stage_omitted": true
+    }
+  ],
+  "complete_publisher_task_admissions": 0,
+  "model_invocations": 0,
+  "replay": {
+    "case": "fractional-unit",
+    "scope": {
+      "publisher_revision": "4d3450d9216a590a8726fcb3604b5143daca776b",
+      "publisher_config_sha256": "3aa8b7c16183dd4715abd0bdd47187c7e56b98955b3142ca3eb355bac2f22628",
+      "tasks": [
+        {
+          "task_id": "component/aggregate/fractional-unit",
+          "source_commit": "c5e06185269acfbfc8cf676963acd0e3282f1eee",
+          "ordered_evaluators": [
+            {
+              "level": "L1",
+              "method": "build_check"
+            },
+            {
+              "level": "L2",
+              "method": "unit_test"
+            }
+          ]
+        }
+      ]
+    },
+    "pytest_exit_code": 1,
+    "files": {
+      "publisher-aggregate.json": "{\n  \"details\": [\n    {\n      \"details\": {\n        \"command\": \"/workspace/scratch/ai-skills-cloud/dec1-locked-development-graph/dev/bin/python -m py_compile build.py\",\n        \"duration\": 0.11507028799678665,\n        \"exit_code\": 0\n      },\n      \"level\": \"L1\",\n      \"message\": \"Build succeeded\",\n      \"method\": \"build_check\",\n      \"score\": 1.0,\n      \"status\": \"passed\"\n    },\n    {\n      \"details\": {\n        \"actual_pass_rate\": 0.667,\n        \"duration\": 0.7218128810054623,\n        \"errors\": 0,\n        \"failed\": 1,\n        \"failed_tests\": [],\n        \"min_pass_rate\": 0.5,\n        \"passed\": 2,\n        \"skip_error_reasons\": [\n          \"4 == 7\"\n        ],\n        \"skipped\": 0,\n        \"test_command\": \"/workspace/scratch/ai-skills-cloud/dec1-locked-development-graph/dev/bin/python -m pytest test_fixture.py -v --tb=short -rs\",\n        \"total\": 3\n      },\n      \"level\": \"L2\",\n      \"message\": \"Tests passed: 2/3 (66.7%)\",\n      \"method\": \"unit_test\",\n      \"score\": 0.6666666666666666,\n      \"status\": \"passed\"\n    }\n  ],\n  \"failed\": 0,\n  \"level_scores\": {\n    \"L1\": {\n      \"average_score\": 1.0,\n      \"pass_rate\": 1.0\n    },\n    \"L2\": {\n      \"average_score\": 0.667,\n      \"pass_rate\": 1.0\n    }\n  },\n  \"overall_score\": 0.833,\n  \"overall_status\": \"passed\",\n  \"passed\": 2,\n  \"total_evaluations\": 2\n}\n",
+      "receipt.json": "{\n  \"publisher_config_sha256\": \"3aa8b7c16183dd4715abd0bdd47187c7e56b98955b3142ca3eb355bac2f22628\",\n  \"publisher_revision\": \"4d3450d9216a590a8726fcb3604b5143daca776b\",\n  \"reconstruction_sha256\": \"636232905dec232ba2e6b939fa4c1d174960f3789a9519843f3f6c638489b759\",\n  \"schema_version\": 1,\n  \"source_commit\": \"c5e06185269acfbfc8cf676963acd0e3282f1eee\",\n  \"stages\": [\n    {\n      \"admission_sha256\": \"a7856bfeb7c1ff84f8788daa002446f399f6e08fa3b22046dfd06eaa120a118b\",\n      \"level\": \"L1\",\n      \"method\": \"build_check\",\n      \"publisher_sha256\": \"0c783d22cc5a506d8e030f4bc200e8b07ee3cbb218de790fa43aef16711f32b7\",\n      \"reconstruction_sha256\": \"636232905dec232ba2e6b939fa4c1d174960f3789a9519843f3f6c638489b759\"\n    },\n    {\n      \"admission_sha256\": \"cbbb2b36a3c21112204a7223059feed03bfa2d5a1a5a94803110f0e2b7359e5f\",\n      \"level\": \"L2\",\n      \"method\": \"unit_test\",\n      \"publisher_sha256\": \"578973a02da0b17e9ae68aeb1dbbdecfdbab5bb830e030aee049934dc50e6987\",\n      \"reconstruction_sha256\": \"636232905dec232ba2e6b939fa4c1d174960f3789a9519843f3f6c638489b759\"\n    }\n  ],\n  \"submission_sha256\": \"530a5284a6bc07c369112477d1de23993cafb6d01c3e2ec992f3b850fa3b6120\",\n  \"summary_sha256\": \"b7000d0f88790e4dafc4c2d2c687848ad25d3b3c4ed84b86f9cb8658d1d7e692\",\n  \"task_id\": \"component/aggregate/fractional-unit\"\n}\n",
+      "reconstruction.json": "{\n  \"archive_sha256\": \"6a56c4a0820206c814dbffc8d313ef805774fb0f91241abc7371b860da5634b9\",\n  \"baseline_manifest_sha256\": \"530a5284a6bc07c369112477d1de23993cafb6d01c3e2ec992f3b850fa3b6120\",\n  \"deletes\": [],\n  \"directory_count\": 0,\n  \"file_count\": 3,\n  \"handoff_version\": 1,\n  \"status\": \"grader_tree_rebuilt\",\n  \"submission_manifest_sha256\": \"530a5284a6bc07c369112477d1de23993cafb6d01c3e2ec992f3b850fa3b6120\",\n  \"total_bytes\": 171,\n  \"writes\": {}\n}\n",
+      "stage-1/admission.json": "{\n  \"admitted\": true,\n  \"duration_seconds\": 0.11507028799678665,\n  \"exit_code\": 0,\n  \"expected_exit_code\": 0,\n  \"score\": 1.0,\n  \"status\": \"task_passed\",\n  \"task_id\": \"component/aggregate/fractional-unit\",\n  \"timed_out\": false\n}\n",
+      "stage-1/execution.json": "{\n  \"command\": \"cd /workspace/scratch/ai-skills-cloud/dec1-publisher-aggregate/native/fractional-unit/workspace && /workspace/scratch/ai-skills-cloud/dec1-locked-development-graph/dev/bin/python -m py_compile build.py\",\n  \"duration_seconds\": 0.11507028799678665,\n  \"execution_complete\": true,\n  \"exit_code\": 0,\n  \"remaining_owned_processes\": 0,\n  \"schema_version\": 1,\n  \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"timed_out\": false,\n  \"timeout_seconds\": 15\n}\n",
+      "stage-1/inventory.json": "{\n  \"build_command\": \"/workspace/scratch/ai-skills-cloud/dec1-locked-development-graph/dev/bin/python -m py_compile build.py\",\n  \"expected_exit_code\": 0,\n  \"schema_version\": 1,\n  \"task_id\": \"component/aggregate/fractional-unit\",\n  \"timeout_seconds\": 15,\n  \"working_dir\": \"/workspace/scratch/ai-skills-cloud/dec1-publisher-aggregate/native/fractional-unit/workspace\"\n}\n",
+      "stage-1/publisher.json": "{\n  \"details\": {\n    \"command\": \"/workspace/scratch/ai-skills-cloud/dec1-locked-development-graph/dev/bin/python -m py_compile build.py\",\n    \"duration\": 0.11507028799678665,\n    \"exit_code\": 0\n  },\n  \"level\": \"L1\",\n  \"message\": \"Build succeeded\",\n  \"method\": \"build_check\",\n  \"score\": 1.0,\n  \"status\": \"passed\"\n}\n",
+      "stage-1/stderr.native": "",
+      "stage-1/stdout.native": "",
+      "stage-2/admission.json": "{\n  \"candidate_skip_evidence\": {},\n  \"case_status\": {\n    \"test_fixture::test_case_1\": \"passed\",\n    \"test_fixture::test_case_2\": \"passed\",\n    \"test_fixture::test_case_3\": \"failed\"\n  },\n  \"errors\": 0,\n  \"failed\": 1,\n  \"passed\": 2,\n  \"score\": 0.6666666666666666,\n  \"sha256\": {\n    \"console\": \"23d2f259cfb9941e32af6d31a9f75a83c18a55cdc3ebc458883e12916503fab0\",\n    \"handoff_result\": \"636232905dec232ba2e6b939fa4c1d174960f3789a9519843f3f6c638489b759\",\n    \"inventory\": \"0a723a77c4bdeef448504624860b9d7ffebea63a8a115022bda8da2e587ac744\",\n    \"junit\": \"a817fb1f3abfa37bfa288f8cd9ffc4bc907f2b92ffee1387a4c8678296a39ded\",\n    \"publisher\": \"578973a02da0b17e9ae68aeb1dbbdecfdbab5bb830e030aee049934dc50e6987\",\n    \"submission_manifest\": \"530a5284a6bc07c369112477d1de23993cafb6d01c3e2ec992f3b850fa3b6120\"\n  },\n  \"skipped\": 0,\n  \"status\": \"native_pytest_result_verified\",\n  \"total\": 3\n}\n",
+      "stage-2/console.native": "============================= test session starts ==============================\nplatform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/scratch/ai-skills-cloud/dec1-locked-development-graph/dev/bin/python\nrootdir: /workspace/scratch/ai-skills-cloud/dec1-publisher-aggregate/native/fractional-unit/workspace\ncollecting ... collected 3 items\n\ntest_fixture.py::test_case_1 PASSED                                      [ 33%]\ntest_fixture.py::test_case_2 PASSED                                      [ 66%]\ntest_fixture.py::test_case_3 FAILED                                      [100%]\n\n=================================== FAILURES ===================================\n_________________________________ test_case_3 __________________________________\ntest_fixture.py:10: in test_case_3\n    assert VALUE == 7\nE   assert 4 == 7\n- generated xml file: /workspace/scratch/ai-skills-cloud/dec1-publisher-aggregate/native/fractional-unit/pytest.xml.native -\n========================= 1 failed, 2 passed in 0.02s ==========================\n",
+      "stage-2/inventory.json": "{\n  \"candidate_skips\": {},\n  \"cases\": {\n    \"test_fixture.py::test_case_1\": \"test_fixture::test_case_1\",\n    \"test_fixture.py::test_case_2\": \"test_fixture::test_case_2\",\n    \"test_fixture.py::test_case_3\": \"test_fixture::test_case_3\"\n  },\n  \"collection_policy\": {\n    \"excluded_directory_names\": [\n      \".mypy_cache\",\n      \".pytest_cache\",\n      \".ruff_cache\",\n      \"__pycache__\"\n    ],\n    \"max_depth\": 32,\n    \"max_directories\": 2048,\n    \"max_file_bytes\": 8388608,\n    \"max_files\": 2048,\n    \"max_total_bytes\": 67108864,\n    \"max_total_path_bytes\": 4194304,\n    \"timeout_seconds\": 60\n  },\n  \"min_pass_rate\": 0.5,\n  \"pytest_version\": \"9.2.0\",\n  \"rootdir\": \"/workspace/scratch/ai-skills-cloud/dec1-publisher-aggregate/native/fractional-unit/workspace\",\n  \"schema_version\": 2\n}\n",
+      "stage-2/publisher.json": "{\n  \"details\": {\n    \"actual_pass_rate\": 0.667,\n    \"duration\": 0.7218128810054623,\n    \"errors\": 0,\n    \"failed\": 1,\n    \"failed_tests\": [],\n    \"min_pass_rate\": 0.5,\n    \"passed\": 2,\n    \"skip_error_reasons\": [\n      \"4 == 7\"\n    ],\n    \"skipped\": 0,\n    \"test_command\": \"/workspace/scratch/ai-skills-cloud/dec1-locked-development-graph/dev/bin/python -m pytest test_fixture.py -v --tb=short -rs\",\n    \"total\": 3\n  },\n  \"level\": \"L2\",\n  \"message\": \"Tests passed: 2/3 (66.7%)\",\n  \"method\": \"unit_test\",\n  \"score\": 0.6666666666666666,\n  \"status\": \"passed\"\n}\n",
+      "stage-2/pytest.xml.native": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"3\" time=\"0.028\" timestamp=\"2026-12-01T22:19:27.283915+00:00\" hostname=\"9cb69fbbf79d\"><testcase classname=\"test_fixture\" name=\"test_case_1\" time=\"0.000\" /><testcase classname=\"test_fixture\" name=\"test_case_2\" time=\"0.000\" /><testcase classname=\"test_fixture\" name=\"test_case_3\" time=\"0.000\"><failure message=\"assert 4 == 7\">test_fixture.py:10: in test_case_3\n    assert VALUE == 7\nE   assert 4 == 7</failure></testcase></testsuite></testsuites>",
+      "submission.json": "{\n  \"atomic_snapshot\": false,\n  \"collection_version\": 1,\n  \"directories\": [],\n  \"directory_count\": 0,\n  \"excluded\": [],\n  \"file_count\": 3,\n  \"files\": {\n    \"build.py\": {\n      \"bytes\": 10,\n      \"sha256\": \"0b7f2af2cefe42be399646e5425f921a34d703504e0720f702f2747eace5ff40\"\n    },\n    \"source.py\": {\n      \"bytes\": 10,\n      \"sha256\": \"0b7f2af2cefe42be399646e5425f921a34d703504e0720f702f2747eace5ff40\"\n    },\n    \"test_fixture.py\": {\n      \"bytes\": 151,\n      \"sha256\": \"18a3b2393bb7a0b9ad579c985adbe18adf51b2192a77c30a0c4de77919177d9e\"\n    }\n  },\n  \"policy\": {\n    \"excluded_directory_names\": [\n      \".mypy_cache\",\n      \".pytest_cache\",\n      \".ruff_cache\",\n      \"__pycache__\"\n    ],\n    \"max_depth\": 32,\n    \"max_directories\": 2048,\n    \"max_file_bytes\": 8388608,\n    \"max_files\": 2048,\n    \"max_total_bytes\": 67108864,\n    \"max_total_path_bytes\": 4194304,\n    \"timeout_seconds\": 60\n  },\n  \"post_inventory_matches\": true,\n  \"precondition\": \"All subject execution must be stopped before capture.\",\n  \"status\": \"collected\",\n  \"total_bytes\": 171\n}\n"
+    }
+  }
+}

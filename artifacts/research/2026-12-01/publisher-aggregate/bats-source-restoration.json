@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "source_repository": "bats-core/bats-core",
+  "source_commit": "d9faff0d7bc32e7adebc6552446f978118d3ab3b",
+  "source_tree": "6a36de030cfb0accc8da2045063222fb4af54603",
+  "git_inventory_sha256": "cfe7d6bcf93b01e68477f153d40a3362320f74f5fe8ab2ce02a468cf530a87d7",
+  "mode_inventory": {
+    "100644": 334,
+    "100755": 32,
+    "120000": 10,
+    "040000": 83
+  },
+  "all_376_tracked_blob_identities_verified": true,
+  "links": [
+    {
+      "path": "test/fixtures/parallel/setup_file/setup_file1.bats",
+      "target": "./setup_file.bats",
+      "target_blob_sha1": "ced6ae6b187f5af43c8e9f0a63476e8e35669d56",
+      "lexically_inside": true,
+      "direct_tracked_target": true
+    },
+    {
+      "path": "test/fixtures/parallel/setup_file/setup_file2.bats",
+      "target": "./setup_file.bats",
+      "target_blob_sha1": "ced6ae6b187f5af43c8e9f0a63476e8e35669d56",
+      "lexically_inside": true,
+      "direct_tracked_target": true
+    },
+    {
+      "path": "test/fixtures/parallel/setup_file/setup_file3.bats",
+      "target": "./setup_file.bats",
+      "target_blob_sha1": "ced6ae6b187f5af43c8e9f0a63476e8e35669d56",
+      "lexically_inside": true,
+      "direct_tracked_target": true
+    },
+    {
+      "path": "test/fixtures/parallel/suite/parallel2.bats",
+      "target": "parallel1.bats",
+      "target_blob_sha1": "047791bd06edc7220be4bd87e0c3fac4e557e974",
+      "lexically_inside": true,
+      "direct_tracked_target": true
+    },
+    {
+      "path": "test/fixtures/parallel/suite/parallel3.bats",
+      "target": "parallel1.bats",
+      "target_blob_sha1": "047791bd06edc7220be4bd87e0c3fac4e557e974",
+      "lexically_inside": true,
+      "direct_tracked_target": true
+    },
+    {
+      "path": "test/fixtures/parallel/suite/parallel4.bats",
+      "target": "parallel1.bats",
+      "target_blob_sha1": "047791bd06edc7220be4bd87e0c3fac4e557e974",
+      "lexically_inside": true,
+      "direct_tracked_target": true
+    },
+    {
+      "path": "test/fixtures/suite/recursive_with_symlinks/subsuite",
+      "target": "../recursive/subsuite/",
+      "target_blob_sha1": "202fe8d8c2419decbc318f833497863c815f5722",
+      "lexically_inside": true,
+      "direct_tracked_target": true
+    },
+    {
+      "path": "test/fixtures/suite/recursive_with_symlinks/test.bats",
+      "target": "../recursive/test.bats",
+      "target_blob_sha1": "7a67abe32054a8bf8c8708f0575a0ae6a76e1cd7",
+      "lexically_inside": true,
+      "direct_tracked_target": true
+    },
+    {
+      "path": "test/fixtures/suite_setup_teardown/pick_up_toplevel/folder1/setup_suite.bash",
+      "target": "../setup_suite.bash",
+      "target_blob_sha1": "339912cb621a6116a0df0dfbfea3876b0229f068",
+      "lexically_inside": true,
+      "direct_tracked_target": true
+    },
+    {
+      "path": "test/fixtures/suite_setup_teardown/pick_up_toplevel/folder2/setup_suite.bash",
+      "target": "../setup_suite.bash",
+      "target_blob_sha1": "339912cb621a6116a0df0dfbfea3876b0229f068",
+      "lexically_inside": true,
+      "direct_tracked_target": true
+    }
+  ],
+  "native_bats": "Bats 1.13.0",
+  "native_tap": "1..1\nok 1 pinned checkout has a runnable Bats executable\n",
+  "scope": "Exact Git source restoration under Linux. The test exercised the upstream Bats CLI. The frozen publisher verifier remains separately blocked.",
+  "counted_attempts": 0
+}

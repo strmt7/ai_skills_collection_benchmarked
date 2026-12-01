@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "collection_source_revision": "c32d459b9fac0c6a8b10fb3bf2aab8842e533208",
+  "scope": "Ordered publisher aggregate verification after independent stage admission, with local native command and pinned Linux source-restoration controls.",
+  "source_sha256": {
+    "artifacts/research/2026-12-01/publisher-cohort-status/cohort-report.json": "fb8d5e12b56f0f2ee905e9d340d213b837bf0f28ac2c9627b2c5ccefcba56ea7",
+    "docs/development-status.md": "c8a4f324a5d8994a0fe85cbb9154e2663b72bc75499a824da24ac77c0debbf90",
+    "docs/publisher-aggregate.md": "e9afa83d1283cdd683073b4b0fd7cd61c7f453b5916046b52b084c59a6f0a731",
+    "tests/test_swe_skills_bench_aggregate.py": "c1c28cc609809e45f0b66ea1c5179e8e7dd18ac6bf8e614ebe00fc5221c1d22f",
+    "tools/_catalog_publication.py": "e6cdd657a3e77c2246db90ec9ee7368feb787210631ce1a433e978c33209aaac",
+    "tools/_trial_collection_manifest.py": "92766b10b195a87884022c1cdb2b4d292e4464d31334abe8a4b969f3293f626b",
+    "tools/_trial_collection_policy.py": "ff2b6163130348c7f5c6a1315c3b93e94abd1e93e607d6759e73ab1df88ee2c8",
+    "tools/_trial_transcript.py": "5d27850c37e4bcc99c5d1bbc7d47cb81ac74b7dd94dd2af17dffc36f953d38ec",
+    "tools/report_publisher_cohort.py": "f5e5c79049ac25c5844794f9ba22443495b62852a047f2f69cca3843866638ad",
+    "tools/transfer_benchmark_submission.py": "aa8abf2156e2274200360465dc8bf7b36e7218f7843c2682fe0d6d34414c6faa",
+    "tools/verify_swe_skills_bench_aggregate.py": "4469cc7b7f1a9063e36c5d2423433a85dd12c35d4526c88690883b49fab0d426",
+    "tools/verify_swe_skills_bench_build_result.py": "34807820d4350706cffcf10e03ccf290f5420e634034d2ff1f6b88207754a563",
+    "tools/verify_swe_skills_bench_pytest_result.py": "5f6af07acc181f1c56cdd30feb3bc9fe4589b30991c204db4565eea574137545"
+  },
+  "artifacts": {
+    "native-controls.json": "8f5a3e336f609933f34e459a76f2294446835dbce34bd4bb6a9f22445a961383",
+    "bats-source-restoration.json": "80fd943b8f77fd6eda11936c016013db0628c48379ae40ba154f71fdf2391dfc"
+  },
+  "limitations": [
+    "The original modular evaluator ran with a localized native command transport and standard logging. Its evaluator modules were checked against all five frozen SHA-256 values.",
+    "Four synthetic source controls reproduce original aggregate behavior. One retains byte-exact build, pytest, capture, reconstruction and publisher evidence for offline replay.",
+    "The Linux Git restoration verified actual Bats source bytes and modes. Cross-platform capture, original publisher verification, full project builds, and model admission have separate requirements."
+  ]
+}

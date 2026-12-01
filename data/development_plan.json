@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Use the exact source inventories to qualify a versioned native handoff and same-submission ordered stages. Keep the frozen scopes and capture limits intact while qualifying any revised contract. Use the verified Python image and preserved Go archive, resolve the two original Node images, and complete runtime, hardware and scorer evidence.",
+      "next_action": "Qualify one full original two-stage task in the native controller and seal its ordered aggregate for the same submission. Carry the verified source modes and links through a versioned handoff, retaining frozen source scopes and capture limits. Use the verified Python image and preserved Go archive, resolve the two original Node images, and complete runtime, hardware and scorer evidence.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -361,6 +361,11 @@
           "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
           "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
           "scope": "All 12 pinned source tree inventories, the 36 scheduled slots, the original evaluator order, and capture ceiling comparisons."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/publisher-aggregate/review.json",
+          "sha256": "c5ad7981bb03138c048611606fa6c98d47209b114021a9ed8d35ab0844f34d82",
+          "scope": "Original publisher modular aggregation matched four CPU controls. Pinned Bats source restoration passed with exact tracked modes and bytes."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -982,6 +987,11 @@
           "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
           "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
           "scope": "Current implementation handoff with source-bound architecture, portability, and continuation steps."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/publisher-aggregate/review.json",
+          "sha256": "c5ad7981bb03138c048611606fa6c98d47209b114021a9ed8d35ab0844f34d82",
+          "scope": "Second source-bound CPU handoff checks the ordered aggregate and Linux source topology before the controller and client migrations."
         }
       ]
     },
