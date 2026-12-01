@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Frozen Nx dependency preparation, native offline build and pristine starting-tree scorer controls in the publisher image, and exact toolchain provenance.",
+  "source_sha256": {
+    "artifacts/research/2026-11-13/swe-toolchain-capsule/selected-environment-metadata.json": "9ab22feb0e7151ad3f2b77280bb82a499a954771d8bfadcaa4620493a0d99fbd",
+    "artifacts/research/2026-11-13/swe-toolchain-capsule/registry-inventory.json": "be7032f23dd22070ee08c8f415ff05aaca40d1dfdf55edb7b6958b3a94879dfe",
+    "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+    "tools/_linux_provider_process.py": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4"
+  },
+  "artifacts": {
+    "build-sdk-packet.py.txt": "fa7c63dfbbb5aa8df0b2c58f395babb744ecf1990086068927e170cec49022e5",
+    "observations.json": "cbe5d9df0c00de3ee2278f1b0f871f996d31bdf20f8031616f4d0c14c73386bb",
+    "offline-install.py.txt": "58e8b28fd123990da7b8d64c8bc3ea758bdddc22f0b2ed962109098879ace3ff",
+    "provision-pnpm.py.txt": "1b5a149bb0a676a1012f582e327bbccff7d9f6d3ac1527035d9b298d8c160334",
+    "publisher-build-retry.py.txt": "5304529335026b5f88b3d3d938520e5d6949e18b7fa05ad228bc59cfcc569769",
+    "publisher-build-with-full-gradle-cache.py.txt": "980e6e58e2cdbd1b035b055aeaa3ccb35a3fdcef53aa0b1c4b0970668380f26f",
+    "publisher-build-with-java-gradle.py.txt": "fcf65c2e0e41333ec49cbf52cd698d08052b1a9e7f47f4d68f6e87daa4c0b0b4",
+    "publisher-scorer.py.txt": "8ac9b88ce9c4dfc1781ffa7bf5fd06b9e95bc8838accb5bdd4672da8568aad32",
+    "publisher-sdk-control.py.txt": "395789545d978ba319d8acc6edb1789d8d235432c6ea41e5d03931f59c3c4c8f",
+    "stage-deps-ca.py.txt": "c9df3adc75c8689b36cd5292673088457a846a53435dab72ff6fe0c4bfc4f786",
+    "stage-gradle-graph.py.txt": "9a7ea2dc76d84365abaedeed6ea07b1ee73fd2e391fe750de17d9415b0ddd76a",
+    "stage-gradle.py.txt": "58864e29202a7d348f3facf761b86c6ec0d4d30d6e4ac671a8cf0f7c31927708",
+    "stage-java.py.txt": "3788dcd31c658834b53d59893eac8a96b061cc369666d6570145aa4fa78299e2",
+    "stage-kotlin-plugin-bounded.py.txt": "058a2dae7d45300872c4e6533e83731d424e562849b75a3461cf2b640aa9172e",
+    "stage-nx-graph-plugin.py.txt": "cde038f676028a56638dde5e6c9a9a65db1e6c2f8ccc0262cba3fe5d5dffdd51",
+    "stage-rust.py.txt": "b33a01466bb5788af3a47d1b7d88d90373a2431911773eb045ade3a2b5bca864",
+    "verify-source-inputs.py.txt": "f1cc12c6586c599d78a2c5937789819febb6b051b942c763abfde5ae7b07c32b"
+  },
+  "limitations": [
+    "The unmodified source installed from the frozen package cache. The original publisher image required supplemental, verified Rust, Java and Gradle payloads for graph construction.",
+    "Offline Gradle configuration reached task scheduling. The full build remained blocked at native Rust, Java compilation, Maven cache and .NET prerequisites.",
+    "The pristine tree produced 19 verifier failures and 28 verifier setup errors across 47 cases. A positive submission and maintained runner and collector admission still require separate acceptance.",
+    "The evidence retains the initial VFS storage failure, the delayed container cleanup and the JVM virtual-memory diagnosis. Zero model comparison slots were executed."
+  ]
+}

@@ -1,0 +1,30 @@
+import hashlib,json
+from pathlib import Path
+from urllib.request import urlopen
+import yaml
+state=Path(__file__).parent
+source=json.loads((state/'source-lock-inputs.json').read_bytes())
+release=state/'source-inputs'
+release.mkdir()
+for row in source['inputs']:
+    public=f'https://raw.githubusercontent.com/nrwl/nx/{source["source_ref"]}/{row["path"]}'
+    with urlopen(public,timeout=60) as response:
+        assert response.status==200 and response.geturl()==public
+        raw=response.read(row['size']+1)
+    object_bytes=f'blob {len(raw)}\0'.encode()+raw
+    assert len(raw)==row['size'] and hashlib.sha1(object_bytes,usedforsecurity=False).hexdigest()==row['sha']
+    row['sha256']=hashlib.sha256(raw).hexdigest()
+    (release/row['path']).write_bytes(raw)
+manifest=json.loads((release/'package.json').read_bytes())
+manager=manifest['packageManager']
+assert manager=='pnpm@10.28.2'
+lock=yaml.load((release/'pnpm-lock.yaml').read_bytes(),Loader=yaml.CSafeLoader)
+assert str(lock['lockfileVersion'])=='9.0'
+packages=lock['packages']
+source.update({'declared_package_manager':manager,'lockfile_version':str(lock['lockfileVersion']),
+               'workspace_importers':len(lock['importers']),'package_records':len(packages),'snapshot_records':len(lock['snapshots']),
+               'integrity_declared':sum('integrity' in pkg.get('resolution',{}) for pkg in packages.values()),
+               'explicit_tarball_resolution':sum('tarball' in pkg.get('resolution',{}) for pkg in packages.values()),
+               'patched_dependencies':len(lock.get('patchedDependencies',{})),
+               'original_build_command':'pnpm install && pnpm build','environment_fully_admitted':False})
+print(json.dumps(source,indent=2))

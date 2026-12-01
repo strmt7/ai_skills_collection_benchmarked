@@ -1,0 +1,128 @@
+{
+  "ok": true,
+  "errors": [],
+  "selected_files": 3,
+  "text_files": 3,
+  "excluded_files": {},
+  "response": {
+    "type": "search",
+    "success": true,
+    "results": [
+      {
+        "file_path": "tools/cocoindex_linux_search.py",
+        "language": "python",
+        "content": "\"\"\"Index or search a source-bound corpus with an owned Linux CPU daemon.\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport json\nimport os\nimport shutil\nimport subprocess\nimport sys\nimport time\nimport uuid\nfrom collections.abc import Iterator\nfrom contextlib import contextmanager, redirect_stdout\nfrom pathlib import Path\nfrom typing import Any\n\nimport _agent_tool_runtime as owned\nimport _linux_provider_process as process\nimport cocoindex_runtime\nimport prepare_semantic_corpus as corpus\nimport setup_cocoindex_linux as provider\nfrom _catalog_publication import checked_path\nfrom _provider_launch import write_json",
+        "start_line": 1,
+        "end_line": 25,
+        "score": 0.6255158724309737
+      },
+      {
+        "file_path": "tools/setup_cocoindex_linux.py",
+        "language": "python",
+        "content": "\"\"\"Install or check the checkout-owned Linux CPU CocoIndex provider.\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport json\nimport os\nimport platform\nimport re\nimport shutil\nimport sys\nimport time\nimport uuid\nfrom collections.abc import Iterator\nfrom contextlib import contextmanager\nfrom pathlib import Path\nfrom typing import Any\nfrom urllib.parse import urlsplit\nfrom urllib.request import HTTPRedirectHandler, build_opener\n\nimport _agent_tool_runtime as owned\nimport _linux_provider_process as process\nimport cocoindex_runtime\nimport prepare_cocoindex_source as source\nimport verify_cocoindex_linux as linux\nfrom _catalog_publication import checked_path\nfrom _provider_launch import admit_owner, write_json\nfrom prepare_semantic_corpus import fingerprint\n\nROOT = source.ROOT\nINPUTS = source.INPUTS\nUV_PIN = \"toolchains/bootstrap/manifest.json\"\nPROVIDER = \"cocoindex-linux\"",
+        "start_line": 1,
+        "end_line": 34,
+        "score": 0.6201211046876107
+      },
+      {
+        "file_path": "tools/search_semantic_corpus.py",
+        "language": "python",
+        "content": "#!/usr/bin/env python3\n\"\"\"Query a fresh local CocoIndex corpus and verify every returned source span.\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport json\nimport math\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport sys\nfrom contextlib import closing\nfrom pathlib import Path\nfrom typing import Any\n\nimport prepare_semantic_corpus as corpus",
+        "start_line": 1,
+        "end_line": 19,
+        "score": 0.6188643425527527
+      },
+      {
+        "file_path": "tools/search_semantic_corpus.py",
+        "language": "python",
+        "content": "    \"\"\"Bind an explicitly selected CPU provider and local model without installation.\"\"\"\n    for path in (python, providers):\n        corpus.checked_output(root, path)\n    corpus.regular_file(root, python.relative_to(root).as_posix())\n    settings = yaml.safe_load(corpus.regular_file(base, \"config/global_settings.yml\").read_text(encoding=\"utf-8\"))\n    embedding = settings[\"embedding\"]\n    model = Path(embedding[\"model\"]).resolve(strict=True)\n    corpus.checked_output(root, model)",
+        "start_line": 91,
+        "end_line": 98,
+        "score": 0.6116147303821364
+      },
+      {
+        "file_path": "tools/setup_cocoindex_linux.py",
+        "language": "python",
+        "content": "NETWORK_SETTINGS = {\n    \"http_proxy\",\n    \"https_proxy\",\n    \"all_proxy\",\n    \"no_proxy\",\n    \"ssl_cert_file\",\n    \"ssl_cert_dir\",\n    \"requests_ca_bundle\",\n}\nIDENTITY_FILES = [\n    UV_PIN,\n    *[\n        f\"{INPUTS}/{name}\"\n        for name in (\n            \"linux.json\",\n            \"source.json\",\n            \"model.json\",\n            \"LICENSE\",\n            \"CATALOG_BUILD_NOTICE.txt\",\n            \"requirements.txt\",\n            \"requirements-build.txt\",\n            \"requirements-bootstrap.txt\",\n        )\n    ],\n    *[\n        f\"tools/{name}.py\"\n        for name in (\n            \"setup_cocoindex_linux\",\n            \"_linux_provider_process\",\n            \"_agent_tool_runtime\",\n            \"_provider_launch\",\n            \"_catalog_publication\",\n            \"cocoindex_runtime\",\n            \"prepare_cocoindex_source\",\n            \"prepare_crawl4ai_source\",\n            \"prepare_semantic_corpus\",\n            \"verify_cocoindex_linux\",\n            \"verify_cocoindex_wheel\",\n        )\n    ],\n]",
+        "start_line": 35,
+        "end_line": 75,
+        "score": 0.608893376775411
+      }
+    ],
+    "total_returned": 5,
+    "offset": 0,
+    "message": null
+  },
+  "project_status": {
+    "type": "project_status",
+    "indexing": false,
+    "total_chunks": 60,
+    "total_files": 3,
+    "languages": {
+      "python": 60
+    },
+    "progress": null,
+    "index_exists": true
+  },
+  "daemon_status": {
+    "type": "daemon_status",
+    "version": "0.2.44+catalog.local1",
+    "uptime_seconds": 10.742510486,
+    "projects": [
+      {
+        "project_root": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked/.venv/cocoindex-linux-ci/corpus/tree",
+        "indexing": false
+      }
+    ],
+    "idle_seconds": 0.00029590100000120856,
+    "idle_timeout_minutes": 1
+  },
+  "versions": {
+    "cocoindex": "1.0.26",
+    "cocoindex-code": "0.2.44+catalog.local1"
+  },
+  "python_version": "3.13.18",
+  "source_root": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked",
+  "provider_root": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked",
+  "source_checks": [
+    {
+      "path": "tools/cocoindex_linux_search.py",
+      "sha256": "1f9ce2afbef4e19a956b01c8eb2311086fc351868484c07d67866c75f8e8f05d",
+      "source_span_verified": true
+    },
+    {
+      "path": "tools/setup_cocoindex_linux.py",
+      "sha256": "b95149eb789f7fe2a97cea5d345e85f9b9178f8981b81db266fc8d347cfcf1ad",
+      "source_span_verified": true
+    },
+    {
+      "path": "tools/search_semantic_corpus.py",
+      "sha256": "26d4e01077b9befbf14b519ce26dc2dfc113ca14233e00cd8e5fb48fe7c044c4",
+      "source_span_verified": true
+    },
+    {
+      "path": "tools/search_semantic_corpus.py",
+      "sha256": "26d4e01077b9befbf14b519ce26dc2dfc113ca14233e00cd8e5fb48fe7c044c4",
+      "source_span_verified": true
+    },
+    {
+      "path": "tools/setup_cocoindex_linux.py",
+      "sha256": "b95149eb789f7fe2a97cea5d345e85f9b9178f8981b81db266fc8d347cfcf1ad",
+      "source_span_verified": true
+    }
+  ],
+  "manifest_sha256": "8b881c44d5dfffcd26e7cbff79a5f90ec93fbfc2b5ce5708c9dd2becf55871dc",
+  "query": {
+    "project_root": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked/.venv/cocoindex-linux-ci/corpus/tree",
+    "query": "How does the Linux controller own local processes and verify source spans?",
+    "paths": null,
+    "limit": 5,
+    "offset": 0
+  },
+  "stderr": "",
+  "retrieval_quality_established": false,
+  "agent_efficacy_scored": false,
+  "daemon_exit_code": 0,
+  "corpus": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked/.venv/cocoindex-linux-ci/corpus",
+  "diagnostics": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked/.venv/cocoindex-linux-ci/corpus/operations/0d73e0a16a6a"
+}

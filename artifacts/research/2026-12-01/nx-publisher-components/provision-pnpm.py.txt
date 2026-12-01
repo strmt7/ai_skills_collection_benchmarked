@@ -1,0 +1,54 @@
+import base64,hashlib,io,json,os,subprocess,tarfile
+from pathlib import Path,PurePosixPath
+from urllib.request import urlopen
+
+state=Path(__file__).parent
+version='10.28.2'
+metadata_url='https://registry.npmjs.org/pnpm/'+version
+archive_url='https://registry.npmjs.org/pnpm/-/pnpm-'+version+'.tgz'
+
+def receive(url,limit):
+    with urlopen(url,timeout=60) as response:
+        assert response.status==200 and response.geturl()==url
+        data=response.read(limit+1)
+    assert 0<len(data)<=limit
+    return data
+
+metadata=receive(metadata_url,512*1024)
+record=json.loads(metadata)
+assert record['name']=='pnpm' and record['version']==version and record['dist']['tarball']==archive_url
+algorithm,expected=record['dist']['integrity'].split('-',1)
+assert algorithm=='sha512'
+archive=receive(archive_url,24*1024**2)
+assert base64.b64encode(hashlib.sha512(archive).digest()).decode()==expected
+(state/'registry-metadata.json').write_bytes(metadata)
+(state/'pnpm-10.28.2.tgz').write_bytes(archive)
+installed=state/'pnpm'
+installed.mkdir()
+files={}
+size=0
+with tarfile.open(fileobj=io.BytesIO(archive),mode='r:gz') as package:
+    for member in package:
+        path=PurePosixPath(member.name)
+        assert len(path.parts)>1 and path.parts[0]=='package' and '..' not in path.parts
+        assert member.isfile() and member.name not in files
+        size+=member.size
+        assert size<=96*1024**2 and len(files)<7000
+        item=installed.joinpath(*path.parts[1:])
+        item.parent.mkdir(parents=True,exist_ok=True)
+        data=package.extractfile(member).read()
+        assert len(data)==member.size
+        item.write_bytes(data)
+        files[member.name]=hashlib.sha256(data).hexdigest()
+assert 'package/bin/pnpm.cjs' in files
+node=state.parent/'node-v26.13.1-linux-x64/bin/node'
+env={'PATH':'/usr/bin:/bin','NPM_CONFIG_OFFLINE':'true','NPM_CONFIG_USERCONFIG':os.devnull,'XDG_CACHE_HOME':str(state/'cache')}
+node_version=subprocess.check_output([node,'--version'],cwd=state,env=env,text=True,timeout=15).strip()
+assert node_version=='v26.13.1'
+command=[node,installed/'bin/pnpm.cjs','--version']
+observed=subprocess.check_output(command,cwd=state,env=env,text=True,timeout=15).strip()
+assert observed==version
+print(json.dumps({'registry_record':metadata_url,'registry_record_sha256':hashlib.sha256(metadata).hexdigest(),
+                  'archive_url':archive_url,'archive_bytes':len(archive),'archive_sha256':hashlib.sha256(archive).hexdigest(),
+                  'archive_integrity':record['dist']['integrity'],'installed_files':len(files),'node_version':node_version,
+                  'pnpm_version':observed,'node_engine':record.get('engines'),'workspace_installed':False,'grader_invocations':0},indent=2))

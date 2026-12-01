@@ -1,0 +1,96 @@
+import hashlib,json,os,shutil,signal,subprocess,sys,threading,uuid
+from pathlib import Path
+repo=Path.cwd()
+state=Path(__file__).parent
+sys.path.insert(0,str(repo/'tools'))
+import _linux_provider_process as supervisor
+image='docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974'
+expected='sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29'
+label='org.ai-skills-benchmarked.nx-toolchain'
+nonce=uuid.uuid4().hex
+name='aisc-nx-build-'+nonce
+source=state/'frozen-source'
+store=state/'dependency-store-ca'
+pkg=state/'pnpm'
+sdk=state/'pnpm-entry'
+rust=state/'rust-1.90.0'
+java=state/'java-21'
+gradle=state/'gradle-home'
+assert (java/'bin/java').is_file() and (state/'gradle-distribution.json').is_file()
+assert (rust/'bin/rustc').is_file()
+sdk.mkdir(exist_ok=True)
+wrapper=sdk/'pnpm'
+wrapper.write_text('#!/bin/sh\nexec node "'+str(pkg/'bin/pnpm.cjs')+'" "$@"\n')
+wrapper.chmod(0o700)
+tracked=['package.json','pnpm-lock.yaml','pnpm-workspace.yaml','patches/@astrojs__starlight.patch']
+sha=lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+before={name:sha(source/name) for name in tracked}
+status=lambda: subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=no'],timeout=20)
+assert status()==b'' and json.loads((state/'offline-install.json').read_bytes())['process']['exit_code']==0
+
+env={key:value for key,value in os.environ.items() if key not in {'DOCKER_HOST','DOCKER_CONTEXT','DOCKER_TLS','DOCKER_TLS_VERIFY','DOCKER_CERT_PATH'}}
+docker=[str(Path(shutil.which('docker')).resolve()),'--host=unix:///var/run/docker.sock']
+def capture(*args):
+ return subprocess.check_output([*docker,*args],text=True,env=env,timeout=25).strip()
+assert capture('image','inspect',image,'--format','{{.Id}}')==expected
+control=r'''
+set -eu
+export PATH="$1:$2:$3/bin:$PATH"
+export JAVA_HOME="$3" GRADLE_USER_HOME="$4"
+shift 4
+export NPM_CONFIG_STORE_DIR="$1"
+shift
+export NPM_CONFIG_OFFLINE=true NPM_CONFIG_FROZEN_LOCKFILE=true
+export NPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS=false CARGO_NET_OFFLINE=true NX_VERBOSE_LOGGING=true
+printf 'NATIVE_NODE '; node --version
+printf 'NATIVE_PNPM '; pnpm --version
+printf 'NATIVE_RUST '; if command -v rustc >/dev/null 2>&1; then rustc --version; else printf 'absent\n'; fi
+printf 'NATIVE_CARGO '; cargo --version
+printf 'NATIVE_JAVA '; java --version | head -n 1
+printf 'PUBLISHER_COMMAND pnpm install && pnpm build\n'
+timeout -k 10s 600s /bin/sh -eu -c 'pnpm install && pnpm build'
+'''
+args=[*docker,'create','--pull=never','--name',name,'--label',label+'='+nonce,
+      '--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges',
+      '--pids-limit','256','--cpus','4','--memory','8g','--user','1000:1000',
+      '--tmpfs','/tmp:rw,nosuid,nodev,exec,size=1073741824,mode=1777','--workdir',str(source)]
+for origin,readonly in ((source,False),(store,False),(pkg,True),(sdk,True),(rust,True),(java,True),(gradle,False)):
+    args.extend(('--mount',f'type=bind,source={origin},target={origin}'+(',readonly' if readonly else '')))
+args.extend(('--entrypoint','/bin/sh',image,'-c',control,'build-control',str(sdk),str(rust/'bin'),str(java),str(gradle),str(store)))
+stop=threading.Event()
+low_storage=threading.Event()
+minimum_free=1536*1024**2
+
+def watch():
+    while not stop.wait(1):
+        if shutil.disk_usage(state).free<minimum_free:
+            low_storage.set()
+            os.kill(os.getpid(),signal.SIGINT)
+            break
+thread=threading.Thread(target=watch,daemon=True)
+log=state/'build-with-java-gradle.log'
+assert shutil.disk_usage(state).free>=4*1024**3
+identifier=capture(*args[len(docker):])
+assert len(identifier)==64 and capture('inspect',identifier,'--format','{{.State.Status}}')=='created'
+assert capture('inspect',identifier,'--format','{{ index .Config.Labels \"'+label+'\" }}')==nonce
+thread.start()
+try:
+    with log.open('xb') as stream:
+        report=supervisor.run([*docker,'start','--attach',identifier],state,env,stream,timeout=630,memory_limit=3*1024**3)
+except KeyboardInterrupt:
+    if not low_storage.is_set():
+        raise
+    report={'exit_code':None,'termination_reason':'disk_reserve'}
+finally:
+    stop.set()
+    thread.join(timeout=3)
+    found=subprocess.run([*docker,'inspect','--format','{{ index .Config.Labels "'+label+'" }}',identifier],
+                         env=env,capture_output=True,text=True,timeout=25)
+    if found.returncode==0:
+        assert found.stdout.strip()==nonce
+        subprocess.run([*docker,'rm','-f',identifier],env=env,check=True,timeout=30,stdout=subprocess.DEVNULL)
+assert not capture('ps','-aq','--filter','label='+label+'='+nonce)
+assert status()==b'' and {name:sha(source/name) for name in tracked}==before
+print(json.dumps({'process':report,'image':image,'image_id':expected,'network':'none','source_inputs_unchanged':True,
+                  'locked_inputs':before,'native_log_sha256':sha(log),'owned_containers_after_cleanup':0,
+                  'original_build_command':'pnpm install && pnpm build','grader_invocations':0,'agent_model_invocations':0},indent=2))

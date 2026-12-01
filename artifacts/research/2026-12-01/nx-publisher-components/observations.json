@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "case": "swe-skills-bench/batch4/nx-workspace-patterns",
+  "frozen_source": {
+    "source_ref": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+    "tree": "e002b21d07f038965e68cec45cffd0e165e2dd40",
+    "inputs": [
+      {
+        "path": "package.json",
+        "sha": "8cac35fdfc48baa28f0d000fe4f1886f9c4a7130",
+        "size": 14935,
+        "sha256": "90acdc5a92cc76f8a7ed6923c7f4afaa0655ba69df90a9bf9d4fdfbfc191c999"
+      },
+      {
+        "path": "pnpm-lock.yaml",
+        "sha": "f8d4cef23a948ab462e0a33f422a481313124d40",
+        "size": 2105823,
+        "sha256": "abf3a320bdb26478a70c67b70ceb8244efe55141061a0b05f8b5294fe7ba1283"
+      },
+      {
+        "path": "pnpm-workspace.yaml",
+        "sha": "4a080c92d83541e2063e59a4aa5591a7c281eeb2",
+        "size": 3248,
+        "sha256": "7eedc81960a512e2bbbb02d6387bec747ed9be54941ca9de739b3ef5aa3bb933"
+      }
+    ],
+    "declared_package_manager": "pnpm@10.28.2",
+    "lockfile_version": "9.0",
+    "workspace_importers": 138,
+    "package_records": 4884,
+    "snapshot_records": 5229,
+    "integrity_declared": 4879,
+    "explicit_tarball_resolution": 0,
+    "patched_dependencies": 1,
+    "original_build_command": "pnpm install && pnpm build",
+    "environment_fully_admitted": false
+  },
+  "pinned_verifier": {
+    "publisher_repository": "ControllableModel/SWE-Skills-Bench",
+    "benchmark_commit": "4d3450d9216a590a8726fcb3604b5143daca776b",
+    "path": "tests/batch4/test_nx_workspace_patterns.py",
+    "git_blob": "84a8824f92ae0d176d0c627004366e67f70aac27",
+    "size": 15471,
+    "sha256": "25c4821aae7080a51a8efa1a65aa084bcdc74f167075f640c3ce2e77c252ac9a"
+  },
+  "package_manager_artifact": {
+    "registry_record": "https://registry.npmjs.org/pnpm/10.28.2",
+    "registry_record_sha256": "2eccd4da96f83ee6ff3311d8fedf8f09545da5ca1a47abd0866ee0d64950a250",
+    "archive_url": "https://registry.npmjs.org/pnpm/-/pnpm-10.28.2.tgz",
+    "archive_bytes": 4197451,
+    "archive_sha256": "afa99b0b4b3d11c1dad2b472f9318ae2c78673829749ded527f89f09071479a7",
+    "archive_integrity": "sha512-QYcvA3rSL3NI47Heu69+hnz9RI8nJtnPdMCPGVB8MdLI56EVJbmD/rwt9kC1Q43uYCPrsfhO1DzC1lTSvDJiZA==",
+    "installed_files": 1068,
+    "node_version": "v26.13.1",
+    "pnpm_version": "10.28.2",
+    "node_engine": {
+      "node": ">=18.12"
+    },
+    "workspace_installed": false,
+    "grader_invocations": 0
+  },
+  "publisher_image_download": {
+    "first_failed_with_vfs_storage_exhaustion": true,
+    "first_log_sha256": "934dde9907a70513fba23a5ff4371edcb4c707bfe42c5de7d7d8cec7260497ec",
+    "scoped_retry": {
+      "retry_exit_code": 0,
+      "admitted_python_image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+      "python_image_bytes": 1387222851,
+      "go_archive_preserved": true,
+      "go_image_restored_into_daemon": false,
+      "active_containers": 0
+    }
+  },
+  "publisher_sdk_control": {
+    "publisher_image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+    "native_versions": {
+      "ORIGINAL_PYTHON": "Python 3.12.3",
+      "ORIGINAL_LIBC": "glibc 2.39",
+      "ORIGINAL_NODE": "v20.20.0",
+      "ORIGINAL_PNPM": "10.30.2",
+      "STAGED_NODE": "v26.13.1",
+      "STAGED_PNPM": "10.28.2"
+    },
+    "native_exit_code": 0,
+    "upload_packet": {
+      "node_archive_sha256": "5c063e46bab0fbc1c17cc445d7ff129cbdcd0471be6ed83b6ab864f8143bc864",
+      "executable_sha256": "d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9",
+      "packet_sha256": "fc44caca3843cb17315b252240b12f892912621352e6930371badb96ee1e0e29",
+      "packet_bytes": 170977280,
+      "input_count": 1072
+    },
+    "network": "none",
+    "native_log_sha256": "3d348aadf2e04fbdddf63860e84614acf44e0b941160103d0caaa69203dce5ac",
+    "owned_containers_after_cleanup": 0,
+    "workspace_installed": false,
+    "grader_invocations": 0,
+    "agent_model_invocations": 0
+  },
+  "npm_registry_control": {
+    "initial_fetch_was_interrupted_after_no_package_download_progress": true,
+    "initial_log_sha256": "0f75e71548d08bba20da1da82910b3d9a62903be4058517da2b91f355920e9cd",
+    "small_tarball_control": [
+      "{\"attempt\": \"current-env\", \"status\": null, \"log_bytes\": 0}",
+      "{\"attempt\": \"system-ca\", \"status\": 0, \"log_bytes\": 15}"
+    ],
+    "system_ca_used_for_recovered_fetch": true
+  },
+  "dependency_fetch": {
+    "process": {
+      "exit_code": 0,
+      "termination_reason": null,
+      "output_limit_bytes": 4194304,
+      "per_process_memory_limit_bytes": 6442450944,
+      "timeout_seconds": 1000,
+      "elapsed_seconds": 74.892
+    },
+    "node": "v20.20.0",
+    "pnpm": "10.28.2",
+    "publisher_node_sha256": "d01614ef369e36eee9ab8d86fbfa93ddf44931010add45e5262a63e3ddda784e",
+    "locked_inputs": {
+      "package.json": "90acdc5a92cc76f8a7ed6923c7f4afaa0655ba69df90a9bf9d4fdfbfc191c999",
+      "pnpm-lock.yaml": "abf3a320bdb26478a70c67b70ceb8244efe55141061a0b05f8b5294fe7ba1283",
+      "pnpm-workspace.yaml": "7eedc81960a512e2bbbb02d6387bec747ed9be54941ca9de739b3ef5aa3bb933",
+      "patches/@astrojs__starlight.patch": "228878a1bd48ba76f2630925a90b16047a4b87b4559f750d4372442909652235"
+    },
+    "staged_inputs_unchanged": true,
+    "source_inputs_unchanged": true,
+    "disk_reserve_bytes": 2147483648,
+    "scripts_enabled": false,
+    "original_build_invocations": 0,
+    "grader_invocations": 0,
+    "agent_model_invocations": 0,
+    "native_log_sha256": "9f4a0845d035e346b492251081f38594fecf563472ed7064637fd29c8d62a122",
+    "counts": {
+      "resolved": 4641,
+      "reused": 5,
+      "downloaded": 4291,
+      "added": 4641
+    }
+  },
+  "offline_workspace_install": {
+    "process": {
+      "exit_code": 0,
+      "termination_reason": null,
+      "output_limit_bytes": 4194304,
+      "per_process_memory_limit_bytes": 6442450944,
+      "timeout_seconds": 600,
+      "elapsed_seconds": 10.012
+    },
+    "node": "v20.20.0",
+    "pnpm": "10.28.2",
+    "source_inputs_unchanged": true,
+    "locked_inputs": {
+      "package.json": "90acdc5a92cc76f8a7ed6923c7f4afaa0655ba69df90a9bf9d4fdfbfc191c999",
+      "pnpm-lock.yaml": "abf3a320bdb26478a70c67b70ceb8244efe55141061a0b05f8b5294fe7ba1283",
+      "pnpm-workspace.yaml": "7eedc81960a512e2bbbb02d6387bec747ed9be54941ca9de739b3ef5aa3bb933",
+      "patches/@astrojs__starlight.patch": "228878a1bd48ba76f2630925a90b16047a4b87b4559f750d4372442909652235"
+    },
+    "scripts_enabled": false,
+    "original_build_invocations": 0,
+    "grader_invocations": 0,
+    "agent_model_invocations": 0,
+    "native_log_sha256": "1c050999b50aa53f5eeb3ca46dd1999475ef10dd2a28829362b09a9f1e400f71"
+  },
+  "native_build_controls": {
+    "disk_reserve": {
+      "process": {
+        "exit_code": null,
+        "termination_reason": "disk_reserve"
+      },
+      "image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+      "network": "none",
+      "source_inputs_unchanged": true,
+      "locked_inputs": {
+        "package.json": "90acdc5a92cc76f8a7ed6923c7f4afaa0655ba69df90a9bf9d4fdfbfc191c999",
+        "pnpm-lock.yaml": "abf3a320bdb26478a70c67b70ceb8244efe55141061a0b05f8b5294fe7ba1283",
+        "pnpm-workspace.yaml": "7eedc81960a512e2bbbb02d6387bec747ed9be54941ca9de739b3ef5aa3bb933",
+        "patches/@astrojs__starlight.patch": "228878a1bd48ba76f2630925a90b16047a4b87b4559f750d4372442909652235"
+      },
+      "native_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "owned_containers_after_cleanup": 0,
+      "original_build_command": "pnpm install && pnpm build",
+      "grader_invocations": 0,
+      "agent_model_invocations": 0
+    },
+    "native_toolchain": {
+      "process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 3221225472,
+        "timeout_seconds": 630,
+        "elapsed_seconds": 6.517
+      },
+      "image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+      "network": "none",
+      "source_inputs_unchanged": true,
+      "locked_inputs": {
+        "package.json": "90acdc5a92cc76f8a7ed6923c7f4afaa0655ba69df90a9bf9d4fdfbfc191c999",
+        "pnpm-lock.yaml": "abf3a320bdb26478a70c67b70ceb8244efe55141061a0b05f8b5294fe7ba1283",
+        "pnpm-workspace.yaml": "7eedc81960a512e2bbbb02d6387bec747ed9be54941ca9de739b3ef5aa3bb933",
+        "patches/@astrojs__starlight.patch": "228878a1bd48ba76f2630925a90b16047a4b87b4559f750d4372442909652235"
+      },
+      "native_log_sha256": "a8c183dd775e259b172e3d219b0166e23fce4ad4047af643226a3b8da8f958d1",
+      "owned_containers_after_cleanup": 0,
+      "original_build_command": "pnpm install && pnpm build",
+      "grader_invocations": 0,
+      "agent_model_invocations": 0
+    },
+    "with_rust": {
+      "process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 3221225472,
+        "timeout_seconds": 630,
+        "elapsed_seconds": 17.077
+      },
+      "image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+      "network": "none",
+      "source_inputs_unchanged": true,
+      "locked_inputs": {
+        "package.json": "90acdc5a92cc76f8a7ed6923c7f4afaa0655ba69df90a9bf9d4fdfbfc191c999",
+        "pnpm-lock.yaml": "abf3a320bdb26478a70c67b70ceb8244efe55141061a0b05f8b5294fe7ba1283",
+        "pnpm-workspace.yaml": "7eedc81960a512e2bbbb02d6387bec747ed9be54941ca9de739b3ef5aa3bb933",
+        "patches/@astrojs__starlight.patch": "228878a1bd48ba76f2630925a90b16047a4b87b4559f750d4372442909652235"
+      },
+      "native_log_sha256": "9667b55b90c4c09bc71dc03e740469b5abf5857b5b58d885a1bf17f164c1b013",
+      "owned_containers_after_cleanup": 0,
+      "original_build_command": "pnpm install && pnpm build",
+      "grader_invocations": 0,
+      "agent_model_invocations": 0
+    },
+    "with_rust_verbose": {
+      "process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 3221225472,
+        "timeout_seconds": 630,
+        "elapsed_seconds": 13.743
+      },
+      "image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+      "network": "none",
+      "source_inputs_unchanged": true,
+      "locked_inputs": {
+        "package.json": "90acdc5a92cc76f8a7ed6923c7f4afaa0655ba69df90a9bf9d4fdfbfc191c999",
+        "pnpm-lock.yaml": "abf3a320bdb26478a70c67b70ceb8244efe55141061a0b05f8b5294fe7ba1283",
+        "pnpm-workspace.yaml": "7eedc81960a512e2bbbb02d6387bec747ed9be54941ca9de739b3ef5aa3bb933",
+        "patches/@astrojs__starlight.patch": "228878a1bd48ba76f2630925a90b16047a4b87b4559f750d4372442909652235"
+      },
+      "native_log_sha256": "1f9a7bdcd5f4cafcdf936d6d468e1eea0bfd3851dcb981af315c79b1ba8de9ee",
+      "owned_containers_after_cleanup": 0,
+      "original_build_command": "pnpm install && pnpm build",
+      "grader_invocations": 0,
+      "agent_model_invocations": 0
+    },
+    "with_rust_java_gradle": {
+      "process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 3221225472,
+        "timeout_seconds": 630,
+        "elapsed_seconds": 32.265
+      },
+      "image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+      "network": "none",
+      "source_inputs_unchanged": true,
+      "locked_inputs": {
+        "package.json": "90acdc5a92cc76f8a7ed6923c7f4afaa0655ba69df90a9bf9d4fdfbfc191c999",
+        "pnpm-lock.yaml": "abf3a320bdb26478a70c67b70ceb8244efe55141061a0b05f8b5294fe7ba1283",
+        "pnpm-workspace.yaml": "7eedc81960a512e2bbbb02d6387bec747ed9be54941ca9de739b3ef5aa3bb933",
+        "patches/@astrojs__starlight.patch": "228878a1bd48ba76f2630925a90b16047a4b87b4559f750d4372442909652235"
+      },
+      "native_log_sha256": "5ec4c1bf06f8d01142a5161f96216dbea7ed7c0d0418b2fea55cba7df2a3ccde",
+      "owned_containers_after_cleanup": 0,
+      "original_build_command": "pnpm install && pnpm build",
+      "grader_invocations": 0,
+      "agent_model_invocations": 0
+    },
+    "with_kotlin_cache": {
+      "process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 3221225472,
+        "timeout_seconds": 630,
+        "elapsed_seconds": 27.217
+      },
+      "image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+      "network": "none",
+      "source_inputs_unchanged": true,
+      "locked_inputs": {
+        "package.json": "90acdc5a92cc76f8a7ed6923c7f4afaa0655ba69df90a9bf9d4fdfbfc191c999",
+        "pnpm-lock.yaml": "abf3a320bdb26478a70c67b70ceb8244efe55141061a0b05f8b5294fe7ba1283",
+        "pnpm-workspace.yaml": "7eedc81960a512e2bbbb02d6387bec747ed9be54941ca9de739b3ef5aa3bb933",
+        "patches/@astrojs__starlight.patch": "228878a1bd48ba76f2630925a90b16047a4b87b4559f750d4372442909652235"
+      },
+      "native_log_sha256": "239b9f45a7f14fb6733173ccfe7cabfcb55da26d4a798153d8ff0976ec9e9971",
+      "owned_containers_after_cleanup": 0,
+      "original_build_command": "pnpm install && pnpm build",
+      "grader_invocations": 0,
+      "agent_model_invocations": 0
+    },
+    "with_graph_plugin_cache": {
+      "process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 3221225472,
+        "timeout_seconds": 630,
+        "elapsed_seconds": 19.474
+      },
+      "image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+      "network": "none",
+      "source_inputs_unchanged": true,
+      "locked_inputs": {
+        "package.json": "90acdc5a92cc76f8a7ed6923c7f4afaa0655ba69df90a9bf9d4fdfbfc191c999",
+        "pnpm-lock.yaml": "abf3a320bdb26478a70c67b70ceb8244efe55141061a0b05f8b5294fe7ba1283",
+        "pnpm-workspace.yaml": "7eedc81960a512e2bbbb02d6387bec747ed9be54941ca9de739b3ef5aa3bb933",
+        "patches/@astrojs__starlight.patch": "228878a1bd48ba76f2630925a90b16047a4b87b4559f750d4372442909652235"
+      },
+      "native_log_sha256": "4d8de1db3d7d8bbb092b03fcddfce8c867e86309c98714a901aeedb60ab36316",
+      "owned_containers_after_cleanup": 0,
+      "original_build_command": "pnpm install && pnpm build",
+      "grader_invocations": 0,
+      "agent_model_invocations": 0
+    },
+    "with_full_gradle_cache": {
+      "process": {
+        "exit_code": 130,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 3221225472,
+        "timeout_seconds": 630,
+        "elapsed_seconds": 47.729
+      },
+      "image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+      "network": "none",
+      "source_inputs_unchanged": true,
+      "locked_inputs": {
+        "package.json": "90acdc5a92cc76f8a7ed6923c7f4afaa0655ba69df90a9bf9d4fdfbfc191c999",
+        "pnpm-lock.yaml": "abf3a320bdb26478a70c67b70ceb8244efe55141061a0b05f8b5294fe7ba1283",
+        "pnpm-workspace.yaml": "7eedc81960a512e2bbbb02d6387bec747ed9be54941ca9de739b3ef5aa3bb933",
+        "patches/@astrojs__starlight.patch": "228878a1bd48ba76f2630925a90b16047a4b87b4559f750d4372442909652235"
+      },
+      "native_log_sha256": "0faa16e5995b46df13ca5166dff7f0b4838c23f6ccfab389685a28ddb1deec12",
+      "owned_containers_after_cleanup": 0,
+      "original_build_command": "pnpm install && pnpm build",
+      "grader_invocations": 0,
+      "agent_model_invocations": 0
+    }
+  },
+  "delayed_created_container": {
+    "initial_state": "created",
+    "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+    "exact_owned_container_removed": true,
+    "remaining_owned_containers": 0
+  },
+  "supplemental_sdk_artifacts": {
+    "rust": {
+      "manifest_sha256": "489c19f20d331765ab2835661eb546de90f6446a107a8db83045e7371e45cae2",
+      "components": {
+        "rustc": {
+          "archive": "rustc-1.90.0-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "48c2a42de9e92fcae8c24568f5fe40d5734696a6f80e83cc6d46eef1a78f13c9",
+          "bytes": 82519204
+        },
+        "cargo": {
+          "archive": "cargo-1.90.0-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "9853db03d68578a30972e2755c89c66aec035fec641cf8f3a7117c81eec2578d",
+          "bytes": 10679724
+        },
+        "rust-std": {
+          "archive": "rust-std-1.90.0-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "663f4ab7945b392d5e5294dec1b050a66820a20e86f084ec37eeb0f2f7ff5569",
+          "bytes": 29115852
+        }
+      },
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+      "compiler_sha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+      "cargo_sha256": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561"
+    },
+    "java": {
+      "version": "openjdk 21.0.13 2026-10-20",
+      "distribution": "Debian openjdk-21-jre-headless 21.0.13+9-1~deb13u2",
+      "files": 110,
+      "inventory_sha256": "fc19a9a7e633ee41f13145eb189c8d7eb2f86a069128f28eaca19998bec73101",
+      "binary_sha256": "1a7e0b17c39003c75b457d686775ccb032e56fa9c8afe3c492d8eb3715e8951a"
+    },
+    "gradle": {
+      "wrapper_url": "https://services.gradle.org/distributions/gradle-8.14.3-bin.zip",
+      "wrapper_properties_sha256": "7e0821d895908883350587c74476b717016ab416320c44dc82a10def916c6fb5",
+      "zip_sha256": "bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531",
+      "zip_bytes": 137393837,
+      "distribution_cache_key": "cv11ve7ro1n3o1j4so8xd9n66"
+    }
+  },
+  "kotlin_plugin_cache_controls": {
+    "first_jvm_hit_virtual_memory_cap": true,
+    "bounded_retry": {
+      "id": "org.jetbrains.kotlin.jvm",
+      "version": "2.2.10",
+      "gradle_version": "8.14.3",
+      "controls": [
+        {
+          "stage": "online",
+          "process": {
+            "exit_code": 0,
+            "termination_reason": null,
+            "output_limit_bytes": 4194304,
+            "per_process_memory_limit_bytes": 10737418240,
+            "timeout_seconds": 150,
+            "elapsed_seconds": 21.526
+          },
+          "native_log_sha256": "6265e8dfe607a0f81169d507c9f5772ed76c9cdbaa8c90320bc08727b3dd1713"
+        },
+        {
+          "stage": "offline",
+          "process": {
+            "exit_code": 0,
+            "termination_reason": null,
+            "output_limit_bytes": 4194304,
+            "per_process_memory_limit_bytes": 10737418240,
+            "timeout_seconds": 150,
+            "elapsed_seconds": 5.186
+          },
+          "native_log_sha256": "37d1bcb7c6317d9e2b448babd0600258dec92e05c9a12d73a196d92fa42f2631"
+        }
+      ]
+    },
+    "isolated_offline_resolution_passed": true
+  },
+  "nx_gradle_plugin_cache_controls": {
+    "id": "dev.nx.gradle.project-graph",
+    "version": "0.1.17",
+    "gradle_version": "8.14.3",
+    "controls": [
+      {
+        "stage": "online",
+        "process": {
+          "exit_code": 0,
+          "termination_reason": null,
+          "output_limit_bytes": 4194304,
+          "per_process_memory_limit_bytes": 10737418240,
+          "timeout_seconds": 150,
+          "elapsed_seconds": 17.68
+        },
+        "native_log_sha256": "0b4c8327333ed37973956472420397e249d11da0122907e3f92a08fd1e77d6a5"
+      },
+      {
+        "stage": "offline",
+        "process": {
+          "exit_code": 0,
+          "termination_reason": null,
+          "output_limit_bytes": 4194304,
+          "per_process_memory_limit_bytes": 10737418240,
+          "timeout_seconds": 150,
+          "elapsed_seconds": 5.774
+        },
+        "native_log_sha256": "4527318f2f0b59de93fd63c2a61a2ba775f28a6a3890723b86684162e7d7931d"
+      }
+    ]
+  },
+  "full_gradle_configuration_cache": {
+    "gradle_version": "8.14.3",
+    "command": "gradle help",
+    "source_inputs_unchanged": true,
+    "controls": [
+      {
+        "stage": "online",
+        "process": {
+          "exit_code": 0,
+          "termination_reason": null,
+          "output_limit_bytes": 4194304,
+          "per_process_memory_limit_bytes": 10737418240,
+          "timeout_seconds": 240,
+          "elapsed_seconds": 32.449
+        },
+        "native_log_sha256": "6db8201b92ecab8387b643b30e44eb7bd13fc35df1a93a6a41d69a982aa8fe01"
+      },
+      {
+        "stage": "offline",
+        "process": {
+          "exit_code": 0,
+          "termination_reason": null,
+          "output_limit_bytes": 4194304,
+          "per_process_memory_limit_bytes": 10737418240,
+          "timeout_seconds": 240,
+          "elapsed_seconds": 9.914
+        },
+        "native_log_sha256": "cebe0b0bdb4be7ea7a6bb414fb88449439358ca0fb00a5ebf756b3d1c8c371f8"
+      }
+    ],
+    "offline_configuration_passed": true
+  },
+  "latest_build_stage": "Nx scheduled 12 Gradle tasks. The original workspace build did not complete successfully.",
+  "observed_build_blockers": {
+    "cargo_dependency": "Cargo git source for tui-term was unavailable offline.",
+    "gradle_compilation_toolchain": "Gradle compilation required Java 17 in addition to the staged Java 21 runtime.",
+    "maven_wrapper_cache": "The original Maven wrapper attempted to create its cache under the read-only publisher home.",
+    "dotnet_sdk": "The publisher image did not contain the .NET CLI needed by the analyzer build."
+  },
+  "pristine_starting_tree_scorer": {
+    "image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+    "network": "none",
+    "process": {
+      "exit_code": 1,
+      "termination_reason": null,
+      "output_limit_bytes": 4194304,
+      "per_process_memory_limit_bytes": 2147483648,
+      "timeout_seconds": 630,
+      "elapsed_seconds": 1.089
+    },
+    "command": "python -m pytest /workspace/tests/test_nx_workspace_patterns.py -v --tb=short",
+    "verifier_sha256": "25c4821aae7080a51a8efa1a65aa084bcdc74f167075f640c3ce2e77c252ac9a",
+    "source_commit": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+    "source_inputs_unchanged": true,
+    "source_had_dependency_install_or_prior_build": false,
+    "junit_counts": {
+      "tests": 47,
+      "failures": 19,
+      "errors": 28,
+      "skipped": 0,
+      "passed": 0
+    },
+    "junit_sha256": "7e5c5afa6e9c23d652ae91822f6bac134d750911e4edbddc4d9070562a00e636",
+    "native_log_sha256": "5a455af4823f98decebb19eacf7bfa1d74e0ce037b03f549536d0e910ece6743",
+    "owned_containers_after_cleanup": 0,
+    "grader_invocations": 1,
+    "agent_model_invocations": 0
+  },
+  "scorer_setup_errors": "All 28 grader setup errors concerned files expected from the task submission under examples/nx-demo. The control used an exact pristine starting tree.",
+  "grader_invocations": 1,
+  "agent_model_invocations": 0,
+  "study_admitted": false
+}

@@ -1,0 +1,50 @@
+import hashlib,json,os,subprocess,uuid
+from pathlib import Path
+state=Path(__file__).parent
+image='docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974'
+expected='sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29'
+label='org.ai-skills-benchmarked.nx-toolchain'
+nonce=uuid.uuid4().hex
+name='aisc-nx-sdk-'+nonce
+packet=state/'sdk-inputs.tar'
+env={key:value for key,value in os.environ.items() if key not in {'DOCKER_HOST','DOCKER_CONTEXT','DOCKER_TLS','DOCKER_TLS_VERIFY','DOCKER_CERT_PATH'}}
+docker=['docker','--host=unix:///var/run/docker.sock']
+def capture(*args):
+ return subprocess.check_output([*docker,*args],text=True,env=env,timeout=25).strip()
+assert capture('image','inspect',image,'--format','{{.Id}}')==expected
+control=r'''
+set -eu
+test "$(id -u)" -eq 1000
+printf 'ORIGINAL_PYTHON '; python --version
+printf 'ORIGINAL_LIBC '; getconf GNU_LIBC_VERSION
+printf 'ORIGINAL_NODE '; if command -v node >/dev/null 2>&1; then node --version; else printf 'absent\n'; fi
+printf 'ORIGINAL_PNPM '; if command -v pnpm >/dev/null 2>&1; then pnpm --version; else printf 'absent\n'; fi
+tar -xf -
+sha256sum --strict --check --quiet inputs.sha256
+printf 'STAGED_NODE '; ./node/bin/node --version
+printf 'STAGED_PNPM '; ./node/bin/node ./pnpm/bin/pnpm.cjs --version
+./node/bin/node -e 'if (require("./source/package.json").packageManager !== "pnpm@10.28.2") process.exit(1)'
+'''
+args=[*docker,'run','--rm','--interactive','--pull=never','--name',name,'--label',label+'='+nonce,
+      '--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges',
+      '--pids-limit','96','--cpus','2','--memory','1g','--user','1000:1000',
+      '--tmpfs','/workspace:rw,nosuid,nodev,exec,size=536870912,mode=1777','--workdir','/workspace',
+      '--env','NPM_CONFIG_OFFLINE=true','--entrypoint','/bin/sh',image,'-c',control]
+log=state/'publisher-sdk.log'
+try:
+    with packet.open('rb') as source, log.open('xb') as output:
+        result=subprocess.run(args,env=env,stdin=source,stdout=output,stderr=subprocess.STDOUT,timeout=130)
+finally:
+    found=subprocess.run([*docker,'inspect','--format','{{ index .Config.Labels "'+label+'" }}',name],
+                         env=env,capture_output=True,text=True,timeout=25)
+    if found.returncode==0:
+        assert found.stdout.strip()==nonce
+        subprocess.run([*docker,'rm','-f',name],env=env,check=True,timeout=25,stdout=subprocess.DEVNULL)
+assert not capture('ps','-aq','--filter','label='+label+'='+nonce)
+assert result.returncode==0,(result.returncode, log.read_text()[-2000:])
+versions={line.split(' ',1)[0]:line.split(' ',1)[1] for line in log.read_text().splitlines() if ' ' in line}
+assert versions['STAGED_NODE']=='v26.13.1' and versions['STAGED_PNPM']=='10.28.2'
+print(json.dumps({'publisher_image':image,'image_id':expected,'native_versions':versions,'native_exit_code':0,
+                  'upload_packet':json.loads((state/'sdk-inputs.json').read_bytes()),'network':'none',
+                  'native_log_sha256':hashlib.sha256(log.read_bytes()).hexdigest(),'owned_containers_after_cleanup':0,
+                  'workspace_installed':False,'grader_invocations':0,'agent_model_invocations':0},indent=2))

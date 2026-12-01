@@ -1,0 +1,32 @@
+import hashlib,io,json,tarfile
+from pathlib import Path
+state=Path(__file__).parent
+outer=state.parent
+sdk=outer/'node-v26.13.1-linux-x64.tar.xz'
+sha=lambda data: hashlib.sha256(data).hexdigest()
+shasums=(outer/'SHASUMS256.txt').read_text()
+rows=[line.split() for line in shasums.splitlines() if line.endswith('  '+sdk.name)]
+assert len(rows)==1
+with sdk.open('rb') as stream:
+    assert hashlib.file_digest(stream,'sha256').hexdigest()==rows[0][0]
+with tarfile.open(sdk,'r:xz') as pack:
+    binary=pack.extractfile('node-v26.13.1-linux-x64/bin/node').read()
+assert binary==(outer/'node-v26.13.1-linux-x64/bin/node').read_bytes()
+assert 0<len(binary)<160*1024**2
+entries={'node/bin/node':(binary,0o700)}
+for base,target in [(state/'pnpm','pnpm'),(state/'source-inputs','source')]:
+    for path in sorted(base.rglob('*')):
+        if path.is_file():
+            assert not path.is_symlink()
+            entries[target+'/'+path.relative_to(base).as_posix()]=(path.read_bytes(),0o600)
+assert len(entries)<7000 and sum(len(data) for data,_ in entries.values())<240*1024**2
+hashes=''.join(f'{sha(data)}  {name}\n' for name,(data,_) in sorted(entries.items())).encode()
+entries['inputs.sha256']=(hashes,0o600)
+output=state/'sdk-inputs.tar'
+with tarfile.open(output,'x') as out:
+    for name,(data,mode) in sorted(entries.items()):
+        member=tarfile.TarInfo(name);member.mode=mode;member.size=len(data)
+        out.addfile(member,io.BytesIO(data))
+with output.open('rb') as stream:
+    packet_sha256=hashlib.file_digest(stream,'sha256').hexdigest()
+print(json.dumps({'node_archive_sha256':rows[0][0],'executable_sha256':sha(binary),'packet_sha256':packet_sha256,'packet_bytes':output.stat().st_size,'input_count':len(entries)-1}))

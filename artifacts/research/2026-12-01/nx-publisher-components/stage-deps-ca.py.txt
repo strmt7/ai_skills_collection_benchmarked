@@ -1,0 +1,64 @@
+import hashlib,json,os,shutil,signal,subprocess,sys,threading
+from pathlib import Path
+repo=Path.cwd()
+state=Path(__file__).parent
+sys.path.insert(0,str(repo/'tools'))
+import _linux_provider_process as supervisor
+source=state/'frozen-source'
+tracked=['package.json','pnpm-lock.yaml','pnpm-workspace.yaml','patches/@astrojs__starlight.patch']
+sha=lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+before={name:sha(source/name) for name in tracked}
+base=state/'dependency-staging-ca'
+base.mkdir()
+for name in tracked:
+    dest=base/name
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(source/name,dest)
+for name in ['data-access-courses','data-access-documents','ui-blog','ui-common','ui-markdoc']:
+    shutil.copytree(source/'nx-dev'/name,base/'nx-dev'/name)
+store=state/'dependency-store-ca'
+sdk=state/'publisher-bin'
+node=sdk/'node'
+assert sha(node)==sha(state/'publisher-node')
+proxy_settings={'https_proxy','http_proxy','all_proxy','no_proxy','ssl_cert_file','ssl_cert_dir','requests_ca_bundle'}
+env={name:value for name,value in os.environ.items() if name.lower() in proxy_settings}
+env.update(PATH=str(sdk)+':/usr/bin:/bin', NPM_CONFIG_USERCONFIG=os.devnull, NPM_CONFIG_GLOBALCONFIG=os.devnull,
+           XDG_CONFIG_HOME=str(state/'isolated-config'), XDG_CACHE_HOME=str(state/'isolated-cache'),
+           XDG_STATE_HOME=str(state/'isolated-state'), CI='true', NODE_OPTIONS='--max-old-space-size=3000',
+           NODE_EXTRA_CA_CERTS=os.environ['SSL_CERT_FILE'], NPM_CONFIG_FETCH_TIMEOUT='20000')
+assert subprocess.check_output([node,'--version'],cwd=base,env=env,text=True,timeout=10).strip()=='v20.20.0'
+pnpm=state/'pnpm/bin/pnpm.cjs'
+assert subprocess.check_output([node,pnpm,'--version'],cwd=base,env=env,text=True,timeout=10).strip()=='10.28.2'
+command=[str(node),str(pnpm),'fetch','--frozen-lockfile','--ignore-scripts','--reporter=append-only',
+         '--registry=https://registry.npmjs.org/','--store-dir',str(store),'--network-concurrency=10','--fetch-retries=1',
+         '--config.manage-package-manager-versions=false']
+stop=threading.Event()
+low_storage=threading.Event()
+minimum_free=2*1024**3
+
+def watch():
+    while not stop.wait(1):
+        if shutil.disk_usage(state).free<minimum_free:
+            low_storage.set()
+            os.kill(os.getpid(),signal.SIGINT)
+            break
+
+thread=threading.Thread(target=watch,daemon=True)
+log=state/'dependency-fetch-ca.log'
+thread.start()
+try:
+    with log.open('xb') as stream:
+        report=supervisor.run(command,base,env,stream,timeout=1000,memory_limit=6*1024**3)
+except KeyboardInterrupt:
+    if not low_storage.is_set():
+        raise
+    report={'exit_code':None,'termination_reason':'disk_reserve'}
+finally:
+    stop.set()
+    thread.join(timeout=3)
+assert {name:sha(source/name) for name in tracked}==before
+immutable={name:sha(base/name) for name in tracked}==before
+print(json.dumps({'process':report,'node':'v20.20.0','pnpm':'10.28.2','publisher_node_sha256':sha(node),
+                  'locked_inputs':before,'staged_inputs_unchanged':immutable,'source_inputs_unchanged':True,
+                  'disk_reserve_bytes':minimum_free,'scripts_enabled':False,'original_build_invocations':0,
+                  'grader_invocations':0,'agent_model_invocations':0},indent=2))

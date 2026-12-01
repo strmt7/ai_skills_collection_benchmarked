@@ -1,0 +1,20 @@
+import hashlib,json,shutil,subprocess
+from pathlib import Path
+state=Path(__file__).parent
+source=Path('/usr/lib/jvm/java-21-openjdk-amd64').resolve(strict=True)
+prefix=state/'java-21'
+allowed=[source,Path('/etc/java-21-openjdk'),Path('/etc/ssl/certs/java'),Path('/usr/share/doc/openjdk-21-jre-headless'),Path('/usr/share/doc/openjdk-21-jre')]
+for path in source.rglob('*'):
+    if path.is_symlink() and path.exists():
+        target=path.resolve(strict=True)
+        assert any(target.is_relative_to(base) for base in allowed),str(target)
+shutil.copytree(source,prefix,symlinks=False,ignore_dangling_symlinks=True)
+version=subprocess.check_output([prefix/'bin/java','--version'],cwd=state,text=True,timeout=20).splitlines()[0]
+assert version.startswith('openjdk 21.0.13 ')
+record={path.relative_to(prefix).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(prefix.rglob('*')) if path.is_file()}
+assert record['bin/java']==hashlib.sha256((source/'bin/java').read_bytes()).hexdigest()
+(state/'java-sha256.json').write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps({'version':version,'distribution':'Debian openjdk-21-jre-headless 21.0.13+9-1~deb13u2',
+                  'files':len(record),'inventory_sha256':hashlib.sha256((state/'java-sha256.json').read_bytes()).hexdigest(),
+                  'binary_sha256':record['bin/java']},indent=2))

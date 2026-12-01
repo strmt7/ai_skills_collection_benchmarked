@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "errors": [],
+  "selected_files": 3,
+  "text_files": 3,
+  "excluded_files": {},
+  "native_index_status": {
+    "type": "project_status",
+    "indexing": false,
+    "total_chunks": 60,
+    "total_files": 3,
+    "languages": {
+      "python": 60
+    },
+    "progress": null,
+    "index_exists": true
+  },
+  "daemon_exit_code": 0,
+  "source_root": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked",
+  "provider_root": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked",
+  "corpus": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked/.venv/cocoindex-linux-ci/corpus",
+  "manifest_sha256": "8b881c44d5dfffcd26e7cbff79a5f90ec93fbfc2b5ce5708c9dd2becf55871dc",
+  "diagnostics": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked/.venv/cocoindex-linux-ci/corpus/operations/f7544155a846"
+}

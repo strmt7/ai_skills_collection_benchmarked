@@ -1,0 +1,33 @@
+import hashlib,json,re
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import urlopen
+state=Path(__file__).parent
+source=state/'frozen-source/gradle/wrapper/gradle-wrapper.properties'
+line=next(line for line in source.read_text().splitlines() if line.startswith('distributionUrl='))
+url=line.split('=',1)[1].replace('\\:',':')
+assert url=='https://services.gradle.org/distributions/gradle-8.14.3-bin.zip'
+with urlopen(url+'.sha256',timeout=40) as response:
+    assert response.status==200
+    expected=response.read(200).decode().strip()
+assert re.fullmatch('[a-f0-9]{64}',expected)
+md5=int.from_bytes(hashlib.md5(url.encode(),usedforsecurity=False).digest(),'big')
+key=''
+while md5:
+    md5,rest=divmod(md5,36)
+    key='0123456789abcdefghijklmnopqrstuvwxyz'[rest]+key
+base=state/'gradle-home/wrapper/dists/gradle-8.14.3-bin'/key
+base.mkdir(parents=True)
+path=base/'gradle-8.14.3-bin.zip'
+count=0
+sha=hashlib.sha256()
+with urlopen(url,timeout=70) as response, path.open('xb') as archive:
+    assert response.status==200 and urlsplit(response.geturl()).hostname in {'services.gradle.org','downloads.gradle.org','release-assets.githubusercontent.com','github.com'}
+    while chunk:=response.read(1024**2):
+        count+=len(chunk)
+        assert count<190*1024**2
+        sha.update(chunk)
+        archive.write(chunk)
+assert sha.hexdigest()==expected
+print(json.dumps({'wrapper_url':url,'wrapper_properties_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
+                  'zip_sha256':expected,'zip_bytes':count,'distribution_cache_key':key},indent=2))

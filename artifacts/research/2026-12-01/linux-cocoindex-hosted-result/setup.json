@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "provider_version": "0.2.44+catalog.local1",
+  "wheel_sha256": "1862155df5d576043ea589747e752cf05cbd6962ac9db8e66c6004cae35e5752",
+  "core_wheel_sha256": "551d06cd47493c6e14b780cdc2e523d1d51e5e7089a6a68f4f18d543633d34af",
+  "runtime_lock_sha256": "6da4099265d324b9bd12ed67e900cae8027175c4ee88505a433915cdfb4a6af6",
+  "runtime_distributions": 74,
+  "installed_source_files_checked": 126,
+  "model_files_admitted": 11,
+  "model_revision": "d8c86521100d3556476a063fc2342036d45c106f",
+  "home": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked/.venv/agent-tools/cocoindex-linux-4d3888c7eb25c183/profile-1bee4ee2219f",
+  "python": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked/.venv/agent-tools/cocoindex-linux-4d3888c7eb25c183/profile-1bee4ee2219f/runtime/bin/python",
+  "diagnostics": "/home/runner/work/ai_skills_collection_benchmarked/ai_skills_collection_benchmarked/.venv/agent-tools/cocoindex-linux-4d3888c7eb25c183/transactions/115597534934",
+  "newly_installed": true,
+  "recovered_previous_profile": false
+}

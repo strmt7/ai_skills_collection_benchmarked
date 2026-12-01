@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-01 09:03:33 UTC",
+  "commit": "03936b8ab60793e07650400bd79a4f6b34828fb3",
+  "event": "push",
+  "api_total": 11,
+  "runs": [
+    {
+      "name": "C Makefile compatibility",
+      "id": 46610283260,
+      "conclusion": "success",
+      "run_attempt": 1,
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46610283260"
+    },
+    {
+      "name": "CocoIndex local provider controls",
+      "id": 46610283215,
+      "conclusion": "success",
+      "run_attempt": 1,
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46610283215"
+    },
+    {
+      "name": "CodeQL",
+      "id": 46610283264,
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46610283264"
+    },
+    {
+      "name": "Design search compatibility",
+      "id": 46610283569,
+      "conclusion": "success",
+      "run_attempt": 1,
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46610283569"
+    },
+    {
+      "name": "Image CLI acceptance controls",
+      "id": 46610283183,
+      "conclusion": "success",
+      "run_attempt": 1,
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46610283183"
+    },
+    {
+      "name": "Mypy",
+      "id": 46610283921,
+      "conclusion": "success",
+      "run_attempt": 1,
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46610283921"
+    },
+    {
+      "name": "Offline validation",
+      "id": 46610283208,
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46610283208"
+    },
+    {
+      "name": "pip-audit",
+      "id": 46610283394,
+      "conclusion": "success",
+      "run_attempt": 1,
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46610283394"
+    },
+    {
+      "name": "Playwright executor compatibility",
+      "id": 46610283165,
+      "conclusion": "success",
+      "run_attempt": 1,
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46610283165"
+    },
+    {
+      "name": "Ruff",
+      "id": 46610283565,
+      "conclusion": "success",
+      "run_attempt": 1,
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46610283565"
+    },
+    {
+      "name": "Secret scan",
+      "id": 46610283269,
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "url": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46610283269"
+    }
+  ],
+  "observed_job_groups": [
+    [
+      {
+        "name": "native-linux-provider",
+        "id": 142513449000,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "native-local-provider",
+        "id": 142513449592,
+        "conclusion": "success",
+        "failed_steps": []
+      }
+    ],
+    [
+      {
+        "name": "stable-actions",
+        "id": 142513449747,
+        "conclusion": "failure",
+        "failed_steps": [
+          "Recheck latest stable release commits against workflow pins"
+        ]
+      },
+      {
+        "name": "validate (windows-latest, 3.14.10)",
+        "id": 142513449930,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "trial-report",
+        "id": 142513450033,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "validate (ubuntu-latest, 3.13.18)",
+        "id": 142513450066,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Documentation extractor regression controls",
+        "id": 142513450068,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Report compatibility (ubuntu-latest, Python 3.11.18)",
+        "id": 142513450090,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Report compatibility (ubuntu-latest, Python 3.13.18)",
+        "id": 142513450097,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Report compatibility (ubuntu-latest, Python 3.12.16)",
+        "id": 142513450120,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Native component controls (Windows)",
+        "id": 142513450125,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "validate (ubuntu-latest, 3.12.16)",
+        "id": 142513450162,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "validate (ubuntu-latest, 3.11.18)",
+        "id": 142513450242,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Report compatibility (windows-latest, Python 3.13.18)",
+        "id": 142513450280,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Report compatibility (ubuntu-latest, Python 3.14.10)",
+        "id": 142513450285,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "validate (ubuntu-latest, 3.14.10)",
+        "id": 142513450287,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Report compatibility (windows-latest, Python 3.11.18)",
+        "id": 142513450292,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Report compatibility (windows-latest, Python 3.12.16)",
+        "id": 142513450295,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Report compatibility (windows-latest, Python 3.14.10)",
+        "id": 142513450463,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Latest compatible development dependencies",
+        "id": 142513452706,
+        "conclusion": "skipped",
+        "failed_steps": []
+      },
+      {
+        "name": "coverage",
+        "id": 142520699534,
+        "conclusion": "success",
+        "failed_steps": []
+      }
+    ],
+    [
+      {
+        "name": "analyze (python)",
+        "id": 142513449827,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "analyze (actions)",
+        "id": 142513450250,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "analyze (javascript-typescript)",
+        "id": 142513450298,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "Open code-scanning alert budget",
+        "id": 142516076756,
+        "conclusion": "failure",
+        "failed_steps": [
+          "Require no more than two open alerts on the analyzed main commit"
+        ]
+      }
+    ],
+    [
+      {
+        "name": "secret-scan",
+        "id": 142513450047,
+        "conclusion": "failure",
+        "failed_steps": [
+          "Run gitleaks against Git patch history"
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+import hashlib,json,os,shutil,sys
+from pathlib import Path
+from urllib.parse import urlsplit
+repo=Path.cwd()
+state=Path(__file__).parent
+sys.path.insert(0,str(repo/'tools'))
+import _linux_provider_process as supervisor
+assert shutil.disk_usage(state).free>3*1024**3
+java=state/'java-21'
+cache=state/'gradle-home'
+metadata=json.loads((state/'gradle-distribution.json').read_bytes())
+runner=cache/'wrapper/dists/gradle-8.14.3-bin'/metadata['distribution_cache_key']/'gradle-8.14.3/bin/gradle'
+assert runner.is_file() and os.access(runner,os.X_OK)
+fixture=state/'nx-graph-resolution-fixture'
+fixture.mkdir(exist_ok=True)
+(fixture/'settings.gradle.kts').write_text('pluginManagement { repositories { gradlePluginPortal(); mavenCentral() } }\nrootProject.name = "nx-graph-resolution-control"\n')
+(fixture/'build.gradle.kts').write_text('plugins { id("org.jetbrains.kotlin.jvm") version "2.2.10" apply false; id("dev.nx.gradle.project-graph") version "0.1.17" apply false }\n')
+env={'PATH':str(java/'bin')+':/usr/bin:/bin','JAVA_HOME':str(java),'GRADLE_USER_HOME':str(cache)}
+proxy=[]
+for scheme in ('https','http'):
+    value=os.environ.get(scheme+'_proxy') or os.environ.get(scheme.upper()+'_PROXY')
+    if value:
+        url=urlsplit(value)
+        assert url.hostname and not url.username and not url.password
+        proxy.extend([f'-D{scheme}.proxyHost={url.hostname}',f'-D{scheme}.proxyPort={url.port or 80}'])
+run=[str(runner),'--no-daemon','--max-workers=2','--console=plain','-Dorg.gradle.jvmargs=-Xmx768m']
+logs=[]
+for stage,options in [('online',proxy),('offline',['--offline'])]:
+    log=state/f'nx-graph-plugin-{stage}.log'
+    with log.open('xb') as stream:
+        result=supervisor.run([*run,*options,'help'],fixture,env,stream,timeout=150,memory_limit=10*1024**3)
+    logs.append({'stage':stage,'process':result,'native_log_sha256':hashlib.sha256(log.read_bytes()).hexdigest()})
+    if result['exit_code']!=0:
+        break
+print(json.dumps({'id':'dev.nx.gradle.project-graph','version':'0.1.17','gradle_version':'8.14.3','controls':logs},indent=2))

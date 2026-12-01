@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Exact GitHub-hosted Linux and Windows CocoIndex qualification at the first push carrying the native Linux job, including independent verification of the downloaded Linux artifact.",
+  "source_sha256": {
+    ".github/workflows/cocoindex-provider.yml": "2dc6a4c2f8859bf0fb3fd58f7c380c3da8f11c917b44e3a39c0ff506ff2e0fec",
+    "toolchains/bootstrap/manifest.json": "a56d0c9b56caac4e621af983f443786a891d4d64c27449761f073143a462aaa5",
+    "toolchains/bootstrap/uv.toml": "37df1ac279bdbe85c7876a3494789bdf113e9eb3ef798749cec46a625dd97525",
+    "toolchains/cocoindex-code/linux.json": "185569bc3bfec8aa15d2bf33e49021fe53738ac3455546b7221a7064b74892bb",
+    "toolchains/cocoindex-code/model.json": "89cff376a957b213f1d6ceb70d4d3780f885ba3a98f4bb78a0d1f1232c298f2f",
+    "toolchains/cocoindex-code/source.json": "72d1dc1a2f8e7a19ae7f83d7b5ed3125cdf10952d4e90b72fb1903eaa9610616",
+    "tools/_linux_provider_process.py": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4",
+    "tools/cocoindex_linux_search.py": "1f9ce2afbef4e19a956b01c8eb2311086fc351868484c07d67866c75f8e8f05d",
+    "tools/cocoindex_runtime.py": "3c370bc0ea8dd6c6abc9fa498a1378c2e55e66e8ee4929ec89cfb0204d611ea0",
+    "tools/search_semantic_corpus.py": "26d4e01077b9befbf14b519ce26dc2dfc113ca14233e00cd8e5fb48fe7c044c4",
+    "tools/setup_cocoindex_linux.py": "b95149eb789f7fe2a97cea5d345e85f9b9178f8981b81db266fc8d347cfcf1ad",
+    "tools/verify_cocoindex_linux.py": "ad4b409940ad5d62b6fe7521e10a425de0f1a4ab090fecb6b2585efb0ba3a6ec"
+  },
+  "artifacts": {
+    "check.json": "8feb7d5220fa4b123314c5d1471a2322b207ffe094a64003c4108264260b43e8",
+    "hosted-runs.json": "d51dff30cf14051e6c16f61101cb0de8e599f541aa8e896f66442bf7b5ccfeca",
+    "index.json": "dad8884fd6d656e9fe307e7fe1ae740c02b810c100a642034200dd9749189aee",
+    "observations.json": "0a9adf9aa9e3f407262523a65ff59bd028a9f5d733da5832caf4b5df84140510",
+    "search.json": "7c214998061672b4862a593ad9b6ab8ae0273af6f678de268bafd978efc92d03",
+    "setup.json": "6315f597e72a6a549890b5563e2a6feab5f332574de8c2ccb8ebca44db22b8ca"
+  },
+  "limitations": [
+    "The GitHub workflow control covers managed setup, offline reuse, an explicit source corpus and verified CPU retrieval. The comparison and scorer admission requirements are separate.",
+    "Eight of eleven push workflows passed. Stable-action freshness, the code-scanning alert budget and the secret-history scan failed. Their exact job and step states remain in the hosted record."
+  ]
+}

@@ -1,0 +1,82 @@
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import uuid
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+repo = Path.cwd()
+state = Path(__file__).parent
+sys.path.insert(0, str(repo / 'tools'))
+import _linux_provider_process as supervisor
+
+image = 'docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974'
+image_id = 'sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29'
+label = 'org.ai-skills-benchmarked.nx-toolchain'
+nonce = uuid.uuid4().hex
+source = state / 'publisher-starting-tree'
+verifier = state / 'test_nx_workspace_patterns.py'
+result = state / 'publisher-scorer-output'
+log = state / 'publisher-scorer.log'
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+assert sha(verifier) == '25c4821aae7080a51a8efa1a65aa084bcdc74f167075f640c3ce2e77c252ac9a'
+locked_inputs = json.loads((state / 'build-with-full-gradle-cache.json').read_bytes())['locked_inputs']
+assert all(sha(source / name) == digest for name, digest in locked_inputs.items())
+assert not (source / 'node_modules').exists() and not list(result.iterdir())
+assert shutil.disk_usage(state).free >= 4 * 1024**3
+env = {key: value for key, value in os.environ.items() if not key.startswith('DOCKER_')}
+docker = [str(Path(shutil.which('docker')).resolve()), '--host=unix:///var/run/docker.sock']
+
+
+def capture(*args):
+    return subprocess.check_output([*docker, *args], text=True, env=env, timeout=50).strip()
+
+
+assert capture('image', 'inspect', image, '--format', '{{.Id}}') == image_id
+command = 'python -m pytest /workspace/tests/test_nx_workspace_patterns.py -v --tb=short'
+container = capture(
+    'create', '--pull=never', '--name', f'aisc-nx-scorer-{nonce}', '--label', f'{label}={nonce}',
+    '--network', 'none', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+    '--pids-limit', '128', '--cpus', '2', '--memory', '2g', '--user', '1000:1000',
+    '--tmpfs', '/tmp:rw,nosuid,nodev,size=268435456,mode=1777', '--workdir', '/workspace/nx',
+    '--mount', f'type=bind,source={source},target=/workspace/nx,readonly',
+    '--mount', f'type=bind,source={verifier},target=/workspace/tests/test_nx_workspace_patterns.py,readonly',
+    '--mount', f'type=bind,source={result},target=/result',
+    '--env', 'PYTEST_ADDOPTS=--junitxml=/result/verifier.xml -o cache_dir=/tmp/pytest-cache',
+    '--entrypoint', '/bin/sh', image, '-c', f'timeout -k 10s 600s {command}',
+)
+fmt = '{{ index .Config.Labels "' + label + '" }}'
+assert len(container) == 64 and capture('inspect', container, '--format', fmt) == nonce
+try:
+    with log.open('xb') as stream:
+        run = supervisor.run([*docker, 'start', '--attach', container], state, env, stream,
+                             timeout=630, memory_limit=2 * 1024**3)
+finally:
+    assert capture('inspect', container, '--format', fmt) == nonce
+    assert capture('rm', '-f', container) == container
+    assert not capture('ps', '-aq', '--filter', f'label={label}={nonce}')
+assert all(sha(source / name) == digest for name, digest in locked_inputs.items())
+assert sha(verifier) == '25c4821aae7080a51a8efa1a65aa084bcdc74f167075f640c3ce2e77c252ac9a'
+xml = result / 'verifier.xml'
+counts = None
+if xml.is_file():
+    suites = list(ET.parse(xml).iter('testsuite'))
+    counts = {key: sum(int(suite.attrib[key]) for suite in suites)
+              for key in ('tests', 'failures', 'errors', 'skipped')}
+    counts['passed'] = counts['tests'] - counts['failures'] - counts['errors'] - counts['skipped']
+print(json.dumps({
+    'image': image, 'image_id': image_id, 'network': 'none', 'process': run, 'command': command,
+    'verifier_sha256': sha(verifier), 'source_commit': 'b3cb4d826144ceadce28dda7f614fd357bc61fd0',
+    'source_inputs_unchanged': True, 'source_had_dependency_install_or_prior_build': False,
+    'junit_counts': counts, 'junit_sha256': sha(xml) if xml.is_file() else None,
+    'native_log_sha256': sha(log), 'owned_containers_after_cleanup': 0,
+    'grader_invocations': 1, 'agent_model_invocations': 0,
+}, indent=2))

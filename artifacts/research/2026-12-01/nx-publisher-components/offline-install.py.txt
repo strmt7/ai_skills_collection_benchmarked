@@ -1,0 +1,52 @@
+import hashlib,json,os,shutil,signal,subprocess,sys,threading
+from pathlib import Path
+repo=Path.cwd()
+state=Path(__file__).parent
+sys.path.insert(0,str(repo/'tools'))
+import _linux_provider_process as supervisor
+source=state/'frozen-source'
+tracked=['package.json','pnpm-lock.yaml','pnpm-workspace.yaml','patches/@astrojs__starlight.patch']
+sha=lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+assert subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True,timeout=10).strip()=='b3cb4d826144ceadce28dda7f614fd357bc61fd0'
+status=lambda: subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=no'],timeout=20)
+assert status()==b''
+before={name:sha(source/name) for name in tracked}
+fetch=json.loads((state/'dependency-stage-ca.json').read_bytes())
+assert fetch['process']['exit_code']==0 and fetch['locked_inputs']==before
+sdk=state/'publisher-bin'
+node=sdk/'node'
+pnpm=state/'pnpm/bin/pnpm.cjs'
+store=state/'dependency-store-ca'
+env={'PATH':str(sdk)+':/usr/bin:/bin','CI':'true','NPM_CONFIG_USERCONFIG':os.devnull,'NPM_CONFIG_GLOBALCONFIG':os.devnull,
+     'NPM_CONFIG_OFFLINE':'true','XDG_CONFIG_HOME':str(state/'isolated-config'),'XDG_CACHE_HOME':str(state/'isolated-cache'),
+     'XDG_STATE_HOME':str(state/'isolated-state'),'NODE_OPTIONS':'--max-old-space-size=3000'}
+assert subprocess.check_output([node,'--version'],cwd=source,env=env,text=True,timeout=10).strip()=='v20.20.0'
+command=[str(node),str(pnpm),'install','--offline','--frozen-lockfile','--ignore-scripts','--reporter=append-only',
+         '--registry=https://registry.npmjs.org/','--store-dir',str(store),'--config.manage-package-manager-versions=false']
+stop=threading.Event()
+low_storage=threading.Event()
+minimum_free=2*1024**3
+
+def watch():
+    while not stop.wait(1):
+        if shutil.disk_usage(state).free<minimum_free:
+            low_storage.set()
+            os.kill(os.getpid(),signal.SIGINT)
+            break
+thread=threading.Thread(target=watch,daemon=True)
+thread.start()
+log=state/'offline-install.log'
+try:
+    with log.open('xb') as stream:
+        report=supervisor.run(command,source,env,stream,timeout=600,memory_limit=6*1024**3)
+except KeyboardInterrupt:
+    if not low_storage.is_set():
+        raise
+    report={'exit_code':None,'termination_reason':'disk_reserve'}
+finally:
+    stop.set()
+    thread.join(timeout=3)
+assert status()==b'' and {name:sha(source/name) for name in tracked}==before
+print(json.dumps({'process':report,'node':'v20.20.0','pnpm':'10.28.2','source_inputs_unchanged':True,
+                  'locked_inputs':before,'scripts_enabled':False,'original_build_invocations':0,
+                  'grader_invocations':0,'agent_model_invocations':0},indent=2))

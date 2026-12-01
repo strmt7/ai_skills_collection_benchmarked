@@ -727,8 +727,8 @@
     {
       "id": "linux-cocoindex-hosted-workflow",
       "review": {
-        "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/review.json",
-        "sha256": "7e67b337b54b3fbdddf6aec42626e678d3b7964bdc50791cd821347c44520b93"
+        "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-result/review.json",
+        "sha256": "bbc221ce44fce6470db669f82c00599c09aae9d62a5e63c890499e3425bbc8a6"
       },
       "sources": [
         ".github/workflows/cocoindex-provider.yml"
@@ -1470,6 +1470,13 @@
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/review.json",
+        "sha256": "7e67b337b54b3fbdddf6aec42626e678d3b7964bdc50791cd821347c44520b93"
+      },
+      "superseded_sources": []
     }
   ],
   "schema_version": 2

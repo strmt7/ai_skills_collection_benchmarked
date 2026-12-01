@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Preserve the offline Go Monads and Prometheus starting-tree controls. Qualify positive submissions and the maintained collector and runner before counting attempts. Continue the frozen SWE-Skills-Bench and SkillsBench task graphs, including the outstanding Node, Nx and Faiss/CUDA cases.",
+      "next_action": "Continue the Nx full build from the verified offline install and Gradle configuration. Stage the Cargo tui-term source, Java 17 compiler, writable Maven cache and .NET SDK, then qualify a positive original verifier control alongside the remaining frozen Node and Faiss/CUDA tasks. Preserve the study frames and maintained runner and collector admission requirements.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -311,6 +311,11 @@
           "path": "artifacts/research/2026-11-30/prometheus-publisher-components/review.json",
           "sha256": "93348fafa904a5fb473790491ffcba311c85916ce45c4ac434b22c43c38f50de",
           "scope": "Exact Prometheus publisher compiler floor, supplemental staged Go SDK, and original 19-case unchanged-tree scorer baseline with prior resource failures retained."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/nx-publisher-components/review.json",
+          "sha256": "4d3641cd20e750b326e304ce384b9910104df46bffcc42f70f1f2078962fcdbc",
+          "scope": "Nx lock graph and exact SDK provenance, offline workspace install and Gradle configuration, remaining full build prerequisites and original 47-case pristine starting-tree scorer baseline."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -539,7 +544,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Inspect the exact published Linux native qualification job and its artifact alongside the Windows job. Extend verified detached delivery to additional skills and clients and maintain the remaining hosted gates. Keep held failures in the record.",
+      "next_action": "Use the verified Linux source-clone, detached, and hosted CocoIndex routes. Extend detached acceptance to additional skills and clients and complete the remaining provider portability and dependency gates. Keep failed held workflows in the record.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -644,6 +649,11 @@
           "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/review.json",
           "sha256": "7e67b337b54b3fbdddf6aec42626e678d3b7964bdc50791cd821347c44520b93",
           "scope": "New Linux hosted qualification job with exact locally replayed setup, offline reuse, bound source retrieval and daemon cleanup."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-result/review.json",
+          "sha256": "bbc221ce44fce6470db669f82c00599c09aae9d62a5e63c890499e3425bbc8a6",
+          "scope": "First successful native Linux and Windows CocoIndex job pair. The downloaded Linux artifact was verified against its exact commit, corpus, receipt hashes and five source spans."
         }
       ]
     },
@@ -692,7 +702,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The 86d2eb8 search checkpoint had eight successful push workflows out of eleven. The validation matrix, coverage and Windows CocoIndex controls passed. Retain the stable-action, CodeQL alert-budget and secret-history results. Publish verified cohesive batches and inspect exact-revision hosted checks through completion.",
+      "next_action": "The 03936b8 CI checkpoint had eight successful push workflows out of eleven. Both native CocoIndex jobs, the validation matrix and coverage passed. Retain the stable-action, CodeQL alert-budget and secret-history results. Publish verified cohesive batches and inspect exact-revision hosted checks through completion.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",
@@ -737,6 +747,11 @@
           "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/previous-hosted.json",
           "sha256": "58e2b214853b0c5d1c8d44a43ce9a744371591df66081efda26ae2a082133952",
           "scope": "Terminal outcomes for all eleven push runs at 86d2eb8, including successful validation and coverage and the three failed workflows."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-result/hosted-runs.json",
+          "sha256": "d51dff30cf14051e6c16f61101cb0de8e599f541aa8e896f66442bf7b5ccfeca",
+          "scope": "Terminal outcomes for all eleven push runs at 03936b8, including both native CocoIndex jobs, the validation matrix and coverage."
         }
       ]
     },

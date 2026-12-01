@@ -1,0 +1,56 @@
+import hashlib,json,os,shutil,signal,subprocess,sys,threading
+from pathlib import Path
+from urllib.parse import urlsplit
+repo=Path.cwd()
+state=Path(__file__).parent
+sys.path.insert(0,str(repo/'tools'))
+import _linux_provider_process as supervisor
+source=state/'frozen-source'
+assert shutil.disk_usage(state).free>3*1024**3
+status=lambda: subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=no'],timeout=20)
+assert status()==b''
+java=state/'java-21'
+cache=state/'gradle-home'
+metadata=json.loads((state/'gradle-distribution.json').read_bytes())
+runner=cache/'wrapper/dists/gradle-8.14.3-bin'/metadata['distribution_cache_key']/'gradle-8.14.3/bin/gradle'
+assert runner.is_file() and os.access(runner,os.X_OK)
+env={'PATH':str(java/'bin')+':/usr/bin:/bin','JAVA_HOME':str(java),'GRADLE_USER_HOME':str(cache)}
+proxy=[]
+for scheme in ('https','http'):
+    value=os.environ.get(scheme+'_proxy') or os.environ.get(scheme.upper()+'_PROXY')
+    if value:
+        url=urlsplit(value)
+        assert url.hostname and not url.username and not url.password
+        proxy.extend([f'-D{scheme}.proxyHost={url.hostname}',f'-D{scheme}.proxyPort={url.port or 80}'])
+run=[str(runner),'--no-daemon','--max-workers=2','--console=plain','-Dorg.gradle.jvmargs=-Xmx768m',
+     '-Dmaven.repo.local='+str(state/'maven-local')]
+stop=threading.Event()
+low_storage=threading.Event()
+
+def watch():
+    while not stop.wait(1):
+        if shutil.disk_usage(state).free<3*1024**3:
+            low_storage.set()
+            os.kill(os.getpid(),signal.SIGINT)
+            break
+thread=threading.Thread(target=watch,daemon=True)
+thread.start()
+logs=[]
+try:
+    for stage,options in [('online',proxy),('offline',['--offline'])]:
+        log=state/f'gradle-graph-{stage}.log'
+        try:
+            with log.open('xb') as stream:
+                result=supervisor.run([*run,*options,'help'],source,env,stream,timeout=240,memory_limit=10*1024**3)
+        except KeyboardInterrupt:
+            if not low_storage.is_set():
+                raise
+            result={'exit_code':None,'termination_reason':'disk_reserve'}
+        logs.append({'stage':stage,'process':result,'native_log_sha256':hashlib.sha256(log.read_bytes()).hexdigest()})
+        if result['exit_code']!=0:
+            break
+finally:
+    stop.set()
+    thread.join(timeout=3)
+assert status()==b''
+print(json.dumps({'gradle_version':'8.14.3','command':'gradle help','source_inputs_unchanged':True,'controls':logs},indent=2))
