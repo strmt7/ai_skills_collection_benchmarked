@@ -1,0 +1,20 @@
+{
+  "distribution": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/4.0.0-rc-5/apache-maven-4.0.0-rc-5-bin.zip",
+  "sha512": "3e947180e44f1cb059b5a3bb8b0a543bb97f645bfda85a22d8226f1db6536e77ff737dca7fe808f47fad4f5e42ad0c584d91fa0ead9856692053b0c322d22152",
+  "bytes": 15038010,
+  "wrapper_cache_found": true,
+  "offline_version_exit": {
+    "exit_code": 0,
+    "termination_reason": null,
+    "output_limit_bytes": 4194304,
+    "per_process_memory_limit_bytes": 10737418240,
+    "timeout_seconds": 40,
+    "elapsed_seconds": 0.849
+  },
+  "original_inputs": {
+    ".mvn/wrapper/maven-wrapper.properties": "d4b609014fb33a0e487722bad2ec6d7aad9850250880b2e253d7a71657563256",
+    "mvnw": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02",
+    "pom.xml": "32d0f37723b6a34bc3c7b2c7b4f3795ecc3268f3aa2c0c10ccab25538eb03a6a"
+  },
+  "native_log_sha256": "86dbad6e14bb4d8fc0b7e42ad455ca606ebb5bf91707692a90ec993889e7488d"
+}

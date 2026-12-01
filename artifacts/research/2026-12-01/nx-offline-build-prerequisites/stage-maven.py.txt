@@ -1,0 +1,69 @@
+import hashlib
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import zipfile
+from pathlib import Path, PurePosixPath
+
+state = Path(__file__).parent
+repo = Path.cwd()
+sys.path.insert(0, str(repo / 'tools'))
+import _linux_provider_process as supervisor
+
+source = state / 'frozen-source'
+release = 'apache-maven-4.0.0-rc-5'
+url = 'https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/4.0.0-rc-5/' + release + '-bin.zip'
+inputs = ('.mvn/wrapper/maven-wrapper.properties', 'mvnw', 'pom.xml')
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+before = {name: sha(source / name) for name in inputs}
+assert f'distributionUrl={url}' in (source / inputs[0]).read_text()
+cache = state / 'maven-user-home'
+cache.mkdir(mode=0o700)
+download = cache / 'publisher-archive.zip'
+digest = cache / 'publisher-archive.sha512'
+curl = str(Path(shutil.which('curl')).resolve())
+for path, suffix, limit in ((digest, '.sha512', '2048'), (download, '', str(35 * 1024**2))):
+    subprocess.run([curl, '--fail', '--silent', '--show-error', '--location', '--proto', '=https', '--proto-redir', '=https',
+                    '--max-time', '90', '--max-filesize', limit, '--output', str(path), url + suffix],
+                   check=True, timeout=100)
+digest_text = digest.read_text().split()[0]
+assert re.fullmatch(r'[a-fA-F0-9]{128}', digest_text)
+assert hashlib.sha512(download.read_bytes()).hexdigest() == digest_text.lower()
+hash_value = 0
+for character in url:
+    hash_value = (hash_value * 31 + ord(character)) % 4294967296
+destination = cache / 'wrapper' / 'dists' / release / f'{hash_value:x}'
+temporary = destination.with_name(destination.name + '-extract')
+temporary.mkdir(parents=True)
+with zipfile.ZipFile(download) as archive:
+    names = archive.infolist()
+    assert sum(i.file_size for i in names) < 70 * 1024**2
+    for member in names:
+        parts = PurePosixPath(member.filename).parts
+        assert parts and parts[0] == release and '..' not in parts and '\\' not in member.filename
+        assert not stat.S_ISLNK(member.external_attr >> 16)
+    archive.extractall(temporary)
+(temporary / release).rename(destination)
+temporary.rmdir()
+for script in ('mvn','mvnDebug','mvnyjp'):
+    if (destination / 'bin' / script).is_file():
+        (destination / 'bin' / script).chmod(0o700)
+env = dict(os.environ)
+env.update(JAVA_HOME=str(state / 'java-21'), MAVEN_USER_HOME=str(cache), MVNW_VERBOSE='true')
+for key in list(env):
+    if key in {'MVNW_REPOURL','MVNW_USERNAME','MVNW_PASSWORD','JAVA_TOOL_OPTIONS','MAVEN_ARGS','MAVEN_OPTS'}:
+        env.pop(key)
+log = state / 'maven-wrapper-offline.log'
+with log.open('xb') as stream:
+    process = supervisor.run(['/bin/sh', str(source / 'mvnw'), '--offline', '--version'], source,
+                             env, stream, timeout=40, memory_limit=10 * 1024**3)
+body = log.read_text()
+assert process['exit_code'] == 0 and 'found existing MAVEN_HOME' in body and 'Apache Maven 4.0.0-rc-5' in body
+assert {name: sha(source / name) for name in inputs} == before
+print(json.dumps({'distribution':url,'sha512':digest_text.lower(),'bytes':download.stat().st_size,
+                  'wrapper_cache_found':True,'offline_version_exit':process,'original_inputs':before,
+                  'native_log_sha256':sha(log)}, indent=2))

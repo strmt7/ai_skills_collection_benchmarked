@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Continue the Nx full build from the verified offline install and Gradle configuration. Stage the Cargo tui-term source, Java 17 compiler, writable Maven cache and .NET SDK, then qualify a positive original verifier control alongside the remaining frozen Node and Faiss/CUDA tasks. Preserve the study frames and maintained runner and collector admission requirements.",
+      "next_action": "Continue the Nx full build from the verified offline install, Gradle configuration, Cargo dependencies and writable Maven wrapper cache. Stage the Java 17 compiler, Maven project dependencies and .NET SDK on a host with sufficient build storage. Qualify an original build and positive verifier control alongside the remaining Node and Faiss/CUDA tasks and maintained runner and collector.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -316,6 +316,11 @@
           "path": "artifacts/research/2026-12-01/nx-publisher-components/review.json",
           "sha256": "4d3641cd20e750b326e304ce384b9910104df46bffcc42f70f1f2078962fcdbc",
           "scope": "Nx lock graph and exact SDK provenance, offline workspace install and Gradle configuration, remaining full build prerequisites and original 47-case pristine starting-tree scorer baseline."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/nx-offline-build-prerequisites/review.json",
+          "sha256": "1504c6a0a4dc30d630efb8e225553c48f2dadaae1754e7b3a8fe2b2cc03bec47",
+          "scope": "Offline Cargo graph and the three pinned Git revisions, verified Maven distribution and private wrapper cache replay."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -418,7 +423,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use the reconciled nine-slot TestEval pilot and the separate nine setup failures. Reproduce the observed Windows profile sharing violation with a model-free native handle control and verify ordered cleanup. Qualify a different public task before an independent comparison.",
+      "next_action": "Run the new hosted native Windows profile handle control and verify ordered cleanup after a sharing violation. Use the reconciled nine-slot TestEval pilot and the separate nine setup failures. Qualify a different public task before an independent comparison.",
       "deliverables": [
         "All attempt transcripts and native results",
         "Usage and failure accounting",
@@ -702,7 +707,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The 03936b8 CI checkpoint had eight successful push workflows out of eleven. Both native CocoIndex jobs, the validation matrix and coverage passed. Retain the stable-action, CodeQL alert-budget and secret-history results. Publish verified cohesive batches and inspect exact-revision hosted checks through completion.",
+      "next_action": "The 9d47513 checkpoint completed ten push workflows with seven successes. All five validation lanes and coverage passed. Stable-action verification, the CodeQL alert budget and Gitleaks history reported existing failures. Continue publishing verified batches and retain exact-revision hosted checks through completion.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",

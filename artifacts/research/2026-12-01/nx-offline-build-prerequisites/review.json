@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Exact frozen Nx Cargo dependency replay and Maven wrapper provisioning in isolated writable directories.",
+  "source_sha256": {
+    "artifacts/research/2026-12-01/nx-publisher-components/review.json": "4d3641cd20e750b326e304ce384b9910104df46bffcc42f70f1f2078962fcdbc",
+    "tools/_linux_provider_process.py": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4"
+  },
+  "artifacts": {
+    "cargo.json": "c187fabab3a6f875d5bee1009decc09c5c6f220d7ec8f729787c0c038fdfe912",
+    "maven.json": "ca8125676a1058f891b886c1ddd879a09a28967993fc02b6ae5a9facadae1b77",
+    "observations.json": "94a9443c92fb6c0ad60f575c2c5948ff40623214948b8f21adf05c2b562f7d25",
+    "stage-cargo.py.txt": "e977f0bc671c1e03c547d5089b2d17747a95e2fdbdecb2401e117ddb8cc0d066",
+    "stage-maven.py.txt": "3d1aab31fd8e3ca8f9c42f517013c6bb96b30ce2126cd6a85e189f9a9cadac53"
+  },
+  "limitations": [
+    "Cargo verified three pinned Git revisions and an offline dependency replay for the Linux x86_64 target. Native Rust compilation remains open.",
+    "The unchanged original Maven wrapper identified its locally stored distribution and reported the pinned version offline. The project dependency graph and Maven build remain open.",
+    "Remaining publisher work includes Java 17 compilation, .NET, task caches and the original full build. The current volume has less free space than the verified VFS container start reserve after staging the dependencies.",
+    "No model exposure or admission occurred."
+  ]
+}

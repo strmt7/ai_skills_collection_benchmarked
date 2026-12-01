@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "frozen_nx_git_commit": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+  "native_cargo_target": "x86_64-unknown-linux-gnu",
+  "locks_unchanged": true,
+  "pinned_cargo_git_revisions": 3,
+  "cargo_offline_replay_exit_code": 0,
+  "maven_wrapper_version": "4.0.0-rc-5",
+  "maven_cached_version_exit_code": 0,
+  "workspace_free_bytes_after_preparation": 3368235008,
+  "last_qualified_container_start_reserve_bytes": 4294967296,
+  "model_invocations": 0,
+  "original_full_build_repeat": false
+}

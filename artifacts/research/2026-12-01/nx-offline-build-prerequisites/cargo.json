@@ -1,0 +1,44 @@
+{
+  "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+  "target": "x86_64-unknown-linux-gnu",
+  "locked_package_count": 542,
+  "registry_checksums": 537,
+  "locked_inputs": {
+    "Cargo.lock": "7d3fe8e49b01c0297ab4b6f60317d998a51bd9600b507f463208629e6a3f8f76",
+    "Cargo.toml": "6a1f6713415503aa7dcf624be989253325524264a1ea9e4f81fa9d92049a493e",
+    "rust-toolchain.toml": "8eb09cde99674ee5ca7c9388cf96b70be76d23f436039f12150de618f43c51c7",
+    "packages/nx/Cargo.toml": "0840f46def1bfcd709755c2053fa597abd876f33d36e9fa006e10be71fa2b07f"
+  },
+  "git_revisions": {
+    "git+https://github.com/JamesHenry/tui-term?rev=88e3b61425c97220c528ef76c188df10032a75dd#88e3b61425c97220c528ef76c188df10032a75dd": "tui-term-3432de7788d5a5d4",
+    "git+https://github.com/JamesHenry/vt100-rust?rev=b15dc3b0f7db94167a9c584f1d403899c0cc871d#b15dc3b0f7db94167a9c584f1d403899c0cc871d": "vt100-rust-5cec4bd1b3575fcc",
+    "git+https://github.com/cammisuli/wezterm?rev=b538ee29e1e89eeb4832fb35ae095564dce34c29#b538ee29e1e89eeb4832fb35ae095564dce34c29": "wezterm-ce7d16938b71c16a"
+  },
+  "controls": [
+    {
+      "stage": "online",
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 3221225472,
+        "timeout_seconds": 240,
+        "elapsed_seconds": 74.582
+      },
+      "log_sha256": "fa9c6b01686ff4cd2d7b0c5322a7acfe373c293ee3e5a38eeecb6586fd8fc157"
+    },
+    {
+      "stage": "offline",
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 3221225472,
+        "timeout_seconds": 240,
+        "elapsed_seconds": 0.483
+      },
+      "log_sha256": "922b80adedbd23f01e099e4234b3beb5a12afd1dc256d596285dd08525ec2fbb"
+    }
+  ],
+  "source_inputs_unchanged": true
+}

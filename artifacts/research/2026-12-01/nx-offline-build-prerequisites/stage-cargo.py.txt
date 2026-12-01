@@ -1,0 +1,58 @@
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+state = Path(__file__).parent
+repo = Path.cwd()
+sys.path.insert(0, str(repo / 'tools'))
+import _linux_provider_process as supervisor
+
+source = state / 'frozen-source'
+rust = state / 'rust-1.90.0' / 'bin'
+cargo_home = state / 'cargo-home'
+git = str(Path(shutil.which('git')).resolve())
+assert subprocess.check_output([git, '-C', str(source), 'rev-parse', 'HEAD']).strip() == b'b3cb4d826144ceadce28dda7f614fd357bc61fd0'
+assert not subprocess.check_output([git, '-C', str(source), 'status', '--porcelain', '--untracked-files=no'])
+paths = ('Cargo.lock', 'Cargo.toml', 'rust-toolchain.toml', 'packages/nx/Cargo.toml')
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+locked_inputs = {name: sha(source / name) for name in paths}
+packages = tomllib.loads((source / 'Cargo.lock').read_text())['package']
+git_sources = {p['source'] for p in packages if p.get('source', '').startswith('git+')}
+assert len(git_sources) == 3
+cargo_home.mkdir(mode=0o700, exist_ok=True)
+env = dict(os.environ)
+env.update(CARGO_HOME=str(cargo_home), RUSTC=str(rust / 'rustc'), RUSTDOC=str(rust / 'rustdoc'),
+           CARGO_NET_GIT_FETCH_WITH_CLI='true', GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull,
+           GIT_NO_REPLACE_OBJECTS='1', GIT_TERMINAL_PROMPT='0')
+if env.get('SSL_CERT_FILE'):
+    env['CARGO_HTTP_CAINFO'] = env['SSL_CERT_FILE']
+version = subprocess.check_output([str(rust / 'cargo'), '--version'], env=env, text=True, timeout=10).strip()
+assert version.startswith('cargo 1.90.0 ')
+command = [str(rust / 'cargo'), 'fetch', '--locked', '--target', 'x86_64-unknown-linux-gnu']
+reports = []
+for stage, arguments in [('online', []), ('offline', ['--offline'])]:
+    log = state / f'cargo-locked-{stage}.log'
+    with log.open('xb') as stream:
+        result = supervisor.run([*command, *arguments], source, env, stream, timeout=240, memory_limit=3 * 1024**3)
+    reports.append({'stage': stage, 'process': result, 'log_sha256': sha(log)})
+    if result['exit_code'] != 0:
+        break
+assert {name: sha(source / name) for name in paths} == locked_inputs
+assert not subprocess.check_output([git, '-C', str(source), 'status', '--porcelain', '--untracked-files=no'])
+git_revisions = {}
+if len(reports) == 2 and reports[-1]['process']['exit_code'] == 0:
+    for location in sorted(git_sources):
+        identity = location.rsplit('#', 1)[1]
+        repositories = [path for path in (cargo_home / 'git' / 'db').iterdir() if
+                        subprocess.run([git, '--git-dir', str(path), 'cat-file', '-e', identity+'^{commit}'],
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8).returncode == 0]
+        assert len(repositories) == 1
+        git_revisions[location] = repositories[0].name
+print(json.dumps({'cargo': version, 'target': 'x86_64-unknown-linux-gnu', 'locked_package_count': len(packages),
+                  'registry_checksums': sum(bool(p.get('checksum')) for p in packages), 'locked_inputs': locked_inputs,
+                  'git_revisions': git_revisions, 'controls': reports, 'source_inputs_unchanged': True}, indent=2))
