@@ -135,6 +135,12 @@ Verify the combined installation through `./dev.ps1` and run the report tests
 before updating the evidence index. Preserve the report lock's recorded line
 endings when replacing the generated dependencies.
 
+The lock tests compare active shared versions by canonical package name,
+including extras such as `coverage[toml]`. The tests cover the development and
+audit locks together, the audit install group, and the development, report,
+runtime and bootstrap group. The isolated Windows bootstrap retains its own
+pip version.
+
 The hosted audit resolves `requirements-lock.txt`, `requirements-reports-lock.txt`
 and `requirements-coverage-lock.txt` together. When shared versions change,
 regenerate `requirements-lock.txt` with its header command on Windows Python
@@ -147,6 +153,7 @@ and report locks and resolve
 the combined graph before publishing.
 
 ```bash
+python -m pytest -q tests/test_dependency_lock.py
 python tools/verify_dependency_lock.py --json
 python tools/verify_dependency_lock.py --lock requirements-reports-lock.txt --extra reports --json
 python -m pip install --dry-run --ignore-installed --only-binary=:all: --require-hashes -r requirements-lock.txt -r requirements-reports-lock.txt -r requirements-coverage-lock.txt

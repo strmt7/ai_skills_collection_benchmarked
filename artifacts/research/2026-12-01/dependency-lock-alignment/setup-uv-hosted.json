@@ -1,0 +1,159 @@
+{
+  "source_revision": "1a4446010f07152647400acbdbdb1fd7b84131f5",
+  "event": "push",
+  "observed_at_utc": "2026-12-01 20:03:25 UTC",
+  "summary": {
+    "workflowCount": 32,
+    "workflowConclusions": {
+      "success": 29,
+      "failure": 3
+    },
+    "jobCount": 114,
+    "jobConclusions": {
+      "success": 110,
+      "failure": 3,
+      "skipped": 1
+    },
+    "unexpectedJobs": []
+  },
+  "setup_uv_action": {
+    "pin": "2a39bcff78b189a5800d31cfcf0205c7a3e8381e",
+    "workflowsChanged": 27,
+    "workflowsExercised": 27,
+    "successfulSteps": 73,
+    "skippedSteps": 15,
+    "otherSteps": 0
+  },
+  "verified_artifacts": {
+    "commit": "1a4446010f07152647400acbdbdb1fd7b84131f5",
+    "provider_run_id": 46729460480,
+    "verified_provider_artifacts": [
+      {
+        "platform": "windows",
+        "artifact_id": 15533541191,
+        "job_id": 142936485190,
+        "sha256": "471f858a68f778a99e0d57536754d51ae8ea212989d4f286cf01e88385149ae8",
+        "bytes": 85682,
+        "verified_manifest_sha256": "c43db0c8d4565def72ec9841f6a7077fd9bf17f42c1b8c5cc4a2d91fb557df77",
+        "verified_source_files": 4,
+        "verified_source_spans": 5,
+        "versions": {
+          "cocoindex": "1.0.26",
+          "cocoindex-code": "0.2.44+catalog.local1"
+        },
+        "python": "3.13.18",
+        "windows_cleanup_receipts": 26,
+        "normal_complete_hashed_install": true
+      },
+      {
+        "platform": "linux",
+        "artifact_id": 15531692792,
+        "job_id": 142936484408,
+        "sha256": "3df795b634264271bcdc0acdbbc4c69b943d09efcb244ad3b718d1e532514469",
+        "bytes": 7225,
+        "verified_manifest_sha256": "8b881c44d5dfffcd26e7cbff79a5f90ec93fbfc2b5ce5708c9dd2becf55871dc",
+        "verified_source_files": 3,
+        "verified_source_spans": 5,
+        "versions": {
+          "cocoindex": "1.0.26",
+          "cocoindex-code": "0.2.44+catalog.local1"
+        },
+        "python": "3.13.18",
+        "verified_retained_documents": 5,
+        "daemon_exit_codes": [
+          0,
+          0
+        ]
+      }
+    ],
+    "coverage": {
+      "run_id": 46729460170,
+      "job_id": 142949922887,
+      "artifact_id": 15534925226,
+      "archive_sha256": "594853f9f885ff5b1cae516813bd5d5d63f4e1444e77a74bde54a0c3e287f3dc",
+      "verified_source_files": 178,
+      "reports": [
+        {
+          "path": "coverage-reports/coverage-ubuntu-latest-3.11.18/coverage.xml",
+          "sha256": "d613eb7ad89415c8235ec7325e28685f731350e528ced36db872605c9898ee02",
+          "native_metrics": {
+            "version": "7.17.5",
+            "timestamp": "1796154798603",
+            "lines-valid": "23309",
+            "lines-covered": "16725",
+            "line-rate": "0.7175",
+            "branches-valid": "8408",
+            "branches-covered": "5645",
+            "branch-rate": "0.6714",
+            "complexity": "0"
+          },
+          "producer_receipt_sha256": "a30a18eb01e23e149516c2fd1f15f92a39fac62c0ef80913816994108561ab66"
+        },
+        {
+          "path": "coverage-reports/coverage-ubuntu-latest-3.12.16/coverage.xml",
+          "sha256": "c1d68ca322c558136e31911bf68a59f5c51eb412429b7268e6aebb749ff776aa",
+          "native_metrics": {
+            "version": "7.17.5",
+            "timestamp": "1796154882301",
+            "lines-valid": "23309",
+            "lines-covered": "16723",
+            "line-rate": "0.7174",
+            "branches-valid": "8408",
+            "branches-covered": "5643",
+            "branch-rate": "0.6711",
+            "complexity": "0"
+          },
+          "producer_receipt_sha256": "cf92f7ca698c319ddd1d2d03bc65b22a90378ef99892a8e48ec7029aaa7c1d2b"
+        },
+        {
+          "path": "coverage-reports/coverage-ubuntu-latest-3.13.18/coverage.xml",
+          "sha256": "59d18f52a62a6fa62fc77331166574361da7817c261b9a83321f78a1d08b89e9",
+          "native_metrics": {
+            "version": "7.17.5",
+            "timestamp": "1796154932604",
+            "lines-valid": "23309",
+            "lines-covered": "16724",
+            "line-rate": "0.7175",
+            "branches-valid": "8408",
+            "branches-covered": "5644",
+            "branch-rate": "0.6713",
+            "complexity": "0"
+          },
+          "producer_receipt_sha256": "e0d2aaa8acbc618a30227f60828f20b8154f86f7e06f4e9d13bebbb38f88908a"
+        },
+        {
+          "path": "coverage-reports/coverage-ubuntu-latest-3.14.10/coverage.xml",
+          "sha256": "e772f652629206886858d82ff1394070003e29bb6cd5f3ec6cb55af76d66acba",
+          "native_metrics": {
+            "version": "7.17.5",
+            "timestamp": "1796154809757",
+            "lines-valid": "23309",
+            "lines-covered": "16744",
+            "line-rate": "0.7183",
+            "branches-valid": "8408",
+            "branches-covered": "5647",
+            "branch-rate": "0.6716",
+            "complexity": "0"
+          },
+          "producer_receipt_sha256": "2cd7ee27d056783476feb6a6b9b0d8a6badd663725c435014e3799cd1a04cdb7"
+        },
+        {
+          "path": "coverage-reports/coverage-windows-latest-3.14.10/coverage.xml",
+          "sha256": "bb681c4dd58d5665b944929f625c137e4302c4fb08fb609c2b28d5665a6d651b",
+          "native_metrics": {
+            "version": "7.17.5",
+            "timestamp": "1796155352279",
+            "lines-valid": "23309",
+            "lines-covered": "17256",
+            "line-rate": "0.7403",
+            "branches-valid": "8408",
+            "branches-covered": "5834",
+            "branch-rate": "0.6939",
+            "complexity": "0"
+          },
+          "producer_receipt_sha256": "d672b5b91285f9227c8ac95239c43bd621de26eb284f8efa73292fee19157995"
+        }
+      ]
+    }
+  }
+}

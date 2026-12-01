@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "collection_source_revision": "715cb35fca98ca568b6425e22f9238e2c7423dd4",
+  "scope": "Align shared development and audit pins, install the complete hashed native Linux development graph, and preserve independent event scopes for Offline validation.",
+  "source_sha256": {
+    ".github/workflows/offline-validation.yml": "5cc9cf2a2df2191673d7260aa155d8779a7322c6a00393de53e523cc167c9c02",
+    "docs/development.md": "a979e99a8ce9c312e0b8ccb0e0c49b50e7ac5b09eaf9185f0b29643a78717876",
+    "requirements-dev-lock.txt": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+    "requirements-lock.txt": "c8dace57e76a3d69800fcb7145560683b56f084a626fd680a9a704421cb6530e",
+    "tests/test_dependency_lock.py": "7b7178c1bb7143c817eaaa78ea3edb924de7aaf26dbbeaf212b2b262e6801067"
+  },
+  "artifacts": {
+    "canary-isolation.json": "c647b387c00ea0c4dbc4f777c85c6856b53eb00fdca68d059ba51703dab67c32",
+    "development-graph.json": "7ee624c373eae051fb36c3a967d5946d382b996af0b8389621d59e29fdd5cd35",
+    "setup-uv-hosted.json": "c29c0247a282d79e2b4e59e402aa68c5b65c0bd11dd4b4d39ac79a67dd578ef4",
+    "shared-pins.json": "01ff8684d3ba7d8db22939c57c0a1695b6638b8e08caa8717b72bad2aabd2ae1",
+    "upstream-pins.json": "184419ba8a378eea1b7a275e56818f267ce8df8470edcb8b5b53c980a8018dd4"
+  },
+  "limitations": [
+    "The existing co-install check accepted all three active graph cases and rejected both stale audit pins. The bootstrap retains its isolated pip version.",
+    "CPython 3.12.14 and uv 0.13.9 installed all 29 active development pins from hash-bound binary artifacts. Windows seeded audit resolution and the full hosted matrix run separately.",
+    "Offline validation uses the event alongside the existing workflow and ref keys. Its jobs, triggers, gates and artifacts are preserved. The historical cancellation log gives no causal attribution.",
+    "The historical five-lane floating run exercised coverage 7.18.0 with Hypothesis 6.170.26. The updated pinned graph uses Hypothesis 6.170.27."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source_sha256": "0445bda03db4f16afcb30b77faad328f028222facbf9e58d34720c45de7c9bac",
+  "draft_sha256": "5cc9cf2a2df2191673d7260aa155d8779a7322c6a00393de53e523cc167c9c02",
+  "changed_field": "concurrency.group",
+  "other_workflow_fields_identical": true,
+  "cancel_superseded_same_event": true,
+  "evaluated_examples": {
+    "push": "offline-validation-Offline validation-refs/heads/main-push",
+    "pull_request": "offline-validation-Offline validation-refs/pull/42/merge-pull_request",
+    "schedule": "offline-validation-Offline validation-refs/heads/main-schedule",
+    "workflow_dispatch": "offline-validation-Offline validation-refs/heads/main-workflow_dispatch"
+  }
+}

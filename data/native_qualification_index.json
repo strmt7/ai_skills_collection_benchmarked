@@ -193,7 +193,6 @@
         "sha256": "388df47f34c894db266a144440d1ff24c786f4be0af6acdeb137e31f7d798182"
       },
       "sources": [
-        "requirements-dev-lock.txt",
         "tests/test_agent_tool_policy.py",
         "toolchains/bootstrap/requirements.txt",
         "tools/validate_agent_tool_policy.py",
@@ -639,7 +638,6 @@
       },
       "sources": [
         "data/source_lock.json",
-        "docs/development.md",
         "tests/test_catalog_data.py",
         "tests/test_catalog_publication.py",
         "tests/test_compare_upstream_trees.py",
@@ -824,7 +822,6 @@
         ".github/workflows/mcp-python-sdk.yml",
         ".github/workflows/mypy.yml",
         ".github/workflows/npm-cache-install.yml",
-        ".github/workflows/offline-validation.yml",
         ".github/workflows/pnpm-cache-install.yml",
         ".github/workflows/pytest-pdb-task.yml",
         ".github/workflows/ruff.yml",
@@ -863,6 +860,20 @@
         "docs/skill-improvement-method.md",
         "tests/test_improved_skills.py",
         "tools/validate_improved_skills.py"
+      ]
+    },
+    {
+      "id": "dependency-lock-alignment",
+      "review": {
+        "path": "artifacts/research/2026-12-01/dependency-lock-alignment/review.json",
+        "sha256": "4aaf62e3dc72d10b8f2a043b80cdc22fa3a130b048582e2146bc1f7cd6dc3f5b"
+      },
+      "sources": [
+        ".github/workflows/offline-validation.yml",
+        "docs/development.md",
+        "requirements-dev-lock.txt",
+        "requirements-lock.txt",
+        "tests/test_dependency_lock.py"
       ]
     }
   ],
@@ -1220,6 +1231,7 @@
       "superseded_sources": [
         ".gitattributes",
         "docs/native-benchmark-controller.md",
+        "requirements-dev-lock.txt",
         "tests/test_grade_swe_skills_submission.py",
         "tests/test_native_benchmark_runtime.py",
         "tests/test_native_qualification_index.py",
@@ -1743,6 +1755,24 @@
       },
       "superseded_sources": [
         "docs/skill-improvement-method.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-26/portable-source-lock/review.json",
+        "sha256": "642eb1c4d39fc4ee0bb0ef1954c5815b1804636d699c14dd4a65a6ca038d2d7d"
+      },
+      "superseded_sources": [
+        "docs/development.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/setup-uv-action-pin/review.json",
+        "sha256": "0fbc116ab157cbd354fac467b8addc509bc78ede7b1c8e62cea2b103c9397942"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml"
       ]
     }
   ],

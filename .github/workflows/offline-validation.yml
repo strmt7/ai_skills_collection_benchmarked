@@ -13,7 +13,7 @@ on:
 # stack up in CI. See the concurrency docs:
 # https://docs.github.com/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs
 concurrency:
-  group: offline-validation-${{ github.workflow }}-${{ github.ref }}
+  group: offline-validation-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 # Least-privilege default token per GitHub's secure-use guidance:

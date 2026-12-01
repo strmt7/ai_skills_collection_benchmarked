@@ -80,7 +80,13 @@ def test_report_extra_cli_reaches_seeded_verifier(tmp_path, monkeypatch, capsys)
     "lock_files",
     [
         ("requirements-lock.txt", "requirements-reports-lock.txt", "requirements-coverage-lock.txt"),
-        ("requirements-dev-lock.txt", "requirements-reports-lock.txt"),
+        ("requirements-dev-lock.txt", "requirements-lock.txt"),
+        (
+            "requirements-dev-lock.txt",
+            "requirements-reports-lock.txt",
+            "requirements-runtime-lock.txt",
+            "toolchains/bootstrap/requirements.txt",
+        ),
     ],
 )
 def test_coinstalled_locks_agree_on_active_versions(lock_files: tuple[str, ...]) -> None:

@@ -1,0 +1,23 @@
+{
+  "active_graph_cases": [
+    [
+      "requirements-lock.txt",
+      "requirements-reports-lock.txt",
+      "requirements-coverage-lock.txt"
+    ],
+    [
+      "requirements-dev-lock.txt",
+      "requirements-lock.txt"
+    ],
+    [
+      "requirements-dev-lock.txt",
+      "requirements-reports-lock.txt",
+      "requirements-runtime-lock.txt",
+      "toolchains/bootstrap/requirements.txt"
+    ]
+  ],
+  "stale_audit_rejected": "Coinstalled dependency locks disagree on active versions: {'coverage': {'==7.18.0': ['requirements-dev-lock.txt'], '==7.17.5': ['requirements-lock.txt']}, 'hypothesis': {'==6.170.27': ['requirements-dev-lock.txt'], '==6.170.17': ['requirements-lock.txt']}}",
+  "pins_restored": true,
+  "development_lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+  "audit_lock_sha256": "c8dace57e76a3d69800fcb7145560683b56f084a626fd680a9a704421cb6530e"
+}

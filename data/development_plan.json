@@ -639,7 +639,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Verify the updated setup-uv action in the applicable hosted workflows. Continue original publisher archive recovery, portable provider acceptance and latest-compatible runtime qualification.",
+      "next_action": "Verify the aligned coverage and Hypothesis pins in the hosted test and audit graphs. Preserve exact canary outcomes by installed version, and continue publisher replays and portable provider qualification.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -789,6 +789,11 @@
           "path": "artifacts/research/2026-12-01/native-oci-archive-recovery/review.json",
           "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf",
           "scope": "Streaming Docker OCI validation, grader and trial source bindings, and two native image-load and cleanup controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/dependency-lock-alignment/review.json",
+          "sha256": "4aaf62e3dc72d10b8f2a043b80cdc22fa3a130b048582e2146bc1f7cd6dc3f5b",
+          "scope": "Co-install pin checks, two qualified dependency updates, and separate Offline validation cancellation groups by trigger."
         }
       ]
     },
@@ -837,7 +842,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "Retain the frontend checkpoint's hosted results and verify the setup-uv update across all applicable workflows. Track the existing held scanner outcomes separately.",
+      "next_action": "Retain exact terminal job and artifact evidence for each development checkpoint and record held scanner outcomes separately.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",
@@ -887,6 +892,11 @@
           "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-result/hosted-runs.json",
           "sha256": "d51dff30cf14051e6c16f61101cb0de8e599f541aa8e896f66442bf7b5ccfeca",
           "scope": "Terminal outcomes for all eleven push runs at 03936b8, including both native CocoIndex jobs, the validation matrix and coverage."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/dependency-lock-alignment/setup-uv-hosted.json",
+          "sha256": "c29c0247a282d79e2b4e59e402aa68c5b65c0bd11dd4b4d39ac79a67dd578ef4",
+          "scope": "Setup-uv checkpoint with 32 terminal workflows, five validated coverage reports and both verified native CocoIndex artifacts."
         }
       ]
     },
