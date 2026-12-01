@@ -1,0 +1,52 @@
+{
+  "base_phases_sha256": "e697b9911af45a027601a513b7845655a4cd2ef1d692d1f7ee93cdc0c8e3e70f",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
+          "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/next-config-control.json",
+          "sha256": "fd75d70845ec09cbd4fdb170405e3f3d69868b2f91607d5bc80ba52442e063fa"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "captured_raw_sha256": "2beabec4326fc32e652db21378bae5f704c931a6ff50d0496b9c9f1c8340f82d",
+          "review_scope": "Reviewed bundler flags, defaults, cache and performance claims against the prior versioned observations and the verified 16.4.6 shipped configuration exports.",
+          "sha256": "2beabec4326fc32e652db21378bae5f704c931a6ff50d0496b9c9f1c8340f82d",
+          "status": "reviewed"
+        },
+        "agents/openai.yaml": {
+          "captured_raw_sha256": "05cf64df6a26ba90aafe7243bd7570326e51aef92fd87ad7954fc2ecd1d459ed",
+          "review_scope": "Verified the full client discovery metadata against the stable and current native Git trees and detached package. Automatic invocation remains to be exercised.",
+          "sha256": "05cf64df6a26ba90aafe7243bd7570326e51aef92fd87ad7954fc2ecd1d459ed",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
+          "sha256": "8e056c16efd451ac52b12ab42a12cb7eef23d577fa76dcb3b2a06d19f9ed64bd"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
+          "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+        }
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "ac96189b510890c953a7c56b52c6b734f3c4dd453bb1ccd208faca27954dd59c",
+    "skill_file_sha256": "2beabec4326fc32e652db21378bae5f704c931a6ff50d0496b9c9f1c8340f82d"
+  }
+}

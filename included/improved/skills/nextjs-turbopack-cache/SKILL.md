@@ -10,7 +10,7 @@ metadata:
 
 # Next.js bundler and cache decisions
 
-Before repository work, follow the root [agent-tool policy](../../../docs/agent-tools.md).
+Follow the target project's development instructions and use its required tools.
 Inspect the installed Next.js version, lockfile, scripts, configuration, router,
 deployment and tests. Use the installed CLI and documentation for that version;
 preserve existing webpack plugins and application behavior unless a change is
@@ -27,9 +27,9 @@ work with Turbopack. Verify actual plugin and loader compatibility before a swit
 Check the project's explicit options before relying on defaults. Next.js's
 version history says development filesystem caching became default in 16.1,
 and build filesystem caching became default in 16.3; 16.0 introduced separate
-opt-in flags. Later releases or project overrides can differ. Selected package
-configuration exports were checked for 16.0.0, 16.1.0, 16.3.0 and 16.4.4;
-those checks did not run a server or build.
+opt-in flags. Later releases or project overrides can differ. Checks of the
+shipped 16.4.6 configuration confirmed that both development and build caching
+default to enabled. Use a real server or build to measure cache reuse.
 
 For the documented default output directory, development and build caches use
 different locations under `.next`. A warm build requires the build cache to be

@@ -340,11 +340,11 @@
       "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
       "original_path": "included/improved/skills/coding-standards-current/provenance/original-SKILL.md",
       "overlay_path": "included/improved/skills/coding-standards-current",
-      "overlay_sha256": "63d1d02ac5120d95fbb1fef2f0e814008712d644793dc2308f2bb9edd1a9b80e",
+      "overlay_sha256": "67c2be704ca38b8006899f97b9e008eab6db77b69f6def1fd6609d36d4487ffc",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
         "NOTICE.md": "cf54d7163f892f99af80d8dac86f1849d86362b2753ee8cb5c7b02dc27f07204",
-        "SKILL.md": "63d1d02ac5120d95fbb1fef2f0e814008712d644793dc2308f2bb9edd1a9b80e",
+        "SKILL.md": "67c2be704ca38b8006899f97b9e008eab6db77b69f6def1fd6609d36d4487ffc",
         "provenance/original-SKILL.md": "f856f758c97fb62ddbfbd75d4570e03bf4ed04c258d13756fecdb313a04cc8d9",
         "provenance/original-agents/openai.yaml": "5661a2691330e2a64e41d2c38638809eeeafb44a62d3a5d434fdc234ad3bb235",
         "references/contracts.ts": "12978d5c08eb4df70b36437932888741a58b7d4c041e2fd7ba46e83b6add260c"
@@ -361,11 +361,11 @@
       "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
       "original_path": "included/improved/skills/frontend-patterns-current/provenance/original-SKILL.md",
       "overlay_path": "included/improved/skills/frontend-patterns-current",
-      "overlay_sha256": "a3cc4b980a204728706d66509164b3425386dd0f574bbad278a979e45e924d83",
+      "overlay_sha256": "9b3e16c2c2ebdba28103f870468161602946979e13fe87494a69bb6a2b877d34",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
         "NOTICE.md": "e92a16bd01edf17b1d7ac34f5ddb7e30e7db37388c512f37122b0e7a6088d53a",
-        "SKILL.md": "a3cc4b980a204728706d66509164b3425386dd0f574bbad278a979e45e924d83",
+        "SKILL.md": "9b3e16c2c2ebdba28103f870468161602946979e13fe87494a69bb6a2b877d34",
         "provenance/original-SKILL.md": "dd04a1c02503036ee7f4d649c9b7b75d2e6954a94d6f464faedfa992701d1978",
         "provenance/original-agents/openai.yaml": "8b21415748f7b5cb0f289f1f2c4cad934ef4cee1cdaa6306dbf2d7754b1ca8ec",
         "references/request.ts": "a9a31f31f5c79facbfc547afdc07b734d7ca8658efb856650a10188056007f3c"
@@ -525,11 +525,11 @@
       "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
       "original_path": "included/improved/skills/nextjs-turbopack-cache/provenance/original-SKILL.md",
       "overlay_path": "included/improved/skills/nextjs-turbopack-cache",
-      "overlay_sha256": "616f4264a1b82d70280cb16f02e9e1c87568bf9c7642b2b654337808abfc60fb",
+      "overlay_sha256": "8e056c16efd451ac52b12ab42a12cb7eef23d577fa76dcb3b2a06d19f9ed64bd",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
         "NOTICE.md": "b9c4d6d3d936bd427441e00214aae1bf1a2607a8d35b8af7bfef4fb522824e79",
-        "SKILL.md": "616f4264a1b82d70280cb16f02e9e1c87568bf9c7642b2b654337808abfc60fb",
+        "SKILL.md": "8e056c16efd451ac52b12ab42a12cb7eef23d577fa76dcb3b2a06d19f9ed64bd",
         "provenance/original-SKILL.md": "f65da15aabeb9dca7ae08525739e72ab16e79a78ff4004f7cab6ad2de1c2a79b"
       },
       "performance_status": "unbenchmarked",

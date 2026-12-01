@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Review four complete ECC native skill packages and qualify detached maintained frontend guidance on CPU.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "0951075e1200f83b6eb98b82f4aadca82a2cdc181a6c0e0e812261cb593d6297",
+    "included/improved/skills/coding-standards-current/SKILL.md": "67c2be704ca38b8006899f97b9e008eab6db77b69f6def1fd6609d36d4487ffc",
+    "included/improved/skills/frontend-patterns-current/SKILL.md": "9b3e16c2c2ebdba28103f870468161602946979e13fe87494a69bb6a2b877d34",
+    "included/improved/skills/nextjs-turbopack-cache/SKILL.md": "8e056c16efd451ac52b12ab42a12cb7eef23d577fa76dcb3b2a06d19f9ed64bd"
+  },
+  "artifacts": {
+    "build-slide-viewport-fixture.py.txt": "fc07724f6ab5b01fe2e7831c1d60a23bd420a8e0d54cd04d3b2222f9485e5503",
+    "detached-observations.json": "f895a3905c88c2def98c7738783e54a0c29457d48578851f8feff24a138245ba",
+    "frontend-controls.json": "d5dd3a27580fc5f2ccb1e45744877ee8d9f76d99fab7affd9fe72e748528b211",
+    "next-config-control.json": "fd75d70845ec09cbd4fdb170405e3f3d69868b2f91607d5bc80ba52442e063fa",
+    "prior-next-cache-guidance.md.txt": "616f4264a1b82d70280cb16f02e9e1c87568bf9c7642b2b654337808abfc60fb",
+    "run-frontend.py.txt": "5e5ee116dcd822fd05ac78da2a187ed4ac00338ea2c6d0aeb756eaf9eb8020a3",
+    "run-next.py.txt": "de5361754a7bcd0c2e79373d6fb6298c66f95f979897123638f61f9da3e4134e",
+    "run-slides-cdp.mjs.txt": "4d7b39671c2ca8b5b0a75ae4fac216334a6d140c5bf75b4c85f680a2e8751dcd",
+    "slide-viewport-controls.json": "fd12e7a2b519f032f4b1102ea97efe3e571eab2598c4d3cb4ca08d26f4559684",
+    "upstream-git.json": "d36842b2c4b4d20bb3cba2ddb4343f0e92a7fef5341d2e956e83748926006dea",
+    "verify-detached.py.txt": "33662cc2a03932ca4918bc93e44b7f1067f38e29a06a5b498b8be0fe7856296b"
+  },
+  "limitations": [
+    "The four native skill trees are identical at the stable release and observed upstream main.",
+    "TypeScript and React results cover the extracted examples and declared component contracts.",
+    "Chromium results cover geometry for a synthetic deck. PowerPoint conversion, production accessibility and automatic client selection remain open.",
+    "The Next.js probe imports released configuration modules. Real cache reuse and model comparisons remain open."
+  ]
+}

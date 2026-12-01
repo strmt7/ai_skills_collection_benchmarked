@@ -1,0 +1,36 @@
+{
+  "version": "16.4.6",
+  "release": "https://github.com/vercel/next.js/releases/tag/v16.4.6",
+  "release_commit": "54b876b6b161b0ecda19562eb264bec637e60d6d",
+  "source": "packages/next/src/server/config-shared.ts",
+  "source_sha256": "dbc828220cca418a69692c3f51d1236750ad96817a4b4c40aaefe9c07c2f792e",
+  "npm_tarball": "https://registry.npmjs.org/next/-/next-16.4.6.tgz",
+  "npm_tarball_bytes": 43665499,
+  "node": "v26.12.1",
+  "probe_source_sha256": "f28abe958b6e84ba7cc189b93d9874ddb24e8323b816d72fa03d7032d94a41d4",
+  "official_source_defaults": {
+    "turbopackFileSystemCacheForDev": true,
+    "turbopackFileSystemCacheForBuild": true
+  },
+  "shipped_defaults": {
+    "archive_integrity": "sha512-QZJiYhaZLJMo2KpkQGQIwvmd79WVsAWeYIU554a8d7zArS3si/IRy3lBNV/rtYhE70oLwdLYhPAXLPx8HwcwtA==",
+    "config_sha256": "cc8b6197fd97a12b0d9257c9d7d4288347053fc8712b021d03c3bfad7a19cdd3",
+    "defaults": {
+      "turbopackFileSystemCacheForDev": {
+        "present": true,
+        "value": true
+      },
+      "turbopackFileSystemCacheForBuild": {
+        "present": true,
+        "value": true
+      }
+    },
+    "modules": [
+      "node_modules/next/dist/lib/constants.js",
+      "node_modules/next/dist/server/config-shared.js",
+      "node_modules/next/dist/shared/lib/image-config.js",
+      "node_modules/next/dist/shared/lib/size-limit.js"
+    ]
+  },
+  "scope": "Isolated configuration imports from the integrity-verified release package."
+}

@@ -6,9 +6,9 @@ license: MIT
 
 # Coding standards
 
-Apply the repository's [mandatory agent tools](../../../../docs/agent-tools.md)
-and controlling instructions before relevant work. This experimental overlay
-preserves the locked source in `provenance/`; agent efficacy is unbenchmarked.
+Follow the target project's development instructions and use its required
+tools. The locked source is in `provenance/`. This revision has component
+evidence and remains experimental for agent use.
 
 Start with the installed versions, callers and observable acceptance criteria.
 Use the existing compiler, formatter and architecture. Introduce an abstraction

@@ -1,0 +1,112 @@
+import hashlib
+import importlib.util
+import json
+import os
+import sys
+from pathlib import Path
+
+root = Path.cwd()
+state = Path(__file__).parent
+components = root / "benchmarks/component-controls/frontend"
+cwd = state / "dependencies"
+node = state / "node-26.12.1/node-v26.12.1-linux-x64/bin/node"
+typescript = cwd / "node_modules/typescript/bin/tsc"
+workspace = cwd / "ecc-current"
+workspace.mkdir()
+sys.path.insert(0, str(root / "tools"))
+from _linux_provider_process import run
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def phase(name, arguments):
+    log = state / f"{name}.log"
+    with log.open("xb") as stream:
+        result = run(
+            [str(node), *map(str, arguments)],
+            cwd,
+            {**os.environ, "PATH": f"{node.parent}{os.pathsep}{os.environ['PATH']}"},
+            stream,
+            timeout=70,
+            memory_limit=12 * 1024**3,
+        )
+    assert result["termination_reason"] is None, (name, result)
+    return {**result, "log_sha256": sha(log)}, log
+
+
+source = json.loads((state / "upstream.json").read_bytes())
+tree_hashes = source["package_trees"]["native-stable"]
+paths = {}
+for name in ("coding-standards", "frontend-patterns"):
+    entries = source["trees"][tree_hashes[name]]
+    row = next(r for r in entries if r["path"] == "SKILL.md")
+    paths[name] = state / "blobs" / row["sha"]
+    assert len(paths[name].read_bytes()) == row["size"]
+
+spec = importlib.util.spec_from_file_location("prepare_frontend", components / "prepare.py")
+assert spec and spec.loader
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+maintained = root / "included/improved/skills"
+candidate_sources = [
+    maintained / "coding-standards-current/references/contracts.ts",
+    maintained / "frontend-patterns-current/references/request.ts",
+]
+inputs = {
+    "native-stable": module.source_module(paths["coding-standards"], paths["frontend-patterns"]),
+    "maintained": "\n".join(p.read_text(encoding="utf-8") for p in candidate_sources),
+}
+records = {}
+for label, text in inputs.items():
+    path = workspace / f"{label}.mts"
+    path.write_text(text, encoding="utf-8")
+    output = workspace / "compiled"
+    compile_record, compile_log = phase(
+        f"{label}-compile",
+        [
+            typescript, "--ignoreConfig", "--module", "NodeNext", "--target", "ES2022",
+            "--lib", "ES2022,DOM", "--types", "react", "--strict", "--noEmitOnError", "false",
+            "--outDir", output, path,
+        ],
+    )
+    artifact = output / f"{label}.mjs"
+    assert artifact.is_file()
+    runtime_record, runtime_log = phase(
+        f"{label}-runtime", [components / "controls.mjs", cwd, artifact]
+    )
+    assert runtime_record["exit_code"] == 0
+    result = json.loads(runtime_log.read_bytes())
+    records[label] = {
+        "extracted_module_sha256": sha(path),
+        "compiled_module_sha256": sha(artifact),
+        "compile": compile_record,
+        "runtime": runtime_record,
+        "results": result,
+        "compile_diagnostics": compile_log.read_text(encoding="utf-8").splitlines(),
+    }
+
+lifecycle, lifecycle_log = phase(
+    "maintained-lifecycle", [components / "lifecycle.mjs", cwd, workspace / "compiled/maintained.mjs"]
+)
+assert lifecycle["exit_code"] == 0
+results = {
+    "node": "26.12.1",
+    "npm": "12.2.1",
+    "platform": "linux-x64",
+    "dependency_lock": sha(cwd / "package-lock.json"),
+    "source_commit": source["release_commit"],
+    "extraction_source": sha(components / "prepare.py"),
+    "control_source": sha(components / "controls.mjs"),
+    "lifecycle_source": sha(components / "lifecycle.mjs"),
+    "native_source_sha256": {name: sha(path) for name, path in paths.items()},
+    "maintained_source_sha256": {p.relative_to(root).as_posix(): sha(p) for p in candidate_sources},
+    "versions": {
+        name: json.loads((cwd / f"node_modules/{name}/package.json").read_bytes())["version"]
+        for name in ("react", "react-dom", "typescript", "zod", "jsdom")
+    },
+    "arms": records,
+    "maintained_lifecycle": {**lifecycle, "results": json.loads(lifecycle_log.read_bytes())},
+}
+print(json.dumps(results, ensure_ascii=False, indent=2))

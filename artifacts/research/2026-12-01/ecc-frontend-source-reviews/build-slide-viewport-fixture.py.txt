@@ -1,0 +1,66 @@
+import hashlib
+import json
+import re
+from pathlib import Path
+
+state = Path(__file__).parent
+source = json.loads((state / "upstream.json").read_bytes())
+tree = source["package_trees"]["native-stable"]["frontend-slides"]
+row = next(r for r in source["trees"][tree] if r["path"] == "STYLE_PRESETS.md")
+original = (state / "blobs" / row["sha"]).read_bytes()
+detached = state / "Detached frontend Δ skills"
+packages = [p for p in detached.rglob("STYLE_PRESETS.md") if p.parent.name == "frontend-slides"]
+assert len(packages) == 1 and packages[0].read_bytes() == original
+guide = original.decode("utf-8").replace("\r\n", "\n")
+css = re.search(r"(?ms)^## Mandatory Base CSS\b.*?^```css\n(.*?)^```", guide)
+assert css and "<" not in css[1] and "url(" not in css[1]
+css = css[1]
+
+viewport_sizes = [[1920, 1080], [1280, 720], [768, 1024], [375, 667], [667, 375]]
+fixture = state / "viewport fixture Δ.html"
+fixture.write_text(
+    '<!doctype html><meta charset="utf-8"><title>Slide fit control</title><pre id="report"></pre>'
+    + "<script>const sourceCSS = "
+    + json.dumps(css)
+    + ";const sizes = "
+    + json.dumps(viewport_sizes)
+    + r""";
+function observe(width, height, density) {
+    const frame = document.createElement('iframe');
+    frame.width = width;
+    frame.height = height;
+    frame.style.border = '0';
+    const title = '<h1>Migration milestones</h1>';
+    const lines = '<p>Confirm the source, verify the build, record the result.</p>'.repeat(density);
+    document.body.append(frame);
+    const browser = frame.contentWindow;
+    const doc = frame.contentDocument;
+    doc.open();
+    doc.write('<!doctype html><style>body{margin:0}*{box-sizing:border-box}' + sourceCSS
+        + '</style><section class="slide"><div class="slide-content">'
+        + title + lines + '</div></section>');
+    doc.close();
+    const slide = doc.querySelector('.slide');
+    const content = doc.querySelector('.slide-content');
+    const bounds = content.getBoundingClientRect();
+    const clippedChildren = [...content.children].filter(element => {
+        const box = element.getBoundingClientRect();
+        return box.top < bounds.top - 1 || box.bottom > bounds.bottom + 1
+            || box.left < bounds.left - 1 || box.right > bounds.right + 1;
+    }).length;
+    const result = {
+        viewport: [browser.innerWidth, browser.innerHeight],
+        slide: [slide.clientWidth, slide.clientHeight],
+        content: [content.clientWidth, content.clientHeight, content.scrollWidth, content.scrollHeight],
+        overflow: browser.getComputedStyle(content).overflow,
+        clippedChildren,
+        density
+    };
+    frame.remove();
+    return result;
+}
+const records = sizes.flatMap(([w,h]) => [observe(w,h,3), observe(w,h,50)]);
+document.getElementById('report').textContent = JSON.stringify(records);
+</script>""",
+    encoding="utf-8",
+)

@@ -1,0 +1,113 @@
+import { spawn } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { resolve } from "node:path";
+import { setTimeout as pause } from "node:timers/promises";
+
+const state = resolve(process.argv[2]);
+const profile = resolve(state, "chromium-geometry-profile");
+const fixture = await readFile(resolve(state, "viewport fixture Δ.html"));
+const server = createServer((request, response) => {
+  if (request.method !== "GET" || request.url !== "/") {
+    response.writeHead(404).end();
+    return;
+  }
+  response.writeHead(200, {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": fixture.byteLength,
+    "Cache-Control": "no-store",
+  }).end(fixture);
+});
+await new Promise((ok, fail) => {
+  server.once("error", fail);
+  server.listen(0, "127.0.0.1", ok);
+});
+const source = `http://127.0.0.1:${server.address().port}/`;
+const browser = spawn("/usr/lib/chromium/chromium", [
+  "--headless", "--no-sandbox", "--no-zygote", "--single-process", "--disable-gpu",
+  "--disable-background-networking", "--disable-default-apps", "--disable-dev-shm-usage",
+  "--disable-crash-reporter", "--no-first-run", "--no-proxy-server",
+  "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1", "--remote-debugging-address=127.0.0.1",
+  "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank",
+], { cwd: state, stdio: ["ignore", "ignore", "pipe"] });
+let diagnostic = "";
+let socket;
+browser.stderr.on("data", bytes => { diagnostic = (diagnostic + bytes).slice(-6000); });
+
+async function retry(operation, message) {
+  for (let attempt = 0; attempt < 30; ++attempt) {
+    try {
+      const observed = await operation();
+      if (observed) return observed;
+    } catch (error) {
+      if (browser.exitCode !== null) throw error;
+    }
+    await pause(120);
+  }
+  throw new Error(message);
+}
+
+try {
+  const active = await retry(
+    () => readFile(resolve(profile, "DevToolsActivePort"), "utf8"),
+    "Private Chromium endpoint did not become ready",
+  );
+  const port = active.trim().split("\n")[0];
+  if (!/^\d{1,5}$/.test(port) || Number(port) < 1024 || Number(port) > 65535) throw new Error("Invalid port");
+  const page = await retry(async () => {
+    const response = await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(600) });
+    const targets = await response.json();
+    return targets.find(target => target.type === "page" && target.url === "about:blank");
+  }, "Private Chromium page was not listed");
+  const address = new URL(page.webSocketDebuggerUrl);
+  if (address.protocol !== "ws:" || address.hostname !== "127.0.0.1" || address.port !== port) {
+    throw new Error("Unexpected browser socket");
+  }
+  socket = new WebSocket(address);
+  await Promise.race([
+    new Promise((ok, fail) => {
+      socket.addEventListener("open", ok, { once: true });
+      socket.addEventListener("error", fail, { once: true });
+    }),
+    pause(2000).then(() => { throw new Error("Private socket did not open"); }),
+  ]);
+  let sequence = 0;
+  const pending = new Map();
+  socket.addEventListener("message", event => {
+    const response = JSON.parse(event.data);
+    pending.get(response.id)?.(response);
+  });
+  async function send(method, params = {}) {
+    const id = ++sequence;
+    try {
+      return await Promise.race([
+        new Promise((ok, fail) => {
+          pending.set(id, response => response.error ? fail(new Error(response.error.message)) : ok(response.result));
+          socket.send(JSON.stringify({ id, method, params }));
+        }),
+        pause(1600).then(() => { throw new Error(`${method} timed out`); }),
+      ]);
+    } finally {
+      pending.delete(id);
+    }
+  }
+  const navigation = await send("Page.navigate", { url: source });
+  if (navigation.errorText) throw new Error(navigation.errorText);
+  const observed = await retry(async () => {
+    const result = await send("Runtime.evaluate", {
+      expression: "document.getElementById('report')?.textContent",
+      returnByValue: true,
+    });
+    return result.result.value || undefined;
+  }, "The local HTML fixture did not produce geometry");
+  process.stdout.write(JSON.stringify(JSON.parse(observed), null, 2) + "\n");
+} catch (error) {
+  if (diagnostic) process.stderr.write(diagnostic);
+  throw error;
+} finally {
+  socket?.close();
+  browser.stderr.destroy();
+  browser.kill("SIGTERM");
+  server.closeAllConnections();
+  await new Promise(ok => server.close(ok));
+}

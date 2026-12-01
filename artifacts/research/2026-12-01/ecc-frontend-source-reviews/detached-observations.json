@@ -1,0 +1,136 @@
+{
+  "collection_source_revision": "4a1e6774c809140b18c1917def84396c36cd6c08",
+  "archive_sha256": "cc1aadc5c60c72c0e968a62451336bc61018a7c97a6e6e400af426717049177f",
+  "archive_files": 80,
+  "reviewed_original_files": 9,
+  "upstream_packages": {
+    "coding-standards": {
+      "id": "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md",
+      "source_tree": "e186587aa5935a36f3b2ccd13bd00362bede1364",
+      "source_files": {
+        "SKILL.md": {
+          "sha256": "7295014cdb95589b28e9ac687e0c40a7fd329288e18a0e6fb6c5b1ed58437a0d",
+          "git_blob": "6ca1401aa490f36d31e876a46e6b0ed4653fa41c",
+          "bytes": 12855
+        },
+        "agents/openai.yaml": {
+          "sha256": "647a4e888d750eb11e3c2b54190b68ea9eb7155f4f5dceb128e27221e4202d10",
+          "git_blob": "8dd9c422880ed2ac5b7e831f0aa4fceccc4cbdb5",
+          "bytes": 270
+        }
+      },
+      "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "package_entrypoint": ".agents/skills/coding-standards/SKILL.md"
+    },
+    "frontend-patterns": {
+      "id": "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md",
+      "source_tree": "922ae46419a532f538744fb6bf0e7a2583a11c43",
+      "source_files": {
+        "SKILL.md": {
+          "sha256": "722866e1106ca51a6eb7f6dd163554d5fa3a30fe9beb5fdbc075ab3a84ae883b",
+          "git_blob": "6696c275afafe9ed87b2bcb47aca555e23688e9d",
+          "bytes": 16059
+        },
+        "agents/openai.yaml": {
+          "sha256": "d4aed493c056590554115adb6c6bd2675bcde8dda2bfc7e6437ec7837fb6ef16",
+          "git_blob": "fb66e8499addd9a275df106732af6ac3dc4d4b45",
+          "bytes": 262
+        }
+      },
+      "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "package_entrypoint": ".agents/skills/frontend-patterns/SKILL.md"
+    },
+    "frontend-slides": {
+      "id": "affaan-m-everything-claude-code-agents-skills-frontend-slides-skill-md",
+      "source_tree": "2ad095613c98377c9c719f347d36a9096e17b055",
+      "source_files": {
+        "SKILL.md": {
+          "sha256": "3d05c5e983e9d046ccc9336237dde02918e74fb0cf1787dbfeddac3d802f5071",
+          "git_blob": "2318ef74e1eab3505714bdf1847b4c37bc7808c9",
+          "bytes": 6559
+        },
+        "STYLE_PRESETS.md": {
+          "sha256": "f3448493022f8fa3f858319b14c0c48a35d441864dc78a2411f7938c28e7a265",
+          "git_blob": "0f0d0498cba8f9df15469953a5fbdf36feefd333",
+          "bytes": 9145
+        },
+        "agents/openai.yaml": {
+          "sha256": "1ad26b5eaab526dc6f51554cb1aab34ffcdbc0db5a91d8ed9618846f9cce4206",
+          "git_blob": "e1f271d9999b191884fa4a27a79b64bb30dca09f",
+          "bytes": 267
+        }
+      },
+      "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "package_entrypoint": ".agents/skills/frontend-slides/SKILL.md"
+    },
+    "nextjs-turbopack": {
+      "id": "affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md",
+      "source_tree": "d94e252e78b1ef655be33afcba5a8f3927ccf79f",
+      "source_files": {
+        "SKILL.md": {
+          "sha256": "2beabec4326fc32e652db21378bae5f704c931a6ff50d0496b9c9f1c8340f82d",
+          "git_blob": "b29570308123e721c1aafd657839f2800510b020",
+          "bytes": 2163
+        },
+        "agents/openai.yaml": {
+          "sha256": "05cf64df6a26ba90aafe7243bd7570326e51aef92fd87ad7954fc2ecd1d459ed",
+          "git_blob": "b48ba47f6227857326ecd35f22ed7a13fe867388",
+          "bytes": 268
+        }
+      },
+      "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "package_entrypoint": ".agents/skills/nextjs-turbopack/SKILL.md"
+    }
+  },
+  "standalone_guide_checks": {
+    "coding-standards-current": {
+      "source": "included/improved/skills/coding-standards-current/SKILL.md",
+      "baseline_sha256": "63d1d02ac5120d95fbb1fef2f0e814008712d644793dc2308f2bb9edd1a9b80e",
+      "candidate_sha256": "67c2be704ca38b8006899f97b9e008eab6db77b69f6def1fd6609d36d4487ffc",
+      "baseline_unresolved_links": [
+        "../../../../docs/agent-tools.md"
+      ],
+      "candidate_unresolved_links": [],
+      "candidate_companions": [
+        "references/contracts.ts"
+      ]
+    },
+    "frontend-patterns-current": {
+      "source": "included/improved/skills/frontend-patterns-current/SKILL.md",
+      "baseline_sha256": "a3cc4b980a204728706d66509164b3425386dd0f574bbad278a979e45e924d83",
+      "candidate_sha256": "9b3e16c2c2ebdba28103f870468161602946979e13fe87494a69bb6a2b877d34",
+      "baseline_unresolved_links": [
+        "../../../../docs/agent-tools.md"
+      ],
+      "candidate_unresolved_links": [],
+      "candidate_companions": [
+        "references/request.ts"
+      ]
+    },
+    "nextjs-turbopack-cache": {
+      "source": "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
+      "baseline_sha256": "616f4264a1b82d70280cb16f02e9e1c87568bf9c7642b2b654337808abfc60fb",
+      "candidate_sha256": "8e056c16efd451ac52b12ab42a12cb7eef23d577fa76dcb3b2a06d19f9ed64bd",
+      "baseline_unresolved_links": [
+        "../../../docs/agent-tools.md"
+      ],
+      "candidate_unresolved_links": [],
+      "candidate_companions": []
+    }
+  },
+  "scope": "Native Git object and package bytes, license notice, and resolution of links within each detached guide.",
+  "overlay_manifest_rebindings": {
+    "coding-standards-current": {
+      "prior": "63d1d02ac5120d95fbb1fef2f0e814008712d644793dc2308f2bb9edd1a9b80e",
+      "revised": "67c2be704ca38b8006899f97b9e008eab6db77b69f6def1fd6609d36d4487ffc"
+    },
+    "frontend-patterns-current": {
+      "prior": "a3cc4b980a204728706d66509164b3425386dd0f574bbad278a979e45e924d83",
+      "revised": "9b3e16c2c2ebdba28103f870468161602946979e13fe87494a69bb6a2b877d34"
+    },
+    "nextjs-turbopack-cache": {
+      "prior": "616f4264a1b82d70280cb16f02e9e1c87568bf9c7642b2b654337808abfc60fb",
+      "revised": "8e056c16efd451ac52b12ab42a12cb7eef23d577fa76dcb3b2a06d19f9ed64bd"
+    }
+  }
+}

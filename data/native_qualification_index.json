@@ -796,6 +796,18 @@
         "tests/test_improvement_ledger.py",
         "tools/manage_improvement_ledger.py"
       ]
+    },
+    {
+      "id": "detached-frontend-guide-revisions",
+      "review": {
+        "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
+        "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+      },
+      "sources": [
+        "included/improved/skills/coding-standards-current/SKILL.md",
+        "included/improved/skills/frontend-patterns-current/SKILL.md",
+        "included/improved/skills/nextjs-turbopack-cache/SKILL.md"
+      ]
     }
   ],
   "historical_reviews": [

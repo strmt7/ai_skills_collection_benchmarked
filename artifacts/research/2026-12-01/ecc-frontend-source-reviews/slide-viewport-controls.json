@@ -1,0 +1,212 @@
+{
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "chromium_binary_sha256": "ce1ff960ce428a4a88b1b1c38516bdf1954a57fc24036161b7a0d8d0f8aec511",
+  "fixture_sha256": "62f5177aa2bbdc0a5cc177cfe121896e1ce5d42fac3256708a7fa08cc5661043",
+  "loopback_control_sha256": "4d7b39671c2ca8b5b0a75ae4fac216334a6d140c5bf75b4c85f680a2e8751dcd",
+  "process": {
+    "exit_code": 0,
+    "termination_reason": null,
+    "output_limit_bytes": 4194304,
+    "per_process_memory_limit_bytes": 1099511627776,
+    "timeout_seconds": 56,
+    "elapsed_seconds": 2.602
+  },
+  "cases": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "slide": [
+        1920,
+        1080
+      ],
+      "content": [
+        1920,
+        1080,
+        1920,
+        1080
+      ],
+      "overflow": "hidden",
+      "clippedChildren": 0,
+      "density": 3
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "slide": [
+        1920,
+        1080
+      ],
+      "content": [
+        1920,
+        1080,
+        1920,
+        1894
+      ],
+      "overflow": "hidden",
+      "clippedChildren": 30,
+      "density": 50
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "slide": [
+        1280,
+        720
+      ],
+      "content": [
+        1280,
+        720,
+        1280,
+        720
+      ],
+      "overflow": "hidden",
+      "clippedChildren": 0,
+      "density": 3
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "slide": [
+        1280,
+        720
+      ],
+      "content": [
+        1280,
+        720,
+        1280,
+        1701
+      ],
+      "overflow": "hidden",
+      "clippedChildren": 37,
+      "density": 50
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "slide": [
+        768,
+        1024
+      ],
+      "content": [
+        768,
+        1024,
+        768,
+        1024
+      ],
+      "overflow": "hidden",
+      "clippedChildren": 0,
+      "density": 3
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "slide": [
+        768,
+        1024
+      ],
+      "content": [
+        768,
+        1024,
+        768,
+        1833
+      ],
+      "overflow": "hidden",
+      "clippedChildren": 31,
+      "density": 50
+    },
+    {
+      "viewport": [
+        375,
+        667
+      ],
+      "slide": [
+        375,
+        667
+      ],
+      "content": [
+        375,
+        667,
+        375,
+        667
+      ],
+      "overflow": "hidden",
+      "clippedChildren": 0,
+      "density": 3
+    },
+    {
+      "viewport": [
+        375,
+        667
+      ],
+      "slide": [
+        375,
+        667
+      ],
+      "content": [
+        375,
+        667,
+        375,
+        1635
+      ],
+      "overflow": "hidden",
+      "clippedChildren": 38,
+      "density": 50
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "slide": [
+        667,
+        375
+      ],
+      "content": [
+        667,
+        375,
+        667,
+        375
+      ],
+      "overflow": "hidden",
+      "clippedChildren": 0,
+      "density": 3
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "slide": [
+        667,
+        375
+      ],
+      "content": [
+        667,
+        375,
+        667,
+        1491
+      ],
+      "overflow": "hidden",
+      "clippedChildren": 44,
+      "density": 50
+    }
+  ],
+  "scope": "Five viewport sizes with one fit and one clipped control each, using the exact detached preset CSS.",
+  "transport_observations": [
+    "Chromium policy refused a file URL.",
+    "The first HTTP fixture run returned a name-resolution error under the test's deny-all resolver.",
+    "The final CPU run permits only the private loopback fixture host."
+  ]
+}

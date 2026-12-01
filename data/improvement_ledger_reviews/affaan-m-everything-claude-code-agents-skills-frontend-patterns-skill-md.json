@@ -1,0 +1,52 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
+          "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/frontend-controls.json",
+          "sha256": "d5dd3a27580fc5f2ccb1e45744877ee8d9f76d99fab7affd9fe72e748528b211"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "captured_raw_sha256": "722866e1106ca51a6eb7f6dd163554d5fa3a30fe9beb5fdbc075ab3a84ae883b",
+          "review_scope": "Reviewed React composition, request and state lifecycles, performance, validation and accessibility guidance. Exact request examples were replayed for key races, disable, refresh, original failures and incidental renders.",
+          "sha256": "722866e1106ca51a6eb7f6dd163554d5fa3a30fe9beb5fdbc075ab3a84ae883b",
+          "status": "reviewed"
+        },
+        "agents/openai.yaml": {
+          "captured_raw_sha256": "d4aed493c056590554115adb6c6bd2675bcde8dda2bfc7e6437ec7837fb6ef16",
+          "review_scope": "Verified the full client discovery metadata against the stable and current native Git trees and detached package. Automatic invocation remains to be exercised.",
+          "sha256": "d4aed493c056590554115adb6c6bd2675bcde8dda2bfc7e6437ec7837fb6ef16",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/frontend-patterns-current/SKILL.md",
+          "sha256": "9b3e16c2c2ebdba28103f870468161602946979e13fe87494a69bb6a2b877d34"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
+          "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+        }
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "5204d255f2d247f71828da748d02972fcb822c349d5a600cc0025c2f88961ac4",
+    "skill_file_sha256": "722866e1106ca51a6eb7f6dd163554d5fa3a30fe9beb5fdbc075ab3a84ae883b"
+  }
+}

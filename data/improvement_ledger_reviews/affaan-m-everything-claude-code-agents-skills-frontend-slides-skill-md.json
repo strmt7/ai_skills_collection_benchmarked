@@ -1,0 +1,45 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
+          "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/slide-viewport-controls.json",
+          "sha256": "fd12e7a2b519f032f4b1102ea97efe3e571eab2598c4d3cb4ca08d26f4559684"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "captured_raw_sha256": "3d05c5e983e9d046ccc9336237dde02918e74fb0cf1787dbfeddac3d802f5071",
+          "review_scope": "Reviewed the detached slide workflow, preset dependency, viewport requirements, motion and conversion guidance. Verified the present local preset and inspected its CSS in ten native Chromium viewport controls.",
+          "sha256": "3d05c5e983e9d046ccc9336237dde02918e74fb0cf1787dbfeddac3d802f5071",
+          "status": "reviewed"
+        },
+        "STYLE_PRESETS.md": {
+          "captured_raw_sha256": "f3448493022f8fa3f858319b14c0c48a35d441864dc78a2411f7938c28e7a265",
+          "review_scope": "Reviewed preset choices, viewport-safe CSS, reduced-motion and density guidance. Exact CSS detects five synthetic overflow cases even though each container hides overflow.",
+          "sha256": "f3448493022f8fa3f858319b14c0c48a35d441864dc78a2411f7938c28e7a265",
+          "status": "reviewed"
+        },
+        "agents/openai.yaml": {
+          "captured_raw_sha256": "1ad26b5eaab526dc6f51554cb1aab34ffcdbc0db5a91d8ed9618846f9cce4206",
+          "review_scope": "Verified the full client discovery metadata against the stable and current native Git trees and detached package. Automatic invocation remains to be exercised.",
+          "sha256": "1ad26b5eaab526dc6f51554cb1aab34ffcdbc0db5a91d8ed9618846f9cce4206",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "2209d1075a87e1e659338dd54ffc456641c95f9442e254fe381216335f453bcb",
+    "skill_file_sha256": "3d05c5e983e9d046ccc9336237dde02918e74fb0cf1787dbfeddac3d802f5071"
+  }
+}

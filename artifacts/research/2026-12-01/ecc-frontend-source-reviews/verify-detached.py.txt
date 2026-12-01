@@ -1,0 +1,101 @@
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from urllib.parse import urlsplit
+
+root = Path.cwd()
+state = Path(__file__).parent
+source = json.loads((state / "upstream.json").read_bytes())
+original_root = state / "Detached frontend Δ skills"
+manifest = json.loads((original_root / "package-manifest.json").read_bytes())
+catalog = {row["id"]: row for row in json.loads((root / "data/skills_catalog.json").read_bytes())}
+archive = state / "frontend-source-skills.zip"
+assert len(manifest["skills"]) == 4 and len(manifest["files"]) == 80
+legacy_head = manifest["collection_commit"]
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+found = {}
+for entry in manifest["skills"]:
+    name = Path(entry["source_path"]).parent.name
+    expected = source["package_trees"]["native-stable"][name]
+    assert source["package_trees"]["native-head"][name] == expected
+    upstream = {record["path"]: record for record in source["trees"][expected]}
+    selected = original_root / Path(entry["source_entrypoint"]).parent
+    mirror = root / catalog[entry["id"]]["mirrored_path"]
+    actual = {p.relative_to(selected).as_posix() for p in selected.rglob("*") if p.is_file()}
+    assert actual == upstream.keys()
+    files = {}
+    for relative, row in upstream.items():
+        file = state / "blobs" / row["sha"]
+        assert file.read_bytes() == (mirror / relative).read_bytes() == (selected / relative).read_bytes()
+        files[relative] = {"sha256": sha(file), "git_blob": row["sha"], "bytes": row["size"]}
+    notice = original_root / entry["source_notice"]
+    assert notice.read_bytes() == (state / "blobs" / source["license_git_blob"]).read_bytes()
+    found[name] = {
+        "id": entry["id"],
+        "source_tree": expected,
+        "source_files": files,
+        "license_sha256": sha(notice),
+        "package_entrypoint": entry["entrypoint"],
+    }
+
+
+def local_links(path):
+    names = re.findall(r"(?<!!)\[[^\]\n]+\]\(([^)\n]+)\)", path.read_text(encoding="utf-8"))
+    return [urlsplit(name).path for name in names if not urlsplit(name).scheme and urlsplit(name).path]
+
+
+def broken_links(skill):
+    entrypoint = skill / "SKILL.md"
+    broken = []
+    for link in local_links(entrypoint):
+        destination = (skill / link).resolve()
+        if not destination.is_relative_to(skill) or not destination.is_file():
+            broken.append(link)
+    return broken
+
+
+standalone = state / "portable guide checks Δ"
+standalone.mkdir()
+revisions = {}
+for name in ("coding-standards-current", "frontend-patterns-current", "nextjs-turbopack-cache"):
+    skill = root / "included/improved/skills" / name
+    relative = (skill / "SKILL.md").relative_to(root).as_posix()
+    previous = standalone / "baseline" / name
+    candidate = standalone / "candidate" / name
+    candidate_path = state / "candidate" / name / "SKILL.md"
+    assert all(not p.is_symlink() for p in skill.rglob("*"))
+    shutil.copytree(skill, previous)
+    shutil.copytree(skill, candidate)
+    (previous / "SKILL.md").write_bytes(
+        subprocess.check_output(["git", "show", f"{legacy_head}:{relative}"], cwd=root, timeout=20)
+    )
+    (candidate / "SKILL.md").write_bytes(candidate_path.read_bytes())
+    old, new = broken_links(previous), broken_links(candidate)
+    assert len(old) == 1 and old[0].endswith("/docs/agent-tools.md") and not new
+    revisions[name] = {
+        "source": relative,
+        "baseline_sha256": sha(previous / "SKILL.md"),
+        "candidate_sha256": sha(candidate / "SKILL.md"),
+        "baseline_unresolved_links": old,
+        "candidate_unresolved_links": new,
+        "candidate_companions": local_links(candidate / "SKILL.md"),
+    }
+
+result = {
+    "collection_source_revision": legacy_head,
+    "archive_sha256": sha(archive),
+    "archive_files": len(manifest["files"]),
+    "reviewed_original_files": sum(len(r["source_files"]) for r in found.values()),
+    "upstream_packages": found,
+    "standalone_guide_checks": revisions,
+    "scope": "Native Git object and package bytes, license notice, and resolution of links within each detached guide.",
+}
+print(json.dumps(result, indent=2))

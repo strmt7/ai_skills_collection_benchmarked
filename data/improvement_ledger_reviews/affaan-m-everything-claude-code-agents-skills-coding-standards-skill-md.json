@@ -1,0 +1,52 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
+          "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/frontend-controls.json",
+          "sha256": "d5dd3a27580fc5f2ccb1e45744877ee8d9f76d99fab7affd9fe72e748528b211"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "captured_raw_sha256": "7295014cdb95589b28e9ac687e0c40a7fd329288e18a0e6fb6c5b1ed58437a0d",
+          "review_scope": "Reviewed naming, ownership, async failure, validation, React, API, performance and test guidance. The exact Zod example fails current TypeScript compilation because it uses the removed errors property.",
+          "sha256": "7295014cdb95589b28e9ac687e0c40a7fd329288e18a0e6fb6c5b1ed58437a0d",
+          "status": "reviewed"
+        },
+        "agents/openai.yaml": {
+          "captured_raw_sha256": "647a4e888d750eb11e3c2b54190b68ea9eb7155f4f5dceb128e27221e4202d10",
+          "review_scope": "Verified the full client discovery metadata against the stable and current native Git trees and detached package. Automatic invocation remains to be exercised.",
+          "sha256": "647a4e888d750eb11e3c2b54190b68ea9eb7155f4f5dceb128e27221e4202d10",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/coding-standards-current/SKILL.md",
+          "sha256": "67c2be704ca38b8006899f97b9e008eab6db77b69f6def1fd6609d36d4487ffc"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
+          "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+        }
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "4d94a23156707e86aee7a2857b78ee61f0c6909d10ef52cc8c53483c656ece06",
+    "skill_file_sha256": "7295014cdb95589b28e9ac687e0c40a7fd329288e18a0e6fb6c5b1ed58437a0d"
+  }
+}

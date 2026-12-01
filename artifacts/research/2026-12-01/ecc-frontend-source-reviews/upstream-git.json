@@ -1,0 +1,234 @@
+{
+  "repository": "affaan-m/ECC",
+  "release_url": "https://github.com/affaan-m/ECC/releases/tag/v2.2.3",
+  "tag_object": "93f9f6154d164ccb9f4dc38858a2bc2d5dcab222",
+  "release_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "head_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+  "package_trees": {
+    "native-stable": {
+      "coding-standards": "e186587aa5935a36f3b2ccd13bd00362bede1364",
+      "frontend-patterns": "922ae46419a532f538744fb6bf0e7a2583a11c43",
+      "frontend-slides": "2ad095613c98377c9c719f347d36a9096e17b055",
+      "nextjs-turbopack": "d94e252e78b1ef655be33afcba5a8f3927ccf79f"
+    },
+    "canonical-stable": {
+      "coding-standards": "cba68c74a296bc865d33e6178cb07abc39bb94d6",
+      "frontend-patterns": "380b1cf11c65e7b2f99631ca67176ffefb9c9a63",
+      "frontend-slides": "6e3f5db986ef9b76bf40c0fec39c6797f7cfff2c",
+      "nextjs-turbopack": "66a39fcf4a029fc34d360437b13f12d953f3a7c6"
+    },
+    "canonical-head": {
+      "coding-standards": "cba68c74a296bc865d33e6178cb07abc39bb94d6",
+      "frontend-patterns": "380b1cf11c65e7b2f99631ca67176ffefb9c9a63",
+      "frontend-slides": "a8b6bfa128a6fcab805a04a2cc414798c6ff5ea8",
+      "nextjs-turbopack": "66a39fcf4a029fc34d360437b13f12d953f3a7c6"
+    },
+    "native-head": {
+      "coding-standards": "e186587aa5935a36f3b2ccd13bd00362bede1364",
+      "frontend-patterns": "922ae46419a532f538744fb6bf0e7a2583a11c43",
+      "frontend-slides": "2ad095613c98377c9c719f347d36a9096e17b055",
+      "nextjs-turbopack": "d94e252e78b1ef655be33afcba5a8f3927ccf79f"
+    }
+  },
+  "trees": {
+    "e186587aa5935a36f3b2ccd13bd00362bede1364": [
+      {
+        "path": "SKILL.md",
+        "sha": "6ca1401aa490f36d31e876a46e6b0ed4653fa41c",
+        "size": 12855,
+        "mode": "100644"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "sha": "8dd9c422880ed2ac5b7e831f0aa4fceccc4cbdb5",
+        "size": 270,
+        "mode": "100644"
+      }
+    ],
+    "922ae46419a532f538744fb6bf0e7a2583a11c43": [
+      {
+        "path": "SKILL.md",
+        "sha": "6696c275afafe9ed87b2bcb47aca555e23688e9d",
+        "size": 16059,
+        "mode": "100644"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "sha": "fb66e8499addd9a275df106732af6ac3dc4d4b45",
+        "size": 262,
+        "mode": "100644"
+      }
+    ],
+    "2ad095613c98377c9c719f347d36a9096e17b055": [
+      {
+        "path": "SKILL.md",
+        "sha": "2318ef74e1eab3505714bdf1847b4c37bc7808c9",
+        "size": 6559,
+        "mode": "100644"
+      },
+      {
+        "path": "STYLE_PRESETS.md",
+        "sha": "0f0d0498cba8f9df15469953a5fbdf36feefd333",
+        "size": 9145,
+        "mode": "100644"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "sha": "e1f271d9999b191884fa4a27a79b64bb30dca09f",
+        "size": 267,
+        "mode": "100644"
+      }
+    ],
+    "d94e252e78b1ef655be33afcba5a8f3927ccf79f": [
+      {
+        "path": "SKILL.md",
+        "sha": "b29570308123e721c1aafd657839f2800510b020",
+        "size": 2163,
+        "mode": "100644"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "sha": "b48ba47f6227857326ecd35f22ed7a13fe867388",
+        "size": 268,
+        "mode": "100644"
+      }
+    ],
+    "cba68c74a296bc865d33e6178cb07abc39bb94d6": [
+      {
+        "path": "SKILL.md",
+        "sha": "051cccec47d1191129207aeadaf2a749c0b7c4e4",
+        "size": 12866,
+        "mode": "100644"
+      }
+    ],
+    "380b1cf11c65e7b2f99631ca67176ffefb9c9a63": [
+      {
+        "path": "SKILL.md",
+        "sha": "a63977a8b0a8896217a884cdf9e6d49fc8771be6",
+        "size": 15432,
+        "mode": "100644"
+      }
+    ],
+    "6e3f5db986ef9b76bf40c0fec39c6797f7cfff2c": [
+      {
+        "path": "SKILL.md",
+        "sha": "0852122c39a98ae82b204f91cb70232fad56bfcf",
+        "size": 6559,
+        "mode": "100644"
+      },
+      {
+        "path": "STYLE_PRESETS.md",
+        "sha": "0f0d0498cba8f9df15469953a5fbdf36feefd333",
+        "size": 9145,
+        "mode": "100644"
+      },
+      {
+        "path": "animation-patterns.md",
+        "sha": "f2ab18baf6a5db06a8dbc7716a6f40002cbd1335",
+        "size": 4233,
+        "mode": "100644"
+      },
+      {
+        "path": "html-template.md",
+        "sha": "7762478e91b25d6fd425183caa0e9cb99a50556d",
+        "size": 12533,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/export-pdf.sh",
+        "sha": "2ab289f895e58e8180343ef08b8e74a1d5d3c137",
+        "size": 12847,
+        "mode": "100755"
+      },
+      {
+        "path": "scripts/extract-pptx.py",
+        "sha": "498e2a5e4c9d3f11bec09a3ca54cd6731491a0e3",
+        "size": 2917,
+        "mode": "100644"
+      },
+      {
+        "path": "viewport-base.css",
+        "sha": "67290b5e02a3c55567cf0e8d5ef69401ef528f55",
+        "size": 4037,
+        "mode": "100644"
+      }
+    ],
+    "66a39fcf4a029fc34d360437b13f12d953f3a7c6": [
+      {
+        "path": "SKILL.md",
+        "sha": "43e1e60ee22d274259d3f0e8f12afeaffc799bec",
+        "size": 3141,
+        "mode": "100644"
+      }
+    ],
+    "a8b6bfa128a6fcab805a04a2cc414798c6ff5ea8": [
+      {
+        "path": "SKILL.md",
+        "sha": "702180db36d07448882a648469c70fe9fd88ac3a",
+        "size": 7099,
+        "mode": "100644"
+      },
+      {
+        "path": "STYLE_PRESETS.md",
+        "sha": "74d4105880c906f461e052cf7df72d34feb4cc03",
+        "size": 10306,
+        "mode": "100644"
+      },
+      {
+        "path": "animation-patterns.md",
+        "sha": "f2ab18baf6a5db06a8dbc7716a6f40002cbd1335",
+        "size": 4233,
+        "mode": "100644"
+      },
+      {
+        "path": "html-template.md",
+        "sha": "7762478e91b25d6fd425183caa0e9cb99a50556d",
+        "size": 12533,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/export-pdf.sh",
+        "sha": "8ae2cadc170e513288d87d34fbbfc975f69be8bb",
+        "size": 12940,
+        "mode": "100755"
+      },
+      {
+        "path": "scripts/extract-pptx.py",
+        "sha": "498e2a5e4c9d3f11bec09a3ca54cd6731491a0e3",
+        "size": 2917,
+        "mode": "100644"
+      },
+      {
+        "path": "viewport-base.css",
+        "sha": "67290b5e02a3c55567cf0e8d5ef69401ef528f55",
+        "size": 4037,
+        "mode": "100644"
+      }
+    ]
+  },
+  "git_blobs": {
+    "6ca1401aa490f36d31e876a46e6b0ed4653fa41c": 12855,
+    "8dd9c422880ed2ac5b7e831f0aa4fceccc4cbdb5": 270,
+    "6696c275afafe9ed87b2bcb47aca555e23688e9d": 16059,
+    "fb66e8499addd9a275df106732af6ac3dc4d4b45": 262,
+    "2318ef74e1eab3505714bdf1847b4c37bc7808c9": 6559,
+    "0f0d0498cba8f9df15469953a5fbdf36feefd333": 9145,
+    "e1f271d9999b191884fa4a27a79b64bb30dca09f": 267,
+    "b29570308123e721c1aafd657839f2800510b020": 2163,
+    "b48ba47f6227857326ecd35f22ed7a13fe867388": 268,
+    "051cccec47d1191129207aeadaf2a749c0b7c4e4": 12866,
+    "a63977a8b0a8896217a884cdf9e6d49fc8771be6": 15432,
+    "0852122c39a98ae82b204f91cb70232fad56bfcf": 6559,
+    "f2ab18baf6a5db06a8dbc7716a6f40002cbd1335": 4233,
+    "7762478e91b25d6fd425183caa0e9cb99a50556d": 12533,
+    "2ab289f895e58e8180343ef08b8e74a1d5d3c137": 12847,
+    "498e2a5e4c9d3f11bec09a3ca54cd6731491a0e3": 2917,
+    "67290b5e02a3c55567cf0e8d5ef69401ef528f55": 4037,
+    "43e1e60ee22d274259d3f0e8f12afeaffc799bec": 3141,
+    "702180db36d07448882a648469c70fe9fd88ac3a": 7099,
+    "74d4105880c906f461e052cf7df72d34feb4cc03": 10306,
+    "8ae2cadc170e513288d87d34fbbfc975f69be8bb": 12940,
+    "b832b6f642312312367c07688dc7426db40a82ed": 1071
+  },
+  "license_git_blob": "b832b6f642312312367c07688dc7426db40a82ed"
+}
