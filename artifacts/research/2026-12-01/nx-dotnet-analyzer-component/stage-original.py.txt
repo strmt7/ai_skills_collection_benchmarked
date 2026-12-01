@@ -1,0 +1,80 @@
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlparse
+
+state=Path(__file__).parent
+repo=Path.cwd()
+sys.path.insert(0,str(repo/'tools'))
+import _linux_provider_process as supervisor
+
+source=state/'frozen-source'
+project=source/'packages/dotnet/analyzer/MsbuildAnalyzer.csproj'
+sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+before=sha(project)
+status=lambda: subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=no'],timeout=20)
+assert status()==b'' and '<TargetFramework>net8.0</TargetFramework>' in project.read_text()
+metadata=json.loads((state/'dotnet-8-release-metadata.json').read_bytes())
+pin=metadata['latest-sdk']
+assert re.fullmatch(r'8\.0\.\d+',pin)
+sdk=next(s for release in metadata['releases'] for s in release['sdks'] if s['version']==pin)
+artifact=next(f for f in sdk['files'] if f['rid']=='linux-x64' and f['name']=='dotnet-sdk-linux-x64.tar.gz')
+url=urlparse(artifact['url'])
+assert url.scheme=='https' and url.hostname=='builds.dotnet.microsoft.com' and not url.query and not url.fragment
+assert url.path==f'/dotnet/Sdk/{pin}/dotnet-sdk-{pin}-linux-x64.tar.gz'
+control=state/'dotnet8-analyzer-control'
+control.mkdir(mode=0o700)
+archive=control/'official-sdk.tar.gz'
+assert shutil.disk_usage(state).free>2600*1024**2
+curl=str(Path(shutil.which('curl')).resolve())
+subprocess.run([curl,'--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https',
+                '--max-time','180','--max-filesize',str(260*1024**2),'--output',str(archive),artifact['url']],
+               check=True,timeout=195)
+with archive.open('rb') as binary:
+    assert hashlib.file_digest(binary,'sha512').hexdigest()==artifact['hash']
+archive_bytes=archive.stat().st_size
+dotnet_home=control/'sdk'
+dotnet_home.mkdir()
+with tarfile.open(archive,'r:gz') as package:
+    members=package.getmembers()
+    original_size=sum(item.size for item in members)
+    assert original_size<750*1024**2 and shutil.disk_usage(state).free-original_size>1536*1024**2
+    assert all(not PurePosixPath(item.name).is_absolute() and '..' not in PurePosixPath(item.name).parts for item in members)
+    package.extractall(dotnet_home,members=members,filter='data')
+executable=dotnet_home/'dotnet'
+assert executable.is_file() and os.access(executable,os.X_OK)
+archive.unlink()
+env=dict(os.environ)
+env.update(DOTNET_ROOT=str(dotnet_home),DOTNET_CLI_HOME=str(control/'cli-home'),
+           DOTNET_CLI_TELEMETRY_OPTOUT='1',DOTNET_NOLOGO='1',MSBUILDDISABLENODEREUSE='1',
+           NUGET_PACKAGES=str(control/'nuget-packages'),NUGET_HTTP_CACHE_PATH=str(control/'nuget-http-cache'))
+config=control/'NuGet.Config'
+config.write_text('<configuration><packageSources><clear />'
+                  '<add key="nuget.org" value="https://api.nuget.org/v3/index.json" />'
+                  '</packageSources></configuration>\n',encoding='utf-8')
+output=control/'published'
+controls=[]
+for stage, arguments in (
+    ('version',['--version']),
+    ('restored',['restore',str(project),'--configfile',str(config),'--disable-build-servers','--verbosity','minimal']),
+    ('published_without_restore',['publish',str(project),'-c','Release','-o',str(output),'--self-contained','false',
+                                  '--no-restore','--disable-build-servers','-p:UseSharedCompilation=false']),
+):
+    with (log:=control/(stage+'.log')).open('xb') as stream:
+        result=supervisor.run([str(executable),*arguments],source,env,stream,timeout=180,memory_limit=12*1024**3)
+    controls.append({'stage':stage,'process':result,'native_log_sha256':sha(log)})
+    if stage=='version':
+        assert log.read_text().strip()==pin
+    if result['exit_code']!=0:
+        break
+assert status()==b'' and sha(project)==before
+print(json.dumps({'sdk':pin,'runtime':sdk['runtime-version'],'sdk_feed_support_phase':metadata['support-phase'],
+                  'publisher_sha512':artifact['hash'],'archive_bytes':archive_bytes,'source_project_sha256':before,
+                  'expected_target':'net8.0','source_inputs_unchanged':True,'controls':controls,
+                  'published_files':{p.name:sha(p) for p in sorted(output.glob('*')) if p.is_file()}},indent=2))

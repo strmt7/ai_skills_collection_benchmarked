@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "frozen_nx_git_commit": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+  "native_dotnet_sdk": "8.0.428",
+  "target_framework": "net8.0",
+  "sdk_feed_status": "eol",
+  "initial_gc_initialization_failed_under_address_space_limit": true,
+  "bounded_heap_retry_succeeded": true,
+  "restore_exit_code": 0,
+  "publish_without_restore_exit_code": 0,
+  "fixture_projects": 2,
+  "fixture_project_references": 1,
+  "workspace_free_bytes_after_preparation": 1765199872,
+  "verified_container_start_reserve_bytes": 4294967296,
+  "model_invocations": 0
+}

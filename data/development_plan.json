@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Continue the frozen Nx build with the verified offline pnpm, Cargo, Gradle and Maven components. Qualify the .NET analyzer target and original full build in sufficient storage. Then qualify a positive original verifier control, the remaining Node and Faiss/CUDA tasks and maintained runner and collector.",
+      "next_action": "Use the verified scoped Nx pnpm, Cargo, Gradle, Maven and .NET preparations in a host with enough storage for the original full disconnected build. Qualify its positive original verifier control, the remaining Node and Faiss/CUDA tasks and maintained runner and collector.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -326,6 +326,11 @@
           "path": "artifacts/research/2026-12-01/nx-java-offline-components/review.json",
           "sha256": "77c1da599d73b2113f85d4095d859c89e8f1cfa21bb4e30d639d70c40d4f8526",
           "scope": "Verified Java 17, offline Gradle Kotlin compilation and a seven-module original offline Maven reactor."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/nx-dotnet-analyzer-component/review.json",
+          "sha256": "06d9fd5f13f6e8c6d76872b8d8a14f3028b441f9b99d738f754c172af3217308",
+          "scope": "Original net8.0 analyzer publish and two-project native graph control with verified archived SDK and bounded heap."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -564,7 +569,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Verify the repaired confined modern validator in hosted Windows controls. Extend detached acceptance from the admitted Linux CocoIndex route to further skills and clients. Retain the portability, dependency and held workflow results.",
+      "next_action": "Use the verified native confined Windows validator and the admitted Linux CocoIndex delivery routes. Extend detached acceptance to further skills and clients, complete provider portability and dependency gates, and retain the held workflow results.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -679,6 +684,11 @@
           "path": "artifacts/research/2026-12-01/modern-grader-staged-import/review.json",
           "sha256": "f82883273903f8bb1b6d95834742058e691843578f7c9f09820d8c1a08655432",
           "scope": "Native pre-fix failure, reproduced staged import and post-fix portable replay for all 17 validator contracts."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/modern-grader-hosted-repair/review.json",
+          "sha256": "3a1fdc325c8bcc60380b2dd9f38ad4c1aa3855e01bfb95bb4ffaba136e32cd54",
+          "scope": "Hosted current and reference 17-case controls, exact staged source-lock identity, and successful isolation and dependency integrity gates."
         }
       ]
     },
@@ -727,7 +737,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The 9d47513 checkpoint completed ten push workflows with seven successes. All five validation lanes and coverage passed. Stable-action verification, the CodeQL alert budget and Gitleaks history reported existing failures. Continue publishing verified batches and retain exact-revision hosted checks through completion.",
+      "next_action": "The 1204119 checkpoint completed eleven push workflows with seven successes. The 7f1aaaba native Windows replay qualified the confined validator repair and profile cleanup. Continue exact-revision validation, retain held gate failures and preserve completed evidence with the next checkpoint.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",

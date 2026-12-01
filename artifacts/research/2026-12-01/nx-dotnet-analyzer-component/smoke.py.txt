@@ -1,0 +1,47 @@
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+state=Path(__file__).parent
+repo=Path.cwd()
+sys.path.insert(0,str(repo/'tools'))
+import _linux_provider_process as supervisor
+
+control=state/'dotnet8-analyzer-control'
+report=json.loads((state/'stage-dotnet8-analyzer-bounded.json').read_bytes())
+assert len(report['controls'])==3 and all(row['process']['exit_code']==0 for row in report['controls'])
+assembly=control/'published/MsbuildAnalyzer.dll'
+def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+assert sha(assembly)==report['published_files'][assembly.name]
+fixture=control/'function-fixture'
+fixture.mkdir(mode=0o700)
+(fixture/'nx.json').write_text('{}\n',encoding='utf-8')
+package='<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework></PropertyGroup>{}</Project>\n'
+for name,body in (('Library',''),('Client','<ItemGroup><ProjectReference Include="../Library/Library.csproj" /></ItemGroup>')):
+    path=fixture/f'src/{name}/{name}.csproj'
+    path.parent.mkdir(parents=True)
+    path.write_text(package.format(body),encoding='utf-8')
+inputs=fixture/'project-paths.txt'
+inputs.write_text('src/Client/Client.csproj\nsrc/Library/Library.csproj\n',encoding='utf-8')
+sdk=control/'sdk'
+dotnet=sdk/'dotnet'
+env=dict(os.environ)
+env.update(DOTNET_ROOT=str(sdk),DOTNET_HOST_PATH=str(dotnet),DOTNET_CLI_HOME=str(control/'cli-home'),
+           DOTNET_GCHeapHardLimit='40000000',DOTNET_gcServer='0',DOTNET_PROCESSOR_COUNT='2',DOTNET_NOLOGO='1',
+           DOTNET_CLI_TELEMETRY_OPTOUT='1',MSBUILDDISABLENODEREUSE='1',PATH=str(sdk)+':/usr/bin:/bin',
+           NX_ANALYZER_LIST=str(inputs))
+log=control/'analyzer-smoke.log'
+with log.open('xb') as stream:
+    process=supervisor.run(['/bin/sh','-eu','-c','exec "$@" < "$NX_ANALYZER_LIST"','stdin-control',
+                            str(dotnet),str(assembly),str(fixture)],fixture,env,stream,timeout=45,memory_limit=12*1024**3)
+response=json.loads(log.read_bytes()) if process['exit_code']==0 else None
+nodes=sorted(response['nodesByFile']) if response else []
+edges={root:sorted(value['refs']) for root,value in response['referencesByRoot'].items()} if response else {}
+output={'process':process,'analyzer_sha256':sha(assembly),'node_paths':nodes,'references':edges,
+        'fixture_sha256':{path.relative_to(fixture).as_posix():sha(path) for path in sorted(fixture.rglob('*')) if path.is_file()},
+        'native_log_sha256':sha(log),'model_invocations':0}
+print(json.dumps(output,indent=2))
+assert nodes==['src/Client/Client.csproj','src/Library/Library.csproj']
+assert 'src/Library' in edges['src/Client']

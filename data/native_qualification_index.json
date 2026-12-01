@@ -744,6 +744,17 @@
         ".github/workflows/appcontainer-controls.yml",
         "tools/qualify_trial_profile_cleanup.py"
       ]
+    },
+    {
+      "id": "modern-confined-validator-staging",
+      "review": {
+        "path": "artifacts/research/2026-12-01/modern-grader-hosted-repair/review.json",
+        "sha256": "3a1fdc325c8bcc60380b2dd9f38ad4c1aa3855e01bfb95bb4ffaba136e32cd54"
+      },
+      "sources": [
+        "tests/test_appcontainer_modern_grader.py",
+        "tools/grade_validator_appcontainer_modern.py"
+      ]
     }
   ],
   "historical_reviews": [
@@ -788,6 +799,7 @@
         "tools/_windows_trial_process.py",
         "tools/check_native_trial_readiness.py",
         "tools/grade_swe_skills_submission.py",
+        "tools/grade_validator_appcontainer_modern.py",
         "tools/run_agent_trial.py"
       ]
     },
@@ -813,6 +825,7 @@
         "tools/_windows_trial_process.py",
         "tools/check_native_trial_readiness.py",
         "tools/grade_swe_skills_submission.py",
+        "tools/grade_validator_appcontainer_modern.py",
         "tools/run_agent_trial.py"
       ]
     },

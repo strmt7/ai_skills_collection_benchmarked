@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Original frozen Nx .NET analyzer publication and a native two-project MSBuild graph control.",
+  "source_sha256": {
+    "artifacts/research/2026-12-01/nx-java-offline-components/review.json": "77c1da599d73b2113f85d4095d859c89e8f1cfa21bb4e30d639d70c40d4f8526",
+    "tools/_linux_provider_process.py": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4"
+  },
+  "artifacts": {
+    "native-build.json": "154c3561c141596a7e26d8953b65941d4f0fa79a4aa60e04435de6a39d3154f9",
+    "native-smoke.json": "440e1110ecec1a1fb2d27ac159859702dcc6bcc527d7a4e22a4c3fcea2d6b50c",
+    "observations.json": "ff3113ea027a61d7d28b28bac0ade2b7558c7bee49175bb073effcf99b6967fc",
+    "smoke.py.txt": "4afca576d26350180e8e9fdf6e3334afe71876fd5707bcec8607612720ccdd10",
+    "stage-bounded.py.txt": "b5b0202eba316d79583689a0fae15a059361501b264148ab36d1698deb68f3cb",
+    "stage-original.py.txt": "a8720aafdb5ff96a553fa227c1b1cf4ce9510c458fc99a513077190b8d4d17db"
+  },
+  "limitations": [
+    "The archived .NET 8 SDK supplies the runtime major explicitly selected by the frozen analyzer. Its release feed reports end of life.",
+    "A scoped managed-heap configuration recovered the initial runtime initialization failure. The original source produced its analyzer outputs after a separate declared restore.",
+    "The native functional fixture confirmed the analyzer’s two graph nodes and one project reference. The full publisher build, positive verifier and independent comparative trials remain open."
+  ]
+}

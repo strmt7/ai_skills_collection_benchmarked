@@ -1,0 +1,59 @@
+{
+  "sdk": "8.0.428",
+  "runtime": "8.0.34",
+  "sdk_feed_support_phase": "eol",
+  "publisher_sha512": "33212bb99a2bf003973d41106c7e8fe94208a12958ff601d4a476be379403c85a7dc9183a6ec64dfb44ded7102965be09f35add1758e68e9251bae7891d7b7bf",
+  "archive_bytes": null,
+  "source_project_sha256": "71da0149b14ce5a5fc52c9a01880430dc927491d7de83e9bd800209539dd5317",
+  "expected_target": "net8.0",
+  "source_inputs_unchanged": true,
+  "preflight_failure_log_sha256": "116683ed7b06a474c72850a71a98fbe98a7d5e06d92c45f7c11d8d317569e77b",
+  "managed_gc_heap_hard_limit_bytes": 1073741824,
+  "controls": [
+    {
+      "stage": "version",
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 12884901888,
+        "timeout_seconds": 180,
+        "elapsed_seconds": 0.288
+      },
+      "native_log_sha256": "889bcd977affaed790bc08b12d1d934e807005b95d1678b47f137170447520c1"
+    },
+    {
+      "stage": "restored",
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 12884901888,
+        "timeout_seconds": 180,
+        "elapsed_seconds": 10.091
+      },
+      "native_log_sha256": "92739931f61938598778dfce1b46d3e09741c1988a4b2389ffb156a0b9381d17"
+    },
+    {
+      "stage": "published_without_restore",
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 12884901888,
+        "timeout_seconds": 180,
+        "elapsed_seconds": 2.602
+      },
+      "native_log_sha256": "4feb70b9f1ea0150ceea9beace5be2639e0b27d287249d987696a98302dc798c"
+    }
+  ],
+  "published_files": {
+    "Microsoft.Build.Locator.dll": "4eca4a0359fd72420ca53581730f4de81d8ca78801e6d3cd4fcfd21584bd38c3",
+    "MsbuildAnalyzer": "6e9532c672300bf7612278a687db0c7fd1c41af9ef99d0d66e03f339f03cd4b9",
+    "MsbuildAnalyzer.deps.json": "2f7856c5bd924c01ab164676f197e68109aa9c2b975f57bbdd9878119eb40080",
+    "MsbuildAnalyzer.dll": "17f2d2efbec8ca6a0162c86eab6afdb1835da9e4ecd67aa34287798dd13cc90e",
+    "MsbuildAnalyzer.dll.config": "c83967f525956cd5817a9b6dc567de98c8bea06b334356ca183017bca0ef0834",
+    "MsbuildAnalyzer.pdb": "f457ece5f8caba873a610e4b19021c9c63950bc2213c1eacc02e80de9f7071aa",
+    "MsbuildAnalyzer.runtimeconfig.json": "163a87196bb2c5607973cbf99e6215bf4b2623dadedeb86e65bc465ce309b988"
+  }
+}

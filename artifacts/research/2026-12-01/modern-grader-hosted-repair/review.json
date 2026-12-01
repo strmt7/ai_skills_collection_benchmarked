@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Native hosted Windows qualification of the repaired confined modern validator and its source-lock helper.",
+  "source_sha256": {
+    ".github/workflows/appcontainer-controls.yml": "d695c29dfd188e65d8db3c01e5a22ead698bce3eb4329fb514949fa58ee3de48",
+    "tools/qualify_modern_grader.py": "03fa7327261ccd728762996a86bd12d19098176c639cdda90593a69a9533e98d",
+    "tools/grade_validator_appcontainer_modern.py": "fbdfe982cf66ed2d77dbb3dc4ea81a346e5ae71de2654baca7c529725e04eb89",
+    "tools/appcontainer_validator_worker_modern.py": "cd0b687c96263680590cd23a3818710c97510b89ef9555a17d11e9a3d4d1bdb2",
+    "tools/_lib_b/source_lock.py": "8043574e0674a34726949b5005752f670e3c55917ca7b49739e607c8fa4df044",
+    "tools/check_benchmark_artifact.py": "d2b026bab5c9b04734690a2985b4be12e0b7d4fdb125c532f357ff23503da58d",
+    "tests/test_appcontainer_modern_grader.py": "e44ce5762c433434f9b95d56bbfd1162b65b19156c6cab08c46402e94c45a9b6"
+  },
+  "artifacts": {
+    "native-result.json": "5a8bdea0d943de8a3959204398e3ebf759c496d80b78de707944f7ce366693a9",
+    "observations.json": "567376ae0ee4c3494c2cd7b092f604973fd70b416758c97534663da4c3ed4f75"
+  },
+  "limitations": [
+    "The ready-to-use native fixture covered all 17 validator contracts under each legitimate condition and the existing isolation and dependency-integrity controls.",
+    "The qualifications cover the declared fixture and pinned dependency bundle. They did not execute any model trials."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "revision": "7f1aaaba40af09ac595a881c6493ed2f13d90731",
+  "run_id": 46640846424,
+  "job_id": 142619277304,
+  "artifact_id": 15486171665,
+  "artifact_sha256": "30b1fa4874ac88b44ace769de7831da65d85b3766c1d50dff0a7888ac986c6e7",
+  "pre_fix_revision": "12041199c5657a4d6512a71afe5be851cbe42594",
+  "pre_fix_current_cases_passed": 0,
+  "post_fix_current_cases_passed": 17,
+  "post_fix_reference_cases_passed": 17,
+  "control_cases_per_positive_route": 17,
+  "source_lock_sha256": "8043574e0674a34726949b5005752f670e3c55917ca7b49739e607c8fa4df044",
+  "runtime_version": "3.15.2",
+  "confined_profile_cleanup_repeated": true,
+  "independent_model_trials": 0
+}

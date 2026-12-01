@@ -1,0 +1,28 @@
+{
+  "process": {
+    "exit_code": 0,
+    "termination_reason": null,
+    "output_limit_bytes": 4194304,
+    "per_process_memory_limit_bytes": 12884901888,
+    "timeout_seconds": 45,
+    "elapsed_seconds": 0.698
+  },
+  "analyzer_sha256": "17f2d2efbec8ca6a0162c86eab6afdb1835da9e4ecd67aa34287798dd13cc90e",
+  "node_paths": [
+    "src/Client/Client.csproj",
+    "src/Library/Library.csproj"
+  ],
+  "references": {
+    "src/Client": [
+      "src/Library"
+    ]
+  },
+  "fixture_sha256": {
+    "nx.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "project-paths.txt": "ec6b40d89e45b73bc040528d50998f9b5518008ca7195abe0ef6e35fac223056",
+    "src/Client/Client.csproj": "6043eeafb657f1995cc8c7a6f567a28366c6bec9992112a5bf7691ca22e23917",
+    "src/Library/Library.csproj": "68d376e707c5b0af97cd20a82e82428b3cd3e418537fdb77517d93c989a0fe47"
+  },
+  "native_log_sha256": "a81a43958de60f67a91b97b2ad944c65ccebd7261c187490f4b5599b343342c3",
+  "model_invocations": 0
+}

@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "qualifier_sha256": "03fa7327261ccd728762996a86bd12d19098176c639cdda90593a69a9533e98d",
+  "dependency_bundle_sha256": "2f7389675646ba127ee325b139136da9b054def5046fce82b384cfceee1b6acb",
+  "reference_checks": 17,
+  "current_checks": 17,
+  "attack_checks": 17,
+  "controller_marker_unchanged": true,
+  "dependency_unchanged": true,
+  "tampered_dependencies_rejected_before_execution": true,
+  "fixture_commit": "7f1aaaba40af09ac595a881c6493ed2f13d90731",
+  "agent_performance_claim": false
+}
