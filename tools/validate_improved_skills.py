@@ -5,7 +5,10 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
+import json
 import re
+import subprocess
 from contextlib import AbstractContextManager, nullcontext
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -13,6 +16,7 @@ from typing import Any
 from _catalog_publication import _writer_guard, checked_path
 from _lib_b.frontmatter_utils import parse
 from _lib_b.io_utils import read_json, write_json
+from _lib_b.source_identity import require_unique
 from _source_history import historical_entries
 from build_catalog import sha256_file
 
@@ -73,6 +77,61 @@ def refresh_packages(manifest: Any, skill_ids: list[str], root: Path) -> dict[st
                 package[name] = sha256_file(file)
         item["overlay_sha256"] = package["SKILL.md"]
     return candidate
+
+
+def package_inventory(manifest_path: Path, skill_id: str, root: Path) -> dict[str, Any]:
+    """Report the declared and exact identities of one committed overlay."""
+    from _trial_protocol import relative_path
+    from archive_catalog_source import git_bytes
+    from package_skills import snapshot
+
+    manifest_name = relative_path(manifest_path.absolute().relative_to(root).as_posix())
+    revision = git_bytes(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+    manifest = json.loads(git_bytes(root, "show", f"{revision}:{manifest_name}"))
+    if not isinstance(manifest, dict) or manifest.get("manifest_version") != 1:
+        raise ValueError("unsupported overlay manifest version")
+    item = require_unique(manifest["skills"], "skill_id", skill_id, f"Overlay {skill_id!r}")
+    overlay = relative_path(item["overlay_path"])
+    original = relative_path(item["original_path"])
+    prefix = overlay + "/"
+    declared = item.get("package_file_sha256")
+    if (
+        not isinstance(declared, dict)
+        or "SKILL.md" not in declared
+        or any(
+            not canonical_package_path(name) or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
+            for name, digest in declared.items()
+        )
+    ):
+        raise ValueError(f"{skill_id}: complete recorded package file hashes required")
+    if not original.startswith(prefix) or original.removeprefix(prefix) not in declared:
+        raise ValueError(f"{skill_id}: original provenance must be a declared package file")
+
+    files = {}
+    for path, mode, blob, data in snapshot(root, revision, overlay):
+        name = path.removeprefix(prefix)
+        if name == path or name not in declared:
+            raise ValueError(f"{skill_id}: committed package inventory differs from the manifest")
+        files[name] = {
+            "recorded_normalized_sha256": declared[name],
+            "raw_sha256": hashlib.sha256(data).hexdigest(),
+            "git_mode": mode,
+            "git_blob": blob,
+        }
+    if files.keys() != declared.keys():
+        raise ValueError(f"{skill_id}: committed package inventory differs from the manifest")
+    return {
+        "collection_commit": revision,
+        "git_state": "committed",
+        "manifest_path": manifest_name,
+        "skill_id": skill_id,
+        "overlay_path": overlay,
+        "original_path": original,
+        "source_commit": item["source_commit"],
+        "source_url": item["source_url"],
+        "performance_status": item["performance_status"],
+        "files": files,
+    }
 
 
 def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[str]:
@@ -177,21 +236,29 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=ROOT / "data/improved_skills_manifest.json")
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--refresh-package",
         action="append",
         metavar="SKILL_ID",
         help="Refresh declared maintained file hashes for an exact catalog skill ID. Repeat to select more.",
+    )
+    mode.add_argument(
+        "--package-inventory",
+        metavar="SKILL_ID",
+        help="Report the committed inventory and provenance of an exact overlay skill ID as JSON.",
     )
     parser.add_argument("--json", action="store_true")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
-    import json
-
     args = build_parser().parse_args(argv)
     try:
+        if args.package_inventory is not None:
+            result = package_inventory(args.manifest, args.package_inventory, ROOT)
+            print(json.dumps({"errors": [], **result}, indent=2, sort_keys=True))
+            return 0
         manifest_path = args.manifest
         guard: AbstractContextManager[None] = nullcontext()
         if args.refresh_package is not None:
@@ -207,8 +274,11 @@ def main(argv: list[str] | None = None) -> int:
             errors = validate(candidate, read_json(ROOT / "data/skills_catalog.json"), ROOT)
             if args.refresh_package is not None and not errors and candidate != manifest:
                 write_json(manifest_path, candidate)
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         errors = [str(exc)]
+    if args.package_inventory is not None and not args.json:
+        print(f"Overlay package inventory failed. {errors[0]}")
+        return 1
     print(
         json.dumps({"errors": errors}, indent=2) if args.json else f"Improved overlay validation: {len(errors)} errors"
     )

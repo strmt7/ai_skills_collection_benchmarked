@@ -37,14 +37,19 @@ python3 tools/cocoindex_linux_search.py index --corpus .venv/semantic/task-a \
   --prefix tools/search_semantic_corpus.py --prefix docs/agent-tools.md
 python3 tools/cocoindex_linux_search.py search --corpus .venv/semantic/task-a \
   --query 'How are returned source spans verified?' --limit 5 \
-  --output .venv/research/task-a-search.json
+  --summary --output .venv/research/task-a-search.json
 ```
 
 Each command checks the provider offline, starts a private daemon, and closes
-its listener when the operation completes. The JSON result names the corpus and
-diagnostic directory. Search verifies hits against exact source bytes. Supply a
+its listener when the operation completes. The complete report names the corpus
+and diagnostic directory. Search verifies hits against exact source bytes. Supply a
 new receipt path when using `--output`. Changed source requires a new corpus to
 preserve the earlier binding.
+
+`--summary` prints the verified source locations and the native receipt path.
+Read the selected lines from the current checkout. The complete native receipt
+and the report written by `--output` retain the source spans and verification
+details. The default search output is the complete report.
 
 Setup and search keep their locks until the private phase finishes. The Linux
 supervisor stops and reaps its owned worker group before returning the command's

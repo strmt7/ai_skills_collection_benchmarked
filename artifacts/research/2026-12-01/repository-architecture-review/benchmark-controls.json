@@ -1,0 +1,99 @@
+{
+  "docker_operations": 0,
+  "frozen_matrix_scope": {
+    "scheduled_attempts": 36,
+    "selected_rows_with_common_execution_admitted": 0,
+    "selection_model_invocations": 0,
+    "tasks": 12,
+    "tasks_with_multiple_enabled_stages": {
+      "swe-skills-bench/batch1/vector-index-tuning": [
+        "L1:build_check",
+        "L2:unit_test"
+      ],
+      "swe-skills-bench/batch10/prometheus-configuration": [
+        "L1:build_check",
+        "L2:unit_test"
+      ],
+      "swe-skills-bench/batch4/nx-workspace-patterns": [
+        "L1:build_check",
+        "L2:unit_test"
+      ]
+    }
+  },
+  "model_invocations": 0,
+  "portable_transfer_control": {
+    "before_mode": "0o755",
+    "delta_writes": 0,
+    "initial_ambiguous_link_fixture_diagnostic": "Capture contains an undeclared entry: bin/same-directory-original",
+    "link_target_also_declared": true,
+    "manifest_digests_equal": true,
+    "rebuilt_bytes_sha256": "2900bba778551107d4e757bdf23e08315985ea7195d1f82b784f13d21bb16d10",
+    "rebuilt_mode": "0o644",
+    "regular_file_only_rejection": "Captured object has an unexpected file type: tool",
+    "seal_restore_status": "grader_tree_rebuilt",
+    "subject_mode": "0o644"
+  },
+  "source_commit": "c5266460590b8ede97603f8a62020160bd29b995",
+  "source_sha256": {
+    ".github/workflows/offline-validation.yml": "0445bda03db4f16afcb30b77faad328f028222facbf9e58d34720c45de7c9bac",
+    "artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json": "20b5e30a1b5105a72488349773fb29f46f7b63b8d750af2a7a4c58b70afb36fa",
+    "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+    "docs/benchmark-execution-plan.md": "2351fdb8645e42de1fbf7141daa3774c2f02fd8baf0b6c257b684e0db9fbfe25",
+    "tests/test_transfer_benchmark_submission.py": "af90c26467f2dfb856d4cd9e8842615dc1602fde883d78e8138526e2284d490b",
+    "tools/_native_trial_plan.py": "162f1d6299532b5c68d2d76ad984b5e8d6104e0407cf7836616c2eec591ac2b6",
+    "tools/_trial_collection_manifest.py": "92766b10b195a87884022c1cdb2b4d292e4464d31334abe8a4b969f3293f626b",
+    "tools/collect_agent_workspace.py": "fe18ba7a2512d7ad30d5e987cc59dcdd1db3c782a6da080d082ea7755abdebc8",
+    "tools/grade_swe_skills_submission.py": "3ba8c4f80684c75fd619d33ceb26126a16d185c3538d172ea875b4fcfc0ad3d5",
+    "tools/qualify_native_trial_boundary.py": "56a08f5e99cfd417ba6e70ac472c2cb2da1ccd940216cdc08015766d2ec68a20",
+    "tools/run_swe_skills_trial.py": "d9abc3ebc97a2537053dd097a9078f3d81cdcb4b778e3ee54d9350c7a399e1d7",
+    "tools/select_swe_skills_tasks.py": "9b5f5e97228af24c6b9643efb066b6d1d3d5cbfccded71f60e4ef31560550122",
+    "tools/summarize_agent_trials.py": "d4c46b6fe3c1ee1dd890e81a3928cc952f74afdbd01f1d38f9186b4810e306fe",
+    "tools/summarize_multi_task_trials.py": "2bdf816096aae9986087251a10ec83d351e077e73ca728b28c7c814d985b54ad",
+    "tools/transfer_benchmark_submission.py": "aa8abf2156e2274200360465dc8bf7b36e7218f7843c2682fe0d6d34414c6faa",
+    "tools/verify_swe_skills_bench_build_result.py": "34807820d4350706cffcf10e03ccf290f5420e634034d2ff1f6b88207754a563",
+    "tools/verify_swe_skills_bench_pytest_result.py": "5f6af07acc181f1c56cdd30feb3bc9fe4589b30991c204db4565eea574137545"
+  },
+  "bats_preflight": {
+    "task": "swe-skills-bench/batch4/bats-shell-testing",
+    "publisher_commit": "4d3450d9216a590a8726fcb3604b5143daca776b",
+    "project_tree": "6a36de030cfb0accc8da2045063222fb4af54603",
+    "file_mode_inventory": {
+      "040000": 83,
+      "100644": 334,
+      "100755": 32,
+      "120000": 10
+    },
+    "publisher_verifier_source": {
+      "bytes": 16968,
+      "git_blob_sha1": "c3cb0dfef4dab182bd4973111053b80cb3332b04",
+      "path": "tests/batch4/test_bats_shell_testing.py",
+      "sha256": "34433c47cca5ecd8e96af6a3c4163e2f8a3a5f154d216d4155b7763c60ab7d74",
+      "url": "https://github.com/ControllableModel/SWE-Skills-Bench/blob/4d3450d9216a590a8726fcb3604b5143daca776b/tests/batch4/test_bats_shell_testing.py"
+    },
+    "verifier_control_outcomes": [
+      {
+        "exact_regex_control_triggered": true,
+        "function": "test_helper_is_self_contained",
+        "lines": [
+          148,
+          152,
+          153,
+          154
+        ],
+        "result": "The exact regex includes the required function header. Its uniq substring is forbidden."
+      },
+      {
+        "function": "_run_unique",
+        "lines": [
+          67,
+          69,
+          71,
+          73
+        ],
+        "native_bash_control_stdout": "isolated_status=0 parent_after_isolated_call=original\nparent_after_direct_call=changed\n",
+        "result": "Subshell changes to the caller array cannot reach the parent-side assertion."
+      }
+    ],
+    "model_invocations": 0
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "root_instructions": {
+    "base_commit": "715cb35fca98ca568b6425e22f9238e2c7423dd4",
+    "original_sha256": "67c2f6f8828ebfa7796e6a82cffce3ea501cdb0c9b763a210733cddfbe2afe90",
+    "candidate_sha256": "3aca5b2427016a448473784e66abda72625ba3c8e37db22f0030253dcbb4a098",
+    "original_bytes": 7527,
+    "candidate_bytes": 6993,
+    "original_whitespace_words": 920,
+    "candidate_whitespace_words": 838,
+    "routing_check_entrypoints": 673
+  },
+  "installation_guide": {
+    "guide_before": {
+      "bytes": 25644,
+      "lines": 344,
+      "sha256": "d7a1b99b94819e654d592fc3d1c01af16da171a1d2ea5c19c434efd403ca101c",
+      "tokens": 6523
+    },
+    "guide_after": {
+      "bytes": 6988,
+      "lines": 146,
+      "sha256": "ca3180f9e0bf8508739e1e3aae40c1b756e1665fd1e574543e4b97e046311058",
+      "tokens": 1621
+    },
+    "tokenizer": {
+      "add_special_tokens": false,
+      "format": "CocoIndex pinned BERT/WordPiece tokenizer",
+      "model_revision": "d8c86521100d3556476a063fc2342036d45c106f",
+      "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+      "tokenizers_package": "0.23.3"
+    },
+    "existing_heading_anchors": [
+      "install-and-use-a-skill",
+      "get-a-local-copy",
+      "choose-a-skill",
+      "load-it-in-your-agent",
+      "export-a-portable-installation",
+      "set-up-the-required-providers",
+      "requirements-and-troubleshooting"
+    ],
+    "validated_local_link_targets": {
+      "docs/agent-tools.md": {
+        "distinct": 12,
+        "occurrences": 13
+      },
+      "docs/installation.md": {
+        "distinct": 11,
+        "occurrences": 17
+      },
+      "docs/skill-limitations.md": {
+        "distinct": 101,
+        "occurrences": 104
+      }
+    },
+    "detail_body_preserved": {
+      "bytes": 18790,
+      "lines": 200,
+      "sha256": "fc979aa2124a9ffd93a7fb91a9d1b01cc0ede18df3ed06b840f180e0b69ddd49",
+      "tokens": 4929
+    }
+  },
+  "native_semantic_search": {
+    "verified_hits": 5,
+    "summary_stdout_bytes": 855,
+    "complete_report_bytes": 7028,
+    "summary_sha256": "aec0c8ccd801a584861ec2d001eb3d50d51b20eb18cdc52173dd76adcb24448f",
+    "complete_report_sha256": "33b65b39ac1b70d06b6b7636fb2f9b9f35a781e0e5cc2b2b9c3789d6431f5b60",
+    "native_receipt_sha256": "4ba3af2ec7e1b7f01f05d9441ca2fd70c6ebe3f2778c9cf0c97ab5269483ea29",
+    "source_manifest_sha256": "06d225eaf6f066e2b76cf014c27bae9ae86942a2ee65eed7c0b20e4f58618c0a"
+  },
+  "research_queue": {
+    "eligible": 644,
+    "same_first_three_rows": true,
+    "twenty_five_rows_stdout_bytes": 17933,
+    "three_rows_stdout_bytes": 2217
+  },
+  "generated_wrapper_experiment": {
+    "revision": "715cb35fca98ca568b6425e22f9238e2c7423dd4",
+    "metrics": {
+      "body_tokens": {
+        "files": 673,
+        "max": 574,
+        "median": 489,
+        "min": 455,
+        "p95_nearest_rank": 530,
+        "total": 331574
+      },
+      "candidate_body_tokens": {
+        "files": 673,
+        "max": 457,
+        "median": 398,
+        "min": 368,
+        "p95_nearest_rank": 430,
+        "total": 269171
+      },
+      "candidate_bytes": {
+        "files": 673,
+        "max": 2817,
+        "median": 2006,
+        "min": 1648,
+        "p95_nearest_rank": 2196,
+        "total": 1345876
+      },
+      "candidate_tokens": {
+        "files": 673,
+        "max": 1432,
+        "median": 588,
+        "min": 492,
+        "p95_nearest_rank": 671,
+        "total": 399381
+      },
+      "detached_candidate_tokens": {
+        "files": 673,
+        "max": 1374,
+        "median": 521,
+        "min": 434,
+        "p95_nearest_rank": 603,
+        "total": 354749
+      },
+      "detached_saved_tokens": {
+        "files": 673,
+        "max": 93,
+        "median": 68,
+        "min": 63,
+        "p95_nearest_rank": 75,
+        "total": 46144
+      },
+      "detached_tokens": {
+        "files": 673,
+        "max": 1441,
+        "median": 589,
+        "min": 499,
+        "p95_nearest_rank": 676,
+        "total": 400893
+      },
+      "frontmatter_tokens": {
+        "files": 673,
+        "max": 1050,
+        "median": 190,
+        "min": 119,
+        "p95_nearest_rank": 253,
+        "total": 130210
+      },
+      "full_bytes": {
+        "files": 673,
+        "max": 3094,
+        "median": 2300,
+        "min": 1920,
+        "p95_nearest_rank": 2509,
+        "total": 1543948
+      },
+      "full_tokens": {
+        "files": 673,
+        "max": 1519,
+        "median": 680,
+        "min": 577,
+        "p95_nearest_rank": 776,
+        "total": 461784
+      },
+      "removed_source_pointer_bytes": {
+        "files": 673,
+        "max": 174,
+        "median": 115,
+        "min": 90,
+        "p95_nearest_rank": 144,
+        "total": 78951
+      },
+      "routing_tokens": {
+        "files": 673,
+        "max": 951,
+        "median": 75,
+        "min": 17,
+        "p95_nearest_rank": 130,
+        "total": 52519
+      },
+      "saved_bytes": {
+        "files": 673,
+        "max": 351,
+        "median": 292,
+        "min": 267,
+        "p95_nearest_rank": 321,
+        "total": 198072
+      },
+      "saved_tokens": {
+        "files": 673,
+        "max": 117,
+        "median": 92,
+        "min": 84,
+        "p95_nearest_rank": 103,
+        "total": 62403
+      },
+      "verification_tokens": {
+        "files": 673,
+        "max": 307,
+        "median": 247,
+        "min": 220,
+        "p95_nearest_rank": 279,
+        "total": 167902
+      }
+    },
+    "category_catalog_pages": {
+      "files": 15,
+      "max": 139411,
+      "median": 21157,
+      "min": 1427,
+      "p95_nearest_rank": 139411,
+      "total": 498321
+    },
+    "tokenizer": {
+      "implementation": "tokenizers 0.23.3",
+      "model": "Snowflake/snowflake-arctic-embed-xs",
+      "model_inference": false,
+      "model_revision": "d8c86521100d3556476a063fc2342036d45c106f",
+      "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+      "special_tokens": false,
+      "truncation": false
+    }
+  }
+}

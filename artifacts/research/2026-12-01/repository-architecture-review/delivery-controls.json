@@ -1,0 +1,253 @@
+{
+  "verification_loop": {
+    "collection_commit": "c5266460590b8ede97603f8a62020160bd29b995",
+    "tool_sources_sha256": {
+      "tools/package_skills.py": "60d92b627fb94fe0e8c967fe124ed1a576273f25dd3b228184028544a65f2fcc",
+      "tools/build_catalog.py": "9602b99d1ed9eaa84efb15b2a0b07cfe547cf8f3118fdc0cb7cbffcf5bf80c83",
+      "tools/_source_admission.py": "58535f976ade900a9401c5d38676e78b8f997a43004ed6869ad1475ce289ac9c",
+      "tools/_trial_protocol.py": "086fa266058574b09c0ca72f970f9c64341a5e697f737cdd0955fb9883b351de",
+      "tools/_trial_transcript.py": "5d27850c37e4bcc99c5d1bbc7d47cb81ac74b7dd94dd2af17dffc36f953d38ec",
+      "tools/archive_catalog_source.py": "20daaf85f00e7bfd68cd597a8e7be6529670e9aa2c5da6a3d0de63560d138e7d",
+      "docs/installation.md": "d7a1b99b94819e654d592fc3d1c01af16da171a1d2ea5c19c434efd403ca101c",
+      ".github/workflows/release.yml": "420166975d956275f203cbf2cd072dab556ad1a6a62948fde48cb7057588df0e"
+    },
+    "python": "3.12.14",
+    "export_report": {
+      "collection_commit": "c5266460590b8ede97603f8a62020160bd29b995",
+      "skills": 1,
+      "files": 75,
+      "sha256": "264b164818a67f1e50b9ab1f9b7d205514f5f8f849bae6c00f48634e9e352eb1",
+      "linux_cocoindex": true
+    },
+    "archive_bytes": 972241,
+    "archive_manifest_sha256": "3d9be33f49fa47a754b678489b915e4be5de945dce0534977ecee36bec6a241c",
+    "selected_original": {
+      "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "entrypoint": ".agents/skills/verification-loop-everything-claude-code/SKILL.md",
+      "id": "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+      "immutable_source_url": "https://github.com/affaan-m/ECC/blob/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/verification-loop/SKILL.md",
+      "selected_ref": "v2.2.3",
+      "skill_dir_sha256": "e1a976b821073666179024fc6b0b12542dedb76307d276c25632cc6ebb10417b",
+      "skill_file_sha256": "6d4a399d856207297168cc03f3f8c90d4085ff14566bb928af3c97d9a31f2650",
+      "source_entrypoint": "sources/verification-loop-everything-claude-code/SKILL.md",
+      "source_notice": "docs/source-notices/326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2/ecc-MIT.txt",
+      "source_path": ".agents/skills/verification-loop/SKILL.md",
+      "source_repo": "affaan-m/everything-claude-code"
+    },
+    "resource_inventory": {
+      "sources/verification-loop-everything-claude-code/SKILL.md": {
+        "bytes": 2572,
+        "git_blob": "b936bc9646e3b286dbe89ab2b2a7fb47bf3ad28e",
+        "mode": "100644",
+        "sha256": "6d4a399d856207297168cc03f3f8c90d4085ff14566bb928af3c97d9a31f2650"
+      },
+      "sources/verification-loop-everything-claude-code/agents/openai.yaml": {
+        "bytes": 280,
+        "git_blob": "e1d72dd92af84674310965281929bee79816faed",
+        "mode": "100644",
+        "sha256": "6ec7745a73b6370a72dd96cdab7bdc71f3a383416d87ddfa943e91226d7c0559"
+      }
+    },
+    "license_inventory": {
+      "docs/source-notices/326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2/ecc-MIT.txt": {
+        "bytes": 1071,
+        "git_blob": "b832b6f642312312367c07688dc7426db40a82ed",
+        "mode": "100644",
+        "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+      },
+      "toolchains/bootstrap/FRAMEWORK-REFERENCES-LICENSE.txt": {
+        "bytes": 1076,
+        "git_blob": "b73b4a1293c328fdb684ee285e2039f72f4f1c4c",
+        "mode": "100644",
+        "sha256": "d4610d405ef708b4af60529fcbe8e61ece6f8a3b9ed1988b6cd0274abd406f97"
+      },
+      "toolchains/cocoindex-code/CATALOG_BUILD_NOTICE.txt": {
+        "bytes": 587,
+        "git_blob": "f20bd4f19295186e1bb0dd039929c95fefbec112",
+        "mode": "100644",
+        "sha256": "b42d14d16771724123ad2009f9044d4764f77513b266dbd4b22041e1558673be"
+      },
+      "toolchains/cocoindex-code/LICENSE": {
+        "bytes": 11343,
+        "git_blob": "748584242d202bb7aa5f3ca53d6a4baef81dc4c1",
+        "mode": "100644",
+        "sha256": "5e8c0ba20456f84943cba547175e212962117b43ad1b20c877aa983429eb256c"
+      },
+      "toolchains/crawl4ai/CATALOG_BUILD_NOTICE.txt": {
+        "bytes": 1714,
+        "git_blob": "9f63be2a65598d83ac026bb3339541edbd34b87e",
+        "mode": "100644",
+        "sha256": "4142b3a935875279c35a89d45c333833e7e0ecc7663beed894c220a40f428b4a"
+      },
+      "toolchains/crawl4ai/vendor/LICENSE": {
+        "bytes": 9998,
+        "git_blob": "ade44a7824869fe57a3dfa98ad4b7ffb764c3cb0",
+        "mode": "100644",
+        "sha256": "193fe32704bee15cd74f5153e569cdf830e26445e19798a55daee32da40758aa"
+      }
+    },
+    "verified_git_blob_count": 69,
+    "reproducible_archive": true,
+    "owner_license_scope": {
+      "declared_sample_overlay_license": "MIT",
+      "preserved_upstream_notice": {
+        "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+        "path": "artifacts/source-notices/ecc-MIT.txt",
+        "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "source_path": "LICENSE"
+      },
+      "root_license_or_notice_paths": [],
+      "project_license_metadata": {},
+      "scope": "Per-source notices and the sampled overlay license are recorded. Repository-wide rights for maintained code and distribution remain for the owner to define."
+    }
+  },
+  "verified_after_archive_and_installation_relocation": true,
+  "pypa_distribution_inventory": {
+    "revision_for_build_configuration_and_tests": "1a4446010f07152647400acbdbdb1fd7b84131f5",
+    "visible_checkout_directories": [
+      ".agents",
+      ".github",
+      "artifacts",
+      "benchmarks",
+      "data",
+      "docs",
+      "evaluators",
+      "included",
+      "tests",
+      "toolchains",
+      "tools"
+    ],
+    "wheel_files": [
+      "ai_skills_collection_benchmarked-0.2.0.dist-info/METADATA",
+      "ai_skills_collection_benchmarked-0.2.0.dist-info/WHEEL",
+      "ai_skills_collection_benchmarked-0.2.0.dist-info/top_level.txt",
+      "ai_skills_collection_benchmarked-0.2.0.dist-info/RECORD"
+    ],
+    "sdist_member_count": 221,
+    "sdist_operational_path_counts": {
+      "tests": 212,
+      "tools": 0,
+      "docs": 0,
+      "included": 0,
+      "data": 0,
+      "toolchains": 0
+    }
+  },
+  "maintained_overlay_inventory": {
+    "collection_commit": "4c38b3d8d8d791bba7735f457d22d895e95b73f1",
+    "registered_packages": 30,
+    "package_files": 170,
+    "historical_provenance": 6,
+    "normalized_differs_from_raw": 20,
+    "git_modes": {
+      "100644": 170
+    }
+  },
+  "maintained_mcp_builder": {
+    "collection_commit": "4c38b3d8d8d791bba7735f457d22d895e95b73f1",
+    "errors": [],
+    "files": {
+      "LICENSE": {
+        "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "git_mode": "100644",
+        "raw_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "recorded_normalized_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "NOTICE.md": {
+        "git_blob": "673a0d668a25cd05c7adc19c897365e17a41a161",
+        "git_mode": "100644",
+        "raw_sha256": "6f4e6d1aae9b132c491bc7a7e522ce67204510a99e02f9837d3775011c93c895",
+        "recorded_normalized_sha256": "6f4e6d1aae9b132c491bc7a7e522ce67204510a99e02f9837d3775011c93c895"
+      },
+      "SKILL.md": {
+        "git_blob": "9bacfad68045eb441dbb15a2f4ae0e1e5f513d3c",
+        "git_mode": "100644",
+        "raw_sha256": "8c1a2afa115b71d8b468d05cdfc5c0da1d5b1232e0eb9368e08062281be13176",
+        "recorded_normalized_sha256": "8c1a2afa115b71d8b468d05cdfc5c0da1d5b1232e0eb9368e08062281be13176"
+      },
+      "provenance/original-SKILL.md": {
+        "git_blob": "db8151c61d0d869bb93f46a11070cd4b7caa7bf9",
+        "git_mode": "100644",
+        "raw_sha256": "57231330040e18e033dad8b2fdc0340a6185034c32b42b7d3448f444a6af6cf2",
+        "recorded_normalized_sha256": "0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295"
+      },
+      "references/python-contracts.md": {
+        "git_blob": "3d6967db59708412b5cb64fb43b044893ed91aca",
+        "git_mode": "100644",
+        "raw_sha256": "7483ffb98125522aafa2f5544179cb4d7cbccf2ba262e37fcef7e64d4c4957e2",
+        "recorded_normalized_sha256": "7483ffb98125522aafa2f5544179cb4d7cbccf2ba262e37fcef7e64d4c4957e2"
+      },
+      "scripts/qualify_sdk.py": {
+        "git_blob": "715b25b1c383588899d599689c48ccc4cfbc012c",
+        "git_mode": "100644",
+        "raw_sha256": "c381fa57afa274d0bb2e0b23bca9f4d2e6043363a84e19b8136d9a452305b0cc",
+        "recorded_normalized_sha256": "c381fa57afa274d0bb2e0b23bca9f4d2e6043363a84e19b8136d9a452305b0cc"
+      }
+    },
+    "git_state": "committed",
+    "manifest_path": "data/improved_skills_manifest.json",
+    "original_path": "included/improved/skills/mcp-builder-current/provenance/original-SKILL.md",
+    "overlay_path": "included/improved/skills/mcp-builder-current",
+    "performance_status": "unbenchmarked",
+    "skill_id": "anthropics-skills-skills-mcp-builder-skill-md",
+    "source_commit": "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c",
+    "source_url": "https://github.com/anthropics/skills/blob/2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c/skills/mcp-builder/SKILL.md"
+  },
+  "archived_wrapper_reproduction": {
+    "archive_and_compact_fixture": {
+      "compact_virtual_input": {
+        "changed_archive_members": [
+          ".agents/skills/documentation-lookup-third-party-ecc-v1-10-0-docume-4378a675a868/SKILL.md",
+          "package-manifest.json"
+        ],
+        "checkout_git_blob": "633fdb608ac9f482f208adcb331ece144861d3c0",
+        "checkout_path": "included/agent-ready/by-category/omero-django-docker-lab-infrastructure/selected-omero-reference/documentation-lookup-third-party-ecc-v1-10-0-docume-4378a675a868/SKILL.md",
+        "compact_checkout_sha256": "b04b9a6383236a9bb74ce83b8724c44e0690a0aea4e00e045cc9525f8c784de2",
+        "compact_detached_bytes": 1999,
+        "compact_detached_sha256": "9e662ca1bfa663f0d5e661b8837819e73c393bb099a2df9d656abd37307ca911",
+        "detached_path": ".agents/skills/documentation-lookup-third-party-ecc-v1-10-0-docume-4378a675a868/SKILL.md",
+        "original_checkout_sha256": "b489e3583bf2f5930fac0ea5d364f7b508567ebf527cc0e76aa28b27e4107277",
+        "original_detached_bytes": 2266,
+        "original_detached_sha256": "6adec16eeda525545f71a5670ed91ef502c47ebf12b1f829aea1f1b0994bc30e",
+        "scope": "A virtual future wrapper input using the existing fixture revision for all other members.",
+        "skill_id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-documentation-lookup-skill-md"
+      },
+      "current_renderer_zip_sha256": "cd56d59acf06252bfb1b406f710674416eb9309077f03abdcf566fd40d169236",
+      "package_verifier": {
+        "compact": {
+          "collection_commit": "d78266dfa6da922322ce6a93b1737facec18e96d",
+          "files": 80,
+          "linux_cocoindex": true,
+          "sha256": "6477ed1d0f3599eff77fb7b41842c0acb5984dff342d4bd521582d0306f08c7f",
+          "skills": 3
+        },
+        "original": {
+          "collection_commit": "d78266dfa6da922322ce6a93b1737facec18e96d",
+          "files": 80,
+          "linux_cocoindex": true,
+          "sha256": "cd56d59acf06252bfb1b406f710674416eb9309077f03abdcf566fd40d169236",
+          "skills": 3
+        }
+      },
+      "projected_original_zip_sha256": "cd56d59acf06252bfb1b406f710674416eb9309077f03abdcf566fd40d169236",
+      "python": "3.12.14",
+      "reference_archive_members_including_manifest": 81,
+      "reference_archive_revision": "d78266dfa6da922322ce6a93b1737facec18e96d",
+      "reference_archive_skill_count": 3,
+      "reference_zip_bytes": 979545,
+      "reference_zip_sha256": "cd56d59acf06252bfb1b406f710674416eb9309077f03abdcf566fd40d169236",
+      "zlib": "1.3.2"
+    },
+    "two_revision_route_controls": {
+      "candidate_sha256": "60901e083194bac45ba3586161098d1e4e3abfaee2dcae304ce720a322980393",
+      "commits": {
+        "4c38b3d8d8d791bba7735f457d22d895e95b73f1": {
+          "generated_wrappers_rebased_byte_identically": 673
+        },
+        "d78266dfa6da922322ce6a93b1737facec18e96d": {
+          "generated_wrappers_rebased_byte_identically": 673
+        }
+      }
+    }
+  }
+}

@@ -56,22 +56,26 @@ jobs:
 
       - name: Extract changelog section for this tag
         id: changelog
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          TAG="${GITHUB_REF_NAME:-${{ github.event.inputs.tag }}}"
-          VERSION="${TAG#v}"
-          # Capture the lines between "## [VERSION]" and the next "## [" heading.
-          python - <<PY > release-notes.md
-          import re, pathlib, sys
+          python - <<'PY' > release-notes.md
+          import os
+          import pathlib
+          import re
+          import sys
+
+          version = os.environ["RELEASE_TAG"].removeprefix("v")
           text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
-          m = re.search(
-              r"^##\s*\[${VERSION}\][^\n]*\n(?P<body>.*?)(?=^##\s*\[)",
+          match = re.search(
+              rf"^##\s*\[{re.escape(version)}\][^\n]*(?:\n|\Z)(?P<body>.*?)(?=^##\s*\[|\Z)",
               text,
               flags=re.M | re.S,
           )
-          if not m:
-              sys.exit(f"no CHANGELOG section found for version ${VERSION}")
-          print(m.group("body").strip() + "\n")
+          if not match:
+              sys.exit(f"no CHANGELOG section found for version {version}")
+          print(match.group("body").strip() + "\n")
           PY
 
       - name: Create GitHub Release

@@ -1,0 +1,99 @@
+# Repository architecture and release work
+
+This review started from development revision `c5266460`. Its Git tree contains
+23,186 tracked files, 181 Python tool modules and 46 workflow definitions. It has
+117 Python entry modules, including private process workers. The inventory and
+static import edges identify callers for the redesign. [Source inventory](../artifacts/research/2026-12-01/repository-architecture-review/repository-structure.json)
+
+## The product boundary
+
+The verified delivery paths are a source checkout and a detached ZIP for
+selected locked skills. The ZIP carries the generated discovery entrypoints,
+the pinned source package and the notices for its payload. The Verification
+Loop ZIP reproduced byte for byte and verified after relocation to a path with
+spaces and Unicode. The maintained overlay is consumed from the checkout.
+[Installation](installation.md) · [Delivery controls](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json)
+
+The wheel built from the current metadata contains four distribution-metadata
+entries. The source distribution omitted the catalog and operational tools in
+the tested build. Define the intended distribution contents and repository-level
+license before selecting release attachments. The upstream notices remain
+bound to the shipped files in the sampled ZIP.
+[Project metadata](../pyproject.toml) · [Delivery controls](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json)
+
+## Contracts to carry forward
+
+| Surface | Current owners and consumers | Design direction |
+| --- | --- | --- |
+| Original source and discovery | The source lock drives catalog generation and mirror admission. The catalog drives skill discovery and detached export. | Keep one locked source identity. Bind exports to complete admitted file inventories and retain the existing baseline ZIP contract. |
+| Maintained overlays | The overlay manifest binds entries to their provenance and normalized package digests. The ledger records research, revisions and evaluations independently. | Inventory committed raw bytes and Git modes before adding an opt-in maintained ZIP. Preserve normalized v1 digests and historical source references. |
+| Native tools and dependency graphs | The development lock serves the test matrix. The audit, report and bootstrap graphs serve their own consumers. | Compare shared active pins in the existing tests. Retain the versions that actually ran in each canary, together with the exact source revision and check outcomes. |
+| Benchmark execution | The frozen selection binds task identity. Transfer, native execution and independent scoring bind subsequent results. | Admit each task against its filesystem capabilities and ordered publisher evaluators. Keep all scheduled slots visible. A complete publisher score requires every declared stage. |
+| Hosted evidence and release | Workflow declarations define triggers and job contracts. Hosted jobs and artifact digests supply the observations used by the work order. | Bind every promoted result to its run attempt, exact head and retained artifact. Keep a live release authorization distinct from source-only preparation. |
+
+The overlay inventory found 20 differences between raw and normalized digests
+across 170 declared files. Both identities matter when an exporter, an installed
+client and a reviewer need to agree on the payload. Ownership belongs at the
+package boundary, where membership, license, provenance revision and raw bytes
+are checked together. The existing normalized hashes keep their v1 meaning.
+[Overlay method](skill-improvement-method.md) · [Delivery controls](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json)
+
+## The next benchmark boundary
+
+The frozen cohort has 12 tasks and 36 scheduled slots. A native transfer
+control restored an unchanged executable as `0644` after seeing a matching
+byte inventory. The original Bats tree requires 32 executable files and 10
+symlinks, and its frozen verifier has an independent positive-control blocker.
+Prometheus, vector-index tuning and Nx also require both the original build
+stage and the original unit-test stage. The current native grader verifies the
+unit-test score. [Publisher cohort](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json) · [Benchmark controls](../artifacts/research/2026-12-01/repository-architecture-review/benchmark-controls.json)
+
+Use the frozen selection as the input to an admission view. For each task,
+record the runtime, required filesystem capabilities, expected evaluator order
+and independent positive and negative controls. Record blocked and missing
+slots explicitly. Extend the transfer and grading schemas only after a real
+CPU control can preserve filesystem topology or reproduce an entire ordered
+score. Historical readers need a compatible migration path.
+[Native controller](native-benchmark-controller.md) · [Execution plan](benchmark-execution-plan.md)
+
+## Context loaded by agents
+
+The installation guide keeps the steps and linked anchors in the first read.
+Detailed compatibility guidance is available from the same anchor. The full
+installation guide read fell from 6,523 to 1,621 tokens under the pinned
+WordPiece tokenizer. The detailed reference retains the moved text and links.
+[Installation](installation.md) · [Skill compatibility reference](skill-limitations.md)
+
+Use bounded search output to select source lines. The full verification receipt
+remains available at the native path. Start a research queue with three rows
+and page when the task needs broader coverage.
+[Linux search](../toolchains/cocoindex-code/linux.md) · [Skill improvement method](skill-improvement-method.md)
+
+All 673 generated checkout wrappers use one renderer. An in-memory reduction
+preserved their frontmatter, links and verification blocks and saved 62,403
+WordPiece tokens when reading the whole wrapper set. Detached exports now reuse
+the wrapper text committed with the selected source revision and adapt its links
+to the ZIP layout. A retained historical ZIP reproduced byte for byte. Category
+pages ranged up to 139,411 tokens under the same tokenizer.
+Use targeted catalog lookup to select the individual skill page when possible.
+[Detached package implementation](../tools/package_skills.py)
+
+## Implementation order
+
+1. Establish exact delivery identities for existing maintained overlays. Use
+   one benign maintained ZIP as the first opt-in integration once its license,
+   discovery metadata and relocated install can be verified.
+2. Make task admission explicit before expanding native execution. Reuse the
+   independent build and pytest replayers and require the complete publisher
+   stage receipts for each score.
+3. Keep regular push validation and floating dependency canaries independent.
+   Retain the exact dependency graph and coverage artifacts with the revision
+   evaluated by each job.
+4. Reconcile delivery, research, benchmark and hosted evidence against the
+   existing release criteria. Consolidate modules only where observed callers
+   and compatibility tests justify the move.
+
+The [development plan](improvement-plan.md#p10--final-complete-refactor-and-end-user-documentation)
+and [work order](../data/development_plan.json) retain the acceptance gates,
+scope holds and owner release decision. This review records the CPU work that
+can advance those gates.

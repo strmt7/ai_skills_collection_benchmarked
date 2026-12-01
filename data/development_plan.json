@@ -351,6 +351,11 @@
           "path": "artifacts/research/2026-12-01/native-oci-archive-recovery/review.json",
           "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf",
           "scope": "Seven frozen publisher references, one exact cached image and the preserved 14-layer Go archive."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
+          "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
+          "scope": "Publisher Bats positive-control blocker and native filesystem and evaluator composition evidence."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -481,6 +486,11 @@
           "path": "artifacts/research/2026-12-01/makefile-source-hold/review.json",
           "sha256": "8e6271b8e1cf835e61b05c29764d8bb835c85bea3bc7ed2d43ab17a3048c57af",
           "scope": "Makefile source verification and native C VPATH, header-search and incremental rebuild controls with the scoped security resource hold retained."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
+          "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
+          "scope": "Exact committed raw and recorded normalized digests, Git modes and provenance for the maintained overlay inventory."
         }
       ]
     },
@@ -794,6 +804,11 @@
           "path": "artifacts/research/2026-12-01/dependency-lock-alignment/review.json",
           "sha256": "4aaf62e3dc72d10b8f2a043b80cdc22fa3a130b048582e2146bc1f7cd6dc3f5b",
           "scope": "Co-install pin checks, two qualified dependency updates, and separate Offline validation cancellation groups by trigger."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
+          "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
+          "scope": "Stable audit-lock bytes with Windows-style Git checkout settings and bounded native Linux search with the full receipt retained."
         }
       ]
     },
@@ -897,6 +912,11 @@
           "path": "artifacts/research/2026-12-01/dependency-lock-alignment/setup-uv-hosted.json",
           "sha256": "c29c0247a282d79e2b4e59e402aa68c5b65c0bd11dd4b4d39ac79a67dd578ef4",
           "scope": "Setup-uv checkpoint with 32 terminal workflows, five validated coverage reports and both verified native CocoIndex artifacts."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/repository-architecture-review/hosted-oci.json",
+          "sha256": "75bdd30957297191851deb3801494197a27bfe4c5cda3fb194a9829c95ec0d7e",
+          "scope": "Exact terminal OCI checkpoint workflow, held gate and coverage summary."
         }
       ]
     },
@@ -932,7 +952,13 @@
         "Final README and user docs explain real supported use and measured limits; developer operations remain separately linked",
         "All affected consumer/install/generator/native/full local and hosted checks accept the final layout"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
+          "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
+          "scope": "Source-backed redesign order and measured context changes for delivery, tool routing, native trial admission and hosted evidence."
+        }
+      ]
     },
     {
       "id": "P11",
@@ -974,7 +1000,13 @@
         "All generated claims/tables/graphs recompute from validated artifacts and task-owned cleanup is verified",
         "The owner receives a candid readiness assessment; no release/tag/package publication occurs without separate explicit instruction"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
+          "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
+          "scope": "Offline source and wheel inventory, relocated locked-skill ZIP delivery and exact disabled-workflow changelog controls."
+        }
+      ]
     }
   ],
   "execution_rules": [

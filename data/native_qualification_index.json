@@ -428,7 +428,6 @@
         "sha256": "81ba64292405404fc8b7b40d62fa1cd4efa4e559d430fa07313a82d95b32d591"
       },
       "sources": [
-        ".gitattributes",
         "tests/test_native_qualification_index.py"
       ]
     },
@@ -682,23 +681,8 @@
       },
       "sources": [
         "tests/test_semantic_search.py",
-        "tests/test_setup_cocoindex_linux.py",
-        "toolchains/cocoindex-code/linux.md",
         "tools/_linux_provider_process.py",
-        "tools/cocoindex_linux_search.py",
         "tools/search_semantic_corpus.py"
-      ]
-    },
-    {
-      "id": "linux-detached-skill-package",
-      "review": {
-        "path": "artifacts/research/2026-12-01/portable-skill-package-extraction/review.json",
-        "sha256": "3af9d0524b2744dc7ef0dae0555ce5c1d3303b4f846081dcd6f10a5620d4469d"
-      },
-      "sources": [
-        "docs/installation.md",
-        "tests/test_package_skills.py",
-        "tools/package_skills.py"
       ]
     },
     {
@@ -739,7 +723,6 @@
         "sha256": "2dec90fe25be6afcbd825d17c63031cee3faa3cfc4ce04838f32162150571c7f"
       },
       "sources": [
-        "docs/agent-tools.md",
         "tests/test_evidence_git_transport.py"
       ]
     },
@@ -753,16 +736,6 @@
         "tools/_trial_context.py",
         "tools/qualify_trial_profile_cleanup.py",
         "tests/test_trial_context.py"
-      ]
-    },
-    {
-      "id": "disabled-release-action-pin",
-      "review": {
-        "path": "artifacts/research/2026-12-01/disabled-release-action-pin/review.json",
-        "sha256": "400f04d673c15b9f4745c24fc433ca6c21f61a4cde64a88f45e251ea66efa43a"
-      },
-      "sources": [
-        ".github/workflows/release.yml"
       ]
     },
     {
@@ -851,18 +824,6 @@
       ]
     },
     {
-      "id": "overlay-manifest-refresh",
-      "review": {
-        "path": "artifacts/research/2026-12-01/overlay-manifest-refresh/review.json",
-        "sha256": "6973b60879988ec1be810077224af626dd6d9bf4b77b29fff70cd002153b658b"
-      },
-      "sources": [
-        "docs/skill-improvement-method.md",
-        "tests/test_improved_skills.py",
-        "tools/validate_improved_skills.py"
-      ]
-    },
-    {
       "id": "dependency-lock-alignment",
       "review": {
         "path": "artifacts/research/2026-12-01/dependency-lock-alignment/review.json",
@@ -872,8 +833,32 @@
         ".github/workflows/offline-validation.yml",
         "docs/development.md",
         "requirements-dev-lock.txt",
-        "requirements-lock.txt",
-        "tests/test_dependency_lock.py"
+        "requirements-lock.txt"
+      ]
+    },
+    {
+      "id": "repository-architecture-review",
+      "review": {
+        "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
+        "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126"
+      },
+      "sources": [
+        ".gitattributes",
+        ".github/workflows/release.yml",
+        "AGENTS.md",
+        "docs/agent-tools.md",
+        "docs/installation.md",
+        "docs/repository-architecture-review.md",
+        "docs/skill-improvement-method.md",
+        "docs/skill-limitations.md",
+        "tests/test_improved_skills.py",
+        "tests/test_package_skills.py",
+        "tests/test_dependency_lock.py",
+        "tests/test_setup_cocoindex_linux.py",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/cocoindex_linux_search.py",
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     }
   ],
@@ -967,12 +952,13 @@
       },
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
+        "AGENTS.md",
         "CONTRIBUTING.md",
         "docs/improvement-plan.md",
+        "docs/skill-improvement-method.md",
         "tests/test_native_qualification_index.py",
         "tests/test_windows_trial_process.py",
-        "tools/validate_native_qualification_index.py",
-        "docs/skill-improvement-method.md"
+        "tools/validate_native_qualification_index.py"
       ]
     },
     {
@@ -1088,6 +1074,7 @@
         "sha256": "dc1ffacd7ab9b40ad1be7f57d49284fc7f5db2d2dfa017bada2ca531b215a511"
       },
       "superseded_sources": [
+        "AGENTS.md",
         "dev.ps1",
         "tests/test_frontend_ownership.py",
         "toolchains/bootstrap/README.md"
@@ -1118,6 +1105,7 @@
         "sha256": "6323b9865876784ec62b9a691dcf9c53935bda93a3b4675279c51992be55d06a"
       },
       "superseded_sources": [
+        "AGENTS.md",
         "tests/test_frontend_ownership.py",
         "toolchains/bootstrap/README.md"
       ]
@@ -1159,6 +1147,7 @@
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
         ".github/workflows/release.yml",
+        "AGENTS.md",
         "docs/coverage.md",
         "docs/development.md",
         "docs/improvement-plan.md",
@@ -1192,6 +1181,7 @@
         ".github/workflows/mcp-python-sdk.yml",
         ".github/workflows/offline-validation.yml",
         ".github/workflows/pnpm-cache-install.yml",
+        "AGENTS.md",
         "docs/development.md",
         "docs/improvement-plan.md",
         "requirements-dev-lock.txt",
@@ -1655,7 +1645,8 @@
       },
       "superseded_sources": [
         ".github/workflows/cocoindex-provider.yml",
-        "tools/_linux_provider_process.py"
+        "tools/_linux_provider_process.py",
+        "tools/cocoindex_linux_search.py"
       ]
     },
     {
@@ -1667,7 +1658,8 @@
         "docs/agent-tools.md",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
-        "tools/_linux_provider_process.py"
+        "tools/_linux_provider_process.py",
+        "tools/cocoindex_linux_search.py"
       ]
     },
     {
@@ -1706,6 +1698,7 @@
         "docs/installation.md",
         "tests/test_package_skills.py",
         "tools/_linux_provider_process.py",
+        "tools/cocoindex_linux_search.py",
         "tools/package_skills.py"
       ]
     },
@@ -1715,6 +1708,7 @@
         "sha256": "2dec90fe25be6afcbd825d17c63031cee3faa3cfc4ce04838f32162150571c7f"
       },
       "superseded_sources": [
+        "docs/agent-tools.md",
         "docs/skill-improvement-method.md",
         "tests/test_improvement_ledger.py",
         "tools/manage_improvement_ledger.py"
@@ -1736,7 +1730,8 @@
       },
       "superseded_sources": [
         ".github/workflows/cocoindex-provider.yml",
-        "tools/_linux_provider_process.py"
+        "tools/_linux_provider_process.py",
+        "tools/cocoindex_linux_search.py"
       ]
     },
     {
@@ -1773,6 +1768,67 @@
       },
       "superseded_sources": [
         ".github/workflows/offline-validation.yml"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-25/native-qualification-checkout-v2/review.json",
+        "sha256": "81ba64292405404fc8b7b40d62fa1cd4efa4e559d430fa07313a82d95b32d591"
+      },
+      "superseded_sources": [
+        ".gitattributes"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/linux-provider-phase-reaping/review.json",
+        "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab"
+      },
+      "superseded_sources": [
+        "tests/test_setup_cocoindex_linux.py",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/cocoindex_linux_search.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/portable-skill-package-extraction/review.json",
+        "sha256": "3af9d0524b2744dc7ef0dae0555ce5c1d3303b4f846081dcd6f10a5620d4469d"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/disabled-release-action-pin/review.json",
+        "sha256": "400f04d673c15b9f4745c24fc433ca6c21f61a4cde64a88f45e251ea66efa43a"
+      },
+      "superseded_sources": [
+        ".github/workflows/release.yml",
+        "tools/audit_workflow_versions.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/overlay-manifest-refresh/review.json",
+        "sha256": "6973b60879988ec1be810077224af626dd6d9bf4b77b29fff70cd002153b658b"
+      },
+      "superseded_sources": [
+        "docs/skill-improvement-method.md",
+        "tests/test_improved_skills.py",
+        "tools/validate_improved_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/dependency-lock-alignment/review.json",
+        "sha256": "4aaf62e3dc72d10b8f2a043b80cdc22fa3a130b048582e2146bc1f7cd6dc3f5b"
+      },
+      "superseded_sources": [
+        "tests/test_dependency_lock.py"
       ]
     }
   ],

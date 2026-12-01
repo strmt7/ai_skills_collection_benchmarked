@@ -1,0 +1,76 @@
+{
+  "repository": "strmt7/ai_skills_collection_benchmarked",
+  "exactHead": "c5266460590b8ede97603f8a62020160bd29b995",
+  "parent": "1a4446010f07152647400acbdbdb1fd7b84131f5",
+  "statusCheckedAtUtc": "2026-12-01 20:34:24 UTC",
+  "event": "push",
+  "summary": {
+    "workflowCount": 10,
+    "workflowConclusions": {
+      "success": 7,
+      "failure": 3
+    },
+    "jobCount": 57,
+    "jobConclusions": {
+      "success": 53,
+      "failure": 3,
+      "skipped": 1
+    },
+    "artifactCount": 17,
+    "unexpectedJobs": []
+  },
+  "offline": {
+    "runId": 46735499845,
+    "matrixJobIds": [
+      142958139176,
+      142958139316,
+      142958139390,
+      142958139612,
+      142958139717
+    ],
+    "coverageCollector": {
+      "jobId": 142968422052,
+      "sourceRevision": "c5266460590b8ede97603f8a62020160bd29b995",
+      "reports": 5,
+      "errors": 0
+    },
+    "coverageReceiptArtifactId": 15536004386
+  },
+  "knownHolds": {
+    "stableActions": {
+      "exact": {
+        "errors": 2,
+        "observedAt": "2026-12-01T20:21:10Z",
+        "codeqlPinDifferences": [
+          ".github/workflows/codeql.yml: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934",
+          ".github/workflows/codeql.yml: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934"
+        ],
+        "setupUvErrors": 0,
+        "actionsCompared": 13
+      },
+      "parent": {
+        "errors": 2,
+        "observedAt": "2026-12-01T19:49:48Z",
+        "codeqlPinDifferences": [
+          ".github/workflows/codeql.yml: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934",
+          ".github/workflows/codeql.yml: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934"
+        ],
+        "setupUvErrors": 0,
+        "actionsCompared": 13
+      },
+      "identicalPinDifferences": true
+    },
+    "codeQlAlertBudget": {
+      "exactHead": "c5266460590b8ede97603f8a62020160bd29b995",
+      "openAlerts": 86,
+      "limit": 2,
+      "passed": false
+    },
+    "gitleaks": {
+      "identicalFingerprints": true,
+      "currentFindingCount": 607,
+      "parentFindingCount": 607,
+      "exactHeadFindings": 0
+    }
+  }
+}

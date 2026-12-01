@@ -22,7 +22,7 @@ applicable security notices. In particular, do not run the `ppt-master` SVG edit
 while its [security notice](ppt-master-security.md) remains open. Catalog
 inclusion does not imply a security review or approval.
 
-Before using a catalog skill, check the [documented skill limitations](installation.md#choose-a-skill)
+Before using a catalog skill, check the [documented skill limitations](skill-limitations.md)
 and the linked reviews for findings relevant to that skill. Look up the selected
 catalog ID (the entrypoint's `metadata.source_skill_id`) with
 `python tools/manage_improvement_ledger.py --show-skill <skill-id>` and review

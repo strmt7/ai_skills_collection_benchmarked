@@ -3,12 +3,14 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import os
 import shutil
 from pathlib import Path
 
 import pytest
 import validate_improved_skills as overlays
 from _lib_b.io_utils import read_json
+from archive_catalog_source import git_bytes
 from build_catalog import sha256_file
 
 
@@ -194,6 +196,85 @@ def test_refresh_rejects_a_linked_overlay_root(refresh_workspace, capsys):
     assert overlays.main(["--refresh-package", skill_id, "--json"]) == 1
     assert json.loads(capsys.readouterr().out)["errors"] == [f"linked publication path: {old['overlay_path']}"]
     assert manifest.read_bytes() == previous
+
+
+@pytest.fixture
+def package_checkout(refresh_workspace, monkeypatch):
+    manifest, package, item, skill_id = refresh_workspace
+    root = overlays.ROOT
+    for key in list(os.environ):
+        if key.startswith("GIT_"):
+            monkeypatch.delenv(key)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    git_bytes(root, "init", "-q", "--initial-branch=main", "--template=")
+    git_bytes(root, "config", "--local", "core.autocrlf", "false")
+
+    def commit() -> str:
+        script = (package / "scripts/qualify_sdk.py").relative_to(root).as_posix()
+        git_bytes(root, "add", "--all")
+        git_bytes(root, "update-index", "--chmod=+x", "--", script)
+        git_bytes(
+            root,
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "commit",
+            "--no-gpg-sign",
+            "-qm",
+            "overlay inventory fixture",
+        )
+        return git_bytes(root, "rev-parse", "HEAD").decode().strip()
+
+    return manifest, package, item, skill_id, commit
+
+
+def test_package_inventory_reports_committed_bytes_and_modes(package_checkout, capsys):
+    manifest, package, item, skill_id, commit = package_checkout
+    name = "scripts/qualify_sdk.py"
+    script = package / name
+    original = script.read_bytes() + b"\n# Whitespace from the committed fixture  \n"
+    script.write_bytes(original)
+    normalized = sha256_file(script)
+    raw = hashlib.sha256(original).hexdigest()
+    assert raw != normalized
+    item["package_file_sha256"][name] = normalized
+    manifest.write_text(json.dumps({"manifest_version": 1, "skills": [item]}), encoding="utf-8")
+    revision = commit()
+    script.write_bytes(b"# Local draft\n")
+    manifest.write_bytes(b"Local manifest draft\n")
+    before = script.read_bytes(), manifest.read_bytes()
+
+    assert overlays.main(["--package-inventory", skill_id, "--json"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["errors"] == []
+    assert report["collection_commit"] == revision and report["git_state"] == "committed"
+    assert report["source_commit"] == item["source_commit"] and report["original_path"] == item["original_path"]
+    assert report["files"].keys() == item["package_file_sha256"].keys()
+    assert report["files"][name] == {
+        "recorded_normalized_sha256": normalized,
+        "raw_sha256": raw,
+        "git_mode": "100755",
+        "git_blob": git_bytes(overlays.ROOT, "rev-parse", f"{revision}:{item['overlay_path']}/{name}").decode().strip(),
+    }
+    assert (script.read_bytes(), manifest.read_bytes()) == before
+    assert not (manifest.parent / ".venv").exists()
+
+
+@pytest.mark.parametrize("extra_file", [False, True])
+def test_package_inventory_requires_exact_id_and_membership(package_checkout, capsys, extra_file):
+    _, package, _, skill_id, commit = package_checkout
+    if extra_file:
+        (package / "unlisted.txt").write_bytes(b"unlisted package member\n")
+    commit()
+    selection = skill_id if extra_file else package.name
+    assert overlays.main(["--package-inventory", selection, "--json"]) == 1
+    [error] = json.loads(capsys.readouterr().out)["errors"]
+    expected = (
+        "committed package inventory differs from the manifest" if extra_file else "must have one skill_id record"
+    )
+    assert expected in error
 
 
 def test_overlay_accepts_validated_historical_source_and_checks_current_mirror(tmp_path):

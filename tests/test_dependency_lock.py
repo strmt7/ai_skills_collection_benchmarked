@@ -76,6 +76,16 @@ def test_report_extra_cli_reaches_seeded_verifier(tmp_path, monkeypatch, capsys)
     assert '"valid": true' in capsys.readouterr().out
 
 
+def test_audit_lock_has_stable_checkout_bytes() -> None:
+    attributes = subprocess.check_output(
+        ["git", "check-attr", "text", "eol", "--", "requirements-lock.txt"],
+        cwd=lockcheck.ROOT,
+        text=True,
+        timeout=15,
+    )
+    assert attributes.splitlines() == ["requirements-lock.txt: text: set", "requirements-lock.txt: eol: lf"]
+
+
 @pytest.mark.parametrize(
     "lock_files",
     [

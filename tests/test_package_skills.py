@@ -20,6 +20,8 @@ ENTRY: dict[str, Any] = {
     "name": "Example skill",
     "description": "Check a portable output package.",
     "category": "Engineering",
+    "subcategory": "Reference",
+    "agent_ready_path": "included/agent-ready/by-category/engineering/reference/example-skill/SKILL.md",
     "install_name": "example-skill",
     "mirrored_path": "included/skills/by-category/engineering/reference/example-skill",
     "source_path": "skills/example/SKILL.md",
@@ -78,6 +80,7 @@ def published_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         b"---\nname: example-skill\ndescription: Check a portable output package.\n---\n",
     )
     place(ENTRY["mirrored_path"] + "/scripts/run.sh", b"#!/bin/sh\nexit 0\n")
+    place(ENTRY["agent_ready_path"], package_skills.build_catalog.render_agent_ready_skill(ENTRY).encode())
     notice = "artifacts/source-notices/example/LICENSE"
     notice_bytes = b"Recorded upstream notice\n"
     place(notice, notice_bytes)
@@ -106,11 +109,23 @@ def published_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     git("update-index", "--chmod=+x", "--", ENTRY["mirrored_path"] + "/scripts/run.sh")
     git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "package fixture")
     (root / ENTRY["mirrored_path"] / "SKILL.md").write_bytes(b"private draft\n")
+    (root / ENTRY["agent_ready_path"]).write_bytes(b"private wrapper draft\n")
     (root / ENTRY["mirrored_path"] / "untracked.txt").write_text("local scratch", encoding="utf-8")
     return root
 
 
-def test_export_uses_lock_and_resolves_all_delivered_routes(published_source: Path, tmp_path: Path) -> None:
+def test_export_uses_lock_and_resolves_all_delivered_routes(
+    published_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    installed = dict(
+        ENTRY, agent_ready_path=".agents/skills/example-skill/SKILL.md", mirrored_path="sources/example-skill"
+    )
+    expected = package_skills.build_catalog.render_agent_ready_skill(installed).encode()
+
+    def reject_live_renderer(*args: Any, **kwargs: Any) -> None:
+        pytest.fail("Export must use the committed wrapper")
+
+    monkeypatch.setattr(package_skills.build_catalog, "render_agent_ready_skill", reject_live_renderer)
     first, second = tmp_path / "one.zip", tmp_path / "another path.zip"
     scratch = tmp_path / "detached workspace"
     report = package_skills.export(published_source, ["example-skill"], first)
@@ -120,6 +135,7 @@ def test_export_uses_lock_and_resolves_all_delivered_routes(published_source: Pa
     with zipfile.ZipFile(first) as package:
         manifest = json.loads(package.read("package-manifest.json"))
         [skill] = manifest["skills"]
+        assert package.read(skill["entrypoint"]) == expected
         assert skill["source_entrypoint"] == "sources/example-skill/SKILL.md"
         assert package.read(skill["source_entrypoint"]).startswith(b"---\n")
         assert not any(name.endswith("untracked.txt") for name in package.namelist())
@@ -140,6 +156,29 @@ def test_export_uses_lock_and_resolves_all_delivered_routes(published_source: Pa
     assert "../../../docs/agent-tools.md" in text and "../../../docs/benchmark-results.md" in text
     assert (scratch / "docs/agent-tools.md").is_file() and (scratch / "docs/benchmark-results.md").is_file()
     assert list((entry.parent).rglob("SKILL.md")) == [entry]
+
+
+@pytest.mark.parametrize(
+    ("route", "duplicate", "error"),
+    [
+        ("  source_mirror:", "  source_mirror: wrong-route\n", "header or title"),
+        ("- Source mirror:", "- Source mirror: missing\n", "source route"),
+        ("Before repository work", "[Mandatory agent tools](wrong-route)\n\n", "Mandatory agent tools link"),
+        (
+            "- [Static benchmark results]",
+            "- [Static benchmark results](wrong-route)\n",
+            "Static benchmark results link",
+        ),
+    ],
+)
+def test_rebase_rejects_ambiguous_wrapper_routes(route: str, duplicate: str, error: str) -> None:
+    original = package_skills.build_catalog.render_agent_ready_skill(ENTRY)
+    assert original.count(route) == 1
+    damaged = original.replace(route, duplicate + route).encode()
+    with pytest.raises(ValueError, match=error):
+        package_skills._rebase_agent_ready(
+            damaged, ENTRY, ".agents/skills/example-skill/SKILL.md", "sources/example-skill/SKILL.md"
+        )
 
 
 @pytest.mark.parametrize(

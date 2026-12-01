@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "collection_source_revision": "4c38b3d8d8d791bba7735f457d22d895e95b73f1",
+  "scope": "Revisit repository delivery, benchmark and managed workflow contracts, and verify committed overlay inventories and disabled-workflow changelog selection.",
+  "source_sha256": {
+    ".gitattributes": "700d325bb46dfa43190ae734ed19041133a0a96543034cf5378767b4fad7ed98",
+    ".github/workflows/release.yml": "86f2831f54f2da0a53b3e99e63bb5da65e88c45dc457f52d69685ab4a0c75524",
+    "AGENTS.md": "3aca5b2427016a448473784e66abda72625ba3c8e37db22f0030253dcbb4a098",
+    "docs/agent-tools.md": "78d7b9a5e15f52a994f696c33c47dae31c170d17e5873048f6ae01b251819cba",
+    "docs/installation.md": "ca3180f9e0bf8508739e1e3aae40c1b756e1665fd1e574543e4b97e046311058",
+    "docs/repository-architecture-review.md": "d992c0c05deb576948dabc9878f25a1d8781ce5a4ae615b6a06553faa8f01109",
+    "docs/skill-improvement-method.md": "7c7c91aaba7b5927a24b07fc8274933f7edd8ec6bb7a1425bbc88d2c65dfe5de",
+    "docs/skill-limitations.md": "6565cbadc7290c3068c91a89f31b3c61ece1fef57da93cee2be446969829987b",
+    "tests/test_improved_skills.py": "47a8c6f7e6a735a45c55acb1313be23ec4959d0fcf9f8e3e86c96d944957d7a3",
+    "tests/test_package_skills.py": "ccb387d0cb3ac790b89f562948b5aa79db271bab6d10f60d3ebcb5532b8720e5",
+    "tests/test_dependency_lock.py": "96e1c4e4976488337487acbadd31311d01d7beefeb5cd5aeace0b4197a707e8f",
+    "tests/test_setup_cocoindex_linux.py": "1f59a9fb69e03f7811d11de73a0aa0bcb2077f480c1d1534da41d2eecec68fec",
+    "toolchains/cocoindex-code/linux.md": "ec34aaa7ca91534d16ec6024f89c220c12588824879d0d4cb923a33e695948b8",
+    "tools/cocoindex_linux_search.py": "3987af3efd56a6ffbd0965b17748c9bd9069d34133b41274d898dcd6380f92d0",
+    "tools/package_skills.py": "60901e083194bac45ba3586161098d1e4e3abfaee2dcae304ce720a322980393",
+    "tools/validate_improved_skills.py": "a58f7712472a851b80a790c555983657f4eaad21bd97419b13735e3a7e04fa7c"
+  },
+  "artifacts": {
+    "audit-lock-checkout.json": "766d45b9eb17ca4dec105ec149e42050bcd222f1f604d8874c55c59292c7a0c1",
+    "benchmark-controls.json": "d59e3b504f1fe11d0c566eb25408989364f880f24cb650dddca68da5ac5536b7",
+    "changelog-controls.json": "412c6de2ca6b2384e51c200ce734f65175382574f36d847de35de0ddd6b1b794",
+    "context-measurements.json": "89ab7b3ca056002312dd32514796fe2d5c07dfd850ca43c565e5cb0259426cb8",
+    "delivery-controls.json": "2fbeb0dbf2072b2a7254de02e659f82299b5f12a111d241d4f5e32eef0b9f731",
+    "hosted-oci.json": "75bdd30957297191851deb3801494197a27bfe4c5cda3fb194a9829c95ec0d7e",
+    "repository-structure.json": "0d510480eadce7699c94bc9f16851408e5a7cd971bd76c914085df75e843cbb1"
+  },
+  "limitations": [
+    "The baseline ZIP and maintained overlay inventories have been verified. A maintained ZIP variant and repository-level licensing decision remain open.",
+    "Detached export reuses the committed wrapper text. All 1,346 representative current and historical route projections matched and the retained historical ZIP reproduced byte for byte.",
+    "Native filesystem and evaluator findings describe a model-free admission gap. All frozen task and condition identities are preserved.",
+    "Changelog selection was exercised offline against actual and synthetic inputs. No release task was invoked.",
+    "The guide and wrapper token counts use the pinned WordPiece tokenizer. The wrapper reduction was measured in memory. Native summary and queue sizes measure UTF-8 output bytes."
+  ]
+}

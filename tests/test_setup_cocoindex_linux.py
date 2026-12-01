@@ -8,10 +8,38 @@ import sys
 from pathlib import Path
 
 import _linux_provider_process as process
+import cocoindex_linux_search as search
 import pytest
 import setup_cocoindex_linux as provider
 
 pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="Linux provider setup and process ownership")
+
+
+def test_search_summary_keeps_verified_locations_and_default_report(tmp_path, monkeypatch, capsys):
+    report = {
+        "ok": True,
+        "source_root": str(tmp_path),
+        "diagnostics": str(tmp_path / "operation"),
+        "manifest_sha256": "a" * 64,
+        "response": {
+            "results": [{"file_path": "guide.md", "start_line": 2, "end_line": 4, "content": "Verified source excerpt"}]
+        },
+    }
+    monkeypatch.setattr(search, "execute", lambda _: report)
+    arguments = ["search", "--corpus", str(tmp_path / "corpus"), "--query", "guide"]
+
+    assert search.main([*arguments, "--summary"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result == {
+        "ok": True,
+        "source_root": str(tmp_path),
+        "manifest_sha256": "a" * 64,
+        "native_receipt": str(tmp_path / "operation/search.native.json"),
+        "hits": [{"path": "guide.md", "start_line": 2, "end_line": 4}],
+    }
+
+    assert search.main(arguments) == 0
+    assert json.loads(capsys.readouterr().out) == report
 
 
 def test_failed_recovery_preserves_active_profile(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

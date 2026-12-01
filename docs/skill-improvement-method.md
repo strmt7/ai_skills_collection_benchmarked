@@ -26,7 +26,7 @@ custom `--ledger`, it finds review files in the sibling `<ledger-stem>_reviews`
 directory.
 
 ```sh
-python tools/manage_improvement_ledger.py --list-open research --limit 25
+python tools/manage_improvement_ledger.py --list-open research --limit 3
 python tools/manage_improvement_ledger.py --show-skill <skill-id>
 python tools/manage_improvement_ledger.py --inventory-skill <skill-id> --json
 python tools/manage_improvement_ledger.py --check --json
@@ -60,6 +60,16 @@ python tools/validate_improved_skills.py --refresh-package anthropics-skills-ski
 
 The command validates the complete manifest before saving. Record package
 membership changes alongside the source edits.
+
+Inspect the delivery identity of a committed overlay by its catalog ID.
+
+```sh
+python tools/validate_improved_skills.py --package-inventory anthropics-skills-skills-mcp-builder-skill-md --json
+```
+
+The inventory reads the manifest and package files from the same `HEAD` commit.
+It reports the source revision and provenance path, plus each file's raw SHA-256,
+Git blob and mode, and recorded normalized SHA-256.
 
 ## Design from the work
 

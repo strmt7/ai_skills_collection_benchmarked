@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -291,6 +292,69 @@ def portable_inventory(names: Iterable[str]) -> set[str]:
     return members
 
 
+def _rebase_agent_ready(raw: bytes, entry: dict[str, Any], installed: str, installed_source: str) -> bytes:
+    """Keep archived instructions and adapt the canonical generated routes to the ZIP layout."""
+    checkout_parent = PurePosixPath(entry["agent_ready_path"]).parent
+    installed_parent = PurePosixPath(installed).parent
+    original_source = posixpath.relpath(PurePosixPath(entry["mirrored_path"]) / "SKILL.md", checkout_parent)
+    new_source = posixpath.relpath(installed_source, installed_parent)
+    header, separator, body = raw.decode("utf-8").partition("\n---\n")
+    mirror_line = f"  source_mirror: {json.dumps(original_source)}"
+    expected_header = "\n".join(
+        (
+            "---",
+            f"name: {json.dumps(checkout_parent.name)}",
+            f"description: {json.dumps(entry['description'])}",
+            "metadata:",
+            f"  source_skill_id: {json.dumps(entry['id'])}",
+            f"  category: {json.dumps(entry['category'])}",
+            mirror_line,
+            '  benchmark_status: "artifact_gated"',
+        )
+    )
+    title = f"\n# {entry['name']}\n\n"
+    if (
+        not separator
+        or header != expected_header
+        or checkout_parent.name != installed_parent.name
+        or not body.startswith(title)
+    ):
+        raise ValueError(f"Unrecognized agent-ready header or title: {entry['id']}")
+
+    instructions = body.removeprefix(title)
+    mirror_marker = "- Source mirror:"
+    old_mirror = f"\n{mirror_marker} `{original_source}`\n"
+    if instructions.count(mirror_marker) != 1 or old_mirror not in instructions:
+        raise ValueError(f"Missing or ambiguous agent-ready source route: {entry['id']}")
+    instructions = instructions.replace(old_mirror, f"\n{mirror_marker} `{new_source}`\n")
+
+    # Older wrappers also name the mirror in the first paragraph.
+    legacy_opening = f"; open `{original_source}` only when "
+    if instructions.count(legacy_opening) > 1:
+        raise ValueError(f"Ambiguous agent-ready source route: {entry['id']}")
+    instructions = instructions.replace(legacy_opening, f"; open `{new_source}` only when ")
+    if original_source in instructions:
+        raise ValueError(f"Unrecognized agent-ready source route: {entry['id']}")
+
+    for label, target in (
+        ("Mandatory agent tools", "docs/agent-tools.md"),
+        ("Static benchmark results", "docs/benchmark-results.md"),
+    ):
+        marker = f"[{label}]("
+        old_link = posixpath.relpath(target, checkout_parent)
+        if (
+            instructions.count(marker) != 1
+            or instructions.count(old_link) != 1
+            or f"{marker}{old_link})" not in instructions
+        ):
+            raise ValueError(f"Missing or ambiguous agent-ready {label} link: {entry['id']}")
+        new_link = posixpath.relpath(target, installed_parent)
+        instructions = instructions.replace(f"{marker}{old_link})", f"{marker}{new_link})")
+
+    header = header.replace(mirror_line, f"  source_mirror: {json.dumps(new_source)}")
+    return f"{header}{separator}{title}{instructions}".encode()
+
+
 def assemble(root: Path, revision: str, identifiers: list[str], output: Path, *, linux_cocoindex: bool = False) -> None:
     rows = selected_rows(root, revision, identifiers)
     files: dict[str, Any] = {}
@@ -340,8 +404,14 @@ def assemble(root: Path, revision: str, identifiers: list[str], output: Path, *,
                 write(mirror_target + "/" + name.removeprefix(mirror + "/"), data, mode, git_blob=oid)
             if expected_entrypoint not in files:
                 raise ValueError(f"Source mirror entrypoint is missing: {entry['id']}")
-            payload = dict(entry, agent_ready_path=prefix + "/SKILL.md", mirrored_path=mirror_target)
-            write(payload["agent_ready_path"], build_catalog.render_agent_ready_skill(payload).encode())
+            checkout_entrypoint = build_catalog.skill_agent_ready_path(
+                entry["category"], entry["subcategory"], entry["install_name"]
+            )
+            if entry["agent_ready_path"] != checkout_entrypoint:
+                raise ValueError(f"Agent-ready path differs from the canonical catalog route: {entry['id']}")
+            [(_, _, _, archived)] = snapshot(root, revision, checkout_entrypoint)
+            installed_entrypoint = prefix + "/SKILL.md"
+            write(installed_entrypoint, _rebase_agent_ready(archived, entry, installed_entrypoint, expected_entrypoint))
             details = {
                 key: entry[key]
                 for key in (
@@ -354,7 +424,7 @@ def assemble(root: Path, revision: str, identifiers: list[str], output: Path, *,
                     "skill_file_sha256",
                     "skill_dir_sha256",
                 )
-            } | {"entrypoint": payload["agent_ready_path"], "source_entrypoint": expected_entrypoint}
+            } | {"entrypoint": installed_entrypoint, "source_entrypoint": expected_entrypoint}
             if notice := source.get("preserved_notice"):
                 if notice["commit_sha"] != entry["commit_sha"] or not notice["path"].startswith(
                     "artifacts/source-notices/"

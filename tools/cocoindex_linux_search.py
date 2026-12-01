@@ -222,6 +222,19 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
     return report
 
 
+def search_summary(report: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "ok": True,
+        "source_root": report["source_root"],
+        "manifest_sha256": report["manifest_sha256"],
+        "native_receipt": str(Path(report["diagnostics"]) / "search.native.json"),
+        "hits": [
+            {"path": hit["file_path"], "start_line": hit["start_line"], "end_line": hit["end_line"]}
+            for hit in report["response"]["results"]
+        ],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
     if arguments[:1] == ["_worker"]:
@@ -236,11 +249,15 @@ def main(argv: list[str] | None = None) -> int:
     search.add_argument("--query", required=True)
     search.add_argument("--path", action="append", default=[])
     search.add_argument("--limit", type=int, choices=range(1, 21), default=5)
+    search.add_argument("--summary", action="store_true", help="Print source locations and the complete receipt path.")
     for command in (index, search):
         command.add_argument("--corpus", type=Path, required=True)
         command.add_argument("--output", type=Path)
+    args = parser.parse_args(arguments)
     try:
-        result = execute(parser.parse_args(arguments))
+        result = execute(args)
+        if args.command == "search" and args.summary and result["ok"]:
+            result = search_summary(result)
     except (OSError, RuntimeError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result = {"ok": False, "errors": [str(error)]}
     print(json.dumps(result, indent=2))

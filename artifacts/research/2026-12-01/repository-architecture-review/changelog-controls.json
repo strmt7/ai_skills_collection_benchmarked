@@ -1,0 +1,201 @@
+{
+  "base_commit": "c5266460590b8ede97603f8a62020160bd29b995",
+  "workflow": ".github/workflows/release.yml",
+  "original_workflow_sha256": "420166975d956275f203cbf2cd072dab556ad1a6a62948fde48cb7057588df0e",
+  "candidate_workflow_sha256": "86f2831f54f2da0a53b3e99e63bb5da65e88c45dc457f52d69685ab4a0c75524",
+  "candidate_git_blob_sha1": "5f4633b0ddeacab1b1c5de9024ce80b6f6529550",
+  "patch_sha256": "ad874c2bc91cc7ae40806f3294d77c21cabe1ca06661ce90a1f89536c1b315dd",
+  "changelog_sha256": "f440b0e5f1560b5ed416fe6c044a66db2e1f1ce597b3b19b3110fd31f764f6b8",
+  "only_changelog_step_changed": true,
+  "step_sha256": "ccef75714aa4046cec1f2930d610998828147c16ed100e3fb50afd0e1e49b949",
+  "input_environment": {
+    "RELEASE_TAG": "${{ inputs.tag }}"
+  },
+  "python_version": "3.12.14",
+  "bash_version": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)",
+  "controls": {
+    "real-middle-main-dispatch": {
+      "command": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-s"
+      ],
+      "release_tag": "v0.2.0",
+      "github_ref_name": "main",
+      "exit": 0,
+      "changelog_sha256": "f440b0e5f1560b5ed416fe6c044a66db2e1f1ce597b3b19b3110fd31f764f6b8",
+      "notes_bytes": 4607,
+      "notes_sha256": "bbe926f7c483d69ad8118878887afd1fb6e2cd4168655475bc26f06c1bf2ed07",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "real-final-main-dispatch": {
+      "command": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-s"
+      ],
+      "release_tag": "v0.1.0",
+      "github_ref_name": "main",
+      "exit": 0,
+      "changelog_sha256": "f440b0e5f1560b5ed416fe6c044a66db2e1f1ce597b3b19b3110fd31f764f6b8",
+      "notes_bytes": 208,
+      "notes_sha256": "36b07f55c6b632e147ec642060e7833b47e017fa7d79bf94fb5de8433dea819e",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dotted-tag-literal": {
+      "command": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-s"
+      ],
+      "release_tag": "v2.3.4",
+      "github_ref_name": "main",
+      "exit": 0,
+      "changelog_sha256": "09ebcb2408760e1b7d55fe678cb3fae1a852e8581c2f1de95e33b0ec294b98fa",
+      "notes_bytes": 23,
+      "notes_sha256": "08c8d5a422953b49a70dad213067744c0dcc1fe9afb97da655343e3456b02123",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "synthetic-final-without-newline": {
+      "command": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-s"
+      ],
+      "release_tag": "v4.0.9",
+      "github_ref_name": "main",
+      "exit": 0,
+      "changelog_sha256": "566ac9f89868c661c5c52137abacccfadfab73513efb0c8f37a052c0b6a4c15a",
+      "notes_bytes": 52,
+      "notes_sha256": "4bde506f711c0980362ee739f5610f61dd08eae7fce80b93fda369464167d911",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final-heading-without-body": {
+      "command": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-s"
+      ],
+      "release_tag": "v4.0.8",
+      "github_ref_name": "main",
+      "exit": 0,
+      "changelog_sha256": "db28ef5eda4cbb933896b01b1a27eb1a4a92bec51699f1f8c813fd9048281a55",
+      "notes_bytes": 2,
+      "notes_sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prerelease-tag-literal": {
+      "command": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-s"
+      ],
+      "release_tag": "v3.4.0-rc.1",
+      "github_ref_name": "main",
+      "exit": 0,
+      "changelog_sha256": "15f199fdb897fcdcc47dcd3d98f53552e2071660b3e0ce5faef4aba6c701317f",
+      "notes_bytes": 29,
+      "notes_sha256": "2977f5a9452e510035cdf3a16a4db8298c91f648bb698e7b059f600df5a90068",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "version-without-v": {
+      "command": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-s"
+      ],
+      "release_tag": "2.3.4",
+      "github_ref_name": "main",
+      "exit": 0,
+      "changelog_sha256": "09ebcb2408760e1b7d55fe678cb3fae1a852e8581c2f1de95e33b0ec294b98fa",
+      "notes_bytes": 23,
+      "notes_sha256": "08c8d5a422953b49a70dad213067744c0dcc1fe9afb97da655343e3456b02123",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "requested-version-missing": {
+      "command": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-s"
+      ],
+      "release_tag": "v9.9.9",
+      "github_ref_name": "v2.3.4",
+      "exit": 1,
+      "changelog_sha256": "09ebcb2408760e1b7d55fe678cb3fae1a852e8581c2f1de95e33b0ec294b98fa",
+      "notes_bytes": 0,
+      "notes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b2a0feaa56402fc90dc9e9dd0578459388fc02ef3d172177128783b89dcd030c"
+    }
+  },
+  "actionlint": {
+    "version": "1.7.12",
+    "executable_sha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4",
+    "command": [
+      "/workspace/scratch/ai-skills-cloud/dec1-workflow-map/actionlint/actionlint",
+      "-format",
+      "{{json .}}",
+      ".github/workflows/release.yml"
+    ],
+    "exit": 0,
+    "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "independent_replay": {
+    "real-middle-main-dispatch": {
+      "exit": 0,
+      "notes_sha256": "bbe926f7c483d69ad8118878887afd1fb6e2cd4168655475bc26f06c1bf2ed07",
+      "notes_bytes": 4607
+    },
+    "real-final-main-dispatch": {
+      "exit": 0,
+      "notes_sha256": "36b07f55c6b632e147ec642060e7833b47e017fa7d79bf94fb5de8433dea819e",
+      "notes_bytes": 208
+    },
+    "dotted-tag-literal": {
+      "exit": 0,
+      "notes_sha256": "08c8d5a422953b49a70dad213067744c0dcc1fe9afb97da655343e3456b02123",
+      "notes_bytes": 23
+    },
+    "synthetic-final-without-newline": {
+      "exit": 0,
+      "notes_sha256": "4bde506f711c0980362ee739f5610f61dd08eae7fce80b93fda369464167d911",
+      "notes_bytes": 52
+    },
+    "final-heading-without-body": {
+      "exit": 0,
+      "notes_sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "notes_bytes": 2
+    },
+    "prerelease-tag-literal": {
+      "exit": 0,
+      "notes_sha256": "2977f5a9452e510035cdf3a16a4db8298c91f648bb698e7b059f600df5a90068",
+      "notes_bytes": 29
+    },
+    "version-without-v": {
+      "exit": 0,
+      "notes_sha256": "08c8d5a422953b49a70dad213067744c0dcc1fe9afb97da655343e3456b02123",
+      "notes_bytes": 23
+    },
+    "requested-version-missing": {
+      "exit": 1,
+      "notes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notes_bytes": 0
+    }
+  }
+}

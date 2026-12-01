@@ -1,0 +1,290 @@
+{
+  "declared_workflow_files": 46,
+  "direct_tool_entrypoints": 117,
+  "entrypoint_examples": [
+    "tools/_bootstrap_archive.py",
+    "tools/_bootstrap_doctor.py",
+    "tools/_bootstrap_launch.py",
+    "tools/_bounded_worker_leader.py",
+    "tools/_deepsource_rest_worker.py",
+    "tools/_github_rest_worker.py",
+    "tools/_gitleaks_history_worker.py",
+    "tools/_isolated_worker.py",
+    "tools/_linux_provider_process.py",
+    "tools/_provider_launch.py",
+    "tools/analyze_native_trial_commands.py",
+    "tools/analyze_paired_task_outcomes.py"
+  ],
+  "frequent_absolute_tool_imports": [
+    [
+      "tools/_trial_transcript.py",
+      41
+    ],
+    [
+      "tools/_windows_appcontainer.py",
+      31
+    ],
+    [
+      "tools/_catalog_publication.py",
+      24
+    ],
+    [
+      "tools/build_catalog.py",
+      18
+    ],
+    [
+      "tools/_lib_b/io_utils.py",
+      14
+    ],
+    [
+      "tools/_windows_trial_process.py",
+      13
+    ],
+    [
+      "tools/_trial_context.py",
+      13
+    ],
+    [
+      "tools/_trial_protocol.py",
+      12
+    ],
+    [
+      "tools/_native_benchmark_runtime.py",
+      9
+    ],
+    [
+      "tools/_trial_provider.py",
+      9
+    ]
+  ],
+  "python_tool_modules": 181,
+  "revision": "c5266460590b8ede97603f8a62020160bd29b995",
+  "root_license_present": false,
+  "schema_version": 1,
+  "scopes": {
+    "(root)": {
+      "bytes": 296910,
+      "files": 17
+    },
+    ".agents": {
+      "bytes": 6093,
+      "files": 3
+    },
+    ".github": {
+      "bytes": 205806,
+      "files": 51
+    },
+    "artifacts": {
+      "bytes": 84220934,
+      "files": 2671
+    },
+    "benchmarks": {
+      "bytes": 946607,
+      "files": 196
+    },
+    "data": {
+      "bytes": 11047056,
+      "files": 28
+    },
+    "docs": {
+      "bytes": 4712135,
+      "files": 838
+    },
+    "evaluators": {
+      "bytes": 24970,
+      "files": 5
+    },
+    "included": {
+      "bytes": 242135612,
+      "files": 18933
+    },
+    "tests": {
+      "bytes": 1669971,
+      "files": 215
+    },
+    "toolchains": {
+      "bytes": 2675901,
+      "files": 48
+    },
+    "tools": {
+      "bytes": 1905564,
+      "files": 181
+    }
+  },
+  "source_binding": {
+    ".github/workflows/release.yml": {
+      "git_blob": "5f346afe2b3cfa5f37496c06118366e6917a59cc",
+      "sha256": "420166975d956275f203cbf2cd072dab556ad1a6a62948fde48cb7057588df0e"
+    },
+    "README.md": {
+      "git_blob": "703b2f549fb7702f7f38d95590993bd4d2d43676",
+      "sha256": "2ed26cec8dcb48f78b58b26f133fd0ce38f02f301a94bc4e59a2427c7e3972c9"
+    },
+    "data/development_plan.json": {
+      "git_blob": "3d5869a81155eaeba5768c4706686adc4b177370",
+      "sha256": "1cdd14b72ffa62a68437a09da48f062d97bb100ee0ffa96372eb9e00c7e9323c"
+    },
+    "data/improved_skills_manifest.json": {
+      "git_blob": "d6d7cc3980051f400136793c4684bca383bad488",
+      "sha256": "0951075e1200f83b6eb98b82f4aadca82a2cdc181a6c0e0e812261cb593d6297"
+    },
+    "data/improvement_ledger.json": {
+      "git_blob": "05157f135927b9d3741dc85c13daeb70bfdb23de",
+      "sha256": "151a4a8d2833b70abd789400e50e16b2602ffcf3bc51c191c5eabce71125039e"
+    },
+    "data/native_qualification_index.json": {
+      "git_blob": "dafb4c1119573ab2a29fd95edf34bf88f9f2944c",
+      "sha256": "f4ca9621019cdac3010d638ff9cf5f26edf318d2246d01bb94330edc9c75658f"
+    },
+    "data/skills_catalog.json": {
+      "git_blob": "c03f186abc3d9fe0b35c133b814e655754fa0d79",
+      "sha256": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb"
+    },
+    "data/source_lock.json": {
+      "git_blob": "8fe3c39cb006b0f9dfc39fb847f043ace34482a9",
+      "sha256": "1b3a8c2615f839fbc8d1af9fbc115e6bdd15c050d90c2ceec3111c76efaf74e1"
+    },
+    "docs/development.md": {
+      "git_blob": "cfd8b02c40136315efceb3fff57a55393a294757",
+      "sha256": "71780a17bee2b9b5733366eeb88c8466103dd2777d0998736af7c9e26afee529"
+    },
+    "docs/improvement-plan.md": {
+      "git_blob": "255d475595f949dd464d601a8666c143323d44c3",
+      "sha256": "297baff6f5fcd09dd2a3260b9af82a8b04f4c8fd326f8c3c36058bae9cf512a0"
+    },
+    "docs/installation.md": {
+      "git_blob": "bb3d5506c58f72e61c777bde298779dede0c8999",
+      "sha256": "d7a1b99b94819e654d592fc3d1c01af16da171a1d2ea5c19c434efd403ca101c"
+    },
+    "pyproject.toml": {
+      "git_blob": "e66aa71264da043fbf640178b5d295c1bf1a438c",
+      "sha256": "c7bd185a7c8d9d396c86d68d34c0c28ea0e248a2198a00b59b75347e744c24d8"
+    },
+    "tools/_native_trial_plan.py": {
+      "git_blob": "b878feba3b50badc9a5144e17c6ce47beb7404c2",
+      "sha256": "162f1d6299532b5c68d2d76ad984b5e8d6104e0407cf7836616c2eec591ac2b6"
+    },
+    "tools/manage_improvement_ledger.py": {
+      "git_blob": "0969e68356f7407189aea53380f9d92e3c46c0f6",
+      "sha256": "67bc39b1fdeee0f14579ca7b753d97e0f84b9bfdef3bc69dac7fc21c20a847cc"
+    },
+    "tools/package_skills.py": {
+      "git_blob": "1805f9508acb0935224904e38e0758ed5993a03d",
+      "sha256": "60d92b627fb94fe0e8c967fe124ed1a576273f25dd3b228184028544a65f2fcc"
+    },
+    "tools/report_workflow_contracts.py": {
+      "git_blob": "8238b7c706279ff874d1ba9891974105b75d585f",
+      "sha256": "d3a0ce4f54680bd3ab060308cb260bf0da907acc6002e5cb5f72b9b48f983e47"
+    },
+    "tools/run_swe_skills_trial.py": {
+      "git_blob": "45e7f6f92c93287855a7da01d92e1f6e4b249ef0",
+      "sha256": "d9abc3ebc97a2537053dd097a9078f3d81cdcb4b778e3ee54d9350c7a399e1d7"
+    },
+    "tools/transfer_benchmark_submission.py": {
+      "git_blob": "13d2d8dfa347e45ae6960b6b39ea063538239fd3",
+      "sha256": "aa8abf2156e2274200360465dc8bf7b36e7218f7843c2682fe0d6d34414c6faa"
+    },
+    "tools/validate_improved_skills.py": {
+      "git_blob": "4429d4312a7e0c77758eb88706d8f92f8ab7f5d0",
+      "sha256": "89a2d2bba863e9beba9297acb5cf3a4446d07372b767988f17964e3a6c892ebe"
+    }
+  },
+  "tracked_file_bytes": 349847559,
+  "tracked_files": 23186,
+  "tree": "75b4430752b3886826d2d98e8de81b4107d31494",
+  "work_order": {
+    "P0": {
+      "depends_on": [],
+      "evidence": 3,
+      "status": "complete"
+    },
+    "P1": {
+      "depends_on": [
+        "P0"
+      ],
+      "evidence": 20,
+      "status": "active"
+    },
+    "P10": {
+      "depends_on": [
+        "P3",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "evidence": 0,
+      "status": "pending"
+    },
+    "P11": {
+      "depends_on": [
+        "P3",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ],
+      "evidence": 0,
+      "status": "pending"
+    },
+    "P2": {
+      "depends_on": [
+        "P0"
+      ],
+      "evidence": 27,
+      "status": "active"
+    },
+    "P3": {
+      "depends_on": [
+        "P0"
+      ],
+      "evidence": 16,
+      "status": "active"
+    },
+    "P4": {
+      "depends_on": [
+        "P1",
+        "P2"
+      ],
+      "evidence": 8,
+      "status": "active"
+    },
+    "P5": {
+      "depends_on": [
+        "P4"
+      ],
+      "evidence": 1,
+      "status": "active"
+    },
+    "P6": {
+      "depends_on": [
+        "P3",
+        "P5"
+      ],
+      "evidence": 0,
+      "status": "pending"
+    },
+    "P7": {
+      "depends_on": [
+        "P0"
+      ],
+      "evidence": 28,
+      "status": "active"
+    },
+    "P8": {
+      "depends_on": [
+        "P0"
+      ],
+      "evidence": 0,
+      "status": "held"
+    },
+    "P9": {
+      "depends_on": [
+        "P0"
+      ],
+      "evidence": 7,
+      "status": "active"
+    }
+  }
+}

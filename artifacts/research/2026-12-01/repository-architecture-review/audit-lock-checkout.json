@@ -1,0 +1,33 @@
+{
+  "revision": "4c38b3d8d8d791bba7735f457d22d895e95b73f1",
+  "git_version": "git version 2.56.1",
+  "core_autocrlf": true,
+  "lock_sha256": "c8dace57e76a3d69800fcb7145560683b56f084a626fd680a9a704421cb6530e",
+  "hosted_windows_failure": {
+    "run_id": 46744093334,
+    "job_id": 142988874542,
+    "diagnostic": "Qualification bytes differ: requirements-lock.txt"
+  },
+  "controls": {
+    "published": {
+      "attributes_sha256": "2d27f60a1c1210d9157330b0949a4854f4913c47d930f9a7aaf3789d2a2795e1",
+      "checked_out_sha256": "11d2ce88b446143189db8f50f31cce27254a4e45337a08d67ee1f250ccf3993b",
+      "crlf_lines": 1238,
+      "exact_bytes_match": false,
+      "git_attributes": [
+        "requirements-lock.txt: text: unspecified",
+        "requirements-lock.txt: eol: unspecified"
+      ]
+    },
+    "candidate": {
+      "attributes_sha256": "700d325bb46dfa43190ae734ed19041133a0a96543034cf5378767b4fad7ed98",
+      "checked_out_sha256": "c8dace57e76a3d69800fcb7145560683b56f084a626fd680a9a704421cb6530e",
+      "crlf_lines": 0,
+      "exact_bytes_match": true,
+      "git_attributes": [
+        "requirements-lock.txt: text: set",
+        "requirements-lock.txt: eol: lf"
+      ]
+    }
+  }
+}
