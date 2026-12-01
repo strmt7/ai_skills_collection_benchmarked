@@ -83,6 +83,119 @@ def test_changed_bundled_script_is_rejected(tmp_path):
     )
 
 
+@pytest.fixture
+def refresh_workspace(tmp_path, monkeypatch):
+    source_root = overlays.ROOT
+    records = read_json(source_root / "data/improved_skills_manifest.json")
+    skill_id = "anthropics-skills-skills-mcp-builder-skill-md"
+    item = next(row for row in records["skills"] if row["skill_id"] == skill_id)
+    entries = read_json(source_root / "data/skills_catalog.json")
+    original = next(row for row in entries if row["id"] == skill_id)
+    package = tmp_path / item["overlay_path"]
+    shutil.copytree(source_root / item["overlay_path"], package)
+    mirror = tmp_path / original["mirrored_path"] / "SKILL.md"
+    mirror.parent.mkdir(parents=True)
+    shutil.copyfile(source_root / original["mirrored_path"] / "SKILL.md", mirror)
+    data = tmp_path / "data"
+    data.mkdir()
+    (data / "skills_catalog.json").write_text(json.dumps([original]), encoding="utf-8")
+    manifest = data / "improved_skills_manifest.json"
+    manifest.write_text(json.dumps({"manifest_version": 1, "skills": [item]}), encoding="utf-8")
+    monkeypatch.setattr(overlays, "ROOT", tmp_path)
+    return manifest, package, item, skill_id
+
+
+def test_refresh_writes_only_the_declared_maintained_hashes(refresh_workspace, capsys):
+    manifest, package, old, skill_id = refresh_workspace
+    changed = ("SKILL.md", "scripts/qualify_sdk.py")
+    for path in changed:
+        file = package / path
+        file.write_text(file.read_text(encoding="utf-8") + "\n# Revised fixture\n", encoding="utf-8")
+    original = manifest.read_bytes()
+    assert overlays.main(["--json"]) == 1
+    assert manifest.read_bytes() == original
+    capsys.readouterr()
+
+    action = ["--refresh-package", skill_id, "--refresh-package", skill_id, "--json"]
+    assert overlays.main(action) == 0
+    assert json.loads(capsys.readouterr().out)["errors"] == []
+    saved = manifest.read_bytes()
+    [item] = json.loads(saved)["skills"]
+    expected = copy.deepcopy(old)
+    for path in changed:
+        expected["package_file_sha256"][path] = sha256_file(package / path)
+    expected["overlay_sha256"] = expected["package_file_sha256"]["SKILL.md"]
+    assert item == expected
+    assert overlays.main(action) == 0 and manifest.read_bytes() == saved
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ("provenance", "original provenance differs"),
+        ("membership", "package file coverage or hash mismatch"),
+        ("nonregular", "package input must be a regular file"),
+        ("unknown", "unknown overlay skill IDs: unknown-overlay-id"),
+    ],
+)
+def test_refresh_keeps_the_manifest_on_invalid_package_or_selection(refresh_workspace, capsys, change, message):
+    manifest, package, old, skill_id = refresh_workspace
+    action = ["--refresh-package", skill_id, "--json"]
+    skill = package / "SKILL.md"
+    skill.write_bytes(skill.read_bytes() + b"\n# Revised fixture\n")
+    if change == "provenance":
+        path = overlays.ROOT / old["original_path"]
+        path.write_bytes(path.read_bytes() + b"\nmodified provenance")
+    elif change == "membership":
+        (package / "unlisted-file.txt").write_text("extra package file", encoding="utf-8")
+    elif change == "nonregular":
+        path = package / "scripts/qualify_sdk.py"
+        path.unlink()
+        path.mkdir()
+    else:
+        action.extend(["--refresh-package", "unknown-overlay-id"])
+    previous = manifest.read_bytes()
+    assert overlays.main(action) == 1
+    assert any(message in error for error in json.loads(capsys.readouterr().out)["errors"])
+    assert manifest.read_bytes() == previous
+
+
+def test_refresh_serializes_writers(refresh_workspace, capsys):
+    manifest, package, _, skill_id = refresh_workspace
+    skill = package / "SKILL.md"
+    skill.write_bytes(skill.read_bytes() + b"\n# Revised fixture\n")
+    previous = manifest.read_bytes()
+    staging = manifest.parent / ".venv" / (manifest.name + ".refresh")
+    staging.mkdir(parents=True)
+    action = ["--refresh-package", skill_id, "--json"]
+    with overlays._writer_guard(staging):
+        assert overlays.main(action) == 1
+    assert "publication guard unavailable" in capsys.readouterr().out
+    assert manifest.read_bytes() == previous
+    assert overlays.main(action) == 0
+    assert manifest.read_bytes() != previous
+
+
+def test_refresh_rejects_a_linked_overlay_root(refresh_workspace, capsys):
+    manifest, package, old, skill_id = refresh_workspace
+    target = overlays.ROOT / "relocated" / package.name
+    target.parent.mkdir()
+    package.rename(target)
+    try:
+        package.symlink_to(target, target_is_directory=True)
+    except OSError as error:
+        pytest.skip(f"directory symlinks unavailable: {error}")
+    previous = manifest.read_bytes()
+    assert overlays.main(["--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["errors"] == []
+
+    skill = target / "SKILL.md"
+    skill.write_bytes(skill.read_bytes() + b"\n# Revised fixture\n")
+    assert overlays.main(["--refresh-package", skill_id, "--json"]) == 1
+    assert json.loads(capsys.readouterr().out)["errors"] == [f"linked publication path: {old['overlay_path']}"]
+    assert manifest.read_bytes() == previous
+
+
 def test_overlay_accepts_validated_historical_source_and_checks_current_mirror(tmp_path):
     manifest = read_json(overlays.ROOT / "data/improved_skills_manifest.json")
     item = manifest["skills"][0]

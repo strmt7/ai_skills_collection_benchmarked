@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "collection_source_revision": "c5266460590b8ede97603f8a62020160bd29b995",
+  "scope": "Refresh declared package hashes for selected maintained files and verify the full manifest before saving.",
+  "source_sha256": {
+    "docs/skill-improvement-method.md": "4e92a473c1a991a1a5808c46564b1d63c700cedfcf787ffd15bc6d78ba8eec98",
+    "tests/test_improved_skills.py": "80c189eb5e56e48caa64767f68d3fde204b6dd899a347522f0c91b8518268ab4",
+    "tools/validate_improved_skills.py": "a62b3bcefc044efc042852f7017b6ac3ec44cb1ca858b95f73b49dc91e2ad87f"
+  },
+  "artifacts": {
+    "observations.json": "6380ffd02c0b4071ba97edd6e8387f73dfbe46a50b3cceb1e7507962620ac5cd"
+  },
+  "limitations": [
+    "The complete historical comparison changes only the six declared entrypoint digest fields.",
+    "The focused controls reject changed provenance, undeclared package members, linked package paths and unknown selections.",
+    "The native controls ran on Linux. Windows compatibility was checked with the Windows type-checking configuration."
+  ]
+}

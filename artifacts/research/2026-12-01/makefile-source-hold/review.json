@@ -1,0 +1,157 @@
+{
+  "collection_revision": "1a4446010f07152647400acbdbdb1fd7b84131f5",
+  "date": "2026-12-01",
+  "kind": "source-and-resource-hold-review",
+  "next_nonsecurity_cpu_work": "Run a same-named prerequisite control across the VPATH directories to verify the intended source and header are selected when lookup order matters.",
+  "pending_resource": {
+    "evidence_scope": "Upstream Git identity, local canonical digest and recorded disposition.",
+    "path": "docs/security-guide.md",
+    "scope": "Owner has held cybersecurity-related work; no security review performed.",
+    "substantive_review_performed": false,
+    "upstream_body_fetched": false,
+    "work_order": "P3 held subscope and P8 in data/development_plan.json"
+  },
+  "prior_phase_evidence_digests_verified": {
+    "evaluation": 0,
+    "research": 13,
+    "revision": 7
+  },
+  "research_status": "in_progress",
+  "resource_inventory": {
+    "SKILL.md": {
+      "exact_upstream_blob_verified": true,
+      "git_mode": "100644",
+      "mirror_canonical_sha256": "c0090361f2f9999c81050beb7d65aaf4338094559bd227d944aafbf1500286fe",
+      "status": "reviewed",
+      "upstream_git_blob": "07ca260903d20aedb6a2293ae3eb677d13cafcab",
+      "upstream_size": 22063
+    },
+    "assets/templates/.gitkeep": {
+      "exact_upstream_blob_verified": true,
+      "git_mode": "100644",
+      "mirror_canonical_sha256": "3733477b18dd35099f9e9134394f247012e8e573329132098d328d725846dff9",
+      "status": "reviewed",
+      "upstream_git_blob": "2df04d440c45bb8314c91dd985092bcb04984b5d",
+      "upstream_size": 43
+    },
+    "docs/makefile-structure.md": {
+      "exact_upstream_blob_verified": true,
+      "git_mode": "100644",
+      "mirror_canonical_sha256": "c128dfeb981215cfe7b25957c8332dbc6ad757a8b8ae681eabebb048564df219",
+      "status": "reviewed",
+      "upstream_git_blob": "4091b4a17993165aed10d31ed1bf13e6462519a8",
+      "upstream_size": 11182
+    },
+    "docs/optimization-guide.md": {
+      "exact_upstream_blob_verified": true,
+      "git_mode": "100644",
+      "mirror_canonical_sha256": "8b928d0ac61c01fc83255ba96a29e480c9496d991f72c47f561b08558b1f7a6f",
+      "status": "reviewed",
+      "upstream_git_blob": "c43563f80b7d5bca8d4d29a12fd3c46cb239d2d0",
+      "upstream_size": 16254
+    },
+    "docs/patterns-guide.md": {
+      "exact_upstream_blob_verified": true,
+      "git_mode": "100644",
+      "mirror_canonical_sha256": "d1fd655e149df87b457bd85324c1c4e02fd858dd858cff5698508f196b34fe57",
+      "status": "reviewed",
+      "upstream_git_blob": "48ba36cac1a888b9d0ec9a0d5811dff19f8761c2",
+      "upstream_size": 12593
+    },
+    "docs/security-guide.md": {
+      "git_mode": "100644",
+      "mirror_canonical_sha256": "b976405ebff9c9fcb3a54f18557e3d201af3dd35fbf1e2b46c4406849d122824",
+      "status": "pending",
+      "upstream_git_blob": "b4f5a8a29e8306cedab559f458412ef5d4b050be",
+      "upstream_size": 8176
+    },
+    "docs/targets-guide.md": {
+      "exact_upstream_blob_verified": true,
+      "git_mode": "100644",
+      "mirror_canonical_sha256": "282faa5b0264c6ba8215072dfa7e30b4c39ba8aa5d15bc8c1b9c3a6cfdf2eaa8",
+      "status": "reviewed",
+      "upstream_git_blob": "8279592c6abf80f31decebd7d3c4cbae3143ee1c",
+      "upstream_size": 13243
+    },
+    "docs/variables-guide.md": {
+      "exact_upstream_blob_verified": true,
+      "git_mode": "100644",
+      "mirror_canonical_sha256": "25ed125126630a1f58bac17ce3f8d0ee69f4508074510d473b2c98152a90d12e",
+      "status": "reviewed",
+      "upstream_git_blob": "1e6ededce049773a8c13be28b00ae684b2982a8f",
+      "upstream_size": 12816
+    },
+    "scripts/add_standard_targets.sh": {
+      "exact_upstream_blob_verified": true,
+      "git_mode": "100755",
+      "mirror_canonical_sha256": "15a03d4651bc37947c375520fb58c5658bd5d6e5386bb58e227f4f96e8ee0ba9",
+      "status": "reviewed",
+      "upstream_git_blob": "032f32ca3523c9702244ae61914a4ffd76613093",
+      "upstream_size": 14273
+    },
+    "scripts/generate_makefile_template.sh": {
+      "exact_upstream_blob_verified": true,
+      "git_mode": "100755",
+      "mirror_canonical_sha256": "f85287a85ab0b152b2d7f8681642d616031896e4e75d45b78970de514a324747",
+      "status": "reviewed",
+      "upstream_git_blob": "71dc645219692b3f7e2681a7652bcf4924c30015",
+      "upstream_size": 15334
+    },
+    "test/test_helper_scripts.sh": {
+      "exact_upstream_blob_verified": true,
+      "git_mode": "100755",
+      "mirror_canonical_sha256": "238e329e79e7fd484a9d3e8340f71f5ae20343376d85ac69bfdc0e6e64674355",
+      "status": "reviewed",
+      "upstream_git_blob": "ca47f70c05398a6070735a3db5a2ea38b8faf1bd",
+      "upstream_size": 9102
+    }
+  },
+  "reviewed_resources": 10,
+  "schema_version": 1,
+  "scope": "Source identity, preservation of the prior nonsecurity component evidence and a narrowly scoped GNU Make VPATH and header rebuild control.",
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "c7b51244ed4d37fdb03e26ad3bd84acbf8efb19e24a7519b166fe54ea9b54796",
+    "skill_file_sha256": "c0090361f2f9999c81050beb7d65aaf4338094559bd227d944aafbf1500286fe"
+  },
+  "source_skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+  "total_resources": 11,
+  "upstream": {
+    "annotated_tag_sha": "ccdfca2021d8ea849b75f3ba825f4442e3307cc2",
+    "observed_main_commit": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
+    "release": "https://github.com/akin-ozer/cc-devops-skills/releases/tag/v1.0.0",
+    "release_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "repository": "akin-ozer/cc-devops-skills",
+    "same_package_git_inventory_at_both_commits": true,
+    "selection_policy": "latest GitHub release v1.0.0",
+    "source_path": "devops-skills-plugin/skills/makefile-generator/SKILL.md"
+  },
+  "vpath_component_control": {
+    "byte_identical_reports_from_two_fresh_workspaces": true,
+    "observations": [
+      "The pinned VPATH recipe proceeded past Make's prerequisite checks and failed to compile when the compiler could not resolve the header. The recipe never expanded CPPFLAGS.",
+      "Adding CPPFLAGS preserved Make's explicit header prerequisite. The initial executable printed 41. The no-op build preserved both binary digests and timestamps. Editing only the header recompiled and relinked the application, which printed 42.",
+      "The pinned pattern recipe with a compiler include flag and no header prerequisite continued to print 41 after the header changed. Adding the guide's generated dependency recipe produced a dependency file and compilation picked up the new value 42.",
+      "Deleting the tracked header produced a compiler error and preserved the last built objects. Restoring the header triggered a successful rebuild and printed 43."
+    ],
+    "process_receipt": {
+      "path": "artifacts/research/2026-12-01/makefile-source-hold/vpath-controls.json",
+      "sha256": "c7415a3277f9fac3ff0a617fd918fa0e6d257bcb87c9bda2ca1947d65f20da05"
+    },
+    "process_steps": 31,
+    "reproducer": {
+      "path": "artifacts/research/2026-12-01/makefile-source-hold/vpath-control.py.txt",
+      "sha256": "fc6566442aa068c416e365e19fda2ce4d885678c6d777d7a8dbdf90db4ee6df4"
+    },
+    "scope": "Four isolated Linux C fixtures with source, include and output directories kept separate. GNU Make's source lookup and the compiler search flags are qualified for these fixtures, along with header-driven incremental recompilation.",
+    "source": {
+      "commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "guide": "included/skills/by-category/coding-refactoring-repository-automation/latest-release-devops/makefile-generator/docs/makefile-structure.md",
+      "sha256": "c128dfeb981215cfe7b25957c8332dbc6ad757a8b8ae681eabebb048564df219"
+    },
+    "tool_versions": {
+      "cc": "cc (Debian 14.2.0-19) 14.2.0",
+      "make": "GNU Make 4.4.1"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "starting_manifest_revision": "41a14ee3b504ae73cbb059a2a6eae857b1827885",
+  "maintained_manifest_revision": "1b206df69196c2b73717c8d3b9d0a367e8c83137",
+  "starting_manifest_sha256": "1596761f7dc9c63de5b52b35844a58bc6f5dc019b4f67a65830b12038bd96e66",
+  "refreshed_manifest_sha256": "0951075e1200f83b6eb98b82f4aadca82a2cdc181a6c0e0e812261cb593d6297",
+  "manifest_matches_published_bytes": true,
+  "read_only_validation_preserved_stale_bytes": true,
+  "repeat_refresh_preserved_published_bytes": true,
+  "selected_records": {
+    "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md": {
+      "baseline_entrypoint": "63d1d02ac5120d95fbb1fef2f0e814008712d644793dc2308f2bb9edd1a9b80e",
+      "updated_entrypoint": "67c2be704ca38b8006899f97b9e008eab6db77b69f6def1fd6609d36d4487ffc"
+    },
+    "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md": {
+      "baseline_entrypoint": "a3cc4b980a204728706d66509164b3425386dd0f574bbad278a979e45e924d83",
+      "updated_entrypoint": "9b3e16c2c2ebdba28103f870468161602946979e13fe87494a69bb6a2b877d34"
+    },
+    "affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md": {
+      "baseline_entrypoint": "616f4264a1b82d70280cb16f02e9e1c87568bf9c7642b2b654337808abfc60fb",
+      "updated_entrypoint": "8e056c16efd451ac52b12ab42a12cb7eef23d577fa76dcb3b2a06d19f9ed64bd"
+    }
+  },
+  "focused_cases_passed": 28
+}

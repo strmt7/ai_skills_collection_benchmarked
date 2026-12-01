@@ -1,0 +1,497 @@
+{
+  "guide_snippet_sha256": {
+    "VPATH": "739c6e67e656afeb5b23d16e4499a984aa7be2397c22b7a4fb9303007f937958",
+    "automatic_dependencies": "bc31b76109f70686464bdb67041091200dfdbdef0a4e5392f0bcba87c77a60e8",
+    "vpath": "72860dbf88286c2c834a864c77f7b4bd6710c60ecbfe324872ec8bd9d3c294f9"
+  },
+  "scenario_results": {
+    "explicit_header_dependency_output": [
+      41,
+      42
+    ],
+    "generated_dependency_fixture_missing_header": "expected compiler error",
+    "pattern_with_generated_dependencies_output": [
+      41,
+      42,
+      43
+    ],
+    "pattern_without_header_dependency_output": [
+      41,
+      41
+    ],
+    "pinned_vpath_recipe_without_compiler_include_flags": "expected compiler error"
+  },
+  "schema_version": 1,
+  "source": {
+    "commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "guide": "included/skills/by-category/coding-refactoring-repository-automation/latest-release-devops/makefile-generator/docs/makefile-structure.md",
+    "sha256": "c128dfeb981215cfe7b25957c8332dbc6ad757a8b8ae681eabebb048564df219"
+  },
+  "steps": [
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "main.o",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include",
+        "VPATH=../source/src:../source/include:../source/lib"
+      ],
+      "exit_code": 2,
+      "label": "pinned recipe finds source but compiler cannot find header",
+      "stderr": "../source/src/main.c:2:10: fatal error: common.h: No such file or directory\n    2 | #include \"common.h\"\n      |          ^~~~~~~~~~\ncompilation terminated.\nmake: *** [Makefile:6: main.o] Error 1\n",
+      "stdout": "/usr/bin/cc -c ../source/src/main.c -o main.o\n",
+      "working_directory": "vpath-without-compiler-search/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include",
+        "VPATH=../source/src:../source/include:../source/lib"
+      ],
+      "exit_code": 0,
+      "label": "initial compile and link",
+      "stderr": "",
+      "stdout": "/usr/bin/cc -I../source/include -c ../source/src/main.c -o main.o\n/usr/bin/cc main.o -o app\n",
+      "working_directory": "vpath-explicit-header/out"
+    },
+    {
+      "argv": [
+        "./app"
+      ],
+      "exit_code": 0,
+      "label": "initial executable output",
+      "stderr": "",
+      "stdout": "41\n",
+      "working_directory": "vpath-explicit-header/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "--question",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include",
+        "VPATH=../source/src:../source/include:../source/lib"
+      ],
+      "exit_code": 0,
+      "label": "initial up-to-date status",
+      "stderr": "",
+      "stdout": "",
+      "working_directory": "vpath-explicit-header/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include",
+        "VPATH=../source/src:../source/include:../source/lib"
+      ],
+      "exit_code": 0,
+      "label": "no-op rebuild",
+      "stderr": "",
+      "stdout": "make: 'app' is up to date.\n",
+      "working_directory": "vpath-explicit-header/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "--question",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include",
+        "VPATH=../source/src:../source/include:../source/lib"
+      ],
+      "exit_code": 1,
+      "label": "header edit marks app out of date",
+      "stderr": "",
+      "stdout": "",
+      "working_directory": "vpath-explicit-header/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include",
+        "VPATH=../source/src:../source/include:../source/lib"
+      ],
+      "exit_code": 0,
+      "label": "header edit compiles and relinks",
+      "stderr": "",
+      "stdout": "/usr/bin/cc -I../source/include -c ../source/src/main.c -o main.o\n/usr/bin/cc main.o -o app\n",
+      "working_directory": "vpath-explicit-header/out"
+    },
+    {
+      "argv": [
+        "./app"
+      ],
+      "exit_code": 0,
+      "label": "rebuilt executable output",
+      "stderr": "",
+      "stdout": "42\n",
+      "working_directory": "vpath-explicit-header/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "--question",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include",
+        "VPATH=../source/src:../source/include:../source/lib"
+      ],
+      "exit_code": 0,
+      "label": "rebuilt app up to date",
+      "stderr": "",
+      "stdout": "",
+      "working_directory": "vpath-explicit-header/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "initial compile and link",
+      "stderr": "",
+      "stdout": "/usr/bin/cc -I../source/include -c ../source/src/main.c -o main.o\n/usr/bin/cc main.o -o app\n",
+      "working_directory": "pattern-without-header-dependency/out"
+    },
+    {
+      "argv": [
+        "./app"
+      ],
+      "exit_code": 0,
+      "label": "initial executable output",
+      "stderr": "",
+      "stdout": "41\n",
+      "working_directory": "pattern-without-header-dependency/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "--question",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "initial up-to-date status",
+      "stderr": "",
+      "stdout": "",
+      "working_directory": "pattern-without-header-dependency/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "no-op rebuild",
+      "stderr": "",
+      "stdout": "make: 'app' is up to date.\n",
+      "working_directory": "pattern-without-header-dependency/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "--question",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "pattern without a header dependency reports app current",
+      "stderr": "",
+      "stdout": "",
+      "working_directory": "pattern-without-header-dependency/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "pattern without a header dependency leaves binaries untouched",
+      "stderr": "",
+      "stdout": "make: 'app' is up to date.\n",
+      "working_directory": "pattern-without-header-dependency/out"
+    },
+    {
+      "argv": [
+        "./app"
+      ],
+      "exit_code": 0,
+      "label": "stale executable output after header edit",
+      "stderr": "",
+      "stdout": "41\n",
+      "working_directory": "pattern-without-header-dependency/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "initial compile and link",
+      "stderr": "",
+      "stdout": "/usr/bin/cc -I../source/include  -MMD -MP -c ../source/src/main.c -o main.o\n/usr/bin/cc main.o -o app\n",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "./app"
+      ],
+      "exit_code": 0,
+      "label": "initial executable output",
+      "stderr": "",
+      "stdout": "41\n",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "--question",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "initial up-to-date status",
+      "stderr": "",
+      "stdout": "",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "no-op rebuild",
+      "stderr": "",
+      "stdout": "make: 'app' is up to date.\n",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "--question",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 1,
+      "label": "header edit marks app out of date",
+      "stderr": "",
+      "stdout": "",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "header edit compiles and relinks",
+      "stderr": "",
+      "stdout": "/usr/bin/cc -I../source/include  -MMD -MP -c ../source/src/main.c -o main.o\n/usr/bin/cc main.o -o app\n",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "./app"
+      ],
+      "exit_code": 0,
+      "label": "rebuilt executable output",
+      "stderr": "",
+      "stdout": "42\n",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "--question",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "rebuilt app up to date",
+      "stderr": "",
+      "stdout": "",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 2,
+      "label": "removed header fails the recipe instead of silently reusing objects",
+      "stderr": "../source/src/main.c:2:10: fatal error: common.h: No such file or directory\n    2 | #include \"common.h\"\n      |          ^~~~~~~~~~\ncompilation terminated.\nmake: *** [Makefile:7: main.o] Error 1\n",
+      "stdout": "/usr/bin/cc -I../source/include  -MMD -MP -c ../source/src/main.c -o main.o\n",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "--question",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 1,
+      "label": "header edit marks app out of date",
+      "stderr": "",
+      "stdout": "",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "header edit compiles and relinks",
+      "stderr": "",
+      "stdout": "/usr/bin/cc -I../source/include  -MMD -MP -c ../source/src/main.c -o main.o\n/usr/bin/cc main.o -o app\n",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "./app"
+      ],
+      "exit_code": 0,
+      "label": "rebuilt executable output",
+      "stderr": "",
+      "stdout": "43\n",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--no-builtin-rules",
+        "--no-builtin-variables",
+        "--jobs=1",
+        "--question",
+        "app",
+        "CC=/usr/bin/cc",
+        "CPPFLAGS=-I../source/include"
+      ],
+      "exit_code": 0,
+      "label": "rebuilt app up to date",
+      "stderr": "",
+      "stdout": "",
+      "working_directory": "pattern-with-generated-dependencies/out"
+    },
+    {
+      "argv": [
+        "/usr/bin/make",
+        "--version"
+      ],
+      "exit_code": 0,
+      "label": "make version",
+      "stderr": "",
+      "stdout": "GNU Make 4.4.1\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2023 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+      "working_directory": "."
+    },
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "label": "cc version",
+      "stderr": "",
+      "stdout": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "working_directory": "."
+    }
+  ],
+  "tool_versions": {
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "make": "GNU Make 4.4.1"
+  }
+}

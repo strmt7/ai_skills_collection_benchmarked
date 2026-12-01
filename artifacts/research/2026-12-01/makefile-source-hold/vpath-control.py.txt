@@ -1,0 +1,231 @@
+"""Exercise the locked Makefile guide's VPATH examples with real out-of-tree C builds."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import time
+from pathlib import Path
+
+GUIDE = Path(
+    "included/skills/by-category/coding-refactoring-repository-automation/"
+    "latest-release-devops/makefile-generator/docs/makefile-structure.md"
+)
+GUIDE_SHA256 = "c128dfeb981215cfe7b25957c8332dbc6ad757a8b8ae681eabebb048564df219"
+PINNED_COMMIT = "7fe7595e4512f8ce43dcf956aa5190b96d627dd1"
+MAKE = "/usr/bin/make"
+CC = "/usr/bin/cc"
+ENV = {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}
+COMPILE = "\t$(CC) -c $< -o $@"
+COMPILE_WITH_CPPFLAGS = "\t$(CC) $(CPPFLAGS) -c $< -o $@"
+LINK = "app: main.o\n\t$(CC) $^ -o $@\n"
+BINARIES = ("main.o", "app")
+PROGRAM = """#include <stdio.h>
+#include "common.h"
+
+int main(void) {
+    return printf("%d\\n", FIXTURE_VALUE) < 0;
+}
+"""
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def snippet(guide: str, heading: str) -> str:
+    section = guide.split(heading + "\n", 1)[1]
+    return section.split("```makefile\n", 1)[1].split("```", 1)[0]
+
+
+def set_header(path: Path, value: int, *, newer_than: int | None = None) -> None:
+    if newer_than is not None:
+        deadline = time.monotonic() + 2
+        while time.time_ns() <= newer_than + 1_000_000_000:
+            assert time.monotonic() < deadline
+            time.sleep(0.02)
+    path.write_text(f"#define FIXTURE_VALUE {value}\n", encoding="utf-8")
+    if newer_than is not None:
+        assert path.stat().st_mtime_ns > newer_than
+
+
+class Controls:
+    def __init__(self, workspace: Path):
+        self.workspace = workspace
+        self.steps: list[dict] = []
+
+    def step(self, label: str, args: list[str], cwd: Path, status: int = 0):
+        result = subprocess.run(
+            args, cwd=cwd, env=ENV, capture_output=True, check=False,
+            text=True, encoding="utf-8", timeout=5,
+        )
+        self.steps.append({
+            "label": label,
+            "argv": args,
+            "working_directory": cwd.relative_to(self.workspace).as_posix(),
+            "exit_code": result.returncode,
+            "stdout": result.stdout,
+            "stderr": result.stderr,
+        })
+        assert result.returncode == status, self.steps[-1]
+        return result
+
+    def fixture(self, name: str, makefile: str) -> tuple[Path, Path, Path]:
+        project = self.workspace / name
+        source = project / "source/src/main.c"
+        header = project / "source/include/common.h"
+        build = project / "out"
+        for folder in (source.parent, header.parent, project / "source/lib", build):
+            folder.mkdir(parents=True)
+        source.write_text(PROGRAM, encoding="utf-8")
+        set_header(header, 41)
+        (build / "Makefile").write_text(makefile, encoding="utf-8")
+        return source, header, build
+
+    def make(
+        self, label: str, build: Path, target: str, *,
+        status: int = 0, question: bool = False, broad_search: bool = False,
+    ):
+        options = [MAKE, "--no-builtin-rules", "--no-builtin-variables", "--jobs=1"]
+        if question:
+            options.append("--question")
+        variables = [f"CC={CC}", "CPPFLAGS=-I../source/include"]
+        if broad_search:
+            variables.append("VPATH=../source/src:../source/include:../source/lib")
+        return self.step(label, [*options, target, *variables], build, status)
+
+    def app(self, label: str, build: Path, value: int) -> None:
+        assert self.step(label, ["./app"], build).stdout == f"{value}\n"
+
+    def initial(self, build: Path, *, broad_search: bool) -> dict:
+        run = self.make("initial compile and link", build, "app", broad_search=broad_search)
+        assert "../source/src/main.c" in run.stdout and "-I../source/include" in run.stdout
+        assert "-c" in run.stdout and "main.o -o app" in run.stdout
+        self.app("initial executable output", build, 41)
+        artifacts = snapshot(build)
+        self.make("initial up-to-date status", build, "app", question=True, broad_search=broad_search)
+        idle = self.make("no-op rebuild", build, "app", broad_search=broad_search)
+        assert f"{CC} " not in idle.stdout and snapshot(build) == artifacts
+        return artifacts
+
+    def after_edit(self, build: Path, value: int, *, broad_search: bool) -> None:
+        self.make("header edit marks app out of date", build, "app", status=1,
+                  question=True, broad_search=broad_search)
+        run = self.make("header edit compiles and relinks", build, "app", broad_search=broad_search)
+        assert "../source/src/main.c" in run.stdout and "main.o -o app" in run.stdout
+        self.app("rebuilt executable output", build, value)
+        self.make("rebuilt app up to date", build, "app", question=True, broad_search=broad_search)
+
+
+def snapshot(build: Path) -> dict:
+    return {
+        name: (item.stat().st_mtime_ns, digest(item.read_bytes()))
+        for name in ("main.o", "main.d", "app")
+        if (item := build / name).is_file()
+    }
+
+
+def exercise(guide: str, workspace: Path) -> dict:
+    vpath = snippet(guide, "### VPATH for Source Directories")
+    pattern = snippet(guide, "### vpath Directive (More Specific)")
+    automatic = snippet(guide, "### Automatic Dependency Generation (Recommended)")
+    auto_compile = next(line for line in automatic.splitlines() if "-MMD -MP -c" in line)
+    assert vpath.count(COMPILE) == pattern.count(COMPILE) == 1
+    controls = Controls(workspace)
+
+    _, _, build = controls.fixture("vpath-without-compiler-search", vpath)
+    missing = controls.make("pinned recipe finds source but compiler cannot find header", build,
+                            "main.o", status=2, broad_search=True)
+    assert "../source/src/main.c" in missing.stdout
+    assert "fatal error: common.h: No such file or directory" in missing.stderr
+    assert snapshot(build) == {}
+
+    explicit = vpath.replace(COMPILE, COMPILE_WITH_CPPFLAGS) + "\n" + LINK
+    source, header, build = controls.fixture("vpath-explicit-header", explicit)
+    before = controls.initial(build, broad_search=True)
+    source_identity = (source.stat().st_mtime_ns, digest(source.read_bytes()))
+    set_header(header, 42, newer_than=before["main.o"][0])
+    controls.after_edit(build, 42, broad_search=True)
+    assert (source.stat().st_mtime_ns, digest(source.read_bytes())) == source_identity
+    assert all(snapshot(build)[name][1] != before[name][1] for name in BINARIES)
+    assert sorted(item.name for item in build.iterdir()) == ["Makefile", "app", "main.o"]
+
+    out_of_tree_pattern = pattern.replace("vpath %.c src", "vpath %.c ../source/src").replace(
+        "vpath %.h include", "vpath %.h ../source/include"
+    )
+    compiler_only = out_of_tree_pattern.replace(COMPILE, COMPILE_WITH_CPPFLAGS) + "\n" + LINK
+    _, header, build = controls.fixture("pattern-without-header-dependency", compiler_only)
+    before = controls.initial(build, broad_search=False)
+    set_header(header, 42, newer_than=before["main.o"][0])
+    controls.make("pattern without a header dependency reports app current", build, "app", question=True)
+    idle = controls.make("pattern without a header dependency leaves binaries untouched", build, "app")
+    assert f"{CC} " not in idle.stdout and snapshot(build) == before
+    controls.app("stale executable output after header edit", build, 41)
+
+    inferred = out_of_tree_pattern.replace(COMPILE, auto_compile) + "\n" + LINK + "\n-include main.d\n"
+    source, header, build = controls.fixture("pattern-with-generated-dependencies", inferred)
+    before = controls.initial(build, broad_search=False)
+    assert "../source/include/common.h" in (build / "main.d").read_text()
+    source_identity = (source.stat().st_mtime_ns, digest(source.read_bytes()))
+    set_header(header, 42, newer_than=before["main.o"][0])
+    controls.after_edit(build, 42, broad_search=False)
+    assert (source.stat().st_mtime_ns, digest(source.read_bytes())) == source_identity
+    assert all(snapshot(build)[name][1] != before[name][1] for name in BINARIES)
+    built = snapshot(build)
+    header.unlink()
+    removed = controls.make("removed header fails the recipe instead of silently reusing objects",
+                            build, "app", status=2)
+    assert "fatal error: common.h: No such file or directory" in removed.stderr
+    assert all(snapshot(build)[name] == built[name] for name in BINARIES)
+    set_header(header, 43, newer_than=built["main.o"][0])
+    controls.after_edit(build, 43, broad_search=False)
+    assert sorted(item.name for item in build.iterdir()) == ["Makefile", "app", "main.d", "main.o"]
+    assert not list(workspace.glob("*/source/**/*.[od]"))
+    assert not list(workspace.glob("*/source/**/app"))
+
+    return {
+        "guide_snippet_sha256": {
+            name: digest(text.encode("utf-8"))
+            for name, text in (("VPATH", vpath), ("vpath", pattern), ("automatic_dependencies", automatic))
+        },
+        "tool_versions": {
+            name: controls.step(f"{name} version", [tool, "--version"], workspace).stdout.splitlines()[0]
+            for name, tool in (("make", MAKE), ("cc", CC))
+        },
+        "scenario_results": {
+            "pinned_vpath_recipe_without_compiler_include_flags": "expected compiler error",
+            "explicit_header_dependency_output": [41, 42],
+            "pattern_without_header_dependency_output": [41, 41],
+            "pattern_with_generated_dependencies_output": [41, 42, 43],
+            "generated_dependency_fixture_missing_header": "expected compiler error",
+        },
+        "steps": controls.steps,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workspace", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    workspace = args.workspace.resolve()
+    output = args.output.resolve()
+    assert not workspace.exists() and not output.exists()
+    assert not output.is_relative_to(workspace)
+    raw = GUIDE.read_bytes()
+    assert digest(raw) == GUIDE_SHA256
+    workspace.mkdir()
+    report = exercise(raw.decode("utf-8"), workspace)
+    with output.open("x", encoding="utf-8", newline="\n") as stream:
+        json.dump({
+            "schema_version": 1,
+            "source": {"guide": GUIDE.as_posix(), "sha256": GUIDE_SHA256, "commit": PINNED_COMMIT},
+            **report,
+        }, stream, indent=2, sort_keys=True)
+        stream.write("\n")
+
+
+if __name__ == "__main__":
+    main()

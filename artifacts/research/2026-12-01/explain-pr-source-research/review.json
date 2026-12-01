@@ -1,0 +1,80 @@
+{
+  "collection_revision": "1a4446010f07152647400acbdbdb1fd7b84131f5",
+  "date": "2026-12-01",
+  "hosted_control": {
+    "historical_snapshot_counts": [
+      6,
+      7
+    ],
+    "matched_file_count": 7,
+    "missing_binary_patches": 4,
+    "path": "artifacts/research/2026-12-01/explain-pr-source-research/github-controls.json",
+    "pull_request": "https://github.com/matplotlib/matplotlib/pull/32664",
+    "sha256": "5806817d18b144f27545cca3be098c4f1a0bbc1146595058b28d80dd2ef90f62"
+  },
+  "kind": "source-resource-and-github-control-review",
+  "prior_phase_evidence_digests_verified": {
+    "evaluation": 0,
+    "research": 9,
+    "revision": 1
+  },
+  "research_observations": [
+    "The pinned and current entrypoints use the first 200 lines for a diff over 400 lines. The current instruction body matches the pinned body after the compatibility field removal.",
+    "The current README adds several installation paths and a UTF-8 byte order mark. The README install paths are outside these PR data controls.",
+    "The five unchanged upstream eval definitions include the excerpt policy. One expects confirmation before posting and another assumes an explicit comment request.",
+    "The maintained overlay addresses incomplete coverage, revision identity and explicit posting intent."
+  ],
+  "research_status": "complete",
+  "resources": {
+    "README.md": {
+      "canonical_mirror_sha256": "8ac4af8c1a1da030636796c186e93b8c580f7c7562be1b359f2c597749db7d70",
+      "observed_main_git_blob": "902abb8ef470c5bece99b9d8f6b31675ef592545",
+      "observed_main_raw_sha256": "4b887053a6bd1e42001931fd031a65841e59ad20d7b91ccb0b7240a00b3c9b24",
+      "pinned_git_blob": "4299a667a7eecab263e33b65991413b5f49ca853",
+      "pinned_raw_sha256": "8ac4af8c1a1da030636796c186e93b8c580f7c7562be1b359f2c597749db7d70"
+    },
+    "SKILL.md": {
+      "canonical_mirror_sha256": "a092ecb1dc1ab0f493c3cb94980be73cc0e8ecbd6a0789fa4e822d71e558e733",
+      "observed_main_git_blob": "28f31fea6f07120fed114b16cab6165d9cac17a8",
+      "observed_main_raw_sha256": "eee76cb7ca0a3db6cf76b966f1efd0a7f530f0a4a11eddd0ec4578d5714408fa",
+      "pinned_git_blob": "ada7b973d18212cca6522548d6ed47c2b65f1e40",
+      "pinned_raw_sha256": "a0c22a5941a24cc5584394f169d929a0d8aa751cac8e740bd659a622d353dbfb"
+    },
+    "evals/evals.json": {
+      "canonical_mirror_sha256": "d48bd70066928d020d9f10527287ba33ecbcf1877f0c3818465e931e6bf87241",
+      "observed_main_git_blob": "420c12abbb446daa9b7556d1cd4cb5271e5965b8",
+      "observed_main_raw_sha256": "d48bd70066928d020d9f10527287ba33ecbcf1877f0c3818465e931e6bf87241",
+      "pinned_git_blob": "420c12abbb446daa9b7556d1cd4cb5271e5965b8",
+      "pinned_raw_sha256": "d48bd70066928d020d9f10527287ba33ecbcf1877f0c3818465e931e6bf87241"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Three pinned resources, their current upstream counterparts and source-grounded changed-file, binary and historical snapshot controls. Revision and evaluation phases retain their prior scope.",
+  "source_signature": {
+    "commit_sha": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+    "skill_dir_sha256": "96c4ceb9fbfc4411c8ba48fcd97de92b370f74acb106738166d3c1eaecdac80f",
+    "skill_file_sha256": "a092ecb1dc1ab0f493c3cb94980be73cc0e8ecbd6a0789fa4e822d71e558e733"
+  },
+  "source_skill_id": "varnan-tech-opendirectory-packages-cli-skills-explain-this-pr-skill-md",
+  "synthetic_diff_control": {
+    "checks_passed": 6,
+    "diff_lines": 513,
+    "diff_sha256": "fb7ef14cb12da27071adf2143f332aa41bd38ba4244c441648bbcce308b96ab3",
+    "excerpt_lines": 200,
+    "git_version": "git version 2.56.1",
+    "source": "artifacts/repaired-skill-readiness/explain-pr-diff-v1/control.py",
+    "source_sha256": "4cc67bdd9946986ee7f0139033eac25252d534a8d7d25cf6276d17ae300fc8f7"
+  },
+  "upstream": {
+    "current_root_mit_license_git_blob": "680d3188772d0883d47056b4f66b207b3f1f4c65",
+    "duplicate_top_level_package_at_pin": true,
+    "generated_tree_untracked_at": "5ca5bcee685b2bff4f1a89b672ad69fd7f5c0388",
+    "latest_release_result": "GitHub API 404 for the accessible public repository",
+    "license_scope": "The pinned package README declares MIT and the prior pinned-tree inventory found no full package or root license. The MIT file above belongs to the later tree.",
+    "observed_current_path": "skills/explain-this-pr/SKILL.md",
+    "observed_main_commit": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+    "pinned_source_path": "packages/cli/skills/explain-this-pr/SKILL.md",
+    "repository": "Varnan-Tech/opendirectory",
+    "selection_policy": "default-branch HEAD; GitHub API reported no latest release"
+  }
+}

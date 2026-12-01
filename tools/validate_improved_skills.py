@@ -4,12 +4,15 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import re
+from contextlib import AbstractContextManager, nullcontext
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from _catalog_publication import _writer_guard, checked_path
 from _lib_b.frontmatter_utils import parse
-from _lib_b.io_utils import read_json
+from _lib_b.io_utils import read_json, write_json
 from _source_history import historical_entries
 from build_catalog import sha256_file
 
@@ -24,6 +27,52 @@ def inside(root: Path, value: Any) -> Path:
     if not path.resolve().is_relative_to(root.resolve()):
         raise ValueError("manifest path escapes the repository")
     return path.resolve()
+
+
+def canonical_package_path(name: Any) -> bool:
+    return (
+        isinstance(name, str)
+        and "\\" not in name
+        and ":" not in name
+        and not PurePosixPath(name).is_absolute()
+        and PurePosixPath(name).as_posix() == name
+        and ".." not in PurePosixPath(name).parts
+    )
+
+
+def refresh_packages(manifest: Any, skill_ids: list[str], root: Path) -> dict[str, Any]:
+    """Rehash declared maintained files before validating the entire candidate."""
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("skills"), list):
+        raise ValueError("Overlay manifest must contain a skills list")
+    candidate = copy.deepcopy(manifest)
+    selected = set(skill_ids)
+    records = [
+        item
+        for item in candidate["skills"]
+        if isinstance(item, dict) and isinstance(item.get("skill_id"), str) and item["skill_id"] in selected
+    ]
+    missing = selected - {item["skill_id"] for item in records}
+    if missing:
+        raise ValueError("unknown overlay skill IDs: " + ", ".join(sorted(missing)))
+    if not selected:
+        raise ValueError("select at least one overlay skill ID")
+    for item in records:
+        skill_id = item["skill_id"]
+        overlay = checked_path(root, item["overlay_path"])
+        package = item.get("package_file_sha256")
+        if not isinstance(package, dict) or "SKILL.md" not in package:
+            raise ValueError(f"{skill_id}: complete package file hashes required")
+        original = checked_path(root, item["original_path"])
+        for name in package:
+            if not canonical_package_path(name):
+                raise ValueError(f"{skill_id}: invalid package hash record")
+            file = checked_path(overlay, name)
+            if not file.is_file():
+                raise ValueError(f"{skill_id}: package input must be a regular file: {name}")
+            if name != "LICENSE" and not name.startswith("provenance/") and file != original:
+                package[name] = sha256_file(file)
+        item["overlay_sha256"] = package["SKILL.md"]
+    return candidate
 
 
 def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[str]:
@@ -111,12 +160,7 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
                         actual_files[file.relative_to(overlay).as_posix()] = sha256_file(file)
                 for name, digest in package_files.items():
                     if (
-                        not isinstance(name, str)
-                        or "\\" in name
-                        or ":" in name
-                        or PurePosixPath(name).is_absolute()
-                        or PurePosixPath(name).as_posix() != name
-                        or ".." in PurePosixPath(name).parts
+                        not canonical_package_path(name)
                         or not isinstance(digest, str)
                         or not re.fullmatch(r"[0-9a-f]{64}", digest)
                     ):
@@ -133,6 +177,12 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=ROOT / "data/improved_skills_manifest.json")
+    parser.add_argument(
+        "--refresh-package",
+        action="append",
+        metavar="SKILL_ID",
+        help="Refresh declared maintained file hashes for an exact catalog skill ID. Repeat to select more.",
+    )
     parser.add_argument("--json", action="store_true")
     return parser
 
@@ -142,8 +192,21 @@ def main(argv: list[str] | None = None) -> int:
 
     args = build_parser().parse_args(argv)
     try:
-        manifest = read_json(args.manifest)
-        errors = validate(manifest, read_json(ROOT / "data/skills_catalog.json"), ROOT)
+        manifest_path = args.manifest
+        guard: AbstractContextManager[None] = nullcontext()
+        if args.refresh_package is not None:
+            manifest_path = manifest_path.resolve()
+            staging = checked_path(manifest_path.parent, f".venv/{manifest_path.name}.refresh")
+            staging.mkdir(parents=True, exist_ok=True)
+            guard = _writer_guard(staging)
+        with guard:
+            manifest = read_json(manifest_path)
+            candidate = (
+                manifest if args.refresh_package is None else refresh_packages(manifest, args.refresh_package, ROOT)
+            )
+            errors = validate(candidate, read_json(ROOT / "data/skills_catalog.json"), ROOT)
+            if args.refresh_package is not None and not errors and candidate != manifest:
+                write_json(manifest_path, candidate)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         errors = [str(exc)]
     print(

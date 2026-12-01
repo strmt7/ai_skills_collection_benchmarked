@@ -372,7 +372,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Continue the source-bound queue after four complete ECC native package reviews. Qualify independent client activation and comparisons for the detached documentation and frontend revisions.",
+      "next_action": "Continue the source-bound queue after the completed ECC and Explain This PR source reviews. Use the scoped overlay hash refresh after maintained package edits, and qualify independent client activation and comparisons.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -466,6 +466,21 @@
           "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
           "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844",
           "scope": "Nine source resources, detached guide links, Linux React controls, Chromium viewport controls and current Next.js configuration."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/overlay-manifest-refresh/review.json",
+          "sha256": "6973b60879988ec1be810077224af626dd6d9bf4b77b29fff70cd002153b658b",
+          "scope": "Scoped overlay package hash refresh with unchanged provenance and exact matching published manifest bytes."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/explain-pr-source-research/review.json",
+          "sha256": "a38e59510e25107cc63fbe7e472e67f7046c1ad9c7039fac70929bb970ad5451",
+          "scope": "Complete pinned three-resource Explain This PR source review with hosted pagination, binary and historical snapshot controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/makefile-source-hold/review.json",
+          "sha256": "8e6271b8e1cf835e61b05c29764d8bb835c85bea3bc7ed2d43ab17a3048c57af",
+          "scope": "Makefile source verification and native C VPATH, header-search and incremental rebuild controls with the scoped security resource hold retained."
         }
       ]
     },

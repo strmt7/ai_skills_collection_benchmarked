@@ -1,0 +1,151 @@
+{
+  "after_response_sha256": "9a130cbba06f758e26c697e8976b617bd14c794cb694f90c150bb496e60382ca",
+  "before_response_sha256": "9a130cbba06f758e26c697e8976b617bd14c794cb694f90c150bb496e60382ca",
+  "binary_contents_without_patch": [
+    {
+      "base64_source_decoded_sha256": "7cb5e1a61276e4ddda64b7e1b09b952d7e1b3297fddbfb3071784f4a3a48cf33",
+      "byte_count": 6363,
+      "filename": "lib/matplotlib/tests/baseline_images/test_axes/twin_autoscale.png",
+      "format": "PNG signature verified",
+      "git_blob": "fc7d7df31b4c6e067bd9a1015553f91a21dc0a01"
+    },
+    {
+      "base64_source_decoded_sha256": "27949806550f2a1119ed34a74790ba36627de8429e855a8c6aa4fee0201eae4f",
+      "byte_count": 17593,
+      "filename": "lib/matplotlib/tests/baseline_images/test_image/rotate_image.png",
+      "format": "PNG signature verified",
+      "git_blob": "e63fd0e205e1907030b0a1daf20a103a9e5eef43"
+    },
+    {
+      "base64_source_decoded_sha256": "717a8c0c4c6798d644b608068b571482dc65356ca3b999a795292d89a57fd08b",
+      "byte_count": 10684,
+      "filename": "lib/matplotlib/tests/baseline_images/test_simplification/clipping_with_nans.png",
+      "format": "PNG signature verified",
+      "git_blob": "d917f280a66ee37ee9cd64962c8ec58a1e9b1464"
+    },
+    {
+      "base64_source_decoded_sha256": "8696fb3fd23aa60a96a2335bd307a4782f069851159e56b916a23a1c7895080c",
+      "byte_count": 16006,
+      "filename": "lib/matplotlib/tests/baseline_images/test_skew/skew_axes.png",
+      "format": "PNG signature verified",
+      "git_blob": "6e6e9a1a77f79cf2c3db7c5ef7188ba91b045dc2"
+    }
+  ],
+  "commits_response_sha256": "e95bd83074910f1965a2ccc21dbe5dfeeeed254c20f4f9afd94939c3624bf020",
+  "commits_url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664/commits?per_page=3&page=1",
+  "connector_behavior": "The text-only blob path refused a binary payload. The exact-revision GitHub file endpoint supplied base64 bytes for all four PNG files.",
+  "date": "2026-12-01",
+  "historical_snapshots": [
+    {
+      "base_commit": "ed25523818fb2fc1573225a5d13b6e32f4ff6070",
+      "filenames": [
+        "lib/matplotlib/tests/baseline_images/test_axes/twin_autoscale.png",
+        "lib/matplotlib/tests/baseline_images/test_image/rotate_image.png",
+        "lib/matplotlib/tests/baseline_images/test_simplification/clipping_with_nans.png",
+        "lib/matplotlib/tests/baseline_images/test_skew/skew_axes.png",
+        "lib/matplotlib/tests/test_agg.py",
+        "src/_backend_agg.h"
+      ],
+      "head_commit": "04a1d56daae1d6f2322316f8e22ec37922ed4163",
+      "response_sha256": "218de58ac0deecbfc4b3939e76126c53973be5c4e33b3d9768360fbc73115269",
+      "url": "https://api.github.com/repos/matplotlib/matplotlib/compare/ed25523818fb2fc1573225a5d13b6e32f4ff6070...04a1d56daae1d6f2322316f8e22ec37922ed4163"
+    },
+    {
+      "base_commit": "ed25523818fb2fc1573225a5d13b6e32f4ff6070",
+      "filenames": [
+        "doc/api/next_api_changes/behavior/agg_clip_line_width.rst",
+        "lib/matplotlib/tests/baseline_images/test_axes/twin_autoscale.png",
+        "lib/matplotlib/tests/baseline_images/test_image/rotate_image.png",
+        "lib/matplotlib/tests/baseline_images/test_simplification/clipping_with_nans.png",
+        "lib/matplotlib/tests/baseline_images/test_skew/skew_axes.png",
+        "lib/matplotlib/tests/test_agg.py",
+        "src/_backend_agg.h"
+      ],
+      "head_commit": "30d46bd40b441ed04ea84a52384d61d45b790bff",
+      "response_sha256": "c57a3632f54a40dc28fef1917ea23b434f758c283dba7db54be0b65bfd37d990",
+      "url": "https://api.github.com/repos/matplotlib/matplotlib/compare/ed25523818fb2fc1573225a5d13b6e32f4ff6070...30d46bd40b441ed04ea84a52384d61d45b790bff"
+    }
+  ],
+  "kind": "read-only-github-change-inventory-controls",
+  "late_file_absent_when_last_nonempty_page_is_omitted": "src/_backend_agg.h",
+  "metadata_during_pagination": {
+    "base_commit": "ed25523818fb2fc1573225a5d13b6e32f4ff6070",
+    "changed_files": 7,
+    "head_commit": "30d46bd40b441ed04ea84a52384d61d45b790bff",
+    "merged_at": "2026-11-26T04:26:23Z",
+    "number": 32664,
+    "state": "closed"
+  },
+  "metadata_url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664",
+  "new_file_at_later_head": "doc/api/next_api_changes/behavior/agg_clip_line_width.rst",
+  "pages": [
+    {
+      "entries": [
+        {
+          "filename": "doc/api/next_api_changes/behavior/agg_clip_line_width.rst",
+          "patch_present": true,
+          "sha": "e8baa622f0f524e76cd38b5fdba1222dcee0edfd",
+          "status": "added"
+        },
+        {
+          "filename": "lib/matplotlib/tests/baseline_images/test_axes/twin_autoscale.png",
+          "patch_present": false,
+          "sha": "fc7d7df31b4c6e067bd9a1015553f91a21dc0a01",
+          "status": "modified"
+        },
+        {
+          "filename": "lib/matplotlib/tests/baseline_images/test_image/rotate_image.png",
+          "patch_present": false,
+          "sha": "e63fd0e205e1907030b0a1daf20a103a9e5eef43",
+          "status": "modified"
+        }
+      ],
+      "response_sha256": "5742a586e992c5dbc4b13af8f25df0b97bce4c4f3a3e8b498a609600d65ff8b6",
+      "url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664/files?per_page=3&page=1"
+    },
+    {
+      "entries": [
+        {
+          "filename": "lib/matplotlib/tests/baseline_images/test_simplification/clipping_with_nans.png",
+          "patch_present": false,
+          "sha": "d917f280a66ee37ee9cd64962c8ec58a1e9b1464",
+          "status": "modified"
+        },
+        {
+          "filename": "lib/matplotlib/tests/baseline_images/test_skew/skew_axes.png",
+          "patch_present": false,
+          "sha": "6e6e9a1a77f79cf2c3db7c5ef7188ba91b045dc2",
+          "status": "modified"
+        },
+        {
+          "filename": "lib/matplotlib/tests/test_agg.py",
+          "patch_present": true,
+          "sha": "74af25bdd9707d35229f142dc188e10d23859b7c",
+          "status": "modified"
+        }
+      ],
+      "response_sha256": "4905d1a9e8ae0695a7a8fde767270b6b763ac2d888bbaaf368dc2b776d0463d1",
+      "url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664/files?per_page=3&page=2"
+    },
+    {
+      "entries": [
+        {
+          "filename": "src/_backend_agg.h",
+          "patch_present": true,
+          "sha": "8613c5bf3983ec4c65450ef20bb727c1c00ca61d",
+          "status": "modified"
+        }
+      ],
+      "response_sha256": "e2f09c9bbbe818eeb376090de5837e0c30a652b66de3268880aaf66ad3dfcdb7",
+      "url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664/files?per_page=3&page=3"
+    },
+    {
+      "entries": [],
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664/files?per_page=3&page=4"
+    }
+  ],
+  "pull_request": "https://github.com/matplotlib/matplotlib/pull/32664",
+  "schema_version": 1,
+  "scope": "One closed public pull request with seven changed paths, four binary payloads and two historical head revisions. Evidence of a live concurrent update, the hosted 3000-file maximum and enterprise connector behavior remains outside this control."
+}

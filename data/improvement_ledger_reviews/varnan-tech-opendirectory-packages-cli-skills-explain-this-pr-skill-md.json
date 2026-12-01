@@ -1,0 +1,85 @@
+{
+  "base_phases_sha256": "3a10da63fa45e884ffe6f2ac008ee18280c342512cb9c4fee2de896c0b6d4e21",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-category-routing.md",
+          "sha256": "ebb12eeb2087d52667592165a53e37ec144ead27ab2f83e994dd857e371d1958"
+        },
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "docs/research-explain-this-pr.md",
+          "scope": "Scoped large-diff and source review, not an agent evaluation.",
+          "sha256": "4534c23809981d22152ec5135d12404c11e3c2f6d5be91e243d7c21ca1f63b77"
+        },
+        {
+          "path": "included/repaired/skills/by-category/coding-refactoring-repository-automation/reddit-verified-gtm-registry/explain-this-pr/repair.json",
+          "scope": "Maintained overlay for incomplete diff coverage and explicit posting intent.",
+          "sha256": "1272b1cb855fa56edbda8c00fa050b735dca85b2bcf3a5318c22d7e69bcae7b1"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/explain-pr-diff-v1/control.py",
+          "scope": "Synthetic diff control and source record; no model trial.",
+          "sha256": "4cc67bdd9946986ee7f0139033eac25252d534a8d7d25cf6276d17ae300fc8f7"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/explain-pr-diff-v1/windows-result.json",
+          "scope": "Synthetic diff control and source record; no model trial.",
+          "sha256": "62abd336d2ec87739ed8a2f50b42b6708ff556b797095718a1d4dcfabd14fa65"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/explain-pr-diff-v1/linux-result.json",
+          "scope": "Synthetic diff control and source record; no model trial.",
+          "sha256": "afb3546f4e15537a1f37a22c6ccab26518ac26248f81b2d3c478244e537613e4"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/explain-pr-diff-v1/raw/full.diff",
+          "scope": "Synthetic diff control and source record; no model trial.",
+          "sha256": "fb7ef14cb12da27071adf2143f332aa41bd38ba4244c441648bbcce308b96ab3"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/explain-pr-diff-v1/sources.json",
+          "scope": "Synthetic diff control and source record; no model trial.",
+          "sha256": "0cef32a67b2267c891fbbea97e48851759c233b3e64b8cb80a46be9356bc4104"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/explain-pr-source-research/review.json",
+          "scope": "Complete pinned resource review and read-only GitHub data controls.",
+          "sha256": "a38e59510e25107cc63fbe7e472e67f7046c1ad9c7039fac70929bb970ad5451"
+        }
+      ],
+      "open_work": [
+        "Independently evaluate agent behavior and broader PR types; synthetic excerpt control is not an efficacy benchmark."
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "README.md": {
+          "review_scope": "Complete pinned and current README read. Retained the pinned MIT declaration and recorded the later tree's root MIT file. Installation paths retain their existing scope.",
+          "sha256": "8ac4af8c1a1da030636796c186e93b8c580f7c7562be1b359f2c597749db7d70",
+          "status": "reviewed"
+        },
+        "SKILL.md": {
+          "review_scope": "Complete pinned and current instructions read. Synthetic excerpt, hosted paginated inventory, binary omissions and two historical head versions verified in bounded controls.",
+          "sha256": "a092ecb1dc1ab0f493c3cb94980be73cc0e8ecbd6a0789fa4e822d71e558e733",
+          "status": "reviewed"
+        },
+        "evals/evals.json": {
+          "review_scope": "Five complete unchanged upstream definitions read and compared with the instruction workflow. The cases remain upstream material.",
+          "sha256": "d48bd70066928d020d9f10527287ba33ecbcf1877f0c3818465e931e6bf87241",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+    "skill_dir_sha256": "96c4ceb9fbfc4411c8ba48fcd97de92b370f74acb106738166d3c1eaecdac80f",
+    "skill_file_sha256": "a092ecb1dc1ab0f493c3cb94980be73cc0e8ecbd6a0789fa4e822d71e558e733"
+  }
+}

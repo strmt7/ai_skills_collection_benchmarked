@@ -787,7 +787,6 @@
         "sha256": "5c174066b72b4a0a11fa7f7f1353e58eaa20be1bffda1119a0e8065b57ed3336"
       },
       "sources": [
-        "docs/skill-improvement-method.md",
         "tests/test_improvement_ledger.py",
         "tools/manage_improvement_ledger.py"
       ]
@@ -852,6 +851,18 @@
         "tools/_native_image_archive.py",
         "tools/_native_oci_image_archive.py",
         "tools/grade_swe_skills_submission.py"
+      ]
+    },
+    {
+      "id": "overlay-manifest-refresh",
+      "review": {
+        "path": "artifacts/research/2026-12-01/overlay-manifest-refresh/review.json",
+        "sha256": "6973b60879988ec1be810077224af626dd6d9bf4b77b29fff70cd002153b658b"
+      },
+      "sources": [
+        "docs/skill-improvement-method.md",
+        "tests/test_improved_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     }
   ],
@@ -1723,6 +1734,15 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/skill-review-queue/review.json",
+        "sha256": "5c174066b72b4a0a11fa7f7f1353e58eaa20be1bffda1119a0e8065b57ed3336"
+      },
+      "superseded_sources": [
+        "docs/skill-improvement-method.md"
       ]
     }
   ],

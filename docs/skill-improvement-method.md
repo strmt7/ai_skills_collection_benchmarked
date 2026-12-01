@@ -50,6 +50,17 @@ Run the ledger command without a mode after updating catalog pins. It keeps
 superseded or retired reviews in the ledger's history and validates the current
 reviews against their own source revisions.
 
+After editing declared files in a maintained overlay, refresh its package
+hashes with its exact catalog ID. Repeat `--refresh-package` to include multiple
+overlays in one update.
+
+```sh
+python tools/validate_improved_skills.py --refresh-package anthropics-skills-skills-mcp-builder-skill-md --json
+```
+
+The command validates the complete manifest before saving. Record package
+membership changes alongside the source edits.
+
 ## Design from the work
 
 For each skill, establish intended users and tasks, supported versions,

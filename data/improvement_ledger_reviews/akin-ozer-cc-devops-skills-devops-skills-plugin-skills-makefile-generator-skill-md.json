@@ -1,0 +1,149 @@
+{
+  "base_phases_sha256": "d74f7811b9848d4bd73aba471a106406012204fba2ae0545e2f0d0900237f5d6",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-makefile-parallelism.md",
+          "scope": "GNU Make 4.3 and 4.4.1 selected target-ordering controls; not an agent benchmark.",
+          "sha256": "f9771883d651ba8664d4ae8030538ccc0b2bd1c44d7462825110c694286b414a"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/make-parallel-controls/result.json",
+          "scope": "GNU Make 4.4.1 Linux container control for sibling-recipe overlap and a serial comparison.",
+          "sha256": "62cff8a0c3f7be69093ceb47202835b4b6fc91ccb074aaed0caf9dadb38b080a"
+        },
+        {
+          "path": "docs/research-makefile-generator-c.md",
+          "scope": "C application and Linux ELF library Makefile component controls; no agent efficacy result.",
+          "sha256": "7f70d35d6d50da4c482efe12fa5e67948c321d72ee81072e47bc3655bb15a793"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/makefile-generator-c-v1/reproduce.py",
+          "scope": "C application and Linux ELF library Makefile component controls; no agent efficacy result.",
+          "sha256": "2a13219d8af0bdaf7978d40e770b2cfdd44e682c18de3a5f95af6479d625e44a"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/makefile-generator-c-v1/result.json",
+          "scope": "C application and Linux ELF library Makefile component controls; no agent efficacy result.",
+          "sha256": "373cc31e0e5ce5026a9abb342de410a5718d7be11b7c7128882dc1bac64d819d"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/makefile-generator-c-v1/upstream-observation.json",
+          "scope": "C application and Linux ELF library Makefile component controls; no agent efficacy result.",
+          "sha256": "10efde0cef345dbaa66fc22c15e8efbcfef327c3c6ca14a9ef16dfbfd6e86704"
+        },
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "artifacts/research/2026-11-13/makefile-cpp/review.json",
+          "scope": "Independent C++ component controls and maintained overlay only; no whole-skill completion or model-efficacy result.",
+          "sha256": "df1db4d4b9e86347a8e20d615146036956b17cbf4cb3dd81e2eed63423100cf3"
+        },
+        {
+          "path": "artifacts/research/2026-11-13/makefile-standard-targets/review.json",
+          "scope": "Independent helper failure and preservation controls; no whole-skill completion or agent efficacy claim.",
+          "sha256": "67040e5a809f9baa77fefd0623b1f91953e2b97eb0c7f13386da9756700cbe3b"
+        },
+        {
+          "path": "artifacts/research/2026-11-13/makefile-optimization/review.json",
+          "scope": "Complete optimization guide read and eight source-grounded mechanism controls; no complete package qualification or model efficacy.",
+          "sha256": "8652d340315d1e10c6e09b27ad7d92c208c3fa1193648e070baba3b79fdee8ae"
+        },
+        {
+          "path": "artifacts/research/2026-11-13/makefile-guide-contracts/review.json",
+          "scope": "Five nonsecurity resource dispositions and 18 native correctness controls; no whole-package qualification or model efficacy.",
+          "sha256": "6ee4fe76b6776d6775503351471a5e4ad7726b54e846695a24a42cc3ee36635d"
+        },
+        {
+          "path": "artifacts/research/2026-11-13/makefile-go/review.json",
+          "scope": "Eleven source-generation cases and fourteen Go component/admission controls; no whole-package readiness or model efficacy.",
+          "sha256": "02e8aa2b038e20e5d99047a9080d1315c995b561404bcdf906f1f8a6b4f28eb0"
+        },
+        {
+          "path": "artifacts/research/2026-11-13/makefile-project-wrappers/review.json",
+          "scope": "Thirty-six Python/Java/generic component controls with scoped instruction repair; no whole-package readiness or model-efficacy result.",
+          "sha256": "5a7522ca9714acda243949731007f39a1b8da516cc46feb744a0220487fc371b"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/makefile-source-hold/review.json",
+          "scope": "Current and pinned inventory reconciliation, held guide disposition and GNU Make VPATH source lookup and incremental header controls.",
+          "sha256": "8e6271b8e1cf835e61b05c29764d8bb835c85bea3bc7ed2d43ab17a3048c57af"
+        }
+      ],
+      "open_work": [
+        "The pending docs/security-guide.md resource remains held under P3 and P8. Current v1.0.0 and main point to the same guide Git blob.",
+        "Qualify remaining guide examples and actual project/platform/build-system integrations; component coverage of every generator branch is not full readiness.",
+        "Move private Go/JDK qualification setup into maintained host-appropriate provisioners before claiming automatic end-user language SDK setup.",
+        "Independent model evaluation remains pending until launch and experiment gates pass."
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Complete entrypoint read; language generator contracts have scoped component evidence and separate maintained repairs. Broad project readiness, security and model gains remain unqualified.",
+          "sha256": "c0090361f2f9999c81050beb7d65aaf4338094559bd227d944aafbf1500286fe",
+          "status": "reviewed"
+        },
+        "assets/templates/.gitkeep": {
+          "review_scope": "Complete comment-only placeholder read; no executable or generated template content.",
+          "sha256": "3733477b18dd35099f9e9134394f247012e8e573329132098d328d725846dff9",
+          "status": "reviewed"
+        },
+        "docs/makefile-structure.md": {
+          "review_scope": "Complete guide read. Native controls cover recursive-directory execution, out-of-tree VPATH lookup, compiler include resolution and explicit or generated header prerequisites. Prior recursive-loop and fake-test findings are retained. POSIX portability and complete installation recipes remain unqualified.",
+          "sha256": "c128dfeb981215cfe7b25957c8332dbc6ad757a8b8ae681eabebb048564df219",
+          "status": "reviewed"
+        },
+        "docs/optimization-guide.md": {
+          "review_scope": "Complete guide read; eight native regeneration, recursive failure/success and diagnostic controls. Unsupported timing provenance recorded. Cache, distributed-build, PCH, LTO, other Make versions and performance claims remain unqualified.",
+          "sha256": "8b928d0ac61c01fc83255ba96a29e480c9496d991f72c47f561b08558b1f7a6f",
+          "status": "reviewed"
+        },
+        "docs/patterns-guide.md": {
+          "review_scope": "Complete guide read; configuration output identity, mixed-language equal-stem objects and active built-in rule distinctions tested. Go, Python, Docker, archive/shared-library and arbitrary source-layout examples remain unqualified.",
+          "sha256": "d1fd655e149df87b457bd85324c1c4e02fd858dd858cff5698508f196b34fe57",
+          "status": "reviewed"
+        },
+        "docs/security-guide.md": {
+          "scope_hold": "Owner has held cybersecurity-related work; no security review performed.",
+          "sha256": "b976405ebff9c9fcb3a54f18557e3d201af3dd35fbf1e2b46c4406849d122824",
+          "status": "pending"
+        },
+        "docs/targets-guide.md": {
+          "review_scope": "Complete guide read; real staged installation/uninstallation with a nested build-path target tested. Previous test-contract and rule-preservation findings retained; packaging, distcheck, host loader changes and other privileged commands not executed.",
+          "sha256": "282faa5b0264c6ba8215072dfa7e30b4c39ba8aa5d15bc8c1b9c3a6cfdf2eaa8",
+          "status": "reviewed"
+        },
+        "docs/variables-guide.md": {
+          "review_scope": "Complete guide read; undefined/explicit-empty settings, command-line replacement of project flags and actual required-header compilation tested. Installation conventions, external package discovery and every variable example are not fully qualified.",
+          "sha256": "25ed125126630a1f58bac17ce3f8d0ee69f4508074510d473b2c98152a90d12e",
+          "status": "reviewed"
+        },
+        "scripts/add_standard_targets.sh": {
+          "review_scope": "Complete helper read; actual GNU Make controls establish flat-rule preservation, dry-run byte preservation and four false-success cases. Installation, packaging and cleanup targets were not executed.",
+          "sha256": "15a03d4651bc37947c375520fb58c5658bd5d6e5386bb58e227f4f96e8ee0ba9",
+          "status": "reviewed"
+        },
+        "scripts/generate_makefile_template.sh": {
+          "review_scope": "Complete helper read; all seven declared types generated. C/C++, Go, Python, Java and generic have source-bound component controls with actual passing/failing operations. This does not qualify every project, guide example, installer or platform.",
+          "sha256": "f85287a85ab0b152b2d7f8681642d616031896e4e75d45b78970de514a324747",
+          "status": "reviewed"
+        },
+        "test/test_helper_scripts.sh": {
+          "review_scope": "Complete regression script read and executed unchanged in an owned Linux container; it passes while independent existing-rule and absent-test failures remain reproducible. Its text checks do not establish build or test correctness.",
+          "sha256": "238e329e79e7fd484a9d3e8340f71f5ae20343376d85ac69bfdc0e6e64674355",
+          "status": "reviewed"
+        }
+      },
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "c7b51244ed4d37fdb03e26ad3bd84acbf8efb19e24a7519b166fe54ea9b54796",
+    "skill_file_sha256": "c0090361f2f9999c81050beb7d65aaf4338094559bd227d944aafbf1500286fe"
+  }
+}
