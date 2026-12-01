@@ -1,0 +1,45 @@
+{
+  "source_sha256": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4",
+  "controls": [
+    {
+      "control": "normal",
+      "phase": {
+        "exit_code": null,
+        "termination_reason": "timeout",
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 2.5,
+        "elapsed_seconds": 2.504
+      },
+      "reaped_by_external_observer": [
+        {
+          "role": "descendant",
+          "exit": -9
+        }
+      ],
+      "log": "phase output\n"
+    },
+    {
+      "control": "timeout",
+      "phase": {
+        "exit_code": null,
+        "termination_reason": "timeout",
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 1.5,
+        "elapsed_seconds": 1.503
+      },
+      "reaped_by_external_observer": [
+        {
+          "role": "phase",
+          "exit": -9
+        },
+        {
+          "role": "descendant",
+          "exit": -9
+        }
+      ],
+      "log": "phase output\n"
+    }
+  ]
+}

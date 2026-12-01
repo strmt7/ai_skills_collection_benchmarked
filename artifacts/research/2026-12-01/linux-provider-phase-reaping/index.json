@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "errors": [],
+  "selected_files": 5,
+  "text_files": 5,
+  "excluded_files": {},
+  "native_index_status": {
+    "type": "project_status",
+    "indexing": false,
+    "total_chunks": 77,
+    "total_files": 5,
+    "languages": {
+      "python": 69,
+      "markdown": 8
+    },
+    "progress": null,
+    "index_exists": true
+  },
+  "daemon_exit_code": 0,
+  "source_root": "/workspace/ai_skills_collection_benchmarked",
+  "provider_root": "/workspace/ai_skills_collection_benchmarked",
+  "corpus": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1-linux-lifecycle-final",
+  "manifest_sha256": "4d3958c25e55629880da3d8880d4f87f1154f3d958e151b64fd2d3e44e3e64da",
+  "diagnostics": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1-linux-lifecycle-final/operations/392661bc61c9"
+}

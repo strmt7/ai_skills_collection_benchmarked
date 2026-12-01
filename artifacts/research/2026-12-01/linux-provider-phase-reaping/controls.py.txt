@@ -1,0 +1,54 @@
+import ctypes
+import hashlib
+import json
+import os
+import signal
+import sys
+import time
+from pathlib import Path
+
+root = Path.cwd()
+state = Path(__file__).parent
+run_dir = state / sys.argv[1]
+run_dir.mkdir(mode=0o700)
+sys.path.insert(0, sys.argv[2] if len(sys.argv) > 2 else str(root / 'tools'))
+import _linux_provider_process as supervisor
+
+libc = ctypes.CDLL(None, use_errno=True)
+if libc.prctl(36, 1, 0, 0, 0) != 0:
+    raise OSError(ctypes.get_errno(), 'cannot observe adopted children')
+body = '''
+import json, os, subprocess, sys, time
+from pathlib import Path
+child = subprocess.Popen([sys.executable, '-I', '-c', 'import time; time.sleep(20)'])
+Path(sys.argv[1]).write_text(json.dumps({'phase':os.getpid(),'descendant':child.pid,'group':os.getpgrp()}))
+print('phase output', flush=True)
+if sys.argv[2] == 'timeout':
+    time.sleep(20)
+raise SystemExit(7)
+'''
+rows = []
+for name, timeout in [('normal', 2.5), ('timeout', 1.5)]:
+    log = run_dir / (name + '.log')
+    marker = run_dir / (name + '-started.json')
+    with log.open('xb') as stream:
+        result = supervisor.run([sys.executable,'-I','-c',body,str(marker),name],run_dir,{},stream,timeout=timeout)
+    observed = json.loads(marker.read_bytes())
+    kinds = {pid:k for k,pid in observed.items()}
+    adopted=[]
+    end=time.monotonic()+3
+    while time.monotonic()<end:
+        try:
+            pid,status=os.waitpid(-1,os.WNOHANG)
+        except ChildProcessError:
+            break
+        if pid:
+            adopted.append({'role':kinds.get(pid, 'supervisor'), 'exit':os.waitstatus_to_exitcode(status)})
+        else:
+            time.sleep(0.01)
+    else:
+        os.killpg(observed['group'],signal.SIGKILL)
+        raise RuntimeError('the observer still owns live test children')
+    rows.append({'control':name,'phase':result,'reaped_by_external_observer':adopted,'log':log.read_text()})
+proof={'source_sha256':hashlib.sha256(Path(supervisor.__file__).read_bytes()).hexdigest(),'controls':rows}
+print(json.dumps(proof,indent=2))

@@ -15,6 +15,7 @@ from typing import IO, Any, BinaryIO
 
 MEMORY_LIMIT = 4 * 1024**3
 OUTPUT_LIMIT = 4 * 1024**2
+CLEANUP_TIMEOUT = 5
 
 
 def kill_group(group: int) -> None:
@@ -49,8 +50,10 @@ def run(
                     "-I",
                     "-B",
                     str(Path(__file__).resolve()),
+                    "reap",
                     str(timeout + 5),
                     str(receipt_write),
+                    str(-1 if guard_fd is None else guard_fd),
                     str(memory_limit),
                     *command,
                 ],
@@ -68,13 +71,16 @@ def run(
         try:
             exit_code, reason = collect(process.stdout, receipt_read, log, started + timeout)
         finally:
-            # The unreaped leader keeps the group ID reserved for cleanup.
+            # Closing the controller pipe lets the private group stop while the
+            # reaper stays alive to wait for the processes it adopts.
+            process.stdin.close()
             try:
+                process.wait(timeout=CLEANUP_TIMEOUT + 1)
+            except subprocess.TimeoutExpired:
                 with suppress(ProcessLookupError):
                     kill_group(process.pid)
-                process.wait(timeout=5)
+                process.wait(timeout=CLEANUP_TIMEOUT)
             finally:
-                process.stdin.close()
                 process.stdout.close()
     finally:
         os.close(receipt_read)
@@ -107,6 +113,69 @@ def collect(output: IO[bytes], status_fd: int, log: BinaryIO, deadline: float) -
                 return None, "output_limit"
 
 
+def reap(timeout: float, status_fd: int, guard_fd: int, memory_limit: int, command: list[str]) -> None:
+    if sys.platform == "linux":
+        import ctypes
+        from os import P_PID, WEXITED, WNOHANG, WNOWAIT, waitid, waitpid
+
+        # This dedicated process adopts orphan descendants of this phase only.
+        # The controller and any other commands it owns keep their usual parentage.
+        pr_set_child_subreaper = 36
+        libc = ctypes.CDLL(None, use_errno=True)
+        if libc.prctl(pr_set_child_subreaper, 1, 0, 0, 0) != 0:
+            error = ctypes.get_errno()
+            raise OSError(error, "Cannot configure the Linux phase reaper: " + os.strerror(error))
+
+        leader_read, leader_write = os.pipe()
+        try:
+            try:
+                inherited = (leader_write,) if guard_fd == -1 else (leader_write, guard_fd)
+                leader = subprocess.Popen(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-B",
+                        str(Path(__file__).resolve()),
+                        "lead",
+                        str(timeout),
+                        str(leader_write),
+                        str(memory_limit),
+                        *command,
+                    ],
+                    start_new_session=True,
+                    pass_fds=inherited,
+                )
+            finally:
+                os.close(leader_write)
+            try:
+                deadline = time.monotonic() + timeout + 1
+                while waitid(P_PID, leader.pid, WEXITED | WNOHANG | WNOWAIT) is None:
+                    if time.monotonic() >= deadline:
+                        break
+                    time.sleep(0.05)
+            finally:
+                # Even if the leader died unexpectedly, the unreaped child
+                # still reserves the group ID while its workers are stopped.
+                deadline = time.monotonic() + CLEANUP_TIMEOUT
+                with suppress(ProcessLookupError):
+                    kill_group(leader.pid)
+                leader.wait(timeout=max(0, deadline - time.monotonic()))
+                while True:
+                    try:
+                        pid, _ = waitpid(-1, WNOHANG)
+                    except ChildProcessError:
+                        break
+                    if not pid:
+                        if time.monotonic() >= deadline:
+                            raise TimeoutError("Linux phase descendants did not exit within the cleanup budget")
+                        time.sleep(0.01)
+            status = os.read(leader_read, 32)
+            if status:
+                os.write(status_fd, status)
+        finally:
+            os.close(leader_read)
+
+
 def lead(timeout: float, status_fd: int, memory_limit: int, command: list[str]) -> None:
     if sys.platform == "linux":
         import resource
@@ -129,15 +198,13 @@ def lead(timeout: float, status_fd: int, memory_limit: int, command: list[str]) 
                 while time.monotonic() < deadline and not selector.select(0.05):
                     if (status := child.poll()) is not None:
                         os.write(status_fd, str(status).encode("ascii"))
-                        os.close(status_fd)
-                        os.close(sys.stdout.fileno())
-                        os.close(sys.stderr.fileno())
-                        # Preserve the group ID for the live controller's cleanup.
-                        selector.select(max(0, deadline - time.monotonic()))
                         break
             finally:
                 kill_group(group)
 
 
 if __name__ == "__main__":
-    lead(float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), sys.argv[4:])
+    if sys.argv[1] == "reap":
+        reap(float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6:])
+    elif sys.argv[1] == "lead":
+        lead(float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5:])

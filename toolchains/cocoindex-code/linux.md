@@ -46,6 +46,11 @@ diagnostic directory. Search verifies hits against exact source bytes. Supply a
 new receipt path when using `--output`. Changed source requires a new corpus to
 preserve the earlier binding.
 
+Setup and search keep their locks until the private phase finishes. The Linux
+supervisor stops and reaps its owned worker group before returning the command's
+exit status. An expired deadline or a closed controller connection stops the same
+group and preserves the output collected so far.
+
 Use `--root /path/to/project` before `index` or `search` to select another Git
 checkout. Keep the corpus and optional output under that project's ignored
 `.venv`. The provider stays in the collection checkout. Both commands support

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Reap the private Linux provider phase group before forwarding command status and preserve diagnostics across timeout and controller loss.",
+  "source_sha256": {
+    "docs/development-handoff.md": "185b69f547f9d5c745c863f36b6a54a4071809036834133c6f4b9ebb0b96081c",
+    "tests/test_semantic_search.py": "1cba39626c815f63b3f9f641d1f50f4225c9e2195b3e09416bacfa8185bd700f",
+    "tests/test_setup_cocoindex_linux.py": "98cf965668a19be2008a22f59e33cbace3ab70e1972e3c67a11285203dbbb93c",
+    "toolchains/cocoindex-code/linux.md": "74989bd76524ee713e49edc82c65ac894973153b45cb7989a2b2822c45cb11fc",
+    "tools/_linux_provider_process.py": "b08592e8ece5468cc6c5adc7d58b2240b552dffd1c3197100308d7ff65e0cd44",
+    "tools/cocoindex_linux_search.py": "1f9ce2afbef4e19a956b01c8eb2311086fc351868484c07d67866c75f8e8f05d",
+    "tools/search_semantic_corpus.py": "26d4e01077b9befbf14b519ce26dc2dfc113ca14233e00cd8e5fb48fe7c044c4",
+    "tools/setup_cocoindex_linux.py": "b95149eb789f7fe2a97cea5d345e85f9b9178f8981b81db266fc8d347cfcf1ad"
+  },
+  "artifacts": {
+    "after.json": "be0a5448b86f33434324028bb7f27b7a6fc14706ca1fddbb2a886b3e2729f486",
+    "before.json": "52695b2bca5d8b3cf8cd2f992776e814dc7336a53db2efa2cd78ba5d8a145e8e",
+    "controls.py.txt": "710655a5d7e1babf518a76fa8f7018341701aa118754a02c10187f4baf4eb137",
+    "index.json": "58d808b702c3c1eaf08886c03425befe347410f29d69f7d8390b0747ee7c44e5",
+    "observations.json": "a5b519f80e06bbe5d2288dd3c24aa3c010213c292d2672b456a40e36273e3faa",
+    "offline-check.json": "99666744632c29211dfc8a5410c40a4e361ce661a43aac9545f45a34cd13dfdf",
+    "previous-active-profile.json": "f6b3d03f4462c7d6dc3ab5f22fd32d73b2c40f8c89c0fe8403fbb1d74d9b61b4",
+    "search.native.json": "dc32d5be99cbc1594307328ef387799ac3ed2bcccd1a7cb92971a5459a650ec3",
+    "setup.json": "cfbfb98b5590f3d5c6c7aac236ce9a6508a23e0db2b7dadb08cffabefef0927a"
+  },
+  "limitations": [
+    "The observer measured separate normal-exit and deadline cases with worker descendants in the private Linux phase group.",
+    "The controller-loss test observes the dedicated reaper finishing after its controller dies and confirms all phase-group descendants were reaped before its guard is released.",
+    "Native verification ran with the admitted Linux x86_64 CPU provider, an offline profile rebuild, and a source-bound query returning five verified spans."
+  ]
+}

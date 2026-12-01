@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "base_collection_commit": "d78266dfa6da922322ce6a93b1737facec18e96d",
+  "normal_exit_with_inherited_output": {
+    "before": {
+      "exit_code": null,
+      "termination_reason": "timeout",
+      "output_limit_bytes": 4194304,
+      "per_process_memory_limit_bytes": 4294967296,
+      "timeout_seconds": 2.5,
+      "elapsed_seconds": 2.504
+    },
+    "after": {
+      "exit_code": 7,
+      "termination_reason": null,
+      "output_limit_bytes": 4194304,
+      "per_process_memory_limit_bytes": 4294967296,
+      "timeout_seconds": 2.5,
+      "elapsed_seconds": 0.23
+    }
+  },
+  "owned_descendants_adopted_outside_supervisor": {
+    "before_normal": 1,
+    "before_timeout": 2,
+    "after_normal": 0,
+    "after_timeout": 0
+  },
+  "focused_tests": {
+    "passed": 50,
+    "linux_controller_death_released_guard": true,
+    "unexpected_group_leader_death_reaped_workers": true
+  },
+  "native_provider": {
+    "offline_rebuilt": true,
+    "offline_check_passed": true,
+    "python_version": "3.13.18",
+    "existing_profile_retained": true,
+    "verified_source_spans": 5,
+    "daemon_normal_exit_and_socket_cleanup": true
+  },
+  "model_invocations": 0
+}

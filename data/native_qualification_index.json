@@ -674,8 +674,8 @@
     {
       "id": "linux-cocoindex-managed-setup",
       "review": {
-        "path": "artifacts/research/2026-12-01/linux-cocoindex-managed-setup/review.json",
-        "sha256": "df54a94c560ea17f031f70353b12129d7ce04e8a571a504b8f26f2f817603231"
+        "path": "artifacts/research/2026-12-01/linux-provider-phase-reaping/review.json",
+        "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab"
       },
       "sources": [
         "docs/development-handoff.md",
@@ -685,8 +685,8 @@
     {
       "id": "linux-cocoindex-supervised-search",
       "review": {
-        "path": "artifacts/research/2026-12-01/linux-cocoindex-supervised-search/review.json",
-        "sha256": "999dff4abb8320c128f167ae6ffeefd3d25cbb65f25c43e19af8115dcc873a2c"
+        "path": "artifacts/research/2026-12-01/linux-provider-phase-reaping/review.json",
+        "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab"
       },
       "sources": [
         "tests/test_semantic_search.py",
@@ -1513,7 +1513,9 @@
         "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/review.json",
         "sha256": "7e67b337b54b3fbdddf6aec42626e678d3b7964bdc50791cd821347c44520b93"
       },
-      "superseded_sources": []
+      "superseded_sources": [
+        "tools/_linux_provider_process.py"
+      ]
     },
     {
       "review": {
@@ -1521,7 +1523,10 @@
         "sha256": "999dff4abb8320c128f167ae6ffeefd3d25cbb65f25c43e19af8115dcc873a2c"
       },
       "superseded_sources": [
-        "docs/agent-tools.md"
+        "docs/agent-tools.md",
+        "tests/test_setup_cocoindex_linux.py",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/_linux_provider_process.py"
       ]
     },
     {
@@ -1559,6 +1564,7 @@
       "superseded_sources": [
         "docs/installation.md",
         "tests/test_package_skills.py",
+        "tools/_linux_provider_process.py",
         "tools/package_skills.py"
       ]
     }

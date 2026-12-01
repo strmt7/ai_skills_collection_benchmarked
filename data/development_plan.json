@@ -604,7 +604,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use verified skill ZIP installation that preserves executable modes for Unix resources. Extend detached acceptance to further skills and clients, complete provider portability and dependency gates, and retain the held workflow results.",
+      "next_action": "Use the verified Linux phase cleanup and offline CocoIndex profile recovery. Extend detached acceptance to further skills and clients, complete provider portability and dependency gates, and retain the held workflow results.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -729,6 +729,11 @@
           "path": "artifacts/research/2026-12-01/portable-skill-package-extraction/review.json",
           "sha256": "3af9d0524b2744dc7ef0dae0555ce5c1d3303b4f846081dcd6f10a5620d4469d",
           "scope": "Verified staging, Unix permission fidelity, and concurrent installation refusal for portable skill ZIPs."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/linux-provider-phase-reaping/review.json",
+          "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab",
+          "scope": "Offline CocoIndex profile rebuild, native indexed retrieval, exact exit status, private worker reaping and cache-lock release."
         }
       ]
     },
@@ -777,7 +782,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The d0f085a2 evidence checkpoint completed ten push workflows with seven successes, including the supported Linux and Windows validation matrix and coverage. Verify the portable-package checkpoint and subsequent exact revisions while retaining the held gate failures.",
+      "next_action": "The d78266df Apollo checkpoint completed ten GitHub push workflows with seven successes. The Linux and Windows validation matrix and coverage passed. Verify the next exact revision while retaining the held gate failures.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",

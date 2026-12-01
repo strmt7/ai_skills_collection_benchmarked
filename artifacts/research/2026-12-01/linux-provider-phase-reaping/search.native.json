@@ -1,0 +1,129 @@
+{
+  "ok": true,
+  "errors": [],
+  "selected_files": 5,
+  "text_files": 5,
+  "excluded_files": {},
+  "response": {
+    "type": "search",
+    "success": true,
+    "results": [
+      {
+        "file_path": "tools/_linux_provider_process.py",
+        "language": "python",
+        "content": "        try:\n            exit_code, reason = collect(process.stdout, receipt_read, log, started + timeout)\n        finally:\n            # Closing the controller pipe lets the private group stop while the\n            # reaper stays alive to wait for the processes it adopts.\n            process.stdin.close()\n            try:\n                process.wait(timeout=CLEANUP_TIMEOUT + 1)\n            except subprocess.TimeoutExpired:\n                with suppress(ProcessLookupError):\n                    kill_group(process.pid)\n                process.wait(timeout=CLEANUP_TIMEOUT)\n            finally:\n                process.stdout.close()\n    finally:\n        os.close(receipt_read)\n    return {\n        \"exit_code\": exit_code,\n        \"termination_reason\": reason,\n        \"output_limit_bytes\": OUTPUT_LIMIT,\n        \"per_process_memory_limit_bytes\": memory_limit,\n        \"timeout_seconds\": timeout,\n        \"elapsed_seconds\": round(time.monotonic() - started, 3),\n    }",
+        "start_line": 71,
+        "end_line": 94,
+        "score": 0.6833289092967263
+      },
+      {
+        "file_path": "toolchains/cocoindex-code/linux.md",
+        "language": "markdown",
+        "content": "Setup and search keep their locks until the private phase finishes. The Linux\nsupervisor stops and reaps its owned worker group before returning the command's\nexit status. An expired deadline or a closed controller connection stops the same\ngroup and preserves the output collected so far.\n\nUse `--root /path/to/project` before `index` or `search` to select another Git\ncheckout. Keep the corpus and optional output under that project's ignored\n`.venv`. The provider stays in the collection checkout. Both commands support\npaths with spaces and Unicode, including paths longer than the Unix socket\naddress limit.\n\nFor an already managed foreground daemon, the lower-level adapter accepts\n`--supervised-daemon` and refuses retrieval if the daemon is absent.\n[Source-verifying adapter](../../tools/search_semantic_corpus.py)\n\n[Windows setup guide](README.md)",
+        "start_line": 49,
+        "end_line": 64,
+        "score": 0.6801798758383484
+      },
+      {
+        "file_path": "tools/_linux_provider_process.py",
+        "language": "python",
+        "content": "\"\"\"Run trusted Linux provider setup phases under an owned process group.\"\"\"\n\nfrom __future__ import annotations\n\nimport math\nimport os\nimport selectors\nimport signal\nimport subprocess\nimport sys\nimport time\nfrom contextlib import suppress\nfrom pathlib import Path\nfrom typing import IO, Any, BinaryIO\n\nMEMORY_LIMIT = 4 * 1024**3\nOUTPUT_LIMIT = 4 * 1024**2\nCLEANUP_TIMEOUT = 5\n\n\ndef kill_group(group: int) -> None:\n    if sys.platform == \"linux\":\n        from os import killpg\n\n        killpg(group, signal.SIGKILL)",
+        "start_line": 1,
+        "end_line": 25,
+        "score": 0.6484945395488282
+      },
+      {
+        "file_path": "tests/test_setup_cocoindex_linux.py",
+        "language": "python",
+        "content": "def test_native_phase_stops_after_controller_death(tmp_path: Path) -> None:\n    child = \"\"\"\nimport json, os, subprocess, sys, time\nfrom pathlib import Path\ngrandchild = subprocess.Popen([sys.executable, '-I', '-c', 'import time; time.sleep(30)'])\nprint('phase started', flush=True)\nPath('started.tmp').write_text(json.dumps([os.getpgrp(), os.getpid(), grandchild.pid]))\nPath('started.tmp').replace('started.json')\ntime.sleep(30)\n\"\"\"\n    controller = \"\"\"\nimport sys\nfrom fcntl import flock, LOCK_EX\nfrom pathlib import Path\nsys.path.insert(0, sys.argv[1])\nimport _linux_provider_process\nwith Path('phase.lock').open('xb') as lock, Path('phase.log').open('xb') as log:\n    flock(lock, LOCK_EX)\n    _linux_provider_process.run([sys.executable, '-I', '-c', sys.argv[2]], Path.cwd(), {}, log,\n                                timeout=20, guard_fd=lock.fileno())\n\"\"\"\n    observer = \"\"\"",
+        "start_line": 147,
+        "end_line": 168,
+        "score": 0.6361930213094453
+      },
+      {
+        "file_path": "tools/_linux_provider_process.py",
+        "language": "python",
+        "content": "def reap(timeout: float, status_fd: int, guard_fd: int, memory_limit: int, command: list[str]) -> None:\n    if sys.platform == \"linux\":\n        import ctypes\n        from os import P_PID, WEXITED, WNOHANG, WNOWAIT, waitid, waitpid\n\n        # This dedicated process adopts orphan descendants of this phase only.\n        # The controller and any other commands it owns keep their usual parentage.\n        pr_set_child_subreaper = 36\n        libc = ctypes.CDLL(None, use_errno=True)\n        if libc.prctl(pr_set_child_subreaper, 1, 0, 0, 0) != 0:\n            error = ctypes.get_errno()\n            raise OSError(error, \"Cannot configure the Linux phase reaper: \" + os.strerror(error))\n\n        leader_read, leader_write = os.pipe()\n        try:\n            try:\n                inherited = (leader_write,) if guard_fd == -1 else (leader_write, guard_fd)",
+        "start_line": 116,
+        "end_line": 132,
+        "score": 0.6336792901685087
+      }
+    ],
+    "total_returned": 5,
+    "offset": 0,
+    "message": null
+  },
+  "project_status": {
+    "type": "project_status",
+    "indexing": false,
+    "total_chunks": 77,
+    "total_files": 5,
+    "languages": {
+      "python": 69,
+      "markdown": 8
+    },
+    "progress": null,
+    "index_exists": true
+  },
+  "daemon_status": {
+    "type": "daemon_status",
+    "version": "0.2.44+catalog.local1",
+    "uptime_seconds": 10.504626428002666,
+    "projects": [
+      {
+        "project_root": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1-linux-lifecycle-final/tree",
+        "indexing": false
+      }
+    ],
+    "idle_seconds": 0.0002905869987444021,
+    "idle_timeout_minutes": 1
+  },
+  "versions": {
+    "cocoindex": "1.0.26",
+    "cocoindex-code": "0.2.44+catalog.local1"
+  },
+  "python_version": "3.13.18",
+  "source_root": "/workspace/ai_skills_collection_benchmarked",
+  "provider_root": "/workspace/ai_skills_collection_benchmarked",
+  "source_checks": [
+    {
+      "path": "tools/_linux_provider_process.py",
+      "sha256": "b08592e8ece5468cc6c5adc7d58b2240b552dffd1c3197100308d7ff65e0cd44",
+      "source_span_verified": true
+    },
+    {
+      "path": "toolchains/cocoindex-code/linux.md",
+      "sha256": "74989bd76524ee713e49edc82c65ac894973153b45cb7989a2b2822c45cb11fc",
+      "source_span_verified": true
+    },
+    {
+      "path": "tools/_linux_provider_process.py",
+      "sha256": "b08592e8ece5468cc6c5adc7d58b2240b552dffd1c3197100308d7ff65e0cd44",
+      "source_span_verified": true
+    },
+    {
+      "path": "tests/test_setup_cocoindex_linux.py",
+      "sha256": "98cf965668a19be2008a22f59e33cbace3ab70e1972e3c67a11285203dbbb93c",
+      "source_span_verified": true
+    },
+    {
+      "path": "tools/_linux_provider_process.py",
+      "sha256": "b08592e8ece5468cc6c5adc7d58b2240b552dffd1c3197100308d7ff65e0cd44",
+      "source_span_verified": true
+    }
+  ],
+  "manifest_sha256": "4d3958c25e55629880da3d8880d4f87f1154f3d958e151b64fd2d3e44e3e64da",
+  "query": {
+    "project_root": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1-linux-lifecycle-final/tree",
+    "query": "How does the Linux phase reaper preserve command exit codes, clean worker groups and release the cache lock after controller loss?",
+    "paths": null,
+    "limit": 5,
+    "offset": 0
+  },
+  "stderr": "",
+  "retrieval_quality_established": false,
+  "agent_efficacy_scored": false,
+  "daemon_exit_code": 0,
+  "corpus": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1-linux-lifecycle-final",
+  "diagnostics": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1-linux-lifecycle-final/operations/62f6cca3a0d9"
+}

@@ -5,8 +5,6 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-import time
-from contextlib import suppress
 from pathlib import Path
 
 import _linux_provider_process as process
@@ -101,6 +99,34 @@ def test_native_phase_bounds(tmp_path: Path, body: str, timeout: int, status: in
         assert output.read_bytes() in {b"started\n", b"native exit\n"}
 
 
+@pytest.mark.parametrize("leader_exit", ["command_exit", "leader_killed"])
+def test_native_phase_reaps_workers_with_open_output(tmp_path: Path, leader_exit: str) -> None:
+    marker = tmp_path / "started.json"
+    body = """
+import json, os, signal, subprocess, sys, time
+from pathlib import Path
+child = subprocess.Popen([sys.executable, '-I', '-c', 'import time; time.sleep(30)'])
+Path(sys.argv[1]).write_text(json.dumps([os.getpid(), child.pid]))
+print('worker holds the output pipe', flush=True)
+if sys.argv[2] == 'leader_killed':
+    os.kill(os.getppid(), signal.SIGKILL)
+    time.sleep(30)
+raise SystemExit(7)
+"""
+    output = tmp_path / "phase.log"
+    with output.open("xb") as stream:
+        result = process.run(
+            [sys.executable, "-I", "-c", body, str(marker), leader_exit], tmp_path, {}, stream, timeout=5
+        )
+    pids = json.loads(marker.read_bytes())
+    assert len(pids) == 2 and not any((Path("/proc") / str(pid)).exists() for pid in pids)
+    assert output.read_bytes() == b"worker holds the output pipe\n"
+    if leader_exit == "command_exit":
+        assert result["exit_code"] == 7 and result["termination_reason"] is None
+    else:
+        assert result["exit_code"] is None and result["termination_reason"] == "missing_status"
+
+
 def test_native_phase_applies_operation_memory_budget(tmp_path: Path) -> None:
     log = tmp_path / "phase.log"
     limit = 192 * 1024**2
@@ -119,61 +145,74 @@ def test_native_phase_applies_operation_memory_budget(tmp_path: Path) -> None:
 
 
 def test_native_phase_stops_after_controller_death(tmp_path: Path) -> None:
-    started = tmp_path / "started.json"
     child = """
 import json, os, subprocess, sys, time
 from pathlib import Path
 grandchild = subprocess.Popen([sys.executable, '-I', '-c', 'import time; time.sleep(30)'])
 print('phase started', flush=True)
-Path(sys.argv[1]).write_text(json.dumps([os.getpgrp(), os.getpid(), grandchild.pid]))
+Path('started.tmp').write_text(json.dumps([os.getpgrp(), os.getpid(), grandchild.pid]))
+Path('started.tmp').replace('started.json')
 time.sleep(30)
 """
     controller = """
 import sys
+from fcntl import flock, LOCK_EX
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import _linux_provider_process
-with Path('phase.log').open('xb') as log:
-    _linux_provider_process.run([sys.executable, '-I', '-c', sys.argv[2], sys.argv[3]], Path.cwd(), {}, log, timeout=20)
+with Path('phase.lock').open('xb') as lock, Path('phase.log').open('xb') as log:
+    flock(lock, LOCK_EX)
+    _linux_provider_process.run([sys.executable, '-I', '-c', sys.argv[2]], Path.cwd(), {}, log,
+                                timeout=20, guard_fd=lock.fileno())
 """
-    parent = subprocess.Popen(
-        [sys.executable, "-I", "-c", controller, str(Path(process.__file__).parent), child, str(started)],
-        cwd=tmp_path,
-        stdin=subprocess.DEVNULL,
-    )
-    pids: list[int] = []
+    observer = """
+import ctypes, json, os, subprocess, sys, time
+from fcntl import flock, LOCK_EX, LOCK_NB
+from pathlib import Path
 
-    def running(pid: int) -> bool:
+# Adopt the supervisor when its controller is killed, so the test leaves no orphan.
+assert ctypes.CDLL(None).prctl(36, 1, 0, 0, 0) == 0
+parent = subprocess.Popen([sys.executable, '-I', '-c', *sys.argv[1:]], stdin=subprocess.DEVNULL)
+marker, log = Path('started.json'), Path('phase.log')
+try:
+    deadline = time.monotonic() + 8
+    while (not marker.is_file() or log.read_bytes() != b'phase started\\n') and time.monotonic() < deadline:
+        assert parent.poll() is None
+        time.sleep(0.02)
+    pids = json.loads(marker.read_bytes())
+    assert len(pids) == 3 and all((Path('/proc') / str(pid)).exists() for pid in pids)
+    with Path('phase.lock').open('rb') as lock:
         try:
-            return (Path("/proc") / str(pid) / "stat").read_text(encoding="utf-8").rsplit(")", 1)[1].split()[0] != "Z"
-        except FileNotFoundError:
-            return False
-
-    try:
-        deadline = time.monotonic() + 8
-        log = tmp_path / "phase.log"
-        while time.monotonic() < deadline and parent.poll() is None:
-            with suppress(FileNotFoundError, json.JSONDecodeError):
-                pids = json.loads(started.read_bytes())
-                if log.read_bytes() == b"phase started\n":
-                    break
-            time.sleep(0.02)
-        assert len(pids) == 3 and all(map(running, pids)) and log.read_bytes() == b"phase started\n"
+            flock(lock, LOCK_EX | LOCK_NB)
+        except BlockingIOError:
+            pass
+        else:
+            raise AssertionError('the running phase released its guard')
+finally:
+    if parent.poll() is None:
         parent.kill()
-        parent.wait(timeout=5)
-        deadline = time.monotonic() + 5
-        while any(map(running, pids)) and time.monotonic() < deadline:
+    parent.wait(timeout=5)
+    adopted = []
+    deadline = time.monotonic() + 6
+    while time.monotonic() < deadline:
+        try:
+            pid, _ = os.waitpid(-1, os.WNOHANG)
+        except ChildProcessError:
+            break
+        if pid:
+            adopted.append(pid)
+        else:
             time.sleep(0.02)
-        assert not any(map(running, pids))
-        assert log.read_bytes() == b"phase started\n"
-    finally:
-        if parent.poll() is None:
-            parent.kill()
-            parent.wait(timeout=5)
-        if pids and running(pids[0]) and sys.platform == "linux":
-            from os import getpgid
-
-            # Only the group created by this fixture can satisfy this check.
-            with suppress(ProcessLookupError):
-                if getpgid(pids[1]) == pids[0] and getpgid(pids[2]) == pids[0]:
-                    process.kill_group(pids[0])
+    else:
+        raise TimeoutError('the observer still owns test processes')
+assert len(adopted) == 1 and set(adopted).isdisjoint(pids), (adopted, pids)
+assert log.read_bytes() == b'phase started\\n'
+with Path('phase.lock').open('rb') as lock:
+    flock(lock, LOCK_EX | LOCK_NB)
+"""
+    subprocess.run(
+        [sys.executable, "-I", "-c", observer, controller, str(Path(process.__file__).parent), child],
+        cwd=tmp_path,
+        check=True,
+        timeout=25,
+    )
