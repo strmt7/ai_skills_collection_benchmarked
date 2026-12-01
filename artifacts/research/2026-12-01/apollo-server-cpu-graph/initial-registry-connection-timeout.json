@@ -1,0 +1,54 @@
+{
+  "revision": "64c0e1bb5d79d571bf448c35aea0b31097e6ce9d",
+  "tree": "669a7da5941a89b90929e724559082c87a1e3930",
+  "node_version": "v26.13.1",
+  "npm_version": "11.20.0",
+  "package_lock_only": true,
+  "lifecycle_scripts_enabled": false,
+  "source_files_sha256": {
+    "package.json": "964454832178693c844796c16216a6464d2136d368823ef27a19be018b32fc28",
+    "package-lock.json": "fdd19972812de4baa411872e5eabfc3722b97d42d45d81b19dcb1e5fe4565fa3"
+  },
+  "resolved_files_sha256": {
+    "package.json": "964454832178693c844796c16216a6464d2136d368823ef27a19be018b32fc28",
+    "package-lock.json": "fdd19972812de4baa411872e5eabfc3722b97d42d45d81b19dcb1e5fe4565fa3"
+  },
+  "phases": [
+    {
+      "id": "add-runtime",
+      "argv": [
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "graphql",
+        "@apollo/server",
+        "graphql-tag"
+      ],
+      "process": {
+        "exit_code": null,
+        "termination_reason": "timeout",
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 5368709120,
+        "timeout_seconds": 100,
+        "elapsed_seconds": 100.076
+      },
+      "log_sha256": "d94d9a5df34844fccc58f9bc008f1e9f711b171f581930b66f51d16f25036007"
+    }
+  ],
+  "resolved_root_graph": {
+    "graphql": {
+      "version": "16.11.0"
+    },
+    "@apollo/server": {
+      "resolved": "packages/server",
+      "link": true
+    },
+    "graphql-tag": {
+      "version": "2.12.6"
+    },
+    "vitest": {}
+  },
+  "pinned_source_unmodified": true,
+  "installed_project_dependencies": false,
+  "model_invocations": 0
+}

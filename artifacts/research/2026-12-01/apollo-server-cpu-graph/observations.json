@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "task_id": "swe-skills-bench/batch8/graphql-schema-design",
+  "source_repository": "apollographql/apollo-server",
+  "frozen_source_commit": "64c0e1bb5d79d571bf448c35aea0b31097e6ce9d",
+  "frozen_source_tree": "669a7da5941a89b90929e724559082c87a1e3930",
+  "control_environment": {
+    "os": "Linux x86_64",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "gpu_used": false
+  },
+  "publisher_setup_dependency_resolution": {
+    "runtime_additions": "passed",
+    "unpinned_vitest": "ERESOLVE",
+    "attempted_vitest": "5.1.2",
+    "frozen_node_types": "20.19.11",
+    "required_node_types": "^22.0.0 || >=24.0.0",
+    "original_image_qualified": false
+  },
+  "first_registry_controls": {
+    "duplicate_npm_config_sources_refused": true,
+    "direct_without_configured_proxy": "connection_refused_and_timeout"
+  },
+  "qualified_local_candidate": {
+    "vitest": "4.1.12",
+    "strict_npm_ci_installed_packages": 1252,
+    "fresh_offline_rehydration": "passed",
+    "offline_compile": "passed",
+    "upstream_jest": {
+      "numTotalTestSuites": 2,
+      "numPassedTestSuites": 2,
+      "numFailedTestSuites": 0,
+      "numTotalTests": 4,
+      "numPassedTests": 4,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    }
+  },
+  "publisher_starting_tree": {
+    "scorer_commit": "4d3450d9216a590a8726fcb3604b5143daca776b",
+    "junit_counts": {
+      "tests": 19,
+      "failures": 19,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 0
+    },
+    "native_runner": "Jest",
+    "fixed_application_files_preserved": 305,
+    "failure_causes": {
+      "missing_deliverable": 6,
+      "missing_agent_suite_jest_report": 1,
+      "native_harness_missing_submission_module": 12
+    }
+  },
+  "positive_publisher_submission_verified": false,
+  "admitted_for_model_attempts": false,
+  "model_invocations": 0
+}

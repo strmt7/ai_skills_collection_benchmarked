@@ -1,0 +1,54 @@
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+repo = Path.cwd()
+state = Path(__file__).parent
+pinned = state / 'source'
+prior = state / 'publisher-lock-resolution'
+resolution = state / 'compatible-vitest-resolution'
+base = json.loads((state / 'publisher-lock-resolution.json').read_bytes())
+admission = json.loads((state / 'vitest4-admission.json').read_bytes())
+assert [phase['process']['exit_code'] for phase in base['phases']] == [0, 1]
+assert admission['version'] == '4.1.12'
+shutil.copytree(prior, resolution)
+sys.path.insert(0, str(repo / 'tools'))
+import _linux_provider_process as supervisor
+
+node_bin = state.parent / 'node-v26.13.1-linux-x64/bin'
+npm = node_bin / 'npm'
+assert npm.is_file()
+env = {'PATH': str(node_bin) + ':/usr/bin:/bin', 'CI': 'true', 'NPM_CONFIG_CACHE': str(state / 'npm-cache'),
+       'NPM_CONFIG_USERCONFIG': str(state / 'user.npmrc'), 'NPM_CONFIG_GLOBALCONFIG': str(state / 'global.npmrc'),
+       'NPM_CONFIG_REGISTRY': 'https://registry.npmjs.org', 'NPM_CONFIG_AUDIT': 'false', 'NPM_CONFIG_FUND': 'false',
+       'NPM_CONFIG_UPDATE_NOTIFIER': 'false', 'NPM_CONFIG_FETCH_RETRIES': '1', 'NPM_CONFIG_FETCH_TIMEOUT': '30000'}
+for key in ('HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'https_proxy', 'http_proxy', 'no_proxy', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE'):
+    if key in os.environ:
+        env[key] = os.environ[key]
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+files = ('package.json', 'package-lock.json')
+source = {name: sha(pinned / name) for name in files}
+assert source == base['source_files_sha256']
+assert base['resolved_files_sha256'] == {name: sha(resolution / name) for name in files}
+command = ['install', '--package-lock-only', '--ignore-scripts', '--save-dev', '--save-exact', 'vitest@' + admission['version']]
+log = state / 'compatible-vitest.log'
+with log.open('xb') as stream:
+    process = supervisor.run([str(npm), *command], resolution, env, stream, timeout=160, memory_limit=5 * 1024**3)
+assert source == {name: sha(pinned / name) for name in files}
+assert subprocess.check_output(['git', '-C', str(pinned), 'status', '--porcelain', '--untracked-files=no'], timeout=20) == b''
+packages = json.loads((resolution / 'package-lock.json').read_bytes())['packages']
+selected = {name: {k: v for k, v in packages.get('node_modules/' + name, {}).items() if k in {'version', 'integrity', 'link', 'resolved'}}
+            for name in ('graphql', '@apollo/server', 'graphql-tag', '@types/node', 'vite', 'vitest')}
+if process['exit_code'] == 0:
+    assert selected['vitest']['version'] == admission['version'] and selected['vitest']['integrity'] == admission['dist.integrity']
+    assert selected['@types/node']['version']=='20.19.11'
+result = {'revision': base['revision'], 'tree': base['tree'], 'node_version': base['node_version'],
+          'npm_version': base['npm_version'], 'argv': command, 'process': process, 'log_sha256': sha(log),
+          'source_files_sha256': source, 'resolved_files_sha256': {name: sha(resolution / name) for name in files},
+          'selected': selected, 'installed_project_dependencies': (resolution / 'node_modules').exists(),
+          'pinned_source_unmodified': True, 'model_invocations': 0}
+print(json.dumps(result, indent=2))

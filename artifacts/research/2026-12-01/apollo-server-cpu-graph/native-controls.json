@@ -1,0 +1,60 @@
+{
+  "revision": "64c0e1bb5d79d571bf448c35aea0b31097e6ce9d",
+  "tree": "669a7da5941a89b90929e724559082c87a1e3930",
+  "source_files_sha256": {
+    "package.json": "964454832178693c844796c16216a6464d2136d368823ef27a19be018b32fc28",
+    "package-lock.json": "fdd19972812de4baa411872e5eabfc3722b97d42d45d81b19dcb1e5fe4565fa3"
+  },
+  "locked_inputs_unchanged": true,
+  "processes": {
+    "compile": {
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 5368709120,
+        "timeout_seconds": 180,
+        "elapsed_seconds": 12.092
+      },
+      "log_sha256": "d23ed0fc4ea59cb0f6e586d104f667dc194773608f1dbb98511561009e28c12f"
+    },
+    "jest": {
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 5368709120,
+        "timeout_seconds": 110,
+        "elapsed_seconds": 5.799
+      },
+      "log_sha256": "ad33df2940c2523a8872991cd01af36702881d439696631b0c7d819d18640e7c"
+    },
+    "vitest_version": {
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 5368709120,
+        "timeout_seconds": 30,
+        "elapsed_seconds": 0.127
+      },
+      "log_sha256": "261f259b25ecb97808fc6f65ecb4e461920fae15052f91bcd2a8281193c7c89c"
+    }
+  },
+  "jest_counts": {
+    "numTotalTestSuites": 2,
+    "numPassedTestSuites": 2,
+    "numFailedTestSuites": 0,
+    "numTotalTests": 4,
+    "numPassedTests": 4,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "upstream_test_sha256": {
+    "src/__tests__/logger.test.ts": "363a36c93aa564aaa56e3bae8c01418a91655977dee8d961bb3826ecb7ab692a",
+    "src/__tests__/utils/computeCoreSchemaHash.test.ts": "800d88e347e7c8bf0fb0599b9e3705210c2d7ca7e0b7c4dd34780ccade9116f5"
+  },
+  "gateway_types_sha256": "bb66c40b01ecee8e7abb244e9664460d6ab90f6b2f2a0cc74544112c4fbc3e34",
+  "pinned_source_unmodified": true,
+  "model_invocations": 0
+}

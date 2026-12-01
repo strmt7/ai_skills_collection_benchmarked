@@ -1,0 +1,35 @@
+{
+  "revision": "64c0e1bb5d79d571bf448c35aea0b31097e6ce9d",
+  "tree": "669a7da5941a89b90929e724559082c87a1e3930",
+  "node_version": "v26.13.1",
+  "npm_version": "11.20.0",
+  "argv": [
+    "ci",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund"
+  ],
+  "process": {
+    "exit_code": 0,
+    "termination_reason": null,
+    "output_limit_bytes": 4194304,
+    "per_process_memory_limit_bytes": 5368709120,
+    "timeout_seconds": 360,
+    "elapsed_seconds": 11.897
+  },
+  "log_sha256": "d4e902bc01b340ed7642b6533b9e22729aa4355aa64a04d312c2ec6e050693b7",
+  "source_files_sha256": {
+    "package.json": "964454832178693c844796c16216a6464d2136d368823ef27a19be018b32fc28",
+    "package-lock.json": "fdd19972812de4baa411872e5eabfc3722b97d42d45d81b19dcb1e5fe4565fa3"
+  },
+  "resolved_files_sha256": {
+    "package.json": "41fac2b6879ebcd042c12e2e6cb4198580a039537350a30f45c5166de6764171",
+    "package-lock.json": "3473faefaa3107b98e59fee299603140150ff72d540a2bce8d2b1172bc2ada5b"
+  },
+  "locked_inputs_unchanged": true,
+  "free_bytes_before": 941740032,
+  "free_bytes_after": 525176832,
+  "disk_reserve_triggered": false,
+  "pinned_source_unmodified": true,
+  "model_invocations": 0
+}

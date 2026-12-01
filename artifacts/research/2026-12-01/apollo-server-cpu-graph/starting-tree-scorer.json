@@ -1,0 +1,127 @@
+{
+  "revision": "64c0e1bb5d79d571bf448c35aea0b31097e6ce9d",
+  "tree": "669a7da5941a89b90929e724559082c87a1e3930",
+  "publisher_commit": "4d3450d9216a590a8726fcb3604b5143daca776b",
+  "publisher_source_git_blobs": {
+    "test_graphql_schema_design.py": "57b1fd04dbf45a2c76b6059b1fb27db34355dcf6",
+    "_dependency_utils.py": "fcf85d67b586fc118d81a56a7f99db36819b60d6"
+  },
+  "publisher_source_sha256": {
+    "test_graphql_schema_design.py": "a7eed0e9e920846cca7e12a7a34806b51e16fac14f06ff6531e50e5aa4dc0ef6",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "fixed_application_files_preserved": 305,
+  "dependency_inputs_sha256": {
+    "package.json": "41fac2b6879ebcd042c12e2e6cb4198580a039537350a30f45c5166de6764171",
+    "package-lock.json": "3473faefaa3107b98e59fee299603140150ff72d540a2bce8d2b1172bc2ada5b"
+  },
+  "process": {
+    "exit_code": 1,
+    "termination_reason": null,
+    "output_limit_bytes": 4194304,
+    "per_process_memory_limit_bytes": 5368709120,
+    "timeout_seconds": 300,
+    "elapsed_seconds": 16.729
+  },
+  "argv": [
+    "-m",
+    "pytest",
+    "/workspace/tests/test_graphql_schema_design.py",
+    "-v",
+    "--tb=short"
+  ],
+  "junit_counts": {
+    "tests": 19,
+    "failures": 19,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 0
+  },
+  "error_cases": [],
+  "failure_cases": [
+    {
+      "test": "test_module_file_exists",
+      "first_line": "AssertionError: missing src/examples/contactsModule.ts"
+    },
+    {
+      "test": "test_suite_file_exists",
+      "first_line": "AssertionError: missing src/__tests__/examples/contactsModule.test.ts"
+    },
+    {
+      "test": "test_module_exports_typedefs_resolvers_and_factory",
+      "first_line": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/apollo-server/packages/server/src/examples/contactsModule.ts'"
+    },
+    {
+      "test": "test_module_declares_custom_scalars",
+      "first_line": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/apollo-server/packages/server/src/examples/contactsModule.ts'"
+    },
+    {
+      "test": "test_module_has_no_other_example_imports",
+      "first_line": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/apollo-server/packages/server/src/examples/contactsModule.ts'"
+    },
+    {
+      "test": "test_agent_suite_declares_at_least_10_cases",
+      "first_line": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/apollo-server/packages/server/src/__tests__/examples/contactsModule.test.ts'"
+    },
+    {
+      "test": "test_agent_acceptance_suite_passes",
+      "first_line": "AssertionError: agent suite produced no JSON."
+    },
+    {
+      "test": "test_harness_schema_and_custom_scalars",
+      "first_line": "AssertionError: no harness test matched /three distinct custom scalars/. available titles=[]"
+    },
+    {
+      "test": "test_harness_list_non_null",
+      "first_line": "AssertionError: no harness test matched /contacts list is non-null/. available titles=[]"
+    },
+    {
+      "test": "test_harness_single_fetch_hit",
+      "first_line": "AssertionError: no harness test matched /single contact fetch HIT/. available titles=[]"
+    },
+    {
+      "test": "test_harness_single_fetch_miss",
+      "first_line": "AssertionError: no harness test matched /single contact fetch MISS/. available titles=[]"
+    },
+    {
+      "test": "test_harness_valid_create_roundtrip",
+      "first_line": "AssertionError: no harness test matched /valid create round-trips/. available titles=[]"
+    },
+    {
+      "test": "test_harness_malformed_email_rejected",
+      "first_line": "AssertionError: no harness test matched /malformed EMAIL is rejected/. available titles=[]"
+    },
+    {
+      "test": "test_harness_malformed_url_rejected",
+      "first_line": "AssertionError: no harness test matched /malformed WEBSITE URL is rejected/. available titles=[]"
+    },
+    {
+      "test": "test_harness_malformed_timestamp_rejected",
+      "first_line": "AssertionError: no harness test matched /malformed TIMESTAMP is rejected/. available titles=[]"
+    },
+    {
+      "test": "test_harness_malformed_cases_discriminate",
+      "first_line": "AssertionError: no harness test matched /three malformed-input cases discriminate/. available titles=[]"
+    },
+    {
+      "test": "test_harness_optional_website_omission",
+      "first_line": "AssertionError: no harness test matched /omitting the optional website/. available titles=[]"
+    },
+    {
+      "test": "test_harness_duplicate_email_payload",
+      "first_line": "AssertionError: no harness test matched /duplicate-email create is reported/. available titles=[]"
+    },
+    {
+      "test": "test_harness_created_id_uniqueness",
+      "first_line": "AssertionError: no harness test matched /created contact ids are unique/. available titles=[]"
+    }
+  ],
+  "junit_sha256": "63d52ec8097b2063ccd769efe1ca18daa52aee3656da77529fc6c7881c58f85d",
+  "log_sha256": "38468bb1905c0bfc60d3d5fb59e7e217067c6de77be2fe428cda81dcc17f37e3",
+  "original_dependency_helper_enabled": true,
+  "npm_replay_offline": true,
+  "dependency_lifecycle_scripts_enabled": false,
+  "publisher_harness_cleaned": true,
+  "owned_aliases_removed": true,
+  "model_invocations": 0
+}

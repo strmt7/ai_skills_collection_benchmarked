@@ -1,0 +1,77 @@
+{
+  "revision": "64c0e1bb5d79d571bf448c35aea0b31097e6ce9d",
+  "tree": "669a7da5941a89b90929e724559082c87a1e3930",
+  "node_version": "v26.13.1",
+  "npm_version": "11.20.0",
+  "package_lock_only": true,
+  "lifecycle_scripts_enabled": false,
+  "source_files_sha256": {
+    "package.json": "964454832178693c844796c16216a6464d2136d368823ef27a19be018b32fc28",
+    "package-lock.json": "fdd19972812de4baa411872e5eabfc3722b97d42d45d81b19dcb1e5fe4565fa3"
+  },
+  "resolved_files_sha256": {
+    "package.json": "4338715f5e93f423f9fb843e703cb740a89e30e7726b800b3c5e23f9c7d5b2be",
+    "package-lock.json": "a8f68e9e6ce6972f7e0309e9a40b15517b32244e5ae80c74ebca853919fb3d96"
+  },
+  "phases": [
+    {
+      "id": "add-runtime",
+      "argv": [
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "graphql",
+        "@apollo/server",
+        "graphql-tag"
+      ],
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 5368709120,
+        "timeout_seconds": 240,
+        "elapsed_seconds": 1.701
+      },
+      "log_sha256": "ce7bf91f54adc7390cff6bf1c2572fd00ce9cfbd0611637e273059c4710a80c9"
+    },
+    {
+      "id": "add-vitest",
+      "argv": [
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--save-dev",
+        "vitest"
+      ],
+      "process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 5368709120,
+        "timeout_seconds": 240,
+        "elapsed_seconds": 6.45
+      },
+      "log_sha256": "7dc43f41ab0bb63f27714963d3063d14c5acd820d50273ee4cedc1726ed601ba"
+    }
+  ],
+  "resolved_root_graph": {
+    "graphql": {
+      "version": "16.11.0",
+      "resolved": "https://registry.npmjs.org/graphql/-/graphql-16.11.0.tgz",
+      "integrity": "sha512-mS1lbMsxgQj6hge1XZ6p7GPhbrtFwUFYi3wRzXAC/FmYnyXMTvvI3td3rjmQ2u8ewXueaSvRPWaEcgVVOT9Jnw=="
+    },
+    "@apollo/server": {
+      "resolved": "packages/server",
+      "link": true
+    },
+    "graphql-tag": {
+      "version": "2.12.6",
+      "resolved": "https://registry.npmjs.org/graphql-tag/-/graphql-tag-2.12.6.tgz",
+      "integrity": "sha512-FdSNcu2QQcWnM2VNvSCCDCVS5PpPqpzgFT8+GXzqJuoDd0CBncxCY278u4mhRO7tMgo2JjgJA5aZ+nWSQ/Z+xg=="
+    },
+    "vitest": {}
+  },
+  "pinned_source_unmodified": true,
+  "installed_project_dependencies": false,
+  "model_invocations": 0
+}

@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Use the verified CPU Nx and TanStack components to qualify the remaining full publisher builds and positive verifiers. Complete the original TanStack publisher-image and whole-workspace setup, Apollo and Faiss/CUDA tasks and maintained runner and collector.",
+      "next_action": "Use the verified Apollo CPU compatibility replay, native compile and original grader baseline. Qualify its original publisher environment and a positive submission. Finish the full Nx and TanStack publisher builds, Faiss/CUDA controls, and the maintained runner and collector.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -341,6 +341,11 @@
           "path": "artifacts/research/2026-12-01/tanstack-query-cpu-components/review.json",
           "sha256": "99bbaeb0bb60e52019ed23a88d8cc86f651c2de02975dca1d90ecf301b968d88",
           "scope": "Offline Query Core dependency rehydration, 70 passing upstream Vitest cases, and the original 14-case starting-tree grader."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/apollo-server-cpu-graph/review.json",
+          "sha256": "83ccb5f3d38bc01cf400188ce1a568be38967e9e8ecd44a1ac2dd151744e4f3e",
+          "scope": "Apollo peer-conflict diagnosis, replayable CPU dependency correction, offline native build and original scorer baseline."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -772,7 +777,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The ad14741b checkpoint completed eleven push workflows with eight successes, including both native CocoIndex jobs. The 9a20ac60 confined Windows workflow also passed. Retain the held gate failures and verify subsequent exact revisions.",
+      "next_action": "The d0f085a2 evidence checkpoint completed ten push workflows with seven successes, including the supported Linux and Windows validation matrix and coverage. Verify the portable-package checkpoint and subsequent exact revisions while retaining the held gate failures.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",

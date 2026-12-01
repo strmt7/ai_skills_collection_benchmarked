@@ -1,0 +1,57 @@
+{
+  "revision": "64c0e1bb5d79d571bf448c35aea0b31097e6ce9d",
+  "tree": "669a7da5941a89b90929e724559082c87a1e3930",
+  "delta_sha256": "90bd8e986af914f062ee1a9d1b84b71cf0a0ce382e228e31966ceb172777d022",
+  "dependency_inputs_sha256": {
+    "package.json": "41fac2b6879ebcd042c12e2e6cb4198580a039537350a30f45c5166de6764171",
+    "package-lock.json": "3473faefaa3107b98e59fee299603140150ff72d540a2bce8d2b1172bc2ada5b"
+  },
+  "results": {
+    "install": {
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 5368709120,
+        "timeout_seconds": 110,
+        "elapsed_seconds": 12.221
+      },
+      "log_sha256": "d4e902bc01b340ed7642b6533b9e22729aa4355aa64a04d312c2ec6e050693b7"
+    },
+    "compile": {
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 5368709120,
+        "timeout_seconds": 150,
+        "elapsed_seconds": 11.583
+      },
+      "log_sha256": "d23ed0fc4ea59cb0f6e586d104f667dc194773608f1dbb98511561009e28c12f"
+    },
+    "jest": {
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 5368709120,
+        "timeout_seconds": 110,
+        "elapsed_seconds": 6.262
+      },
+      "log_sha256": "aaffee5b0c7e74cab269669607914a9099f23f5b2ca398e6d738de16a8493c8f"
+    },
+    "jest_counts": {
+      "numTotalTestSuites": 2,
+      "numPassedTestSuites": 2,
+      "numFailedTestSuites": 0,
+      "numTotalTests": 4,
+      "numPassedTests": 4,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    }
+  },
+  "fresh_scratch_checkout": true,
+  "generated_dependency_directories_removed": true,
+  "pinned_source_unmodified": true,
+  "model_invocations": 0
+}

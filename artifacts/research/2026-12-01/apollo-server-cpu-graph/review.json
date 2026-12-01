@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Retain the unpinned Apollo dependency conflict and qualify a replayable CPU compatibility graph, native compile, independent upstream tests and the original starting-tree scorer.",
+  "source_sha256": {
+    "artifacts/research/2026-11-13/swe-toolchain-capsule/selected-environment-metadata.json": "9ab22feb0e7151ad3f2b77280bb82a499a954771d8bfadcaa4620493a0d99fbd",
+    "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+    "tools/_linux_provider_process.py": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4"
+  },
+  "artifacts": {
+    "candidate-dependency-inputs.patch": "90bd8e986af914f062ee1a9d1b84b71cf0a0ce382e228e31966ceb172777d022",
+    "compatible-install.json": "291fa0e5e88cb382a5d4ebe307d7afc6ea37a87ae734a67d3241e86e1cb4dba8",
+    "compatible-vitest.json": "21078b2ce38ef842d2e0d7a2ffe1076e2fe2031aad85f8e6b3b3d27a0e553b05",
+    "first-install-disk-reserve.json": "41f4e168c4842ccca020bdc948ff3f57d632f6990b6f11ddd5b70c12acd244da",
+    "initial-registry-connection-timeout.json": "c8f22e11b650aaf4d53388a5859e1182ac103882b711c889e0e55a35f4a7c6e0",
+    "install-compatible-graph-warm.py.txt": "466ee9a4cabc6fd598420236a604f5ac13085aa8db1ec2db4e4c1739de855f30",
+    "native-controls.json": "a2178cd3aa667eb6e729352606e3a8cc1018657c52d89e713b84a931b6720f28",
+    "observations.json": "0b795451be31fc658d3d6377d90aa4de64e4d3cc7bf90283102ebb07c28c074e",
+    "offline-replay.json": "a058bca7566d3b8ced45e75649ed18c8948caa185c137d9e1d36fc0d2721e6ce",
+    "publisher-lock-resolution.json": "85b41931972773d4c336cfa9712d71aa0d2259a9a78e43cb88d30466aa6c9ad6",
+    "replay-compatible-apollo-offline.py.txt": "e9f695a7b8871ea9f5cdc7cefc5d219e2a8a710bcc87f70d1c129707273fe98a",
+    "resolve-compatible-vitest.py.txt": "a9924e4218fe19a4dde9845dbb123122c448a6ab61806f555f13ef33c7ace8b2",
+    "resolve-publisher-additions.py.txt": "aa239485ec97f9fbf790f0b5903c9772782a3a56242c0690bd375602df2724a7",
+    "run-apollo-native-controls.py.txt": "637a4996fc91c6ff65db99764cfcd6aca473f4a1b17281d7e6d983bbfb112754",
+    "run-apollo-original-scorer.py.txt": "b414369736f6d7988bad5c06a593a1701c2aae96181b2448e8f6a0d7e754fa5f",
+    "starting-tree-scorer.json": "26b21c54144934ed54470639525bed4751070262b0e4956e337c2e6db6c30b00",
+    "vitest-4.1.12-registry.json": "431316fb31994063ad3b95a26b9500c1a86e110fc126b251aaf7e1da3009d24a"
+  },
+  "limitations": [
+    "The original unpinned install reached a peer dependency conflict under npm 11.20.0. The independent CPU compatibility lane pins Vitest 4.1.12 in a replayable dependency delta.",
+    "The publisher scorer and its actual dependency helper were byte-identical to their Git blobs. Jest reached the absent task deliverables, and the separate upstream fixture ran four real tests.",
+    "The CPU lane used npm offline for replay and disabled dependency lifecycle scripts during installation. Workspace compilation ran the upstream compile entrypoint.",
+    "Qualification of the original publisher image, a positive task submission and admission of the maintained trial runner still require separate evidence."
+  ]
+}
