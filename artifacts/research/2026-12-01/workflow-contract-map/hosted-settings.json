@@ -1,0 +1,66 @@
+{
+  "observed_on": "2026-12-01",
+  "main_head": "061036fd535ad9b2bf20545f2273d3bf44c1d12a",
+  "public_branch_endpoint": "https://api.github.com/repos/strmt7/ai_skills_collection_benchmarked/branches/main",
+  "public_rules_endpoint": "https://api.github.com/repos/strmt7/ai_skills_collection_benchmarked/rules/branches/main",
+  "public_workflow_endpoint": "https://api.github.com/repos/strmt7/ai_skills_collection_benchmarked/actions/workflows?per_page=100",
+  "protected": true,
+  "protection": {
+    "enabled": true,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [],
+      "checks": []
+    }
+  },
+  "public_rules": [
+    {
+      "type": "deletion",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "strmt7/ai_skills_collection_benchmarked",
+      "ruleset_id": 26045088
+    },
+    {
+      "type": "non_fast_forward",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "strmt7/ai_skills_collection_benchmarked",
+      "ruleset_id": 26045088
+    }
+  ],
+  "public_rulesets": [
+    {
+      "id": 25868912,
+      "name": "Main-only development",
+      "target": "branch",
+      "enforcement": "active"
+    },
+    {
+      "id": 25868913,
+      "name": "Owner-directed release hold",
+      "target": "tag",
+      "enforcement": "active"
+    },
+    {
+      "id": 26045088,
+      "name": "Protect main from history replacement and deletion",
+      "target": "branch",
+      "enforcement": "active"
+    }
+  ],
+  "workflow_definition_count": 48,
+  "additional_github_managed_definitions": {
+    "dynamic/dependabot/dependabot-updates": {
+      "id": 262460946,
+      "state": "active"
+    },
+    "dynamic/dependabot/update-graph": {
+      "id": 266098008,
+      "state": "active"
+    }
+  },
+  "release_workflow": {
+    "id": 266120231,
+    "state": "disabled_manually",
+    "declaration": "workflow_dispatch"
+  }
+}

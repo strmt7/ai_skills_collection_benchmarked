@@ -609,7 +609,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use the verified Linux phase cleanup and refreshed action pin while keeping the release hold in place. Extend detached acceptance to further skills and clients, complete provider portability and dependency gates, and retain the held workflow results.",
+      "next_action": "Use the workflow contract map to qualify latest-compatible canaries and external reusable-workflow fixtures. Extend detached acceptance and provider portability, and retain the held workflow results and disabled release state.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -744,6 +744,11 @@
           "path": "artifacts/research/2026-12-01/disabled-release-action-pin/review.json",
           "sha256": "400f04d673c15b9f4745c24fc433ca6c21f61a4cde64a88f45e251ea66efa43a",
           "scope": "Disabled release workflow, exact stable action tag, and local Node 24 bundle controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/workflow-contract-map/review.json",
+          "sha256": "67c317c4c3cae384a63724cacea724771a82957506469d5eb27d6c7df8ec9568",
+          "scope": "All 46 checked-in workflows, 64 jobs, their declared dependencies and artifacts, and the public workflow states."
         }
       ]
     },

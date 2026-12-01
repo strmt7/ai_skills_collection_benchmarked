@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Qualify deterministic workflow-source reporting and reconcile all local definitions with GitHub state.",
+  "source_sha256": {
+    "docs/workflow-contracts.md": "8ce180978450ea86fdf4905d10ae0645ff6def16ad831fa3ebeae21ca2f4f71c",
+    "tests/test_workflow_contracts.py": "8d1dc188ed9bc02f408bf48eb723628d937af1f89fc416e14f8947b75cc4e27c",
+    "tools/audit_workflow_versions.py": "cc9a7364693abde57ec40d903d2bbce5f164d9087fe47ac7eaa5635171d97706",
+    "tools/report_workflow_contracts.py": "d3a0ce4f54680bd3ab060308cb260bf0da907acc6002e5cb5f72b9b48f983e47"
+  },
+  "artifacts": {
+    "hosted-settings.json": "f6917879ab0bcc2138eaab9c5d3921a2e7a2d96449fd8b0d524dbc372323d854",
+    "observations.json": "f6df8f2e8af0c7151665b96b386e11fdc3a50c3322adeb763934a2cd1674219f",
+    "reusable-input-controls.json": "6aa4518beaaefabbfa63a275f2c9c6f5ba1945bd36c7b33d83db5a1f8d6f93e2",
+    "workflow-map-inventory.json": "a4cf6cb979ec616dd4247e0d0c580335414c76ec59408926eaa4e31bc355af5f"
+  },
+  "limitations": [
+    "The workflow report preserves declarations and command digests. Execution and expanded matrix output require hosted run evidence.",
+    "Five artifact joins follow declared job needs and literal names or patterns. The repository has an upstream reusable-input control workflow and zero local reusable-call jobs at the recorded revision.",
+    "The public branch endpoint reports protection enabled and no required status checks in that response. Public effective rules report deletion and non-fast-forward restrictions. Administrative settings require separate access."
+  ]
+}

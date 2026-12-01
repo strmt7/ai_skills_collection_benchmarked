@@ -774,6 +774,19 @@
       "sources": [
         ".github/workflows/release.yml"
       ]
+    },
+    {
+      "id": "workflow-contract-report",
+      "review": {
+        "path": "artifacts/research/2026-12-01/workflow-contract-map/review.json",
+        "sha256": "67c317c4c3cae384a63724cacea724771a82957506469d5eb27d6c7df8ec9568"
+      },
+      "sources": [
+        "docs/workflow-contracts.md",
+        "tests/test_workflow_contracts.py",
+        "tools/audit_workflow_versions.py",
+        "tools/report_workflow_contracts.py"
+      ]
     }
   ],
   "historical_reviews": [

@@ -8,6 +8,7 @@ import hashlib
 import json
 import re
 import subprocess
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -23,24 +24,35 @@ ACTION = re.compile(r"([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)(/[A-Za-z0-9_./-]+)?@([A-
 VERSION = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$")
 
 
-def inventory(root: Path) -> dict[str, Any]:
-    files, uses = {}, []
+def workflow_documents(root: Path) -> Iterator[tuple[str, str, dict[str | bool, Any]]]:
+    """Read workflow YAML in deterministic path order."""
     for path in sorted((root / ".github/workflows").glob("*.y*ml")):
         text = path.read_text(encoding="utf-8")
         relative = path.relative_to(root).as_posix()
-        files[relative] = hashlib.sha256(text.encode()).hexdigest()
         document = yaml.safe_load(text)
         if not isinstance(document, dict) or not isinstance(document.get("jobs"), dict):
             raise ValueError(f"{relative}: workflow must contain a jobs mapping")
+        yield relative, text, document
+
+
+def workflow_steps(relative: str, job: Any) -> list[dict[str, Any]]:
+    if not isinstance(job, dict):
+        raise ValueError(f"{relative}: job must be a mapping")
+    steps = job.get("steps", [])
+    if not isinstance(steps, list) or any(not isinstance(step, dict) for step in steps):
+        raise ValueError(f"{relative}: steps must be a list of mappings")
+    return steps
+
+
+def inventory(root: Path) -> dict[str, Any]:
+    files, uses = {}, []
+    for relative, text, document in workflow_documents(root):
+        files[relative] = hashlib.sha256(text.encode()).hexdigest()
         references = []
         for job in document["jobs"].values():
-            if not isinstance(job, dict):
-                raise ValueError(f"{relative}: job must be a mapping")
+            steps = workflow_steps(relative, job)
             if "uses" in job:
                 references.append(job["uses"])
-            steps = job.get("steps", [])
-            if not isinstance(steps, list) or any(not isinstance(step, dict) for step in steps):
-                raise ValueError(f"{relative}: steps must be a list of mappings")
             references.extend(step["uses"] for step in steps if "uses" in step)
         for reference in references:
             match = ACTION.fullmatch(reference) if isinstance(reference, str) else None

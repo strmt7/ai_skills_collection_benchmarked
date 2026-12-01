@@ -1,0 +1,97 @@
+{
+  "workflow_source_revision": "061036fd535ad9b2bf20545f2273d3bf44c1d12a",
+  "local_replay_command": "python tools/report_workflow_contracts.py",
+  "full_report_bytes": 181642,
+  "full_report_sha256": "af2e6ec08fbbb8b857c9ec4b5fa65f071ccb03623c58638280422b7b525eac59",
+  "workflow_file_count": 46,
+  "workflow_events": {
+    "pull_request": 16,
+    "push": 45,
+    "schedule": 42,
+    "workflow_dispatch": 46
+  },
+  "declarations": {
+    "artifact_downloads": 5,
+    "artifact_uploads": 55,
+    "jobs": 64,
+    "reusable_jobs": 0,
+    "runtime_steps": 90,
+    "steps": 417
+  },
+  "artifact_handoffs": [
+    {
+      "workflow": ".github/workflows/npm-cache-install.yml",
+      "consumer": "maintained-hit",
+      "selector": {
+        "name": "npm-cache-fixture"
+      },
+      "producer_names": {
+        "seed": [
+          "npm-cache-fixture"
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/npm-cache-install.yml",
+      "consumer": "source-hit",
+      "selector": {
+        "name": "npm-cache-fixture"
+      },
+      "producer_names": {
+        "seed": [
+          "npm-cache-fixture"
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/offline-validation.yml",
+      "consumer": "coverage",
+      "selector": {
+        "path": "coverage-reports",
+        "pattern": "coverage-*"
+      },
+      "producer_names": {
+        "validate": [
+          "coverage-${{ matrix.os }}-${{ matrix.python-version }}"
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/pnpm-cache-install.yml",
+      "consumer": "maintained-hit",
+      "selector": {
+        "name": "pnpm-cache-fixture"
+      },
+      "producer_names": {
+        "seed": [
+          "pnpm-cache-fixture"
+        ]
+      }
+    },
+    {
+      "workflow": ".github/workflows/pnpm-cache-install.yml",
+      "consumer": "source-hit",
+      "selector": {
+        "name": "pnpm-cache-fixture"
+      },
+      "producer_names": {
+        "seed": [
+          "pnpm-cache-fixture"
+        ]
+      }
+    }
+  ],
+  "stable_pin_inventory_sha256_before_and_after": "cf2a3ca2449da1a57b4d929021af5781b66ac9872907f9b7a8a0be5780f52404",
+  "actionlint": {
+    "version": "1.7.12",
+    "archive_sha256": "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8",
+    "release": "https://github.com/rhysd/actionlint/releases/tag/v1.7.12",
+    "source_definitions_checked": 46,
+    "source_diagnostics": 0,
+    "reusable_input_cases": 16,
+    "control_source": "benchmarks/component-controls/workflow-call-inputs/controls.py",
+    "control_source_sha256": "d4879f6df3b67d8f02e0baff0f7a751a64348c3b7fffc391c00a0a74de2c8bf5"
+  },
+  "focused_cases_passed": 22,
+  "scope": "Source declarations, literal or pattern artifact selectors, and public GitHub settings."
+}
