@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Native hosted Windows qualification of bounded temporary profile sharing-violation recovery.",
+  "source_sha256": {
+    ".github/workflows/appcontainer-controls.yml": "d695c29dfd188e65d8db3c01e5a22ead698bce3eb4329fb514949fa58ee3de48",
+    "tools/_trial_context.py": "c743403c48fd90138171b0ddb720fc189e678fcb3be5fea3614cfccfdd32e317",
+    "tools/_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+    "tools/_windows_owned_python.py": "acf5b4e2d94758065cef125e5d6386ff741fe75e80bde2e66e0e67ac5e4a2651",
+    "tools/_windows_trial_process.py": "ab73c62bb12bb9e255bc321694860168b1cf9f555ffa3c589192ec0ac08aa9e2",
+    "tools/qualify_trial_profile_cleanup.py": "975bd8f3e491a3ade7543df5382a271d03cc25caa61d11add12dfd7cdeb97f1a",
+    "tests/test_trial_context.py": "f92481e52f55a12b4a4f42c95a7090859c26da01ba3242c9fa9a21ee95ab8cd9"
+  },
+  "artifacts": {
+    "native.json": "5522c5df75091443f8a5918d18291dcab81c52285e777e261b8c71902c9f33bf",
+    "observations.json": "1d876d3348f82d20739d0c66fdae26e482bbea862b4895fed06815a001a14005"
+  },
+  "limitations": [
+    "The timed-out job released its own file handle and the profile was removed.",
+    "A file held outside the job continued to produce WinError 32 through the retry budget. Closing it allowed manual fixture cleanup.",
+    "The transient fixture released the exact held handle when the first retry wait began. The maintained cleanup then removed the profile.",
+    "The holder in the historical TestEval run remains unidentified."
+  ]
+}

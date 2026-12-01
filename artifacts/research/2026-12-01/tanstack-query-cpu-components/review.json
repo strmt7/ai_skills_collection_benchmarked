@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Verified frozen Query Core dependency replay and native positive runtime control with the original TanStack grader baseline.",
+  "source_sha256": {
+    "artifacts/research/2026-11-13/swe-toolchain-capsule/selected-environment-metadata.json": "9ab22feb0e7151ad3f2b77280bb82a499a954771d8bfadcaa4620493a0d99fbd",
+    "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+    "tools/_linux_provider_process.py": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4"
+  },
+  "artifacts": {
+    "cold-offline-control.py.txt": "853efc1db06b0557a188b6ca8bdf4def774a8215301f09740485c9903b8543eb",
+    "cold-offline.json": "402f241673247f847259c3be6302547baeea2d0617d9e09663741d8e77c9e856",
+    "install.json": "58314b21efab8abb37b9b6addc660c648185d89aa5ec79d774a3018bd54fe073",
+    "observations.json": "5b06f7f6fdd3cb6974846a0a740bd8ada2706086d623b64e4c7adb64913a5d2b",
+    "pnpm.json": "3ed6f5412a9ff7cc2ae1123137bb3bfb816d9e537a33fafc6f7faa0f60f1d5b9",
+    "publisher-scorer.json": "c0c28b49071b6df12194d6d0a024e7c5a4de3757006ecf462b13027957e97092",
+    "run-original-scorer.py.txt": "f7df040b081c2206a9be7e9e10684972266460c6de618ad630e0d0ff2642b2db",
+    "stage-query-core.py.txt": "ceb20b3963b72a1ff33d4cba6c98b7ca9abf966a755e71b620c1abeb60320cb3",
+    "starting-tree-scorer.json": "54a1d12cc9443225d90603f5b7fb89266bc175eec3d6c8515510bfa6bbeee4ab"
+  },
+  "limitations": [
+    "The exact source lock and pnpm version produced 844 scoped packages. A second install recreated its dependency directories from the cache offline.",
+    "All 70 upstream Query Core utility tests passed. The original grader reached native Vitest and recorded 14 failures on the unchanged starting tree.",
+    "The original publisher container, whole-workspace setup, positive submission and maintained attempt admission still require separate qualification."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "revision": "763782a2403aefaa52ce76601cf0f4912045be34",
+  "original_scorer_sha256": "a0d59af9b065e0c7f5c278f116e3d920a2aadc526dac61b2ea12e8989bdaf5c5",
+  "command": "python -m pytest /workspace/tests/test_tanstack_query_patterns.py -v --tb=short",
+  "platform": "linux",
+  "python_version": "3.12.14",
+  "dependency_scope": [
+    ".",
+    "@tanstack/query-core..."
+  ],
+  "process": {
+    "exit_code": 1,
+    "termination_reason": null,
+    "output_limit_bytes": 4194304,
+    "per_process_memory_limit_bytes": 5368709120,
+    "timeout_seconds": 300,
+    "elapsed_seconds": 44.769
+  },
+  "junit_counts": {
+    "tests": 14,
+    "failures": 14,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 0
+  },
+  "native_log_sha256": "1f5ae03d4d4952a6106dba3aaf9738a21b07166ee6e2dfee200638eb86012b94",
+  "junit_sha256": "420264e3a5f9fd3f1881c4ddd4bc5c73d3b9a6756ce6d9af885c3d725e6d401a",
+  "owned_aliases_removed": true,
+  "temporary_probe_removed": true,
+  "source_inputs_unchanged": true,
+  "agent_model_invocations": 0
+}

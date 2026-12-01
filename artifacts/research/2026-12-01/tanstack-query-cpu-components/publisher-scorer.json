@@ -1,0 +1,11 @@
+{
+  "publisher_repository": "ControllableModel/SWE-Skills-Bench",
+  "benchmark_commit": "4d3450d9216a590a8726fcb3604b5143daca776b",
+  "path": "tests/batch3/test_tanstack_query_patterns.py",
+  "git_blob": "da134e3569b85bb4bfc79a76d5e53c3e45fc77fa",
+  "sha256": "a0d59af9b065e0c7f5c278f116e3d920a2aadc526dac61b2ea12e8989bdaf5c5",
+  "bytes": 21571,
+  "test_functions": 14,
+  "uses_literal_query_root": true,
+  "calls_subprocess": true
+}

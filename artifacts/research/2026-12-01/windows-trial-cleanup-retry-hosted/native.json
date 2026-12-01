@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "revision": "9a20ac60f4305e4b08df790b34f4d6d6fc15bbe6",
+  "python_version": "3.14.10",
+  "windows_version": "10.0.26100",
+  "source_sha256": {
+    ".github/workflows/appcontainer-controls.yml": "d695c29dfd188e65d8db3c01e5a22ead698bce3eb4329fb514949fa58ee3de48",
+    "tools/_trial_context.py": "c743403c48fd90138171b0ddb720fc189e678fcb3be5fea3614cfccfdd32e317",
+    "tools/_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+    "tools/_windows_owned_python.py": "acf5b4e2d94758065cef125e5d6386ff741fe75e80bde2e66e0e67ac5e4a2651",
+    "tools/_windows_trial_process.py": "ab73c62bb12bb9e255bc321694860168b1cf9f555ffa3c589192ec0ac08aa9e2",
+    "tools/qualify_trial_profile_cleanup.py": "975bd8f3e491a3ade7543df5382a271d03cc25caa61d11add12dfd7cdeb97f1a"
+  },
+  "controls": {
+    "job_owned_handle": {
+      "process": {
+        "windows_job": true,
+        "assigned_before_resume": true,
+        "kill_on_close": true,
+        "job_active_processes_after_cleanup": 0,
+        "service_created_processes_tracked": false,
+        "termination_reason": "timeout",
+        "exit_code": 124,
+        "output_bytes": 16,
+        "output_limit_bytes": 4096,
+        "wall_time_limit_seconds": 5.0,
+        "job_memory_limit_bytes": 1073741824,
+        "job_peak_memory_used_bytes": 6782976,
+        "active_process_limit": 2,
+        "explicit_environment": true,
+        "stdout": "fixture opened",
+        "stderr": ""
+      },
+      "profile_removed": true
+    },
+    "controller_owned_handle": {
+      "process": {
+        "windows_job": true,
+        "assigned_before_resume": true,
+        "kill_on_close": true,
+        "job_active_processes_after_cleanup": 0,
+        "service_created_processes_tracked": false,
+        "termination_reason": null,
+        "exit_code": 0,
+        "output_bytes": 16,
+        "output_limit_bytes": 4096,
+        "wall_time_limit_seconds": 5.0,
+        "job_memory_limit_bytes": 1073741824,
+        "job_peak_memory_used_bytes": 6758400,
+        "active_process_limit": 2,
+        "explicit_environment": true,
+        "stdout": "fixture exited",
+        "stderr": ""
+      },
+      "profile_cleanup_winerror": 32,
+      "locked_file_present": true,
+      "profile_removed_after_handle_closed": true
+    },
+    "transient_controller_owned_handle": {
+      "process": {
+        "windows_job": true,
+        "assigned_before_resume": true,
+        "kill_on_close": true,
+        "job_active_processes_after_cleanup": 0,
+        "service_created_processes_tracked": false,
+        "termination_reason": null,
+        "exit_code": 0,
+        "output_bytes": 16,
+        "output_limit_bytes": 4096,
+        "wall_time_limit_seconds": 5.0,
+        "job_memory_limit_bytes": 1073741824,
+        "job_peak_memory_used_bytes": 6766592,
+        "active_process_limit": 2,
+        "explicit_environment": true,
+        "stdout": "fixture exited",
+        "stderr": ""
+      },
+      "retry_delay_seconds": 0.05,
+      "profile_removed_after_retry": true
+    }
+  },
+  "model_invocations": 0,
+  "errors": [],
+  "ok": true
+}

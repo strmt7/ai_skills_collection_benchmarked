@@ -1,0 +1,55 @@
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+state = Path(__file__).parent
+repo = Path.cwd()
+sys.path.insert(0, str(repo / 'tools'))
+import _linux_provider_process as supervisor
+
+source = state / 'frozen-source'
+receipt = json.loads((state / 'query-core-install.json').read_bytes())
+original = json.loads((state / 'cpu-scorer.json').read_bytes())
+assert all(row['process']['exit_code'] == 0 for row in receipt['controls']) and original['source_inputs_unchanged']
+git = lambda *args: subprocess.check_output(['git', '-C', str(source), *args], timeout=25).strip()
+assert not git('status', '--porcelain', '--untracked-files=no')
+directories = ('node_modules', 'packages/query-core/node_modules', 'packages/query-test-utils/node_modules')
+for name in directories:
+    path = source / name
+    assert path.is_dir() and not path.is_symlink() and path.resolve() == path
+    assert not git('ls-files', '--', name) and git('check-ignore', '--', name).decode() == name
+for name in directories:
+    shutil.rmtree(source / name)
+assert not any((source / name).exists() for name in directories)
+cache = state / 'pnpm-store'
+assert cache.is_dir()
+pnpm = state / 'bin' / 'pnpm'
+node = state.parent / 'node-v26.13.1-linux-x64' / 'bin'
+env = {'PATH': str(pnpm.parent) + ':' + str(node) + ':/usr/bin:/bin', 'CI': 'true',
+       'NPM_CONFIG_OFFLINE': 'true', 'NPM_CONFIG_USERCONFIG': os.devnull, 'NPM_CONFIG_GLOBALCONFIG': os.devnull,
+       'NPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS': 'false'}
+args = ['--filter', '.', '--filter', '@tanstack/query-core...', 'install', '--frozen-lockfile', '--offline',
+        '--ignore-scripts', '--store-dir', str(cache), '--reporter', 'append-only']
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+with (install_log := state / 'query-core-cold-offline.log').open('xb') as stream:
+    install = supervisor.run([str(pnpm), *args], source, env, stream, timeout=120, memory_limit=5 * 1024**3)
+assert install['exit_code'] == 0 and all((source / name).is_dir() for name in directories)
+fixture = 'packages/query-core/src/__tests__/utils.test.tsx'
+assert git('hash-object', '--no-filters', fixture) == git('rev-parse', 'HEAD:' + fixture)
+report_path = state / 'query-core-utils-vitest.json'
+with (smoke_log := state / 'query-core-utils-vitest.log').open('xb') as stream:
+    smoke = supervisor.run([str(pnpm), '--filter', '@tanstack/query-core', 'exec', 'vitest', 'run',
+                            'src/__tests__/utils.test.tsx', '--maxWorkers=2', '--reporter=json', '--outputFile',
+                            str(report_path)], source, env, stream, timeout=90, memory_limit=5 * 1024**3)
+assert not git('status', '--porcelain', '--untracked-files=no')
+actual = json.loads(report_path.read_bytes()) if report_path.is_file() else {}
+counts = {k: actual.get(k) for k in ('numTotalTests', 'numPassedTests', 'numFailedTests', 'numPendingTests')}
+print(json.dumps({'revision': receipt['revision'], 'removed_dependency_directories_before_replay': list(directories),
+                  'offline_install': install, 'install_log_sha256': sha(install_log), 'upstream_test_git_path': fixture,
+                  'upstream_test_sha256': sha(source / fixture), 'vitest_process': smoke,
+                  'vitest_counts': counts, 'vitest_log_sha256': sha(smoke_log),
+                  'source_inputs_unchanged': True, 'model_invocations': 0}, indent=2))

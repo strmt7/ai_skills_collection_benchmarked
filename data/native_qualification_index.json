@@ -757,8 +757,8 @@
     {
       "id": "trial-profile-cleanup-retry",
       "review": {
-        "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry/review.json",
-        "sha256": "1798848a071da05b6b1d33ac623877693649f9cdc29536b65c3eda5805b99c6d"
+        "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry-hosted/review.json",
+        "sha256": "096ad7953d0ee906a9b63e916df55d4cf116dbdcd156c88711f1c8fea9137148"
       },
       "sources": [
         "tools/_trial_context.py",
@@ -1543,6 +1543,13 @@
         "tools/_trial_context.py",
         "tools/qualify_trial_profile_cleanup.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry/review.json",
+        "sha256": "1798848a071da05b6b1d33ac623877693649f9cdc29536b65c3eda5805b99c6d"
+      },
+      "superseded_sources": []
     }
   ],
   "schema_version": 2

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "revision": "9a20ac60f4305e4b08df790b34f4d6d6fc15bbe6",
+  "run_id": 46671152748,
+  "job_id": 142726408016,
+  "artifact_id": 15499983673,
+  "archive_sha256": "ab04ed86683f09da1c4042f428c9bc002b7a507b67400bc1715747f3d8ae92ae",
+  "job_timeout_released_owned_handle": true,
+  "persistent_error_preserved": 32,
+  "transient_cleanup_recovered_after_same_handle_release": true,
+  "first_scheduled_retry_delay_seconds": 0.05,
+  "fixture_model_invocations": 0
+}

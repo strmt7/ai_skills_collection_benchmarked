@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Use the verified Nx pnpm, Cargo, Gradle, Maven and .NET preparations and CPU Rust library check in a host with enough storage for the original full disconnected build. Qualify its positive verifier, the remaining Node and Faiss/CUDA tasks and maintained runner and collector.",
+      "next_action": "Use the verified CPU Nx and TanStack components to qualify the remaining full publisher builds and positive verifiers. Complete the original TanStack publisher-image and whole-workspace setup, Apollo and Faiss/CUDA tasks and maintained runner and collector.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -336,6 +336,11 @@
           "path": "artifacts/research/2026-12-01/nx-rust-cpu-library/review.json",
           "sha256": "1a02e6fdcf4fda61c085995871896f506d77dbaa83b340c2ea6933b744604f85",
           "scope": "Offline CPU Rust library check for the frozen Nx source with its exact dependency locks."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/tanstack-query-cpu-components/review.json",
+          "sha256": "99bbaeb0bb60e52019ed23a88d8cc86f651c2de02975dca1d90ecf301b968d88",
+          "scope": "Offline Query Core dependency rehydration, 70 passing upstream Vitest cases, and the original 14-case starting-tree grader."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -453,7 +458,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Verify the bounded profile cleanup retry on hosted Windows. Retain the persistent sharing violation and successful transient cleanup with the native job closed. Continue investigating the historical TestEval holder and qualify a different public task before an independent comparison.",
+      "next_action": "Use the verified hosted Windows retry, persistent error and temporary profile removal controls. Continue investigating the historical TestEval holder and qualify a different public task before an independent comparison.",
       "deliverables": [
         "All attempt transcripts and native results",
         "Usage and failure accounting",
@@ -502,6 +507,11 @@
           "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry/review.json",
           "sha256": "1798848a071da05b6b1d33ac623877693649f9cdc29536b65c3eda5805b99c6d",
           "scope": "Portable bounded-sharing-retry checks for both maintained trial entrypoints."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry-hosted/review.json",
+          "sha256": "096ad7953d0ee906a9b63e916df55d4cf116dbdcd156c88711f1c8fea9137148",
+          "scope": "Hosted Windows native recovery from a transient sharing violation and retained persistent-lock failure."
         }
       ],
       "dependency_scope": "Per study"
@@ -757,7 +767,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The 7c0affef checkpoint completed ten push workflows with seven successes. All five validation lanes and coverage passed. Retain the stable-action pin, CodeQL alert-budget and Gitleaks history results and verify subsequent exact revisions.",
+      "next_action": "The ad14741b checkpoint completed eleven push workflows with eight successes, including both native CocoIndex jobs. The 9a20ac60 confined Windows workflow also passed. Retain the held gate failures and verify subsequent exact revisions.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",

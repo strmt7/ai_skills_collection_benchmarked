@@ -1,0 +1,44 @@
+{
+  "revision": "763782a2403aefaa52ce76601cf0f4912045be34",
+  "tree": "5260e8126438868b45cf8eceaac4d0a6788c841b",
+  "locked_blobs": {
+    "package.json": "cf09bf7526c402ea1352f8534fc708220363f479",
+    "pnpm-lock.yaml": "859c42dd7a9050c42c351f6c84bb7cfb424dedfe",
+    "pnpm-workspace.yaml": "9a58ec4796f2317d1dc327d62ef129ef735fdbb5"
+  },
+  "controls": [
+    {
+      "stage": "online",
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 5368709120,
+        "timeout_seconds": 240,
+        "elapsed_seconds": 12.453
+      },
+      "log_sha256": "47d41d92ad09e4bc9734ce560191b228a00235ae5765f6b467e1233593ac2bff"
+    },
+    {
+      "stage": "offline",
+      "process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 5368709120,
+        "timeout_seconds": 240,
+        "elapsed_seconds": 1.442
+      },
+      "log_sha256": "a1751c1ff2b3d01646de864dd72d80ecc9c0f585987252e73c851e1c9691d5f1"
+    }
+  ],
+  "package_filters": [
+    ".",
+    "@tanstack/query-core..."
+  ],
+  "lifecycle_scripts_enabled": false,
+  "free_bytes_before": 1876676608,
+  "free_bytes_after": 1241948160,
+  "disk_reserve_triggered": false,
+  "source_inputs_unchanged": true
+}

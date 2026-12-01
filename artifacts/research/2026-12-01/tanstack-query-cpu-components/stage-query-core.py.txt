@@ -1,0 +1,80 @@
+import hashlib
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+from pathlib import Path
+
+state = Path(__file__).parent
+repo = Path.cwd()
+sys.path.insert(0, str(repo / 'tools'))
+import _linux_provider_process as supervisor
+
+source = state / 'frozen-source'
+revision = '763782a2403aefaa52ce76601cf0f4912045be34'
+tree = '5260e8126438868b45cf8eceaac4d0a6788c841b'
+git = lambda *args: subprocess.check_output(['git', '-C', str(source), *args], timeout=25).strip()
+assert git('rev-parse', 'HEAD').decode() == revision and git('rev-parse', 'HEAD^{tree}').decode() == tree
+assert not git('status', '--porcelain', '--untracked-files=no')
+paths = {
+    'package.json': 'cf09bf7526c402ea1352f8534fc708220363f479',
+    'pnpm-lock.yaml': '859c42dd7a9050c42c351f6c84bb7cfb424dedfe',
+    'pnpm-workspace.yaml': '9a58ec4796f2317d1dc327d62ef129ef735fdbb5',
+}
+assert {name: git('hash-object', '--no-filters', name).decode() for name in paths} == paths
+pnpm = state / 'bin' / 'pnpm'
+assert pnpm.is_file() and json.loads((state / 'pnpm-admission.json').read_bytes())['version'] == '11.1.0'
+node = state.parent / 'node-v26.13.1-linux-x64' / 'bin'
+cache = state / 'pnpm-store'
+env = dict(os.environ)
+env.update(PATH=str(pnpm.parent) + ':' + str(node) + ':/usr/bin:/bin',
+           NPM_CONFIG_USERCONFIG=os.devnull, NPM_CONFIG_GLOBALCONFIG=os.devnull,
+           NPM_CONFIG_REGISTRY='https://registry.npmjs.org/', CI='true',
+           NPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS='false')
+if env.get('SSL_CERT_FILE'):
+    env['NODE_EXTRA_CA_CERTS'] = env['SSL_CERT_FILE']
+args = ['--filter', '.', '--filter', '@tanstack/query-core...', 'install', '--frozen-lockfile',
+        '--ignore-scripts', '--store-dir', str(cache), '--network-concurrency', '8', '--reporter', 'append-only']
+floor = 768 * 1024**2
+initial = shutil.disk_usage(state).free
+assert initial > 1500 * 1024**2
+stop, low_disk = threading.Event(), threading.Event()
+
+
+def watch():
+    while not stop.wait(1):
+        if shutil.disk_usage(state).free < floor:
+            low_disk.set()
+            os.kill(os.getpid(), signal.SIGINT)
+            break
+
+
+thread = threading.Thread(target=watch, daemon=True)
+thread.start()
+reports = []
+try:
+    for stage, flags in [('online', []), ('offline', ['--offline'])]:
+        log = state / f'install-query-core-{stage}.log'
+        try:
+            with log.open('xb') as stream:
+                result = supervisor.run([str(pnpm), *args, *flags], source, env, stream,
+                                        timeout=240, memory_limit=5 * 1024**3)
+        except KeyboardInterrupt:
+            if not low_disk.is_set():
+                raise
+            result = {'exit_code': None, 'termination_reason': 'disk_reserve'}
+        reports.append({'stage': stage, 'process': result, 'log_sha256': hashlib.sha256(log.read_bytes()).hexdigest()})
+        if result['exit_code'] != 0 or low_disk.is_set():
+            break
+finally:
+    stop.set()
+    thread.join(timeout=3)
+assert not git('status', '--porcelain', '--untracked-files=no')
+assert {name: git('hash-object', '--no-filters', name).decode() for name in paths} == paths
+print(json.dumps({'revision': revision, 'tree': tree, 'locked_blobs': paths, 'controls': reports,
+                  'package_filters': ['.', '@tanstack/query-core...'], 'lifecycle_scripts_enabled': False,
+                  'free_bytes_before': initial, 'free_bytes_after': shutil.disk_usage(state).free,
+                  'disk_reserve_triggered': low_disk.is_set(), 'source_inputs_unchanged': True}, indent=2))

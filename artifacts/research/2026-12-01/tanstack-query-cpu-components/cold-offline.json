@@ -1,0 +1,36 @@
+{
+  "revision": "763782a2403aefaa52ce76601cf0f4912045be34",
+  "removed_dependency_directories_before_replay": [
+    "node_modules",
+    "packages/query-core/node_modules",
+    "packages/query-test-utils/node_modules"
+  ],
+  "offline_install": {
+    "exit_code": 0,
+    "termination_reason": null,
+    "output_limit_bytes": 4194304,
+    "per_process_memory_limit_bytes": 5368709120,
+    "timeout_seconds": 120,
+    "elapsed_seconds": 3.275
+  },
+  "install_log_sha256": "c7a79c6f71d6f615a2750491c1f8a2252dc997e871c59e48e8a8caa53f2821f4",
+  "upstream_test_git_path": "packages/query-core/src/__tests__/utils.test.tsx",
+  "upstream_test_sha256": "0baf575c53ec4f2f74805112e60b61d9f6a3b8f7cfdcb0c48b21ea0b64db0760",
+  "vitest_process": {
+    "exit_code": 0,
+    "termination_reason": null,
+    "output_limit_bytes": 4194304,
+    "per_process_memory_limit_bytes": 5368709120,
+    "timeout_seconds": 90,
+    "elapsed_seconds": 3.921
+  },
+  "vitest_counts": {
+    "numTotalTests": 70,
+    "numPassedTests": 70,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "vitest_log_sha256": "b44f328303b508dea0f66b580509830ed53f1a08f1efadf11307b9f826ed8dce",
+  "source_inputs_unchanged": true,
+  "model_invocations": 0
+}

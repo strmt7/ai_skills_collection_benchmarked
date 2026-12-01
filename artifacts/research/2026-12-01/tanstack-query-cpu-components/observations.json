@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "task_id": "swe-skills-bench/batch3/tanstack-query-patterns",
+  "frozen_source_commit": "763782a2403aefaa52ce76601cf0f4912045be34",
+  "frozen_source_tree": "5260e8126438868b45cf8eceaac4d0a6788c841b",
+  "online_frozen_graph_packages_added": 844,
+  "cold_offline_rehydration": "passed",
+  "upstream_vitest": {
+    "numTotalTests": 70,
+    "numPassedTests": 70,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "pristine_publisher_scorer": {
+    "tests": 14,
+    "failures": 14,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 0
+  },
+  "starting_tree_failures": {
+    "missing_submission_files_or_export": 3,
+    "native_vitest_failures": 11
+  },
+  "native_scope": "Linux CPU host, pinned root and Query Core dependency graph",
+  "publisher_whole_workspace_setup_qualified": false,
+  "publisher_image_qualified": false,
+  "model_invocations": 0
+}
