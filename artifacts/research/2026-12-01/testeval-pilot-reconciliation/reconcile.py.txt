@@ -1,0 +1,56 @@
+import hashlib
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+root = Path.cwd()
+source = 'artifacts/research/2026-11-26/testeval-native-reply/observations.json'
+raw = (root / source).read_bytes()
+record = json.loads(raw)
+pilot = record['pilot']
+rows = pilot['outcomes']
+planned = pilot['planned_slots']
+assert [row['slot'] for row in rows] == list(range(1, planned + 1))
+assert planned == pilot['scored_slots'] == pilot['reconciled_profiles'] == 9
+arms = {'collection', 'default', 'karpathy'}
+by_task = defaultdict(set)
+by_arm = defaultdict(Counter)
+statuses = Counter()
+for row in rows:
+    assert row['condition'] in arms and row['condition'] not in by_task[row['task_id']]
+    assert row['cleanup_reconciled_after_job_closure'] is True
+    assert row['disposition'] == 'model_outcome'
+    by_task[row['task_id']].add(row['condition'])
+    by_arm[row['condition']][row['native_status']] += 1
+    statuses[row['native_status']] += 1
+    if row['native_status'] == 'exact_final_message':
+        assert row['publisher']['status'] == 'measured'
+    else:
+        assert row['native_status'] == 'model_timeout' and row['usage'] is None
+        assert 300 <= row['elapsed_seconds'] < 301
+assert len(by_task) == 3 and all(seen == arms for seen in by_task.values())
+assert statuses == {'exact_final_message': 5, 'model_timeout': 4}
+preflight = record['pre_inference_setup_failure']
+assert preflight['closed_setup_slots'] == 9 and preflight['model_exposures'] == 0
+readiness = record['independent_postpilot_readiness']
+assert readiness['comparative_trials'] == 0 and readiness['owned_profile_removed_final'] is True
+assert readiness['parent_cleanup_succeeded_immediately'] is False
+budget = record['request_output_budget_observation']
+assert budget['verified_requests'] == 9 and budget['max_output_tokens_sent'] == 0
+print(json.dumps({
+    'schema_version': 1,
+    'source': source,
+    'source_sha256': hashlib.sha256(raw).hexdigest(),
+    'independent_tasks': len(by_task),
+    'pilot_slots': planned,
+    'pilot_outcomes': dict(sorted(statuses.items())),
+    'outcomes_by_arm': {arm: dict(sorted(by_arm[arm].items())) for arm in sorted(arms)},
+    'timeout_slots': [row['slot'] for row in rows if row['native_status'] == 'model_timeout'],
+    'publisher_measured_messages': sum(row.get('publisher', {}).get('status') == 'measured' for row in rows),
+    'preflight_setup_slots': preflight['closed_setup_slots'],
+    'preflight_model_exposures': preflight['model_exposures'],
+    'comparison_slots_from_later_capability_control': readiness['comparative_trials'],
+    'windows_cleanup': {'observed': readiness['observed_cleanup_error'], 'eventual_removal': True},
+    'verified_request_slots_without_max_output_tokens': budget['verified_requests'],
+    'new_model_invocations': 0,
+}, indent=2))

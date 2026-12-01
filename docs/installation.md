@@ -268,6 +268,20 @@ $installation = Join-Path $env:TEMP 'ai-skills-installation'
 Expand-Archive -LiteralPath $package -DestinationPath $installation
 ```
 
+On Linux x86_64, export and verify a package with the Linux CPU CocoIndex tools
+from a locked development environment. Use a new destination for extraction.
+[Locked development setup](development.md#set-up-validation-from-a-fresh-clone)
+
+```sh
+python3 tools/package_skills.py export --linux-cocoindex --skill '<catalog-id>' --output ai-skills-package.zip
+python3 tools/package_skills.py verify ai-skills-package.zip
+python3 -m zipfile -e ai-skills-package.zip ai-skills-installation
+```
+
+The extracted `README.md` gives the Linux setup and search commands. The
+provider installs in the extracted package, and search binds to a separately
+selected Git project. Page research requires an admitted Crawl4AI provider.
+
 Extract into a new directory. Open it in an agent that discovers
 `.agents/skills`, or provide the extracted `SKILL.md` path to your agent.
 Keep the package together so the agent can read the source material and

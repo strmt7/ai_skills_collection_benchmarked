@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source": "artifacts/research/2026-11-26/testeval-native-reply/observations.json",
+  "source_sha256": "ce1d9d72a2d3b05a65928a3af0199fe3715843856c73676f229b34095cb20de7",
+  "independent_tasks": 3,
+  "pilot_slots": 9,
+  "pilot_outcomes": {
+    "exact_final_message": 5,
+    "model_timeout": 4
+  },
+  "outcomes_by_arm": {
+    "collection": {
+      "exact_final_message": 1,
+      "model_timeout": 2
+    },
+    "default": {
+      "exact_final_message": 2,
+      "model_timeout": 1
+    },
+    "karpathy": {
+      "exact_final_message": 2,
+      "model_timeout": 1
+    }
+  },
+  "timeout_slots": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "publisher_measured_messages": 5,
+  "preflight_setup_slots": 9,
+  "preflight_model_exposures": 0,
+  "comparison_slots_from_later_capability_control": 0,
+  "windows_cleanup": {
+    "observed": "WinError 32 after native job closure",
+    "eventual_removal": true
+  },
+  "verified_request_slots_without_max_output_tokens": 9,
+  "new_model_invocations": 0
+}

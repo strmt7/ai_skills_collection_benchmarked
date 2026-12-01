@@ -674,27 +674,6 @@
       ]
     },
     {
-      "id": "detached-skill-installation",
-      "review": {
-        "path": "artifacts/research/2026-11-26/detached-skill-installation/review.json",
-        "sha256": "978b33671eac7a58852eccfe41f70baa6718c4a3ae0ef147f152e7d0bb1b5945"
-      },
-      "sources": [
-        "docs/installation.md"
-      ]
-    },
-    {
-      "id": "detached-skill-package-verification",
-      "review": {
-        "path": "artifacts/research/2026-11-30/detached-skill-package-verification/review.json",
-        "sha256": "f1123566df132ef2cf7fa78b985e21f32f91af25a58b797bde8ae0dcbdc5d20d"
-      },
-      "sources": [
-        "tests/test_package_skills.py",
-        "tools/package_skills.py"
-      ]
-    },
-    {
       "id": "cocoindex-linux-admission",
       "review": {
         "path": "artifacts/research/2026-11-30/cocoindex-linux-admission/review.json",
@@ -732,6 +711,18 @@
         "tools/cocoindex_linux_search.py",
         "tools/search_semantic_corpus.py"
       ]
+    },
+    {
+      "id": "linux-detached-skill-package",
+      "review": {
+        "path": "artifacts/research/2026-12-01/linux-detached-skill-package/review.json",
+        "sha256": "92e21f5f24502461b77cbeeb2da7329589aa73f5ccfbd30d60631f837d4f4428"
+      },
+      "sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
   "historical_reviews": [
@@ -741,6 +732,7 @@
         "sha256": "978b33671eac7a58852eccfe41f70baa6718c4a3ae0ef147f152e7d0bb1b5945"
       },
       "superseded_sources": [
+        "docs/installation.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
@@ -1457,6 +1449,16 @@
         "toolchains/cocoindex-code/linux.md",
         "tools/_linux_provider_process.py",
         "tools/search_semantic_corpus.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-30/detached-skill-package-verification/review.json",
+        "sha256": "f1123566df132ef2cf7fa78b985e21f32f91af25a58b797bde8ae0dcbdc5d20d"
+      },
+      "superseded_sources": [
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
       ]
     }
   ],

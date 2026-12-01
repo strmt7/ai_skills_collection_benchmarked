@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Independent arithmetic reconciliation of the frozen nine-slot local TestEval pilot and its separate pre-inference and Windows cleanup observations.",
+  "source_sha256": {
+    "artifacts/research/2026-11-26/testeval-native-reply/observations.json": "ce1d9d72a2d3b05a65928a3af0199fe3715843856c73676f229b34095cb20de7"
+  },
+  "artifacts": {
+    "observations.json": "7b79174cfbd3d19d7eb6c8c72b772a026c35f3a165b5ed2d2972137310e3f85e",
+    "reconcile.py.txt": "f5b756bf415c860bad28a29e7b160c02742d2bd412b75dbf7c783df466fe95a8"
+  },
+  "limitations": [
+    "The pilot contains three independent tasks. The comparison remains descriptive.",
+    "A native Windows control is required to identify the outstanding profile sharing violation and verify ordered cleanup. The available wire receipts establish request shape and leave the cause of the four timeouts unresolved."
+  ]
+}

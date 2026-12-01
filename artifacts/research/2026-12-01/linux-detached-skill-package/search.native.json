@@ -1,0 +1,96 @@
+{
+  "response": {
+    "type": "search",
+    "success": true,
+    "results": [
+      {
+        "file_path": "docs/installation.md",
+        "language": "markdown",
+        "content": "## Requirements and troubleshooting\n\nHost-agnostic means no fixed machine, username, installation path or AI client.\nEach component keeps its documented operating-system requirements. The qualified\n[Crawl4AI](../toolchains/crawl4ai/README.md) and\n[local CocoIndex](../toolchains/cocoindex-code/README.md) providers support Windows x64.\nCatalog-validation CI also exercises Linux; that does not port the Windows\nprovider or certify every mirrored skill on Linux.\n\nIf a resource link fails, open the skill from the intact clone. If a required\nprovider is missing or stale, follow [the tool setup policy](agent-tools.md)\nand restore it before dependent work. Keep other projects' provider registrations\nand caches intact.\n\nFor changes to this collection, use the separate\n[contributor guide](../CONTRIBUTING.md) and\n[development setup](development.md), including reproducible regeneration and\nall local quality gates.",
+        "start_line": 325,
+        "end_line": 342,
+        "score": 0.6439583735576591
+      },
+      {
+        "file_path": "docs/installation.md",
+        "language": "markdown",
+        "content": "On Linux x86_64, export and verify a package with the Linux CPU CocoIndex tools\nfrom a locked development environment. Use a new destination for extraction.\n[Locked development setup](development.md#set-up-validation-from-a-fresh-clone)\n\n```sh\npython3 tools/package_skills.py export --linux-cocoindex --skill '<catalog-id>' --output ai-skills-package.zip\npython3 tools/package_skills.py verify ai-skills-package.zip\npython3 -m zipfile -e ai-skills-package.zip ai-skills-installation\n```\n\nThe extracted `README.md` gives the Linux setup and search commands. The\nprovider installs in the extracted package, and search binds to a separately\nselected Git project. Page research requires an admitted Crawl4AI provider.",
+        "start_line": 271,
+        "end_line": 283,
+        "score": 0.6381502244949342
+      },
+      {
+        "file_path": "docs/installation.md",
+        "language": "markdown",
+        "content": "Extract into a new directory. Open it in an agent that discovers\n`.agents/skills`, or provide the extracted `SKILL.md` path to your agent.\nKeep the package together so the agent can read the source material and\nmandatory policy. The extracted `README.md` explains provider setup.\nOn Windows x64, the included launcher provisions missing mandatory tools\nusing isolated caches. To move an installation, extract the ZIP at its new\nlocation and allow the launcher to prepare caches for that location.",
+        "start_line": 285,
+        "end_line": 291,
+        "score": 0.6348276266496384
+      }
+    ],
+    "total_returned": 3,
+    "offset": 0,
+    "message": null
+  },
+  "project_status": {
+    "type": "project_status",
+    "indexing": false,
+    "total_chunks": 87,
+    "total_files": 3,
+    "languages": {
+      "python": 53,
+      "markdown": 34
+    },
+    "progress": null,
+    "index_exists": true
+  },
+  "daemon_status": {
+    "type": "daemon_status",
+    "version": "0.2.44+catalog.local1",
+    "uptime_seconds": 10.500462995999442,
+    "projects": [
+      {
+        "project_root": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1 detached package checkout caf\u00e9 and runtime path validation/tree",
+        "indexing": false
+      }
+    ],
+    "idle_seconds": 0.0003197189998900285,
+    "idle_timeout_minutes": 1
+  },
+  "versions": {
+    "cocoindex": "1.0.26",
+    "cocoindex-code": "0.2.44+catalog.local1"
+  },
+  "python_version": "3.13.18",
+  "ok": true,
+  "source_root": "/workspace/ai_skills_collection_benchmarked",
+  "provider_root": "/workspace/scratch/ai-skills-cloud/cocoindex/dec1-detached-qualification/Detached skill installation caf\u00e9 with spaces and a long portable path",
+  "source_checks": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "1e2cc6984ed34b08d96647f3612ce5849b050b56028e9c5116c1c97fd1160e26",
+      "source_span_verified": true
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "1e2cc6984ed34b08d96647f3612ce5849b050b56028e9c5116c1c97fd1160e26",
+      "source_span_verified": true
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "1e2cc6984ed34b08d96647f3612ce5849b050b56028e9c5116c1c97fd1160e26",
+      "source_span_verified": true
+    }
+  ],
+  "manifest_sha256": "a47946c99b7ac4554aa0eee834b46c4c4b4f4588fde74cac84430f88b2dfd43e",
+  "query": {
+    "project_root": "/workspace/ai_skills_collection_benchmarked/.venv/semantic/dec1 detached package checkout caf\u00e9 and runtime path validation/tree",
+    "query": "How does the portable archive verify an optional Linux provider manifest?",
+    "paths": null,
+    "limit": 3,
+    "offset": 0
+  },
+  "stderr": "",
+  "retrieval_quality_established": false,
+  "agent_efficacy_scored": false
+}

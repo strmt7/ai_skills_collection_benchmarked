@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "payload_commit": "86d2eb8f8cff03685a1111a853ff70a1fd708446",
+  "selected_skills": [
+    "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md"
+  ],
+  "legacy_archive_verified": {
+    "collection_commit": "fafd7c137cda6c618ab61770bab890491fcdbae3",
+    "skills": 3,
+    "files": 85,
+    "sha256": "dfc04d77dac7bcc6539ba5d60a0d55320aaf90a795c42d04e6d44e206f66165a"
+  },
+  "standard_archive_rebuilt_byte_for_byte": {
+    "collection_commit": "86d2eb8f8cff03685a1111a853ff70a1fd708446",
+    "skills": 3,
+    "files": 85,
+    "sha256": "2ae3d32868da3d344987e4230fecf831456971dc052dd7cefbc9f99259891d1d"
+  },
+  "linux_cocoindex_archive_rebuilt_byte_for_byte": {
+    "collection_commit": "86d2eb8f8cff03685a1111a853ff70a1fd708446",
+    "skills": 3,
+    "files": 90,
+    "sha256": "05455381db165bc8bd54bcf1b9213168a1c4243a3664aa70e6d00e41bc2fe328",
+    "linux_cocoindex": true
+  },
+  "linux_runtime_payload_paths": [
+    "toolchains/cocoindex-code/linux.json",
+    "tools/_linux_provider_process.py",
+    "tools/cocoindex_linux_search.py",
+    "tools/setup_cocoindex_linux.py",
+    "tools/verify_cocoindex_linux.py"
+  ],
+  "linux_runtime_git_blobs_verified": true,
+  "isolated_checkout_has_git_metadata": false,
+  "extraction_path_contains_spaces_and_unicode": true,
+  "runtime": {
+    "provider_version": "0.2.44+catalog.local1",
+    "runtime_lock_sha256": "6da4099265d324b9bd12ed67e900cae8027175c4ee88505a433915cdfb4a6af6",
+    "runtime_distributions": 74,
+    "model_files_admitted": 11,
+    "model_revision": "d8c86521100d3556476a063fc2342036d45c106f"
+  },
+  "fresh_install_seconds": 45.304,
+  "offline_profile_reused": true,
+  "external_git_index_seconds": 23.035,
+  "source_verified_search_seconds": 13.899,
+  "source_checks": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "1e2cc6984ed34b08d96647f3612ce5849b050b56028e9c5116c1c97fd1160e26",
+      "source_span_verified": true
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "1e2cc6984ed34b08d96647f3612ce5849b050b56028e9c5116c1c97fd1160e26",
+      "source_span_verified": true
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "1e2cc6984ed34b08d96647f3612ce5849b050b56028e9c5116c1c97fd1160e26",
+      "source_span_verified": true
+    }
+  ],
+  "daemon_exit_statuses": [
+    0,
+    0
+  ],
+  "daemon_socket_and_pid_files_after_normal_operations": 0,
+  "native_cli_receipt_sha256": {
+    "controls-summary.json": "e08a2fc39c6e51402459834aac0b37f5d48a2b06d193f48bafb6c69ed599ccfe",
+    "default-reference.json": "a9560fdce30e88e6d1b763b2ee3661109d0cc485f6ff2be433698b2c62b186eb",
+    "default-replay.json": "a9560fdce30e88e6d1b763b2ee3661109d0cc485f6ff2be433698b2c62b186eb",
+    "detached-index.json": "2f8a013f344f94a418199bf88bf8a447c9b66efe75f8f2e8ddb72bec3f3ab803",
+    "detached-offline.json": "750ffe0fcd4ddad6f8ea1becd6fff43511184f4a7a73593f406c134b3915b379",
+    "detached-search.json": "1deac7a343bbed34dd3ee285d58c9c30adeecb1242b000e9cb6e8d61c5eaf248",
+    "detached-setup.json": "bb7d05bfc343df82537bdfda62f62662779651ba19c7f0047bf1fca7bb7b2150",
+    "legacy-verify.json": "f43b30c3690af6647ba274b1726fd4068015c2eb6b26e3325122526a48836c3b",
+    "linux-cpu.json": "beec599a3ff7dff07ed74d90e328a9ca2ef54bff51d2f36bfb6bf3156318253c",
+    "linux-repeat.json": "beec599a3ff7dff07ed74d90e328a9ca2ef54bff51d2f36bfb6bf3156318253c",
+    "linux-verify.json": "beec599a3ff7dff07ed74d90e328a9ca2ef54bff51d2f36bfb6bf3156318253c",
+    "skill-ids.json": "5c630e41f7b90d848977a8de76c002e997a4b1d70405823a915a814ea793f9be"
+  },
+  "agent_model_invocations": 0
+}

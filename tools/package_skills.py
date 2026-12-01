@@ -94,6 +94,14 @@ RUNTIME_PATHS = (
     ),
 )
 
+LINUX_COCOINDEX_PATHS = (
+    "toolchains/cocoindex-code/linux.json",
+    "tools/_linux_provider_process.py",
+    "tools/cocoindex_linux_search.py",
+    "tools/setup_cocoindex_linux.py",
+    "tools/verify_cocoindex_linux.py",
+)
+
 AGENT_POLICY = """# Mandatory agent tools
 
 These requirements apply whenever an AI agent uses a skill in this package.
@@ -142,6 +150,27 @@ Read the [agent-tool policy](docs/agent-tools.md) before using a skill. Follow
 the linked source requirements when running its resources. The
 [benchmark status](docs/benchmark-results.md) describes the evidence for the
 included skills.
+"""
+
+LINUX_README = """
+## Local code search on Linux
+
+Use Linux x86_64 with glibc 2.28 or later, Python 3.11–3.14 and the uv version
+in the [bootstrap manifest](toolchains/bootstrap/manifest.json). From this
+installation, provision the CPU provider and select the Git project to search.
+
+```sh
+python3 tools/setup_cocoindex_linux.py setup
+python3 tools/cocoindex_linux_search.py --root /path/to/project index \\
+  --corpus .venv/semantic/task-a --prefix src
+python3 tools/cocoindex_linux_search.py --root /path/to/project search \\
+  --corpus .venv/semantic/task-a --query 'Where is input validated?' --limit 5
+```
+
+Use an existing project path and relevant source prefixes. Keep `.venv/`
+ignored in that project. The installed provider builds a private index from
+those sources and returns a receipt with verified source spans. For page
+research, use an admitted Crawl4AI provider.
 """
 
 
@@ -261,7 +290,7 @@ def portable_inventory(names: Iterable[str]) -> set[str]:
     return members
 
 
-def assemble(root: Path, revision: str, identifiers: list[str], output: Path) -> None:
+def assemble(root: Path, revision: str, identifiers: list[str], output: Path, *, linux_cocoindex: bool = False) -> None:
     rows = selected_rows(root, revision, identifiers)
     files: dict[str, Any] = {}
     portable_paths: set[str] = set()
@@ -285,12 +314,17 @@ def assemble(root: Path, revision: str, identifiers: list[str], output: Path) ->
             if git_blob:
                 files[name]["git_blob"] = git_blob
 
-        for name, mode, oid, data in snapshot(root, revision, *RUNTIME_PATHS):
+        runtime = (*RUNTIME_PATHS, *LINUX_COCOINDEX_PATHS) if linux_cocoindex else RUNTIME_PATHS
+        for name, mode, oid, data in snapshot(root, revision, *runtime):
             write(name, data, mode, git_blob=oid)
-        write("README.md", PACKAGE_README.encode())
+        readme = PACKAGE_README + LINUX_README if linux_cocoindex else PACKAGE_README
+        policy = AGENT_POLICY
+        if linux_cocoindex:
+            policy += "\nFor Linux setup and source-bound search, see [local code search](../README.md#local-code-search-on-linux).\n"
+        write("README.md", readme.encode())
         write("AGENTS.md", b"# Package instructions\n\nApply the [mandatory agent tools](docs/agent-tools.md).\n")
         write(".gitignore", b".venv/\n")
-        write("docs/agent-tools.md", AGENT_POLICY.encode())
+        write("docs/agent-tools.md", policy.encode())
 
         notices: dict[str, str] = {}
         for entry, source in rows:
@@ -358,7 +392,10 @@ def assemble(root: Path, revision: str, identifiers: list[str], output: Path) ->
             ]
         )
         write("docs/benchmark-results.md", "\n".join(results).encode())
-        manifest = json_bytes({"schema_version": 1, "collection_commit": revision, "skills": skills, "files": files})
+        record: dict[str, Any] = {"schema_version": 1, "collection_commit": revision, "skills": skills, "files": files}
+        if linux_cocoindex:
+            record["linux_cocoindex"] = True
+        manifest = json_bytes(record)
         put(archive, MANIFEST, manifest, "100644")
 
 
@@ -389,7 +426,14 @@ def verify(path: Path) -> dict[str, Any]:
             or not skills
         ):
             raise ValueError("Package manifest differs from its expected schema or file inventory")
-        required = {*RUNTIME_PATHS, "README.md", "AGENTS.md", "docs/agent-tools.md", "docs/benchmark-results.md"}
+        linux_cocoindex = manifest.get("linux_cocoindex", False)
+        linux_files = set(LINUX_COCOINDEX_PATHS)
+        if type(linux_cocoindex) is not bool or linux_files & files.keys() != (
+            linux_files if linux_cocoindex else set()
+        ):
+            raise ValueError("Package Linux CocoIndex runtime differs from its manifest")
+        runtime = {*RUNTIME_PATHS, *linux_files} if linux_cocoindex else set(RUNTIME_PATHS)
+        required = {*runtime, "README.md", "AGENTS.md", "docs/agent-tools.md", "docs/benchmark-results.md"}
         if required - files.keys():
             raise ValueError("The package is missing a required runtime or policy file")
         identities: set[str] = set()
@@ -423,9 +467,7 @@ def verify(path: Path) -> dict[str, Any]:
             if row["mode"] not in GIT_MODES or mode != int(row["mode"], 8) or member.file_size != row["bytes"]:
                 raise ValueError(f"Package file metadata differs: {name}")
             blob = row.get("git_blob")
-            if (name in RUNTIME_PATHS or name.startswith(("sources/", "docs/source-notices/"))) and not isinstance(
-                blob, str
-            ):
+            if (name in runtime or name.startswith(("sources/", "docs/source-notices/"))) and not isinstance(blob, str):
                 raise ValueError(f"Package Git blob identity is missing: {name}")
             sha256 = hashlib.sha256()
             sha1 = hashlib.sha1(git_blob_header(member.file_size), usedforsecurity=False) if blob is not None else None
@@ -440,10 +482,18 @@ def verify(path: Path) -> dict[str, Any]:
                 raise ValueError(f"Package Git blob checksum differs: {name}")
         raw.seek(0)
         digest = hashlib.file_digest(raw, "sha256").hexdigest()
-        return {"collection_commit": revision, "skills": len(skills), "files": len(files), "sha256": digest}
+        report: dict[str, Any] = {
+            "collection_commit": revision,
+            "skills": len(skills),
+            "files": len(files),
+            "sha256": digest,
+        }
+        if linux_cocoindex:
+            report["linux_cocoindex"] = True
+        return report
 
 
-def export(root: Path, identifiers: list[str], output: Path) -> dict[str, Any]:
+def export(root: Path, identifiers: list[str], output: Path, *, linux_cocoindex: bool = False) -> dict[str, Any]:
     if output.suffix.lower() != ".zip" or output.is_symlink() or output.exists():
         raise ValueError("Choose a new .zip output file")
     revision = git_bytes(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
@@ -451,7 +501,7 @@ def export(root: Path, identifiers: list[str], output: Path) -> dict[str, Any]:
         raise ValueError("An immutable collection revision is required")
     with tempfile.TemporaryDirectory(prefix=".skill-package-", dir=output.parent) as scratch:
         package = Path(scratch) / "package.zip"
-        assemble(root, revision, identifiers, package)
+        assemble(root, revision, identifiers, package, linux_cocoindex=linux_cocoindex)
         report = verify(package)
         # Windows rename refuses an existing destination. POSIX link provides
         # the same atomic, no-clobber property for this sibling temporary file.
@@ -470,6 +520,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--skill", required=True, action="append", help="Exact catalog skill ID. Repeat to select more."
     )
     builder.add_argument("--output", type=Path, required=True)
+    builder.add_argument(
+        "--linux-cocoindex", action="store_true", help="Include the Linux x86_64 CPU setup and search tools"
+    )
     verifier = operation.add_parser("verify", help="Verify the file inventory and digests of a skill ZIP")
     verifier.add_argument("package", type=Path)
     return parser
@@ -478,7 +531,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        result = export(ROOT, args.skill, args.output) if args.operation == "export" else verify(args.package)
+        if args.operation == "export":
+            result = export(ROOT, args.skill, args.output, linux_cocoindex=args.linux_cocoindex)
+        else:
+            result = verify(args.package)
     except (
         OSError,
         ValueError,

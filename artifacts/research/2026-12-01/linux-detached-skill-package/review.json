@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Add an optional Linux CocoIndex runtime to the detached skill ZIP. Qualify exact Git payload identity, reusable offline setup and native verified search in a separate project.",
+  "source_sha256": {
+    "docs/installation.md": "1e2cc6984ed34b08d96647f3612ce5849b050b56028e9c5116c1c97fd1160e26",
+    "tests/test_package_skills.py": "32046ae773d8d09f87670b411128b716296b716f072b1478c5bc8faad4d7be28",
+    "toolchains/cocoindex-code/linux.json": "185569bc3bfec8aa15d2bf33e49021fe53738ac3455546b7221a7064b74892bb",
+    "tools/_linux_provider_process.py": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4",
+    "tools/cocoindex_linux_search.py": "1f9ce2afbef4e19a956b01c8eb2311086fc351868484c07d67866c75f8e8f05d",
+    "tools/package_skills.py": "8e1225327417753da09c9fc9b9766951bc30fbfa7898db3f85c0a4c90a42be41",
+    "tools/setup_cocoindex_linux.py": "b95149eb789f7fe2a97cea5d345e85f9b9178f8981b81db266fc8d347cfcf1ad",
+    "tools/verify_cocoindex_linux.py": "ad4b409940ad5d62b6fe7521e10a425de0f1a4ab090fecb6b2585efb0ba3a6ec"
+  },
+  "artifacts": {
+    "controls.py.txt": "7b02cfcd6c1fc2ae432aadedd4110ee23df9939a4d503fbc38c79ab9f4dc0ef4",
+    "observations.json": "94af9eecce4ee1b8fa6c912a9561673332c719048c02c4034b7c94016d341ed8",
+    "search.native.json": "b5b2b75c0fd1d85e3ef26d3f4053333e6724814adf54dbbd0fea67a8691bf60e"
+  },
+  "limitations": [
+    "The tested archive contains three skills and the declared Linux x86_64 CPU provider. The extraction control used a trusted Python launcher and the pinned uv prerequisite.",
+    "A separate local provider must qualify Crawl4AI page captures on a Linux host. The record establishes discovery inputs, setup, index and source checks for the bundled code-search provider.",
+    "The verification was performed on the sampled package bytes and on a retained earlier archive. Release approval and independent comparative studies remain separate requirements."
+  ]
+}

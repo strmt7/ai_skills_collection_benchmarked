@@ -68,7 +68,7 @@ def published_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     git("init", "-q", "--initial-branch=main")
     git("config", "--local", "core.autocrlf", "true")
     git("config", "--local", "core.hooksPath", str(tmp_path / "no-hooks"))
-    for name in package_skills.RUNTIME_PATHS:
+    for name in (*package_skills.RUNTIME_PATHS, *package_skills.LINUX_COCOINDEX_PATHS):
         place(name, b"locked fixture\n")
     place(
         ENTRY["mirrored_path"] + "/SKILL.md",
@@ -133,6 +133,41 @@ def test_export_uses_lock_and_resolves_all_delivered_routes(published_source: Pa
     assert "../../../docs/agent-tools.md" in text and "../../../docs/benchmark-results.md" in text
     assert (scratch / "docs/agent-tools.md").is_file() and (scratch / "docs/benchmark-results.md").is_file()
     assert list((entry.parent).rglob("SKILL.md")) == [entry]
+
+
+@pytest.mark.parametrize(
+    ("defect", "error"),
+    [
+        ("missing-linux-tool", "Linux CocoIndex runtime differs"),
+        ("missing-profile", "Linux CocoIndex runtime differs"),
+        ("wrong-linux-blob", "Git blob checksum differs"),
+    ],
+)
+def test_linux_export_requires_complete_revision_bound_runtime(
+    published_source: Path, tmp_path: Path, defect: str, error: str
+) -> None:
+    clean, changed = tmp_path / "linux.zip", tmp_path / "changed.zip"
+    report = package_skills.export(published_source, ["example-skill"], clean, linux_cocoindex=True)
+    assert report["linux_cocoindex"] is True
+    assert package_skills.verify(clean) == report
+    tool = "tools/cocoindex_linux_search.py"
+    with zipfile.ZipFile(clean) as original, zipfile.ZipFile(changed, "x") as replacement:
+        manifest = json.loads(original.read(package_skills.MANIFEST))
+        assert manifest["linux_cocoindex"] is True
+        assert set(package_skills.LINUX_COCOINDEX_PATHS) <= manifest["files"].keys()
+        assert b"python3 tools/setup_cocoindex_linux.py setup" in original.read("README.md")
+        if defect == "missing-linux-tool":
+            del manifest["files"][tool]
+        elif defect == "missing-profile":
+            del manifest["linux_cocoindex"]
+        else:
+            manifest["files"][tool]["git_blob"] = "0" * 40
+        for item in original.infolist():
+            if item.filename != package_skills.MANIFEST and item.filename in manifest["files"]:
+                replacement.writestr(item, original.read(item))
+        package_skills.put(replacement, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
+    with pytest.raises(ValueError, match=error):
+        package_skills.verify(changed)
 
 
 @pytest.mark.parametrize("defect", ["bad-digest", "missing-runtime"])

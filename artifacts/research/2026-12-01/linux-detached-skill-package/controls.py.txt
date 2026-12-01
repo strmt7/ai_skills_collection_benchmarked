@@ -1,0 +1,72 @@
+import hashlib,json,os,subprocess,sys,time,zipfile
+from pathlib import Path
+repo=Path.cwd()
+state=Path(__file__).parent
+ids=json.loads((state/'skill-ids.json').read_bytes())
+package_script=repo/'tools/package_skills.py'
+commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True,timeout=10).strip()
+assert commit=='86d2eb8f8cff03685a1111a853ff70a1fd708446'
+assert len(ids)==3
+sha=lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+
+def call(label,cmd,cwd=repo,limit=560):
+    start=time.monotonic()
+    r=subprocess.run(cmd,cwd=cwd,capture_output=True,timeout=limit)
+    (state/(label+'.json')).write_bytes(r.stdout)
+    (state/(label+'.stderr')).write_bytes(r.stderr)
+    assert r.returncode==0,(r.returncode,r.stdout[-1800:],r.stderr[-1800:])
+    return {'seconds':round(time.monotonic()-start,3),'result':json.loads(r.stdout)}
+
+def build(label,linux):
+    out=state/(label+'.zip')
+    args=[sys.executable,str(package_script),'export','--output',str(out),*(arg for name in ids for arg in ('--skill',name))]
+    if linux:
+        args.append('--linux-cocoindex')
+    report=call(label,args)
+    assert report['result']['sha256']==sha(out) and report['result']['skills']==3
+    return report,out
+
+regular,regular_zip=build('default-replay',False)
+assert regular_zip.read_bytes()==(state/'default-reference.zip').read_bytes()
+assert 'linux_cocoindex' not in regular['result']
+legacy=call('legacy-verify',[sys.executable,str(package_script),'verify',str(state.parents[1]/'baseline-package.zip')])
+assert legacy['result']['skills']==3
+linux,linux_zip=build('linux-cpu',True)
+repeated,repeat_zip=build('linux-repeat',True)
+assert linux_zip.read_bytes()==repeat_zip.read_bytes() and linux['result']==repeated['result']
+assert linux['result']['linux_cocoindex'] is True
+verified=call('linux-verify',[sys.executable,str(package_script),'verify',str(linux_zip)])
+assert linux['result']==verified['result']
+installed=state/'Detached skill installation café with spaces and a long portable path'
+installed.mkdir()
+tools=['toolchains/cocoindex-code/linux.json','tools/_linux_provider_process.py','tools/cocoindex_linux_search.py','tools/setup_cocoindex_linux.py','tools/verify_cocoindex_linux.py']
+with zipfile.ZipFile(linux_zip) as zipped:
+    manifest=json.loads(zipped.read('package-manifest.json'))
+    for name in tools:
+        git=subprocess.check_output(['git','show',commit+':'+name],timeout=15)
+        assert zipped.read(name)==git
+        identity=subprocess.check_output(['git','rev-parse',commit+':'+name],text=True,timeout=10).strip()
+        assert manifest['files'][name]['git_blob']==identity
+    assert manifest['linux_cocoindex'] is True
+    zipped.extractall(installed)
+assert not (installed/'.git').exists()
+assert all((installed/name).is_file() for name in tools)
+setup=call('detached-setup',[sys.executable,'-S',str(installed/'tools/setup_cocoindex_linux.py'),'setup'],installed,1200)
+assert setup['result']['newly_installed'] and setup['result']['runtime_distributions']==74 and setup['result']['model_files_admitted']==11
+assert Path(setup['result']['home']).is_relative_to(installed/'.venv')
+search_launch=[sys.executable,'-S',str(installed/'tools/cocoindex_linux_search.py'),'--root',str(repo)]
+corpus='.venv/semantic/dec1 detached package checkout café and runtime path validation'
+assert len(os.fsencode(repo/corpus/'runtime-000000000000/daemon.sock'))>108
+sources=['tools/package_skills.py','tests/test_package_skills.py','docs/installation.md']
+index=call('detached-index',[*search_launch,'index','--corpus',corpus,*(arg for f in sources for arg in ('--prefix',f))],installed)
+assert index['result']['native_index_status']['index_exists'] is True
+search=call('detached-search',[*search_launch,'search','--corpus',corpus,'--query','How does the portable archive verify an optional Linux provider manifest?','--limit','3'],installed)
+result=search['result']
+assert result['source_root']==str(repo) and result['provider_root']==str(installed) and result['daemon_exit_code']==0
+assert len(result['source_checks'])==3
+for check in result['source_checks']:
+    assert check['source_span_verified'] and sha(repo/check['path'])==check['sha256']
+assert not list((repo/corpus).rglob('daemon.sock')) and not list((repo/corpus).rglob('daemon.pid'))
+print(json.dumps({'base_commit':commit,'selected_skills':ids,'default_legacy':legacy,'default_current':regular,
+                  'linux':linux,'linux_verified':verified,'linux_tool_paths':tools,'checkout_has_git_metadata':False,
+                  'setup':setup,'index':index,'search':search},indent=2))
