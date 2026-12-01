@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Use the verified scoped Nx pnpm, Cargo, Gradle, Maven and .NET preparations in a host with enough storage for the original full disconnected build. Qualify its positive original verifier control, the remaining Node and Faiss/CUDA tasks and maintained runner and collector.",
+      "next_action": "Use the verified Nx pnpm, Cargo, Gradle, Maven and .NET preparations and CPU Rust library check in a host with enough storage for the original full disconnected build. Qualify its positive verifier, the remaining Node and Faiss/CUDA tasks and maintained runner and collector.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -331,6 +331,11 @@
           "path": "artifacts/research/2026-12-01/nx-dotnet-analyzer-component/review.json",
           "sha256": "06d9fd5f13f6e8c6d76872b8d8a14f3028b441f9b99d738f754c172af3217308",
           "scope": "Original net8.0 analyzer publish and two-project native graph control with verified archived SDK and bounded heap."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/nx-rust-cpu-library/review.json",
+          "sha256": "1a02e6fdcf4fda61c085995871896f506d77dbaa83b340c2ea6933b744604f85",
+          "scope": "Offline CPU Rust library check for the frozen Nx source with its exact dependency locks."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -352,7 +357,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Continue bounded resource reviews using per-skill ledger files. The Strategic Compact source review is active and its maintained revision remains in progress. Qualify client activation and comparative effectiveness independently.",
+      "next_action": "Continue bounded per-skill reviews from the effective ledger. Include client activation controls and maintained portability revisions for source packages with unresolved limitations, then qualify comparative effectiveness separately.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -426,6 +431,11 @@
           "path": "artifacts/research/2026-12-01/per-skill-ledger-reviews/review.json",
           "sha256": "2dec90fe25be6afcbd825d17c63031cee3faa3cfc4ce04838f32162150571c7f",
           "scope": "Per-skill review storage, validated Strategic Compact promotion into the effective ledger and preserved source history."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/trailofbits-skill-source-reviews/review.json",
+          "sha256": "352f972f22f016d144035da8d8c0be5a08125a21b1ba593577b0269220e9a1ae",
+          "scope": "Two complete pinned one-file source reviews and a verified Linux-capable archive."
         }
       ]
     },
@@ -443,7 +453,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use the verified native Windows handle controls to investigate the original TestEval profile holder. Use the reconciled nine-slot pilot and its nine separate setup failures. Qualify any cleanup change and a different public task before an independent comparison.",
+      "next_action": "Verify the bounded profile cleanup retry on hosted Windows. Retain the persistent sharing violation and successful transient cleanup with the native job closed. Continue investigating the historical TestEval holder and qualify a different public task before an independent comparison.",
       "deliverables": [
         "All attempt transcripts and native results",
         "Usage and failure accounting",
@@ -487,6 +497,11 @@
           "path": "artifacts/research/2026-12-01/windows-trial-profile-handle-control/review.json",
           "sha256": "e26eb87d47566433751fa781c58aed59f452786547899dcb806fda7843ba4a21",
           "scope": "Hosted native Windows handle control covering timeout cleanup, WinError 32 after job closure and profile removal after handle release."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry/review.json",
+          "sha256": "1798848a071da05b6b1d33ac623877693649f9cdc29536b65c3eda5805b99c6d",
+          "scope": "Portable bounded-sharing-retry checks for both maintained trial entrypoints."
         }
       ],
       "dependency_scope": "Per study"

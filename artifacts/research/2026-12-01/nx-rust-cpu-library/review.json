@@ -1,0 +1,18 @@
+{
+  "artifacts": {
+    "native.json": "9ee13850623cb8aec6314a189924a6e031f014e0fddadfe87a58eeb819e8bdd8",
+    "outputs.json": "78493ad556765cca85404cef1f042573543e998a0e42021b02765ee034687f58",
+    "run.py.txt": "76cbb272d56602cad2156fa0c1f7373fed394b0f2db7e53de0e70d61485c4d62"
+  },
+  "limitations": [
+    "Cargo successfully checked the frozen nx library and produced compiler metadata from the verified offline cache.",
+    "The original publisher build, linked native addon and positive verifier still require qualification."
+  ],
+  "observed_on": "2026-12-01",
+  "schema_version": 1,
+  "scope": "Native offline Cargo library check for the frozen Nx starting tree on Linux x86_64 CPU.",
+  "source_sha256": {
+    "artifacts/research/2026-12-01/nx-offline-build-prerequisites/review.json": "1504c6a0a4dc30d630efb8e225553c48f2dadaae1754e7b3a8fe2b2cc03bec47",
+    "tools/_linux_provider_process.py": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4"
+  }
+}

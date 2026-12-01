@@ -1,0 +1,20 @@
+{
+  "base_revision": "ad14741b58c9c29f3f7cf256de6495fcab653d4a",
+  "focused_tests_passed": 121,
+  "focused_windows_tests_skipped_on_linux": 4,
+  "hosted_windows_replay_pending": true,
+  "maximum_scheduled_wait_seconds": 1.55,
+  "model_invocations": 0,
+  "observed_on": "2026-12-01",
+  "portable_controls": [
+    "transient sharing violation",
+    "bounded persistent sharing violation",
+    "access-denied failure",
+    "ordinary permission failure"
+  ],
+  "schema_version": 1,
+  "type_checks_passed": [
+    "linux",
+    "win32"
+  ]
+}

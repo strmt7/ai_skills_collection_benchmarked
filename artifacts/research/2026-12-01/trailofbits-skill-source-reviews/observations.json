@@ -1,0 +1,27 @@
+{
+  "client_activation_measured": false,
+  "complete_upstream_tree": true,
+  "current_relocated_skill_improver_sha256": "8b86fda3e74b3fdbc0c102aa611b597aa4a3e013ae1088459b3bb4612647d198",
+  "current_workflow_git_blob": "b5fbde285c5d84b4923e0626dc74d92220c8a51f",
+  "model_invocations": 0,
+  "observed_on": "2026-12-01",
+  "portable_archive_verified": true,
+  "schema_version": 1,
+  "skills": {
+    "trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md": {
+      "original_archive_bytes_verified": true,
+      "publisher_git_blob": "9c11bef1540d36608c09409003d9e5e443aa3a1e",
+      "resource": "included/skills/by-category/coding-refactoring-repository-automation/security-reference/ask-questions-if-underspecified/SKILL.md",
+      "review_scope": "Read the complete activation, discovery, question and pause rules. The explicit proceed instruction causes a second confirmation in the pinned skill. The exact upstream package path is absent from the current Git tree.",
+      "source_commit": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead"
+    },
+    "trailofbits-skills-plugins-skill-improver-skills-skill-improver-skill-md": {
+      "original_archive_bytes_verified": true,
+      "publisher_git_blob": "6e54af322af142b6fa5857dd38dbd5edce04c4be",
+      "resource": "included/skills/by-category/agent-infrastructure-skill-creation/security-reference/skill-improver/SKILL.md",
+      "review_scope": "Read the complete review, fix, stop-marker and plugin prerequisites. The pinned mirror contains the instructions. The current upstream entry is in code-improver and delegates review and fixes through its external workflow.",
+      "source_commit": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead"
+    }
+  },
+  "upstream_tree_entries": 2419
+}

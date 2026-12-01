@@ -1,0 +1,36 @@
+{
+  "base_phases_sha256": "61b5e08477f26bd656a498c417ec1f12d2fda5df2508ebd835c076bd65cbcfef",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-initial-agent-workflows.md",
+          "sha256": "04a54ee8f98e844081de808bc770fd9ab63cb7fcdb60c35f48378aec83496d05"
+        },
+        {
+          "path": "docs/research-clarification-decisions.md",
+          "sha256": "92dd2bc718bb6cf8d04de0e99c58b89458320bc6f1b9bab58518c13192c8bb29"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/trailofbits-skill-source-reviews/review.json",
+          "sha256": "352f972f22f016d144035da8d8c0be5a08125a21b1ba593577b0269220e9a1ae"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Read the complete activation, discovery, question and pause rules. The explicit proceed instruction causes a second confirmation in the pinned skill. The exact upstream package path is absent from the current Git tree.",
+          "sha256": "fef9189249c46d08d5172f7010e0d83ae8dc104cc3d07714a909dd12f9e92e79",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+    "skill_dir_sha256": "3051210d120c9256e23df5f093fdc101348213097124a6ab87feabb088848564",
+    "skill_file_sha256": "fef9189249c46d08d5172f7010e0d83ae8dc104cc3d07714a909dd12f9e92e79"
+  }
+}

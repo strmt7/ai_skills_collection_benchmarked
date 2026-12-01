@@ -1,0 +1,8 @@
+{
+  "compiled_metadata": {
+    "x86_64-unknown-linux-gnu/debug/deps/libnx-5a31142b1fde356e.rmeta": "c5fc4e59d564b492aca3cee7a194f4eb112b8670c6a5264b5f31575cae56e4d9"
+  },
+  "reclaimed_target_bytes": 888340480,
+  "rust_library_check_exit_code": 0,
+  "locked_cargo_cache_preserved": true
+}

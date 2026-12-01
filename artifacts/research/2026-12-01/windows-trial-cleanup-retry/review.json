@@ -1,0 +1,18 @@
+{
+  "artifacts": {
+    "observations.json": "0c41784bc388108aaa83045f5855908b2ec3cf0e667a4c5582a6684fea48c892"
+  },
+  "limitations": [
+    "Portable fixtures exercised recovery after one transient failure and propagation of persistent and unrelated failures.",
+    "The hosted native control releases the same file handle when the sharing-violation retry begins and checks that cleanup then completes.",
+    "The holder in the historical TestEval run remains unidentified. The updated Windows job is awaiting hosted replay."
+  ],
+  "observed_on": "2026-12-01",
+  "schema_version": 1,
+  "scope": "Bounded retry for the owned trial profile after a transient sharing violation.",
+  "source_sha256": {
+    "tests/test_trial_context.py": "f92481e52f55a12b4a4f42c95a7090859c26da01ba3242c9fa9a21ee95ab8cd9",
+    "tools/_trial_context.py": "c743403c48fd90138171b0ddb720fc189e678fcb3be5fea3614cfccfdd32e317",
+    "tools/qualify_trial_profile_cleanup.py": "975bd8f3e491a3ade7543df5382a271d03cc25caa61d11add12dfd7cdeb97f1a"
+  }
+}

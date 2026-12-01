@@ -12,7 +12,9 @@ import sys
 from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
+import _trial_context as trial_context
 from _trial_context import TrialContext, create_context, temporary_trial_paths
 from _windows_trial_process import run_owned
 
@@ -68,6 +70,45 @@ def run_child(context: TrialContext, script: str, *arguments: str) -> dict[str, 
         return result
 
 
+def run_exiting_child(context: TrialContext) -> dict[str, Any]:
+    process = run_child(context, "print('fixture exited')")
+    if (
+        process["exit_code"] != 0
+        or process["termination_reason"] is not None
+        or process["job_active_processes_after_cleanup"] != 0
+    ):
+        raise RuntimeError("The job did not close normally before profile cleanup")
+    return process
+
+
+def observe_released_handle(observation: dict[str, Any]) -> None:
+    root: Path | None = None
+    try:
+        with (
+            ExitStack() as handles,
+            patch.object(trial_context, "sleep") as retry_wait,
+            temporary_trial_paths() as (workspace, controller),
+        ):
+            root = workspace.parent
+            context, fixture = stage_profile(workspace, controller)
+            handle = handles.enter_context(fixture.open("rb"))
+            observation["process"] = run_exiting_child(context)
+
+            def release(delay: float) -> None:
+                if handle.closed or handle.read() != b"fixture":
+                    raise RuntimeError("The expected profile handle was unavailable at the first retry")
+                observation["retry_delay_seconds"] = delay
+                handle.close()
+
+            retry_wait.side_effect = release
+        if retry_wait.call_count != 1 or root is None or root.exists():
+            raise RuntimeError("The retry did not remove the profile after the original handle closed")
+        observation["profile_removed_after_retry"] = True
+    finally:
+        if root is not None and root.exists():
+            shutil.rmtree(root)
+
+
 def observe(controls: dict[str, Any]) -> None:
     owned: dict[str, Any] = {}
     controls["job_owned_handle"] = owned
@@ -96,13 +137,7 @@ def observe(controls: dict[str, Any]) -> None:
                     external_root = workspace.parent
                     context, locked_file = stage_profile(workspace, controller)
                     handles.enter_context(locked_file.open("rb"))
-                    process = external["process"] = run_child(context, "print('fixture exited')")
-                    if (
-                        process["exit_code"] != 0
-                        or process["termination_reason"] is not None
-                        or process["job_active_processes_after_cleanup"] != 0
-                    ):
-                        raise RuntimeError("The job did not close normally before profile cleanup")
+                    external["process"] = run_exiting_child(context)
             except PermissionError as error:
                 if (
                     locked_file is None
@@ -124,6 +159,9 @@ def observe(controls: dict[str, Any]) -> None:
     external["profile_removed_after_handle_closed"] = external_root is not None and not external_root.exists()
     if not external["profile_removed_after_handle_closed"]:
         raise RuntimeError("The controller-owned profile remained after its handle was closed")
+    recovered: dict[str, Any] = {}
+    controls["transient_controller_owned_handle"] = recovered
+    observe_released_handle(recovered)
 
 
 def main(argv: list[str] | None = None) -> int:

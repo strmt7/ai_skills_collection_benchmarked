@@ -1,0 +1,72 @@
+import hashlib
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+from pathlib import Path
+
+state = Path(__file__).parent
+repo = Path.cwd()
+sys.path.insert(0, str(repo / 'tools'))
+import _linux_provider_process as supervisor
+
+source = state / 'frozen-source'
+rust = state / 'rust-1.90.0' / 'bin'
+target = state / 'cpu-rust-library-target'
+assert not target.exists()
+revision = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip()
+assert revision == 'b3cb4d826144ceadce28dda7f614fd357bc61fd0'
+status = lambda: subprocess.check_output(['git', '-C', str(source), 'status', '--porcelain', '--untracked-files=no'])
+assert status() == b''
+admission = json.loads((state / 'stage-cargo.json').read_bytes())
+assert admission['controls'][-1]['stage'] == 'offline' and admission['controls'][-1]['process']['exit_code'] == 0
+inputs = {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in admission['locked_inputs']}
+assert inputs == admission['locked_inputs']
+env = {
+    'PATH': str(rust) + ':/usr/bin:/bin',
+    'CARGO_HOME': str(state / 'cargo-home'),
+    'CARGO_TARGET_DIR': str(target),
+    'CARGO_INCREMENTAL': '0',
+    'CARGO_PROFILE_DEV_DEBUG': '0',
+    'RUSTC': str(rust / 'rustc'),
+    'RUSTDOC': str(rust / 'rustdoc'),
+}
+args = ['check', '-p', 'nx', '--lib', '--locked', '--offline', '--target', 'x86_64-unknown-linux-gnu',
+        '--jobs', '2', '--color', 'never']
+before = shutil.disk_usage(state).free
+floor = 768 * 1024**2
+assert before > 1500 * 1024**2
+stop, low_disk = threading.Event(), threading.Event()
+
+
+def watch():
+    while not stop.wait(1):
+        if shutil.disk_usage(state).free < floor:
+            low_disk.set()
+            os.kill(os.getpid(), signal.SIGINT)
+            break
+
+
+thread = threading.Thread(target=watch, daemon=True)
+thread.start()
+log = state / 'cpu-rust-library.log'
+try:
+    with log.open('xb') as stream:
+        process = supervisor.run([str(rust / 'cargo'), *args], source, env, stream,
+                                 timeout=600, memory_limit=5 * 1024**3)
+except KeyboardInterrupt:
+    if not low_disk.is_set():
+        raise
+    process = {'exit_code': None, 'termination_reason': 'disk_reserve'}
+finally:
+    stop.set()
+    thread.join(timeout=3)
+assert status() == b'' and {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in inputs} == inputs
+print(json.dumps({'revision': revision, 'cargo': admission['cargo'], 'command': ['cargo', *args],
+                  'locked_inputs': inputs, 'process': process, 'disk_reserve_triggered': low_disk.is_set(),
+                  'free_bytes_before': before, 'free_bytes_after': shutil.disk_usage(state).free,
+                  'native_log_sha256': hashlib.sha256(log.read_bytes()).hexdigest(),
+                  'source_inputs_unchanged': True, 'model_invocations': 0}, indent=2))

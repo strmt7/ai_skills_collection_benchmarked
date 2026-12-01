@@ -56,6 +56,56 @@ def test_controller_reservation_uses_the_os_temporary_location_outside_a_deep_ch
     assert not list(system_temporary.iterdir())
 
 
+def test_trial_cleanup_retries_a_transient_sharing_violation(tmp_path, monkeypatch):
+    directory = context.tempfile.TemporaryDirectory(dir=tmp_path)
+    remove = directory.cleanup
+    delays: list[float] = []
+    error = PermissionError("fixture sharing violation")
+    monkeypatch.setattr(error, "winerror", 32, raising=False)
+
+    def cleanup():
+        if not delays:
+            raise error
+        remove()
+
+    monkeypatch.setattr(directory, "cleanup", cleanup)
+    monkeypatch.setattr(context.tempfile, "TemporaryDirectory", lambda **options: directory)
+    monkeypatch.setattr(context, "sleep", delays.append)
+    with context.temporary_trial_paths() as (workspace, controller):
+        workspace.mkdir()
+        controller.mkdir()
+    assert delays == [context.CLEANUP_RETRY_DELAYS[0]]
+    assert not Path(directory.name).exists()
+
+
+@pytest.mark.parametrize("winerror", [32, 5, None])
+def test_trial_cleanup_propagates_persistent_or_unrelated_errors(tmp_path, monkeypatch, winerror):
+    directory = context.tempfile.TemporaryDirectory(dir=tmp_path)
+    remove = directory.cleanup
+    delays: list[float] = []
+    calls: list[bool] = []
+    error = PermissionError("fixture cleanup failure")
+    if winerror is not None:
+        monkeypatch.setattr(error, "winerror", winerror, raising=False)
+
+    def cleanup():
+        calls.append(True)
+        raise error
+
+    monkeypatch.setattr(directory, "cleanup", cleanup)
+    monkeypatch.setattr(context.tempfile, "TemporaryDirectory", lambda **options: directory)
+    monkeypatch.setattr(context, "sleep", delays.append)
+    try:
+        with pytest.raises(PermissionError) as caught, context.temporary_trial_paths():
+            pass
+        assert caught.value is error
+        expected = context.CLEANUP_RETRY_DELAYS if winerror == 32 else ()
+        assert tuple(delays) == expected and len(calls) == len(expected) + 1
+        assert sum(delays) < 2
+    finally:
+        remove()
+
+
 def test_private_context_has_separate_empty_profiles_and_no_parent_state(paths):
     value = create(paths)
     assert "PARENT_CANARY" not in value.controller_environment

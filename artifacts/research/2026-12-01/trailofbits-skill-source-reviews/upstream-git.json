@@ -1,0 +1,46 @@
+{
+  "repository": "trailofbits/skills",
+  "pinned_commit": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+  "pinned_skill_directories": [
+    [
+      {
+        "name": "SKILL.md",
+        "path": "plugins/ask-questions-if-underspecified/skills/ask-questions-if-underspecified/SKILL.md",
+        "sha": "9c11bef1540d36608c09409003d9e5e443aa3a1e",
+        "size": 3987,
+        "type": "file"
+      }
+    ],
+    [
+      {
+        "name": "SKILL.md",
+        "path": "plugins/skill-improver/skills/skill-improver/SKILL.md",
+        "sha": "6e54af322af142b6fa5857dd38dbd5edce04c4be",
+        "size": 5940,
+        "type": "file"
+      }
+    ]
+  ],
+  "current_commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+  "current_tree_inventory": {
+    "tree": "c5c5969f30963626f70c4a7cf2b1fe1f445e999c",
+    "full_entries": 2419,
+    "matching": [
+      {
+        "path": "plugins/code-improver/skills/skill-improver",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "20cec0400e93286a5bda61926b94a83a4c749028",
+        "url": "https://api.github.com/repos/trailofbits/skills/git/trees/20cec0400e93286a5bda61926b94a83a4c749028"
+      },
+      {
+        "path": "plugins/code-improver/skills/skill-improver/SKILL.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ebeee9274729c8df896834af379b78dbd2f576ce",
+        "size": 7419,
+        "url": "https://api.github.com/repos/trailofbits/skills/git/blobs/ebeee9274729c8df896834af379b78dbd2f576ce"
+      }
+    ]
+  }
+}

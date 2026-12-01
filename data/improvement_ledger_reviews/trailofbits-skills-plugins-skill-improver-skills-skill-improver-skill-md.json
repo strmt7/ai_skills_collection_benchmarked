@@ -1,0 +1,32 @@
+{
+  "base_phases_sha256": "3b8673144ee4b00f35d10e0b7d8b259851580db7e0026d9e7689156fffd405f7",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-category-routing.md",
+          "sha256": "ebb12eeb2087d52667592165a53e37ec144ead27ab2f83e994dd857e371d1958"
+        },
+        {
+          "path": "artifacts/research/2026-12-01/trailofbits-skill-source-reviews/review.json",
+          "sha256": "352f972f22f016d144035da8d8c0be5a08125a21b1ba593577b0269220e9a1ae"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Read the complete review, fix, stop-marker and plugin prerequisites. The pinned mirror contains the instructions. The current upstream entry is in code-improver and delegates review and fixes through its external workflow.",
+          "sha256": "5dea4986150c4583edcca2c61443587b9f2bfce9c374a3b62aa139ca9e921584",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+    "skill_dir_sha256": "0346b485f3630318b2dcf734d5d707f199c61e9d33096ba92217e5fe04b8b9f4",
+    "skill_file_sha256": "5dea4986150c4583edcca2c61443587b9f2bfce9c374a3b62aa139ca9e921584"
+  }
+}

@@ -597,10 +597,8 @@
         "tests/test_agent_trial_runner.py",
         "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
-        "tests/test_trial_context.py",
         "tests/test_trial_setup_accounting.py",
         "tests/test_trial_signin.py",
-        "tools/_trial_context.py",
         "tools/_trial_execution_evidence.py",
         "tools/_trial_signin.py",
         "tools/qualify_trial_context.py",
@@ -728,8 +726,7 @@
         "sha256": "e26eb87d47566433751fa781c58aed59f452786547899dcb806fda7843ba4a21"
       },
       "sources": [
-        ".github/workflows/appcontainer-controls.yml",
-        "tools/qualify_trial_profile_cleanup.py"
+        ".github/workflows/appcontainer-controls.yml"
       ]
     },
     {
@@ -755,6 +752,18 @@
         "tests/test_evidence_git_transport.py",
         "tests/test_improvement_ledger.py",
         "tools/manage_improvement_ledger.py"
+      ]
+    },
+    {
+      "id": "trial-profile-cleanup-retry",
+      "review": {
+        "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry/review.json",
+        "sha256": "1798848a071da05b6b1d33ac623877693649f9cdc29536b65c3eda5805b99c6d"
+      },
+      "sources": [
+        "tools/_trial_context.py",
+        "tools/qualify_trial_profile_cleanup.py",
+        "tests/test_trial_context.py"
       ]
     }
   ],
@@ -1513,6 +1522,26 @@
       },
       "superseded_sources": [
         "docs/agent-tools.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-26/trial-scratch-lifecycle/review.json",
+        "sha256": "d5df23eff962f481ac29192e662721c043f330975b1236b7b997c31a7c3732a5"
+      },
+      "superseded_sources": [
+        "tests/test_trial_context.py",
+        "tools/_trial_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/windows-trial-profile-handle-control/review.json",
+        "sha256": "e26eb87d47566433751fa781c58aed59f452786547899dcb806fda7843ba4a21"
+      },
+      "superseded_sources": [
+        "tools/_trial_context.py",
+        "tools/qualify_trial_profile_cleanup.py"
       ]
     }
   ],

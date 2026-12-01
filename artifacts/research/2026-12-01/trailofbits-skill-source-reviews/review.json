@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "observations.json": "855d16700e124bb7c98b73ff8f8da284637430f7784f6b677d8b09dbdc4c98c9",
+    "package-verification.json": "d4c557516db83f8f690a3bfe29ef19e5dddb5d471e0dbd06464aed0d40adee72",
+    "upstream-git.json": "78e03402ff12b8d57c1fe324afdb9a019805977168a221452107eacf89038f99"
+  },
+  "limitations": [
+    "The exact pinned package bytes were retained in the archive and matched against publisher Git objects.",
+    "The question skill asks for a second confirmation after explicit authorization to proceed. This is a portability gap for autonomous repository maintenance.",
+    "Skill-improver requires Claude Code plugin support and delegates to another agent. Activation in this repository is governed by its single-session policy.",
+    "The controls cover source review and package transport. Client activation and comparative effectiveness remain open."
+  ],
+  "observed_on": "2026-12-01",
+  "schema_version": 1,
+  "scope": "Complete resource review of two pinned one-file Trail of Bits skills and verified Linux-capable export.",
+  "source_sha256": {
+    "data/source_lock.json": "1b3a8c2615f839fbc8d1af9fbc115e6bdd15c050d90c2ceec3111c76efaf74e1",
+    "included/skills/by-category/agent-infrastructure-skill-creation/security-reference/skill-improver/SKILL.md": "5dea4986150c4583edcca2c61443587b9f2bfce9c374a3b62aa139ca9e921584",
+    "included/skills/by-category/coding-refactoring-repository-automation/security-reference/ask-questions-if-underspecified/SKILL.md": "fef9189249c46d08d5172f7010e0d83ae8dc104cc3d07714a909dd12f9e92e79",
+    "tools/package_skills.py": "8e1225327417753da09c9fc9b9766951bc30fbfa7898db3f85c0a4c90a42be41"
+  }
+}

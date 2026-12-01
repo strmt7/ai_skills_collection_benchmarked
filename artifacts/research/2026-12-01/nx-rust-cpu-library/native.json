@@ -1,0 +1,39 @@
+{
+  "revision": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+  "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)",
+  "command": [
+    "cargo",
+    "check",
+    "-p",
+    "nx",
+    "--lib",
+    "--locked",
+    "--offline",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--jobs",
+    "2",
+    "--color",
+    "never"
+  ],
+  "locked_inputs": {
+    "Cargo.lock": "7d3fe8e49b01c0297ab4b6f60317d998a51bd9600b507f463208629e6a3f8f76",
+    "Cargo.toml": "6a1f6713415503aa7dcf624be989253325524264a1ea9e4f81fa9d92049a493e",
+    "rust-toolchain.toml": "8eb09cde99674ee5ca7c9388cf96b70be76d23f436039f12150de618f43c51c7",
+    "packages/nx/Cargo.toml": "0840f46def1bfcd709755c2053fa597abd876f33d36e9fa006e10be71fa2b07f"
+  },
+  "process": {
+    "exit_code": 0,
+    "termination_reason": null,
+    "output_limit_bytes": 4194304,
+    "per_process_memory_limit_bytes": 5368709120,
+    "timeout_seconds": 600,
+    "elapsed_seconds": 195.863
+  },
+  "disk_reserve_triggered": false,
+  "free_bytes_before": 1971945472,
+  "free_bytes_after": 862117888,
+  "native_log_sha256": "65e717241a33474790e19e344c3f17d040d4263ab8b29d8dc922391564d9c1a2",
+  "source_inputs_unchanged": true,
+  "model_invocations": 0
+}

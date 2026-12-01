@@ -9,6 +9,7 @@ from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
+from time import sleep
 
 from _trial_catalog import LocalCatalog, NativeCatalog
 from _trial_provider import provider_options, validate_provider
@@ -27,14 +28,31 @@ DISABLED_FEATURES = (
     "skill_mcp_dependency_install",
 )
 SYSTEM_VARIABLES = ("SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "SYSTEMDRIVE")
+CLEANUP_RETRY_DELAYS = (0.05, 0.1, 0.2, 0.4, 0.8)
+
+
+def _cleanup_trial_directory(directory: tempfile.TemporaryDirectory[str]) -> None:
+    for delay in CLEANUP_RETRY_DELAYS:
+        try:
+            directory.cleanup()
+        except PermissionError as error:
+            if getattr(error, "winerror", None) != 32:
+                raise
+            sleep(delay)
+        else:
+            return
+    directory.cleanup()
 
 
 @contextmanager
 def temporary_trial_paths() -> Iterator[tuple[Path, Path]]:
     """Own sibling subject and controller paths in a short-lived system temporary root."""
-    with tempfile.TemporaryDirectory(prefix="skills-trial-") as directory:
-        root = checked_path(Path(directory))
+    directory = tempfile.TemporaryDirectory(prefix="skills-trial-")
+    try:
+        root = checked_path(Path(directory.name))
         yield root / "workspace", root / "controller"
+    finally:
+        _cleanup_trial_directory(directory)
 
 
 @dataclass(frozen=True)
