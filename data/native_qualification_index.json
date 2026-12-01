@@ -644,7 +644,6 @@
         "tests/test_validate_source_lock.py",
         "tools/_catalog_publication.py",
         "tools/_lib_b/source_lock.py",
-        "tools/build_catalog.py",
         "tools/compare_upstream_trees.py",
         "tools/validate_catalog.py",
         "tools/validate_source_lock.py"
@@ -859,6 +858,16 @@
         "tools/cocoindex_linux_search.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
+      ]
+    },
+    {
+      "id": "compact-agent-ready-entrypoints",
+      "review": {
+        "path": "artifacts/research/2026-12-01/compact-agent-ready-entrypoints/review.json",
+        "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e"
+      },
+      "sources": [
+        "tools/build_catalog.py"
       ]
     }
   ],
@@ -1758,7 +1767,8 @@
         "sha256": "642eb1c4d39fc4ee0bb0ef1954c5815b1804636d699c14dd4a65a6ca038d2d7d"
       },
       "superseded_sources": [
-        "docs/development.md"
+        "docs/development.md",
+        "tools/build_catalog.py"
       ]
     },
     {

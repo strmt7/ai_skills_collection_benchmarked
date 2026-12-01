@@ -1,0 +1,35 @@
+{
+  "collection_revision_before_content_change": "4c38b3d8d8d791bba7735f457d22d895e95b73f1",
+  "rows": 673,
+  "exact_checkout_and_detached_contracts": true,
+  "catalog_manifest_and_readme_retained": true,
+  "generator_sha256": "b451341d536abc9da96b7b88ac5cdf103fe1f852a818aaeb9185cd5fbc75a605",
+  "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+  "checkout_tokens_before": {
+    "files": 673,
+    "total": 461784,
+    "min": 577,
+    "median": 680,
+    "p95_nearest_rank": 776,
+    "max": 1519
+  },
+  "checkout_tokens_after": {
+    "files": 673,
+    "total": 399381,
+    "min": 492,
+    "median": 588,
+    "p95_nearest_rank": 671,
+    "max": 1432
+  },
+  "checkout_bytes_before": 1543948,
+  "checkout_bytes_after": 1345876,
+  "wordpiece_tokens_saved": 62403,
+  "historical_archive_after_renderer_update": {
+    "source_revision": "d78266dfa6da922322ce6a93b1737facec18e96d",
+    "archive_sha256": "cd56d59acf06252bfb1b406f710674416eb9309077f03abdcf566fd40d169236",
+    "bytes": 979545,
+    "matches_retained_archive": true
+  },
+  "generated_inventory_sha256": "8c1c014bc6bc38b70a34c019a45b58647733450d086ab5ea1ebca280f0b9c72c",
+  "collection_source_revision": "79aabdace6523af5205b5cef51355f86ff509e05"
+}

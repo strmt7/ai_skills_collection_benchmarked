@@ -491,6 +491,11 @@
           "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
           "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
           "scope": "Exact committed raw and recorded normalized digests, Git modes and provenance for the maintained overlay inventory."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/compact-agent-ready-entrypoints/review.json",
+          "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e",
+          "scope": "All 673 compact generated entrypoints, exact source routing and measured pinned-tokenizer context savings."
         }
       ]
     },
@@ -957,6 +962,11 @@
           "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
           "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
           "scope": "Source-backed redesign order and measured context changes for delivery, tool routing, native trial admission and hosted evidence."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/compact-agent-ready-entrypoints/review.json",
+          "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e",
+          "scope": "All 673 compact generated entrypoints, exact source routing and measured pinned-tokenizer context savings."
         }
       ]
     },

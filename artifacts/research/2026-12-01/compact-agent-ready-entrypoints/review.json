@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "collection_source_revision": "79aabdace6523af5205b5cef51355f86ff509e05",
+  "scope": "Shorten every generated agent-ready entrypoint while retaining routing, tool instructions, verification and exact prior ZIP reconstruction.",
+  "source_sha256": {
+    "tools/build_catalog.py": "b451341d536abc9da96b7b88ac5cdf103fe1f852a818aaeb9185cd5fbc75a605",
+    "data/skills_catalog.json": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+    "tools/package_skills.py": "60901e083194bac45ba3586161098d1e4e3abfaee2dcae304ce720a322980393",
+    "included/agent-ready/manifest.json": "a23577d788f65a4fa0a146d2e612c57ba257b8266e61db581e3469e3c07c623d"
+  },
+  "artifacts": {
+    "measurements.json": "12e9256e8d5c601a47c95c4538a5daad5560d911742e5b3c0c14fadd164529c9"
+  },
+  "limitations": [
+    "The 673 generated bodies retain the committed frontmatter, mandatory tools paragraph, source and results links and full verification block.",
+    "The source mirrors, catalog declarations and generated manifest are byte-identical to the parent revision.",
+    "Token counts use the pinned WordPiece tokenizer on full wrapper text. These measurements do not score agent performance."
+  ]
+}
