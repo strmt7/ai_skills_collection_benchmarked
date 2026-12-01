@@ -1,0 +1,45 @@
+{
+  "controls": [
+    {
+      "fixture_sha256": "fd73a5dbb58935a561f25df2143aacdde38385b8668c8095b91bc0908c863fdd",
+      "fixture_bytes": 720,
+      "compressed_layer": false,
+      "configuration_digest": "sha256:7d1c867cbf18ae122c9655240467b540be5e6a5744541d5cc11652cae277df91",
+      "platform": "linux/amd64",
+      "ordered_diff_ids": [
+        "sha256:1d8b55aac78d78df4c8330106a007ffff7f7581915fd0223762610aac25bc790"
+      ],
+      "load_exit": 0,
+      "load_output_sha256": "3e10f52fd55534fb37bad68bd5be55f2751875fbe29d260ad0e3c2770da7d548",
+      "retained_tags": [],
+      "present_before": false,
+      "present_after": false,
+      "validator_sources": {
+        "tools/_native_image_archive.py": "3dbcbfaab91b42218e256c5ac4bd457e134dc767d1255fb129dd645471c2c2e9",
+        "tools/_native_oci_image_archive.py": "30471bfda46dfa8a0a94b77490f3c162d93c469ebddeac8a3c3b6578beb7012c"
+      },
+      "scope": "A task-owned untagged synthetic OCI archive on the managed CPU Docker engine."
+    },
+    {
+      "fixture_sha256": "9e8e84b5d8fcb220b04980f07036e310d0fbf5b492ccb6034a30f03ef7bc09d7",
+      "fixture_bytes": 826,
+      "compressed_layer": true,
+      "configuration_digest": "sha256:7d1c867cbf18ae122c9655240467b540be5e6a5744541d5cc11652cae277df91",
+      "platform": "linux/amd64",
+      "ordered_diff_ids": [
+        "sha256:1d8b55aac78d78df4c8330106a007ffff7f7581915fd0223762610aac25bc790"
+      ],
+      "load_exit": 0,
+      "load_output_sha256": "3e10f52fd55534fb37bad68bd5be55f2751875fbe29d260ad0e3c2770da7d548",
+      "retained_tags": [],
+      "present_before": false,
+      "present_after": false,
+      "validator_sources": {
+        "tools/_native_image_archive.py": "3dbcbfaab91b42218e256c5ac4bd457e134dc767d1255fb129dd645471c2c2e9",
+        "tools/_native_oci_image_archive.py": "30471bfda46dfa8a0a94b77490f3c162d93c469ebddeac8a3c3b6578beb7012c"
+      },
+      "scope": "A task-owned untagged synthetic OCI archive on the managed CPU Docker engine."
+    }
+  ],
+  "existing_python_image_verified_after": true
+}

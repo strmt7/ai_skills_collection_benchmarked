@@ -1,0 +1,85 @@
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+import tarfile
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description="Qualify validation and cleanup using one private untagged OCI image")
+parser.add_argument("output", type=Path)
+parser.add_argument("--compressed-layer", action="store_true")
+args = parser.parse_args()
+root = Path.cwd()
+output = args.output.resolve()
+output.mkdir()
+sys.path[:0] = [str(root / "tools"), str(root / "tests")]
+from _linux_provider_process import run
+from _native_benchmark_runtime import anonymous_registry_config
+from _native_image_archive import validate_image_archive
+from test_native_image_archive import oci_archive_fixture
+
+config = output / "docker-config"
+config.mkdir()
+(config / "config.json").write_text(json.dumps(anonymous_registry_config()) + "\n")
+docker = Path(shutil.which("docker")).resolve(strict=True)
+env = {key: value for key, value in os.environ.items() if not key.startswith("DOCKER_")}
+env["DOCKER_CONFIG"] = str(config)
+head = [str(docker), "--host=unix:///var/run/docker.sock", "--config", str(config)]
+
+
+def call(name, *arguments):
+    log = output / (name + ".native")
+    with log.open("xb") as stream:
+        outcome = run([*head, *arguments], root, env, stream, timeout=30)
+    return outcome, log.read_bytes()
+
+
+archive = output / "isolated-oci-fixture.tar.gz"
+digest, identity = oci_archive_fixture(archive, wrapped=True, compressed_layers=args.compressed_layer)
+assert re.fullmatch(r"sha256:[a-f0-9]{64}", identity)
+validate_image_archive(archive, digest, identity)
+with tarfile.open(archive, "r:*") as stream:
+    config_data = stream.extractfile("blobs/sha256/" + identity.removeprefix("sha256:"))
+    assert config_data is not None
+    expected_layers = json.load(config_data)["rootfs"]["diff_ids"]
+
+view = ['image', 'inspect', '--format', '{{.Id}} {{.Os}}/{{.Architecture}} {{json .RootFS.Layers}} {{json .RepoTags}}', identity]
+before, missing = call("before", *view)
+assert before["exit_code"] == 1 and b"No such image" in missing
+removed = None
+try:
+    load, stdout = call("load", "image", "load", "--input", str(archive))
+    assert load["exit_code"] == 0 and identity.encode() in stdout
+    saved, text = call("verify", *view)
+    assert saved["exit_code"] == 0
+    observed_id, platform, layers, tags = text.decode("utf-8").split(maxsplit=3)
+    assert observed_id == identity and platform == "linux/amd64"
+    assert json.loads(layers) == expected_layers and json.loads(tags) in (None, [])
+finally:
+    present, _ = call("before-cleanup", *view)
+    if present["exit_code"] == 0:
+        removed, _ = call("cleanup", "image", "rm", identity)
+after, response = call("after", *view)
+assert removed is not None and removed["exit_code"] == 0
+assert after["exit_code"] == 1 and b"No such image" in response
+print(json.dumps({
+    "fixture_sha256": digest,
+    "fixture_bytes": archive.stat().st_size,
+    "compressed_layer": args.compressed_layer,
+    "configuration_digest": identity,
+    "platform": platform,
+    "ordered_diff_ids": expected_layers,
+    "load_exit": load["exit_code"],
+    "load_output_sha256": hashlib.sha256(stdout).hexdigest(),
+    "retained_tags": json.loads(tags),
+    "present_before": False,
+    "present_after": False,
+    "validator_sources": {
+        f"tools/{name}": hashlib.sha256((root / "tools" / name).read_bytes()).hexdigest()
+        for name in ("_native_image_archive.py", "_native_oci_image_archive.py")
+    },
+    "scope": "A task-owned untagged synthetic OCI archive on the managed CPU Docker engine.",
+}, indent=2))

@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Use the verified Apollo CPU compatibility replay, native compile and original grader baseline. Qualify its original publisher environment and a positive submission. Finish the full Nx and TanStack publisher builds, Faiss/CUDA controls, and the maintained runner and collector.",
+      "next_action": "Use the verified Python image and preserved Go OCI archive for authorized publisher replays. Resolve the two Node publisher images through an authorized source, finish the full publisher builds and retain the separate scorer, runner and hardware admission evidence.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -346,6 +346,11 @@
           "path": "artifacts/research/2026-12-01/apollo-server-cpu-graph/review.json",
           "sha256": "83ccb5f3d38bc01cf400188ce1a568be38967e9e8ecd44a1ac2dd151744e4f3e",
           "scope": "Apollo peer-conflict diagnosis, replayable CPU dependency correction, offline native build and original scorer baseline."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/native-oci-archive-recovery/review.json",
+          "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf",
+          "scope": "Seven frozen publisher references, one exact cached image and the preserved 14-layer Go archive."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -764,6 +769,11 @@
           "path": "artifacts/research/2026-12-01/setup-uv-action-pin/review.json",
           "sha256": "0fbc116ab157cbd354fac467b8addc509bc78ede7b1c8e62cea2b103c9397942",
           "scope": "Stable setup-uv v10.4.1 across 27 definitions, exact bundle checks and pinned uv 0.13.9 native controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/native-oci-archive-recovery/review.json",
+          "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf",
+          "scope": "Streaming Docker OCI validation, grader and trial source bindings, and two native image-load and cleanup controls."
         }
       ]
     },

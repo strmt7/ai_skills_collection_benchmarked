@@ -151,6 +151,7 @@ def source_hashes() -> dict[str, str]:
         "_native_grader_go.py",
         "_native_benchmark_runtime.py",
         "_native_image_archive.py",
+        "_native_oci_image_archive.py",
         "transfer_benchmark_submission.py",
         "verify_swe_skills_bench_pytest_result.py",
     }

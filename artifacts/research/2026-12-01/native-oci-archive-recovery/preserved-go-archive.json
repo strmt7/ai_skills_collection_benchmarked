@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "0c1f8c71888afc601e3ccd658ab70d996b465e15f85218c698bfe7d2cdbe881a",
+  "archive_bytes": 700743742,
+  "publisher_manifest_digest": "sha256:08a709af3502f43282367befe0ae3ba641efe7300cf9d2295c01eb12564c6180",
+  "image_id": "sha256:9e6d75597264b9d21febb072e7e03926de50d65dc68051939860873b3f2cbfb8",
+  "layers_verified": 14,
+  "validator_sources": {
+    "tools/_native_image_archive.py": "3dbcbfaab91b42218e256c5ac4bd457e134dc767d1255fb129dd645471c2c2e9",
+    "tools/_native_oci_image_archive.py": "30471bfda46dfa8a0a94b77490f3c162d93c469ebddeac8a3c3b6578beb7012c"
+  },
+  "elapsed_seconds": 9.399,
+  "maximum_rss_kib": 21736,
+  "engine_load_performed": false,
+  "expanded_layer_tar_bytes": 1734397952
+}

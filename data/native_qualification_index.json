@@ -8,7 +8,6 @@
       },
       "sources": [
         "tools/_native_grader_go.py",
-        "tools/grade_swe_skills_submission.py",
         "tests/test_grade_swe_skills_submission.py"
       ]
     },
@@ -522,7 +521,6 @@
         "sha256": "2355cd7a40ab0fb9eb13be17c834e8c0218cd94906de72e5601f349784c814aa"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "tests/test_testeval_subject_handoff.py",
         "tools/_testeval_subject.py"
       ]
@@ -840,6 +838,21 @@
         ".github/workflows/yarn-cache-install.yml",
         ".github/workflows/zarr-python-basics.yml"
       ]
+    },
+    {
+      "id": "native-oci-archive-recovery",
+      "review": {
+        "path": "artifacts/research/2026-12-01/native-oci-archive-recovery/review.json",
+        "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
+        "docs/native-image-archives.md",
+        "tests/test_native_image_archive.py",
+        "tools/_native_image_archive.py",
+        "tools/_native_oci_image_archive.py",
+        "tools/grade_swe_skills_submission.py"
+      ]
     }
   ],
   "historical_reviews": [
@@ -873,6 +886,7 @@
         "tools/_lib_b/frontmatter_utils.py",
         "tools/_lib_b/io_utils.py",
         "tools/_native_benchmark_runtime.py",
+        "tools/_native_image_archive.py",
         "tools/_trial_account_readiness.py",
         "tools/_trial_catalog.py",
         "tools/_trial_context.py",
@@ -899,6 +913,7 @@
         "tools/_lib_b/frontmatter_utils.py",
         "tools/_lib_b/io_utils.py",
         "tools/_native_benchmark_runtime.py",
+        "tools/_native_image_archive.py",
         "tools/_trial_account_readiness.py",
         "tools/_trial_catalog.py",
         "tools/_trial_context.py",
@@ -1230,6 +1245,7 @@
         "tools/_native_benchmark_runtime.py",
         "tools/_subject_toolchains.py",
         "tools/_trial_context.py",
+        "tools/grade_swe_skills_submission.py",
         "tools/run_swe_skills_trial.py"
       ]
     },
@@ -1698,6 +1714,15 @@
       "superseded_sources": [
         ".github/workflows/cocoindex-provider.yml",
         "tools/_linux_provider_process.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-26/testeval-native-subject/review.json",
+        "sha256": "2355cd7a40ab0fb9eb13be17c834e8c0218cd94906de72e5601f349784c814aa"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md"
       ]
     }
   ],

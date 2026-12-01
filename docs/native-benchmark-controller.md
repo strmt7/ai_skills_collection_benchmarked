@@ -650,8 +650,11 @@ checkout and hashes from the admitted files; do not copy another host's runtime.
 The controller first checks the exact configuration ID on the qualified engine.
 If it is missing, it verifies the archive hash, its sole image, Linux AMD64
 platform, configuration digest, layer content addresses and declared filesystem
-metadata before loading it. Archives must contain no image tags or undeclared
-resources. This prevents loading the replay from replacing another image's tag.
+metadata before loading it. Archives must be untagged so the replay cannot
+replace another image's tag. The flat format accepts only declared members.
+A Docker save with a single-image OCI index and a matching Docker manifest may
+also include independently content-addressed auxiliary metadata. See the
+[archive verification guide](native-image-archives.md).
 An already installed exact image ID needs no archive read or registry request.
 Container ownership, resource limits, network policy and cleanup leases apply to
 both runtime schemas.

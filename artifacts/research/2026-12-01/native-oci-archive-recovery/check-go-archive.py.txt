@@ -1,0 +1,39 @@
+import argparse
+import hashlib
+import json
+import resource
+import sys
+import time
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description="Check the preserved Go publisher OCI archive")
+parser.add_argument("archive", type=Path)
+parser.add_argument("registry_manifest", type=Path)
+parser.add_argument("archive_sha256")
+args = parser.parse_args()
+root = Path.cwd()
+sys.path.insert(0, str(root / "tools"))
+from _native_image_archive import validate_image_archive
+
+raw_manifest = args.registry_manifest.read_bytes()
+expected_manifest = "sha256:08a709af3502f43282367befe0ae3ba641efe7300cf9d2295c01eb12564c6180"
+assert "sha256:" + hashlib.sha256(raw_manifest).hexdigest() == expected_manifest
+manifest = json.loads(raw_manifest)
+identity = manifest["config"]["digest"]
+assert identity == "sha256:9e6d75597264b9d21febb072e7e03926de50d65dc68051939860873b3f2cbfb8"
+start = time.monotonic()
+validate_image_archive(args.archive, args.archive_sha256, identity)
+print(json.dumps({
+    "archive_sha256": args.archive_sha256,
+    "archive_bytes": args.archive.stat().st_size,
+    "publisher_manifest_digest": expected_manifest,
+    "image_id": identity,
+    "layers_verified": len(manifest["layers"]),
+    "validator_sources": {
+        f"tools/{name}": hashlib.sha256((root / "tools" / name).read_bytes()).hexdigest()
+        for name in ("_native_image_archive.py", "_native_oci_image_archive.py")
+    },
+    "elapsed_seconds": round(time.monotonic() - start, 3),
+    "maximum_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+    "engine_load_performed": False,
+}, indent=2))

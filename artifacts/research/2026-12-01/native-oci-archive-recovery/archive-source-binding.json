@@ -1,0 +1,14 @@
+{
+  "grader_source_count": 48,
+  "trial_source_count": 54,
+  "grader_archive_sources": {
+    "tools/_native_image_archive.py": "3dbcbfaab91b42218e256c5ac4bd457e134dc767d1255fb129dd645471c2c2e9",
+    "tools/_native_oci_image_archive.py": "30471bfda46dfa8a0a94b77490f3c162d93c469ebddeac8a3c3b6578beb7012c"
+  },
+  "trial_archive_sources": {
+    "tools/_native_image_archive.py": "3dbcbfaab91b42218e256c5ac4bd457e134dc767d1255fb129dd645471c2c2e9",
+    "tools/_native_oci_image_archive.py": "30471bfda46dfa8a0a94b77490f3c162d93c469ebddeac8a3c3b6578beb7012c"
+  },
+  "grader_source_sha256": "3ba8c4f80684c75fd619d33ceb26126a16d185c3538d172ea875b4fcfc0ad3d5",
+  "archive_test_sha256": "20b9eb7c0c8fd14573009518d52bf23e1de8b4515d004e92b4fad3368be03ee4"
+}

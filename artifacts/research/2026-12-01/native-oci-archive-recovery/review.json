@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "collection_source_revision": "1a4446010f07152647400acbdbdb1fd7b84131f5",
+  "scope": "Validate the modern OCI Docker save format, the preserved publisher archive and current frozen registry availability.",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "83a38d8853d55fe37742ae714d4b90b6142b5fe6a90639ddd9587ae54ef00a8a",
+    "docs/native-image-archives.md": "ab3f4958755e8fe08edab8151d94285fa1f96bd39b4edd3abba85899b8429cb4",
+    "tests/test_native_image_archive.py": "20b9eb7c0c8fd14573009518d52bf23e1de8b4515d004e92b4fad3368be03ee4",
+    "tools/_native_image_archive.py": "3dbcbfaab91b42218e256c5ac4bd457e134dc767d1255fb129dd645471c2c2e9",
+    "tools/_native_oci_image_archive.py": "30471bfda46dfa8a0a94b77490f3c162d93c469ebddeac8a3c3b6578beb7012c",
+    "tools/grade_swe_skills_submission.py": "3ba8c4f80684c75fd619d33ceb26126a16d185c3538d172ea875b4fcfc0ad3d5",
+    "artifacts/research/2026-11-13/swe-toolchain-capsule/selected-environment-metadata.json": "9ab22feb0e7151ad3f2b77280bb82a499a954771d8bfadcaa4620493a0d99fbd",
+    "artifacts/research/2026-11-13/cohort-execution-preflight/image-manifests.json": "5ebd1e6fcd108b64bbb27c13f4c500146ddf146c7aac9b7f387d6e9c2e667a49"
+  },
+  "artifacts": {
+    "archive-source-binding.json": "40c1ed2664f57dacaf37053667662d33dd376cf55d0488161ea6e514db9f7591",
+    "check-go-archive.py.txt": "53bbb5029c2be43b68b61b832495617bde61e4c3dd367647e1f2b5b6dc0403c1",
+    "check-publisher-images.py.txt": "8b1d2ec6daf998d9c03237c234c12b610dbd956331dca95978e2e47ffbb3ca52",
+    "check-tiny-docker-load.py.txt": "e93b774234a530914ee2dcc48da8d8d4149bd7b81d9b7e656c9c6400bba54eaf",
+    "local-docker-load-controls.json": "49a736766503ee14a5d7cc64467e3f170d2e0a4bd6081236e1987b90e5ba2e9c",
+    "preserved-go-archive.json": "2213c0973e185d1c87cdf9740d4b03928a8ef1b0d33dab8611f28a8c5d5c5292",
+    "publisher-availability.json": "c05a5605ba51d030bb84b1cb3cefa7a2a7cc35d24c42194cbf58305f2213f8e5"
+  },
+  "limitations": [
+    "The 700,743,742-byte Go archive matched its frozen image configuration digest and all 14 ordered layer identities.",
+    "Two small synthetic OCI archives exercised the native Linux Docker importer, tag-free identity, ordered filesystem layers and cleanup.",
+    "Standalone grader and native trial plan source inventories include both archive verifiers. Focused controls verified corrupt archive decoding reports a validation error.",
+    "The large archive is retained for a future full engine restore. The current workspace has insufficient free storage to expand its layers.",
+    "The two Node publisher images declined anonymous access. Actual whole-task publisher builds, native controller admission and model trials remain pending."
+  ]
+}

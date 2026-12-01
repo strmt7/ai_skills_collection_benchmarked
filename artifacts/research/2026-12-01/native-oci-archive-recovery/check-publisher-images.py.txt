@@ -1,0 +1,130 @@
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+root = Path.cwd()
+state = Path(__file__).parent
+sys.path.insert(0, str(root / "tools"))
+from _linux_provider_process import run
+from _native_benchmark_runtime import anonymous_registry_config
+
+capsule = root / "artifacts/research/2026-11-13/swe-toolchain-capsule/selected-environment-metadata.json"
+prior = root / "artifacts/research/2026-11-13/cohort-execution-preflight/image-manifests.json"
+metadata = json.loads(capsule.read_bytes())
+previous = {row["repository"]: row for row in json.loads(prior.read_bytes())["images"]}
+repositories = sorted({row["base_image"] for row in metadata["rows"]})
+assert len(metadata["rows"]) == 12 and len(repositories) == 7 and set(repositories) == previous.keys()
+
+docker = Path(shutil.which("docker")).resolve(strict=True)
+client = state / "anonymous-docker"
+client.mkdir()
+(client / "config.json").write_text(json.dumps(anonymous_registry_config()) + "\n")
+env = {key: value for key, value in os.environ.items() if not key.startswith("DOCKER_")}
+env["DOCKER_CONFIG"] = str(client)
+command = [str(docker), "--host=unix:///var/run/docker.sock", "--config", str(client)]
+
+
+def sha(payload):
+    return hashlib.sha256(payload).hexdigest()
+
+
+def invoke(label, args, timeout=30):
+    output = state / f"{label}.native"
+    with output.open("xb") as log:
+        process = run([*command, *args], root, env, log, timeout=timeout)
+    raw = output.read_bytes()
+    return process, raw
+
+
+def inspect(repository):
+    original = previous[repository]
+    name = repository.rsplit("/", 1)[-1]
+    assert re.fullmatch(r"[a-z0-9-]+", name)
+    exact = original.get("immutable_reference")
+    request = exact or f"docker.io/{repository}:latest"
+    remote, raw = invoke(
+        name + "-registry",
+        ["buildx", "imagetools", "inspect", "--raw", request],
+    )
+    result = {
+        "source_image": repository,
+        "task_ids": [row["task_id"] for row in metadata["rows"] if row["base_image"] == repository],
+        "frozen_reference": exact,
+        "registry_request": request,
+        "registry_process": remote,
+        "registry_output_sha256": sha(raw),
+    }
+    if remote["exit_code"] == 0:
+        manifest = json.loads(raw)
+        if exact:
+            assert "sha256:" + sha(raw) == original["manifest_digest"], request
+            assert manifest["config"]["digest"] == original["config_digest"]
+            layers = manifest["layers"]
+            total = sum(row["size"] for row in layers)
+            assert len(layers) == original["layer_count"] and total == original["compressed_layer_bytes"]
+            result.update(
+                registry_status="frozen_manifest_verified",
+                config_digest=manifest["config"]["digest"],
+                layer_count=len(layers),
+                compressed_layer_bytes=total,
+            )
+        else:
+            result.update(registry_status="mutable_reference_observed", observed_digest="sha256:" + sha(raw))
+    else:
+        text = raw.decode("utf-8", errors="replace")
+        denied = "insufficient_scope" in text or "unauthorized" in text.lower()
+        result["registry_status"] = "anonymous_access_denied" if denied else "registry_request_failed"
+        result["registry_diagnostic"] = (
+            "The registry declined anonymous access."
+            if denied
+            else remote["termination_reason"] or "Docker returned a nonzero manifest status."
+        )
+
+    cache_id = original.get("config_digest", request)
+    local, observed = invoke(
+        name + "-cache",
+        ["image", "inspect", "--format", "{{.Id}} {{.Os}}/{{.Architecture}} {{.Size}}", cache_id],
+        timeout=15,
+    )
+    result["local_process"] = local
+    result["local_output_sha256"] = sha(observed)
+    if local["exit_code"] == 0:
+        identifier, platform, installed = observed.decode("utf-8").split()
+        assert re.fullmatch(r"sha256:[a-f0-9]{64}", identifier)
+        result["cache"] = {
+            "image_id": identifier,
+            "platform": platform,
+            "daemon_size_bytes": int(installed),
+            "exact": identifier == original.get("config_digest") and platform == "linux/amd64",
+        }
+    else:
+        result["cache"] = None
+        result["cache_status"] = "absent" if b"No such image" in observed else "inspect_failed"
+    return result
+
+
+engine, raw_engine = invoke("engine-version", ["version", "--format", "{{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}"])
+assert engine["exit_code"] == 0
+engine_version, platform = raw_engine.decode("utf-8").split()
+assert platform == "linux/amd64"
+with ThreadPoolExecutor(max_workers=2) as pool:
+    images = list(pool.map(inspect, repositories))
+with docker.open("rb") as stream:
+    docker_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+result = {
+    "source_inputs": {
+        capsule.relative_to(root).as_posix(): sha(capsule.read_bytes()),
+        prior.relative_to(root).as_posix(): sha(prior.read_bytes()),
+    },
+    "engine": {"version": engine_version, "platform": platform, "client_sha256": docker_digest},
+    "image_queries": images,
+    "image_layers_downloaded": 0,
+    "containers_created": 0,
+    "scope": "Anonymous exact registry descriptors and local Docker image identities.",
+}
+print(json.dumps(result, indent=2))

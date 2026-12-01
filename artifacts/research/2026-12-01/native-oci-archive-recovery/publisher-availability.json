@@ -1,0 +1,245 @@
+{
+  "source_inputs": {
+    "artifacts/research/2026-11-13/swe-toolchain-capsule/selected-environment-metadata.json": "9ab22feb0e7151ad3f2b77280bb82a499a954771d8bfadcaa4620493a0d99fbd",
+    "artifacts/research/2026-11-13/cohort-execution-preflight/image-manifests.json": "5ebd1e6fcd108b64bbb27c13f4c500146ddf146c7aac9b7f387d6e9c2e667a49"
+  },
+  "engine": {
+    "version": "29.9.2",
+    "platform": "linux/amd64",
+    "client_sha256": "6c71cfe71faff949a602946a4df4799b563232e79d0b8b6fd343d0ef081c9621"
+  },
+  "image_queries": [
+    {
+      "source_image": "zhangyiiiiii/swe-skills-bench-clojure",
+      "task_ids": [
+        "swe-skills-bench/batch5/clojure-write"
+      ],
+      "frozen_reference": "docker.io/zhangyiiiiii/swe-skills-bench-clojure@sha256:23dbff2f54f64213ea8b2a627594e6b72ec2c9d160902f51a55f2fd397cf462f",
+      "registry_request": "docker.io/zhangyiiiiii/swe-skills-bench-clojure@sha256:23dbff2f54f64213ea8b2a627594e6b72ec2c9d160902f51a55f2fd397cf462f",
+      "registry_process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 30,
+        "elapsed_seconds": 1.497
+      },
+      "registry_output_sha256": "23dbff2f54f64213ea8b2a627594e6b72ec2c9d160902f51a55f2fd397cf462f",
+      "registry_status": "frozen_manifest_verified",
+      "config_digest": "sha256:1afe99cfe14daf981b23c7410cbd141fd19cf42468fc2615b20b78b15fe3d0c1",
+      "layer_count": 10,
+      "compressed_layer_bytes": 759832705,
+      "local_process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 15,
+        "elapsed_seconds": 0.138
+      },
+      "local_output_sha256": "f558734b0eecb4bb8ffaf4c66171d5254f84b539adea8033f88620d872f8d3b9",
+      "cache": null,
+      "cache_status": "absent"
+    },
+    {
+      "source_image": "zhangyiiiiii/swe-skills-bench-golang",
+      "task_ids": [
+        "swe-skills-bench/batch10/prometheus-configuration",
+        "swe-skills-bench/batch3/go-monads-mo"
+      ],
+      "frozen_reference": "docker.io/zhangyiiiiii/swe-skills-bench-golang@sha256:08a709af3502f43282367befe0ae3ba641efe7300cf9d2295c01eb12564c6180",
+      "registry_request": "docker.io/zhangyiiiiii/swe-skills-bench-golang@sha256:08a709af3502f43282367befe0ae3ba641efe7300cf9d2295c01eb12564c6180",
+      "registry_process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 30,
+        "elapsed_seconds": 1.594
+      },
+      "registry_output_sha256": "08a709af3502f43282367befe0ae3ba641efe7300cf9d2295c01eb12564c6180",
+      "registry_status": "frozen_manifest_verified",
+      "config_digest": "sha256:9e6d75597264b9d21febb072e7e03926de50d65dc68051939860873b3f2cbfb8",
+      "layer_count": 14,
+      "compressed_layer_bytes": 648160781,
+      "local_process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 15,
+        "elapsed_seconds": 0.143
+      },
+      "local_output_sha256": "474bdbcc9d7ca5bf0f55d9d68549c331857876c5ade639b859ce88f7af11f825",
+      "cache": null,
+      "cache_status": "absent"
+    },
+    {
+      "source_image": "zhangyiiiiii/swe-skills-bench-node-ext",
+      "task_ids": [
+        "swe-skills-bench/batch8/graphql-schema-design"
+      ],
+      "frozen_reference": null,
+      "registry_request": "docker.io/zhangyiiiiii/swe-skills-bench-node-ext:latest",
+      "registry_process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 30,
+        "elapsed_seconds": 1.092
+      },
+      "registry_output_sha256": "8c9bd5eb460bbe84911ade3ea3e7d4d30ddce4ca8a29ae8a60be390058e518d8",
+      "registry_status": "anonymous_access_denied",
+      "registry_diagnostic": "The registry declined anonymous access.",
+      "local_process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 15,
+        "elapsed_seconds": 0.143
+      },
+      "local_output_sha256": "09ef7af475951998de214082dbb2d60906fc826a28b3d0259c8c6346cb91de6b",
+      "cache": null,
+      "cache_status": "absent"
+    },
+    {
+      "source_image": "zhangyiiiiii/swe-skills-bench-node22-ext",
+      "task_ids": [
+        "swe-skills-bench/batch3/tanstack-query-patterns"
+      ],
+      "frozen_reference": null,
+      "registry_request": "docker.io/zhangyiiiiii/swe-skills-bench-node22-ext:latest",
+      "registry_process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 30,
+        "elapsed_seconds": 1.072
+      },
+      "registry_output_sha256": "8c9bd5eb460bbe84911ade3ea3e7d4d30ddce4ca8a29ae8a60be390058e518d8",
+      "registry_status": "anonymous_access_denied",
+      "registry_diagnostic": "The registry declined anonymous access.",
+      "local_process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 15,
+        "elapsed_seconds": 0.141
+      },
+      "local_output_sha256": "3c5e1393489171465806008481a44dae58152a13e3cf8b28ed2aef5099325bec",
+      "cache": null,
+      "cache_status": "absent"
+    },
+    {
+      "source_image": "zhangyiiiiii/swe-skills-bench-python",
+      "task_ids": [
+        "swe-skills-bench/batch1/vector-index-tuning",
+        "swe-skills-bench/batch4/pydicom-dicom-parsing",
+        "swe-skills-bench/batch4/nx-workspace-patterns",
+        "swe-skills-bench/batch4/bats-shell-testing",
+        "swe-skills-bench/batch2/mypy-type-checking"
+      ],
+      "frozen_reference": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "registry_request": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "registry_process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 30,
+        "elapsed_seconds": 1.419
+      },
+      "registry_output_sha256": "51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "registry_status": "frozen_manifest_verified",
+      "config_digest": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+      "layer_count": 11,
+      "compressed_layer_bytes": 547160623,
+      "local_process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 15,
+        "elapsed_seconds": 0.139
+      },
+      "local_output_sha256": "6a7f62893ef3e76c43576588942313a324d4af4305a2c188225d95cc56aa9cc8",
+      "cache": {
+        "image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+        "platform": "linux/amd64",
+        "daemon_size_bytes": 1387222851,
+        "exact": true
+      }
+    },
+    {
+      "source_image": "zhangyiiiiii/swe-skills-bench-ruby",
+      "task_ids": [
+        "swe-skills-bench/batch7/gitlab-ci-patterns"
+      ],
+      "frozen_reference": "docker.io/zhangyiiiiii/swe-skills-bench-ruby@sha256:fa5497839a3891571a70a5b8eb22ce510bf1932d801a4086fef78eb02c4406f5",
+      "registry_request": "docker.io/zhangyiiiiii/swe-skills-bench-ruby@sha256:fa5497839a3891571a70a5b8eb22ce510bf1932d801a4086fef78eb02c4406f5",
+      "registry_process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 30,
+        "elapsed_seconds": 1.397
+      },
+      "registry_output_sha256": "fa5497839a3891571a70a5b8eb22ce510bf1932d801a4086fef78eb02c4406f5",
+      "registry_status": "frozen_manifest_verified",
+      "config_digest": "sha256:2796f0efe66516290fe0f987bd033ce5f9d52987f29f0b8af856f82f660ad37e",
+      "layer_count": 10,
+      "compressed_layer_bytes": 501344591,
+      "local_process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 15,
+        "elapsed_seconds": 0.142
+      },
+      "local_output_sha256": "76fd1b1f825d2c9d11d232a9a19fcc287b80d1d6be8f2fb7563e7ab36ba6f290",
+      "cache": null,
+      "cache_status": "absent"
+    },
+    {
+      "source_image": "zhangyiiiiii/swe-skills-bench-rust",
+      "task_ids": [
+        "swe-skills-bench/batch8/clap-cli-patterns"
+      ],
+      "frozen_reference": "docker.io/zhangyiiiiii/swe-skills-bench-rust@sha256:d826cd5a4a34f5bcdad6b1560d40256785cc618e1a467193e33183a2c9c49b05",
+      "registry_request": "docker.io/zhangyiiiiii/swe-skills-bench-rust@sha256:d826cd5a4a34f5bcdad6b1560d40256785cc618e1a467193e33183a2c9c49b05",
+      "registry_process": {
+        "exit_code": 0,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 30,
+        "elapsed_seconds": 1.349
+      },
+      "registry_output_sha256": "d826cd5a4a34f5bcdad6b1560d40256785cc618e1a467193e33183a2c9c49b05",
+      "registry_status": "frozen_manifest_verified",
+      "config_digest": "sha256:d27e40f18686108bdfac8ffc5921fad74ba6df5f0c400e394ee9427fe463b206",
+      "layer_count": 10,
+      "compressed_layer_bytes": 784449147,
+      "local_process": {
+        "exit_code": 1,
+        "termination_reason": null,
+        "output_limit_bytes": 4194304,
+        "per_process_memory_limit_bytes": 4294967296,
+        "timeout_seconds": 15,
+        "elapsed_seconds": 0.137
+      },
+      "local_output_sha256": "6ef429d6da84c68884d3a59c714eca022e3e98e4e07ec184c148cd23e75ecd2f",
+      "cache": null,
+      "cache_status": "absent"
+    }
+  ],
+  "image_layers_downloaded": 0,
+  "containers_created": 0,
+  "scope": "Anonymous exact registry descriptors and local Docker image identities."
+}
