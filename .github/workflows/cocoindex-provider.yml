@@ -7,6 +7,7 @@ on:
       - ".github/workflows/cocoindex-provider.yml"
       - "toolchains/cocoindex-code/**"
       - "tools/_agent_tool_runtime.py"
+      - "tools/_linux_provider_process.py"
       - "tools/_provider_launch.py"
       - "tools/_bootstrap_*.py"
       - "dev.ps1"
@@ -16,6 +17,8 @@ on:
       - "tools/cocoindex_*.py"
       - "tools/prepare_cocoindex_source.py"
       - "tools/verify_cocoindex_wheel.py"
+      - "tools/setup_cocoindex_linux.py"
+      - "tools/verify_cocoindex_linux.py"
       - "tools/prepare_crawl4ai_source.py"
       - "tools/prepare_semantic_corpus.py"
       - "tools/search_semantic_corpus.py"
@@ -164,3 +167,89 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
+
+  native-linux-provider:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.16"
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version-file: ${{ github.workspace }}/toolchains/bootstrap/uv.toml
+          enable-cache: false
+
+      - name: Provision the Linux CPU provider and verify offline reuse
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence=.venv/cocoindex-linux-ci
+          mkdir -m 700 -p "$evidence"
+          python -S tools/setup_cocoindex_linux.py setup > "$evidence/setup.json"
+          python -S tools/setup_cocoindex_linux.py check --offline > "$evidence/check.json"
+
+      - name: Index selected sources and retrieve verified spans
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence=.venv/cocoindex-linux-ci
+          python -S tools/cocoindex_linux_search.py index --corpus "$evidence/corpus" \
+            --prefix tools/setup_cocoindex_linux.py --prefix tools/cocoindex_linux_search.py \
+            --prefix tools/search_semantic_corpus.py > "$evidence/index.json"
+          python -S tools/cocoindex_linux_search.py search --corpus "$evidence/corpus" \
+            --query 'How does the Linux controller own local processes and verify source spans?' \
+            --limit 5 --output "$evidence/search.json" > "$evidence/search-command.json"
+
+      - name: Bind Linux provider evidence to the exact checkout
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          root = Path.cwd().resolve()
+          evidence = root / ".venv/cocoindex-linux-ci"
+          commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, timeout=10).strip()
+          assert commit == os.environ["GITHUB_SHA"]
+          def load(name):
+              return json.loads((evidence / name).read_bytes())
+
+          setup, check, index, search = (load(name + ".json") for name in ("setup", "check", "index", "search"))
+          assert all(result["ok"] is True for result in (setup, check, index, search))
+          assert setup["newly_installed"] is True and check["newly_installed"] is False
+          assert setup["home"] == check["home"] and setup["runtime_lock_sha256"] == check["runtime_lock_sha256"]
+          assert index["native_index_status"]["index_exists"] is True
+          manifest = (evidence / "corpus/manifest.json").read_bytes()
+          digest = hashlib.sha256(manifest).hexdigest()
+          assert index["manifest_sha256"] == search["manifest_sha256"] == digest
+          assert search["source_root"] == search["provider_root"] == str(root)
+          assert search["python_version"] == "3.13.18"
+          assert 1 <= len(search["source_checks"]) <= 5
+          for item in search["source_checks"]:
+              assert item["source_span_verified"] is True
+              assert hashlib.sha256((root / item["path"]).read_bytes()).hexdigest() == item["sha256"]
+          for result in (index, search):
+              assert result["daemon_exit_code"] == 0
+              runtime = Path(result["diagnostics"]) / "runtime"
+              assert runtime.is_dir()
+              assert not (runtime / "daemon.sock").exists() and not (runtime / "daemon.pid").exists()
+          assert (evidence / "search.json").read_bytes() == (evidence / "search-command.json").read_bytes()
+          receipts = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(evidence.glob("*.json"))}
+          record = {"commit": commit, "manifest_sha256": digest, "receipt_sha256": receipts}
+          (evidence / "qualification.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: cocoindex-linux-native-qualification
+          path: |
+            .venv/cocoindex-linux-ci/*.json
+            .venv/cocoindex-linux-ci/corpus/manifest.json
+          include-hidden-files: true

@@ -539,7 +539,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use the verified Linux source-clone and detached skill package commands for local code search. Qualify recurring native Linux hosted controls, more detached client and skill cases, and the remaining Windows, Linux and hosted gates. Keep held failures in the record.",
+      "next_action": "Inspect the exact published Linux native qualification job and its artifact alongside the Windows job. Extend verified detached delivery to additional skills and clients and maintain the remaining hosted gates. Keep held failures in the record.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -639,6 +639,11 @@
           "path": "artifacts/research/2026-12-01/linux-detached-skill-package/review.json",
           "sha256": "92e21f5f24502461b77cbeeb2da7329589aa73f5ccfbd30d60631f837d4f4428",
           "scope": "Optional Linux runtime in a detached three-skill archive, deterministic rebuild, compatibility with existing archives, and fresh native setup with offline reuse and verified source spanning a separate checkout."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/review.json",
+          "sha256": "7e67b337b54b3fbdddf6aec42626e678d3b7964bdc50791cd821347c44520b93",
+          "scope": "New Linux hosted qualification job with exact locally replayed setup, offline reuse, bound source retrieval and daemon cleanup."
         }
       ]
     },
@@ -687,7 +692,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "The d4cdaa8 setup checkpoint had eight successful push workflows out of eleven. The validation matrix, coverage and Windows CocoIndex controls passed. Keep the stable-action, CodeQL alert-budget and secret-history results in the record. Publish verified cohesive batches and inspect exact-revision hosted checks through completion.",
+      "next_action": "The 86d2eb8 search checkpoint had eight successful push workflows out of eleven. The validation matrix, coverage and Windows CocoIndex controls passed. Retain the stable-action, CodeQL alert-budget and secret-history results. Publish verified cohesive batches and inspect exact-revision hosted checks through completion.",
       "deliverables": [
         "Reviewed file and line-ending inventory",
         "Connector commit on main with expected-head check",
@@ -727,6 +732,11 @@
           "path": "artifacts/research/2026-12-01/linux-cocoindex-supervised-search/previous-hosted.json",
           "sha256": "95946a804da4516940c7eccdad8096a9e79ba675596d951b70760e74400fea42",
           "scope": "Terminal outcomes for all eleven push runs at d4cdaa8, including successful validation and coverage jobs and the three failed workflows."
+        },
+        {
+          "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/previous-hosted.json",
+          "sha256": "58e2b214853b0c5d1c8d44a43ce9a744371591df66081efda26ae2a082133952",
+          "scope": "Terminal outcomes for all eleven push runs at 86d2eb8, including successful validation and coverage and the three failed workflows."
         }
       ]
     },

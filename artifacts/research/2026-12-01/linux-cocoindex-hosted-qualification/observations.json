@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "tested_payload_commit": "86d2eb8f8cff03685a1111a853ff70a1fd708446",
+  "workflow_parent_commit": "1d87fc99c82d3f3be58ccba0c174a9998806aa36",
+  "checkout_inputs_match_publication_sources": true,
+  "host": {
+    "architecture": "x86_64",
+    "libc": "glibc 2.41",
+    "launcher_python": "3.12.16",
+    "uv": "0.13.9"
+  },
+  "same_workflow_run_blocks_locally_verified": 3,
+  "workflow_job_declares_exact_pinned_actions": true,
+  "fresh_setup_then_offline_profile_reuse": true,
+  "native_search_source_spans": 5,
+  "daemon_shutdown_verified_for_index_and_search": true,
+  "local_qualification_receipt_sha256": "4caf5e6ed090e518035225bd9748cb00fa78efdc5844ebaf867bdbd41778a4d0",
+  "native_linux_hosted_result_before_publication": null,
+  "agent_model_invocations": 0
+}

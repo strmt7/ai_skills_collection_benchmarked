@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-01",
+  "scope": "Add a source-bound Linux CPU provider job to the existing native CocoIndex workflow and exercise its exact run steps in a clean Linux checkout.",
+  "source_sha256": {
+    ".github/workflows/cocoindex-provider.yml": "2dc6a4c2f8859bf0fb3fd58f7c380c3da8f11c917b44e3a39c0ff506ff2e0fec",
+    "toolchains/bootstrap/manifest.json": "a56d0c9b56caac4e621af983f443786a891d4d64c27449761f073143a462aaa5",
+    "toolchains/bootstrap/uv.toml": "37df1ac279bdbe85c7876a3494789bdf113e9eb3ef798749cec46a625dd97525",
+    "toolchains/cocoindex-code/linux.json": "185569bc3bfec8aa15d2bf33e49021fe53738ac3455546b7221a7064b74892bb",
+    "toolchains/cocoindex-code/model.json": "89cff376a957b213f1d6ceb70d4d3780f885ba3a98f4bb78a0d1f1232c298f2f",
+    "toolchains/cocoindex-code/source.json": "72d1dc1a2f8e7a19ae7f83d7b5ed3125cdf10952d4e90b72fb1903eaa9610616",
+    "tools/_linux_provider_process.py": "900591ba3b5667b6f53b3eacd3fde1c839162a13c7abb6e58526f4e033efb9e4",
+    "tools/cocoindex_linux_search.py": "1f9ce2afbef4e19a956b01c8eb2311086fc351868484c07d67866c75f8e8f05d",
+    "tools/cocoindex_runtime.py": "3c370bc0ea8dd6c6abc9fa498a1378c2e55e66e8ee4929ec89cfb0204d611ea0",
+    "tools/search_semantic_corpus.py": "26d4e01077b9befbf14b519ce26dc2dfc113ca14233e00cd8e5fb48fe7c044c4",
+    "tools/setup_cocoindex_linux.py": "b95149eb789f7fe2a97cea5d345e85f9b9178f8981b81db266fc8d347cfcf1ad",
+    "tools/verify_cocoindex_linux.py": "ad4b409940ad5d62b6fe7521e10a425de0f1a4ab090fecb6b2585efb0ba3a6ec"
+  },
+  "artifacts": {
+    "native-local-run.json": "bf0e148742121793318370088eda18d48ae99c2e0eb9836b9bff4a15f66f07c5",
+    "observations.json": "cb94b45c8c85e6a7766d0e6695a7e8e063c47ae396efdd9917b7d60f8f85c0d0",
+    "previous-hosted.json": "58e2b214853b0c5d1c8d44a43ce9a744371591df66081efda26ae2a082133952",
+    "run-job.py.txt": "d2b48026037d535c41a1c4588168a3f81d14d9e24e5049294ab99a56e4e4edaf"
+  },
+  "limitations": [
+    "The local workflow control executed the three exact shell and Python run blocks with the declared launcher and uv versions. GitHub action provisioning, artifact upload and host-specific behavior require hosted execution of the published revision.",
+    "The prior hosted snapshot covers the Linux search publication and records held failures independently of the new workflow."
+  ]
+}

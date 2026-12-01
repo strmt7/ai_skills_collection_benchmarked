@@ -1,0 +1,32 @@
+{
+  "commit": "86d2eb8f8cff03685a1111a853ff70a1fd708446",
+  "job_yaml_sha256": "99dc0091bb9210002e7b1b78cbbc389a33370014937ca896e377b4a82810223d",
+  "steps": {
+    "Provision the Linux CPU provider and verify offline reuse": {
+      "exit_code": 0,
+      "seconds": 43.358,
+      "source_sha256": "f57f8900d3090e8b69b4880140a1410b89d385d7824aafaf6433d63cc6054579"
+    },
+    "Index selected sources and retrieve verified spans": {
+      "exit_code": 0,
+      "seconds": 34.141,
+      "source_sha256": "afffd32c4a547e40295eb982502c534e9eb9e341c8ad7f9cd7962509b9cb146d"
+    },
+    "Bind Linux provider evidence to the exact checkout": {
+      "exit_code": 0,
+      "seconds": 0.067,
+      "source_sha256": "023782ad9afe1b88d0c7959c4cb27b4dde78abf3ad8ceb231eaf2d057a072fc1"
+    }
+  },
+  "qualification": {
+    "commit": "86d2eb8f8cff03685a1111a853ff70a1fd708446",
+    "manifest_sha256": "1a1e91bec2d673737a5e511e30a8a0bcdd1ceae30b29346931627dec012d5297",
+    "receipt_sha256": {
+      "check.json": "86060c2c3ffa3867ec3cde24c7dbb71341643e9e6d31d339575887e95287534a",
+      "index.json": "6707d8a9762860906af2ab0a4a151ffaa4e9bc6374c5974d10b1a01a95d62105",
+      "search-command.json": "5d71155b4acacc2c314fed048df851210c7c894ae06eb9916aa8f3739a126697",
+      "search.json": "5d71155b4acacc2c314fed048df851210c7c894ae06eb9916aa8f3739a126697",
+      "setup.json": "9584a6fec90464689d841188ad02a97ad94db8e2f47e7babdfacc8375ad422cf"
+    }
+  }
+}

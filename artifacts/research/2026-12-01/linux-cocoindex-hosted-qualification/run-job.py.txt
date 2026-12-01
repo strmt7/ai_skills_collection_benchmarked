@@ -1,0 +1,32 @@
+import hashlib,json,os,shutil,subprocess,sys,time
+from pathlib import Path
+import yaml
+state=Path(__file__).parent
+checkout=state/'CI checkout'
+job_path=state/'job.yml'
+job=yaml.safe_load(job_path.read_bytes())['native-linux-provider']
+assert job['runs-on']=='ubuntu-latest'
+python=state/'python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12'
+uv=Path(shutil.which('uv')).resolve()
+assert subprocess.check_output([python,'--version'],text=True,timeout=10).strip()=='Python 3.12.16'
+assert subprocess.check_output([uv,'--version'],text=True,timeout=10).split()[1]=='0.13.9'
+commit=subprocess.check_output(['git','-C',str(checkout),'rev-parse','HEAD'],text=True,timeout=10).strip()
+env={**os.environ,'PATH':os.pathsep.join(map(str,(python.parent,uv.parent,'/usr/bin','/bin'))),'GITHUB_SHA':commit}
+results={}
+steps=[step for step in job['steps'] if 'run' in step]
+assert len(steps)==3
+for index,step in enumerate(steps):
+    start=time.monotonic()
+    if step['shell']=='bash':
+        command=['/usr/bin/bash','--noprofile','--norc','-e','-o','pipefail','-c',step['run']]
+        subprocess.run(['/usr/bin/bash','-n','-c',step['run']],check=True,timeout=10)
+    else:
+        compile(step['run'],'workflow', 'exec')
+        command=[python,'-c',step['run']]
+    with (state/f'job-step-{index+1}.log').open('xb') as log:
+        subprocess.run(command,env=env,cwd=checkout,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=720)
+    results[step['name']]={'exit_code':0,'seconds':round(time.monotonic()-start,3),'source_sha256':hashlib.sha256(step['run'].encode()).hexdigest()}
+proof=checkout/'.venv/cocoindex-linux-ci'
+assert (proof/'qualification.json').is_file()
+print(json.dumps({'commit':commit,'job_yaml_sha256':hashlib.sha256(job_path.read_bytes()).hexdigest(),'steps':results,
+                  'qualification':json.loads((proof/'qualification.json').read_bytes())},indent=2))

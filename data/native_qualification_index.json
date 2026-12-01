@@ -723,6 +723,16 @@
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "linux-cocoindex-hosted-workflow",
+      "review": {
+        "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/review.json",
+        "sha256": "7e67b337b54b3fbdddf6aec42626e678d3b7964bdc50791cd821347c44520b93"
+      },
+      "sources": [
+        ".github/workflows/cocoindex-provider.yml"
+      ]
     }
   ],
   "historical_reviews": [
