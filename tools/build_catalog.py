@@ -1996,27 +1996,29 @@ A counted runtime benchmark artifact must record that its task, evaluator, and e
     (docs / "catalog" / "index.md").write_text(index, encoding="utf-8", newline="\n")
 
     scenario_lookup = {s["id"]: s for s in scenarios}
+    category_doc_path = "docs/catalog/by-category"
     for category in categories:
-        doc = f"# {category}\n\n"
+        doc = f"# {category}\n\nOpen a skill guide for workflow steps, verification, and improvement notes.\n\n"
         for entry in [e for e in entries if e["category"] == category]:
             skill_doc_rel = f"../skills/by-category/{slug(entry['category'])}/{slug(entry['subcategory'])}/{entry['install_name']}.md"
             doc += f"## {entry['name']} - {entry['source_repo']} `{entry['source_path']}`\n\n"
-            doc += f"- Skill page: [{entry['install_name']}]({skill_doc_rel})\n"
-            doc += f"- Mirrored skill: `{entry['mirrored_path']}`\n"
-            doc += f"- Agent-ready entrypoint: `{entry['agent_ready_path']}`\n"
-            doc += f"- Source: [{entry['source_repo']} `{entry['source_path']}`]({entry['immutable_source_url']})\n"
-            doc += f"- Selected ref: `{entry['selected_ref']}`; commit `{entry['commit_sha'][:12]}`\n"
-            doc += f"- What it covers: {entry['explanation']['what_it_covers']}\n"
-            doc += f"- Agent use: {entry['explanation']['how_an_agent_should_use_it']}\n"
-            doc += f"- Observed structure: {entry['explanation']['observed_structure']}\n"
-            doc += f"- Notability: {entry['explanation']['notability']}\n"
-            doc += "- Improvement and correction plan:\n"
-            for note in entry["improvement_notes"]:
-                doc += f"  - {note}\n"
-            doc += "- Assigned benchmark scenarios:\n"
-            for sid in entry["benchmark_scenarios"]:
-                doc += f"  - `{sid}`: {scenario_lookup[sid]['workflow']}\n"
-            doc += "\n"
+            doc += f"[Skill guide]({skill_doc_rel}) · {entry['description']}\n\n"
+            if entry["headings"]:
+                doc += "Sections include " + ", ".join(entry["headings"][:5]) + ".\n"
+            resources = [
+                flag.removeprefix("has_").replace("_", " ") for flag, present in entry["resources"].items() if present
+            ]
+            if resources:
+                doc += "Includes " + ", ".join(resources) + ".\n"
+            doc += f"Ref `{entry['selected_ref']}` at `{entry['commit_sha'][:12]}`. {entry['explanation']['notability']}\n\n"
+            mirror = posixpath.relpath(entry["mirrored_path"] + "/SKILL.md", category_doc_path)
+            ready = posixpath.relpath(entry["agent_ready_path"], category_doc_path)
+            links = (
+                f"[Agent-ready instructions]({ready})",
+                f"[Source mirror]({mirror})",
+                f"[Pinned source]({entry['immutable_source_url']})",
+            )
+            doc += " · ".join(links) + "\n\n"
             per_skill = f"""# {entry["name"]}
 
 Category: {entry["category"]}

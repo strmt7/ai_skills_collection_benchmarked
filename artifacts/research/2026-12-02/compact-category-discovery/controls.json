@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "baseline_revision": "8b7d93a655ed0616c244defb29dd2abecf08a03d",
+  "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+  "tokenizer_options": {
+    "add_special_tokens": false,
+    "truncation": false,
+    "padding": false
+  },
+  "category_measurement": {
+    "pages": 15,
+    "skills": 673,
+    "bytes_before": 1723803,
+    "bytes_after": 807657,
+    "tokens_before": 498321,
+    "tokens_after": 251842,
+    "wordpiece_tokens_saved": 246479,
+    "groups": [
+      {
+        "page": "agent-infrastructure-skill-creation.md",
+        "skills": 8,
+        "bytes_before": 20209,
+        "bytes_after": 9941,
+        "tokens_before": 5771,
+        "tokens_after": 3015,
+        "candidate_sha256": "8a3af9654b6cff728eacda2e0ace850faad8b5ebb898d0c3ccb71748a5b58285"
+      },
+      {
+        "page": "cloud-azure-microsoft-sdks.md",
+        "skills": 178,
+        "bytes_before": 472742,
+        "bytes_after": 228539,
+        "tokens_before": 139411,
+        "tokens_after": 71814,
+        "candidate_sha256": "76c8ac0b012f19dc42bd2332da88749e1ee40f6ab9843e113bce24e44310a6ac"
+      },
+      {
+        "page": "coding-refactoring-repository-automation.md",
+        "skills": 30,
+        "bytes_before": 74946,
+        "bytes_after": 33713,
+        "tokens_before": 21685,
+        "tokens_after": 10639,
+        "candidate_sha256": "3c6a94f5063b999dde73026eb044c62fb25741933a205ad0fe5e59ef6a810902"
+      },
+      {
+        "page": "communication-productivity-support.md",
+        "skills": 59,
+        "bytes_before": 142754,
+        "bytes_after": 65734,
+        "tokens_before": 39744,
+        "tokens_after": 20379,
+        "candidate_sha256": "f1bfb815d6ed6bb05b7fce25b67e8afbc164bdc50a6c0046d462181f4c78ed30"
+      },
+      {
+        "page": "creative-media-design.md",
+        "skills": 30,
+        "bytes_before": 74915,
+        "bytes_after": 36734,
+        "tokens_before": 21157,
+        "tokens_after": 11023,
+        "candidate_sha256": "0c603b67b70e94511d73728fd21fe43072b264da33727d3d09b286385b8c4467"
+      },
+      {
+        "page": "devops-cloud-operations.md",
+        "skills": 40,
+        "bytes_before": 103308,
+        "bytes_after": 48301,
+        "tokens_before": 29997,
+        "tokens_after": 14914,
+        "candidate_sha256": "0dc70fc64e5ae9dd2cd505e57f7e8eee78ffa5f462e71c451074cbdee9102595"
+      },
+      {
+        "page": "documents-spreadsheets-presentations.md",
+        "skills": 12,
+        "bytes_before": 30472,
+        "bytes_after": 14960,
+        "tokens_before": 8659,
+        "tokens_after": 4591,
+        "candidate_sha256": "111a7ded0badb583aa4240b5d022c405a743be49f1c34e9facdcebea067c1287"
+      },
+      {
+        "page": "finance-commerce-forecasting.md",
+        "skills": 2,
+        "bytes_before": 5045,
+        "bytes_after": 2541,
+        "tokens_before": 1427,
+        "tokens_after": 757,
+        "candidate_sha256": "fba58c7413baa42e4655c2b7200bbe2424977eb55e604f6be07d300d5abd1997"
+      },
+      {
+        "page": "frontend-ui-browser-automation.md",
+        "skills": 3,
+        "bytes_before": 7812,
+        "bytes_after": 3746,
+        "tokens_before": 2191,
+        "tokens_after": 1114,
+        "candidate_sha256": "d5cddb857ab21e7b9ec1692336f1678c20fb6829cd4916561c91be376cfe9ac4"
+      },
+      {
+        "page": "game-mobile-visual-qa.md",
+        "skills": 25,
+        "bytes_before": 59979,
+        "bytes_after": 26780,
+        "tokens_before": 17995,
+        "tokens_after": 8901,
+        "candidate_sha256": "bc45b72cf20928614c9838382af455ee89e9a86342028b919efabcace161360e"
+      },
+      {
+        "page": "omero-django-docker-lab-infrastructure.md",
+        "skills": 46,
+        "bytes_before": 114501,
+        "bytes_after": 51530,
+        "tokens_before": 36268,
+        "tokens_after": 17797,
+        "candidate_sha256": "f1d324a92e1cfe4d4b7aed81cadb69375dfd82bb77785ba7c38df9c0f0d8b307"
+      },
+      {
+        "page": "science-research-data-analysis.md",
+        "skills": 148,
+        "bytes_before": 383115,
+        "bytes_after": 179320,
+        "tokens_before": 107350,
+        "tokens_after": 54081,
+        "candidate_sha256": "6eece8d3ae4529836745e663c9e9992f18cf48147866379c91b02cada17c47f4"
+      },
+      {
+        "page": "search-retrieval-web-automation.md",
+        "skills": 16,
+        "bytes_before": 40229,
+        "bytes_after": 19790,
+        "tokens_before": 11172,
+        "tokens_after": 5817,
+        "candidate_sha256": "51c79ce00a59b10e229308c3b112be16907dda3bbe7e0d75683d74004a5e2244"
+      },
+      {
+        "page": "security-compliance-risk.md",
+        "skills": 57,
+        "bytes_before": 146173,
+        "bytes_after": 65311,
+        "tokens_before": 41617,
+        "tokens_after": 20403,
+        "candidate_sha256": "a8e303b4e132cc5a246dd2fb1385321524e52644645a49c99c8c10ee0603ff7c"
+      },
+      {
+        "page": "testing-qa-benchmarking.md",
+        "skills": 19,
+        "bytes_before": 47603,
+        "bytes_after": 20717,
+        "tokens_before": 13877,
+        "tokens_after": 6597,
+        "candidate_sha256": "5f8b97ffc4310d0ac08a446b9b163f9878ae9157d46c13a62601ed79220d5c81"
+      }
+    ]
+  },
+  "rendered_markdown": {
+    "parser": "pandoc 3.1.11.1",
+    "format": "commonmark",
+    "pages": 15,
+    "matching_heading_count": 673,
+    "parsed_routes": {
+      "Skill guide": 673,
+      "Agent-ready instructions": 673,
+      "Source mirror": 673,
+      "Pinned source": 673
+    }
+  },
+  "generator_replay": {
+    "files_compared": 696,
+    "changed_category_pages": 15,
+    "existing_outputs_replayed": true,
+    "all_prototype_digests_match": true,
+    "detailed_guides_identical": 673
+  },
+  "byte_identical_generated_outputs": 681,
+  "detailed_guide_coverage": {
+    "skills": 673,
+    "guidance": 673,
+    "improvement_notes": 2192,
+    "scenario_assignments": 2692,
+    "guides_digest": "a1e6835b3a47417552fbb4e74141c61bfb4441aa0e155b6b4670eb8ea250c5cd"
+  },
+  "published_baseline_review_totals": {
+    "matching_files": 18,
+    "matching_lines": 4792,
+    "fully_reviewed_files": 18
+  },
+  "focused_tests_passed": 102
+}

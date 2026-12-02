@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `66c4eca46314ca68effd5bc0876dc557adc7f968` as its published code baseline. The current update repairs catalog frontmatter and scoped publication recovery, and adds a reproducible count of recorded source review ranges. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/66c4eca46314ca68effd5bc0876dc557adc7f968) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `8b7d93a655ed0616c244defb29dd2abecf08a03d` as its published code baseline. The current update compacts category discovery and verifies every detailed skill route against the generator and a Markdown parser. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/8b7d93a655ed0616c244defb29dd2abecf08a03d) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -40,10 +40,13 @@ This handoff uses `66c4eca46314ca68effd5bc0876dc557adc7f968` as its published co
 | `8b482a96` | Preserve both native attempt errors when grading and cleanup fail. | The fixture retained matching attempt and result records with the collection digest. The full serial suite passed 3,630 tests with 202 skips. |
 | `5b04aa5c` | Recover failed native receipt writes and protect input paths during admission. | Failure controls kept prior receipt bytes and protected paths. The full serial suite passed 3,639 tests with 202 skips. |
 | `66c4eca4` | Bound native packet allocation and keep grading output clear of captured source trees. | An accepted packet reproduced byte for byte. The full serial suite passed 3,643 tests with 202 skips. |
+| `8b7d93a6` | Fix metadata delimiters and expose scoped recovery through the catalog CLI. | All 673 parses matched. The interrupted transaction restored both original files. The full serial suite passed 3,647 tests with 202 skips. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `66c4eca4` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector succeeded. Five downloaded shards matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their outcomes. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46875238152) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46875238152/job/143449214088)
 
 - The `5b04aa5c` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector succeeded. The downloaded coverage bundle matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their failures. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46871848004) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46871848004/job/143436837451)
 - The `8b482a96` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector succeeded. The downloaded coverage bundle matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their failures. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46868534294) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46868534294/job/143426675481)
@@ -186,13 +189,13 @@ The `16015bc6` inventory found 1,956 recognized source and build configuration f
 
 The reporting review covers the lock verifier, the publisher cohort reporter, and their tests. The cohort CLI now rejects a negative attempt count and a malformed configuration digest. Its valid default JSON reproduces the recorded cohort report byte for byte. The complete file census was reproduced with an independent implementation. [Lock review](../artifacts/research/2026-12-02/portable-report-lock/review.json) · [Cohort review](../artifacts/research/2026-12-02/publisher-report-review/review.json)
 
-At `66c4eca4`, six indexed reviews recorded exact line ranges that matched 16 current files and 4,420 lines. This measures the files with explicit line-range records. Continue adding these records as each file is read and verified. [Review coverage](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+At `8b7d93a6`, indexed review ranges matched 18 complete files and 4,792 lines. The count verifies the coverage recorded so far. Continue adding exact ranges as each file is read and verified. [Review coverage](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 Use `--reviewed` to count the union of the recorded ranges whose file hashes match the selected commit. The count verifies the indexed review records against their exact artifact hashes. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision 66c4eca46314ca68effd5bc0876dc557adc7f968 --reviewed
+  --revision 8b7d93a655ed0616c244defb29dd2abecf08a03d --reviewed
 ```
 
 ```bash
@@ -223,6 +226,19 @@ The frontmatter reader now closes on a complete delimiter line. A literal `---` 
 A scoped publication can now be recovered through the normal CLI by passing the pending journal's exact output paths in order. A native interruption control stopped after the first replacement and recovered both original files. Keep the retained transaction directory for reviewing the operation. [Recovery commands](development.md) · [Recovery controls](../artifacts/research/2026-12-02/catalog-review-boundaries/review.json)
 
 The four measured Crawl4AI Linux dependency wheels require at least 124,792,613 download bytes. Qualifying the full runtime needs storage for the installed graph, the temporary build and capture files, and browser process diagnostics. [Wheel metadata receipts](../artifacts/research/2026-12-02/catalog-generation-boundaries/controls.json)
+
+### Category discovery and token use
+
+The 15 category pages now contain 251,842 tokens under the pinned WordPiece tokenizer, down from 498,321. A CommonMark parse verified all 673 headings and 673 links for each of the guide, agent-ready instruction, source mirror, and pinned source routes. Across 696 generated Markdown files, the other 681 matched byte for byte. The 673 detailed guides retain 2,192 improvement notes and 2,692 scenario assignments. [Measurement and replay controls](../artifacts/research/2026-12-02/compact-category-discovery/controls.json) · [Agent Skills progressive disclosure](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx#L204)
+
+1. Reproduce the category comparison from the published baseline and the candidate commit. Use the qualified CocoIndex runtime and its `tokenizer.json`. The command verifies the exact tokenizer bytes and compares category headings and guide destinations before it counts tokens. [Linux provider setup](../toolchains/cocoindex-code/linux.md) · [Reproducer](../artifacts/research/2026-12-02/compact-category-discovery/reproduce.py)
+2. Review one complete discovery-to-install path before further compression. Read the selected category entry, click through the detailed guide and the agent-ready entrypoint, and verify the source and resources in the detached package. Confirm that the Markdown link report accounts for every generated local route. [Install guide](installation.md) · [Link report](local-markdown-link-failures.md)
+3. Evaluate descriptions separately using prospective prompts and held-out examples. Record activated skill identity, objective task outcomes, and measured model token use for each tested client. The corpus measurement above uses a fixed WordPiece tokenizer. [Description evaluation](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/skill-creation/optimizing-descriptions.mdx) · [Evaluation protocol](agent-trial-protocol.md)
+
+```bash
+/path/to/qualified/python artifacts/research/2026-12-02/compact-category-discovery/reproduce.py \
+  --before 8b7d93a655ed0616c244defb29dd2abecf08a03d --after HEAD --tokenizer /path/to/tokenizer.json
+```
 
 ### Native attempt evidence and cleanup
 

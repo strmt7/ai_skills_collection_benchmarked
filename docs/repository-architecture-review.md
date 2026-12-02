@@ -73,10 +73,16 @@ All 673 generated checkout wrappers use one renderer. An in-memory reduction
 preserved their frontmatter, links and verification blocks and saved 62,403
 WordPiece tokens when reading the whole wrapper set. Detached exports now reuse
 the wrapper text committed with the selected source revision and adapt its links
-to the ZIP layout. A retained historical ZIP reproduced byte for byte. Category
-pages ranged up to 139,411 tokens under the same tokenizer.
-Use targeted catalog lookup to select the individual skill page when possible.
+to the ZIP layout. A retained historical ZIP reproduced byte for byte.
 [Detached package implementation](../tools/package_skills.py)
+
+The category pages provide discovery metadata, observed contents and direct
+links to the guide, entrypoint and pinned source. Keep workflow steps,
+verification and scenario assignments in the detailed guide. The corpus read
+fell from 498,321 to 251,842 WordPiece tokens across 15 pages. The replay matched
+every guide byte for byte and verified the original heading and destination
+for each of the 673 skills.
+[Category measurements](../artifacts/research/2026-12-02/compact-category-discovery/controls.json) · [Agent Skills progressive disclosure](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx#L204)
 
 ## Implementation order
 

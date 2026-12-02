@@ -1013,7 +1013,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Compact the generated category discovery pages using a pinned tokenizer, preserve every heading and detail route, and verify the unchanged detailed skill pages and benchmark definitions. Continue the source-bound file review using the matching review ranges.",
+      "next_action": "Extend the exact source review to the catalog transaction, lock validation and detached delivery callers. Reproduce failure and retry boundaries before changing them. Then measure owned workflow, discovery and installation contexts against their task requirements.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1077,6 +1077,11 @@
           "path": "artifacts/research/2026-12-02/catalog-review-boundaries/review.json",
           "sha256": "16a100499849714b683a480287b95c7b6ca4ccb71176a36a295f9966c5da905b",
           "scope": "Reproducible source line coverage, exact frontmatter boundary and native scoped publication recovery."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/compact-category-discovery/review.json",
+          "sha256": "ed9f6fac2f83d1d344671659e1a61d9b06f106dd2c655391fffd74771afc511e",
+          "scope": "Measured category compaction, CommonMark route checks and byte-identical replay of all 673 detailed guides."
         }
       ]
     },
@@ -1145,7 +1150,7 @@
     "Advance a task only from inspected evidence; record the path, source identity, scope and unresolved failures.",
     "Do not create a separate goal, agent, thread, scheduled job or persistent service to execute this plan.",
     "Refresh the plan after material gates; keep dated state snapshots and historical failures immutable.",
-    "Require the selected study’s actual model/harness, execution/collection and native scorer evidence. Freeze candidate and analysis before holdout access.",
+    "Require the selected study\u2019s actual model/harness, execution/collection and native scorer evidence. Freeze candidate and analysis before holdout access.",
     "Use the detailed numbered steps in docs/improvement-plan.md; maintain P0-P11 and R1-R12 rather than creating a competing plan.",
     "Record benchmark task exposure and preserve the original development frame; no solution-derived guidance, hidden exclusions or backdated registration.",
     "Treat Codecov processing, native component controls and static/source checks as distinct from agent effectiveness.",

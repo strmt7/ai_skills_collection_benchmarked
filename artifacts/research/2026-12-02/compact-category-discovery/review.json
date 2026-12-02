@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "8b7d93a655ed0616c244defb29dd2abecf08a03d",
+  "scope": "Progressive category discovery and reproduction of every linked skill guide.",
+  "source_sha256": {
+    "tools/build_catalog.py": "98ff06e1c1a91092a1968ffba39d73a90fedc0e4a7637ceddb26ad9b879f9699",
+    "tests/test_catalog_data.py": "8796b6b4095a814e6e2a98c4c3e1ea1c108c5c3462e07e8f877a008f4e20bea0",
+    "artifacts/research/2026-12-02/compact-category-discovery/reproduce.py": "6811c49d7aeeb9177409960d10cb6dcdb0d9ad81062e605252a0d95455d681b3",
+    "docs/development-status.md": "9c5e3ce11d78b5b0643dd2159e16ebfb449cf87be5cc2460feb7a4c0aa972993",
+    "docs/repository-architecture-review.md": "8f0ae5683ecccf60041e43a1ea055dac1f45ab5ec9faeda8caaa4d38d66e0338",
+    "docs/catalog/by-category/agent-infrastructure-skill-creation.md": "8a3af9654b6cff728eacda2e0ace850faad8b5ebb898d0c3ccb71748a5b58285",
+    "docs/catalog/by-category/cloud-azure-microsoft-sdks.md": "76c8ac0b012f19dc42bd2332da88749e1ee40f6ab9843e113bce24e44310a6ac",
+    "docs/catalog/by-category/coding-refactoring-repository-automation.md": "3c6a94f5063b999dde73026eb044c62fb25741933a205ad0fe5e59ef6a810902",
+    "docs/catalog/by-category/communication-productivity-support.md": "f1bfb815d6ed6bb05b7fce25b67e8afbc164bdc50a6c0046d462181f4c78ed30",
+    "docs/catalog/by-category/creative-media-design.md": "0c603b67b70e94511d73728fd21fe43072b264da33727d3d09b286385b8c4467",
+    "docs/catalog/by-category/devops-cloud-operations.md": "0dc70fc64e5ae9dd2cd505e57f7e8eee78ffa5f462e71c451074cbdee9102595",
+    "docs/catalog/by-category/documents-spreadsheets-presentations.md": "111a7ded0badb583aa4240b5d022c405a743be49f1c34e9facdcebea067c1287",
+    "docs/catalog/by-category/finance-commerce-forecasting.md": "fba58c7413baa42e4655c2b7200bbe2424977eb55e604f6be07d300d5abd1997",
+    "docs/catalog/by-category/frontend-ui-browser-automation.md": "d5cddb857ab21e7b9ec1692336f1678c20fb6829cd4916561c91be376cfe9ac4",
+    "docs/catalog/by-category/game-mobile-visual-qa.md": "bc45b72cf20928614c9838382af455ee89e9a86342028b919efabcace161360e",
+    "docs/catalog/by-category/omero-django-docker-lab-infrastructure.md": "f1d324a92e1cfe4d4b7aed81cadb69375dfd82bb77785ba7c38df9c0f0d8b307",
+    "docs/catalog/by-category/science-research-data-analysis.md": "6eece8d3ae4529836745e663c9e9992f18cf48147866379c91b02cada17c47f4",
+    "docs/catalog/by-category/search-retrieval-web-automation.md": "51c79ce00a59b10e229308c3b112be16907dda3bbe7e0d75683d74004a5e2244",
+    "docs/catalog/by-category/security-compliance-risk.md": "a8e303b4e132cc5a246dd2fb1385321524e52644645a49c99c8c10ee0603ff7c",
+    "docs/catalog/by-category/testing-qa-benchmarking.md": "5f8b97ffc4310d0ac08a446b9b163f9878ae9157d46c13a62601ed79220d5c81"
+  },
+  "artifacts": {
+    "controls.json": "6339e4b90adc9fa6cc4624feab69c6e7fc624701f089b0b4ff6844c76eb987dc"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1900,
+      "last_line": 2150,
+      "sha256": "98ff06e1c1a91092a1968ffba39d73a90fedc0e4a7637ceddb26ad9b879f9699"
+    },
+    {
+      "path": "tests/test_catalog_data.py",
+      "first_line": 1,
+      "last_line": 198,
+      "sha256": "8796b6b4095a814e6e2a98c4c3e1ea1c108c5c3462e07e8f877a008f4e20bea0"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/compact-category-discovery/reproduce.py",
+      "first_line": 1,
+      "last_line": 97,
+      "sha256": "6811c49d7aeeb9177409960d10cb6dcdb0d9ad81062e605252a0d95455d681b3"
+    }
+  ],
+  "primary_research": [
+    {
+      "repository": "agentskills/agentskills",
+      "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+      "committed_on": "2026-11-04",
+      "path": "docs/specification.mdx",
+      "blob": "d9a2db099d905da8b879a5c6f996728073985279",
+      "lines": [
+        [
+          204,
+          244
+        ]
+      ],
+      "observation": "Discovery loads metadata first, activation then reads instructions, and references are loaded on demand."
+    }
+  ],
+  "observations": [
+    "The category page keeps the heading, description, ref, resource flags and route for each catalog entry.",
+    "All detailed guide bytes reproduced. Per-skill guidance, verification and assigned scenarios stay together in those guides.",
+    "The fixed WordPiece corpus count fell by 246,479 tokens. Model activation and outcome measurements require a separate paired study."
+  ]
+}

@@ -1,3 +1,4 @@
+import posixpath
 import re
 from pathlib import Path
 
@@ -9,6 +10,25 @@ def test_catalog_scale_and_unique_ids():
     catalog = load("data/skills_catalog.json")
     assert len(catalog) >= 200
     assert_unique(catalog, "id")
+
+
+def test_category_pages_keep_each_skill_route():
+    directory = ROOT / "docs/catalog/by-category"
+    pages = {path.stem: path.read_text(encoding="utf-8") for path in directory.glob("*.md")}
+    doc_root = directory.relative_to(ROOT).as_posix()
+    for entry in load("data/skills_catalog.json"):
+        category = build_catalog.slug(entry["category"])
+        tier = build_catalog.slug(entry["subcategory"])
+        page = pages[category]
+        guide = f"../skills/by-category/{category}/{tier}/{entry['install_name']}.md"
+        ready = posixpath.relpath(entry["agent_ready_path"], doc_root)
+        mirror = posixpath.relpath(entry["mirrored_path"] + "/SKILL.md", doc_root)
+        assert f"## {entry['name']} - {entry['source_repo']} `{entry['source_path']}`\n" in page
+        assert f"[Skill guide]({guide}) · {entry['description']}" in page
+        assert f"[Agent-ready instructions]({ready})" in page
+        assert f"[Source mirror]({mirror})" in page
+        assert f"[Pinned source]({entry['immutable_source_url']})" in page
+        assert all((directory / path).is_file() for path in (guide, ready, mirror))
 
 
 def test_entry_provenance():
