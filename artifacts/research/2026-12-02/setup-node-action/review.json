@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "ca6807ee51fe018ba00374275fde158bf77fa164",
+  "scope": "Exact official setup-node v7.2.0 release and bundle, isolated Linux runtime control, and pin-only updates across nine workflows.",
+  "source_sha256": {
+    ".github/workflows/azure-eventhub-ts-checkpoint.yml": "c35cd4eb3431c34a592edc7751aa3ac45426952a7e07d029c62e9e7c86f3f43d",
+    ".github/workflows/azure-pipelines-node-control.yml": "fd48fc5c0670699b09a924dfe535238a97f44cd51a6318b45dba8a8aec6102ac",
+    ".github/workflows/docs-js-inventory.yml": "a0864512951202dc389262a1b8babfb4f32a656e0b2c3b44debdce5b96a14243",
+    ".github/workflows/image-cli-controls.yml": "e6217224cb30562f450e1879da36aa01e89757b114edc47845b35fd7fe779d83",
+    ".github/workflows/npm-cache-install.yml": "4562b66e7d4cd036816ba46f4077b9ddf8e9311253e6cdd3f9593d035fcaae13",
+    ".github/workflows/offline-validation.yml": "0316c481fbfdfd7f6e833cc71c7056f967530d9130ddbefe956cb864f64fa51c",
+    ".github/workflows/playwright-executor.yml": "e3f011b232175c6ba08e193d8b422ddf828cb224e940649455fec6ee49f081be",
+    ".github/workflows/slides-navigation.yml": "f3ef5ad162faf4f9df617207eee22a1752db1862a20e1dc1f19ad60681336a2a",
+    ".github/workflows/yarn-cache-install.yml": "c1892765c682820fbedcd78141e2cfd1a935bff644457d77e52fda8d36a86c82",
+    "docs/development-status.md": "b026bfa7067e4a4d3fb099989f91f607c1f36f72ff0726b78127b5b6f4d733c8"
+  },
+  "artifacts": {
+    "release-source.json": "48f7ae97575e60a7f345d0c1a25a85ed83ba1d17ea6599c61234f4b52579b8b0",
+    "native-control.json": "7d54334d9d04381ffffd3b57e2608f78c0f1bfc7c396c6f99fbfb258127d7920",
+    "workflow-inventory.json": "ed7ae20b735dfcc2e8d627f45e14bfc064cb45dfc62499727f70972e6f4b7b21"
+  },
+  "limitations": [
+    "The local Linux control selected the configured Node release from an isolated tool cache.",
+    "Hosted tests provide platform, official download, and dependency cache evidence for the changed workflow pins.",
+    "The held CodeQL pins and scanner decisions remain separately owned."
+  ]
+}

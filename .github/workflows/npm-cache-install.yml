@@ -42,7 +42,7 @@ jobs:
           activate-environment: 'true'
           venv-path: ${{ runner.temp }}/npm-cache-control-venv
           enable-cache: 'false'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26.13.0'
           package-manager-cache: false
@@ -75,7 +75,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: catalog
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26.13.0'
           package-manager-cache: false
@@ -85,7 +85,7 @@ jobs:
       - name: Create a disposable fixture outside the checkout
         run: python -B catalog/artifacts/repaired-skill-readiness/npm-cache-install-v1/github_fixture.py prepare --workspace . --run-id "${{ github.run_id }}" --attempt "${{ github.run_attempt }}"
       - name: Prepare the maintained action's cache
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26.13.0'
           cache: npm
@@ -174,7 +174,7 @@ jobs:
           name: npm-cache-fixture
       - name: Restore the maintained example's npm cache
         id: setup
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26.13.0'
           cache: npm

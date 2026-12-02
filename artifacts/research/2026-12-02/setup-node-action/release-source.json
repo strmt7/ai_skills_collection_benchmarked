@@ -1,0 +1,103 @@
+{
+  "repository": "actions/setup-node",
+  "tag": "v7.2.0",
+  "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+  "prior_revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+  "published_at": "2026-12-02T02:48:31Z",
+  "draft": false,
+  "prerelease": false,
+  "changes": [
+    {
+      "revision": "101b3474143230c3562bd21f0b3c3f8254784571",
+      "subject": "fix: avoid GitHub API rate limits for the Node manifest (#1627)"
+    },
+    {
+      "revision": "436c65619b12c9e37ff20a4700145cc387898a7d",
+      "subject": "Bump handlebars from 4.7.9 to 4.7.10 (#1648)"
+    },
+    {
+      "revision": "66f83c8206e0997178c8fd7bf1da9efccf5dd388",
+      "subject": "fix: exclude prereleases when resolving latest/current/node aliases (#1668)"
+    },
+    {
+      "revision": "387287a7d32bdc8b6ab6db35e67b89becb1ef1b0",
+      "subject": "feat: add allow-alpha input for Node.js alpha releases (#1674)"
+    },
+    {
+      "revision": "62c15e112d641025ceee90b90f9585f8ed44f3fa",
+      "subject": "fix: send GitHub token instead of mirror-token to GitHub endpoints (#1669)"
+    },
+    {
+      "revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+      "subject": "chore(deps): bump undici from 6.29.0 to 6.29.1 and Package version update (#1658)"
+    }
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/versions.yml",
+      "added": 30,
+      "removed": 1
+    },
+    {
+      "path": ".licenses/npm/undici.dep.yml",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "README.md",
+      "added": 13,
+      "removed": 3
+    },
+    {
+      "path": "__tests__/official-installer.test.ts",
+      "added": 607,
+      "removed": 39
+    },
+    {
+      "path": "action.yml",
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "path": "dist/cache-save/index.js",
+      "added": 134,
+      "removed": 30
+    },
+    {
+      "path": "dist/setup/index.js",
+      "added": 237,
+      "removed": 66
+    },
+    {
+      "path": "docs/advanced-usage.md",
+      "added": 22,
+      "removed": 0
+    },
+    {
+      "path": "package-lock.json",
+      "added": 9,
+      "removed": 9
+    },
+    {
+      "path": "package.json",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "src/distributions/base-models.ts",
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "path": "src/distributions/official_builds/official_builds.ts",
+      "added": 140,
+      "removed": 56
+    },
+    {
+      "path": "src/main.ts",
+      "added": 3,
+      "removed": 0
+    }
+  ],
+  "provenance": "GitHub release, exact tag ref and revision comparison"
+}

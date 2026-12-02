@@ -1,0 +1,15 @@
+{
+  "official_tag": "v7.2.0",
+  "official_commit": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+  "official_action_sha256": "20ccd79458f29cad2bc186c3cc5247b2b3523230375c0e2453dce033979804a8",
+  "official_dist_sha256": "5fa97f2955c7383c1f32b695970a57c30d9720dd6ccbfaaa7f1944eb94356eee",
+  "runtime": "v24.22.3",
+  "runtime_sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+  "requested_node": "26.13.1",
+  "observed_node": "v26.13.1",
+  "selected_node_sha256": "d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9",
+  "tool_cache_selected": true,
+  "exit_code": 0,
+  "runner_outputs_verified": true,
+  "scope": "Isolated Linux cache hit with the released JavaScript and exact configured Node version"
+}

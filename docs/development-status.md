@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `92bd411f1787b304c43886c35b4a817f70ca69e3` as its published code baseline. The current update adds a POSIX projection for native source topology. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/92bd411f1787b304c43886c35b4a817f70ca69e3) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `ca6807ee51fe018ba00374275fde158bf77fa164` as its published code baseline. The current update qualifies the new setup-node action release. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/ca6807ee51fe018ba00374275fde158bf77fa164) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -29,6 +29,7 @@ This handoff uses `92bd411f1787b304c43886c35b4a817f70ca69e3` as its published co
 | `c32d459b` | Bind 12 source trees and 36 frozen slots to the recorded preflight and publish the implementation handoff. | The full serial suite passed with 3,585 tests and 202 skips. Metabase and GitLab exceeded the raw tracked-file ceiling comparison. |
 | `fdc191a9` | Verify ordered publisher aggregates and restore the exact pinned Bats source on Linux. | Four native scoring controls matched the original aggregate. The full serial suite passed with 3,597 tests and 202 skips. |
 | `92bd411f` | Audit source notice coverage and standardize serial development. | A relocated three-skill ZIP preserved all three selected notice files. All five hosted validation lanes and coverage passed. |
+| `ca6807ee` | Preserve native source topology across v1 byte handoffs. | The pinned Bats tree retained all 376 Git blobs, and a native smoke test passed. The full serial suite passed with 3,607 tests and 202 skips. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -39,6 +40,7 @@ The latest wrapper rollout saved 62,403 tokens across the set under the pinned W
 - The `c32d459b` cohort checkpoint completed 10 workflows and 57 jobs. Seven workflows, all five Offline lanes, and coverage passed. The downloaded coverage receipt and its five reports matched 180 exact committed source files. [Hosted cohort evidence](../artifacts/research/2026-12-01/release-distribution-scope/hosted-cohort.json) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46758299108/job/143049207211)
 - Development now pins coverage 7.18.0 and Hypothesis 6.170.27 in both shared graphs. A fresh Linux environment installed all 29 active development packages using verified hashes. A Windows-target resolver checked the combined 67-package audit, report, and coverage-parser graph. The Windows runner separately passed both seeded lock checks. [Dependency evidence](../artifacts/research/2026-12-01/dependency-lock-alignment/review.json)
 - The established held failures cover the two CodeQL action pin discrepancies, the CodeQL open-alert budget, and Gitleaks patch-history findings. Preserve the exact outcomes and their source revisions in later acceptance reports. [Held work](improvement-plan.md#p8--held-security-and-scanner-work) · [Hosted checks](https://github.com/strmt7/ai_skills_collection_benchmarked/actions)
+- All five hosted lanes and coverage passed for `ca6807ee`. Its stable-action audit identified the new setup-node release at 13 pins across nine workflows. The verified v7.2.0 bundle selected the configured Node 26.13.1 on a local cache hit. The updated pins retain the existing workflow inputs. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46828046771) · [Setup-node release evidence](../artifacts/research/2026-12-02/setup-node-action/review.json)
 
 ## Work-order status
 

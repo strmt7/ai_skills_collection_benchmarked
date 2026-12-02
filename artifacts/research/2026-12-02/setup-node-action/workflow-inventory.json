@@ -1,0 +1,38 @@
+{
+  "current_tag": "v7.2.0",
+  "current_revision": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+  "prior_tag": "v7.1.0",
+  "prior_revision": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+  "unchanged_non_pin_bytes": true,
+  "updated_uses": {
+    ".github/workflows/azure-eventhub-ts-checkpoint.yml": 1,
+    ".github/workflows/azure-pipelines-node-control.yml": 1,
+    ".github/workflows/docs-js-inventory.yml": 1,
+    ".github/workflows/image-cli-controls.yml": 1,
+    ".github/workflows/npm-cache-install.yml": 4,
+    ".github/workflows/offline-validation.yml": 2,
+    ".github/workflows/playwright-executor.yml": 1,
+    ".github/workflows/slides-navigation.yml": 1,
+    ".github/workflows/yarn-cache-install.yml": 1
+  },
+  "predecessor_revision": "ca6807ee51fe018ba00374275fde158bf77fa164",
+  "predecessor_offline_run": 46828046771,
+  "predecessor_coverage_job": 143284908659,
+  "predecessor_action_audit_errors": [
+    ".github/workflows/azure-eventhub-ts-checkpoint.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/azure-pipelines-node-control.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/codeql.yml: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934",
+    ".github/workflows/codeql.yml: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 differs from latest stable v4.39.5@915412ff23e8b7659517e607487dbeae018f2934",
+    ".github/workflows/docs-js-inventory.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/image-cli-controls.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/npm-cache-install.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/npm-cache-install.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/npm-cache-install.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/npm-cache-install.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/offline-validation.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/offline-validation.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/playwright-executor.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/slides-navigation.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    ".github/workflows/yarn-cache-install.yml: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 differs from latest stable v7.2.0@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
+  ]
+}

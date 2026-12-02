@@ -785,13 +785,11 @@
         ".github/workflows/crawl4ai-provider.yml",
         ".github/workflows/dataframe-controls.yml",
         ".github/workflows/design-search.yml",
-        ".github/workflows/docs-js-inventory.yml",
         ".github/workflows/docs-python-inventory.yml",
         ".github/workflows/flowio-controls.yml",
         ".github/workflows/makefile-c.yml",
         ".github/workflows/mcp-python-sdk.yml",
         ".github/workflows/mypy.yml",
-        ".github/workflows/npm-cache-install.yml",
         ".github/workflows/pnpm-cache-install.yml",
         ".github/workflows/pytest-pdb-task.yml",
         ".github/workflows/ruff.yml",
@@ -801,7 +799,6 @@
         ".github/workflows/simpo-verifier-task.yml",
         ".github/workflows/soma-anndata-ingestion.yml",
         ".github/workflows/workflow-call-inputs.yml",
-        ".github/workflows/yarn-cache-install.yml",
         ".github/workflows/zarr-python-basics.yml"
       ]
     },
@@ -827,7 +824,6 @@
         "sha256": "4aaf62e3dc72d10b8f2a043b80cdc22fa3a130b048582e2146bc1f7cd6dc3f5b"
       },
       "sources": [
-        ".github/workflows/offline-validation.yml",
         "requirements-dev-lock.txt",
         "requirements-lock.txt"
       ]
@@ -909,10 +905,28 @@
         "sha256": "0bf69937f85c2f2b3b242aa6275b4ea417864838f8d5d7cebecfa3528798df03"
       },
       "sources": [
-        "docs/development-status.md",
         "docs/native-source-topology.md",
         "tests/test_transfer_benchmark_topology.py",
         "tools/transfer_benchmark_topology.py"
+      ]
+    },
+    {
+      "id": "setup-node-action-pins",
+      "review": {
+        "path": "artifacts/research/2026-12-02/setup-node-action/review.json",
+        "sha256": "08b2b2ab6be36b529825e04b79d667ab54e9d4a7f056934c697ca89a4603f562"
+      },
+      "sources": [
+        ".github/workflows/azure-eventhub-ts-checkpoint.yml",
+        ".github/workflows/azure-pipelines-node-control.yml",
+        ".github/workflows/docs-js-inventory.yml",
+        ".github/workflows/image-cli-controls.yml",
+        ".github/workflows/npm-cache-install.yml",
+        ".github/workflows/offline-validation.yml",
+        ".github/workflows/playwright-executor.yml",
+        ".github/workflows/slides-navigation.yml",
+        ".github/workflows/yarn-cache-install.yml",
+        "docs/development-status.md"
       ]
     }
   ],
@@ -1824,7 +1838,10 @@
         "sha256": "0fbc116ab157cbd354fac467b8addc509bc78ede7b1c8e62cea2b103c9397942"
       },
       "superseded_sources": [
-        ".github/workflows/offline-validation.yml"
+        ".github/workflows/docs-js-inventory.yml",
+        ".github/workflows/npm-cache-install.yml",
+        ".github/workflows/offline-validation.yml",
+        ".github/workflows/yarn-cache-install.yml"
       ]
     },
     {
@@ -1885,6 +1902,7 @@
         "sha256": "4aaf62e3dc72d10b8f2a043b80cdc22fa3a130b048582e2146bc1f7cd6dc3f5b"
       },
       "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
         "docs/development.md",
         "tests/test_dependency_lock.py"
       ]
@@ -1920,6 +1938,15 @@
       "review": {
         "path": "artifacts/research/2026-12-01/release-distribution-scope/review.json",
         "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/native-source-topology/review.json",
+        "sha256": "0bf69937f85c2f2b3b242aa6275b4ea417864838f8d5d7cebecfa3528798df03"
       },
       "superseded_sources": [
         "docs/development-status.md"

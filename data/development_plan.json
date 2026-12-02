@@ -834,6 +834,11 @@
           "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
           "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
           "scope": "Stable audit-lock bytes with Windows-style Git checkout settings and bounded native Linux search with the full receipt retained."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/setup-node-action/review.json",
+          "sha256": "08b2b2ab6be36b529825e04b79d667ab54e9d4a7f056934c697ca89a4603f562",
+          "scope": "Thirteen exact setup-node action pins in nine workflows, released Node 24 bundle, and configured Node 26 cache hit."
         }
       ]
     },
