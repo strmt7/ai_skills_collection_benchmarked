@@ -15,7 +15,7 @@ from typing import Any
 
 from _catalog_publication import _writer_guard
 from _lib_b.io_utils import dumps_deterministic, read_json, write_json
-from build_catalog import sha256_file
+from build_catalog import sha256_file, skill_tree_hashes
 
 ROOT = Path(__file__).resolve().parents[1]
 PHASES = ("research", "revision", "evaluation")
@@ -306,22 +306,35 @@ def validate_resources(skill_id: str, state: dict[str, Any], root: Path) -> list
     return errors
 
 
-def inventory_category(ledger: dict[str, Any], root: Path, category: str) -> tuple[dict[str, Any], int]:
+def inventory_category(
+    ledger: dict[str, Any],
+    root: Path,
+    category: str,
+    *,
+    file_modes: dict[str, dict[str, str]] | None = None,
+) -> tuple[dict[str, Any], int]:
     """Add pending source-bound resource records without replacing previous reviews."""
     skill_ids = [skill_id for skill_id, state in ledger["skills"].items() if state["category"] == category]
     if not skill_ids:
         raise ValueError("Unknown or empty category")
-    return inventory_skills(ledger, root, skill_ids)
+    return inventory_skills(ledger, root, skill_ids, file_modes=file_modes)
 
 
-def inventory_skills(ledger: dict[str, Any], root: Path, skill_ids: list[str]) -> tuple[dict[str, Any], int]:
+def inventory_skills(
+    ledger: dict[str, Any],
+    root: Path,
+    skill_ids: list[str],
+    *,
+    file_modes: dict[str, dict[str, str]] | None = None,
+) -> tuple[dict[str, Any], int]:
     """Inventory explicitly selected skills, preserving all other records."""
     if not skill_ids or any(skill_id not in ledger["skills"] for skill_id in skill_ids):
         raise ValueError("Unknown or empty skill selection")
     updated = copy.deepcopy(ledger)
-    selected = [updated["skills"][skill_id] for skill_id in dict.fromkeys(skill_ids)]
+    modes = file_modes or {}
     added = 0
-    for state in selected:
+    for skill_id in dict.fromkeys(skill_ids):
+        state = updated["skills"][skill_id]
         research = state["research"]
         if "resources" in research:
             continue
@@ -330,7 +343,7 @@ def inventory_skills(ledger: dict[str, Any], root: Path, skill_ids: list[str]) -
         mirror = root / state["mirrored_path"]
         if not mirror.is_dir() or not mirror.resolve().is_relative_to(root.resolve()):
             raise ValueError("Resource mirror missing or external")
-        resources = {}
+        resource_paths = set()
         for file in sorted(mirror.rglob("*")):
             if not is_mirrored_resource(file, mirror):
                 continue
@@ -340,14 +353,20 @@ def inventory_skills(ledger: dict[str, Any], root: Path, skill_ids: list[str]) -
                 continue
             if not file.resolve().is_relative_to(mirror.resolve()):
                 raise ValueError("External resource cannot be inventoried")
-            resources[file.relative_to(mirror).as_posix()] = {
-                "sha256": sha256_file(file),
-                "status": "pending",
-            }
-        if not resources:
+            resource_paths.add(file.relative_to(mirror).as_posix())
+        if not resource_paths:
             raise ValueError("Resource mirror contains no files")
+        tree_sha256, file_hashes = skill_tree_hashes(mirror, file_modes=modes.get(skill_id))
+        if resource_paths != file_hashes.keys():
+            raise ValueError(f"{skill_id}: resource inventory differs from the catalog package boundary")
+        signature = state["source_signature"]
+        if (
+            tree_sha256 != signature["skill_dir_sha256"]
+            or file_hashes.get("SKILL.md") != signature["skill_file_sha256"]
+        ):
+            raise ValueError(f"{skill_id}: mirrored package differs from the catalog source signature")
         research["resource_hash_policy"] = "catalog-canonical-v1"
-        research["resources"] = resources
+        research["resources"] = {name: {"sha256": digest, "status": "pending"} for name, digest in file_hashes.items()}
         added += 1
     return updated, added
 
@@ -461,17 +480,19 @@ def run(args: argparse.Namespace, directory: Path) -> int:
         return 0 if eligible else 3
     reviews = read_reviews(directory)
     previous = apply_reviews(base, reviews)
-    updated = synchronize(read_json(args.catalog), previous)
+    catalog = read_json(args.catalog)
+    updated = synchronize(catalog, previous)
     errors = validate(updated, ROOT)
     added = 0
     inventory = args.inventory_category is not None or args.inventory_skill is not None
     if inventory and not errors:
         if updated != previous:
             raise ValueError("Ledger is stale; synchronize it before inventory")
+        file_modes = {entry["id"]: entry["file_modes"] for entry in catalog if "file_modes" in entry}
         if args.inventory_category is not None:
-            updated, added = inventory_category(updated, ROOT, args.inventory_category)
+            updated, added = inventory_category(updated, ROOT, args.inventory_category, file_modes=file_modes)
         else:
-            updated, added = inventory_skills(updated, ROOT, args.inventory_skill)
+            updated, added = inventory_skills(updated, ROOT, args.inventory_skill, file_modes=file_modes)
         errors = validate(updated, ROOT)
     read_only = is_read_only(args)
     if read_only and updated != previous:

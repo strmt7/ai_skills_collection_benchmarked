@@ -1086,8 +1086,23 @@ def sha256_tree(
     credential_policy: int = 1,
     replacements: dict[str, bytes] | None = None,
 ) -> str:
+    tree_sha256, _ = skill_tree_hashes(
+        path, file_modes=file_modes, credential_policy=credential_policy, replacements=replacements
+    )
+    return tree_sha256
+
+
+def skill_tree_hashes(
+    path: Path,
+    *,
+    file_modes: dict[str, str] | None = None,
+    credential_policy: int = 1,
+    replacements: dict[str, bytes] | None = None,
+) -> tuple[str, dict[str, str]]:
+    """Return the tree digest and the normalized resource hashes it covers."""
     validate_credential_policy(credential_policy)
     digest = hashlib.sha256()
+    file_hashes: dict[str, str] = {}
     files = skill_tree_files(path)
     if replacements and not set(replacements) <= {file.relative_to(path).as_posix() for file in files}:
         raise ValueError("dependency replacements contain absent source resources")
@@ -1100,6 +1115,7 @@ def sha256_tree(
         if replacements and rel in replacements:
             data = replacements[rel]
         file_digest = hashlib.sha256(data).hexdigest()
+        file_hashes[rel] = file_digest
         mode = (
             declared_modes[rel]
             if declared_modes is not None
@@ -1108,7 +1124,7 @@ def sha256_tree(
         digest.update(f"file\0{rel}\0{mode:o}\0{len(data)}\0".encode())
         digest.update(file_digest.encode())
         digest.update(b"\n")
-    return digest.hexdigest()
+    return digest.hexdigest(), file_hashes
 
 
 def ignore_non_root_skill_dirs(root: Path):

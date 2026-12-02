@@ -3,9 +3,11 @@ from __future__ import annotations
 import hashlib
 import json
 from datetime import UTC, datetime
+from pathlib import Path
 
 import manage_improvement_ledger as ledger
 import pytest
+from build_catalog import sha256_file, sha256_tree
 
 
 def entry(skill_id="one", commit="a" * 40):
@@ -18,6 +20,12 @@ def entry(skill_id="one", commit="a" * 40):
         "source_repo": "example/skills",
         "mirrored_path": f"included/skills/{skill_id}",
     }
+
+
+def pinned_entry(root: Path, skill_id: str = "one", commit: str = "a" * 40) -> dict[str, str]:
+    record = entry(skill_id, commit)
+    mirror = root / record["mirrored_path"]
+    return {**record, "skill_dir_sha256": sha256_tree(mirror), "skill_file_sha256": sha256_file(mirror / "SKILL.md")}
 
 
 def test_inventory_covers_each_skill_without_claiming_research():
@@ -232,7 +240,6 @@ def test_malformed_resource_status_is_reported(tmp_path, record):
 
 
 def test_category_inventory_preserves_existing_work_and_tracks_each_file(tmp_path):
-    data = ledger.synchronize([entry(), entry("two")], {})
     first = tmp_path / "included/skills/one"
     second = tmp_path / "included/skills/two"
     first.mkdir(parents=True)
@@ -244,6 +251,7 @@ def test_category_inventory_preserves_existing_work_and_tracks_each_file(tmp_pat
     cache.mkdir()
     (cache / "generated.pyc").write_bytes(b"runtime cache")
     (second / "SKILL.md").write_text("second\n", encoding="utf-8")
+    data = ledger.synchronize([pinned_entry(tmp_path), pinned_entry(tmp_path, "two")], {})
     data["skills"]["one"]["research"]["status"] = "in_progress"
     updated, added = ledger.inventory_category(data, tmp_path, "coding")
     assert added == 2
@@ -276,11 +284,14 @@ def test_inventory_cli_writes_only_after_validation(tmp_path, monkeypatch, capsy
     root = tmp_path / "repo"
     mirror = root / "included/skills/one"
     mirror.mkdir(parents=True)
-    (mirror / "SKILL.md").write_text("first\n", encoding="utf-8")
+    guide = mirror / "SKILL.md"
+    guide.write_bytes(b"first\n")
+    pinned = pinned_entry(root)
+    guide.write_bytes(b"first\r\n")
     catalog = root / "catalog.json"
-    catalog.write_text(json.dumps([entry()]), encoding="utf-8")
+    catalog.write_text(json.dumps([pinned]), encoding="utf-8")
     path = root / "ledger.json"
-    data = ledger.synchronize([entry()], {})
+    data = ledger.synchronize([pinned], {})
     path.write_text(json.dumps(data), encoding="utf-8")
     monkeypatch.setattr(ledger, "ROOT", root)
     arguments = ["--ledger", str(path), "--catalog", str(catalog)]
@@ -296,11 +307,11 @@ def test_inventory_cli_writes_only_after_validation(tmp_path, monkeypatch, capsy
 
 
 def test_selected_skill_inventory_is_scoped_and_idempotent(tmp_path):
-    data = ledger.synchronize([entry(), entry("two")], {})
     for skill_id in ("one", "two"):
         mirror = tmp_path / "included/skills" / skill_id
         mirror.mkdir(parents=True)
         (mirror / "SKILL.md").write_text(skill_id, encoding="utf-8")
+    data = ledger.synchronize([pinned_entry(tmp_path), pinned_entry(tmp_path, "two")], {})
     updated, added = ledger.inventory_skills(data, tmp_path, ["two", "two"])
     assert added == 1
     assert "resources" not in updated["skills"]["one"]["research"]
@@ -317,10 +328,11 @@ def test_selected_skill_inventory_cli_refuses_unknown_without_writing(tmp_path, 
     mirror = root / "included/skills/one"
     mirror.mkdir(parents=True)
     (mirror / "SKILL.md").write_text("first\n", encoding="utf-8")
+    pinned = pinned_entry(root)
     catalog = root / "catalog.json"
-    catalog.write_text(json.dumps([entry()]), encoding="utf-8")
+    catalog.write_text(json.dumps([pinned]), encoding="utf-8")
     path = root / "ledger.json"
-    path.write_text(json.dumps(ledger.synchronize([entry()], {})), encoding="utf-8")
+    path.write_text(json.dumps(ledger.synchronize([pinned], {})), encoding="utf-8")
     monkeypatch.setattr(ledger, "ROOT", root)
     arguments = ["--ledger", str(path), "--catalog", str(catalog)]
     before = path.read_bytes()
@@ -332,16 +344,51 @@ def test_selected_skill_inventory_cli_refuses_unknown_without_writing(tmp_path, 
     assert ledger.main([*arguments, "--check", "--json"]) == 0
 
 
+@pytest.mark.parametrize(
+    ("resource", "diagnostic"),
+    [
+        ("helper.py", "catalog source signature"),
+        ("SKILL.md", "catalog source signature"),
+        ("nested/SKILL.md", "catalog package boundary"),
+    ],
+)
+def test_inventory_cli_rejects_changed_mirror_without_writes(tmp_path, monkeypatch, capsys, resource, diagnostic):
+    entries = []
+    for skill_id in ("one", "two"):
+        mirror = tmp_path / "included/skills" / skill_id
+        mirror.mkdir(parents=True)
+        (mirror / "SKILL.md").write_text("Original guide\n", encoding="utf-8")
+        (mirror / "helper.py").write_text("value = 1\n", encoding="utf-8")
+        entries.append(pinned_entry(tmp_path, skill_id))
+    catalog = tmp_path / "catalog.json"
+    path = tmp_path / "ledger.json"
+    directory = ledger.review_directory(path)
+    directory.mkdir()
+    ledger.write_json(catalog, entries)
+    ledger.write_json(path, ledger.synchronize(entries, {}))
+    before = path.read_bytes()
+    changed = tmp_path / "included/skills/two" / resource
+    changed.parent.mkdir(parents=True, exist_ok=True)
+    changed.write_text("Changed file\n", encoding="utf-8")
+    monkeypatch.setattr(ledger, "ROOT", tmp_path)
+
+    assert ledger.main(["--ledger", str(path), "--catalog", str(catalog), "--inventory-category", "coding"]) == 1
+    assert diagnostic in capsys.readouterr().out
+    assert path.read_bytes() == before
+    assert not list(directory.iterdir())
+
+
 @pytest.fixture
 def review_workspace(tmp_path, monkeypatch):
-    data = ledger.synchronize([entry()], {})
-    mirror = tmp_path / data["skills"]["one"]["mirrored_path"]
+    mirror = tmp_path / entry()["mirrored_path"]
     mirror.mkdir(parents=True)
     (mirror / "SKILL.md").write_text("First source\n", encoding="utf-8")
+    pinned = pinned_entry(tmp_path)
+    data = ledger.synchronize([pinned], {})
     path = tmp_path / "ledger.json"
     catalog = tmp_path / "catalog.json"
     ledger.write_json(path, data)
-    ledger.write_json(catalog, [entry()])
+    ledger.write_json(catalog, [pinned])
     directory = ledger.review_directory(path)
     directory.mkdir()
     monkeypatch.setattr(ledger, "ROOT", tmp_path)
@@ -366,7 +413,7 @@ def test_list_open_uses_effective_reviews_without_writing(review_workspace, tmp_
     assert row["status"] == "in_progress"
     assert row["research_resources"] == {"inventoried": 1, "reviewed": 1}
 
-    ledger.write_json(catalog, [entry(commit="d" * 40)])
+    ledger.write_json(catalog, [pinned_entry(tmp_path, commit="d" * 40)])
     assert ledger.main([*args, "--list-open", "research"]) == 1
     assert "ledger coverage is stale" in json.loads(capsys.readouterr().out)["errors"][0]
     assert path.read_bytes() == ledger_bytes and review_path.read_bytes() == review_bytes
@@ -446,14 +493,14 @@ def test_source_synchronization_keeps_the_review_in_history(review_workspace, re
     review_path = directory / "one.json"
     ledger.write_json(review_path, ledger.review_record(data["skills"]["one"], {"revision": revision}))
     original_review = review_path.read_bytes()
-    ledger.write_json(catalog, [] if remove else [entry(commit="d" * 40)])
+    ledger.write_json(catalog, [] if remove else [pinned_entry(path.parent, commit="d" * 40)])
     assert ledger.main([*args, "--check"]) == 1
     assert "error" in capsys.readouterr().out
     assert ledger.main(args) == 0
     effective = ledger.read_ledger(path)
     if remove:
         assert effective["retired_skills"]["one"]["revision"] == revision
-        ledger.write_json(catalog, [entry()])
+        ledger.write_json(catalog, [pinned_entry(path.parent)])
         assert ledger.main(args) == 0
         assert ledger.read_ledger(path)["skills"]["one"]["revision"] == revision
     else:

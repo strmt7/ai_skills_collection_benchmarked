@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "12dd8c2a295d0ae78efb9e3d2bddb260d3accf28",
+  "scope": "Catalog source identity, complete normalized research resource inventory, and inventory CLI write behavior.",
+  "source_sha256": {
+    "tools/build_catalog.py": "a999f04673f39206e639feb1d5046c7c9f24eede785fefb03ec2d2d1807049fb",
+    "tools/manage_improvement_ledger.py": "30012d24215f682b57d892a30517e41ce4fa72554de07cc9a42807e5f413cccd",
+    "tests/test_improvement_ledger.py": "e0d9c6bc9f20c54a010de742194acc5ecdba69831b1bf13605b066949f77f652",
+    "artifacts/research/2026-12-02/ledger-inventory-source/reproduce.py": "e8afd7c527e9b1d85fedd7000892fa6e9de2e11bdc077507f22d705e0f16d2b0",
+    "docs/skill-improvement-method.md": "be56ccf96797351e22e133a140bc7313c45703bf65059034f25ea841b3b1e77a",
+    "docs/development-status.md": "bbcf993d45ce3297f5922b7d112f4d541ebb2ddee84c79d1c242c388338338ec"
+  },
+  "artifacts": {
+    "controls.json": "151828960a8c9164b6b7526c06f25b3190f33b18e0fc5563c713e49bfc2a43cd"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 964,
+      "last_line": 1127,
+      "sha256": "a999f04673f39206e639feb1d5046c7c9f24eede785fefb03ec2d2d1807049fb"
+    },
+    {
+      "path": "tools/manage_improvement_ledger.py",
+      "first_line": 1,
+      "last_line": 555,
+      "sha256": "30012d24215f682b57d892a30517e41ce4fa72554de07cc9a42807e5f413cccd"
+    },
+    {
+      "path": "tests/test_improvement_ledger.py",
+      "first_line": 1,
+      "last_line": 535,
+      "sha256": "e0d9c6bc9f20c54a010de742194acc5ecdba69831b1bf13605b066949f77f652"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/ledger-inventory-source/reproduce.py",
+      "first_line": 1,
+      "last_line": 133,
+      "sha256": "e8afd7c527e9b1d85fedd7000892fa6e9de2e11bdc077507f22d705e0f16d2b0"
+    }
+  ],
+  "observations": [
+    "The prior CLI wrote pending resource records under the original source signature for all seven inconsistent mirror or identity fixtures.",
+    "The corrected CLI derives per-file digests from the same bytes used for the normalized tree digest and checks the boundary, tree, entrypoint and declared modes before recording the review.",
+    "All seven inconsistent fixtures were rejected before writing a review. Both valid controls passed, including normalized CRLF.",
+    "All 673 catalog tree and entrypoint identities matched. An in-memory inventory run covered 472 eligible skills and 16,189 files.",
+    "The focused suite verified exact catalog fixtures and that a rejected category inventory leaves both the aggregate ledger and per-skill records untouched."
+  ]
+}

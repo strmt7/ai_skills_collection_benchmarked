@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `134c3985797bd191e9ee772c40719bd2a4ddc0c7` as its published code baseline. The current update audits maintained code examples and reduces the wheel builder's argument-handling overhead. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/134c3985797bd191e9ee772c40719bd2a4ddc0c7) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `12dd8c2a295d0ae78efb9e3d2bddb260d3accf28` as its published code baseline. The current update verifies pinned source identity before writing research resource inventories. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/12dd8c2a295d0ae78efb9e3d2bddb260d3accf28) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -53,7 +53,8 @@ This handoff uses `134c3985797bd191e9ee772c40719bd2a4ddc0c7` as its published co
 | `8d7e20bd` | Add managed Linux crawler setup and recovery. | The serial suite passed 3,674 tests with 202 skips. All five hosted Offline lanes and the collector passed, and the raw coverage reports matched 184 source files. |
 | `e4bdfeaa` | Reproduce the pinned Linux crawler wheel in a new local build stage. | The serial suite passed 3,675 tests with 202 skips. Five hosted coverage reports matched 185 source files. Two offline builds reproduced the wheel. |
 | `9198c38f` | Lock release build inputs and normalize the source archive. | The serial suite passed 3,678 tests with 202 skips. Two offline builds reproduced both archives. Five hosted coverage reports matched 186 source files. |
-| `134c3985` | Preserve native CocoIndex startup errors and verify uv 0.13.12 on Linux. | The serial suite passed 3,679 tests with 202 skips. A fresh offline profile matched all 74 distributions, and a forced startup exit preserved both errors. |
+| `134c3985` | Preserve native CocoIndex startup errors and verify uv 0.13.12 on Linux. | The serial suite passed 3,679 tests with 202 skips. A fresh offline profile matched all 74 distributions, and a forced startup exit preserved both errors. All five hosted coverage reports matched 186 source files. |
+| `12dd8c2a` | Audit maintained examples and defer imports in the wheel builder CLI. | The serial suite passed 3,679 tests with 202 skips. The audit reproduced all counts and diagnostics. The normal builder command reproduced the admitted wheel offline. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -188,6 +189,27 @@ The source mode inventory describes the files at each pinned project tree. A mod
 python tools/manage_improvement_ledger.py --list-open research --limit 3
 python tools/validate_improved_skills.py --package-inventory anthropics-skills-skills-mcp-builder-skill-md --json
 ```
+
+#### Bind research inventories to the catalog source
+
+The inventory command writes the normalized resource hashes that make up the
+catalog tree digest. It compares both the tree and `SKILL.md` digests before
+updating the ledger and checks the declared Git modes where the catalog has them.
+The native fixture reproduced seven stale-source writes on the prior CLI. The
+current CLI rejected all seven and accepted both valid controls, including
+normalized CRLF. All 673 mirror identities matched. An in-memory inventory run
+covered 472 eligible skills and 16,189 files. [Ledger controls](../artifacts/research/2026-12-02/ledger-inventory-source/controls.json) · [Git file-mode behavior](https://git-scm.com/docs/git-config.html#Documentation/git-config.txt-corefileMode)
+
+1. Run the ledger's bounded research queue and choose an exact skill ID. Review
+   the catalog entry and confirm its upstream commit and package hashes. Use
+   `--inventory-skill` to save a pending inventory for that source. [Review method](skill-improvement-method.md)
+2. Resolve a source mismatch by restoring the pinned mirror or synchronizing
+   an intentional catalog update. Rerun the same inventory and then use
+   `--check` to verify its normalized records and evidence. [Catalog rebuild instructions](development.md#catalog-rebuild-requires-upstream-checkouts)
+3. Use a fresh scratch directory to replay checks for edited resources, extra or
+   missing files, inconsistent guide hashes, and executable-mode drift. Keep
+   exact source and mirror identities with any review written to the ledger.
+   [CLI reproducer](../artifacts/research/2026-12-02/ledger-inventory-source/reproduce.py)
 
 #### Event Hubs TypeScript follow-through
 

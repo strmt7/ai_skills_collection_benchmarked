@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "source_baseline": "12dd8c2a295d0ae78efb9e3d2bddb260d3accf28",
+  "native_runtime": {
+    "system": "Linux",
+    "python": "3.12.14"
+  },
+  "baseline_cli": [
+    {
+      "condition": "unchanged",
+      "exit": 0,
+      "errors": [],
+      "base_ledger_unchanged": true,
+      "review_written": true,
+      "resources": [
+        "SKILL.md",
+        "helper.py"
+      ]
+    },
+    {
+      "condition": "normalized-line-endings",
+      "exit": 0,
+      "errors": [],
+      "base_ledger_unchanged": true,
+      "review_written": true,
+      "resources": [
+        "SKILL.md",
+        "helper.py"
+      ]
+    },
+    {
+      "condition": "edited-helper",
+      "exit": 0,
+      "errors": [],
+      "base_ledger_unchanged": true,
+      "review_written": true,
+      "resources": [
+        "SKILL.md",
+        "helper.py"
+      ]
+    },
+    {
+      "condition": "edited-entrypoint",
+      "exit": 0,
+      "errors": [],
+      "base_ledger_unchanged": true,
+      "review_written": true,
+      "resources": [
+        "SKILL.md",
+        "helper.py"
+      ]
+    },
+    {
+      "condition": "missing-helper",
+      "exit": 0,
+      "errors": [],
+      "base_ledger_unchanged": true,
+      "review_written": true,
+      "resources": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "condition": "added-resource",
+      "exit": 0,
+      "errors": [],
+      "base_ledger_unchanged": true,
+      "review_written": true,
+      "resources": [
+        "SKILL.md",
+        "helper.py",
+        "new-guide.md"
+      ]
+    },
+    {
+      "condition": "added-nested-skill",
+      "exit": 0,
+      "errors": [],
+      "base_ledger_unchanged": true,
+      "review_written": true,
+      "resources": [
+        "SKILL.md",
+        "helper.py",
+        "nested/SKILL.md"
+      ]
+    },
+    {
+      "condition": "wrong-entrypoint-signature",
+      "exit": 0,
+      "errors": [],
+      "base_ledger_unchanged": true,
+      "review_written": true,
+      "resources": [
+        "SKILL.md",
+        "helper.py"
+      ]
+    },
+    {
+      "condition": "changed-executable-mode",
+      "exit": 0,
+      "errors": [],
+      "base_ledger_unchanged": true,
+      "review_written": true,
+      "resources": [
+        "SKILL.md",
+        "helper.py"
+      ]
+    }
+  ],
+  "candidate_cli": [
+    {
+      "condition": "unchanged",
+      "exit": 0,
+      "errors": [],
+      "base_ledger_unchanged": true,
+      "review_written": true,
+      "resources": [
+        "SKILL.md",
+        "helper.py"
+      ]
+    },
+    {
+      "condition": "normalized-line-endings",
+      "exit": 0,
+      "errors": [],
+      "base_ledger_unchanged": true,
+      "review_written": true,
+      "resources": [
+        "SKILL.md",
+        "helper.py"
+      ]
+    },
+    {
+      "condition": "edited-helper",
+      "exit": 1,
+      "errors": [
+        "fixture: mirrored package differs from the catalog source signature"
+      ],
+      "base_ledger_unchanged": true,
+      "review_written": false,
+      "resources": []
+    },
+    {
+      "condition": "edited-entrypoint",
+      "exit": 1,
+      "errors": [
+        "fixture: mirrored package differs from the catalog source signature"
+      ],
+      "base_ledger_unchanged": true,
+      "review_written": false,
+      "resources": []
+    },
+    {
+      "condition": "missing-helper",
+      "exit": 1,
+      "errors": [
+        "fixture: mirrored package differs from the catalog source signature"
+      ],
+      "base_ledger_unchanged": true,
+      "review_written": false,
+      "resources": []
+    },
+    {
+      "condition": "added-resource",
+      "exit": 1,
+      "errors": [
+        "fixture: mirrored package differs from the catalog source signature"
+      ],
+      "base_ledger_unchanged": true,
+      "review_written": false,
+      "resources": []
+    },
+    {
+      "condition": "added-nested-skill",
+      "exit": 1,
+      "errors": [
+        "fixture: resource inventory differs from the catalog package boundary"
+      ],
+      "base_ledger_unchanged": true,
+      "review_written": false,
+      "resources": []
+    },
+    {
+      "condition": "wrong-entrypoint-signature",
+      "exit": 1,
+      "errors": [
+        "fixture: mirrored package differs from the catalog source signature"
+      ],
+      "base_ledger_unchanged": true,
+      "review_written": false,
+      "resources": []
+    },
+    {
+      "condition": "changed-executable-mode",
+      "exit": 1,
+      "errors": [
+        "filesystem executable mode differs from manifest: helper.py"
+      ],
+      "base_ledger_unchanged": true,
+      "review_written": false,
+      "resources": []
+    }
+  ],
+  "verified_catalog": {
+    "mirrors": 673,
+    "identities_sha256": "6ab37355df20c935cc97f23f9417aafda1c4de1b69a2543e78a593ee5914f260",
+    "pending_inventories": 472,
+    "inventoried_files": 16189
+  },
+  "native_catalog_data_sha256": {
+    "data/skills_catalog.json": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+    "data/improvement_ledger.json": "151a4a8d2833b70abd789400e50e16b2602ffcf3bc51c191c5eabce71125039e"
+  },
+  "focused_tests_passed": 51,
+  "primary_documentation": [
+    {
+      "url": "https://git-scm.com/docs/git-config.html#Documentation/git-config.txt-corefileMode",
+      "http_status": 200,
+      "native_sha256": "d4a96a6715fe48495262b2c927658f8796c9a7aa5be8a2bd909dd80cb3c5c14a",
+      "reviewed_extracted_lines": [
+        1738,
+        1742
+      ],
+      "scope": "Git documents the executable bit and filesystems whose working trees cannot preserve it.",
+      "receipt_policy_passed": true
+    }
+  ],
+  "reproducer_sha256": "e8afd7c527e9b1d85fedd7000892fa6e9de2e11bdc077507f22d705e0f16d2b0"
+}

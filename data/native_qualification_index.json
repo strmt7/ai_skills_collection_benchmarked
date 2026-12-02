@@ -700,17 +700,6 @@
       ]
     },
     {
-      "id": "improvement-ledger-review-queue",
-      "review": {
-        "path": "artifacts/research/2026-12-01/skill-review-queue/review.json",
-        "sha256": "5c174066b72b4a0a11fa7f7f1353e58eaa20be1bffda1119a0e8065b57ed3336"
-      },
-      "sources": [
-        "tests/test_improvement_ledger.py",
-        "tools/manage_improvement_ledger.py"
-      ]
-    },
-    {
       "id": "detached-frontend-guide-revisions",
       "review": {
         "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
@@ -784,7 +773,6 @@
         "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126"
       },
       "sources": [
-        "docs/skill-improvement-method.md",
         "docs/skill-limitations.md",
         "toolchains/cocoindex-code/linux.md"
       ]
@@ -1006,8 +994,7 @@
         "included/improved/skills/makefile-generator-cpp/generate.py",
         "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
         "included/improved/skills/makefile-generator-cpp/test_generator.py",
-        "artifacts/research/2026-12-02/committed-overlay-admission/syntax_inventory.py",
-        "tools/build_catalog.py"
+        "artifacts/research/2026-12-02/committed-overlay-admission/syntax_inventory.py"
       ]
     },
     {
@@ -1140,7 +1127,21 @@
       "sources": [
         "tools/build_crawl4ai_wheel_linux.py",
         "artifacts/research/2026-12-02/provider-import-architecture/inventory.py",
-        "artifacts/research/2026-12-02/provider-import-architecture/measure_startup.py",
+        "artifacts/research/2026-12-02/provider-import-architecture/measure_startup.py"
+      ]
+    },
+    {
+      "id": "ledger-inventory-source",
+      "review": {
+        "path": "artifacts/research/2026-12-02/ledger-inventory-source/review.json",
+        "sha256": "a1cd8cefa260a0a9918f075e6f01fbc5555645e4729d0079f35c213b7e5dcd4d"
+      },
+      "sources": [
+        "tools/build_catalog.py",
+        "tools/manage_improvement_ledger.py",
+        "tests/test_improvement_ledger.py",
+        "artifacts/research/2026-12-02/ledger-inventory-source/reproduce.py",
+        "docs/skill-improvement-method.md",
         "docs/development-status.md"
       ]
     }
@@ -2046,7 +2047,9 @@
         "sha256": "5c174066b72b4a0a11fa7f7f1353e58eaa20be1bffda1119a0e8065b57ed3336"
       },
       "superseded_sources": [
-        "docs/skill-improvement-method.md"
+        "docs/skill-improvement-method.md",
+        "tests/test_improvement_ledger.py",
+        "tools/manage_improvement_ledger.py"
       ]
     },
     {
@@ -2164,6 +2167,7 @@
         "docs/agent-tools.md",
         "docs/installation.md",
         "docs/repository-architecture-review.md",
+        "docs/skill-improvement-method.md",
         "tests/test_dependency_lock.py",
         "tests/test_improved_skills.py",
         "tests/test_package_skills.py",
@@ -2398,6 +2402,7 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/repository-architecture-review.md",
+        "tools/build_catalog.py",
         "tools/validate_improved_skills.py"
       ]
     },
@@ -2472,6 +2477,15 @@
       "review": {
         "path": "artifacts/research/2026-12-02/uv-01312-cocoindex/review.json",
         "sha256": "381ab9a3bdf504d1d0129d78e1935f3e281682cdca655166d8ff7a6e3b7a448e"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/provider-import-architecture/review.json",
+        "sha256": "7306161e5c31f9564920010a25bc935792bef4cb0546ebd75d9e665a9234f5c7"
       },
       "superseded_sources": [
         "docs/development-status.md"

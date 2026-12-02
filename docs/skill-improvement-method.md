@@ -41,7 +41,10 @@ Resource counts are null until an inventory exists. Use `--show-skill` for the
 complete phase and evidence records.
 
 With a review directory present, the inventory command records new inventories
-in `<skill-id>.json`. Update its `phases` with reviewed resources and evidence
+in `<skill-id>.json`. Before writing, it checks that the normalized resource
+hashes belong to the catalog's pinned tree and entrypoint. Restore a changed
+mirror or synchronize the intended catalog update before retrying inventory.
+Update its `phases` with reviewed resources and evidence
 digests as the work progresses. Each file binds its phases to the exact source
 signature and baseline phase digest. For an example, see the
 [Strategic Compact record](../data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md.json).
