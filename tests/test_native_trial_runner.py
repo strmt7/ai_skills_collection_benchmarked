@@ -176,6 +176,32 @@ def test_native_cleanup_failure_withholds_a_completed_grade(attempt, monkeypatch
     assert (output / "grading/result.json").is_file()
 
 
+def test_cleanup_failure_retains_the_original_failed_attempt(attempt, monkeypatch):
+    reserve = trials.temporary_trial_paths
+
+    @contextmanager
+    def failed_release():
+        with reserve() as paths:
+            yield paths
+        raise OSError(5, "controlled release failure")
+
+    def failed_grade(*args):
+        raise ValueError("controlled evaluator failure")
+
+    monkeypatch.setattr(trials, "temporary_trial_paths", failed_release)
+    monkeypatch.setattr(trials, "grade", failed_grade)
+    _, output, _ = attempt
+    result = invoke(attempt)
+    assert result["status"] == "harness_error" and result["score"] is None
+    assert result["stage"] == "grading" and result["error_type"] == "ValueError"
+    assert result["cleanup_error"] == {"error_type": "OSError", "errno": 5, "winerror": None}
+    assert (output / "attempt.json").read_bytes() == (output / "result.json").read_bytes()
+    assert result["evidence_sha256"]["collection/result.json"] == sha256(
+        (output / "collection/result.json").read_bytes()
+    )
+    assert "controlled release failure" not in json.dumps(result)
+
+
 def test_native_fraction_and_denominator_are_preserved(attempt):
     result = invoke(attempt)
     assert result["status"] == "task_failed" and result["score"] == 0.5

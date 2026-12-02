@@ -575,7 +575,6 @@
         "docs/agent-trial-protocol.md",
         "docs/improvement-plan.md",
         "tests/test_agent_trial_runner.py",
-        "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_setup_accounting.py",
         "tests/test_trial_signin.py",
@@ -583,7 +582,6 @@
         "tools/_trial_signin.py",
         "tools/qualify_trial_context.py",
         "tools/run_agent_trial.py",
-        "tools/run_swe_skills_trial.py",
         "tools/summarize_agent_trials.py"
       ]
     },
@@ -954,7 +952,18 @@
         "tools/build_catalog.py",
         "tools/validate_catalog.py",
         "tests/test_build_catalog_components.py",
-        "tests/test_catalog_publication.py",
+        "tests/test_catalog_publication.py"
+      ]
+    },
+    {
+      "id": "native-attempt-cleanup-review",
+      "review": {
+        "path": "artifacts/research/2026-12-02/native-attempt-cleanup-review/review.json",
+        "sha256": "8b4d5acff537bc7ea36f161383f31e04bfc6c1d7ba6a86515989e4bb561fe9ae"
+      },
+      "sources": [
+        "tools/run_swe_skills_trial.py",
+        "tests/test_native_trial_runner.py",
         "docs/development-status.md"
       ]
     }
@@ -1767,8 +1776,10 @@
         "sha256": "d5df23eff962f481ac29192e662721c043f330975b1236b7b997c31a7c3732a5"
       },
       "superseded_sources": [
+        "tests/test_native_trial_runner.py",
         "tests/test_trial_context.py",
-        "tools/_trial_context.py"
+        "tools/_trial_context.py",
+        "tools/run_swe_skills_trial.py"
       ]
     },
     {
@@ -2053,6 +2064,15 @@
       "review": {
         "path": "artifacts/research/2026-12-02/publisher-report-review/review.json",
         "sha256": "2ce74cc46b61a8e3f519c924a31a362c7f456fdb87bf963b45c81f2af7b19547"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/catalog-generation-boundaries/review.json",
+        "sha256": "067db89d1fb885712ebcd65b41e5ef7a6f7a3121f526becf3e548eabff32feda"
       },
       "superseded_sources": [
         "docs/development-status.md"

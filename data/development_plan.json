@@ -196,6 +196,11 @@
           "path": "artifacts/research/2026-11-26/trial-scratch-lifecycle/review.json",
           "sha256": "d5df23eff962f481ac29192e662721c043f330975b1236b7b997c31a7c3732a5",
           "scope": "447 scoped tests, native cleanup and long Windows evidence-path controls, and signed GPT-6.2 Sol max metadata. The independent signed-in benchmark context and model trials remain open."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/native-attempt-cleanup-review/review.json",
+          "sha256": "8b4d5acff537bc7ea36f161383f31e04bfc6c1d7ba6a86515989e4bb561fe9ae",
+          "scope": "Synthetic controller failure accounting and the new source-bound native qualification prerequisite."
         }
       ]
     },
@@ -998,7 +1003,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Continue the source-bound review through the native controller, admitted source transfer, evaluator execution, attempt evidence, and score reuse. Use exact catalog and detached package consumer checks for later installation changes and record the coverage and receipts for each reviewed path.",
+      "next_action": "Continue the source-bound file review through source transfer and the native grader. Verify sealed submission identity through reconstruction, evaluator invocations and the final admission record, and retain representative failure and retry controls.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1042,6 +1047,11 @@
           "path": "artifacts/research/2026-12-02/catalog-generation-boundaries/review.json",
           "sha256": "067db89d1fb885712ebcd65b41e5ef7a6f7a3121f526becf3e548eabff32feda",
           "scope": "Native catalog source replay, explicit staging and dependency input roots, and byte-identical detached delivery."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/native-attempt-cleanup-review/review.json",
+          "sha256": "8b4d5acff537bc7ea36f161383f31e04bfc6c1d7ba6a86515989e4bb561fe9ae",
+          "scope": "Native controller lifecycle review, cleanup failure evidence and comparison with published benchmark harness reuse."
         }
       ]
     },

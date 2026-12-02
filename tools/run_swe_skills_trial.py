@@ -324,6 +324,8 @@ def _run_controller(
     finally:
         try:
             scratch.close()
+        except OSError as error:
+            report.update(status="harness_error", score=None, cleanup_error=exception_metadata(error))
         finally:
             if setup_space is not None:
                 write_json(output / "setup-space.json", setup_space.record())

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "e96edcc737375f2a91b9f0eb59a23497ed7b5b3c",
+  "scope": "Native trial controller, plan admission and model-free readiness, with preserved evidence for paired operational failures.",
+  "source_sha256": {
+    "tools/run_swe_skills_trial.py": "c9a294b2c56e7cc093bba0a9a3c6342d3046df926809fe7c0068f7dffc140eda",
+    "tests/test_native_trial_runner.py": "e68a76a39003bfeae6b7a6b0319f4386752f4de0a999e569f4a57ffb080731e9",
+    "docs/development-status.md": "455c23f78e9ecf7c5407b221f66cc3966781d6857b9b24359b14f5bd7ae11168"
+  },
+  "artifacts": {
+    "controls.json": "8745c58095bdee8f1e2cf6be07be8f1e742e888b1f774db7b41da3040d043919"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/run_swe_skills_trial.py",
+      "first_line": 1,
+      "last_line": 371,
+      "sha256": "c9a294b2c56e7cc093bba0a9a3c6342d3046df926809fe7c0068f7dffc140eda"
+    },
+    {
+      "path": "tools/_native_trial_plan.py",
+      "first_line": 1,
+      "last_line": 286,
+      "sha256": "162f1d6299532b5c68d2d76ad984b5e8d6104e0407cf7836616c2eec591ac2b6"
+    },
+    {
+      "path": "tools/check_native_trial_readiness.py",
+      "first_line": 1,
+      "last_line": 78,
+      "sha256": "8d942364abd040f080d6ba99cab8685c34bab2a1d5e8b93e5f5f73d5cc26d5c7"
+    }
+  ],
+  "primary_research": [
+    {
+      "repository": "python/cpython",
+      "commit": "9e65465260d3e3525d594e4b38096451e1f2c852",
+      "committed_on": "2026-07-31",
+      "path": "Doc/library/contextlib.rst",
+      "blob": "9cd6358ad1363dad1ce741064795e2e0a0bd9d8d",
+      "lines": [
+        [
+          514,
+          546
+        ],
+        [
+          617,
+          621
+        ]
+      ],
+      "observation": "ExitStack.close unwinds callbacks in reverse order. A callback can replace an active exception.",
+      "application": "Record an ordinary cleanup error separately once the attempt has a primary operational failure."
+    },
+    {
+      "repository": "SWE-bench/SWE-bench",
+      "commit": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+      "committed_on": "2026-09-02",
+      "path": "swebench/harness/run_evaluation.py",
+      "blob": "bf9680f8d910f274ffbba35d57ec5d0e47a96243",
+      "lines": [
+        [
+          253,
+          273
+        ]
+      ],
+      "observation": "The native report directory includes the run, model and instance, and an existing report can be returned from that directory.",
+      "application": "The collection controller reserves a new evidence directory and binds the plan and execution source digests to every individual attempt."
+    },
+    {
+      "repository": "benchflow-ai/skillsbench",
+      "commit": "5720102e3d6b0d3471b9715995ff96144d9eefb7",
+      "committed_on": "2026-07-18",
+      "path": "README.md",
+      "blob": "ad4487830652ebc8aad76040a0239e88d981a794",
+      "lines": [
+        [
+          12,
+          20
+        ]
+      ],
+      "observation": "The benchmark evaluates skill use and agent behavior across tasks, including skill composition.",
+      "application": "Use independent task outcomes to qualify model efficacy and retain operational failures as a distinct result state."
+    }
+  ],
+  "observations": [
+    "The controller checks frozen source and plan identities again after grading and before publishing the score.",
+    "The grader rechecks the baseline manifest against the frozen task and binds the handoff to the submission and archive digests.",
+    "The new control retains both the primary failure and cleanup failure as structured metadata and hashes the collection record.",
+    "Changing the controller also changes its execution identity. Scoped native qualification must run against the updated identity before live model execution."
+  ]
+}
