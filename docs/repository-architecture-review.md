@@ -75,6 +75,23 @@ manifest as its own format and use the Python distribution requirements only
 if the owner selects a wheel or source distribution for the release.
 [PyPA wheel format](https://github.com/python/packaging.python.org/blob/5a968d27591a17eee361fcdab707d6532ee69276/source/specifications/binary-distribution-format.rst#L234) · [PyPA project metadata](https://github.com/python/packaging.python.org/blob/01ea1c45a17c1f2edd9ced0f04e14dab677f4cfb/source/guides/writing-pyproject-toml.rst#L332)
 
+## Maintained overlay admission
+
+Commit-based inventory reads the same bytes and Git modes that an export
+would use. It verifies the recorded normalized digests with the same
+normalizer as checkout validation. The raw hashes bind the archive payload.
+The normalized hashes bind the package to its maintenance record even where
+checkout line endings or whitespace change the raw digest.
+[Overlay admission controls](../artifacts/research/2026-12-02/committed-overlay-admission/controls.json) · [Git attributes](https://github.com/git/git/blob/2fc11e33820f1032ad6f253f386717746a8dce97/Documentation/gitattributes.adoc#L135)
+
+A private Makefile package preserved all ten maintained files at their recorded
+paths. A small discovery entrypoint linked to the preserved instructions so
+its relative policy and resource routes resolved after relocation. A production
+maintained export needs one versioned manifest that binds the selected
+revision, source provenance, license notice, discovery route and payload.
+Confirm the baseline ZIP still reproduces while qualifying the new route.
+[Detached component control](../artifacts/research/2026-12-02/committed-overlay-admission/controls.json)
+
 ## The next benchmark boundary
 
 The frozen cohort has 12 tasks and 36 scheduled slots. A native transfer

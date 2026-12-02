@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "d33a5488369b65095f607c44e45a1d86e2075e42",
+  "scope": "Normalized committed overlay admission, private native delivery control, and classified exact-revision syntax inventory.",
+  "source_sha256": {
+    "tools/validate_improved_skills.py": "7abb478d8289d3f73031d301415debcdd11ac08ce9ccb679aeca999abe326183",
+    "tests/test_improved_skills.py": "2e432fe21cea34030d8e013c4d71974ad32d204ad5db813d37b8418cf2b45945",
+    "included/improved/skills/makefile-generator-cpp/generate.py": "aaff7fb0607dd8924d6216b832b0ee73f7e06d779a814578c8ad3031f129b4f0",
+    "included/improved/skills/makefile-generator-cpp/templates/cpp.mk": "7c8df9fa6b16ed267b249e19e277579d17320b8b0a4a94a9c78c2959b56e4384",
+    "included/improved/skills/makefile-generator-cpp/test_generator.py": "8a002cc3e5254b1dd5783fe673d95c50f15bf5eded7ede3e114e7808775d821c",
+    "artifacts/research/2026-12-02/committed-overlay-admission/syntax_inventory.py": "9eb3c0125e5ed6666111ad1d99896f7c9ebc23b4b4de95fcd1d3ea2ff3ca7f72",
+    "tools/build_catalog.py": "37da1c19aa9a675685dddcbb5fc1936944b7e312c0b9015cf4691834276b637e",
+    "docs/development-status.md": "372c13e02288ac6f6e57114cd702387636826e7209e3028272a229b277c9f5fe",
+    "docs/repository-architecture-review.md": "335df989e1cd51feab1751fb8e7a6c1a5b474e5dbfc9660d1640bb1c19b6518e"
+  },
+  "artifacts": {
+    "controls.json": "454682ba64702f650e2a7005e755446a224519049341df72c87039d8f91744c0",
+    "syntax.json": "61215c293a67731fff5cc66e3588a5776e6ec26f784284e41f044deb871f3de6"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/validate_improved_skills.py",
+      "first_line": 1,
+      "last_line": 291,
+      "sha256": "7abb478d8289d3f73031d301415debcdd11ac08ce9ccb679aeca999abe326183"
+    },
+    {
+      "path": "tests/test_improved_skills.py",
+      "first_line": 1,
+      "last_line": 330,
+      "sha256": "2e432fe21cea34030d8e013c4d71974ad32d204ad5db813d37b8418cf2b45945"
+    },
+    {
+      "path": "included/improved/skills/makefile-generator-cpp/generate.py",
+      "first_line": 1,
+      "last_line": 45,
+      "sha256": "aaff7fb0607dd8924d6216b832b0ee73f7e06d779a814578c8ad3031f129b4f0"
+    },
+    {
+      "path": "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
+      "first_line": 1,
+      "last_line": 36,
+      "sha256": "7c8df9fa6b16ed267b249e19e277579d17320b8b0a4a94a9c78c2959b56e4384"
+    },
+    {
+      "path": "included/improved/skills/makefile-generator-cpp/test_generator.py",
+      "first_line": 1,
+      "last_line": 156,
+      "sha256": "8a002cc3e5254b1dd5783fe673d95c50f15bf5eded7ede3e114e7808775d821c"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/committed-overlay-admission/syntax_inventory.py",
+      "first_line": 1,
+      "last_line": 125,
+      "sha256": "9eb3c0125e5ed6666111ad1d99896f7c9ebc23b4b4de95fcd1d3ea2ff3ca7f72"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 916,
+      "last_line": 967,
+      "sha256": "37da1c19aa9a675685dddcbb5fc1936944b7e312c0b9015cf4691834276b637e"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1346,
+      "last_line": 1496,
+      "sha256": "37da1c19aa9a675685dddcbb5fc1936944b7e312c0b9015cf4691834276b637e"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1842,
+      "last_line": 1908,
+      "sha256": "37da1c19aa9a675685dddcbb5fc1936944b7e312c0b9015cf4691834276b637e"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1911,
+      "last_line": 2161,
+      "sha256": "37da1c19aa9a675685dddcbb5fc1936944b7e312c0b9015cf4691834276b637e"
+    }
+  ],
+  "primary_research": [
+    {
+      "repository": "git/git",
+      "commit": "2fc11e33820f1032ad6f253f386717746a8dce97",
+      "committed_on": "2026-09-25",
+      "path": "Documentation/gitattributes.adoc",
+      "blob": "9fea75f96f928fa1e5f0d96efa43c93f18b319bf",
+      "lines": [
+        [
+          135,
+          155
+        ],
+        [
+          180,
+          199
+        ]
+      ],
+      "observation": "Git text attributes can give the same indexed file different working-tree line endings. Commit and normalized identities can serve distinct consumers."
+    }
+  ],
+  "observations": [
+    "Commit-based inventory requires every declared normalized file hash and returns the established Git identity envelope.",
+    "All current declared overlays reproduced their previous successful inventories. Source lock validation reproduced its full mirror report.",
+    "The private maintained overlay sample reproduced exact archive bytes and passed all six native component controls after relocation.",
+    "The syntax pass classified all 18 upstream parser diagnostics. The executable Cosmos helper needs a maintained repair."
+  ]
+}

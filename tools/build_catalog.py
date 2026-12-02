@@ -934,9 +934,7 @@ def normalize_text_file(text: str) -> str:
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
-def sanitized_file_bytes(path: Path, *, credential_policy: int = 1) -> bytes:
-    validate_credential_policy(credential_policy)
-    data = path.read_bytes()
+def _sanitized_bytes(data: bytes, *, credential_policy: int) -> bytes:
     if b"\0" in data:
         return data
     try:
@@ -950,6 +948,17 @@ def sanitized_file_bytes(path: Path, *, credential_policy: int = 1) -> bytes:
     if credential_policy == 3:
         text = credential_neutralizations.neutralize(text)
     return text.encode("utf-8")
+
+
+def sanitized_file_bytes(path: Path, *, credential_policy: int = 1) -> bytes:
+    validate_credential_policy(credential_policy)
+    return _sanitized_bytes(path.read_bytes(), credential_policy=credential_policy)
+
+
+def sha256_normalized_bytes(data: bytes, *, credential_policy: int = 1) -> str:
+    """Hash committed payload bytes using the recorded portable source normalization."""
+    validate_credential_policy(credential_policy)
+    return hashlib.sha256(_sanitized_bytes(data, credential_policy=credential_policy)).hexdigest()
 
 
 def sha256_file(path: Path, *, credential_policy: int = 1) -> str:

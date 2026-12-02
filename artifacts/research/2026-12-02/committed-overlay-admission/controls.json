@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "baseline_revision": "d33a5488369b65095f607c44e45a1d86e2075e42",
+  "prior_drift_reproduction": {
+    "original_collection_revision": "e4244c704a1a7869b90b62bbc78bd9d32dbf4fff",
+    "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+    "clean_fixture_commit": "342cf93a79c25c0f9f331589dc0e0bc3f9a1d4cd",
+    "changed_fixture_commit": "7c15e46be99fcf2ae3c2309e57a79dcbd13644b7",
+    "accepted_prior_drift": true,
+    "recorded_normalized_sha256": "fa7331261f4a5230f45edbc742924146504b64de65f396b4fb632cf37b8c7316",
+    "observed_normalized_sha256": "322a7abdcfae39f9ec39b2e5c522c8c14cd7d56559dbe76b704ed2511c1ed61a",
+    "observed_raw_sha256": "322a7abdcfae39f9ec39b2e5c522c8c14cd7d56559dbe76b704ed2511c1ed61a"
+  },
+  "all_committed_inventory_replay": {
+    "collection_revision": "e4244c704a1a7869b90b62bbc78bd9d32dbf4fff",
+    "overlays": 30,
+    "files": 170,
+    "differing_normalized_and_raw_digests": 20,
+    "prior_and_candidate_inventories_equal": true,
+    "inventory_stream_sha256": "b5e32e38ddb53e0b918eae4fb8ccb47586808271d0270dbb942e70380f28caba",
+    "stale_normalized_identity_rejected": true
+  },
+  "mirror_normalization_replay": {
+    "checked_mirror_skills": 673,
+    "checked_source_skills": 0,
+    "checked_sources": 0,
+    "errors": [],
+    "mode": "offline",
+    "ok": true,
+    "source_root": null
+  },
+  "published_baseline_package_replays": [
+    {
+      "report": {
+        "collection_commit": "d33a5488369b65095f607c44e45a1d86e2075e42",
+        "skills": 1,
+        "files": 68,
+        "sha256": "82342dbc8a4632a7eb9e48f830d0d70de31e3437099aeb15574dab586eed1899"
+      },
+      "managed_links": {
+        "archive_sha256": "82342dbc8a4632a7eb9e48f830d0d70de31e3437099aeb15574dab586eed1899",
+        "managed_markdown_files": 11,
+        "local_links": 21,
+        "permanent_collection_files_verified": 10,
+        "unresolved_links": []
+      },
+      "relocated_installation": true,
+      "zip_bytes": 964088
+    },
+    {
+      "report": {
+        "collection_commit": "d33a5488369b65095f607c44e45a1d86e2075e42",
+        "skills": 1,
+        "files": 73,
+        "sha256": "e283ae43c0d5c060acc9daaedad4cc8c6f39f4514522667483c20cbd982d0c8f",
+        "linux_cocoindex": true
+      },
+      "managed_links": {
+        "archive_sha256": "e283ae43c0d5c060acc9daaedad4cc8c6f39f4514522667483c20cbd982d0c8f",
+        "managed_markdown_files": 11,
+        "local_links": 23,
+        "permanent_collection_files_verified": 10,
+        "unresolved_links": []
+      },
+      "relocated_installation": true,
+      "zip_bytes": 980497
+    }
+  ],
+  "private_maintained_delivery_control": {
+    "collection_revision": "e4244c704a1a7869b90b62bbc78bd9d32dbf4fff",
+    "catalog_skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+    "archive_sha256": "cb12550ef2c9442ed34f2578dddcdb06e221f5fd29f3d3abbcc4c3436f1be219",
+    "archive_bytes": 1001600,
+    "files": 78,
+    "maintained_files": 10,
+    "preserved_notice_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "verified_original_sha256": "e4e4f7968dfd00359897414f4718959459d7e1c2e5a011caf43b455852b33675",
+    "discovery_name": "makefile-generator-cpp",
+    "portable_unicode_space_relocation": true,
+    "native_controls_passed": 6,
+    "private_prototype": true,
+    "gnu_make": "4.4.1",
+    "gcc_cpp": "14.2.0"
+  },
+  "syntax_classification": {
+    "alloy_dsl_with_yaml_filename": 1,
+    "ansible_placeholders_parsed_after_substitution": 5,
+    "declared_negative_fixture": 1,
+    "helm_render_template": 8,
+    "python_helper_syntax_defect": 1,
+    "python_render_template": 2
+  },
+  "focused_tests_passed": 89,
+  "prior_published_review_totals": {
+    "matching_files": 31,
+    "matching_lines": 8317,
+    "fully_reviewed_files": 30
+  }
+}

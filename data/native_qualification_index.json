@@ -793,7 +793,6 @@
         "docs/installation.md",
         "docs/skill-improvement-method.md",
         "docs/skill-limitations.md",
-        "tests/test_improved_skills.py",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
         "tools/cocoindex_linux_search.py"
@@ -989,7 +988,6 @@
         "tests/test_validate_source_lock.py",
         "tests/test_catalog_publication.py",
         "artifacts/research/2026-12-02/catalog-source-identity/reproduce.py",
-        "tools/build_catalog.py",
         "docs/development.md"
       ]
     },
@@ -1001,15 +999,30 @@
       },
       "sources": [
         "tools/package_skills.py",
-        "tools/validate_improved_skills.py",
         "tests/test_package_skills.py",
         "pyproject.toml",
         "artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py",
-        "docs/development-status.md",
-        "docs/repository-architecture-review.md",
         "toolchains/bootstrap/README.md",
         "toolchains/cocoindex-code/README.md",
         "toolchains/crawl4ai/README.md"
+      ]
+    },
+    {
+      "id": "committed-overlay-admission",
+      "review": {
+        "path": "artifacts/research/2026-12-02/committed-overlay-admission/review.json",
+        "sha256": "c7960111fae40f059b0eb208f924eb1b9717be92489d9c2dbaba21805ba8b7eb"
+      },
+      "sources": [
+        "tools/validate_improved_skills.py",
+        "tests/test_improved_skills.py",
+        "included/improved/skills/makefile-generator-cpp/generate.py",
+        "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
+        "included/improved/skills/makefile-generator-cpp/test_generator.py",
+        "artifacts/research/2026-12-02/committed-overlay-admission/syntax_inventory.py",
+        "tools/build_catalog.py",
+        "docs/development-status.md",
+        "docs/repository-architecture-review.md"
       ]
     }
   ],
@@ -2027,8 +2040,10 @@
         "AGENTS.md",
         "docs/repository-architecture-review.md",
         "tests/test_dependency_lock.py",
+        "tests/test_improved_skills.py",
         "tests/test_package_skills.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -2050,7 +2065,8 @@
         "docs/development-status.md",
         "docs/development.md",
         "tools/build_catalog.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -2228,7 +2244,19 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/repository-architecture-review.md"
+        "docs/repository-architecture-review.md",
+        "tools/build_catalog.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/detached-package-boundaries/review.json",
+        "sha256": "a8dd66b6ff0c50b298d0bbbf77c503240e72a8dbc5bc812c8339b45fa7599806"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/repository-architecture-review.md",
+        "tools/validate_improved_skills.py"
       ]
     }
   ],

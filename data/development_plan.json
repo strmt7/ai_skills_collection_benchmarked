@@ -1013,7 +1013,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Audit committed maintained overlay inventories and verify normalized hashes alongside raw Git identities. Exercise a private licensed package through the full discovery, notice, resource, and relocation path before expanding the export surface.",
+      "next_action": "Design a versioned opt-in maintained ZIP around the proven committed inventory, preserved package layout and portable discovery route. Continue the line review with the classified syntax findings and qualify the Cosmos SDK helper on CPU.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1092,6 +1092,11 @@
           "path": "artifacts/research/2026-12-02/detached-package-boundaries/review.json",
           "sha256": "a8dd66b6ff0c50b298d0bbbf77c503240e72a8dbc5bc812c8339b45fa7599806",
           "scope": "Bounded snapshot memory and installation diagnostics, exact historical ZIP replay, managed citation closure and Python distribution research."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/committed-overlay-admission/review.json",
+          "sha256": "c7960111fae40f059b0eb208f924eb1b9717be92489d9c2dbaba21805ba8b7eb",
+          "scope": "Verified committed overlay normalization, portable private delivery and exact four-language syntax census."
         }
       ]
     },

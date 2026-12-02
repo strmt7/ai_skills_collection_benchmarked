@@ -1,0 +1,270 @@
+{
+  "revision": "d33a5488369b65095f607c44e45a1d86e2075e42",
+  "python": "3.12.14",
+  "yaml": "6.0.4",
+  "eligible_files": 3843,
+  "mechanical_syntax_only": true,
+  "summary": [
+    {
+      "group": "collection",
+      "language": "JSON",
+      "lines_parsed": 1626561,
+      "passed": 2047,
+      "errors": 0
+    },
+    {
+      "group": "collection",
+      "language": "Python",
+      "lines_parsed": 121416,
+      "passed": 618,
+      "errors": 0
+    },
+    {
+      "group": "collection",
+      "language": "TOML",
+      "lines_parsed": 180,
+      "passed": 4,
+      "errors": 0
+    },
+    {
+      "group": "collection",
+      "language": "YAML",
+      "lines_parsed": 4883,
+      "passed": 55,
+      "errors": 0
+    },
+    {
+      "group": "retained_provenance",
+      "language": "Python",
+      "lines_parsed": 662,
+      "passed": 1,
+      "errors": 0
+    },
+    {
+      "group": "retained_provenance",
+      "language": "YAML",
+      "lines_parsed": 492,
+      "passed": 10,
+      "errors": 0
+    },
+    {
+      "group": "upstream_mirror",
+      "language": "JSON",
+      "lines_parsed": 100412,
+      "passed": 100,
+      "errors": 0
+    },
+    {
+      "group": "upstream_mirror",
+      "language": "Python",
+      "lines_parsed": 327557,
+      "passed": 742,
+      "errors": 3
+    },
+    {
+      "group": "upstream_mirror",
+      "language": "TOML",
+      "lines_parsed": 51,
+      "passed": 3,
+      "errors": 0
+    },
+    {
+      "group": "upstream_mirror",
+      "language": "YAML",
+      "lines_parsed": 22820,
+      "passed": 245,
+      "errors": 15
+    }
+  ],
+  "parse_errors": [
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/loki-config-generator/examples/grafana-alloy.yaml",
+      "git_blob": "77a932c250b99274a222d18a5da38be3c5545369",
+      "sha256": "8e111a0cd9b4769fd9a960bc62eb0324782f7ce411544487928a8539ed1375d5",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ScannerError",
+      "line": 12,
+      "disposition": "alloy_dsl_with_yaml_filename"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py",
+      "git_blob": "ad7b0fbbc58151a5acdfb1775a538513fe5cb90c",
+      "sha256": "e60aaf3359517aed4e0bc87b6270528e39e938647fc2d594cf7fa1c5a220878e",
+      "language": "Python",
+      "group": "upstream_mirror",
+      "error_type": "SyntaxError",
+      "line": 68,
+      "disposition": "python_helper_syntax_defect"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/fastapi-router-py/assets/template.py",
+      "git_blob": "a1563b7d639056c7a54c402bac499d25fe7fd466",
+      "sha256": "e0bedb61bcf5174b986b92f8f57ff96ac1cdda49c1f3d6e4d198d1861571e1ed",
+      "language": "Python",
+      "group": "upstream_mirror",
+      "error_type": "SyntaxError",
+      "line": 12,
+      "disposition": "python_render_template"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/pydantic-models-py/assets/template.py",
+      "git_blob": "f3e5829096cb96496f2e656f267e0ee1fc2c569a",
+      "sha256": "d4bc3052ee85670e5e6b63c56a1c282dc3d361021607b93b815cf2467f0b5e28",
+      "language": "Python",
+      "group": "upstream_mirror",
+      "error_type": "SyntaxError",
+      "line": 17,
+      "disposition": "python_render_template"
+    },
+    {
+      "path": "included/skills/by-category/devops-cloud-operations/latest-release-devops/ansible-generator/assets/templates/role/defaults/main.yml",
+      "git_blob": "663eeda914e4a5557782adc6d49e4a061bb5cf6c",
+      "sha256": "ff8160d84ffa8eb7425a009bcfa9737b7fb73d7a2e0c592531f784dac6a38176",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 6,
+      "disposition": "ansible_placeholders_parsed_after_substitution"
+    },
+    {
+      "path": "included/skills/by-category/devops-cloud-operations/latest-release-devops/ansible-generator/assets/templates/role/meta/argument_specs.yml",
+      "git_blob": "bbad7fdd4805f109707f45147930dcb72390aa3a",
+      "sha256": "7de7f0735703038912fd5216ef8c5f0b351372d14e7dc57c7ae23b9ac4b7ac08",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 18,
+      "disposition": "ansible_placeholders_parsed_after_substitution"
+    },
+    {
+      "path": "included/skills/by-category/devops-cloud-operations/latest-release-devops/ansible-generator/assets/templates/role/vars/Debian.yml",
+      "git_blob": "5fecb363310aaba041be3aad8faada916496550b",
+      "sha256": "702206a89d22ce2d6e2d5ec229ed8d21e83d25116d7486ed7cbc63d3fae45544",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 4,
+      "disposition": "ansible_placeholders_parsed_after_substitution"
+    },
+    {
+      "path": "included/skills/by-category/devops-cloud-operations/latest-release-devops/ansible-generator/assets/templates/role/vars/RedHat.yml",
+      "git_blob": "2d866d21685d77835c980a1a5503f25333f86698",
+      "sha256": "3c23d424dd88b454ee94b7d1ac0539617d6f2176528518a41001d611ba58862b",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 4,
+      "disposition": "ansible_placeholders_parsed_after_substitution"
+    },
+    {
+      "path": "included/skills/by-category/devops-cloud-operations/latest-release-devops/ansible-generator/assets/templates/role/vars/main.yml",
+      "git_blob": "52663c785005caa93c53f11517848d064064b3d9",
+      "sha256": "b83d62639a1f180ff6f57f04e67eea49afad1dfa99f8e55aebb2b8c3e45efbe8",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 6,
+      "disposition": "ansible_placeholders_parsed_after_substitution"
+    },
+    {
+      "path": "included/skills/by-category/devops-cloud-operations/latest-release-devops/helm-generator/examples/webapp/templates/deployment.yaml",
+      "git_blob": "c3aa683dec1efbe30ed95678365cf07f0d8187d7",
+      "sha256": "8170f593610ce2b3e8352174c30186a5c5ae9c888c0850253782e91200dac5f2",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 6,
+      "disposition": "helm_render_template"
+    },
+    {
+      "path": "included/skills/by-category/devops-cloud-operations/latest-release-devops/helm-generator/examples/webapp/templates/hpa.yaml",
+      "git_blob": "7a67db9fec021309d4dd336a5721efc184cb48a2",
+      "sha256": "6067646b9436ce848ad3f81fad2fa8130c6c383eaf94e61e3acde1d609898a74",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 1,
+      "disposition": "helm_render_template"
+    },
+    {
+      "path": "included/skills/by-category/devops-cloud-operations/latest-release-devops/helm-generator/examples/webapp/templates/ingress.yaml",
+      "git_blob": "9fdc46e0ab3e6ccb24d850fa6246644cfd662b83",
+      "sha256": "68bf8bc33fdba3a021270f067d6be26880c82b3a2f9a0b5be3f828cdc4cff9ef",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 1,
+      "disposition": "helm_render_template"
+    },
+    {
+      "path": "included/skills/by-category/devops-cloud-operations/latest-release-devops/helm-generator/examples/webapp/templates/service.yaml",
+      "git_blob": "9596605ab36cc421c5f59c5d40895855549b12e9",
+      "sha256": "ca221646e3bb849ecb6c076d4480b976190beececfbfaed28b59c82124186290",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 6,
+      "disposition": "helm_render_template"
+    },
+    {
+      "path": "included/skills/by-category/devops-cloud-operations/latest-release-devops/helm-generator/examples/webapp/templates/serviceaccount.yaml",
+      "git_blob": "5e83f35790259e30874f9b8b6c10d8308090ebbb",
+      "sha256": "74b42c7889f099ac5b4c7a860daf789fd138aa0ba306249fcd703815a1f553e7",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 1,
+      "disposition": "helm_render_template"
+    },
+    {
+      "path": "included/skills/by-category/security-compliance-risk/latest-release-devops/helm-validator/test/test-crd-chart/templates/certificate.yaml",
+      "git_blob": "9d5ce19a02e8da7b5df39933a6eecef218cf71c3",
+      "sha256": "3dd70e1459ef3133233f1b1a09fc7933a92aded72c9b7a208f329020bf8e93bf",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 1,
+      "disposition": "helm_render_template"
+    },
+    {
+      "path": "included/skills/by-category/security-compliance-risk/latest-release-devops/helm-validator/test/test-crd-chart/templates/servicemonitor.yaml",
+      "git_blob": "03d809b77d522c614c56f320d9db36b53bdee6fe",
+      "sha256": "5ced01ecd30ca013285e08d2f3aa9fa60b2ebed4b8773ad25682f552787744f3",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 1,
+      "disposition": "helm_render_template"
+    },
+    {
+      "path": "included/skills/by-category/security-compliance-risk/latest-release-devops/helm-validator/test/test-workload-chart/templates/deployment.yaml",
+      "git_blob": "17e728f1cd0dbd00e024165e51c9967728cf7b5b",
+      "sha256": "47b733c37a801f527f81019f8c355e2c30345a12676893d719718fec54e1e72c",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ParserError",
+      "line": 6,
+      "disposition": "helm_render_template"
+    },
+    {
+      "path": "included/skills/by-category/security-compliance-risk/latest-release-devops/k8s-yaml-validator/test/comprehensive-test.yaml",
+      "git_blob": "68eea0575bc7dc69e8b5da55595c18f06e123430",
+      "sha256": "7e4dcc11e39f9bbfbfc688ce13035389e01bef2917654703c38ceca92757daf2",
+      "language": "YAML",
+      "group": "upstream_mirror",
+      "error_type": "ScannerError",
+      "line": 8,
+      "disposition": "declared_negative_fixture"
+    }
+  ],
+  "skipped": [],
+  "dispositions": {
+    "alloy_dsl_with_yaml_filename": 1,
+    "ansible_placeholders_parsed_after_substitution": 5,
+    "declared_negative_fixture": 1,
+    "helm_render_template": 8,
+    "python_helper_syntax_defect": 1,
+    "python_render_template": 2
+  }
+}

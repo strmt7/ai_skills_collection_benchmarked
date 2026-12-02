@@ -277,6 +277,17 @@ def test_package_inventory_requires_exact_id_and_membership(package_checkout, ca
     assert expected in error
 
 
+def test_package_inventory_requires_committed_normalized_hashes(package_checkout, capsys):
+    _, package, _, skill_id, commit = package_checkout
+    script = package / "scripts/qualify_sdk.py"
+    script.write_bytes(script.read_bytes() + b"\n# Add a new committed operation\n")
+    commit()
+
+    assert overlays.main(["--package-inventory", skill_id, "--json"]) == 1
+    [error] = json.loads(capsys.readouterr().out)["errors"]
+    assert "committed package bytes differ from the normalized digest for scripts/qualify_sdk.py" in error
+
+
 def test_overlay_accepts_validated_historical_source_and_checks_current_mirror(tmp_path):
     manifest = read_json(overlays.ROOT / "data/improved_skills_manifest.json")
     item = manifest["skills"][0]

@@ -18,7 +18,7 @@ from _lib_b.frontmatter_utils import parse
 from _lib_b.io_utils import read_json, write_json
 from _lib_b.source_identity import require_unique
 from _source_history import historical_entries
-from build_catalog import sha256_file
+from build_catalog import sha256_file, sha256_normalized_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
@@ -80,7 +80,7 @@ def refresh_packages(manifest: Any, skill_ids: list[str], root: Path) -> dict[st
 
 
 def package_inventory(manifest_path: Path, skill_id: str, root: Path) -> dict[str, Any]:
-    """Report the declared and exact identities of one committed overlay."""
+    """Verify the normalized digests and report exact identities of one committed overlay."""
     from _trial_protocol import relative_path
     from archive_catalog_source import git_bytes
     from package_skills import snapshot
@@ -112,6 +112,8 @@ def package_inventory(manifest_path: Path, skill_id: str, root: Path) -> dict[st
         name = path.removeprefix(prefix)
         if name == path or name not in declared:
             raise ValueError(f"{skill_id}: committed package inventory differs from the manifest")
+        if sha256_normalized_bytes(data) != declared[name]:
+            raise ValueError(f"{skill_id}: committed package bytes differ from the normalized digest for {name}")
         files[name] = {
             "recorded_normalized_sha256": declared[name],
             "raw_sha256": hashlib.sha256(data).hexdigest(),

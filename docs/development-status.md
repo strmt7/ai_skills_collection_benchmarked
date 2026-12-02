@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `e4244c704a1a7869b90b62bbc78bd9d32dbf4fff` as its published code baseline. The current update reduces peak memory during detached export, preserves installation diagnostics, and makes managed guide citations reachable from the archive. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e4244c704a1a7869b90b62bbc78bd9d32dbf4fff) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `d33a5488369b65095f607c44e45a1d86e2075e42` as its published code baseline. The current update verifies committed overlay payloads, records a native detached overlay control, and inventories syntax across four file types. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/d33a5488369b65095f607c44e45a1d86e2075e42) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -43,10 +43,13 @@ This handoff uses `e4244c704a1a7869b90b62bbc78bd9d32dbf4fff` as its published co
 | `8b7d93a6` | Fix metadata delimiters and expose scoped recovery through the catalog CLI. | All 673 parses matched. The interrupted transaction restored both original files. The full serial suite passed 3,647 tests with 202 skips. |
 | `f14b7f2c` | Compact the 15 category discovery pages and verify every skill guide route. | The pinned tokenizer measured 246,479 fewer tokens and all 673 detailed guides matched byte for byte. The full serial suite passed 3,648 tests with 202 skips. |
 | `e4244c70` | Bind catalog locks to unique mirror identities and exact Git worktree roots. | A real linked worktree passed. The recovery control exercised all 20 process-exit cuts. The full serial suite passed 3,654 tests with 202 skips. |
+| `d33a5488` | Bound detached package Git reads, preserve both installation errors, and repair managed citations. | The full serial suite passed 3,656 tests with 202 skips. Both published-source archives verified the 10 citations and installed after relocation. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `e4244c70` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector succeeded. Five downloaded shards matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their outcomes. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46886148928) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46886148928/job/143490143281)
 
 - The `f14b7f2c` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector succeeded. Five downloaded shards matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their outcomes. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46882671211) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46882671211/job/143475218630)
 
@@ -195,13 +198,13 @@ The `16015bc6` inventory found 1,956 recognized source and build configuration f
 
 The reporting review covers the lock verifier, the publisher cohort reporter, and their tests. The cohort CLI now rejects a negative attempt count and a malformed configuration digest. Its valid default JSON reproduces the recorded cohort report byte for byte. The complete file census was reproduced with an independent implementation. [Lock review](../artifacts/research/2026-12-02/portable-report-lock/review.json) · [Cohort review](../artifacts/research/2026-12-02/publisher-report-review/review.json)
 
-At `e4244c70`, indexed review ranges matched 27 files and 7,305 lines, including 26 complete files. The count verifies the coverage recorded so far. Continue adding exact ranges as each file is read and verified. [Review coverage](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+At `d33a5488`, indexed review ranges matched 31 files and 8,317 lines, including 30 complete files. The count verifies the coverage recorded so far. Continue adding exact ranges as each file is read and verified. [Review coverage](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 Use `--reviewed` to count the union of the recorded ranges whose file hashes match the selected commit. The count verifies the indexed review records against their exact artifact hashes. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision e4244c704a1a7869b90b62bbc78bd9d32dbf4fff --reviewed
+  --revision d33a5488369b65095f607c44e45a1d86e2075e42 --reviewed
 ```
 
 ```bash
@@ -275,6 +278,22 @@ Three managed guides now link to the exact collection revision for citations out
 python3 artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py memory \
   --baseline e4244c704a1a7869b90b62bbc78bd9d32dbf4fff --scratch /existing/scratch
 python3 artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py links /path/to/skills.zip
+```
+
+### Committed overlay admission and code inventory
+
+The committed inventory now verifies the normalized digest of every declared file before reporting its raw hash and Git identity. A native fixture changed one tracked overlay file while retaining its previous manifest and reproduced the earlier silent acceptance. The corrected path rejected the changed file. Inventories for the 30 valid overlays and 170 files matched their previous reports, including 20 files with distinct raw and normalized digests. The same normalizer reproduced the 673-mirror source-lock report byte for byte. [Overlay admission controls](../artifacts/research/2026-12-02/committed-overlay-admission/controls.json) · [Git line-ending behavior](https://github.com/git/git/blob/2fc11e33820f1032ad6f253f386717746a8dce97/Documentation/gitattributes.adoc#L135)
+
+A private Makefile overlay archive carried all ten maintained package files, the Apache-2.0 notice, and the original source. Its discovery entry resolved to the preserved package layout. At a path with spaces and Unicode, GNU Make 4.4.1 and GCC C++ 14.2.0 passed all six controls, including incremental header rebuilds and a linker failure. A second archive matched byte for byte. [Native package control](../artifacts/research/2026-12-02/committed-overlay-admission/controls.json)
+
+Four syntax parsers read 3,843 committed files at `d33a5488`. All collection files and retained provenance in the eligible set parsed. Review of the 18 upstream diagnostics identified 15 render templates, an Alloy example labeled YAML, an intentionally invalid validation fixture, and an unparseable Cosmos DB helper. The five Ansible templates parsed after their named placeholder substitutions. This inventory measures syntax across those file types. Exact line-range counts track the source reviewed in detail. [Classified syntax inventory](../artifacts/research/2026-12-02/committed-overlay-admission/syntax.json)
+
+1. Run the committed inventory for the selected skill. Compare its collection commit, Git modes, normalized digests and raw hashes with the proposed archive. Preserve the path of the original source and the applicable notice. [Overlay inventory CLI](../tools/validate_improved_skills.py) · [Delivery architecture](repository-architecture-review.md)
+2. Exercise an opt-in maintained export through its normal verification and extraction commands before promoting it. Preserve baseline ZIP replay, confirm that discovery reaches the maintained package and all package-relative resources after relocation, and retain independent validation of any model performance claim. [Installation](installation.md) · [Trial protocol](agent-trial-protocol.md)
+3. Reproduce the syntax inventory from Git objects and record reviewed template boundaries separately. Use the supported renderer or compiler on the materialized input where available. Prioritize a maintained Cosmos helper repair that verifies the SDK calls and machine-readable output with local controls. [Syntax inventory script](../artifacts/research/2026-12-02/committed-overlay-admission/syntax_inventory.py) · [Pinned Cosmos helper](https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-cosmos-py/scripts/setup_cosmos_container.py#L68)
+
+```bash
+python3 artifacts/research/2026-12-02/committed-overlay-admission/syntax_inventory.py --revision d33a5488369b65095f607c44e45a1d86e2075e42 > syntax-inventory.json
 ```
 
 ### Native attempt evidence and cleanup
