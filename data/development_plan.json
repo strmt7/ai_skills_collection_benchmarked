@@ -1013,7 +1013,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Add a reproducible exact-revision count for recorded code review ranges, then continue the file and architecture review through remaining catalog, publication, runtime and skill-processing paths. Verify established consumers and update the held native scope only after a source-bound qualification.",
+      "next_action": "Compact the generated category discovery pages using a pinned tokenizer, preserve every heading and detail route, and verify the unchanged detailed skill pages and benchmark definitions. Continue the source-bound file review using the matching review ranges.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1072,6 +1072,11 @@
           "path": "artifacts/research/2026-12-02/native-packet-budget-review/review.json",
           "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6",
           "scope": "Complete native receipt and grading source ranges, bounded packet allocation and unchanged accepted TAR bytes."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/catalog-review-boundaries/review.json",
+          "sha256": "16a100499849714b683a480287b95c7b6ca4ccb71176a36a295f9966c5da905b",
+          "scope": "Reproducible source line coverage, exact frontmatter boundary and native scoped publication recovery."
         }
       ]
     },

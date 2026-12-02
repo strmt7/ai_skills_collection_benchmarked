@@ -1146,23 +1146,26 @@ def copy_sanitized_tree(
 
 
 def parse_frontmatter(text: str) -> tuple[dict[str, Any], str]:
-    if not text.startswith("---\n"):
+    delimiter = "---\n"
+    if not text.startswith(delimiter):
         return {}, text
-    parts = text.split("---\n", 2)
-    if len(parts) != 3:
+    end = text.find("\n" + delimiter, len(delimiter) - 1)
+    if end == -1:
         return {}, text
+    header = text[len(delimiter) : end + 1]
+    body = text[end + 1 + len(delimiter) :]
     if yaml:
         try:
-            parsed = yaml.safe_load(parts[1]) or {}
-            return parsed if isinstance(parsed, dict) else {}, parts[2]
+            parsed = yaml.safe_load(header) or {}
+            return parsed if isinstance(parsed, dict) else {}, body
         except Exception:
             pass
     fallback: dict[str, str] = {}
-    for line in parts[1].splitlines():
+    for line in header.splitlines():
         if ":" in line:
             key, val = line.split(":", 1)
             fallback[key.strip()] = val.strip().strip("\"'")
-    return fallback, parts[2]
+    return fallback, body
 
 
 def compact(text: Any, limit: int = 420) -> str:
@@ -2159,6 +2162,13 @@ def build_parser() -> argparse.ArgumentParser:
     operation.add_argument(
         "--recover-publication", action="store_true", help="Recover an interrupted catalog publication on this checkout"
     )
+    parser.add_argument(
+        "--recover-output",
+        action="append",
+        default=[],
+        metavar="PATH",
+        help="Exact output path from an interrupted scoped publication, repeated in journal order",
+    )
     parser.add_argument("--json", action="store_true", help="Emit publication or freshness results as JSON")
     parser.add_argument(
         "--refresh-source",
@@ -2369,8 +2379,11 @@ def main(argv: list[str] | None = None) -> int:
     root = ROOT.resolve()
     mode = "recover" if args.recover_publication else "check" if args.check else "publish"
     try:
+        if args.recover_output and not args.recover_publication:
+            raise ValueError("--recover-output requires --recover-publication")
         if args.recover_publication:
-            result = {"ok": True, "mode": mode, **publication.recover(root, GENERATED_OUTPUTS)}
+            outputs = args.recover_output or GENERATED_OUTPUTS
+            result = {"ok": True, "mode": mode, **publication.recover(root, outputs)}
             print(json.dumps(result, indent=2) if args.json else result)
             return 0
         SOURCE_ROOT = lock_format.resolve_source_root(args.source_root) or SOURCE_ROOT.resolve()

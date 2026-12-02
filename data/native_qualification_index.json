@@ -400,16 +400,6 @@
       ]
     },
     {
-      "id": "qualification-checkout-fidelity",
-      "review": {
-        "path": "artifacts/research/2026-11-25/native-qualification-checkout-v2/review.json",
-        "sha256": "81ba64292405404fc8b7b40d62fa1cd4efa4e559d430fa07313a82d95b32d591"
-      },
-      "sources": [
-        "tests/test_native_qualification_index.py"
-      ]
-    },
-    {
       "id": "testeval-native-collector",
       "review": {
         "path": "artifacts/research/2026-11-25/testeval-native-collector/review.json",
@@ -911,8 +901,7 @@
       },
       "sources": [
         "requirements-reports-lock.txt",
-        "tools/verify_dependency_lock.py",
-        "docs/development.md"
+        "tools/verify_dependency_lock.py"
       ]
     },
     {
@@ -924,8 +913,7 @@
       "sources": [
         "tools/report_publisher_cohort.py",
         "tests/test_report_publisher_cohort.py",
-        "tests/test_dependency_lock.py",
-        "artifacts/research/2026-12-02/publisher-report-review/census.py"
+        "tests/test_dependency_lock.py"
       ]
     },
     {
@@ -935,10 +923,7 @@
         "sha256": "067db89d1fb885712ebcd65b41e5ef7a6f7a3121f526becf3e548eabff32feda"
       },
       "sources": [
-        "tools/build_catalog.py",
-        "tools/validate_catalog.py",
-        "tests/test_build_catalog_components.py",
-        "tests/test_catalog_publication.py"
+        "tools/validate_catalog.py"
       ]
     },
     {
@@ -963,7 +948,22 @@
         "tools/grade_swe_skills_submission.py",
         "tests/test_native_benchmark_runtime.py",
         "tests/test_grade_swe_skills_submission.py",
-        "docs/native-benchmark-controller.md",
+        "docs/native-benchmark-controller.md"
+      ]
+    },
+    {
+      "id": "catalog-review-boundaries",
+      "review": {
+        "path": "artifacts/research/2026-12-02/catalog-review-boundaries/review.json",
+        "sha256": "16a100499849714b683a480287b95c7b6ca4ccb71176a36a295f9966c5da905b"
+      },
+      "sources": [
+        "artifacts/research/2026-12-02/publisher-report-review/census.py",
+        "tools/build_catalog.py",
+        "tests/test_build_catalog_components.py",
+        "tests/test_catalog_publication.py",
+        "tests/test_native_qualification_index.py",
+        "docs/development.md",
         "docs/development-status.md"
       ]
     }
@@ -1504,7 +1504,8 @@
         "sha256": "df4bef19fe53b6b60c91e957377e3314eda52c17b56e54401491f3b9a66fa02f"
       },
       "superseded_sources": [
-        ".gitattributes"
+        ".gitattributes",
+        "tests/test_native_qualification_index.py"
       ]
     },
     {
@@ -1896,7 +1897,8 @@
         "sha256": "81ba64292405404fc8b7b40d62fa1cd4efa4e559d430fa07313a82d95b32d591"
       },
       "superseded_sources": [
-        ".gitattributes"
+        ".gitattributes",
+        "tests/test_native_qualification_index.py"
       ]
     },
     {
@@ -2051,6 +2053,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "docs/development.md",
         "tests/test_dependency_lock.py"
       ]
     },
@@ -2069,6 +2072,7 @@
         "sha256": "2ce74cc46b61a8e3f519c924a31a362c7f456fdb87bf963b45c81f2af7b19547"
       },
       "superseded_sources": [
+        "artifacts/research/2026-12-02/publisher-report-review/census.py",
         "docs/development-status.md"
       ]
     },
@@ -2078,7 +2082,10 @@
         "sha256": "067db89d1fb885712ebcd65b41e5ef7a6f7a3121f526becf3e548eabff32feda"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_build_catalog_components.py",
+        "tests/test_catalog_publication.py",
+        "tools/build_catalog.py"
       ]
     },
     {
@@ -2114,6 +2121,15 @@
         "tests/test_native_benchmark_runtime.py",
         "tools/_native_benchmark_runtime.py",
         "tools/grade_swe_skills_submission.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/native-packet-budget-review/review.json",
+        "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
       ]
     }
   ],

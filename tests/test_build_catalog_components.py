@@ -102,6 +102,18 @@ def test_parse_frontmatter_empty_yaml_block_returns_empty_meta():
     assert meta == {}
 
 
+@pytest.mark.parametrize("with_yaml", [True, False])
+def test_parse_frontmatter_only_closes_on_a_full_delimiter_line(monkeypatch, with_yaml):
+    if not with_yaml:
+        monkeypatch.setattr(build_catalog, "yaml", None)
+    header = "---\nname: bounded\ndescription: Check the literal ---\n"
+    body = "# Workflow\n"
+    meta, actual_body = build_catalog.parse_frontmatter(header + "---\n" + body)
+    assert meta == {"name": "bounded", "description": "Check the literal ---"}
+    assert actual_body == body
+    assert build_catalog.parse_frontmatter(header) == ({}, header)
+
+
 def test_parse_frontmatter_handles_quoted_values_in_fallback(monkeypatch):
     # Force the fallback parser by clobbering yaml; helpers strip surrounding quotes.
     monkeypatch.setattr(build_catalog, "yaml", None)

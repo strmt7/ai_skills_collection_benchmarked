@@ -280,6 +280,18 @@ one before clearing its marker. It also removes an incomplete build from the
 owned staging slot. Legacy journals and conflicting files are preserved for
 inspection.
 
+For a scoped publication, the pointer at
+`.venv/generation-staging/publication.lock` names the transaction directory.
+Read `journal.json` in that directory and pass each `outputs[].path` in journal
+order with `--recover-output`. The command checks the supplied scope against
+the retained journal before restoring its files.
+
+```bash
+python3 tools/build_catalog.py --recover-publication --json \
+  --recover-output data/skills_catalog.json \
+  --recover-output artifacts/research/example/publication.json
+```
+
 When a source spans multiple release pins, give each ref its own checkout
 directory and declare the exact skill paths assigned to it. Preserve existing
 skill IDs when the same upstream repository changes its GitHub name. Archive

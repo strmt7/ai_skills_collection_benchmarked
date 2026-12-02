@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import runpy
 import shutil
 import subprocess
 from pathlib import Path
@@ -10,6 +11,21 @@ from typing import Any
 
 import pytest
 from validate_native_qualification_index import INDEX, ROOT, validate
+
+
+def test_recorded_review_ranges_merge_only_matching_source_bytes() -> None:
+    script = Path(__file__).resolve().parents[1] / "artifacts/research/2026-12-02/publisher-report-review/census.py"
+    covered_lines = runpy.run_path(str(script))["covered_lines"]
+    records = [
+        ("current", 1, 3),
+        ("current", 3, 4),
+        ("stale", 1, 9),
+        ("current", 8, 8),
+    ]
+    assert covered_lines(records, "current", 10) == 5
+    assert covered_lines(records, "unreviewed", 10) == 0
+    with pytest.raises(ValueError, match="exact source line count"):
+        covered_lines(records, "current", 7)
 
 
 def digest(path: Path) -> str:

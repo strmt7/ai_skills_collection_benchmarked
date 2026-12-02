@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "66c4eca46314ca68effd5bc0876dc557adc7f968",
+  "scope": "Exact source review counts, metadata parsing, and recovery of scoped catalog output writes.",
+  "source_sha256": {
+    "artifacts/research/2026-12-02/publisher-report-review/census.py": "86b3eb6b84efccbf207fa176051c705b0b3ebb25f9d5315186c96ece7b1c1213",
+    "tools/build_catalog.py": "4e882e402489185a2aa07d76a26da2a162b5f648b7d9b36e5675d0248bcee0a9",
+    "tests/test_build_catalog_components.py": "a4e12ee201eb22bb1c24f1b1a54ea5d4f6f1577c02e69865ce41908b479e11dd",
+    "tests/test_catalog_publication.py": "b346f91d121bf149a14bfa3b916093156a4c19bc76c638ee7bd4cb725523861f",
+    "tests/test_native_qualification_index.py": "a9cf3bff00fcb2dbadda9e1fa1a9a98c14b8770ec078113831aefc7b94fb2bb4",
+    "docs/development.md": "0d946bb7c91a470bd503e67df4df5616b42fe14e3007afe88670fa3e7deca59e",
+    "docs/development-status.md": "9d75308141739e13d08cf483cf9cd1e65d09d80fb56d3f8c66b4399a97e8aff9"
+  },
+  "artifacts": {
+    "controls.json": "6a8079c8c965b5899a1227b03c3ca34eb1f093ead3a7dcce82052ecc85f411e8"
+  },
+  "code_read_ranges": [
+    {
+      "path": "artifacts/research/2026-12-02/publisher-report-review/census.py",
+      "first_line": 1,
+      "last_line": 206,
+      "sha256": "86b3eb6b84efccbf207fa176051c705b0b3ebb25f9d5315186c96ece7b1c1213"
+    },
+    {
+      "path": "tools/archive_catalog_source.py",
+      "first_line": 1,
+      "last_line": 216,
+      "sha256": "20daaf85f00e7bfd68cd597a8e7be6529670e9aa2c5da6a3d0de63560d138e7d"
+    },
+    {
+      "path": "tools/_source_history.py",
+      "first_line": 1,
+      "last_line": 110,
+      "sha256": "b17e8498547a7ab737e707f051f223aadafd36ecee74ff50db595685cce2173a"
+    }
+  ],
+  "primary_research": [
+    {
+      "repository": "git/git",
+      "commit": "2fc11e33820f1032ad6f253f386717746a8dce97",
+      "committed_on": "2026-09-25",
+      "path": "Documentation/git-ls-tree.adoc",
+      "blob": "29bde9366d8a2c04824ae239ea3feca8ad9e53a8",
+      "lines": [
+        [
+          54,
+          56
+        ],
+        [
+          81,
+          83
+        ],
+        [
+          131,
+          134
+        ]
+      ],
+      "observation": "Full-tree traversal uses the selected tree root. NUL output preserves path bytes without Git quoting."
+    },
+    {
+      "repository": "git/git",
+      "commit": "2fc11e33820f1032ad6f253f386717746a8dce97",
+      "committed_on": "2026-09-25",
+      "path": "Documentation/git-cat-file.adoc",
+      "blob": "c4ea2524cf18a6037efcce687b94e271f8d3c4ee",
+      "lines": [
+        [
+          109,
+          118
+        ]
+      ],
+      "observation": "Batch mode reads selected Git object data using an explicit object protocol."
+    },
+    {
+      "repository": "agentskills/agentskills",
+      "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+      "committed_on": "2026-11-04",
+      "path": "docs/specification.mdx",
+      "blob": "d9a2db099d905da8b879a5c6f996728073985279",
+      "lines": [
+        [
+          45,
+          55
+        ]
+      ],
+      "observation": "The documented skill format separates YAML metadata and Markdown with standalone delimiter lines."
+    },
+    {
+      "repository": "jekyll/jekyll",
+      "commit": "8c3934fd0271dc709b3d3b91f8b78e12274eeae6",
+      "committed_on": "2020-04-05",
+      "path": "docs/_docs/front-matter.md",
+      "blob": "7b88a15bc105fed4dfe4fdd152f5f9842df8521f",
+      "lines": [
+        [
+          7,
+          19
+        ]
+      ],
+      "observation": "The documented frontmatter convention uses valid YAML between two complete triple-dashed lines."
+    }
+  ],
+  "observations": [
+    "The census verifies each referenced review SHA and joins recorded line ranges to exact file bytes at the requested Git revision.",
+    "Matching line ranges merge without counting overlap twice. Older source revisions retain independent records.",
+    "Frontmatter parsing uses a complete closing delimiter line and preserves the exact body boundary.",
+    "The scoped CLI supplies the journal output order to the existing recovery engine. The default complete-catalog scope remains supported.",
+    "Historical source validation retains the recorded source, scenario and notice identities across later catalog revisions."
+  ]
+}

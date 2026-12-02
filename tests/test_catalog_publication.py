@@ -196,7 +196,8 @@ def test_undeclared_generated_file_rejected(transaction):
     assert_originals(root, original)
 
 
-def test_recovery_cli_uses_observed_versions_after_an_unrecorded_move(transaction, monkeypatch, capsys):
+@pytest.mark.parametrize("scoped", [False, True])
+def test_recovery_cli_uses_observed_versions_after_an_unrecorded_move(transaction, monkeypatch, capsys, scoped):
     root, staged, journal, original = transaction
     relative = "data/catalog.json"
     journal["status"] = "publishing"
@@ -209,8 +210,17 @@ def test_recovery_cli_uses_observed_versions_after_an_unrecorded_move(transactio
     lock.write_text(str(staged), encoding="utf-8")
 
     monkeypatch.setattr(catalog, "ROOT", root)
-    monkeypatch.setattr(catalog, "GENERATED_OUTPUTS", tuple(row["path"] for row in journal["outputs"]))
-    assert catalog.main(["--recover-publication", "--json"]) == 0
+    outputs = tuple(row["path"] for row in journal["outputs"])
+    arguments = ["--recover-publication", "--json"]
+    if scoped:
+        reversed_scope = [item for path in reversed(outputs) for item in ("--recover-output", path)]
+        assert catalog.main([*arguments, *reversed_scope]) == 2
+        assert json.loads(capsys.readouterr().out)["errors"] == ["catalog recovery output identities differ"]
+        assert lock.exists() and not (root / relative).exists()
+        arguments.extend(item for path in outputs for item in ("--recover-output", path))
+    else:
+        monkeypatch.setattr(catalog, "GENERATED_OUTPUTS", outputs)
+    assert catalog.main(arguments) == 0
     result = json.loads(capsys.readouterr().out)
     assert result["ok"] and result["status"] == "rolled_back"
     assert_originals(root, original)

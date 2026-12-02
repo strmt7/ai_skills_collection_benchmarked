@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "66c4eca46314ca68effd5bc0876dc557adc7f968",
+  "source_review_coverage": {
+    "indexed_references": 113,
+    "reviews_with_explicit_ranges": 6,
+    "matched_independent_counter": true,
+    "matching_files": 16,
+    "matching_lines": 4420,
+    "fully_reviewed_files": 16,
+    "files": {
+      "artifacts/research/2026-12-02/publisher-report-review/census.py": {
+        "lines": 160,
+        "source_lines": 160,
+        "complete": true
+      },
+      "tests/test_dependency_lock.py": {
+        "lines": 151,
+        "source_lines": 151,
+        "complete": true
+      },
+      "tests/test_report_publisher_cohort.py": {
+        "lines": 77,
+        "source_lines": 77,
+        "complete": true
+      },
+      "tools/_catalog_publication.py": {
+        "lines": 382,
+        "source_lines": 382,
+        "complete": true
+      },
+      "tools/_lib_b/dependency_graphs.py": {
+        "lines": 76,
+        "source_lines": 76,
+        "complete": true
+      },
+      "tools/_lib_b/io_utils.py": {
+        "lines": 80,
+        "source_lines": 80,
+        "complete": true
+      },
+      "tools/_lib_c/_catalog.py": {
+        "lines": 30,
+        "source_lines": 30,
+        "complete": true
+      },
+      "tools/_native_benchmark_runtime.py": {
+        "lines": 821,
+        "source_lines": 821,
+        "complete": true
+      },
+      "tools/_native_trial_plan.py": {
+        "lines": 286,
+        "source_lines": 286,
+        "complete": true
+      },
+      "tools/check_native_trial_readiness.py": {
+        "lines": 78,
+        "source_lines": 78,
+        "complete": true
+      },
+      "tools/grade_swe_skills_submission.py": {
+        "lines": 665,
+        "source_lines": 665,
+        "complete": true
+      },
+      "tools/package_skills.py": {
+        "lines": 668,
+        "source_lines": 668,
+        "complete": true
+      },
+      "tools/report_publisher_cohort.py": {
+        "lines": 198,
+        "source_lines": 198,
+        "complete": true
+      },
+      "tools/run_swe_skills_trial.py": {
+        "lines": 376,
+        "source_lines": 376,
+        "complete": true
+      },
+      "tools/transfer_benchmark_submission.py": {
+        "lines": 261,
+        "source_lines": 261,
+        "complete": true
+      },
+      "tools/verify_dependency_lock.py": {
+        "lines": 111,
+        "source_lines": 111,
+        "complete": true
+      }
+    }
+  },
+  "census_compatibility": {
+    "revision": "5b04aa5c8125166b7a1327758743ea2b5c9be927",
+    "default_bytes_equal": true,
+    "exact_range_union_control": true,
+    "oversize_range_refused": true
+  },
+  "frontmatter_control": {
+    "source_snapshot": "5b04aa5c8125166b7a1327758743ea2b5c9be927",
+    "catalog_sha256": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+    "committed_mirror_parses_matching": 673,
+    "parsed_inventory_sha256": "e67ef3213bdd9b243af1c7dc1cd9de7a4de4307f8d0bae58933a86eb8f19b0cd",
+    "yaml_version": "6.0.4",
+    "before": {
+      "metadata": {
+        "name": "bounded-syntax",
+        "description": "Catalog the literal ending "
+      },
+      "body": "  with more detail on this line.\n---\n\n# Real workflow\n"
+    },
+    "after": {
+      "metadata": {
+        "name": "bounded-syntax",
+        "description": "Catalog the literal ending --- with more detail on this line."
+      },
+      "body": "\n# Real workflow\n"
+    }
+  },
+  "interrupted_scoped_publication": {
+    "child_exit": 47,
+    "default_scope_result": {
+      "exit": 2,
+      "result": {
+        "ok": false,
+        "mode": "recover",
+        "errors": [
+          "catalog recovery output scope differs"
+        ]
+      }
+    },
+    "exact_ordered_scope_result": "rolled_back",
+    "original_files_restored": 2,
+    "marker_cleared": true,
+    "reversed_paths_rejected_in_test": true
+  },
+  "focused_tests": 155
+}
