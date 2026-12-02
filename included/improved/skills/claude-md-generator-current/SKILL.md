@@ -5,37 +5,31 @@ description: Create, update, or review Claude Code project instructions using th
 
 # Maintain Claude Code project instructions
 
-Apply the collection's [mandatory agent tools](../../../../docs/agent-tools.md)
-and the target repository's controlling instructions before relevant work.
-This experimental guide has not been evaluated in an agent trial.
+Apply the [mandatory agent tools](../../../../docs/agent-tools.md) and target
+repository instructions. This guide is experimental.
 
-Determine whether the user wants a review, a new file, or an update, and which
-project or directory is in scope. Read the applicable existing instructions
-and relevant configuration first. A project can have a root `CLAUDE.md` or
-`.claude/CLAUDE.md`, nested instructions, and `.claude/rules/`; their scopes and
-load behavior differ. Do not modify personal or unrelated instruction files
-unless the request authorizes that scope. Preserve useful existing instructions
-and reconcile conflicts according to the applicable authority and user request.
+Choose review, create, or update for the requested project or directory. Read
+applicable instructions, including ancestor files, `.claude/rules/`, and shared
+`AGENTS.md` files. Preserve relevant policy and limit edits to authorized files.
 
-Identify only facts that help future work: the actual build, test and lint
-commands, necessary setup, generated-file boundaries, and non-obvious project
-conventions. Check commands against the relevant manifests and workflows; run
-safe checks when appropriate. Distinguish verified commands from untested ones,
-and report missing prerequisites or uncertainty. Do not invent project facts,
-commands, directories, or a required section when there is no supporting
-evidence. Respect repository policies when deciding what can be changed.
+Confirm the installed Claude Code version and Project instructions setting.
+With default settings, v2.1.277 and later use `AGENTS.md` as a fallback when the
+working directory and its ancestors lack `CLAUDE.md`, `.claude/CLAUDE.md`, and
+`CLAUDE.local.md`. Check [the documented exceptions](https://code.claude.com/docs/en/memory#agents-md).
+If the shared file meets the request, reuse it. When creating a Claude-specific
+file, preserve shared rules with an import relative to that file, such as
+`@AGENTS.md` from the root `CLAUDE.md` or `@../AGENTS.md` from `.claude/CLAUDE.md`.
+Put the actual import outside code formatting and verify its target.
 
-Write concise, specific instructions appropriate to the project rather than
-enforcing an arbitrary line count. Use path-scoped rules for guidance that applies
-only to matching files when the target supports them. Claude Code expands `@`
-imports into context alongside the importing file; an import organizes content
-but does not by itself reduce the context loaded. Consult the
-[Claude Code memory documentation](https://code.claude.com/docs/en/memory)
-for current syntax, load order, and path escaping before adding imports or rules.
+Record the build, test and lint commands, prerequisites, generated-file
+boundaries, and non-obvious conventions supported by source evidence. Check
+manifests and workflows, run appropriate safe checks, and identify untested
+commands or missing prerequisites. Add sections only when the project needs them.
 
-Use the current agent to prepare the draft; an additional model, provider,
-credential, or particular shell is not a prerequisite. For a review, report
-concrete findings and evidence without changing files unless authorized. For
-an authorized create or update, make the requested change and summarize the
-verified facts and unresolved checks. Follow any actual approval requirement;
-do not ask again when the user has already authorized the action.
+Keep instructions concise. Use path-scoped rules for matching files and consult
+the [memory documentation](https://code.claude.com/docs/en/memory) for import
+syntax and load order. Imports expand into the same context as the parent file.
+
+Draft with the current agent. A review reports findings and evidence. An
+authorized edit updates the requested files and reports verified facts and open
+checks. Follow any approval requirement that applies to the change.

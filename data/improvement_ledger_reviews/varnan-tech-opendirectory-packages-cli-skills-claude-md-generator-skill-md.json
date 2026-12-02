@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+    "skill_dir_sha256": "219fad6228342a6beec2a6aebe8404f0fc24890f34a998a0d1188edb2289fad7",
+    "skill_file_sha256": "73f8d92940af2bbd5aae9777d692c9cd1ac7eba11d9bb585d241c52ad6397ff5"
+  },
+  "base_phases_sha256": "724d68986ca386ef74fe0c5a9c83f3654900100ae03a0641c67e5f22cbc43cc8",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-retired-gemini-model.md",
+          "scope": "Source-bound retired model inventory and official lifecycle documentation; no model API or agent performance test.",
+          "sha256": "b35ea4546482a95e8303997a399f798a4bcacdd5a161b7bf1d8381565a20b17a"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/gemini-retirement/reproduce.py",
+          "scope": "Source-bound retired model inventory and official lifecycle documentation; no model API or agent performance test.",
+          "sha256": "4ac81f4ec14698f1a1bd9f1d1896f87a2703650300376e207b20ae254e8c6476"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/gemini-retirement/source-evidence.json",
+          "scope": "Source-bound retired model inventory and official lifecycle documentation; no model API or agent performance test.",
+          "sha256": "0a51e78d4b4441dd8f7cf8f3de1934ec6a84c359d64dad5832cb42640c66ad43"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/gemini-retirement/windows-result.json",
+          "scope": "Source-bound retired model inventory and official lifecycle documentation; no model API or agent performance test.",
+          "sha256": "24d6b370b831cb9021e083ba3ce12a78614b10943d6b6743435faf5f19608f61"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/gemini-retirement/linux-result.json",
+          "scope": "Source-bound retired model inventory and official lifecycle documentation; no model API or agent performance test.",
+          "sha256": "24d6b370b831cb9021e083ba3ce12a78614b10943d6b6743435faf5f19608f61"
+        },
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "docs/research-claude-md-generator.md",
+          "scope": "Source-bound non-security review and current official Claude documentation; no agent or model API test.",
+          "sha256": "cda121931551c740346816b5a8690ebb3bd45216efd1d88c090b8687018234ed"
+        },
+        {
+          "path": "artifacts/research/2026-11-03/claude-md-generator-review/source-evidence.json",
+          "scope": "Source and documentation observation metadata; raw provider captures remain local, and no agent trial was performed.",
+          "sha256": "ceb4465c57965855bfe37116e937046bf958f98cb5986910773d1f489b038cd5"
+        },
+        {
+          "path": "artifacts/research/2026-12-02/claude-md-shared-instructions/review.json",
+          "sha256": "a3622d2176cab41897bd948b3669cae261a09613504c02cf9d4695c587536a9e"
+        }
+      ],
+      "open_work": [
+        "Review remaining source examples and supporting resources; security-related review is deferred under the owner instruction.",
+        "Independently validate the experimental instructions and agent effectiveness on source-independent tasks.",
+        "Resolve the source license notice question before treating the experimental alternative as release-qualified."
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".env.example": {
+          "sha256": "ff8e9cf2f7ff8f6d12bea96e84e955baec4b76c8a2a8b7757bfe7a692eccd186",
+          "status": "reviewed",
+          "review_scope": "Read the example setup and confirmed its single placeholder belongs to the source workflow's additional provider. The maintained guide uses the active agent."
+        },
+        "README.md": {
+          "review_scope": "Reviewed purpose, setup, prerequisites, examples, the recommended length, and the package's declared license. Checked those statements against the pinned entrypoint and retained notice review.",
+          "sha256": "cd8dd50a454cf5206df9ddb95e0f0d5a356789c617f54fc33835db68f5595a4c",
+          "status": "reviewed"
+        },
+        "SKILL.md": {
+          "review_scope": "Reviewed the complete mirrored workflow, including mode detection, source inspection, draft generation, checks and write approval. Compared instruction routing, scope and context guidance with the current publisher documentation.",
+          "sha256": "73f8d92940af2bbd5aae9777d692c9cd1ac7eba11d9bb585d241c52ad6397ff5",
+          "status": "reviewed"
+        },
+        "evals/evals.json": {
+          "review_scope": "All five supplied evaluation expectations read; they depend on skill-specific output and are not independent agent benchmark evidence.",
+          "sha256": "eb75db5caafd4b6cf02f298246c19469a96cda79e89918ce38e6fa5a58719d6c",
+          "status": "reviewed"
+        },
+        "references/section-guide.md": {
+          "review_scope": "Reviewed every proposed section and its examples. Compared command and architecture evidence requirements with the maintained guide and distinguished illustrative commands from repository facts.",
+          "sha256": "0e127ce5f4cb450cec0eb61142b65f40764ebf3493aa44f0bcb1c7e8d00ea06c",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/claude-md-generator-current/SKILL.md",
+          "scope": "Experimental maintained alternative; not a runtime-readiness repair or an agent efficacy result.",
+          "sha256": "5812997e23c0c89855fbfa1be73ceca8cdcf7f99a39a38784e138763b5d55e76"
+        },
+        {
+          "path": "included/improved/skills/claude-md-generator-current/NOTICE.md",
+          "scope": "Attribution and scope of the experimental alternative.",
+          "sha256": "a474c2c25336b781dbddc9e964c2b3bfae3b4c15e394fe4fd6e4cc81f22c93a5"
+        },
+        {
+          "path": "artifacts/research/2026-12-02/claude-md-shared-instructions/review.json",
+          "sha256": "a3622d2176cab41897bd948b3669cae261a09613504c02cf9d4695c587536a9e"
+        }
+      ],
+      "status": "in_progress"
+    }
+  }
+}

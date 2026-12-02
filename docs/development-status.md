@@ -1,10 +1,10 @@
 # Development status and implementation handoff
 
-This handoff uses `12dd8c2a295d0ae78efb9e3d2bddb260d3accf28` as its published code baseline. The current update verifies pinned source identity before writing research resource inventories. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/12dd8c2a295d0ae78efb9e3d2bddb260d3accf28) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `fe1177548cf7647bbf5e560d476fc8c262c801bc` as its published code baseline. The current update completes the pinned instruction-generator resource review and documents shared project instruction routing. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/fe1177548cf7647bbf5e560d476fc8c262c801bc) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
-- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 178 files. The effective ledger records 30 completed, 283 active, and 360 pending research reviews. Revision has 10 completed, 52 active, 604 pending, and seven inapplicable entries. Evaluation has six active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 178 files. The effective ledger records 31 completed, 282 active, and 360 pending research reviews. Revision has 10 completed, 52 active, 604 pending, and seven inapplicable entries. Evaluation has six active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - Baseline and opt-in maintained ZIP export, verification, and relocation paths have native CPU evidence. The 98-file maintained control carried 24 committed package files across three skills. Export shares the committed inventory's normalized digest checks and records raw Git identities and modes. Aggregate distribution licensing and the intended Python distribution contents remain release decisions. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-02/maintained-package-delivery/controls.json)
 - Codex 0.173.0 discovered all six expected entries in each of two relocated installations. The empty control returned zero package entries. The Linux crawler admission verified 97 installed distributions, 87 provider source files, and 289 browser files. Six official public pages have native, scope-reviewed captures. [Offline client controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json) · [Linux crawler controls](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json)
@@ -54,7 +54,8 @@ This handoff uses `12dd8c2a295d0ae78efb9e3d2bddb260d3accf28` as its published co
 | `e4bdfeaa` | Reproduce the pinned Linux crawler wheel in a new local build stage. | The serial suite passed 3,675 tests with 202 skips. Five hosted coverage reports matched 185 source files. Two offline builds reproduced the wheel. |
 | `9198c38f` | Lock release build inputs and normalize the source archive. | The serial suite passed 3,678 tests with 202 skips. Two offline builds reproduced both archives. Five hosted coverage reports matched 186 source files. |
 | `134c3985` | Preserve native CocoIndex startup errors and verify uv 0.13.12 on Linux. | The serial suite passed 3,679 tests with 202 skips. A fresh offline profile matched all 74 distributions, and a forced startup exit preserved both errors. All five hosted coverage reports matched 186 source files. |
-| `12dd8c2a` | Audit maintained examples and defer imports in the wheel builder CLI. | The serial suite passed 3,679 tests with 202 skips. The audit reproduced all counts and diagnostics. The normal builder command reproduced the admitted wheel offline. |
+| `12dd8c2a` | Audit maintained examples and defer imports in the wheel builder CLI. | The serial suite passed 3,679 tests with 202 skips. The audit reproduced all counts and diagnostics, and the wheel rebuilt offline. All five hosted coverage reports matched 186 source files. |
+| `fe117754` | Verify pinned mirror identity before inventorying research resources. | The serial suite passed 3,682 tests with 202 skips. All 673 catalog identities matched, and seven stale-source fixtures were rejected before writing. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -210,6 +211,25 @@ covered 472 eligible skills and 16,189 files. [Ledger controls](../artifacts/res
    missing files, inconsistent guide hashes, and executable-mode drift. Keep
    exact source and mirror identities with any review written to the ledger.
    [CLI reproducer](../artifacts/research/2026-12-02/ledger-inventory-source/reproduce.py)
+
+#### Shared project instructions in Claude Code
+
+The OpenDirectory instruction-generator review now covers all five pinned
+resources. The maintained guide accounts for Claude Code's default `AGENTS.md`
+fallback in supported versions and preserves the shared instructions when an
+authorized `CLAUDE.md` is added. Its pinned WordPiece count fell from 507 to 466.
+The offline fixture resolved three documented file layouts, ran the exact Node
+test declared by the project, and caught an incorrect relative import.
+[Earlier source review](research-claude-md-generator.md) · [Exact controls](../artifacts/research/2026-12-02/claude-md-shared-instructions/controls.json)
+
+1. Check the installed Claude Code version, effective Project instructions
+   setting, and applicable files in the requested directory and its ancestors.
+   Reuse applicable shared rules and verify import paths from the file that
+   declares them. [Claude Code memory](https://code.claude.com/docs/en/memory#agents-md)
+2. Verify commands against the target repository's manifests. Replay the
+   path fixture from a fresh directory, then qualify actual instruction
+   loading and independently evaluated edits in an approved client session.
+   [Offline reproducer](../artifacts/research/2026-12-02/claude-md-shared-instructions/reproduce.py)
 
 #### Event Hubs TypeScript follow-through
 

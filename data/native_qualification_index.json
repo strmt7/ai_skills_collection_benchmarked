@@ -1141,8 +1141,19 @@
         "tools/manage_improvement_ledger.py",
         "tests/test_improvement_ledger.py",
         "artifacts/research/2026-12-02/ledger-inventory-source/reproduce.py",
-        "docs/skill-improvement-method.md",
-        "docs/development-status.md"
+        "docs/skill-improvement-method.md"
+      ]
+    },
+    {
+      "id": "claude-md-shared-instructions",
+      "review": {
+        "path": "artifacts/research/2026-12-02/claude-md-shared-instructions/review.json",
+        "sha256": "a3622d2176cab41897bd948b3669cae261a09613504c02cf9d4695c587536a9e"
+      },
+      "sources": [
+        "included/improved/skills/claude-md-generator-current/SKILL.md",
+        "docs/development-status.md",
+        "artifacts/research/2026-12-02/claude-md-shared-instructions/reproduce.py"
       ]
     }
   ],
@@ -2486,6 +2497,15 @@
       "review": {
         "path": "artifacts/research/2026-12-02/provider-import-architecture/review.json",
         "sha256": "7306161e5c31f9564920010a25bc935792bef4cb0546ebd75d9e665a9234f5c7"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/ledger-inventory-source/review.json",
+        "sha256": "a1cd8cefa260a0a9918f075e6f01fbc5555645e4729d0079f35c213b7e5dcd4d"
       },
       "superseded_sources": [
         "docs/development-status.md"

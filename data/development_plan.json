@@ -571,6 +571,11 @@
           "path": "artifacts/research/2026-12-02/ledger-inventory-source/review.json",
           "sha256": "a1cd8cefa260a0a9918f075e6f01fbc5555645e4729d0079f35c213b7e5dcd4d",
           "scope": "Research inventory CLI source binding, stale-source rejection controls, and replay of all 673 catalog identities."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/claude-md-shared-instructions/review.json",
+          "sha256": "a3622d2176cab41897bd948b3669cae261a09613504c02cf9d4695c587536a9e",
+          "scope": "All five pinned OpenDirectory instruction-generator resources, documented shared instruction routing and native offline path and command controls."
         }
       ]
     },

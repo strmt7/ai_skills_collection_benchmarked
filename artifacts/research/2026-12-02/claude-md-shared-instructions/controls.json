@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "source_baseline": "fe1177548cf7647bbf5e560d476fc8c262c801bc",
+  "origin_tree": {
+    "source_repository": "Varnan-Tech/opendirectory",
+    "pinned_commit": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+    "package_path": "packages/cli/skills/claude-md-generator",
+    "latest_path_commit_displayed": {
+      "sha": "5ca5bcee685b2bff4f1a89b672ad69fd7f5c0388",
+      "url": "https://github.com/Varnan-Tech/opendirectory/commit/5ca5bcee685b2bff4f1a89b672ad69fd7f5c0388",
+      "observed_committer_time": "2026-05-18T19:48:31Z"
+    },
+    "pinned_files": [
+      {
+        "path": ".env.example",
+        "size": 312,
+        "git_blob": "8a80a1e58466944ba8120cf1e50d726c6bb07a5b",
+        "collection_git_blob": "8a80a1e58466944ba8120cf1e50d726c6bb07a5b",
+        "normalized_collection_sha256": "ff8e9cf2f7ff8f6d12bea96e84e955baec4b76c8a2a8b7757bfe7a692eccd186"
+      },
+      {
+        "path": "README.md",
+        "size": 2714,
+        "git_blob": "3914c0a6a81dd5102705f0f77c5d4b113fd33706",
+        "collection_git_blob": "3914c0a6a81dd5102705f0f77c5d4b113fd33706",
+        "normalized_collection_sha256": "cd8dd50a454cf5206df9ddb95e0f0d5a356789c617f54fc33835db68f5595a4c"
+      },
+      {
+        "path": "SKILL.md",
+        "size": 8205,
+        "git_blob": "24b34c2513f3988736d654f3c770774ef20eacc3",
+        "collection_git_blob": "161cdf6cf980d247abc5e535e3fd07bdc15f3d86",
+        "normalized_collection_sha256": "73f8d92940af2bbd5aae9777d692c9cd1ac7eba11d9bb585d241c52ad6397ff5"
+      },
+      {
+        "path": "evals/evals.json",
+        "size": 3285,
+        "git_blob": "99d378d852e08e3eab9f9514b67a22f831a00a45",
+        "collection_git_blob": "99d378d852e08e3eab9f9514b67a22f831a00a45",
+        "normalized_collection_sha256": "eb75db5caafd4b6cf02f298246c19469a96cda79e89918ce38e6fa5a58719d6c"
+      },
+      {
+        "path": "references/section-guide.md",
+        "size": 5782,
+        "git_blob": "aa4499429658898b9b06d2187feae04be44739e1",
+        "collection_git_blob": "aa4499429658898b9b06d2187feae04be44739e1",
+        "normalized_collection_sha256": "0e127ce5f4cb450cec0eb61142b65f40764ebf3493aa44f0bcb1c7e8d00ea06c"
+      }
+    ]
+  },
+  "primary_documentation": [
+    {
+      "url": "https://code.claude.com/docs/en/memory",
+      "http_status": 200,
+      "native_sha256": "f6c878db9cddb82fc3ec54899bf1f1a36534eaa2f5066d173e03337fe3504aff",
+      "reviewed_extracted_lines": [
+        [
+          172,
+          196
+        ],
+        [
+          359,
+          377
+        ]
+      ],
+      "scope": "Claude Code’s documented shared project instruction fallback, supported version, load rules and relative imports.",
+      "receipt_policy_passed": true
+    }
+  ],
+  "tokenizer": {
+    "name": "pinned CocoIndex WordPiece",
+    "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+  },
+  "instruction_measurement": {
+    "baseline": {
+      "bytes": 2517,
+      "lines": 41,
+      "words": 347,
+      "tokens": 507,
+      "sha256": "5520082197dc78653c9bd20d340b71c8b17578ef6d06968e9ed347e9fca16bd7"
+    },
+    "candidate": {
+      "bytes": 2014,
+      "lines": 35,
+      "words": 259,
+      "tokens": 466,
+      "sha256": "5812997e23c0c89855fbfa1be73ceca8cdcf7f99a39a38784e138763b5d55e76"
+    }
+  },
+  "offline_path_and_command_controls": {
+    "node": "v26.13.1",
+    "skill_sha256": "5812997e23c0c89855fbfa1be73ceca8cdcf7f99a39a38784e138763b5d55e76",
+    "controls": [
+      {
+        "case": "shared-only",
+        "shared_file_resolved": true,
+        "manifest_command_passed": true
+      },
+      {
+        "case": "root-wrapper",
+        "shared_file_resolved": true,
+        "manifest_command_passed": true
+      },
+      {
+        "case": "scoped-wrapper",
+        "shared_file_resolved": true,
+        "manifest_command_passed": true
+      },
+      {
+        "case": "wrong-relative-path",
+        "shared_file_resolved": false,
+        "manifest_command_passed": false
+      }
+    ]
+  },
+  "reviewed_upstream_resources": 5,
+  "bundled_examples": 5,
+  "runtime_scope": "Linux filesystem and Node fixture. The Claude Code routing contract comes from the publisher documentation.",
+  "reproducer_sha256": "65b15c7ef75a7dbb97db0c5853e665592094cd556247e70811a37698e482dd31"
+}
