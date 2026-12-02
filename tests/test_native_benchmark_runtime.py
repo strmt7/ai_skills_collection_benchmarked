@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import tarfile
 from dataclasses import asdict
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, cast
 
 import _native_benchmark_runtime as runtime
 import pytest
@@ -66,6 +67,37 @@ def test_receipt_writer_preserves_an_existing_staging_file(tmp_path: Path) -> No
         runtime.write_json(receipt, {"state": "new"})
     assert staged.read_bytes() == b"existing exclusive writer"
     assert not receipt.exists()
+
+
+def test_native_packet_rejects_oversize_payload_before_serializing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lease = cast(
+        runtime.ContainerLease, SimpleNamespace(client=object(), identity="owned-fixture", owned=lambda identity: {})
+    )
+    monkeypatch.setattr(runtime, "NATIVE_PACKET_MAX_BYTES", 2048)
+
+    def unexpected_archive(*args: object, **kwargs: object) -> None:
+        pytest.fail("over-budget input must exit before building an archive")
+
+    monkeypatch.setattr(tarfile, "open", unexpected_archive)
+    output = tmp_path / "packet"
+    with pytest.raises(ValueError, match="qualified transfer budget"):
+        runtime.stage_inputs(lease, output, {"oversize.bin": b"x" * 2049})
+    assert not output.exists()
+
+
+def test_native_packet_still_enforces_the_actual_padded_archive_size(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lease = cast(
+        runtime.ContainerLease, SimpleNamespace(client=object(), identity="owned-fixture", owned=lambda identity: {})
+    )
+    monkeypatch.setattr(runtime, "NATIVE_PACKET_MAX_BYTES", 2048)
+    output = tmp_path / "packet"
+    with pytest.raises(ValueError, match="qualified transfer budget"):
+        runtime.stage_inputs(lease, output, {"tiny.bin": b"x"})
+    assert not output.exists()
 
 
 def test_runtime_rejects_cli_change_before_engine_use(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

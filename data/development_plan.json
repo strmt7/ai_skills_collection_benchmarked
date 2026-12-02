@@ -206,6 +206,11 @@
           "path": "artifacts/research/2026-12-02/native-receipt-write-review/review.json",
           "sha256": "70266cf8c4c93e424561974a8e550c4aef770171d26c2248672684d9a2600969",
           "scope": "Native evidence write and destination failure controls with zero model calls."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/native-packet-budget-review/review.json",
+          "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6",
+          "scope": "Grader packet limit and isolated content-tree validation with synthetic CPU controls."
         }
       ]
     },
@@ -1008,7 +1013,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Continue the source-bound review of capture content roots and native grader packet assembly. Verify preflight limits, transfer and reconstruction at exact byte boundaries, and source-bound evaluator admission. Expand the matching file and line coverage measure as more source files are reviewed.",
+      "next_action": "Add a reproducible exact-revision count for recorded code review ranges, then continue the file and architecture review through remaining catalog, publication, runtime and skill-processing paths. Verify established consumers and update the held native scope only after a source-bound qualification.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1062,6 +1067,11 @@
           "path": "artifacts/research/2026-12-02/native-receipt-write-review/review.json",
           "sha256": "70266cf8c4c93e424561974a8e550c4aef770171d26c2248672684d9a2600969",
           "scope": "Complete file ranges for native grading, transfer and receipt code plus controlled write retries and disjoint output paths."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/native-packet-budget-review/review.json",
+          "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6",
+          "scope": "Complete native receipt and grading source ranges, bounded packet allocation and unchanged accepted TAR bytes."
         }
       ]
     },

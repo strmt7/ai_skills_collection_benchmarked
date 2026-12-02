@@ -948,12 +948,21 @@
         "sha256": "70266cf8c4c93e424561974a8e550c4aef770171d26c2248672684d9a2600969"
       },
       "sources": [
+        "tools/run_swe_skills_trial.py",
+        "tests/test_native_trial_runner.py"
+      ]
+    },
+    {
+      "id": "native-packet-budget-review",
+      "review": {
+        "path": "artifacts/research/2026-12-02/native-packet-budget-review/review.json",
+        "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6"
+      },
+      "sources": [
         "tools/_native_benchmark_runtime.py",
         "tools/grade_swe_skills_submission.py",
-        "tools/run_swe_skills_trial.py",
         "tests/test_native_benchmark_runtime.py",
         "tests/test_grade_swe_skills_submission.py",
-        "tests/test_native_trial_runner.py",
         "docs/native-benchmark-controller.md",
         "docs/development-status.md"
       ]
@@ -2091,6 +2100,20 @@
         "docs/development-status.md",
         "tests/test_native_trial_runner.py",
         "tools/run_swe_skills_trial.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/native-receipt-write-review/review.json",
+        "sha256": "70266cf8c4c93e424561974a8e550c4aef770171d26c2248672684d9a2600969"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_grade_swe_skills_submission.py",
+        "tests/test_native_benchmark_runtime.py",
+        "tools/_native_benchmark_runtime.py",
+        "tools/grade_swe_skills_submission.py"
       ]
     }
   ],

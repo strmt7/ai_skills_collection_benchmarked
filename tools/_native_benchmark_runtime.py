@@ -701,13 +701,18 @@ class ContainerLease:
             raise
 
 
-INPUT_RECEIVER = r"""
+NATIVE_PACKET_MAX_BYTES = 64 * 1024**2
+
+
+INPUT_RECEIVER = (
+    f"maximum_packet_bytes = {NATIVE_PACKET_MAX_BYTES}\n"
+    + r"""
 import hashlib,json,os,struct,sys
 from pathlib import Path
 size=struct.unpack(">I",sys.stdin.buffer.read(4))[0]
 if not 0<size<=4096:raise ValueError("Invalid transfer header length")
 head=json.loads(sys.stdin.buffer.read(size))
-if set(head)!={"bytes","sha256"} or type(head["bytes"]) is not int or not 0<head["bytes"]<=64*1024**2:
+if set(head)!={"bytes","sha256"} or type(head["bytes"]) is not int or not 0<head["bytes"]<=maximum_packet_bytes:
     raise ValueError("Invalid native transfer header")
 raw=sys.stdin.buffer.read(head["bytes"]+1)
 if len(raw)!=head["bytes"] or hashlib.sha256(raw).hexdigest()!=head["sha256"]:
@@ -717,6 +722,7 @@ with target.open("xb") as output:output.write(raw)
 target.chmod(0o444)
 print(json.dumps({"bytes":len(raw),"sha256":head["sha256"],"uid":os.getuid()}))
 """
+)
 
 STAGE_INPUTS = r"""
 import tarfile
@@ -748,6 +754,10 @@ def stage_inputs(lease: ContainerLease, output: Path, files: dict[str, bytes], *
     identity = lease.identity
     if identity is None or lease.owned(identity) is None:
         raise ValueError("Input staging requires an owned live container")
+    # PAX headers and record padding can increase the actual archive size.
+    minimum_size = 2 * tarfile.BLOCKSIZE + sum(tarfile.BLOCKSIZE + len(data) for data in files.values())
+    if minimum_size > NATIVE_PACKET_MAX_BYTES:
+        raise ValueError("Native task packet exceeds the qualified transfer budget")
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w", format=tarfile.PAX_FORMAT) as archive:
         for name, data in sorted(files.items()):
@@ -756,7 +766,7 @@ def stage_inputs(lease: ContainerLease, output: Path, files: dict[str, bytes], *
             member.size, member.mode = len(data), 0o444
             archive.addfile(member, io.BytesIO(data))
     raw = buffer.getvalue()
-    if not 0 < len(raw) <= 64 * 1024**2:
+    if not 0 < len(raw) <= NATIVE_PACKET_MAX_BYTES:
         raise ValueError("Native task packet exceeds the qualified transfer budget")
     digest = sha256(raw)
     header = json.dumps({"bytes": len(raw), "sha256": digest}).encode()

@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "5b04aa5c8125166b7a1327758743ea2b5c9be927",
+  "scope": "Local CPU sender, reader and grader path controls using owned fixture data.",
+  "model_requests": 0,
+  "oversized_packet": {
+    "measurement": "Peak traced Python allocation during staging. Modules and the input bytes were loaded before measurement.",
+    "before": {
+      "payload_bytes": 67108865,
+      "archive_budget_bytes": 67108864,
+      "peak_additional_python_bytes": 70190934,
+      "native_processes": 0,
+      "output_created": false,
+      "error": "Native task packet exceeds the qualified transfer budget"
+    },
+    "after": {
+      "payload_bytes": 67108865,
+      "archive_budget_bytes": 67108864,
+      "peak_additional_python_bytes": 968,
+      "native_processes": 0,
+      "output_created": false,
+      "error": "Native task packet exceeds the qualified transfer budget"
+    }
+  },
+  "accepted_packet": {
+    "archive_sha256": "9c485a2b3c9d249ef6f7e117628d96e23ab4f0de38dc6b63507e769c8c907c46",
+    "file_count": 3,
+    "packet_bytes": 10338,
+    "transport_sha256": "3175ab39d1aeaf2398ba8c08d6d8638533e8402fac303f6b858e5432c701a712",
+    "native_processes": 0,
+    "exact_transport_bytes_equal": true,
+    "scope": "Three regular files including Unicode and a long name. The fixture verified inventory, bytes, file modes, and the sender acknowledgement."
+  },
+  "guard_controls": {
+    "native_receiver_compiled": true,
+    "header_and_payload_guard": true,
+    "actual_archive_guard_after_padding": true,
+    "native_processes": 0,
+    "output_created": false
+  },
+  "grade_inside_recorded_content_tree": {
+    "before": {
+      "baseline-tree": {
+        "returned_status": "harness_error",
+        "output": true,
+        "receipt_created": true
+      },
+      "submission-tree": {
+        "returned_status": "harness_error",
+        "output": true,
+        "receipt_created": true
+      }
+    },
+    "after": {
+      "baseline-tree": {
+        "raised": "ValueError",
+        "error": "Native grade output must be separate from its input paths",
+        "output": false
+      },
+      "submission-tree": {
+        "raised": "ValueError",
+        "error": "Native grade output must be separate from its input paths",
+        "output": false
+      }
+    }
+  },
+  "source_review_coverage_at_baseline": {
+    "revision": "5b04aa5c8125166b7a1327758743ea2b5c9be927",
+    "tracked_review_references": 112,
+    "reviews_with_explicit_file_ranges": 5,
+    "matching_files": 16,
+    "matching_reviewed_lines": 4394,
+    "fully_reviewed_files": 16,
+    "files": {
+      "artifacts/research/2026-12-02/publisher-report-review/census.py": {
+        "observed": 160,
+        "source_lines": 160,
+        "complete": true
+      },
+      "tests/test_dependency_lock.py": {
+        "observed": 151,
+        "source_lines": 151,
+        "complete": true
+      },
+      "tests/test_report_publisher_cohort.py": {
+        "observed": 77,
+        "source_lines": 77,
+        "complete": true
+      },
+      "tools/_catalog_publication.py": {
+        "observed": 382,
+        "source_lines": 382,
+        "complete": true
+      },
+      "tools/_lib_b/dependency_graphs.py": {
+        "observed": 76,
+        "source_lines": 76,
+        "complete": true
+      },
+      "tools/_lib_b/io_utils.py": {
+        "observed": 80,
+        "source_lines": 80,
+        "complete": true
+      },
+      "tools/_lib_c/_catalog.py": {
+        "observed": 30,
+        "source_lines": 30,
+        "complete": true
+      },
+      "tools/_native_benchmark_runtime.py": {
+        "observed": 811,
+        "source_lines": 811,
+        "complete": true
+      },
+      "tools/_native_trial_plan.py": {
+        "observed": 286,
+        "source_lines": 286,
+        "complete": true
+      },
+      "tools/check_native_trial_readiness.py": {
+        "observed": 78,
+        "source_lines": 78,
+        "complete": true
+      },
+      "tools/grade_swe_skills_submission.py": {
+        "observed": 649,
+        "source_lines": 649,
+        "complete": true
+      },
+      "tools/package_skills.py": {
+        "observed": 668,
+        "source_lines": 668,
+        "complete": true
+      },
+      "tools/report_publisher_cohort.py": {
+        "observed": 198,
+        "source_lines": 198,
+        "complete": true
+      },
+      "tools/run_swe_skills_trial.py": {
+        "observed": 376,
+        "source_lines": 376,
+        "complete": true
+      },
+      "tools/transfer_benchmark_submission.py": {
+        "observed": 261,
+        "source_lines": 261,
+        "complete": true
+      },
+      "tools/verify_dependency_lock.py": {
+        "observed": 111,
+        "source_lines": 111,
+        "complete": true
+      }
+    }
+  },
+  "focused_tests": 267
+}

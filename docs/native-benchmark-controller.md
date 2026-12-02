@@ -11,8 +11,9 @@ python tools/grade_swe_skills_submission.py --task task.json --runtime runtime.j
 ```
 
 Choose a new child directory under `.venv` for grader output. Keep it separate
-from the runtime declaration and both capture directories. The caller must
-stop subject execution before using the repository's bounded collector.
+from the runtime declaration, both capture receipt directories, and the
+content trees named by those receipts. The caller must stop subject execution
+before using the repository's bounded collector.
 Supply its complete `collection` directories, including launch, process,
 native output and result receipts. Keep the pinned baseline capture separate
 from the attempted task.

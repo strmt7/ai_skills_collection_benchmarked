@@ -373,25 +373,41 @@ def _run(
     )
 
 
+def _require_disjoint_grade_output(output: Path, *inputs: Path) -> None:
+    for path in inputs:
+        path = path.resolve()
+        if output.is_relative_to(path) or path.is_relative_to(output):
+            raise ValueError("Native grade output must be separate from its input paths")
+
+
 def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path, output: Path) -> dict[str, Any]:
     """Grade a stopped subject's complete capture and retain every phase's evidence."""
     resolved_output = output.resolve()
     evidence_root = ROOT / ".venv"
     if output.exists() or resolved_output == evidence_root or not resolved_output.is_relative_to(evidence_root):
         raise ValueError("Native grade output must be a new directory in owned ignored state")
-    if any(
-        resolved_output.is_relative_to(path) or path.is_relative_to(resolved_output)
-        for path in (runtime.resolve(), baseline.resolve(), collection.resolve())
-    ):
-        raise ValueError("Native grade output must be separate from its input paths")
-    output.mkdir()
+    _require_disjoint_grade_output(resolved_output, runtime, baseline, collection)
     report: dict[str, Any] = {"status": "harness_error", "score": None, "model_requests": 0, "stage": "validate"}
+    capture_roots: list[Path] = []
+    captures = None
     try:
         task = validate_task(task)
         before, base = completed_capture(baseline, task["collection_policy"])
+        capture_roots.append(base)
         after, submitted = completed_capture(collection, task["collection_policy"])
+        capture_roots.append(submitted)
         if sha256(before) != task["baseline_manifest_sha256"]:
             raise ValueError("Baseline capture differs from the frozen task")
+        captures = before, base, after, submitted
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+        report.update(error_type=type(error).__name__, error=str(error))
+    _require_disjoint_grade_output(resolved_output, *capture_roots)
+    output.mkdir()
+    if captures is None:
+        write_json(output / "result.json", report)
+        return report
+    before, base, after, submitted = captures
+    try:
         plan = plan_handoff(before, after)
         expected_imports = {}
         for name, origin in task["import_origins"].items():

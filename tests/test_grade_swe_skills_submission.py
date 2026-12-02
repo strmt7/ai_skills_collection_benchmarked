@@ -181,6 +181,28 @@ def test_grade_rejects_a_missing_ignored_root_as_output(
     assert not output.exists()
 
 
+@pytest.mark.parametrize("target_index", [0, 1])
+def test_grade_rejects_output_inside_the_recorded_content_tree(
+    tmp_path: Path, frozen_task: dict[str, Any], monkeypatch: pytest.MonkeyPatch, target_index: int
+) -> None:
+    monkeypatch.setattr(controller, "ROOT", tmp_path)
+    root = tmp_path / ".venv"
+    captures = (root / "baseline-receipt", root / "submission-receipt")
+    trees = (root / "baseline-tree", root / "submission-tree")
+    for folder in (*captures, *trees):
+        folder.mkdir(parents=True)
+    for tree in trees:
+        (tree / "SKILL.md").write_bytes(b"frozen capture\n")
+    raw = b"fixture capture manifest"
+    task = {**frozen_task, "baseline_manifest_sha256": hashlib.sha256(raw).hexdigest()}
+    monkeypatch.setattr(controller, "completed_capture", lambda path, policy: (raw, trees[captures.index(path)]))
+    output = trees[target_index] / "native-grade"
+    with pytest.raises(ValueError, match="separate from its input paths"):
+        controller.grade(task, tmp_path / "runtime", captures[0], captures[1], output)
+    assert not output.exists()
+    assert all((tree / "SKILL.md").read_bytes() == b"frozen capture\n" for tree in trees)
+
+
 @pytest.mark.parametrize(
     "change", ["undeclared_path_mode", "missing_framework", "framework_from_source", "missing_project"]
 )

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "5b04aa5c8125166b7a1327758743ea2b5c9be927",
+  "scope": "Native grader packet capacity, preservation of accepted transport bytes, and grade output disjoint from captured contents.",
+  "source_sha256": {
+    "tools/_native_benchmark_runtime.py": "538dae43a9fbe93306aeec4c139a4bb9abb0814fc82a4faf16844c50b74b00f0",
+    "tools/grade_swe_skills_submission.py": "d0ee5273ed64752d807eddd292ddf1204300723a1e40b9a418136ac511e32096",
+    "tests/test_native_benchmark_runtime.py": "573362b02a58eb035b2cbc0a94eb8585212e5282ffaaa5aa7804c8fa6a6211f0",
+    "tests/test_grade_swe_skills_submission.py": "246b8ae32d3e47576db9af6351a777e870c6757236af7ac3041017e354624742",
+    "docs/native-benchmark-controller.md": "3ad2bea007e44d46c90f6557a6b6a3a163a751a2455c86446096dd83c17639a3",
+    "docs/development-status.md": "5c2e3a4ab8e6b707c2de93081ced98b309e414da564c1dfc8a000fe6773c2f2e"
+  },
+  "artifacts": {
+    "controls.json": "52a06403e66dacdc68e2dc370f8eccbf86cf12e257d5533d20353e4e63c2bb1e"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_native_benchmark_runtime.py",
+      "first_line": 1,
+      "last_line": 821,
+      "sha256": "538dae43a9fbe93306aeec4c139a4bb9abb0814fc82a4faf16844c50b74b00f0"
+    },
+    {
+      "path": "tools/grade_swe_skills_submission.py",
+      "first_line": 1,
+      "last_line": 665,
+      "sha256": "d0ee5273ed64752d807eddd292ddf1204300723a1e40b9a418136ac511e32096"
+    }
+  ],
+  "primary_research": [
+    {
+      "repository": "python/cpython",
+      "commit": "8aa5d657e4d3f1a4cca5ff6c976e2e868e0a9056",
+      "committed_on": "2026-11-10",
+      "path": "Lib/tarfile.py",
+      "blob": "18055b987b9ffcd93f6f4b116f7a6ead57683f0c",
+      "lines": [
+        [
+          77,
+          78
+        ],
+        [
+          2172,
+          2188
+        ],
+        [
+          2423,
+          2447
+        ]
+      ],
+      "observation": "Each regular member has a header and payload. The archive writes two final blocks and pads to a TAR record boundary.",
+      "application": "Use the ordinary member headers and final blocks for early rejection. Check the actual encoded bytes after PAX metadata and padding."
+    }
+  ],
+  "observations": [
+    "The sender and embedded receiver use the same packet size limit.",
+    "The new lower bound rejects inevitable oversize before archive creation. The final limit still handles larger PAX headers and padding.",
+    "The accepted PAX archive and its transport header reproduced byte for byte with the updated sender.",
+    "The grader admits capture receipts and checks their content roots before creating output. A failed validation retains diagnostics at a separate eligible destination.",
+    "The controlled measurements used no live evaluator and do not establish native model or task performance."
+  ]
+}
