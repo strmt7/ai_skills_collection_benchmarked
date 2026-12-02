@@ -1,0 +1,5 @@
+# Source notice
+
+Microsoft published the original skill and helper in `microsoft/skills` at `a2c05249c4a20103dd954ca702467aa328aac031` under the MIT license. The archived instruction and helper bytes are in `provenance/`. The retained partitioning and query references follow the pinned mirror's normalization rules. [Original skill](https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-cosmos-py/SKILL.md) · [MIT notice](LICENSE)
+
+The maintained helper corrects the indexing syntax, supplies the SDK's `default_ttl` parameter, and keeps JSON stdout machine-readable. It reports observed settings on existing containers and uses an explicit read path for inspection. Keep the original creation examples and broader SDK guidance available in the source mirror. [Original helper](https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-cosmos-py/scripts/setup_cosmos_container.py)

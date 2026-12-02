@@ -417,7 +417,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Continue the source-bound queue after the Event Hubs TypeScript review. Verify partition recovery and producer capacity in separate qualified controls. Refresh the applicable manifest or repair record after controlled package edits, and qualify independent client activation and comparisons.",
+      "next_action": "Continue the source-bound queue after the Event Hubs TypeScript and Cosmos Python controls. Qualify platform discovery and authorized service behavior, then run independent client activation and prospective comparisons. Preserve the verified source and license for every maintained package.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -546,6 +546,11 @@
           "path": "artifacts/research/2026-12-02/azure-eventhubs-references/review.json",
           "sha256": "cbf0078b6c3850befad3a799c18c6447fde89dabbf7378cd6f983db31ebe7522",
           "scope": "Four Event Hubs TypeScript source resources, exact current publisher comparison and seven native checkpoint controls. The maintained guidance drops 112 pinned-tokenizer tokens."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/azure-cosmos-container-review/review.json",
+          "sha256": "083e3b1f12c9d43e3f16627d05a55d3862985b1a17fc69c7c0db8dfb637cb0c7",
+          "scope": "Same pinned Cosmos source with preserved MIT notice, corrected native SDK payloads, and compact container-only instructions."
         }
       ]
     },

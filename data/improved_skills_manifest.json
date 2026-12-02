@@ -621,6 +621,29 @@
       "source_commit": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
       "source_file_sha256": "24d6ac24476bd5f554e78dd0f6f73f781d1478b2a220989d78a8dc1283701ac5",
       "source_url": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/mutation-testing/skills/mutation-testing/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "license_source_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "original_path": "included/improved/skills/azure-cosmos-container/provenance/original-SKILL.md",
+      "overlay_path": "included/improved/skills/azure-cosmos-container",
+      "overlay_sha256": "e727fd664a1c40f5b43ea0ab0c7cc55ac18a27b1681646653fe85495e9374c83",
+      "package_file_sha256": {
+        "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "NOTICE.md": "0a5750a13372985b3096018855a81b2bd3542456cba7623705c86f028fbb552d",
+        "SKILL.md": "e727fd664a1c40f5b43ea0ab0c7cc55ac18a27b1681646653fe85495e9374c83",
+        "provenance/original-SKILL.md": "0a0dff71d7fe9ed7be54b00ec429f6c4a92b0de9aca0ff9c6232d311ad283009",
+        "provenance/original-setup-cosmos-container.py.txt": "e60aaf3359517aed4e0bc87b6270528e39e938647fc2d594cf7fa1c5a220878e",
+        "references/partitioning.md": "9ce76d29592d91f25952f4ccd97f380424eaf5dd0c70cb348b0b0b3201d9c464",
+        "references/query-patterns.md": "6be381c6602b933d913c5223c08101d2dabbd12d226ea10e37b55d98829d7314",
+        "scripts/setup_cosmos_container.py": "b3c1abc97bfc327bb73929b6105507ce00f967f7dafed3fca7600309401825f6"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-cosmos-py-skill-md",
+      "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "source_file_sha256": "0a0dff71d7fe9ed7be54b00ec429f6c4a92b0de9aca0ff9c6232d311ad283009",
+      "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-cosmos-py/SKILL.md"
     }
   ]
 }

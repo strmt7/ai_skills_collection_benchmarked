@@ -1021,8 +1021,29 @@
         "included/improved/skills/makefile-generator-cpp/test_generator.py",
         "artifacts/research/2026-12-02/committed-overlay-admission/syntax_inventory.py",
         "tools/build_catalog.py",
-        "docs/development-status.md",
         "docs/repository-architecture-review.md"
+      ]
+    },
+    {
+      "id": "azure-cosmos-container-review",
+      "review": {
+        "path": "artifacts/research/2026-12-02/azure-cosmos-container-review/review.json",
+        "sha256": "083e3b1f12c9d43e3f16627d05a55d3862985b1a17fc69c7c0db8dfb637cb0c7"
+      },
+      "sources": [
+        "included/improved/skills/azure-cosmos-container/LICENSE",
+        "included/improved/skills/azure-cosmos-container/NOTICE.md",
+        "included/improved/skills/azure-cosmos-container/SKILL.md",
+        "included/improved/skills/azure-cosmos-container/provenance/original-SKILL.md",
+        "included/improved/skills/azure-cosmos-container/provenance/original-setup-cosmos-container.py.txt",
+        "included/improved/skills/azure-cosmos-container/references/partitioning.md",
+        "included/improved/skills/azure-cosmos-container/references/query-patterns.md",
+        "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py",
+        "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py",
+        "tests/test_azure_cosmos_overlay.py",
+        "artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py",
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md"
       ]
     }
   ],
@@ -2062,6 +2083,7 @@
         "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-status.md",
         "docs/development.md",
         "tools/build_catalog.py",
@@ -2257,6 +2279,15 @@
         "docs/development-status.md",
         "docs/repository-architecture-review.md",
         "tools/validate_improved_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/committed-overlay-admission/review.json",
+        "sha256": "c7960111fae40f059b0eb208f924eb1b9717be92489d9c2dbaba21805ba8b7eb"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
       ]
     }
   ],

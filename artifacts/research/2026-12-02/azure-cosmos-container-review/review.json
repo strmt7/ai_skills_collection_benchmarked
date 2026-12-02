@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "2b2a4a1017671b17f76c081b2b08b35baa3c63b4",
+  "scope": "Maintained Cosmos container helper with exact upstream provenance, machine-readable output, and native SDK serialization control.",
+  "source_sha256": {
+    "included/improved/skills/azure-cosmos-container/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/azure-cosmos-container/NOTICE.md": "0a5750a13372985b3096018855a81b2bd3542456cba7623705c86f028fbb552d",
+    "included/improved/skills/azure-cosmos-container/SKILL.md": "e727fd664a1c40f5b43ea0ab0c7cc55ac18a27b1681646653fe85495e9374c83",
+    "included/improved/skills/azure-cosmos-container/provenance/original-SKILL.md": "230a61ff491af2378b96c37e728810766d7a64ca749c4ed2234bf4cef9e1e43d",
+    "included/improved/skills/azure-cosmos-container/provenance/original-setup-cosmos-container.py.txt": "f078f6f8a27572aa1494946907e5049347a45ee5c10acff5fe9023d859612c33",
+    "included/improved/skills/azure-cosmos-container/references/partitioning.md": "9ce76d29592d91f25952f4ccd97f380424eaf5dd0c70cb348b0b0b3201d9c464",
+    "included/improved/skills/azure-cosmos-container/references/query-patterns.md": "6be381c6602b933d913c5223c08101d2dabbd12d226ea10e37b55d98829d7314",
+    "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py": "b3c1abc97bfc327bb73929b6105507ce00f967f7dafed3fca7600309401825f6",
+    "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py": "e60aaf3359517aed4e0bc87b6270528e39e938647fc2d594cf7fa1c5a220878e",
+    "tests/test_azure_cosmos_overlay.py": "1c21d1e485f3891aa6b1315715f7ba8103ecdef12733128fe0177a52d2e918d3",
+    "artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py": "65cabdf87cd6e229dbc53347b8e984488fd4ef22b51b00a01c37883b4feb848f",
+    "data/improved_skills_manifest.json": "55d0c48a1b56897e3a9663b4f333f0e6abe1d31e88fdfcdf0805eb9622e620c0",
+    "docs/development-status.md": "287b4c2f16fb579500da5ccec7c537853824a278331416abc68fb849d60f794a"
+  },
+  "artifacts": {
+    "controls.json": "0332824f08fd2dbcc855c2af46b6fa3b312bf3da072e2ff9fc9f8042c3c9f6df"
+  },
+  "code_read_ranges": [
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py",
+      "first_line": 1,
+      "last_line": 334,
+      "sha256": "e60aaf3359517aed4e0bc87b6270528e39e938647fc2d594cf7fa1c5a220878e"
+    },
+    {
+      "path": "included/improved/skills/azure-cosmos-container/provenance/original-SKILL.md",
+      "first_line": 1,
+      "last_line": 284,
+      "sha256": "230a61ff491af2378b96c37e728810766d7a64ca749c4ed2234bf4cef9e1e43d"
+    },
+    {
+      "path": "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py",
+      "first_line": 1,
+      "last_line": 142,
+      "sha256": "b3c1abc97bfc327bb73929b6105507ce00f967f7dafed3fca7600309401825f6"
+    },
+    {
+      "path": "tests/test_azure_cosmos_overlay.py",
+      "first_line": 1,
+      "last_line": 98,
+      "sha256": "1c21d1e485f3891aa6b1315715f7ba8103ecdef12733128fe0177a52d2e918d3"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py",
+      "first_line": 1,
+      "last_line": 235,
+      "sha256": "65cabdf87cd6e229dbc53347b8e984488fd4ef22b51b00a01c37883b4feb848f"
+    }
+  ],
+  "primary_research": [
+    {
+      "repository": "Azure/azure-sdk-for-python",
+      "commit": "3e96bca6d065ea66e222114078d57a62b129e83b",
+      "committed_on": "2026-09-16",
+      "path": "sdk/cosmos/azure-cosmos/azure/cosmos/database.py",
+      "blob": "36118b0f1ee2e39b2d0108c2c3f517ffebe5e048",
+      "lines": [
+        [
+          613,
+          632
+        ],
+        [
+          657,
+          671
+        ],
+        [
+          703,
+          715
+        ]
+      ],
+      "observation": "The SDK uses default_ttl and can return observed properties for existing or created containers. Existing settings are read."
+    },
+    {
+      "repository": "Azure/azure-sdk-for-python",
+      "commit": "3e96bca6d065ea66e222114078d57a62b129e83b",
+      "committed_on": "2026-09-16",
+      "path": "sdk/cosmos/azure-cosmos/azure/cosmos/partition_key.py",
+      "blob": "187c0435c840aeaf3b3e9dca8a10cac51975fd6d",
+      "lines": [
+        [
+          130,
+          164
+        ]
+      ],
+      "observation": "The SDK selects Hash for a scalar path and MultiHash for a list."
+    },
+    {
+      "repository": "Azure/azure-sdk-for-python",
+      "commit": "3e96bca6d065ea66e222114078d57a62b129e83b",
+      "committed_on": "2026-09-16",
+      "path": "sdk/identity/azure-identity/azure/identity/_credentials/chained.py",
+      "blob": "cc27042dc41b32b5954876bb10fa8a3da272fa06",
+      "lines": [
+        [
+          69,
+          86
+        ]
+      ],
+      "observation": "The credential chain provides context-managed cleanup."
+    }
+  ],
+  "observations": [
+    "Microsoft\u2019s pinned helper fails Python syntax parsing. The raw archived helper reproduces the mirrored behavior after declared normalization.",
+    "The syntax-only control reproduces the missing serialized TTL and invalid JSON stdout with the actual released SDK.",
+    "The maintained CLI fixes both defects and checks observed settings on existing containers.",
+    "The verified SDK payloads passed eight local cases. Client-side authentication and resource behavior require separate service qualification."
+  ]
+}

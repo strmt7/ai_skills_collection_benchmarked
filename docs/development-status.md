@@ -1,10 +1,10 @@
 # Development status and implementation handoff
 
-This handoff uses `d33a5488369b65095f607c44e45a1d86e2075e42` as its published code baseline. The current update verifies committed overlay payloads, records a native detached overlay control, and inventories syntax across four file types. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/d33a5488369b65095f607c44e45a1d86e2075e42) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `2b2a4a1017671b17f76c081b2b08b35baa3c63b4` as its published code baseline. The current update qualifies a maintained Cosmos container helper with the released SDK and a local transport. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/2b2a4a1017671b17f76c081b2b08b35baa3c63b4) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
-- The catalog contains 673 skills across 15 categories. The maintained manifest covers 30 overlays and 170 files. The effective ledger records 30 completed, 283 active, and 360 pending research reviews. Revision has 10 completed, 52 active, 604 pending, and seven inapplicable entries. Evaluation has six active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 178 files. The effective ledger records 30 completed, 283 active, and 360 pending research reviews. Revision has 10 completed, 52 active, 604 pending, and seven inapplicable entries. Evaluation has six active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - The detached baseline ZIP export, verification, and relocation paths have native CPU evidence. An inventory command supplies the raw Git bytes, modes, provenance, and existing normalized hashes for a selected maintained overlay. Aggregate distribution licensing and the intended Python distribution contents remain release decisions. [Architecture review](repository-architecture-review.md) · [Delivery evidence](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json)
 - The distribution inventory checked 29 of 31 pinned upstream trees. Two requests returned HTTP 404. Both source-lock notices match the original Git blobs and cover 27 catalog entries. Another 32 mirrored skill packages include conventional notice text files. All 30 maintained overlay notices match their recorded normalized digests. Two of those notices have distinct raw Git digests. [Distribution inventory](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json)
@@ -44,10 +44,13 @@ This handoff uses `d33a5488369b65095f607c44e45a1d86e2075e42` as its published co
 | `f14b7f2c` | Compact the 15 category discovery pages and verify every skill guide route. | The pinned tokenizer measured 246,479 fewer tokens and all 673 detailed guides matched byte for byte. The full serial suite passed 3,648 tests with 202 skips. |
 | `e4244c70` | Bind catalog locks to unique mirror identities and exact Git worktree roots. | A real linked worktree passed. The recovery control exercised all 20 process-exit cuts. The full serial suite passed 3,654 tests with 202 skips. |
 | `d33a5488` | Bound detached package Git reads, preserve both installation errors, and repair managed citations. | The full serial suite passed 3,656 tests with 202 skips. Both published-source archives verified the 10 citations and installed after relocation. |
+| `2b2a4a10` | Verify each committed overlay digest and classify the syntax inventory. | The full serial suite passed 3,657 tests with 202 skips. The published inventory reproduced all 30 package reports and 170 file records. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `d33a5488` push completed 14 workflows and 62 jobs. Ten workflows passed overall. All five Offline lanes and the coverage collector succeeded, and the five shards matched 182 committed Python sources. The three previous held gates retained their outcomes. The separately triggered native fuzzing workflow stopped at its latest-stable LLVM version check. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46890046920) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46890046920/job/143503319019) · [LLVM version check](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46890046427/job/143491364814)
 
 - The `e4244c70` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector succeeded. Five downloaded shards matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their outcomes. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46886148928) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46886148928/job/143490143281)
 
@@ -184,6 +187,22 @@ python artifacts/research/2026-12-02/azure-eventhubs-references/reproduce.py \
   --node /path/to/node --npm-cli /path/to/npm-cli.js --output /new/output-directory
 ```
 
+#### Cosmos DB Python helper
+
+The pinned upstream helper stopped at a syntax error. A syntax-only correction still dropped the requested TTL from the released SDK's container request and wrote progress text into JSON stdout. The maintained CLI uses `default_ttl`, reads the SDK's returned settings, and reports mismatched partition paths and TTL. Its separate inspection path reads the container and emits the same JSON format. [Native controls](../artifacts/research/2026-12-02/azure-cosmos-container-review/controls.json) · [SDK create-if-missing contract](https://github.com/Azure/azure-sdk-for-python/blob/3e96bca6d065ea66e222114078d57a62b129e83b/sdk/cosmos/azure-cosmos/azure/cosmos/database.py#L613)
+
+Eight controls used `azure-cosmos` 4.17.1 and `azure-core` 1.41.0 with a local transport. They checked serialized TTL, partition keys, throughput and indexing, existing-container reads, early validation, and response errors. The portable package retains Microsoft's original instruction and helper bytes and MIT notice. The focused container instructions use 438 pinned WordPiece tokens. The full 2,074-token upstream guide provides broader SDK context in provenance. [Maintained instructions](../included/improved/skills/azure-cosmos-container/SKILL.md) · [Source notice](../included/improved/skills/azure-cosmos-container/NOTICE.md)
+
+1. Run the SDK control with both listed wheels and an isolated Python environment containing `requests` and `typing-extensions`. Compare the request payloads and exact JSON response. The control checks the wheel digests and closes its fixture transport. [Control runner](../artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py)
+2. Verify normal install and discovery for the maintained package and its references. For authorized service qualification, use an existing test account and verify observed database and container settings, resource ownership, retry behavior, and cleanup. [Skill improvement method](skill-improvement-method.md) · [SDK release](https://github.com/Azure/azure-sdk-for-python/releases/tag/azure-cosmos_4.17.1)
+3. Keep the local component evidence separate from client activation and paired effectiveness results. Record the publisher source revision and confirm that the candidate works on a task independent of this fixture. [Trial protocol](agent-trial-protocol.md)
+
+```bash
+python3 artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py \
+  --cosmos-wheel /path/to/azure_cosmos-4.17.1-py3-none-any.whl \
+  --core-wheel /path/to/azure_core-1.41.0-py3-none-any.whl
+```
+
 ### P7 dependency and workflow maintenance
 
 1. Resolve the exact official release, platform artifacts, and verify all expected hashes. Preserve unrelated pins. Run the shared-pin test in a locked environment, then verify the audit, reporting, runtime, and bootstrap graph in the platform where each applies. [Dependency procedure](development.md)
@@ -198,13 +217,13 @@ The `16015bc6` inventory found 1,956 recognized source and build configuration f
 
 The reporting review covers the lock verifier, the publisher cohort reporter, and their tests. The cohort CLI now rejects a negative attempt count and a malformed configuration digest. Its valid default JSON reproduces the recorded cohort report byte for byte. The complete file census was reproduced with an independent implementation. [Lock review](../artifacts/research/2026-12-02/portable-report-lock/review.json) · [Cohort review](../artifacts/research/2026-12-02/publisher-report-review/review.json)
 
-At `d33a5488`, indexed review ranges matched 31 files and 8,317 lines, including 30 complete files. The count verifies the coverage recorded so far. Continue adding exact ranges as each file is read and verified. [Review coverage](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+At `2b2a4a10`, indexed review ranges matched 36 files and 9,063 lines, including 35 complete files. The count verifies the coverage recorded so far. Continue adding exact ranges as each file is read and verified. [Review coverage](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 Use `--reviewed` to count the union of the recorded ranges whose file hashes match the selected commit. The count verifies the indexed review records against their exact artifact hashes. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision d33a5488369b65095f607c44e45a1d86e2075e42 --reviewed
+  --revision 2b2a4a1017671b17f76c081b2b08b35baa3c63b4 --reviewed
 ```
 
 ```bash

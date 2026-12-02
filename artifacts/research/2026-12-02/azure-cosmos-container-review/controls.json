@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "baseline_revision": "2b2a4a1017671b17f76c081b2b08b35baa3c63b4",
+  "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+  "source_compile_error_line": 68,
+  "source_instruction_git_blob": "df5b5e301f82569c4bd1d10bce62ad714412a17f",
+  "source_helper_git_blob": "88cb5d064a1c74201a72ec7ea953bab92f5143c7",
+  "source_license_git_blob": "79656060de00aa4659ad2c276d5be8830664d544",
+  "syntax_only_sdk_control": {
+    "real_sdk_cosmos": "4.17.1",
+    "syntax_only_stdout_json_valid": false,
+    "requested_ttl": 90,
+    "ttl_in_container_request": null,
+    "container_request": {
+      "method": "POST",
+      "path": "/dbs/demo/colls",
+      "body": {
+        "id": "orders",
+        "partitionKey": {
+          "paths": [
+            "/tenant",
+            "/day"
+          ],
+          "kind": "MultiHash",
+          "version": 2
+        },
+        "indexingPolicy": {
+          "indexingMode": "consistent",
+          "automatic": true,
+          "includedPaths": [
+            {
+              "path": "/*"
+            }
+          ],
+          "excludedPaths": [
+            {
+              "path": "/large/*"
+            },
+            {
+              "path": "/_etag/?"
+            }
+          ]
+        }
+      },
+      "offer_throughput": "400"
+    },
+    "diagnostic_lines": [
+      "Database: demo",
+      "Container: orders",
+      "Partition key: ['/tenant', '/day']"
+    ]
+  },
+  "released_sdk_transport_control": {
+    "startup_requests": 2,
+    "native_cases": 8,
+    "machine_output": {
+      "database": "demo",
+      "container": "orders",
+      "partition_key": [
+        "/tenant",
+        "/day"
+      ],
+      "partition_kind": "MultiHash",
+      "default_ttl": 90,
+      "indexing_policy": {
+        "indexingMode": "consistent",
+        "automatic": true,
+        "includedPaths": [
+          {
+            "path": "/*"
+          }
+        ],
+        "excludedPaths": [
+          {
+            "path": "/large/*"
+          },
+          {
+            "path": "/_etag/?"
+          }
+        ],
+        "compositeIndexes": [
+          [
+            {
+              "path": "/tenant",
+              "order": "ascending"
+            },
+            {
+              "path": "/day",
+              "order": "ascending"
+            }
+          ]
+        ]
+      },
+      "self_link": "dbs/demo/colls/orders/",
+      "resource_id": "local-orders"
+    },
+    "http_receipts": [
+      {
+        "method": "GET",
+        "path": "",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "POST",
+        "path": "/dbs",
+        "body": {
+          "id": "demo"
+        },
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo/colls/orders",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "POST",
+        "path": "/dbs/demo/colls",
+        "body": {
+          "id": "orders",
+          "partitionKey": {
+            "paths": [
+              "/tenant",
+              "/day"
+            ],
+            "kind": "MultiHash",
+            "version": 2
+          },
+          "indexingPolicy": {
+            "indexingMode": "consistent",
+            "automatic": true,
+            "includedPaths": [
+              {
+                "path": "/*"
+              }
+            ],
+            "excludedPaths": [
+              {
+                "path": "/large/*"
+              },
+              {
+                "path": "/_etag/?"
+              }
+            ],
+            "compositeIndexes": [
+              [
+                {
+                  "path": "/tenant",
+                  "order": "ascending"
+                },
+                {
+                  "path": "/day",
+                  "order": "ascending"
+                }
+              ]
+            ]
+          },
+          "defaultTtl": 90
+        },
+        "offer_throughput": "400"
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo/colls/orders",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo/colls/orders",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo/colls/orders",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo/colls/orders",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo/colls/events",
+        "body": null,
+        "offer_throughput": null
+      },
+      {
+        "method": "POST",
+        "path": "/dbs/demo/colls",
+        "body": {
+          "id": "events",
+          "partitionKey": {
+            "paths": [
+              "/event"
+            ],
+            "kind": "Hash",
+            "version": 2
+          },
+          "defaultTtl": -1
+        },
+        "offer_throughput": null
+      },
+      {
+        "method": "GET",
+        "path": "/dbs/demo/colls/missing",
+        "body": null,
+        "offer_throughput": null
+      }
+    ],
+    "transport_closed": true
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "requests": "2.32.3",
+    "typing_extensions": "4.16.0",
+    "typing_extensions_module_sha256": "4040ca1a1ecbee00d1385c12a93084d1c5bd46f0b774f07e5ae7e91c4f55e696",
+    "cosmos": {
+      "version": "4.17.1",
+      "wheel_sha256": "a33b796d055d1923b6dc7b6195aa1cfb5ae786dbc38771bb4ad702b0e5ec18db"
+    },
+    "core": {
+      "version": "1.41.0",
+      "wheel_sha256": "522b4011e8180b1a3dcd2024396a4e7fe9ac37fb8597db47163d230b5efe892d"
+    }
+  },
+  "entrypoint_context": {
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "previous_wordpiece": 2074,
+    "maintained_wordpiece": 438,
+    "difference": 1636,
+    "scope": "container setup and inspection entrypoint"
+  },
+  "helper_lines": {
+    "pinned": 334,
+    "maintained": 142
+  },
+  "focused_tests_passed": 37,
+  "fixture_module_compiled_without_writing_package_cache": true,
+  "prior_published_review_totals": {
+    "matching_files": 36,
+    "matching_lines": 9063,
+    "fully_reviewed_files": 35
+  }
+}
