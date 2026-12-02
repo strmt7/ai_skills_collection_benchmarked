@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "e4bdfeaaaf613572dcb081f5ab214a7249286cf3",
+  "scope": "Release dependency lock, offline Python artifacts, source-archive normalization and exact payload inspection.",
+  "source_sha256": {
+    ".github/workflows/release.yml": "2aca43e019f9cd845e5f4d03f183892abded5802e20f2d1f794cc4a91e649164",
+    "tools/normalize_release_sdist.py": "d41226e7966eae35cd7984db6e226c5faabc92caeb5c6511c247b5cdc2683100",
+    "tests/test_normalize_release_sdist.py": "2b39b5cff3f219ad8726417ce8398fdd55f422e0f5edbb8e546926583f9d5ce3",
+    "docs/development-status.md": "f54ebee785fadd9d98313fbf2011ddee27a77bb1facd4d166fec0eec46e7c76c"
+  },
+  "artifacts": {
+    "controls.json": "49c0cee90824d9874a257815d89a10b4ae80535c7cc39fb483e93d38e1435105"
+  },
+  "code_read_ranges": [
+    {
+      "path": ".github/workflows/release.yml",
+      "first_line": 1,
+      "last_line": 108,
+      "sha256": "2aca43e019f9cd845e5f4d03f183892abded5802e20f2d1f794cc4a91e649164"
+    },
+    {
+      "path": "tools/normalize_release_sdist.py",
+      "first_line": 1,
+      "last_line": 106,
+      "sha256": "d41226e7966eae35cd7984db6e226c5faabc92caeb5c6511c247b5cdc2683100"
+    },
+    {
+      "path": "tests/test_normalize_release_sdist.py",
+      "first_line": 1,
+      "last_line": 59,
+      "sha256": "2b39b5cff3f219ad8726417ce8398fdd55f422e0f5edbb8e546926583f9d5ce3"
+    }
+  ],
+  "observations": [
+    "The existing manual Release job uses the hashed development environment for validation and offline assembly with CPython 3.14.10 and uv 0.13.9.",
+    "On the baseline, two backend source archives differed in ten member timestamps and their gzip timestamps while preserving the same member contents, modes and types.",
+    "Normalization retains member paths, file contents and modes and replaces the source archive only after producing the complete candidate.",
+    "The exact build input snapshot produced both artifacts twice with networking disabled. Its normalized source archive rebuilt the same wheel.",
+    "The wheel RECORD and offline installation were verified. The wheel contains metadata, and the current source distribution omits operational catalog contents.",
+    "The owner determines which files and notices belong in each eventual release artifact. The native reproduction exercised only setup and build steps."
+  ]
+}

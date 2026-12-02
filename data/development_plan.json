@@ -1167,7 +1167,7 @@
         "R11",
         "R12"
       ],
-      "next_action": "When dependencies pass, audit every R1-R12 requirement, every catalog/resource and manual disposition, native independent confirmation, delivery licenses/portability, current dependencies, effective protections and all final hosted evidence. Report readiness or exact blockers without releasing, tagging or enabling the release workflow.",
+      "next_action": "When dependencies pass, audit every R1-R12 requirement, every catalog/resource and manual disposition, native independent confirmation, delivery licenses/portability, current dependencies, effective protections and all final hosted evidence. Report readiness or exact blockers without releasing, tagging or enabling the release workflow. Decide the intended contents and applicable notices for each release artifact using the verified locked build as the payload baseline.",
       "deliverables": [
         "Complete requirement/evidence matrix",
         "Current hosted and external benchmark acceptance",
@@ -1195,6 +1195,11 @@
           "path": "artifacts/research/2026-12-01/release-distribution-scope/review.json",
           "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2",
           "scope": "Notice inventory of all 31 pinned source scopes, current Python distribution declarations, and the owner-controlled release decision steps."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/locked-release-build/review.json",
+          "sha256": "9f0ec77de15e3b3f53db94d9d258a5b02b36cdf7b765c24b2712f893f70f02df",
+          "scope": "Locked local release build, byte-identical Python artifacts, source payload inventory and offline wheel reconstruction."
         }
       ]
     }

@@ -784,7 +784,6 @@
         "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126"
       },
       "sources": [
-        ".github/workflows/release.yml",
         "docs/skill-improvement-method.md",
         "docs/skill-limitations.md",
         "tests/test_setup_cocoindex_linux.py",
@@ -1099,7 +1098,19 @@
       },
       "sources": [
         "tools/build_crawl4ai_wheel_linux.py",
-        "toolchains/crawl4ai/README.md",
+        "toolchains/crawl4ai/README.md"
+      ]
+    },
+    {
+      "id": "locked-release-build",
+      "review": {
+        "path": "artifacts/research/2026-12-02/locked-release-build/review.json",
+        "sha256": "9f0ec77de15e3b3f53db94d9d258a5b02b36cdf7b765c24b2712f893f70f02df"
+      },
+      "sources": [
+        ".github/workflows/release.yml",
+        "tools/normalize_release_sdist.py",
+        "tests/test_normalize_release_sdist.py",
         "docs/development-status.md"
       ]
     }
@@ -2118,6 +2129,7 @@
       },
       "superseded_sources": [
         ".gitattributes",
+        ".github/workflows/release.yml",
         "AGENTS.md",
         "docs/agent-tools.md",
         "docs/installation.md",
@@ -2403,6 +2415,15 @@
       "superseded_sources": [
         "docs/development-status.md",
         "toolchains/crawl4ai/README.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/linux-wheel-builder/review.json",
+        "sha256": "8a00baaadca2e8bc36db7a0722719c1ea2a97e1d7e6325b990472852a5a6aef9"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
       ]
     }
   ],

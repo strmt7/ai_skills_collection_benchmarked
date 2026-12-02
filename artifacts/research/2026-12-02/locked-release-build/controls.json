@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "workflow_sha256": "2aca43e019f9cd845e5f4d03f183892abded5802e20f2d1f794cc4a91e649164",
+  "normalizer_sha256": "d41226e7966eae35cd7984db6e226c5faabc92caeb5c6511c247b5cdc2683100",
+  "development_lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+  "declared_trigger": "workflow_dispatch",
+  "build_input_snapshot": {
+    "source_tree": "57779e37e294511e903b5c1ab37f1c60c2bb971c",
+    "collection_parent": "e4bdfeaaaf613572dcb081f5ab214a7249286cf3",
+    "python": "3.14.10",
+    "uv": "0.13.9",
+    "source_archive_sha256": "cae5ab76b8c674e0d1b8337f6428501ea50b5eeba95a14ab3b8d7a5077ac5438",
+    "wheel_sha256": "ffd582b163eaed98ae051d1e4bee6199035245abd3ee01cc0d0351ed53dd596c",
+    "source_archive_regular_files": 227,
+    "source_archive_operational_files": {
+      "tools": 0,
+      "included": 0,
+      "data": 0
+    },
+    "network_isolated_reproduced_artifacts": 2,
+    "wheel_rebuilt_from_normalized_source": true,
+    "wheel_file_payload_unchanged": true
+  },
+  "baseline_source_revision": "8d7e20bde885e2899c323322b56fe26a84b0dad0",
+  "baseline_before_normalization": {
+    "source_archive_file_contents_matched": true,
+    "differing_member_timestamps": 10,
+    "differing_gzip_timestamps": true
+  },
+  "baseline_normalized_source_archive": {
+    "sha256": "605b0ebfbf03692e10d7b0fb7414c9ac9becd3644c21c3561e8eab6afbbda5e7",
+    "members": 229,
+    "files": 226,
+    "source_date_epoch": 1796228175,
+    "source_members_preserved": true,
+    "two_independent_sources_byte_identical": true,
+    "idempotent": true,
+    "wheel_reproduced_offline": true
+  },
+  "baseline_wheel": {
+    "sha256": "7b912b12de07e9e108355f1f7bab959135c14c175ef3724aead6087da180be46",
+    "members": 4,
+    "record_verified": true,
+    "rebuilt_identically_from_sdist": true,
+    "installed_version": "0.2.0",
+    "metadata_only": true,
+    "license_expression_present": false
+  },
+  "public_documentation": [
+    {
+      "url": "https://packaging.python.org/en/latest/specifications/source-distribution-format/",
+      "status": 200,
+      "native_sha256": "b564c77e14fb0519a9ec52f7bb4e7854e00654c1e7471ee5ab0782f4ea393911",
+      "reviewed_extracted_lines": [
+        [
+          96,
+          101
+        ]
+      ],
+      "scope": "The required archive root and metadata, relative license paths, and its contract as build input.",
+      "receipt_policy_passed": true
+    },
+    {
+      "url": "https://setuptools.pypa.io/en/latest/userguide/miscellaneous.html",
+      "status": 200,
+      "native_sha256": "0b23a8065944b90273ae24bb79dfaeabb1ce8fd50f753e7d64a78f69b82b98f1",
+      "reviewed_extracted_lines": [
+        [
+          65,
+          81
+        ],
+        [
+          132,
+          137
+        ]
+      ],
+      "scope": "Which source distribution files are included by default and the effect of package-data placement on wheels.",
+      "receipt_policy_passed": true
+    },
+    {
+      "url": "https://peps.python.org/pep-0639/",
+      "status": 200,
+      "native_sha256": "15e035c92a904da5f853017faf060ee684a4a3e69bdcfee8a54a08a9909a76f3",
+      "reviewed_extracted_lines": [
+        [
+          116,
+          122
+        ],
+        [
+          191,
+          198
+        ]
+      ],
+      "scope": "The package-specific SPDX expression and license-file fields in core metadata.",
+      "receipt_policy_passed": true
+    },
+    {
+      "url": "https://docs.astral.sh/uv/concepts/projects/build/",
+      "status": 200,
+      "native_sha256": "135ea9b5ea04dc253a1f63546dc252c77b25305bbe1a0a75b5ddf9b3f5cad493",
+      "reviewed_extracted_lines": [
+        [
+          123,
+          135
+        ]
+      ],
+      "scope": "The build frontend selects Python and calls the existing backend, which determines artifact contents.",
+      "receipt_policy_passed": true
+    }
+  ]
+}

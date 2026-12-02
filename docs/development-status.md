@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `8d7e20bde885e2899c323322b56fe26a84b0dad0` as its published code baseline. The current update reproduces the Linux Crawl4AI wheel from the pinned source with a network-disabled build. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/8d7e20bde885e2899c323322b56fe26a84b0dad0) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `e4bdfeaaaf613572dcb081f5ab214a7249286cf3` as its published code baseline. The current update locks the manual release build inputs and makes the source archive reproducible. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e4bdfeaaaf613572dcb081f5ab214a7249286cf3) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -50,7 +50,8 @@ This handoff uses `8d7e20bde885e2899c323322b56fe26a84b0dad0` as its published co
 | `b3d3f9d1` | Repair the Cosmos container helper and preserve Microsoft's original instructions, helper, and MIT license. | The published helper reproduced eight controls with the released SDK and an in-memory transport. All 31 inventories matched across 178 files. The full serial suite passed 3,662 tests with 202 skips. |
 | `c30d7732` | Export maintained packages with deterministic discovery and provenance. Stabilize the Cosmos mirror's Windows checkout bytes. | The serial suite passed 3,667 tests with 202 skips. The relocated three-skill archive passed 14 controls. The targeted hosted Windows retry and collector passed, and all five raw coverage reports matched 183 source files. |
 | `d4169e3c` | Admit the Linux crawler profile and qualify offline skill discovery in Codex 0.173.0. | The serial suite passed 3,669 tests with 202 skips. Both skill archive formats discovered the same six routes. All five hosted Offline lanes and the collector passed, and the raw coverage reports matched 183 source files. |
-| `8d7e20bd` | Add managed Linux crawler setup and recovery. | The serial suite passed 3,674 tests with 202 skips. The published installer verified 97 distributions and 289 browser files in the relocated profile. |
+| `8d7e20bd` | Add managed Linux crawler setup and recovery. | The serial suite passed 3,674 tests with 202 skips. All five hosted Offline lanes and the collector passed, and the raw coverage reports matched 184 source files. |
+| `e4bdfeaa` | Reproduce the pinned Linux crawler wheel in a new local build stage. | The serial suite passed 3,675 tests with 202 skips. Two network-disabled builds reproduced the exact wheel admitted by the managed installer. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -225,29 +226,29 @@ python3 artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py
 
 ### Whole-repository code and architecture review
 
-The `d4169e3c` inventory found 23,306 tracked blobs and 3,752,567 text lines. It found 1,968 recognized source and build files with 531,054 lines. Each review record identifies the exact file revision and ranges read, including runnable examples in Markdown. [Census baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/d4169e3cb5c9c1d05c110979378e2cd9270fd5d8)
+The `e4bdfeaa` inventory found 23,314 tracked blobs and 3,753,632 text lines. It found 1,972 recognized source and build files with 531,771 lines. Each review record identifies the exact file revision and ranges read, including runnable examples in Markdown. [Census baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e4bdfeaaaf613572dcb081f5ab214a7249286cf3)
 
 The reporting review covers the lock verifier, the publisher cohort reporter, and their tests. The cohort CLI now rejects a negative attempt count and a malformed configuration digest. Its valid default JSON reproduces the recorded cohort report byte for byte. The complete file census was reproduced with an independent implementation. [Lock review](../artifacts/research/2026-12-02/portable-report-lock/review.json) · [Cohort review](../artifacts/research/2026-12-02/publisher-report-review/review.json)
 
-At `d4169e3c`, indexed review ranges matched 50 files and 12,028 lines, including 49 complete files. Add exact ranges as each file is read and verified. [Review range method](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+At `e4bdfeaa`, indexed review ranges matched 54 files and 12,745 lines, including 53 complete files. Add exact ranges as each file is read and verified. [Review range method](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 Use `--reviewed` to count the union of the recorded ranges whose file hashes match the selected commit. The count verifies the indexed review records against their exact artifact hashes. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision d4169e3cb5c9c1d05c110979378e2cd9270fd5d8 --reviewed
+  --revision e4bdfeaaaf613572dcb081f5ab214a7249286cf3 --reviewed
 ```
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision d4169e3cb5c9c1d05c110979378e2cd9270fd5d8 --files > source-census.json
+  --revision e4bdfeaaaf613572dcb081f5ab214a7249286cf3 --files > source-census.json
 ```
 
 1. Trace the catalog generator through its command, manifest readers, output writer, detached ZIP consumer, and regeneration tests. Check a fresh generated catalog against the committed bytes. Document which consumers depend on fields, ordering, and normalized file hashes before moving code. [Architecture inventory](repository-architecture-review.md)
 2. Read the installer, package verifier, native capture, and evaluator by execution path. Exercise a qualified package from outside the checkout, a relocated install path, and one failure at each handoff. Bind the input, output, and producer revision in the review records. [Detached package controls](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json) · [Transfer guide](native-source-topology.md)
 3. Use the census and each file's source digest and reviewed line ranges to track coverage. Review runnable Markdown examples and bundled resources through the existing skill ledger. Attach fixes to maintained overlays with their provenance. [Skill review method](skill-improvement-method.md)
 4. Use recent primary documentation to test architecture choices. Agent Skills documents progressive loading and paired evaluation with token costs. SWE-bench documents separate build and evaluation logs and a result cache keyed by run and instance. Use these references to check this repository's actual consumer and result identities before changing its interfaces. [Agent Skills specification](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx) · [Agent Skills evaluation guide](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/skill-creation/evaluating-skills.mdx) · [SWE-bench harness](https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/README.md)
-5. To extend public-page research on Linux, first qualify an isolated installation of the pinned Crawl4AI runtime. Two native builds reproduced the Linux wheel and matched all 87 pinned runtime files. CPython 3.13.18 resolved a 96-package Linux wheel graph. Verify its complete installation, browser process policy, and a real isolated page capture before admitting web-page evidence from that Linux profile. [Linux qualification evidence](../artifacts/research/2026-12-02/publisher-report-review/controls.json) · [Crawl4AI setup](../toolchains/crawl4ai/README.md)
+5. Use the managed Linux crawler for public-page research. Build the pinned wheel from source for a new installation, verify the live isolated browser, and record each document's native digest and relevant scope before citing it. [Linux build evidence](../artifacts/research/2026-12-02/linux-wheel-builder/controls.json) · [Crawl4AI setup](../toolchains/crawl4ai/README.md)
 6. Verify each refactor with the normal entry points and representative failure cases. Measure context, runtime, or artifact size where the change makes an efficiency claim. Retain independent task and scoring evidence for model performance claims. [Benchmark protocol](agent-trial-protocol.md)
 
 ### Catalog generation and detached delivery
@@ -310,6 +311,30 @@ python3 artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py m
   --baseline e4244c704a1a7869b90b62bbc78bd9d32dbf4fff --scratch /existing/scratch
 python3 artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py links /path/to/skills.zip
 ```
+
+### Locked release build and source archive
+
+The manual Release workflow provisions the validated development lock with
+CPython 3.14.10 and the repository's pinned uv. Artifact assembly uses that
+environment offline. Setuptools determines the package contents. The normalizer
+uses the commit timestamp for the source archive and preserves member paths,
+contents and modes. The native controls reproduced both artifacts twice and
+rebuilt an identical wheel from the normalized source archive.
+[Native release build controls](../artifacts/research/2026-12-02/locked-release-build/controls.json) · [PyPA source distribution format](https://packaging.python.org/en/latest/specifications/source-distribution-format/) · [uv build contract](https://docs.astral.sh/uv/concepts/projects/build/)
+
+1. Prepare the locked validation environment from a fresh checkout. Use the
+   selected commit timestamp and a new output directory when assembling the
+   artifacts. Record the lock digest, source archive digest and wheel digest.
+   [Locked build commands](../.github/workflows/release.yml) · [Normalizer](../tools/normalize_release_sdist.py)
+2. Verify each wheel RECORD member, compare source archive member paths and
+   modes, and reconstruct and install the wheel from the source distribution.
+   The packaged wheel currently contains project metadata, and the source
+   archive omits the operational catalog, skills and tools.
+   [Native replay results](../artifacts/research/2026-12-02/locked-release-build/controls.json) · [Setuptools file selection](https://setuptools.pypa.io/en/latest/userguide/miscellaneous.html)
+3. Decide the role and contents of each release artifact. For a distribution
+   that includes maintained code or upstream skill files, record the applicable
+   terms and notices for that exact payload and verify their presence after
+   installation. [Distribution inventory](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json) · [PEP 639](https://peps.python.org/pep-0639/)
 
 ### Committed overlay admission and code inventory
 
