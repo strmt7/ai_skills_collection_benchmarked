@@ -998,7 +998,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Continue the source-bound file review from the catalog generator through detached package delivery, installation, native capture, and evaluation. Use the census and per-file line ranges, maintain compatibility at verified consumer boundaries, and use current primary sources and measured controls.",
+      "next_action": "Continue the source-bound review through the native controller, admitted source transfer, evaluator execution, attempt evidence, and score reuse. Use exact catalog and detached package consumer checks for later installation changes and record the coverage and receipts for each reviewed path.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1037,6 +1037,11 @@
           "path": "artifacts/research/2026-12-02/publisher-report-review/review.json",
           "sha256": "2ce74cc46b61a8e3f519c924a31a362c7f456fdb87bf963b45c81f2af7b19547",
           "scope": "Exact repository source inventory, publisher report input and compatibility controls, and primary research for progressive loading and evaluator identity."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/catalog-generation-boundaries/review.json",
+          "sha256": "067db89d1fb885712ebcd65b41e5ef7a6f7a3121f526becf3e548eabff32feda",
+          "scope": "Native catalog source replay, explicit staging and dependency input roots, and byte-identical detached delivery."
         }
       ]
     },

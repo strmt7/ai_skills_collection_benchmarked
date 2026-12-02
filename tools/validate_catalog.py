@@ -250,7 +250,10 @@ def validate_catalog(report: Report) -> None:
     )
     install_names = [entry["install_name"] for entry in catalog if isinstance(entry.get("install_name"), str)]
     report.require(len(install_names) == len(set(install_names)), "duplicate catalog install_name")
-    report.require(all(len(name) <= 80 for name in install_names), "catalog install_name value exceeds path policy")
+    report.require(
+        all(len(name) <= build_catalog.INSTALL_NAME_MAX_LENGTH for name in install_names),
+        "catalog install_name value exceeds path policy",
+    )
 
     declared_pins = build_catalog.source_pins(build_catalog.SOURCES)
     locked_skills = {}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -340,6 +341,55 @@ def test_generator_complete_roundtrip_and_freshness(complete_generator, monkeypa
     assert (root / "docs/methodology.md").read_text() == "drift"
 
 
+def test_generator_reads_dependency_graph_from_the_collection_root(complete_generator, capsys):
+    root, sources = complete_generator
+    source = sources / "fixture/skills/example"
+    qualified = root / "qualified"
+    for folder, version in ((source, "1.0.0"), (qualified, "1.1.0")):
+        dependencies = {"fixture": f"^{version}"}
+        catalog.write_json(folder / "package.json", {"name": "example", "dependencies": dependencies})
+        catalog.write_json(
+            folder / "package-lock.json",
+            {"lockfileVersion": 3, "packages": {"": {"dependencies": dependencies}}},
+        )
+    originals = {name: (source / name).read_bytes() for name in ("package.json", "package-lock.json")}
+    replacements = {name: (qualified / name).read_bytes() for name in originals}
+    registry = root / "data/dependency_graphs.json"
+    catalog.write_json(
+        registry,
+        {
+            "graphs": [
+                {
+                    "id": "fixture-graph-1.1",
+                    "source_repo": "fixture/example",
+                    "source_commit": "a" * 40,
+                    "source_path": "skills/example/SKILL.md",
+                    "direct_floors": {"fixture": "^1.1.0"},
+                    "files": {
+                        name: {
+                            "source_sha256": hashlib.sha256(original).hexdigest(),
+                            "replacement_path": f"qualified/{name}",
+                            "replacement_sha256": hashlib.sha256(replacements[name]).hexdigest(),
+                        }
+                        for name, original in originals.items()
+                    },
+                }
+            ]
+        },
+    )
+    original_registry = registry.read_bytes()
+    assert catalog.main(["--source-root", str(sources), "--json"]) == 0
+    capsys.readouterr()
+    [entry] = json.loads((root / "data/skills_catalog.json").read_bytes())
+    assert entry["dependency_graph"] == "fixture-graph-1.1"
+    mirror = root / entry["mirrored_path"]
+    assert {name: (mirror / name).read_bytes() for name in replacements} == replacements
+    assert catalog.main(["--source-root", str(sources), "--check", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["different_outputs"] == []
+    assert {name: (source / name).read_bytes() for name in originals} == originals
+    assert registry.read_bytes() == original_registry
+
+
 @pytest.fixture
 def scoped_generator(complete_generator, capsys):
     root, sources = complete_generator
@@ -602,7 +652,7 @@ def test_generator_late_failure_does_not_publish_metadata(complete_generator, mo
 
 def test_generator_missing_output_does_not_delete_existing_files(complete_generator, monkeypatch):
     root, sources = complete_generator
-    monkeypatch.setattr(catalog, "write_agent_ready_skills", lambda entries: None)
+    monkeypatch.setattr(catalog, "write_agent_ready_skills", lambda entries, **kwargs: None)
     with pytest.raises(ValueError, match="required generated output is missing"):
         catalog.main(["--source-root", str(sources)])
     assert (root / "README.md").read_text() == "previous README"

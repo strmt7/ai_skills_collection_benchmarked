@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "d7f5ad8d7b2fd7e8765b49fbd47d967b7b5de429",
+  "long_install_name_replay": {
+    "pinned_git_inputs": [
+      {
+        "declared_repo": "catalog-fixtures/long-repository-name-for-collision-one",
+        "tree": "3fb51811740c9862a515e7d6d2d9193b297149be",
+        "commit": "19db6b37d166ef573bd0603c9c7ad437b578e763"
+      },
+      {
+        "declared_repo": "catalog-fixtures/long-repository-name-for-collision-two",
+        "tree": "3fb51811740c9862a515e7d6d2d9193b297149be",
+        "commit": "19db6b37d166ef573bd0603c9c7ad437b578e763"
+      }
+    ],
+    "valid_declared_name_chars": 63,
+    "before": {
+      "publication_exit": 0,
+      "install_name_lengths": [
+        102,
+        102
+      ],
+      "check_exit": 2,
+      "check_errors": [
+        "source-lock installation name is not canonical"
+      ],
+      "catalog_sha256": "066b03f2e5a1afa8b5f22b9720768946bd26372d17c5b114db97e56c77efeca9"
+    },
+    "after": {
+      "publication_exit": 0,
+      "install_names": [
+        "bounded-portable-agent-instructions-for-reproducible-app-builds-lon-f3dd5c02fe91",
+        "bounded-portable-agent-instructions-for-reproducible-app-builds-lon-2a15e75fcde7"
+      ],
+      "install_name_lengths": [
+        80,
+        80
+      ],
+      "agent_ready_aliases": [
+        "bounded-portable-agent-instructions-for-reproducibl-50e033755f05",
+        "bounded-portable-agent-instructions-for-reproducibl-28b9085ba9de"
+      ],
+      "check_exit": 0,
+      "different_outputs": [],
+      "catalog_sha256": "79afcf5f5e4474c8a9a7214a25d07d0440c3cb9e153e42043bd21c7c5f2e5cff"
+    }
+  },
+  "dependency_declaration_root": {
+    "pinned_source_commit": "49e255e329bb664ce4f63f698e740319014fb6e5",
+    "catalog_fixture_initial_commit": "48ea4ebf36c438e30002de0568a11d630f094871",
+    "registry_sha256": "26792eb66a71e036d4d0d361cac73f64b4915cb0fd517bb34426965a2382708d",
+    "before": {
+      "publication_exit": 2,
+      "publication_errors": [
+        "dependency graph metadata differs from declared policy"
+      ],
+      "catalog_output_exists": false
+    },
+    "after": {
+      "publication_exit": 0,
+      "published_exact_qualified_files": {
+        "package.json": "528fbca82f41a82ca7f000b7e0d0d0fa681bef61639274116a855aa95b3ce8c2",
+        "package-lock.json": "dabd4b73e6258d81353cdf93a09743c40d19703a493c061ac8d0d2fdf10a46ad"
+      },
+      "source_checkout_clean": true,
+      "check_exit": 0,
+      "different_outputs": []
+    }
+  },
+  "existing_catalog_and_detached_package": {
+    "revision": "2c26cc06d25f638c4c5998579eddf7707c04b548",
+    "catalog_rows": 673,
+    "catalog_rows_sha256": "03d608839d4ae1e697435281bcbf22533e1172abf7b8925e2f8c5038ab3101dd",
+    "selected_skill": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",
+    "install_name_length": 67,
+    "agent_ready_name": "ai-regression-testing-third-party-ecc-v1-10-0-ai-re-7cdffa776685",
+    "package": {
+      "collection_commit": "2c26cc06d25f638c4c5998579eddf7707c04b548",
+      "skills": 1,
+      "files": 68,
+      "sha256": "a4f860f5dc38f3ab0eb86c5536cf3d8950bbbcdf487633eb4769c4ebfb7c2d41"
+    },
+    "replayed_rows_equal": true,
+    "zip_bytes_equal": true,
+    "zip_bytes": 963851,
+    "relocated_extraction": {
+      "extracted_report": {
+        "collection_commit": "2c26cc06d25f638c4c5998579eddf7707c04b548",
+        "skills": 1,
+        "files": 68,
+        "sha256": "a4f860f5dc38f3ab0eb86c5536cf3d8950bbbcdf487633eb4769c4ebfb7c2d41"
+      },
+      "alias": "ai-regression-testing-third-party-ecc-v1-10-0-ai-re-7cdffa776685",
+      "alias_chars": 64,
+      "file_digests": 68,
+      "source_link_resolved": true,
+      "unicode_space_relocation": true
+    }
+  },
+  "crawl4ai_linux_download_measurement": {
+    "observed_on": "2026-12-02",
+    "matching_wheels": [
+      {
+        "package": "playwright",
+        "version": "1.65.2",
+        "minimum_matching_wheel": {
+          "file": "playwright-1.65.2-py3-none-manylinux1_x86_64.whl",
+          "bytes": 53474566,
+          "sha256": "58932d35f56767ab7ebcdd3d4a733bfb3e62a1a5bc43c08e28b9fa9b3e61cf33"
+        },
+        "metadata_url": "https://pypi.org/pypi/playwright/1.65.2/json"
+      },
+      {
+        "package": "patchright",
+        "version": "1.64.4",
+        "minimum_matching_wheel": {
+          "file": "patchright-1.64.4-py3-none-manylinux1_x86_64.whl",
+          "bytes": 48461604,
+          "sha256": "a580aee16e89ef2552c67e8f388bbaf1b7d31b4b51211a1d4b584302b9feb69f"
+        },
+        "metadata_url": "https://pypi.org/pypi/patchright/1.64.4/json"
+      },
+      {
+        "package": "numpy",
+        "version": "2.5.5",
+        "minimum_matching_wheel": {
+          "file": "numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "bytes": 15713899,
+          "sha256": "824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4"
+        },
+        "metadata_url": "https://pypi.org/pypi/numpy/2.5.5/json"
+      },
+      {
+        "package": "pillow",
+        "version": "13.0.0",
+        "minimum_matching_wheel": {
+          "file": "pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "bytes": 7142544,
+          "sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582"
+        },
+        "metadata_url": "https://pypi.org/pypi/pillow/13.0.0/json"
+      }
+    ],
+    "minimum_download_bytes": 124792613,
+    "scope": "Smallest Linux x86_64 wheels accepted by the resolved lock for CPython 3.13.18 and the stated manylinux target. Four of 96 packages. The installed graph and browser capture require separate native qualification."
+  },
+  "focused_tests": 156
+}

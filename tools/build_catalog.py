@@ -798,6 +798,7 @@ GENERIC_SKILL_PATH_PARTS = {
     "skills",
 }
 GENERIC_REPO_NAMES = {"skill", "skills"}
+INSTALL_NAME_MAX_LENGTH = 80
 
 
 def repo_identity_slug(source_repo: str) -> str:
@@ -821,6 +822,14 @@ def base_install_name(skill_name: str, source_path: str) -> str:
     return source_path_slug(source_path)
 
 
+def _shorten_slug(value: str, max_length: int) -> str:
+    if len(value) <= max_length:
+        return value
+    suffix = hashlib.sha256(value.encode("utf-8")).hexdigest()[:12]
+    prefix = value[: max_length - len(suffix) - 1].rstrip("-")
+    return f"{prefix}-{suffix}"
+
+
 def unique_install_name(entry: dict[str, Any], used_names: set[str], base_counts: dict[str, int]) -> str:
     base = base_install_name(entry["name"], entry["source_path"])
     source_identity = repo_identity_slug(entry["source_repo"])
@@ -840,7 +849,7 @@ def unique_install_name(entry: dict[str, Any], used_names: set[str], base_counts
     candidates.append(f"{base}--{full_source_identity}")
 
     for candidate in candidates:
-        value = slug(candidate)
+        value = _shorten_slug(slug(candidate), INSTALL_NAME_MAX_LENGTH)
         if value not in used_names:
             used_names.add(value)
             return value
@@ -881,7 +890,8 @@ def assign_install_names(entries: list[dict[str, Any]], *, preserved_names: dict
         if preserved_names and entry["id"] in preserved_names
     }
     if any(
-        not isinstance(name, str) or not name or slug(name) != name or len(name) > 80 for name in preserved.values()
+        not isinstance(name, str) or not name or slug(name) != name or len(name) > INSTALL_NAME_MAX_LENGTH
+        for name in preserved.values()
     ):
         raise ValueError("source-lock installation name is not canonical")
     used_names = set(preserved.values())
@@ -1266,10 +1276,7 @@ def agent_ready_name(install_name: str) -> str:
     """Derive the client-facing alias while preserving the locked mirror name."""
     if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", install_name) is None:
         raise ValueError("agent-ready name requires a canonical installation name")
-    if len(install_name) <= 64:
-        return install_name
-    suffix = hashlib.sha256(install_name.encode("utf-8")).hexdigest()[:12]
-    return f"{install_name[:51].rstrip('-')}-{suffix}"
+    return _shorten_slug(install_name, 64)
 
 
 def skill_agent_ready_path(category: str, source_tier: str, entry_install_name: str) -> str:
@@ -1603,7 +1610,11 @@ def name_conflict_groups(entries: list[dict[str, Any]]) -> dict[str, str | None]
 
 
 def mirror_all_skills(
-    entries: list[dict[str, Any]], *, retained_root: Path | None = None, refreshed_repos: set[str] | None = None
+    entries: list[dict[str, Any]],
+    *,
+    output_root: Path | None = None,
+    retained_root: Path | None = None,
+    refreshed_repos: set[str] | None = None,
 ) -> None:
     """Stage and verify a complete replacement; retain the previous tree for recovery.
 
@@ -1611,7 +1622,8 @@ def mirror_all_skills(
     A failed build leaves the current tree untouched. A failed second rename rolls
     back; a process crash leaves uniquely named staging/backup directories.
     """
-    root = ROOT.resolve()
+    collection_root = ROOT.resolve()
+    root = output_root.resolve() if output_root is not None else collection_root
     if not entries:
         raise ValueError("refusing to publish an empty mirror collection")
     target = root / "included" / "skills"
@@ -1673,7 +1685,7 @@ def mirror_all_skills(
             dst_dir,
             file_modes=entry.get("file_modes"),
             credential_policy=entry.get("credential_policy_version", 1),
-            replacements=dependency_graphs.for_entry(entry, src_dir, root=ROOT),
+            replacements=dependency_graphs.for_entry(entry, src_dir, root=collection_root),
         )
         if sha256_tree(dst_dir, file_modes=entry.get("file_modes")) != entry["skill_dir_sha256"]:
             raise ValueError(f"staged mirror hash differs from catalog: {entry['id']}")
@@ -1746,7 +1758,8 @@ Do not claim this skill passed a runtime benchmark until a validated artifact ex
 """
 
 
-def write_agent_ready_skills(entries: list[dict[str, Any]]) -> None:
+def write_agent_ready_skills(entries: list[dict[str, Any]], *, output_root: Path | None = None) -> None:
+    root = output_root or ROOT
     rendered = {}
     names = set()
     for entry in entries:
@@ -1759,13 +1772,13 @@ def write_agent_ready_skills(entries: list[dict[str, Any]]) -> None:
         names.add(name)
         rendered[relative] = render_agent_ready_skill(entry)
 
-    target = ROOT / "included" / "agent-ready"
+    target = root / "included" / "agent-ready"
     if target.exists():
         shutil.rmtree(target)
     target.mkdir(parents=True)
     manifest = []
     for entry in entries:
-        path = ROOT / entry["agent_ready_path"]
+        path = root / entry["agent_ready_path"]
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(rendered[entry["agent_ready_path"]], encoding="utf-8", newline="\n")
         manifest.append(
@@ -1791,11 +1804,12 @@ def write_agent_ready_skills(entries: list[dict[str, Any]]) -> None:
     )
 
 
-def write_selected_manifest(entries: list[dict[str, Any]]) -> None:
-    legacy_target = ROOT / "included" / "priority"
+def write_selected_manifest(entries: list[dict[str, Any]], *, output_root: Path | None = None) -> None:
+    root = output_root or ROOT
+    legacy_target = root / "included" / "priority"
     if legacy_target.exists():
         shutil.rmtree(legacy_target)
-    target = ROOT / "included" / "selected"
+    target = root / "included" / "selected"
     if target.exists():
         shutil.rmtree(target)
     target.mkdir(parents=True)
@@ -1880,8 +1894,10 @@ def build_source_lock(entries: list[dict[str, Any]], sources: list[dict[str, Any
     }
 
 
-def write_docs(entries: list[dict[str, Any]], scenarios: list[dict[str, Any]]) -> None:
-    docs = ROOT / "docs"
+def write_docs(
+    entries: list[dict[str, Any]], scenarios: list[dict[str, Any]], *, output_root: Path | None = None
+) -> None:
+    docs = (output_root or ROOT) / "docs"
     cat_dir = docs / "catalog" / "by-category"
     if cat_dir.exists():
         shutil.rmtree(cat_dir)
@@ -2166,9 +2182,11 @@ def write_catalog_outputs(
     scenarios: list[dict[str, Any]],
     source_lock: dict[str, Any],
     *,
+    output_root: Path | None = None,
     retained_root: Path | None = None,
     refreshed_repos: set[str] | None = None,
 ) -> None:
+    root = output_root or ROOT
     tracks = [
         {
             "id": t[0],
@@ -2180,19 +2198,19 @@ def write_catalog_outputs(
         }
         for t in TRACKS
     ]
-    write_json(ROOT / "data" / "skills_catalog.json", entries)
-    write_json(ROOT / "data" / "best_practice_sources.json", BEST_PRACTICE_SOURCES)
-    write_json(ROOT / "data" / "benchmark_tracks.json", tracks)
-    write_json(ROOT / "data" / "benchmark_scenarios.json", scenarios)
+    write_json(root / "data" / "skills_catalog.json", entries)
+    write_json(root / "data" / "best_practice_sources.json", BEST_PRACTICE_SOURCES)
+    write_json(root / "data" / "benchmark_tracks.json", tracks)
+    write_json(root / "data" / "benchmark_scenarios.json", scenarios)
     write_json(
-        ROOT / "data" / "benchmark_assignments.json",
+        root / "data" / "benchmark_assignments.json",
         [{"skill_id": e["id"], "scenario_ids": e["benchmark_scenarios"]} for e in entries],
     )
-    write_json(ROOT / "data" / "source_lock.json", source_lock)
-    mirror_all_skills(entries, retained_root=retained_root, refreshed_repos=refreshed_repos)
-    write_agent_ready_skills(entries)
-    write_selected_manifest(entries)
-    write_docs(entries, scenarios)
+    write_json(root / "data" / "source_lock.json", source_lock)
+    mirror_all_skills(entries, output_root=root, retained_root=retained_root, refreshed_repos=refreshed_repos)
+    write_agent_ready_skills(entries, output_root=root)
+    write_selected_manifest(entries, output_root=root)
+    write_docs(entries, scenarios, output_root=root)
     # Evaluator schemas, tests, and validation belong to the independent artifact
     # loop. Catalog generation never rewrites those maintained scoring inputs.
 
@@ -2344,9 +2362,9 @@ def require_source_history(root: Path, entries: list[dict[str, Any]]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    global ROOT, SOURCE_ROOT, BUILD_DATE, CREDENTIAL_POLICY_VERSION
+    global SOURCE_ROOT, BUILD_DATE, CREDENTIAL_POLICY_VERSION
     args = build_parser().parse_args(argv)
-    original_root, original_source, original_date = ROOT, SOURCE_ROOT, BUILD_DATE
+    original_source, original_date = SOURCE_ROOT, BUILD_DATE
     original_policy = CREDENTIAL_POLICY_VERSION
     root = ROOT.resolve()
     mode = "recover" if args.recover_publication else "check" if args.check else "publish"
@@ -2377,19 +2395,15 @@ def main(argv: list[str] | None = None) -> int:
         scenarios = build_scenarios(entries)
 
         def build(staged: Path) -> None:
-            global ROOT
-            ROOT = staged
-            try:
-                write_catalog_outputs(
-                    entries,
-                    scenarios,
-                    source_lock,
-                    retained_root=retained_root,
-                    refreshed_repos=refreshed_repos,
-                )
-                verify_generated_outputs(staged, entries, source_lock)
-            finally:
-                ROOT = original_root
+            write_catalog_outputs(
+                entries,
+                scenarios,
+                source_lock,
+                output_root=staged,
+                retained_root=retained_root,
+                refreshed_repos=refreshed_repos,
+            )
+            verify_generated_outputs(staged, entries, source_lock)
 
         transaction, journal = publication.prepare(root, GENERATED_OUTPUTS, build)
         if args.check:
@@ -2421,7 +2435,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(error, indent=2) if args.json else error)
         return 2
     finally:
-        ROOT, SOURCE_ROOT, BUILD_DATE = original_root, original_source, original_date
+        SOURCE_ROOT, BUILD_DATE = original_source, original_date
         CREDENTIAL_POLICY_VERSION = original_policy
 
 

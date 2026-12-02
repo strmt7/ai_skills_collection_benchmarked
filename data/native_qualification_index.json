@@ -626,14 +626,12 @@
       "sources": [
         "data/source_lock.json",
         "tests/test_catalog_data.py",
-        "tests/test_catalog_publication.py",
         "tests/test_compare_upstream_trees.py",
         "tests/test_locked_install_names.py",
         "tests/test_validate_source_lock.py",
         "tools/_catalog_publication.py",
         "tools/_lib_b/source_lock.py",
         "tools/compare_upstream_trees.py",
-        "tools/validate_catalog.py",
         "tools/validate_source_lock.py"
       ]
     },
@@ -842,16 +840,6 @@
       ]
     },
     {
-      "id": "compact-agent-ready-entrypoints",
-      "review": {
-        "path": "artifacts/research/2026-12-01/compact-agent-ready-entrypoints/review.json",
-        "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e"
-      },
-      "sources": [
-        "tools/build_catalog.py"
-      ]
-    },
-    {
       "id": "publisher-aggregate",
       "review": {
         "path": "artifacts/research/2026-12-01/publisher-aggregate/review.json",
@@ -953,7 +941,20 @@
         "tools/report_publisher_cohort.py",
         "tests/test_report_publisher_cohort.py",
         "tests/test_dependency_lock.py",
-        "artifacts/research/2026-12-02/publisher-report-review/census.py",
+        "artifacts/research/2026-12-02/publisher-report-review/census.py"
+      ]
+    },
+    {
+      "id": "catalog-generation-boundaries",
+      "review": {
+        "path": "artifacts/research/2026-12-02/catalog-generation-boundaries/review.json",
+        "sha256": "067db89d1fb885712ebcd65b41e5ef7a6f7a3121f526becf3e548eabff32feda"
+      },
+      "sources": [
+        "tools/build_catalog.py",
+        "tools/validate_catalog.py",
+        "tests/test_build_catalog_components.py",
+        "tests/test_catalog_publication.py",
         "docs/development-status.md"
       ]
     }
@@ -1858,7 +1859,9 @@
       },
       "superseded_sources": [
         "docs/development.md",
-        "tools/build_catalog.py"
+        "tests/test_catalog_publication.py",
+        "tools/build_catalog.py",
+        "tools/validate_catalog.py"
       ]
     },
     {
@@ -1974,7 +1977,8 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/development.md"
+        "docs/development.md",
+        "tools/build_catalog.py"
       ]
     },
     {
@@ -2034,6 +2038,24 @@
       "superseded_sources": [
         "docs/development-status.md",
         "tests/test_dependency_lock.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/compact-agent-ready-entrypoints/review.json",
+        "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e"
+      },
+      "superseded_sources": [
+        "tools/build_catalog.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/publisher-report-review/review.json",
+        "sha256": "2ce74cc46b61a8e3f519c924a31a362c7f456fdb87bf963b45c81f2af7b19547"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
       ]
     }
   ],

@@ -141,6 +141,29 @@ def test_unique_install_name_disambiguates_collision():
     assert name.startswith("context-budget"), f"expected hashed-suffix variant, got {name!r}"
 
 
+def test_long_collision_names_replay_from_the_source_lock():
+    name = "bounded-portable-agent-instructions-for-reproducible-app-builds"
+    entries = [
+        {
+            "id": suffix,
+            "name": name,
+            "source_repo": f"catalog-fixtures/long-repository-name-for-collision-{suffix}",
+            "source_path": f"skills/{name}/SKILL.md",
+            "category": "Coding & software engineering",
+            "subcategory": "reference",
+        }
+        for suffix in ("one", "two")
+    ]
+    build_catalog.assign_install_names(entries)
+    locked = {entry["id"]: entry["install_name"] for entry in entries}
+    assert len(set(locked.values())) == 2
+    assert all(len(value) == 80 for value in locked.values())
+    assert len({build_catalog.agent_ready_name(value) for value in locked.values()}) == 2
+    replay = [entry.copy() for entry in entries[::-1]]
+    build_catalog.assign_install_names(replay, preserved_names=locked)
+    assert replay == entries[::-1]
+
+
 # ---------------------------------------------------------------------------
 # is_under_nested_skill — tree pruning invariant
 # ---------------------------------------------------------------------------

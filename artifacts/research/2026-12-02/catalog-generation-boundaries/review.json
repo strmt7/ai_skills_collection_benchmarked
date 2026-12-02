@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "d7f5ad8d7b2fd7e8765b49fbd47d967b7b5de429",
+  "scope": "Catalog generation, replay, and detached delivery. Review of the publication, declared dependency graph, catalog reading, and ZIP implementation.",
+  "source_sha256": {
+    "tools/build_catalog.py": "6215013f9d6553d13eb46c87518bc09e758acca76dfc06865ffa0582c5b0d656",
+    "tools/validate_catalog.py": "31d4f3cfcbae11e770f11fe4f9328849a5082682fd835de0ade6c705e320c754",
+    "tests/test_build_catalog_components.py": "aa4540d53758e5b39bb4c8912986ce5cb1110eef4848279f6c66dacc30e068bd",
+    "tests/test_catalog_publication.py": "12b399d4ac574f4a5647d07dd5ad9bc5fd52b8841b86a92b285e8b084edf8a33",
+    "docs/development-status.md": "0d9396ddb6b7cf242d645306a108c10b0126376a2990fd15f07cc06f544aadb7"
+  },
+  "artifacts": {
+    "controls.json": "b4584b342d0706b33a2416d1aa1d8b86d662423c48c9c726c59ef35be7ebb3cd"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 1,
+      "last_line": 382,
+      "sha256": "e6cdd657a3e77c2246db90ec9ee7368feb787210631ce1a433e978c33209aaac"
+    },
+    {
+      "path": "tools/_lib_b/dependency_graphs.py",
+      "first_line": 1,
+      "last_line": 76,
+      "sha256": "52c76882d32a5607e7cc6b5b3de9dcd6428d0dc5d57ddbedfc2b1034315aa591"
+    },
+    {
+      "path": "tools/_lib_c/_catalog.py",
+      "first_line": 1,
+      "last_line": 30,
+      "sha256": "b9925461a712fe9e98f9e12118d259f85b04164b3a0adb36848ea370cfaf555f"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1,
+      "last_line": 668,
+      "sha256": "60901e083194bac45ba3586161098d1e4e3abfaee2dcae304ce720a322980393"
+    }
+  ],
+  "reviewed_generator_boundaries": [
+    "Installation name allocation and locked name replay.",
+    "Source checkout validation, resource hashing, and dependency graph selection.",
+    "Explicit staging output paths, generated manifests, and publication recovery.",
+    "Committed catalog and lock selection, rebase of discovery routes, and standalone ZIP verification and extraction."
+  ],
+  "primary_research": [
+    {
+      "repository": "agentskills/agentskills",
+      "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+      "committed_on": "2026-11-04",
+      "path": "docs/specification.mdx",
+      "blob": "d9a2db099d905da8b879a5c6f996728073985279",
+      "scope": "The client-facing name is 1–64 characters and matches the containing directory.",
+      "application": "A distinct, stable discovery alias lets the physical mirror retain an independently bounded source-qualified name."
+    },
+    {
+      "repository": "python/cpython",
+      "commit": "612dcabd3a85fde09c9887a91b7001681c2fd889",
+      "committed_on": "2026-11-22",
+      "path": "Doc/library/os.rst",
+      "blob": "c19a165ec49641b1dc4dd95bc0512f415861fcea",
+      "lines": [
+        [
+          1134,
+          1145
+        ],
+        [
+          2827,
+          2844
+        ]
+      ],
+      "scope": "File flush and individual POSIX replacement semantics. Replacement may fail across filesystems.",
+      "application": "Keep the generation stage inside the collection and verify the journal across multiple file replacements."
+    },
+    {
+      "repository": "python/cpython",
+      "commit": "47825654dadbb80cea58d77afd66e2b9a9e92412",
+      "committed_on": "2026-10-30",
+      "path": "Doc/library/zipfile.rst",
+      "blob": "cef776b6e352ccf64b58bd06b3e35ed46b4c4ac3",
+      "lines": [
+        [
+          183,
+          188
+        ],
+        [
+          227,
+          232
+        ],
+        [
+          317,
+          321
+        ],
+        [
+          347,
+          353
+        ]
+      ],
+      "scope": "ZIP timestamp limits and the large-member streaming interface.",
+      "application": "Continue using an explicit ZIP timestamp and verify exact archive bytes and streamed extraction on each qualified platform."
+    },
+    {
+      "repository": "vercel-labs/skills",
+      "commit": "fc6eae17db2384afda7acc2591e45c6cac469b42",
+      "committed_on": "2026-12-02",
+      "path": "docs/commands.md",
+      "blob": "4039fb0a0864e900880a60b6606ec435611f7482",
+      "lines": [
+        [
+          72,
+          75
+        ],
+        [
+          142,
+          145
+        ],
+        [
+          152,
+          156
+        ]
+      ],
+      "scope": "Explicit agent discovery and copy-based installation when symlinks are unavailable.",
+      "application": "Keep the detached ZIP self-contained and verify the committed resource routes from the installed location."
+    }
+  ],
+  "observations": [
+    "A valid source name can exceed the collection install limit after disambiguation. Bounded names retain a deterministic hash of the full candidate and preserve the existing client alias contract.",
+    "The collection is the input root for qualified dependency data. Generated files use the caller-provided output root, including the private stage used by the normal catalog CLI.",
+    "The focused publication tests cover late writes, rollback, scoped regeneration, nested resources, lock replay and detached ZIP behavior.",
+    "The sample archive and relocation tests bind the existing published catalog revision. Model effectiveness requires the independently scheduled trials."
+  ]
+}
