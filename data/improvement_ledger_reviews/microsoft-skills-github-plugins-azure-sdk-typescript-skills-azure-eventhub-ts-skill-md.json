@@ -1,0 +1,74 @@
+{
+  "base_phases_sha256": "a7ee894382d60efb9fa58a351916f043bb37c97e204d60042f6f28e58da3d04f",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-azure-event-hubs.md",
+          "scope": "Selected Event Hubs family examples only; no live Azure service or coding-agent evaluation.",
+          "sha256": "34f20de5cfb9e8eb9c97125d4088e839b1b653be640964482c68fece464e4cd6"
+        },
+        {
+          "path": "docs/research-azure-eventhub-typescript.md",
+          "scope": "TypeScript checkpoint callback behavior only; simulated calls, no Azure service or agent evaluation.",
+          "sha256": "91dd6c2d7ad15efde69d5540aab1c2d1f05fce2f35df6efffb4adf207265e5ff"
+        },
+        {
+          "path": "artifacts/research/2026-12-02/azure-eventhubs-references/review.json",
+          "scope": "Pinned source resources, their current publisher counterparts, and the locked SDK checkpoint mechanisms. Live Azure, storage and receiver integration, producer capacity runs, and coding-agent outcomes remain separate requirements.",
+          "sha256": "cbf0078b6c3850befad3a799c18c6447fde89dabbf7378cd6f983db31ebe7522"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Compared the pinned and current entrypoint. Examined send, receive, checkpoint, and start-position examples. The earlier callback control reproduced a skipped failed event. Both versions use unchecked tryAdd calls and describe exactly-once processing.",
+          "sha256": "628dd0e1c7ea86baa518db273c43664e4de2ea6f7e3154ac2c01c8174b5d25c3",
+          "status": "reviewed"
+        },
+        "references/acceptance-criteria.md": {
+          "review_scope": "Examined the producer capacity and consumer checkpoint examples. Some examples ignore tryAdd; the rollover example handles a false return and an oversized event. The locked SDK exports a CommonJS entrypoint despite the pinned import advice. The file is absent from the observed upstream directory.",
+          "sha256": "4351e2ab1ab0b79491cc0453a46e8beaad0b1129851917e5837d866a8238b1b6",
+          "status": "reviewed"
+        },
+        "references/checkpointing.md": {
+          "review_scope": "Compared all reference bytes, SDK checkpoint interfaces, and the per-partition progress guidance. Typed offline controls reproduced a checkpoint past a failed event and a timer writing another partition's offset.",
+          "sha256": "fcb3cc87352b1bbb32e477a180a755728b812ff15df9713d62eb215f5b92accd",
+          "status": "reviewed"
+        },
+        "references/event-processing.md": {
+          "review_scope": "Reviewed subscription callbacks, start positions, optional lag metadata and shutdown guidance. Typed offline controls reproduced a checkpoint past a failed event. The SDK represents configured offset positions as strings.",
+          "sha256": "2dfd3929cb8bb0f31260db99ea462864bd1e35b58e468ed31355913a2e0ab28a",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-eventhub-ts-checkpoint/SKILL.md",
+          "scope": "Compact TypeScript checkpoint guidance for contiguous progress, per-partition state and application recovery.",
+          "sha256": "b80efa4cb68365a97fac69225aadf0032fb8272ef8c76700474bbd7fdfad4297"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/azure-eventhub-ts-checkpoint-v1/qualification.json",
+          "scope": "Five offline callback controls on Windows and Linux; no Azure service or agent performance evaluation.",
+          "sha256": "481c86eb830f598805cf4bf8d8f8186f203c1677abdc0f6d4fbaa0b42f79b734"
+        },
+        {
+          "path": "artifacts/research/2026-12-02/azure-eventhubs-references/review.json",
+          "scope": "Native SDK callback and checkpoint-store controls on Linux. Production recovery and client activation remain open.",
+          "sha256": "cbf0078b6c3850befad3a799c18c6447fde89dabbf7378cd6f983db31ebe7522"
+        }
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "2781149795697806557aacc206d603602608ccad361891ad052431f127f58239",
+    "skill_file_sha256": "628dd0e1c7ea86baa518db273c43664e4de2ea6f7e3154ac2c01c8174b5d25c3"
+  }
+}

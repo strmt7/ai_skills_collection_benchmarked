@@ -1,10 +1,10 @@
 # Development status and implementation handoff
 
-This handoff uses `0ec3f7e31b4ea148dfd0cad9a56a42213e1474fb` as its published code baseline. The current update adds an opt-in large-file projection for POSIX source trees. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/0ec3f7e31b4ea148dfd0cad9a56a42213e1474fb) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `9b7d085c5e3a64d2be14d0903018659aa63b8f01` as its published code baseline. The current update records the Event Hubs TypeScript source review and adds its checkpoint controls to the Linux and Windows workflow. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/9b7d085c5e3a64d2be14d0903018659aa63b8f01) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
-- The catalog contains 673 skills across 15 categories. The maintained manifest covers 30 overlays and 170 files. The effective ledger records 29 completed, 284 active, and 360 pending research reviews. Revision has 10 completed, 52 active, 604 pending, and seven inapplicable entries. Evaluation has six active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- The catalog contains 673 skills across 15 categories. The maintained manifest covers 30 overlays and 170 files. The effective ledger records 30 completed, 283 active, and 360 pending research reviews. Revision has 10 completed, 52 active, 604 pending, and seven inapplicable entries. Evaluation has six active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - The detached baseline ZIP export, verification, and relocation paths have native CPU evidence. An inventory command supplies the raw Git bytes, modes, provenance, and existing normalized hashes for a selected maintained overlay. Aggregate distribution licensing and the intended Python distribution contents remain release decisions. [Architecture review](repository-architecture-review.md) · [Delivery evidence](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json)
 - The distribution inventory checked 29 of 31 pinned upstream trees. Two requests returned HTTP 404. Both source-lock notices match the original Git blobs and cover 27 catalog entries. Another 32 mirrored skill packages include conventional notice text files. All 30 maintained overlay notices match their recorded normalized digests. Two of those notices have distinct raw Git digests. [Distribution inventory](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json)
@@ -31,6 +31,7 @@ This handoff uses `0ec3f7e31b4ea148dfd0cad9a56a42213e1474fb` as its published co
 | `92bd411f` | Audit source notice coverage and standardize serial development. | A relocated three-skill ZIP preserved all three selected notice files. All five hosted validation lanes and coverage passed. |
 | `ca6807ee` | Preserve native source topology across v1 byte handoffs. | The pinned Bats tree retained all 376 Git blobs, and a native smoke test passed. The full serial suite passed with 3,607 tests and 202 skips. |
 | `0ec3f7e3` | Refresh 13 setup-node pins across nine workflows. | All 33 hosted setup-node steps succeeded. All five Offline lanes and coverage passed. |
+| `9b7d085c` | Transfer pinned native files above the v1 part limit through an opt-in POSIX topology sidecar. | Full TanStack source restored all 2,349 Git blobs. The serial suite passed 3,617 tests with 202 skips. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -42,6 +43,7 @@ The latest wrapper rollout saved 62,403 tokens across the set under the pinned W
 - Development now pins coverage 7.18.0 and Hypothesis 6.170.27 in both shared graphs. A fresh Linux environment installed all 29 active development packages using verified hashes. A Windows-target resolver checked the combined 67-package audit, report, and coverage-parser graph. The Windows runner separately passed both seeded lock checks. [Dependency evidence](../artifacts/research/2026-12-01/dependency-lock-alignment/review.json)
 - The established held failures cover the two CodeQL action pin discrepancies, the CodeQL open-alert budget, and Gitleaks patch-history findings. Preserve the exact outcomes and their source revisions in later acceptance reports. [Held work](improvement-plan.md#p8--held-security-and-scanner-work) · [Hosted checks](https://github.com/strmt7/ai_skills_collection_benchmarked/actions)
 - All five hosted lanes and coverage passed for `ca6807ee`. Its stable-action audit identified the new setup-node release at 13 pins across nine workflows. The verified v7.2.0 bundle selected the configured Node 26.13.1 on a local cache hit. The updated pins retain the existing workflow inputs. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46828046771) · [Setup-node release evidence](../artifacts/research/2026-12-02/setup-node-action/review.json)
+- The `9b7d085c` push completed 10 workflows and 57 jobs. Seven workflows succeeded, and the three held gates retained their outcomes. All five Offline lanes and the coverage collector passed. The downloaded reports matched 182 exact committed Python sources. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46838372741) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46838372741/job/143319145851)
 
 ## Work-order status
 
@@ -118,7 +120,7 @@ The source mode inventory describes the files at each pinned project tree. A mod
 ### P3 and delivery
 
 1. Start from the bounded queue. Use the exact source signature for the next review and inspect every declared file, required resource, provider dependency, and license. Link the evidence to the current Git revision. [Review method](skill-improvement-method.md)
-2. Keep provenance and notices beside each maintained change. After edits, run the selected package hash refresh. Use the committed inventory report when a transfer or detached client needs raw bytes and Git modes. [Overlay CLI](../tools/validate_improved_skills.py)
+2. Keep provenance and notices beside each maintained change. Refresh the selected package hashes for entries in the maintained manifest. Update the package's repair record for a separately qualified repair. Use the committed inventory report when a transfer or detached client needs raw bytes and Git modes. [Overlay CLI](../tools/validate_improved_skills.py)
 3. Run a real native client or CLI against the isolated package and a deliberate relocation case. Verify discovery, complete resources, and expected errors. Bind any score or comparative outcome separately through the existing evaluation protocol. [Installation](installation.md)
 4. For a maintained ZIP variant, begin with one explicitly selected owned package. Bind its raw tree, recorded normalized hashes, provenance, notice, and one discovery route to the archive manifest. Exercise export, verification, extraction, and activation. Keep the baseline v1 archive reader and historical replay fixtures available. Aggregate licensing and the intended Python distribution remain explicit owner decisions. [Architecture review](repository-architecture-review.md)
 5. Use the distribution inventory to resolve applicability per repository, pinned revision, skill, and nested resource. A three-skill ZIP control carried both declared source notices and the MCP Builder package-local notice through extraction. Determine which obligations apply to the wider release payload. Record how each export carries the required files and links. The current Python metadata declares empty package and module lists and has no project license fields. [Distribution inventory and ZIP control](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json)
@@ -126,6 +128,19 @@ The source mode inventory describes the files at each pinned project tree. A mod
 ```sh
 python tools/manage_improvement_ledger.py --list-open research --limit 3
 python tools/validate_improved_skills.py --package-inventory anthropics-skills-skills-mcp-builder-skill-md --json
+```
+
+#### Event Hubs TypeScript follow-through
+
+The four pinned source resources and their current publisher counterparts have recorded dispositions. Two original callbacks stored a checkpoint beyond an earlier failed event. A third stored one partition's offset under another partition on an empty callback. The maintained callback left progress unchanged on failure and saved it after a complete retry. Seven local controls passed with the locked SDK on Linux Node 24 and 26. The compact maintained entrypoint now uses 397 pinned-tokenizer tokens, down from 509. [Source review](../artifacts/research/2026-12-02/azure-eventhubs-references/review.json) · [Native results](../artifacts/research/2026-12-02/azure-eventhubs-references/linux-result.json)
+
+1. Reproduce the seven cases with the bundled npm CLI and the frozen package lock. The runner compiles the original reference bodies against the SDK, exercises its in-memory checkpoint store, and records the logs and exact inputs in a new output directory.
+2. Qualify deployment recovery separately with the deployed checkpoint store. Exercise an early failure, an empty callback on a second partition, ownership transfer, and a restart from the committed offset. Verify that a later checkpoint follows durable handling of the failed event.
+3. Use a separate producer control for rollover and oversized events. Cover the false return from `tryAdd` before sending so successful sends account for every accepted event.
+
+```sh
+python artifacts/research/2026-12-02/azure-eventhubs-references/reproduce.py \
+  --node /path/to/node --npm-cli /path/to/npm-cli.js --output /new/output-directory
 ```
 
 ### P7 dependency and workflow maintenance

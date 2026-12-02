@@ -31,6 +31,8 @@ def test_repair_preserves_original_and_binds_all_evidence():
         assert sha(OVERLAY / path) == digest, path
     for path, digest in repair["evidence_sha256"].items():
         assert sha(EVIDENCE / path) == digest, path
+    reference_review = repair["reference_review"]
+    assert sha(ROOT / reference_review["path"]) == reference_review["sha256"]
     assert repair["azure_service_run"] is False
     assert repair["model_performance_claim"] is False
 

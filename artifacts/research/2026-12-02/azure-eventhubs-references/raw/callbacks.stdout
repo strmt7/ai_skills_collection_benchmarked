@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: Last successful event skips an earlier processing failure
+ok 1 - Last successful event skips an earlier processing failure
+  ---
+  duration_ms: 3.521546
+  type: 'test'
+  ...
+# Subtest: Last successful event checkpoints after a fully processed batch
+ok 2 - Last successful event checkpoints after a fully processed batch
+  ---
+  duration_ms: 0.262757
+  type: 'test'
+  ...
+# Subtest: Last delivered event skips an earlier processing failure
+ok 3 - Last delivered event skips an earlier processing failure
+  ---
+  duration_ms: 0.41402
+  type: 'test'
+  ...
+# Subtest: Last delivered event checkpoints after a fully processed batch
+ok 4 - Last delivered event checkpoints after a fully processed batch
+  ---
+  duration_ms: 0.279631
+  type: 'test'
+  ...
+# Subtest: Maintained callback propagates a failure and checkpoints only after a successful retry
+ok 5 - Maintained callback propagates a failure and checkpoints only after a successful retry
+  ---
+  duration_ms: 0.798316
+  type: 'test'
+  ...
+# Subtest: The shared timer checkpoints a different partition's offset on an empty callback
+ok 6 - The shared timer checkpoints a different partition's offset on an empty callback
+  ---
+  duration_ms: 0.408181
+  type: 'test'
+  ...
+# Subtest: The timer uses the correct partition when that partition alone supplies events
+ok 7 - The timer uses the correct partition when that partition alone supplies events
+  ---
+  duration_ms: 0.494819
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.470075

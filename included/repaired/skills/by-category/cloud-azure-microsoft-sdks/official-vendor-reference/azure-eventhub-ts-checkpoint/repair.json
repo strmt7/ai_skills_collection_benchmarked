@@ -12,7 +12,7 @@
   "model_performance_claim": false,
   "readiness_evidence": "artifacts/repaired-skill-readiness/azure-eventhub-ts-checkpoint-v1/qualification.json",
   "overlay_sha256": {
-    "SKILL.md": "e7f7639851b3aa2885ae3dd0d9236b54b1c9e737d3c8a624eea25cca9757032a",
+    "SKILL.md": "b80efa4cb68365a97fac69225aadf0032fb8272ef8c76700474bbd7fdfad4297",
     "examples/checkpoint-consumer.ts": "6c890854ff0e5ad38cfae88c61b8f3201d0f1614a0d65fc5042d1996181f0d0d",
     "provenance/original.SKILL.md": "628dd0e1c7ea86baa518db273c43664e4de2ea6f7e3154ac2c01c8174b5d25c3",
     "LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
@@ -35,5 +35,9 @@
     "sources.json": "90a8b47c8b5f80ec1ef56b013f8b063b68e940c77266ec3a9ee7420dcc9e961f",
     "tsconfig.json": "5da26da71f371aaf6c3dbeb1c67c09b0abaa2537c2ffaa13e58f14be2e82a825",
     "windows-result.json": "bf94a2fb62d4b5f2cc9f1aaa2a5d5970d9743d23d6e8e5fae158f420823637b2"
+  },
+  "reference_review": {
+    "path": "artifacts/research/2026-12-02/azure-eventhubs-references/review.json",
+    "sha256": "cbf0078b6c3850befad3a799c18c6447fde89dabbf7378cd6f983db31ebe7522"
   }
 }

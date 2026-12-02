@@ -397,7 +397,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Continue the source-bound queue after the completed ECC and Explain This PR source reviews. Use the scoped overlay hash refresh after maintained package edits, and qualify independent client activation and comparisons.",
+      "next_action": "Continue the source-bound queue after the Event Hubs TypeScript review. Verify partition recovery and producer capacity in separate qualified controls. Refresh the applicable manifest or repair record after controlled package edits, and qualify independent client activation and comparisons.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -521,6 +521,11 @@
           "path": "artifacts/research/2026-12-01/release-distribution-scope/review.json",
           "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2",
           "scope": "Exact raw and normalized notices for 30 maintained overlays and conventional package notice paths for locked mirrors."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/azure-eventhubs-references/review.json",
+          "sha256": "cbf0078b6c3850befad3a799c18c6447fde89dabbf7378cd6f983db31ebe7522",
+          "scope": "Four Event Hubs TypeScript source resources, exact current publisher comparison and seven native checkpoint controls. The maintained guidance drops 112 pinned-tokenizer tokens."
         }
       ]
     },
