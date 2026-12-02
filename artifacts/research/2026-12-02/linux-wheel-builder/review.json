@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "8d7e20bde885e2899c323322b56fe26a84b0dad0",
+  "scope": "Pinned Linux wheel source preparation, complete cached build and exact runtime admission.",
+  "source_sha256": {
+    "tools/build_crawl4ai_wheel_linux.py": "86aa819213faf0f674d9a5cfe43c94b1910a1b9081b49f601f735d672855da92",
+    "toolchains/crawl4ai/README.md": "bd50ae957077c87d40af1ca2c9584d43cfda93d8b0d2b46278e3f4f747d45cd2",
+    "docs/development-status.md": "2bddb929d18afae59d8f77e07e22c928bf2da1ff0f9d94d1ae072cd1f8ba272e"
+  },
+  "artifacts": {
+    "controls.json": "26c98afab5226d5e662104b59774ecfe0d583f7495176f5f2802e7a38af088cc"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/build_crawl4ai_wheel_linux.py",
+      "first_line": 1,
+      "last_line": 140,
+      "sha256": "86aa819213faf0f674d9a5cfe43c94b1910a1b9081b49f601f735d672855da92"
+    }
+  ],
+  "observations": [
+    "The source preparer reused the licensed pinned adaptation and committed build requirements.",
+    "Two builds from the repository entrypoint completed with networking disabled. Both produced the same exact wheel accepted by managed setup.",
+    "The changed source archive failed before its build backend ran. An existing stage and a stage outside the workspace were also rejected.",
+    "The build entrypoint supports a local checkout, a cached dependency graph and a new workspace stage.",
+    "The source roundtrip and browser qualification have separate runtime receipts."
+  ]
+}

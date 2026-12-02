@@ -54,9 +54,22 @@ Browser caches and host-specific receipts must remain outside Git.
 ## Install and use on Linux x86_64
 
 Use the intact clone, CPython 3.13.18, uv 0.13.9, the qualified Linux
-wheel, and the system libraries Chromium needs. Set `CRAWL4AI_WHEEL` to
-the wheel path. The default profile lives in `.venv/agent-tools/crawl4ai-linux`.
-Supply `--home PATH` before the operation to select another dedicated directory.
+wheel, and the system libraries Chromium needs. The default profile lives in
+`.venv/agent-tools/crawl4ai-linux`. Supply `--home PATH` before the operation
+to select another dedicated directory.
+
+To prepare the wheel, download the exact source archive named in the source
+pin and set `CRAWL4AI_SDIST` to its path. Select a new stage. The builder checks
+the licensed source adaptation, installs the complete build lock, and verifies
+the resulting wheel before printing its path. With a warmed build cache, supply
+`--offline --uv-cache PATH` to build offline. [Source pin](source.json) · [Build evidence](../../artifacts/research/2026-12-02/linux-wheel-builder/controls.json)
+
+```bash
+python3.13 tools/build_crawl4ai_wheel_linux.py --archive "$CRAWL4AI_SDIST" --stage .venv/crawl4ai-wheel
+```
+
+Set `CRAWL4AI_WHEEL` to the verified wheel path. Use new destinations for each
+native result and its metadata.
 
 ```bash
 python3.13 tools/setup_crawl4ai_linux.py setup --wheel "$CRAWL4AI_WHEEL"

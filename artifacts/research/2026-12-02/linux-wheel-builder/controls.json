@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "production_builder_sha256": "86aa819213faf0f674d9a5cfe43c94b1910a1b9081b49f601f735d672855da92",
+  "build_contract": {
+    "archive_sha256": "2279e244bb73c2bbdfb2aff8dcfb957a7b2a1910a7fe680ac3df5512b9720a49",
+    "build_lock_sha256": "a0742c15ef6df0b6976de0333c7c66afc5ea8ba939e935bdab6e35abc8144bda",
+    "wheel_sha256": "c50d793384ac5ab2ac8f758e3e4c2b2135dd86adbc515565f149256b1f9c0e2c",
+    "runtime_lock_sha256": "0b627bee1567532121c73dc7fe014c5eb41f0254423af85d2ebf85628ea67881",
+    "runtime_files": 87,
+    "network_isolated_builds": 2,
+    "verified_installer_input": true,
+    "unicode_stage": true
+  },
+  "failure_controls": {
+    "altered_archive_rejected_before_backend": true,
+    "existing_stage_preserved": true,
+    "outside_stage_rejected": true
+  },
+  "public_documentation": [
+    {
+      "url": "https://build.pypa.io/en/stable/how-to/basic-usage.html",
+      "status": 200,
+      "native_sha256": "731a78944083abc719a3c4db374c7e1c280a53dc12cdb0d5ecebacb8a087e1e7",
+      "reviewed_extracted_lines": [
+        [
+          172,
+          190
+        ]
+      ],
+      "scope": "Provisioning a complete build environment before using the no-isolation build path.",
+      "receipt_policy_passed": true
+    },
+    {
+      "url": "https://reproducible-builds.org/specs/source-date-epoch/",
+      "status": 200,
+      "native_sha256": "60e846a5df3750661d06f52169d5a763f2663c3444232ff824574f81fc0ae689",
+      "reviewed_extracted_lines": [
+        [
+          60,
+          83
+        ]
+      ],
+      "scope": "Source-derived Unix timestamps and inheritance by build subprocesses.",
+      "receipt_policy_passed": true
+    },
+    {
+      "url": "https://docs.astral.sh/uv/pip/compile/",
+      "status": 200,
+      "native_sha256": "5d396e6c2d30138bd1a0150de0be3589e285cedb2956598bca8972ffc1853880",
+      "reviewed_extracted_lines": [
+        [
+          227,
+          240
+        ],
+        [
+          296,
+          296
+        ]
+      ],
+      "scope": "Exact synchronization of a locked environment and the runtime hash-check requirement.",
+      "receipt_policy_passed": true
+    }
+  ]
+}

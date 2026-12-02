@@ -1088,9 +1088,19 @@
         "tests/test_crawl4ai_linux_setup.py",
         "artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py",
         "docs/agent-tools.md",
-        "docs/development-status.md",
-        "docs/installation.md",
-        "toolchains/crawl4ai/README.md"
+        "docs/installation.md"
+      ]
+    },
+    {
+      "id": "linux-wheel-builder",
+      "review": {
+        "path": "artifacts/research/2026-12-02/linux-wheel-builder/review.json",
+        "sha256": "8a00baaadca2e8bc36db7a0722719c1ea2a97e1d7e6325b990472852a5a6aef9"
+      },
+      "sources": [
+        "tools/build_crawl4ai_wheel_linux.py",
+        "toolchains/crawl4ai/README.md",
+        "docs/development-status.md"
       ]
     }
   ],
@@ -2383,6 +2393,16 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/installation.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/linux-crawler-setup/review.json",
+        "sha256": "d7d72eca35f17abb4b835f662e49c52f1842254b8edbe9370473bad5b3c8e2ad"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "toolchains/crawl4ai/README.md"
       ]
     }
   ],

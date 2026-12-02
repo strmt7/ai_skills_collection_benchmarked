@@ -719,7 +719,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Qualify reproducible Linux Crawl4AI wheel preparation and cold hosted setup. Complete uv 0.13.12 qualification with Windows and CocoIndex before changing the shared pin.",
+      "next_action": "Replay the documented managed setup on a fresh supported Linux machine with its browser prerequisites. Complete uv 0.13.12 qualification with Windows and CocoIndex before changing the shared pin.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -899,6 +899,11 @@
           "path": "artifacts/research/2026-12-02/linux-crawler-setup/review.json",
           "sha256": "d7d72eca35f17abb4b835f662e49c52f1842254b8edbe9370473bad5b3c8e2ad",
           "scope": "Native offline installation and reuse, failed relocation repair with pointer preservation, fresh download, and a public capture from the recreated Linux profile."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/linux-wheel-builder/review.json",
+          "sha256": "8a00baaadca2e8bc36db7a0722719c1ea2a97e1d7e6325b990472852a5a6aef9",
+          "scope": "Two byte-identical Linux source builds with networking disabled, the complete hashed build lock, and exact installer wheel admission."
         }
       ]
     },
