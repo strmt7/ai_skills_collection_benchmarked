@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "9928c6a2af1d2e52b79bd6177dc019fc60ffb5b2",
+  "scope": "Verify complete POSIX native handoff for five publisher snapshots, then build pydicom from its restored source and round-trip a synthetic file.",
+  "source_sha256": {
+    "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/reproduce.py": "566f3be968c3dbfb7c1e17f0a6fabc579cbd6d176883b18363dbd971a489716f",
+    "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/pydicom-smoke.py": "9282a193f78aae60a98a8bc07d2b13226314ff5244c909fe59531695ea2da808",
+    "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/pydicom-build-lock.txt": "c840de285d4840ef6bd0a62626b103654e501ee8d1cb6d1e83cb39b85351f802",
+    "docs/development-status.md": "03282eff5dc3576d94db23055ac722ef2668f43a0f2f06bb10f7665faab1522d"
+  },
+  "artifacts": {
+    "roundtrips.json": "2a76da24aef008fa86885ad4ed7444382499002ce12e665ce015cb6503b61e2d"
+  },
+  "publisher_cohort_inventory": {
+    "path": "artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json",
+    "sha256": "62f2204b6e51314e20df448f1e5c6e8d7cbf1dd513954f987dc1407a1c324b46"
+  },
+  "other_complete_pins": [
+    {
+      "path": "artifacts/research/2026-12-02/native-source-topology/native-bats-topology.json",
+      "sha256": "aa0649c6a0fc58eb073165fd0e97358c6ab40a19815732cf9e6172df0aa7b045"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/native-large-files/native-controls.json",
+      "sha256": "74025e29233121dda96b62471beb351d57852f8953dcaafdf149f5d5e5baad80"
+    }
+  ],
+  "observations": [
+    "Each v1 transfer carried every tracked leaf from an empty baseline. Verification covered the complete restored namespace, Git blob digests, executable bits, and literal direct symlink targets.",
+    "The five selected trees fit the existing byte, part, and path limits. Including the earlier complete Bats and TanStack controls, seven frozen source trees have full Linux source evidence.",
+    "Pydicom selected its configuration location at import and required installed distribution metadata. The control builds the actual wheel and uses an isolated configuration directory.",
+    "Flit used the pinned Git commit timestamp. The full pydicom result, including the wheel digest and the synthetic DICOM bytes, reproduced exactly in a second run."
+  ],
+  "pydicom_controls": {
+    "build_backend": {
+      "version": "3.12.0",
+      "filename": "flit_core-3.12.0-py3-none-any.whl",
+      "sha256": "e7a0304069ea895172e3c7bb703292e992c5d1555dd1233ab7b5621b5b69e62c",
+      "url": "https://files.pythonhosted.org/packages/f2/65/b6ba90634c984a4fcc02c7e3afe523fef500c4980fec67cc27536ee50acf/flit_core-3.12.0-py3-none-any.whl",
+      "size": 45594,
+      "publisher_build_requirement": "<4,>=3.12"
+    },
+    "result": {
+      "wheel": "pydicom-3.1.0.dev0-py3-none-any.whl",
+      "wheel_sha256": "af316ee7e9c8a99c5f362a757b506fdd724b0e653ffcb1e676e84c9e7ccfd43e",
+      "flit_core": "3.12.0",
+      "source_date_epoch": 1780484099,
+      "pydicom_version": "3.1.0.dev0",
+      "python_version": "3.12.14",
+      "schema": "explicit-vr-little-endian",
+      "dicom_bytes": 518,
+      "dicom_sha256": "c5d2e50bb6e5c565d0b1c005120e2c9f46f810b25603f0ad6aab6039613845a6",
+      "verified_shape": [
+        2,
+        3
+      ],
+      "synthetic_data": true,
+      "outbound_data_sources_used": false
+    },
+    "stored_publisher_diagnostic": {
+      "path": "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/task-integration/pydicom-v5.json",
+      "sha256": "18a905dd1f4e5abdef0549977365e27b043536b65c0984966e1523acc59e8284"
+    }
+  },
+  "limitations": [
+    "The five handoffs use Linux POSIX filesystem semantics. Windows and native controller admission require their own qualification.",
+    "The pydicom sample is a local component control. Publisher runtime qualification, original evaluator execution, and model attempts use separate evidence."
+  ]
+}

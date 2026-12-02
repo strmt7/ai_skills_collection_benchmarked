@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `9b7d085c5e3a64d2be14d0903018659aa63b8f01` as its published code baseline. The current update records the Event Hubs TypeScript source review and adds its checkpoint controls to the Linux and Windows workflow. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/9b7d085c5e3a64d2be14d0903018659aa63b8f01) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `9928c6a2af1d2e52b79bd6177dc019fc60ffb5b2` as its published code baseline. The current update verifies five complete publisher source handoffs on Linux and builds pydicom from its restored tree. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/9928c6a2af1d2e52b79bd6177dc019fc60ffb5b2) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -32,6 +32,7 @@ This handoff uses `9b7d085c5e3a64d2be14d0903018659aa63b8f01` as its published co
 | `ca6807ee` | Preserve native source topology across v1 byte handoffs. | The pinned Bats tree retained all 376 Git blobs, and a native smoke test passed. The full serial suite passed with 3,607 tests and 202 skips. |
 | `0ec3f7e3` | Refresh 13 setup-node pins across nine workflows. | All 33 hosted setup-node steps succeeded. All five Offline lanes and coverage passed. |
 | `9b7d085c` | Transfer pinned native files above the v1 part limit through an opt-in POSIX topology sidecar. | Full TanStack source restored all 2,349 Git blobs. The serial suite passed 3,617 tests with 202 skips. |
+| `9928c6a2` | Review four Event Hubs TypeScript resources and shorten maintained checkpoint guidance. | Seven SDK controls passed locally on Node 24 and 26 and on hosted Linux and Windows. The serial suite passed 3,617 tests with 202 skips. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -44,6 +45,7 @@ The latest wrapper rollout saved 62,403 tokens across the set under the pinned W
 - The established held failures cover the two CodeQL action pin discrepancies, the CodeQL open-alert budget, and Gitleaks patch-history findings. Preserve the exact outcomes and their source revisions in later acceptance reports. [Held work](improvement-plan.md#p8--held-security-and-scanner-work) · [Hosted checks](https://github.com/strmt7/ai_skills_collection_benchmarked/actions)
 - All five hosted lanes and coverage passed for `ca6807ee`. Its stable-action audit identified the new setup-node release at 13 pins across nine workflows. The verified v7.2.0 bundle selected the configured Node 26.13.1 on a local cache hit. The updated pins retain the existing workflow inputs. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46828046771) · [Setup-node release evidence](../artifacts/research/2026-12-02/setup-node-action/review.json)
 - The `9b7d085c` push completed 10 workflows and 57 jobs. Seven workflows succeeded, and the three held gates retained their outcomes. All five Offline lanes and the coverage collector passed. The downloaded reports matched 182 exact committed Python sources. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46838372741) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46838372741/job/143319145851)
+- The Event Hubs workflow passed on Linux and Windows at `9928c6a2`. Both downloaded artifacts matched their published hashes and the exact committed inputs. Each runner passed the five existing callback cases and seven new reference cases. [Event Hubs workflow](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46845279233)
 
 ## Work-order status
 
@@ -76,10 +78,22 @@ python tools/report_publisher_cohort.py --json > .venv/publisher-cohort.json
 ### Restore the original filesystem contract
 
 1. Bind each admitted source snapshot to the original repository, commit, tree, paths, and mode inventory. The full pinned trees contain executables in 11 projects and symlinks in five, with zero Git submodule entries. Metabase has 17,897 tracked leaves and GitLab has 65,786. Both exceed the current 16,384-file capture ceiling before declared exclusions. Check the complete effective capture and qualify a revised bounded contract where a required source scope exceeds it.
-2. The POSIX projection now binds Git executable bits and verbatim link targets to the existing v1 byte capture. The pinned Bats tree passed the entire local projection, byte handoff, and native materialization path. Verify the topology receipt in a native controller before invoking the task. [Transfer guide](native-source-topology.md)
+2. The POSIX projection binds Git executable bits and verbatim link targets to the existing v1 byte capture. Seven complete pinned trees have passed Linux handoff controls. The five latest controls used empty baselines to transfer 1,606 blobs, including 17 executables and two symlinks. Verify the topology receipt in the native controller before invoking a task. [Transfer guide](native-source-topology.md) · [Five complete handoffs](../artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/roundtrips.json)
 3. Use a prospectively qualified large-file projection for tasks that need it. The complete pinned TanStack tree passed a 2,351-part handoff and restored 2,349 Git blobs. Scoped tests also restored the 10,003,571-byte Prometheus fixture and the 22,288,212-byte Nx asset. The full Prometheus tree includes a root `AGENTS.md` prohibited by the current workspace context policy, and the full Nx tree needs additional disk space for the transfer copies. [Large-file evidence](../artifacts/research/2026-12-02/native-large-files/review.json)
 4. Qualify Windows capture and handoff separately. Check metadata for ordinary executables and in-tree links on both sides, verify the final tree identity, and run the task's normal invocation. Retain the exact outcome when a source requires a link topology or filesystem behavior outside the supported scope.
-5. Use only the selected source scope and original dependency graph. Treat full-source path handling, managed runtime ownership, and original evaluator behavior as independent controls. [Transfer implementation](../tools/transfer_benchmark_submission.py) · [Native trial planning](../tools/_native_trial_plan.py) · [Filesystem controls](../artifacts/research/2026-12-01/repository-architecture-review/benchmark-controls.json)
+5. Use only the selected source scope and original dependency graph for publisher execution. Verify source path handling, runtime ownership, and original evaluator behavior. The restored pydicom source built a wheel with hash-pinned Flit Core and read back a synthetic DICOM sample. Two runs produced identical receipts, wheel hashes, and DICOM hashes. [Transfer implementation](../tools/transfer_benchmark_submission.py) · [Native trial planning](../tools/_native_trial_plan.py) · [Pinned source-build evidence](../artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/review.json)
+
+#### Repeat a pinned Linux source handoff
+
+Fetch the exact public commit for the selected task into a scratch Git directory. Supply that Git directory and choose a new output directory. The runner compares the tree ID and every restored blob and mode, then writes `result.json`. The pydicom control also needs the [hash-pinned Flit Core installation](../artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/pydicom-build-lock.txt) in its isolated Python environment.
+
+```sh
+uv pip sync --offline --require-hashes --no-index --find-links /verified/wheels \
+  --python /path/to/isolated/bin/python \
+  artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/pydicom-build-lock.txt
+/path/to/isolated/bin/python artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/reproduce.py \
+  --task pydicom-dicom-parsing --git-dir /path/to/pinned/pydicom.git --output /new/result-directory
+```
 
 ### Complete the runtime and evaluator evidence
 
@@ -93,18 +107,18 @@ python tools/report_publisher_cohort.py --json > .venv/publisher-cohort.json
 
 | Frozen task | Ordered publisher stages | Next native work |
 | --- | --- | --- |
-| Clap CLI patterns | Unit test | Qualify the pinned Rust image and exact source topology, then run and independently replay the original verifier. |
+| Clap CLI patterns | Unit test | Use the verified ripgrep source handoff. Qualify the pinned Rust image and independently replay the original verifier. |
 | Prometheus configuration | Build and unit test | Finish the original Go build and test graph and bind both stage receipts to the same restored tree. |
 | Vector index tuning | Build and unit test | Complete the original Faiss GPU-enabled build and scorer under a compatible GPU profile. |
 | Clojure write | Unit test | Qualify the publisher Java and Clojure graph against the full pinned Metabase source and exact verifier. |
-| pydicom DICOM parsing | Unit test | Extend the retained diagnostic to a complete original stage and independent score after source and environment checks. |
+| pydicom DICOM parsing | Unit test | Use the verified source handoff and wheel control. The v5 scripted diagnostic uses the original 300-second timeout. Retain the original environment and independent execution evidence for admission. |
 | Nx workspace patterns | Build and unit test | Resolve the original Node image, preserve pnpm 10.28.2 and the complete workspace, and qualify both evaluator stages. |
 | Go monads | Unit test | Restore the exact publisher Go archive, run the original locked setup, and verify its native package graph and score. |
 | Bats shell testing | Unit test | Carry the qualified Linux source snapshot through the native handoff. Qualify any future corrected publisher protocol separately. |
 | TanStack Query patterns | Unit test | Resolve the exact Node image, preserve links and workspace identity, and qualify the full original test graph. |
-| GraphQL schema design | Unit test | Reconcile original publisher execution with the retained Apollo dependency and compile controls, and replay the original score. |
+| GraphQL schema design | Unit test | Use the verified Apollo source handoff. Reconcile the original publisher runtime with the retained dependency and compile controls, then replay the original score. |
 | GitLab CI patterns | Unit test | Preserve the entire pinned source tree and qualify the publisher Ruby and task dependency graph. |
-| Mypy type checking | Unit test | Qualify the exact Python publisher task dependencies, full pinned project source, and original native verifier. |
+| Mypy type checking | Unit test | Use the verified Black source handoff. Qualify the exact Python publisher dependencies and original native verifier. |
 
 The source mode inventory describes the files at each pinned project tree. A mode count is an input to native qualification. Required execution semantics depend on the task's actual commands. [Mode inventory](../artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json) · [Recorded cohort](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 
