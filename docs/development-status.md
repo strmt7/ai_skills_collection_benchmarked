@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `e4bdfeaaaf613572dcb081f5ab214a7249286cf3` as its published code baseline. The current update locks the manual release build inputs and makes the source archive reproducible. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e4bdfeaaaf613572dcb081f5ab214a7249286cf3) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `9198c38f07be94d8845392c0cb4ee995e07b0174` as its published code baseline. The current update verifies uv 0.13.12 with the Linux CocoIndex provider and preserves native daemon failure diagnostics. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/9198c38f07be94d8845392c0cb4ee995e07b0174) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -51,7 +51,8 @@ This handoff uses `e4bdfeaaaf613572dcb081f5ab214a7249286cf3` as its published co
 | `c30d7732` | Export maintained packages with deterministic discovery and provenance. Stabilize the Cosmos mirror's Windows checkout bytes. | The serial suite passed 3,667 tests with 202 skips. The relocated three-skill archive passed 14 controls. The targeted hosted Windows retry and collector passed, and all five raw coverage reports matched 183 source files. |
 | `d4169e3c` | Admit the Linux crawler profile and qualify offline skill discovery in Codex 0.173.0. | The serial suite passed 3,669 tests with 202 skips. Both skill archive formats discovered the same six routes. All five hosted Offline lanes and the collector passed, and the raw coverage reports matched 183 source files. |
 | `8d7e20bd` | Add managed Linux crawler setup and recovery. | The serial suite passed 3,674 tests with 202 skips. All five hosted Offline lanes and the collector passed, and the raw coverage reports matched 184 source files. |
-| `e4bdfeaa` | Reproduce the pinned Linux crawler wheel in a new local build stage. | The serial suite passed 3,675 tests with 202 skips. Two network-disabled builds reproduced the exact wheel admitted by the managed installer. |
+| `e4bdfeaa` | Reproduce the pinned Linux crawler wheel in a new local build stage. | The serial suite passed 3,675 tests with 202 skips. Five hosted coverage reports matched 185 source files. Two offline builds reproduced the wheel. |
+| `9198c38f` | Lock release build inputs and normalize the source archive. | The serial suite passed 3,678 tests with 202 skips. Two network-disabled builds produced identical archives and the normalized source reproduced the wheel. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -226,22 +227,22 @@ python3 artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py
 
 ### Whole-repository code and architecture review
 
-The `e4bdfeaa` inventory found 23,314 tracked blobs and 3,753,632 text lines. It found 1,972 recognized source and build files with 531,771 lines. Each review record identifies the exact file revision and ranges read, including runnable examples in Markdown. [Census baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e4bdfeaaaf613572dcb081f5ab214a7249286cf3)
+The `9198c38f` inventory found 23,318 tracked blobs and 3,754,015 text lines. It found 1,974 recognized source and build files with 531,948 lines. Each review record identifies the exact file revision and ranges read, including runnable examples in Markdown. [Census baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/9198c38f07be94d8845392c0cb4ee995e07b0174)
 
 The reporting review covers the lock verifier, the publisher cohort reporter, and their tests. The cohort CLI now rejects a negative attempt count and a malformed configuration digest. Its valid default JSON reproduces the recorded cohort report byte for byte. The complete file census was reproduced with an independent implementation. [Lock review](../artifacts/research/2026-12-02/portable-report-lock/review.json) · [Cohort review](../artifacts/research/2026-12-02/publisher-report-review/review.json)
 
-At `e4bdfeaa`, indexed review ranges matched 54 files and 12,745 lines, including 53 complete files. Add exact ranges as each file is read and verified. [Review range method](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+At `9198c38f`, indexed review ranges matched 57 files and 13,018 lines, including 56 complete files. Add exact ranges as each file is read and verified. [Review range method](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 Use `--reviewed` to count the union of the recorded ranges whose file hashes match the selected commit. The count verifies the indexed review records against their exact artifact hashes. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision e4bdfeaaaf613572dcb081f5ab214a7249286cf3 --reviewed
+  --revision 9198c38f07be94d8845392c0cb4ee995e07b0174 --reviewed
 ```
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision e4bdfeaaaf613572dcb081f5ab214a7249286cf3 --files > source-census.json
+  --revision 9198c38f07be94d8845392c0cb4ee995e07b0174 --files > source-census.json
 ```
 
 1. Trace the catalog generator through its command, manifest readers, output writer, detached ZIP consumer, and regeneration tests. Check a fresh generated catalog against the committed bytes. Document which consumers depend on fields, ordering, and normalized file hashes before moving code. [Architecture inventory](repository-architecture-review.md)
@@ -420,6 +421,29 @@ separate installation and execution contracts from the skill archives.
    profile's admitted wheel. On a fresh supported Linux machine, repeat setup
    and confirm the native launch and capture with the documented browser
    prerequisites. [Wheel builder](../tools/build_crawl4ai_wheel_linux.py) · [Runtime work order](../data/development_plan.json)
+
+### Linux CocoIndex setup and daemon diagnostics
+
+The official uv 0.13.12 Linux binary built a new CocoIndex profile from the
+cached inputs with networking disabled. At a path with spaces and a non-ASCII
+character, setup, verification and reuse passed. The two profiles had identical
+version inventories for all 74 distributions and the same tokenizer digest.
+The new profile indexed three repository files and returned four source matches.
+[Native setup controls](../artifacts/research/2026-12-02/uv-01312-cocoindex/controls.json) · [Astral uv release](https://github.com/astral-sh/uv/releases/tag/0.13.12)
+
+A forced daemon exit during startup previously surfaced a cleanup error. The
+native receipt now records the original startup failure first and attaches the
+cleanup detail. The successful offline search repeated all four source locations.
+[Daemon controls](../artifacts/research/2026-12-02/uv-01312-cocoindex/controls.json) · [Exception notes](https://docs.python.org/3.14/builtins/exceptions.html#BaseException.add_note) · [Context manager exception behavior](https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager)
+
+1. Prepare the uv 0.13.12 candidate bootstrap in an isolated Windows x64 copy.
+   Match the publisher archive and executable digests, then run `dev.ps1 doctor`,
+   `dev.ps1 cocoindex check`, and `dev.ps1 crawl4ai check` through the existing
+   fresh setup and reuse controls. [Windows bootstrap](../toolchains/bootstrap/README.md)
+2. Compare the resulting tool and provider receipts with the Linux and Windows
+   lock evidence. Once native Windows qualification passes, update the shared uv
+   manifest and version file together and run the existing validation lanes.
+   The current shared pin is uv 0.13.9. [Bootstrap manifest](../toolchains/bootstrap/manifest.json) · [Work order](../data/development_plan.json)
 
 ### Native attempt evidence and cleanup
 

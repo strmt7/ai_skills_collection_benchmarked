@@ -15,6 +15,16 @@ import setup_cocoindex_linux as provider
 pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="Linux provider setup and process ownership")
 
 
+def test_native_daemon_keeps_primary_startup_error(tmp_path, monkeypatch):
+    monkeypatch.setattr(search, "DAEMON", "raise SystemExit(23)")
+    with (
+        pytest.raises(ValueError, match="did not open its listener") as failure,
+        search.foreground_daemon(tmp_path, tmp_path, {}),
+    ):
+        pytest.fail("The daemon exited before opening a listener")
+    assert failure.value.__notes__ == ["The private CocoIndex daemon failed to shut down cleanly (exit 23)"]
+
+
 def test_search_summary_keeps_verified_locations_and_default_report(tmp_path, monkeypatch, capsys):
     report = {
         "ok": True,

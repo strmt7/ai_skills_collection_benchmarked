@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "candidate_uv_version": "0.13.12",
+  "candidate_uv_source_revision": "093e301bd35d6fa65f4d3498389c8b13478cdd72",
+  "linux_uv_binary_sha256": "c08c4ed6732dbf98df97084193c0bf37e377ffac7ea84be32e6ffd00e04c4b33",
+  "active_collection_pin": "0.13.9",
+  "python": "3.13.18",
+  "installed_distributions": 74,
+  "installed_graph_matches_current_profile": true,
+  "physical_network_isolation": true,
+  "fresh_setup_passed": true,
+  "verified_reuse_passed": true,
+  "non_ascii_checkout_path": true,
+  "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+  "indexed_source_files": 3,
+  "source_search_passed": true,
+  "launcher_sha256": "ce0a587e951635f85ad6e393c499f42bf099ba13bfdc9d5d6b3b029f5e4cc286",
+  "search_hits_preserved": 4,
+  "daemon_startup_failure": {
+    "unexpected_daemon_exit": 23,
+    "primary_error": "The private CocoIndex daemon did not open its listener",
+    "cleanup_detail": "The private CocoIndex daemon failed to shut down cleanly (exit 23)",
+    "receipt_both_errors_verified": true
+  },
+  "public_documentation": [
+    {
+      "url": "https://docs.python.org/3.14/builtins/exceptions.html",
+      "status": 200,
+      "native_sha256": "725f7791c5cd459658322bd753c376049cfb9828837d1dcea11c314f99703856",
+      "reviewed_extracted_lines": [
+        [
+          101,
+          110
+        ]
+      ],
+      "scope": "Exception notes are attached to the existing exception and available to native serializers.",
+      "receipt_policy_passed": true
+    },
+    {
+      "url": "https://docs.python.org/3/library/contextlib.html",
+      "status": 200,
+      "native_sha256": "85f4857071717d202a35330a32083b74022fa411bf85ddbbf24ca202591ad41c",
+      "reviewed_extracted_lines": [
+        [
+          90,
+          96
+        ]
+      ],
+      "scope": "A context manager receives the exception raised by its managed body.",
+      "receipt_policy_passed": true
+    }
+  ]
+}

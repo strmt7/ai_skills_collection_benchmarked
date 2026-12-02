@@ -786,9 +786,7 @@
       "sources": [
         "docs/skill-improvement-method.md",
         "docs/skill-limitations.md",
-        "tests/test_setup_cocoindex_linux.py",
-        "toolchains/cocoindex-code/linux.md",
-        "tools/cocoindex_linux_search.py"
+        "toolchains/cocoindex-code/linux.md"
       ]
     },
     {
@@ -1110,7 +1108,18 @@
       "sources": [
         ".github/workflows/release.yml",
         "tools/normalize_release_sdist.py",
-        "tests/test_normalize_release_sdist.py",
+        "tests/test_normalize_release_sdist.py"
+      ]
+    },
+    {
+      "id": "uv-01312-cocoindex",
+      "review": {
+        "path": "artifacts/research/2026-12-02/uv-01312-cocoindex/review.json",
+        "sha256": "381ab9a3bdf504d1d0129d78e1935f3e281682cdca655166d8ff7a6e3b7a448e"
+      },
+      "sources": [
+        "tools/cocoindex_linux_search.py",
+        "tests/test_setup_cocoindex_linux.py",
         "docs/development-status.md"
       ]
     }
@@ -2137,6 +2146,8 @@
         "tests/test_dependency_lock.py",
         "tests/test_improved_skills.py",
         "tests/test_package_skills.py",
+        "tests/test_setup_cocoindex_linux.py",
+        "tools/cocoindex_linux_search.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
       ]
@@ -2421,6 +2432,15 @@
       "review": {
         "path": "artifacts/research/2026-12-02/linux-wheel-builder/review.json",
         "sha256": "8a00baaadca2e8bc36db7a0722719c1ea2a97e1d7e6325b990472852a5a6aef9"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/locked-release-build/review.json",
+        "sha256": "9f0ec77de15e3b3f53db94d9d258a5b02b36cdf7b765c24b2712f893f70f02df"
       },
       "superseded_sources": [
         "docs/development-status.md"

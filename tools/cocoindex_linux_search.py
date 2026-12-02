@@ -39,6 +39,7 @@ def foreground_daemon(tree: Path, runtime: Path, env: dict[str, str]) -> Iterato
     listener = runtime / "daemon.sock"
     pid_file = runtime / "daemon.pid"
     daemon = subprocess.Popen([sys.executable, "-P", "-B", "-c", DAEMON], cwd=tree, env=env, stdin=subprocess.DEVNULL)
+    primary: BaseException | None = None
     try:
         deadline = time.monotonic() + 40
         while not listener.is_socket():
@@ -46,16 +47,26 @@ def foreground_daemon(tree: Path, runtime: Path, env: dict[str, str]) -> Iterato
                 raise ValueError("The private CocoIndex daemon did not open its listener")
             time.sleep(0.1)
         yield daemon
+    except BaseException as error:
+        primary = error
+        raise
     finally:
-        if daemon.poll() is None:
-            daemon.terminate()
         try:
-            daemon.wait(timeout=12)
-        except subprocess.TimeoutExpired:
-            daemon.kill()
-            daemon.wait(timeout=5)
-        if listener.exists() or pid_file.exists() or daemon.returncode != 0:
-            raise RuntimeError(f"The private CocoIndex daemon failed to shut down cleanly (exit {daemon.returncode})")
+            if daemon.poll() is None:
+                daemon.terminate()
+            try:
+                daemon.wait(timeout=12)
+            except subprocess.TimeoutExpired:
+                daemon.kill()
+                daemon.wait(timeout=5)
+            if listener.exists() or pid_file.exists() or daemon.returncode != 0:
+                raise RuntimeError(
+                    f"The private CocoIndex daemon failed to shut down cleanly (exit {daemon.returncode})"
+                )
+        except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+            if primary is None:
+                raise
+            primary.add_note(str(error))
 
 
 def worker(arguments: list[str]) -> int:
@@ -116,7 +127,7 @@ def worker(arguments: list[str]) -> int:
         result["daemon_exit_code"] = daemon.returncode
         runtime.rename(diagnostics / "runtime")
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
-        result = {"ok": False, "errors": [str(error)]}
+        result = {"ok": False, "errors": [str(error), *getattr(error, "__notes__", [])]}
     write_json(diagnostics / "result.json", result)
     return int(not result["ok"])
 

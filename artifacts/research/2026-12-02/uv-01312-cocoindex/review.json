@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "9198c38f07be94d8845392c0cb4ee995e07b0174",
+  "scope": "Offline Linux CocoIndex dependency qualification, native daemon failure recovery and source-search replay.",
+  "source_sha256": {
+    "tools/cocoindex_linux_search.py": "ce0a587e951635f85ad6e393c499f42bf099ba13bfdc9d5d6b3b029f5e4cc286",
+    "tests/test_setup_cocoindex_linux.py": "5629963aa43aa67b9a408134961ac1f6dc8eef8c3cebe2815d090052811d53a5",
+    "docs/development-status.md": "5cfc12c348f1432c6dea90bd696a07c3ef48e8ca9c55fe1a2f3f618355f5400a",
+    "tools/setup_cocoindex_linux.py": "b95149eb789f7fe2a97cea5d345e85f9b9178f8981b81db266fc8d347cfcf1ad"
+  },
+  "artifacts": {
+    "controls.json": "5fa1213e3e1089c29a86b1fdd7a4023acd975abea5930274e196eb19ecf862d5"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/cocoindex_linux_search.py",
+      "first_line": 1,
+      "last_line": 279,
+      "sha256": "ce0a587e951635f85ad6e393c499f42bf099ba13bfdc9d5d6b3b029f5e4cc286"
+    },
+    {
+      "path": "tests/test_setup_cocoindex_linux.py",
+      "first_line": 1,
+      "last_line": 256,
+      "sha256": "5629963aa43aa67b9a408134961ac1f6dc8eef8c3cebe2815d090052811d53a5"
+    },
+    {
+      "path": "tools/setup_cocoindex_linux.py",
+      "first_line": 1,
+      "last_line": 490,
+      "sha256": "b95149eb789f7fe2a97cea5d345e85f9b9178f8981b81db266fc8d347cfcf1ad"
+    }
+  ],
+  "observations": [
+    "The released uv 0.13.12 binary completed the Linux provider's cached setup, runtime verification and reuse with network access disabled.",
+    "All 74 distribution names and versions and the tokenizer digest matched the admitted uv 0.13.9 profile.",
+    "The native implementation indexed three live repository files and reproduced all four returned source ranges after the error-handling change.",
+    "A real startup exit 23 reproduced the previous loss of the primary startup error. The patched worker and public CLI preserved the primary failure and cleanup detail in order.",
+    "The current shared pin remains 0.13.9 pending a separate native Windows setup and reuse control."
+  ]
+}
