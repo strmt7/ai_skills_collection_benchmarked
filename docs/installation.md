@@ -84,6 +84,14 @@ The extracted `README.md` gives the Linux setup and search commands. The
 provider installs in the extracted package, and search binds to a separately
 selected Git project. Page research requires an admitted Crawl4AI provider.
 
+Add `--maintained` to export the maintained instructions for each selected
+catalog ID. Each ID must have a committed maintained package. The ZIP keeps the
+package's relative resource paths, original instructions, and recorded license
+notice. The manifest identifies the exact collection and source revisions and
+marks the maintained instructions as unbenchmarked. For citations to research
+outside the installed directory, use the collection revision in the manifest.
+Use the same `verify` and `extract` commands.
+
 `extract` verifies the archive while installing it into a new directory. On
 Linux it preserves executable permissions from the package. Open the directory
 in an agent that discovers `.agents/skills`, or provide the extracted `SKILL.md`

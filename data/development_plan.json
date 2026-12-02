@@ -417,7 +417,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Continue the source-bound queue after the Event Hubs TypeScript and Cosmos Python controls. Qualify platform discovery and authorized service behavior, then run independent client activation and prospective comparisons. Preserve the verified source and license for every maintained package.",
+      "next_action": "Continue the source-bound skill queue after the Event Hubs TypeScript and Cosmos Python controls. Qualify platform discovery, authorized service behavior and independent client activation. Reproduce the opt-in maintained ZIP from each candidate's source and license inventory.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -551,6 +551,11 @@
           "path": "artifacts/research/2026-12-02/azure-cosmos-container-review/review.json",
           "sha256": "083e3b1f12c9d43e3f16627d05a55d3862985b1a17fc69c7c0db8dfb637cb0c7",
           "scope": "Same pinned Cosmos source with preserved MIT notice, corrected native SDK payloads, and compact container-only instructions."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/maintained-package-delivery/review.json",
+          "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea",
+          "scope": "Three selected maintained skills retain their package files and licenses through a detached export and native relocation controls."
         }
       ]
     },
@@ -1018,7 +1023,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Design a versioned opt-in maintained ZIP around the proven committed inventory, preserved package layout and portable discovery route. Continue the line review with the classified syntax findings and qualify the Cosmos SDK helper on CPU.",
+      "next_action": "Retain exact schema 1 and maintained schema 2 archive replay. Verify supported-client activation and Windows relocation, resolve any missing operational routes, and continue the exact line review with source-bound functional controls.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1102,6 +1107,11 @@
           "path": "artifacts/research/2026-12-02/committed-overlay-admission/review.json",
           "sha256": "c7960111fae40f059b0eb208f924eb1b9717be92489d9c2dbaba21805ba8b7eb",
           "scope": "Verified committed overlay normalization, portable private delivery and exact four-language syntax census."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/maintained-package-delivery/review.json",
+          "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea",
+          "scope": "Versioned maintained delivery, shared normalized inventory, exact baseline compatibility and native execution after relocation."
         }
       ]
     },

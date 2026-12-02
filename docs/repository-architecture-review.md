@@ -84,13 +84,19 @@ The normalized hashes bind the package to its maintenance record even where
 checkout line endings or whitespace change the raw digest.
 [Overlay admission controls](../artifacts/research/2026-12-02/committed-overlay-admission/controls.json) · [Git attributes](https://github.com/git/git/blob/2fc11e33820f1032ad6f253f386717746a8dce97/Documentation/gitattributes.adoc#L135)
 
-A private Makefile package preserved all ten maintained files at their recorded
-paths. A small discovery entrypoint linked to the preserved instructions so
-its relative policy and resource routes resolved after relocation. A production
-maintained export needs one versioned manifest that binds the selected
-revision, source provenance, license notice, discovery route and payload.
-Confirm the baseline ZIP still reproduces while qualifying the new route.
-[Detached component control](../artifacts/research/2026-12-02/committed-overlay-admission/controls.json)
+Maintained exports keep the package at its committed path and add a compact
+discovery entrypoint. The schema 2 manifest binds the collection and source
+revisions, discovery and maintained instructions, original provenance, notice,
+and file modes and digests. Source history supplies the exact older source
+version where an overlay predates the current catalog pin. Schema 1 archives
+retain their original layout and reproduce byte for byte.
+[Delivery manifest and controls](../artifacts/research/2026-12-02/maintained-package-delivery/controls.json) · [Git tree records](https://github.com/git/git/blob/2fc11e33820f1032ad6f253f386717746a8dce97/Documentation/git-ls-tree.adoc#L118) · [Python ZIP writer](https://github.com/python/cpython/blob/bd3be61c4a12058d7b4f8ac89804d4558ff68ea8/Doc/library/zipfile.rst#L179)
+
+The native three-skill control exercised both the package contract and
+relocated helper execution. Supported-client activation and independent
+model evaluation retain their own evidence. The archive's collection
+revision also identifies checkout-level research citations.
+[Installation](installation.md) · [Maintained delivery replay](../artifacts/research/2026-12-02/maintained-package-delivery/reproduce.py)
 
 ## The next benchmark boundary
 

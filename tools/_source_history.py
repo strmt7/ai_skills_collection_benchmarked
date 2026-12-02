@@ -11,12 +11,11 @@ from typing import Any
 import _catalog_publication as publication
 import build_catalog
 
+HISTORY_PATH = "data/catalog_source_history.json"
 
-def historical_versions(root: Path) -> list[dict[str, Any]]:
-    path = publication.checked_path(root, "data/catalog_source_history.json")
-    if not path.exists():
-        return []
-    history = json.loads(path.read_text(encoding="utf-8"))
+
+def version_records(history: Any) -> list[dict[str, Any]]:
+    """Validate identities and metadata in the versioned source history."""
     if not isinstance(history, dict) or history.get("schema_version") != 1:
         raise ValueError("unsupported source history schema")
     records = history.get("versions")
@@ -45,6 +44,16 @@ def historical_versions(root: Path) -> list[dict[str, Any]]:
         if identity in identities:
             raise ValueError("duplicate historical source identity")
         identities.add(identity)
+    return records
+
+
+def historical_versions(root: Path) -> list[dict[str, Any]]:
+    path = publication.checked_path(root, HISTORY_PATH)
+    if not path.exists():
+        return []
+    records = version_records(json.loads(path.read_text(encoding="utf-8")))
+    for record in records:
+        entry = record["entry"]
         name = record.get("skill_snapshot")
         if not isinstance(name, str) or not name.startswith("artifacts/source-history/"):
             raise ValueError("source history snapshot must stay inside artifacts/source-history")
@@ -81,7 +90,7 @@ def historical_versions(root: Path) -> list[dict[str, Any]]:
                 not isinstance(definitions, list)
                 or any(not isinstance(item, dict) or not isinstance(item.get("id"), str) for item in definitions)
                 or len({item["id"] for item in definitions}) != len(definitions)
-                or {item["id"] for item in definitions} != set(scenarios)
+                or {item["id"] for item in definitions} != set(entry["benchmark_scenarios"])
                 or not re.fullmatch(r"[0-9a-f]{64}", str(record.get("observed_scenarios_sha256", "")))
             ):
                 raise ValueError("historical scenario definitions differ from recorded assignments")

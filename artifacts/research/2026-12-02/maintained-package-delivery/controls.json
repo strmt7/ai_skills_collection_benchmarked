@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "baseline_collection": "b3d3f9d1aed9c2e00d4cfb105442ab0259948eb1",
+  "focused_tests_passed": 92,
+  "installed_link_parser": "Pandoc 3.1.11.1 CommonMark",
+  "committed_inventory_replay": {
+    "inventories": 31,
+    "files": 178,
+    "all_records_match": true
+  },
+  "cosmos_windows_checkout_replay": {
+    "published_revision": "b3d3f9d1aed9c2e00d4cfb105442ab0259948eb1",
+    "hosted_failure_job": 143522966708,
+    "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py",
+    "git_blob": "ad7b0fbbc58151a5acdfb1775a538513fe5cb90c",
+    "committed_sha256": "e60aaf3359517aed4e0bc87b6270528e39e938647fc2d594cf7fa1c5a220878e",
+    "before_windows_filter_sha256": "dd44b4d6b0166f6f1ecd532648114e73520ff96ab92d23f73730047999a5a1d1",
+    "windows_filter_crlf_lines": 334,
+    "candidate_windows_filter_sha256": "e60aaf3359517aed4e0bc87b6270528e39e938647fc2d594cf7fa1c5a220878e",
+    "preserved_lf_options": [
+      "true",
+      "false",
+      "input"
+    ]
+  },
+  "exact_native_replay": {
+    "baseline_archives": [
+      {
+        "bytes": 963851,
+        "collection_commit": "2c26cc06d25f638c4c5998579eddf7707c04b548",
+        "skills": 1,
+        "files": 68,
+        "sha256": "a4f860f5dc38f3ab0eb86c5536cf3d8950bbbcdf487633eb4769c4ebfb7c2d41"
+      },
+      {
+        "bytes": 980265,
+        "collection_commit": "2c26cc06d25f638c4c5998579eddf7707c04b548",
+        "skills": 1,
+        "files": 73,
+        "sha256": "2df44e2e2340f7439be7e73f47fc58b77e518bd54062bcfd3b9dfa47f75c8854",
+        "linux_cocoindex": true
+      }
+    ],
+    "maintained": {
+      "archive": {
+        "collection_commit": "b3d3f9d1aed9c2e00d4cfb105442ab0259948eb1",
+        "skills": 3,
+        "files": 98,
+        "sha256": "77610b758df92c2ce961280d273f3ae6b22811a22f35947fab52b2849ed475d9",
+        "linux_cocoindex": true,
+        "variant": "maintained"
+      },
+      "archive_bytes": 1034193,
+      "reordered_archive_bytes_match": true,
+      "local_links_verified": 15,
+      "maintained_packages": {
+        "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md": {
+          "files": 6,
+          "source_commit": "846ffb75da9a5f4e677d927af1ad4a1951652267",
+          "original_sha256": "f856f758c97fb62ddbfbd75d4570e03bf4ed04c258d13756fecdb313a04cc8d9",
+          "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+        },
+        "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md": {
+          "files": 10,
+          "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+          "original_sha256": "e4e4f7968dfd00359897414f4718959459d7e1c2e5a011caf43b455852b33675",
+          "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+        },
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-cosmos-py-skill-md": {
+          "files": 8,
+          "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+          "original_sha256": "230a61ff491af2378b96c37e728810766d7a64ca749c4ed2234bf4cef9e1e43d",
+          "license_sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+        }
+      },
+      "relocated_native_controls": {
+        "make": "GNU Make 4.4.1",
+        "cxx": "g++ (Debian 14.2.0-19) 14.2.0",
+        "makefile_cases": 6,
+        "cosmos_sdk_cases": 8,
+        "cosmos_request_count": 17
+      }
+    }
+  },
+  "prior_published_review_totals": {
+    "matching_files": 41,
+    "matching_lines": 10156,
+    "fully_reviewed_files": 40
+  }
+}

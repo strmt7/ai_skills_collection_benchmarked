@@ -19,13 +19,19 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 import build_catalog
+import yaml
+from _lib_b.frontmatter_utils import parse
+from _overlay_inventory import MANIFEST_PATH as OVERLAY_MANIFEST
+from _overlay_inventory import committed_overlay, verified_overlay_files
 from _source_admission import require_admitted_source
+from _source_history import HISTORY_PATH, version_records
 from _trial_protocol import relative_path
 from _trial_transcript import strict_json
 from archive_catalog_source import git_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "package-manifest.json"
+MAINTAINED_ROOT = "included/improved/skills"
 MAX_BYTES = 512 * 1024**2
 MAX_GIT_BATCH_BYTES = 8 * 1024**2
 MAX_FILES = 32768
@@ -154,6 +160,13 @@ Read the [agent-tool policy](docs/agent-tools.md) before using a skill. Follow
 the linked source requirements when running its resources. The
 [benchmark status](docs/benchmark-results.md) describes the evidence for the
 included skills.
+"""
+
+MAINTAINED_README = """
+The selected skills use maintained instructions. Their original source and
+license accompany each package. Some instructions cite research elsewhere in
+the collection. The package manifest identifies the exact collection revision
+for those checkout-relative citations.
 """
 
 LINUX_README = """
@@ -382,8 +395,122 @@ def _rebase_agent_ready(raw: bytes, entry: dict[str, Any], installed: str, insta
     return f"{header}{separator}{title}{instructions}".encode()
 
 
-def assemble(root: Path, revision: str, identifiers: list[str], output: Path, *, linux_cocoindex: bool = False) -> None:
+def _source_details(entry: dict[str, Any]) -> dict[str, Any]:
+    return {
+        key: entry[key]
+        for key in (
+            "id",
+            "source_repo",
+            "commit_sha",
+            "selected_ref",
+            "source_path",
+            "immutable_source_url",
+            "skill_file_sha256",
+            "skill_dir_sha256",
+        )
+    }
+
+
+def _select_maintained(
+    root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]]
+) -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
+    manifest = strict_json(git_bytes(root, "show", f"{revision}:{OVERLAY_MANIFEST}").decode("utf-8"))
+    selected = [(entry, committed_overlay(manifest, entry["id"])) for entry, _ in rows]
+    history = {}
+    if any(entry["commit_sha"] != item["source_commit"] for entry, item in selected):
+        source_history = strict_json(git_bytes(root, "show", f"{revision}:{HISTORY_PATH}").decode("utf-8"))
+        history = {
+            (row["entry"]["id"], row["entry"]["commit_sha"]): row["entry"] for row in version_records(source_history)
+        }
+    details = {}
+    for entry, item in selected:
+        identity = entry["id"]
+        commit = item["source_commit"]
+        source = entry if commit == entry["commit_sha"] else history.get((identity, commit))
+        if source is None:
+            raise ValueError(f"{identity}: maintained provenance has no recorded source version")
+        if source is not entry:
+            require_admitted_source(root, source["source_repo"], commit)
+        overlay = PurePosixPath(item["overlay_path"])
+        original = PurePosixPath(item["original_path"])
+        alias = overlay.name
+        files = item["package_file_sha256"]
+        license_name = item.get("license")
+        if (
+            overlay.parent.as_posix() != MAINTAINED_ROOT
+            or build_catalog.agent_ready_name(alias) != alias
+            or alias in TOOL_SKILLS
+            or not original.parent.is_relative_to(overlay / "provenance")
+            or files[original.relative_to(overlay).as_posix()] != source["skill_file_sha256"]
+            or item["source_file_sha256"] != source["skill_file_sha256"]
+            or item["source_url"] != source["immutable_source_url"]
+            or files["SKILL.md"] != item["overlay_sha256"]
+            or not isinstance(license_name, str)
+            or not license_name.strip()
+            or "LICENSE" not in files
+            or files["LICENSE"] != item.get("license_file_sha256")
+            or item.get("performance_status") != "unbenchmarked"
+        ):
+            raise ValueError(
+                f"{identity}: maintained entrypoint, provenance or license differs from the recorded package"
+            )
+        details[identity] = (
+            item,
+            _source_details(source)
+            | {
+                "entrypoint": f".agents/skills/{alias}/SKILL.md",
+                "maintained_entrypoint": f"{overlay}/SKILL.md",
+                "source_entrypoint": original.as_posix(),
+                "source_notice": f"{overlay}/LICENSE",
+                "license": license_name,
+                "performance_status": "unbenchmarked",
+            },
+        )
+    return details
+
+
+def _maintained_wrapper(data: bytes, details: dict[str, Any]) -> bytes:
+    metadata, _ = parse(data.decode("utf-8"))
+    installed = PurePosixPath(details["entrypoint"]).parent
+    description = metadata.get("description")
+    if (
+        metadata.get("name") != installed.name
+        or metadata.get("license") != details["license"]
+        or not isinstance(description, str)
+        or not 1 <= len(description.strip()) <= 1024
+    ):
+        raise ValueError(f"{details['id']}: maintained frontmatter differs from the recorded package")
+    frontmatter: dict[str, Any] = {
+        "name": installed.name,
+        "description": description,
+        "license": details["license"],
+        "metadata": {"source_skill_id": details["id"], "variant": "maintained"},
+    }
+    for field in ("compatibility", "allowed-tools"):
+        if field in metadata:
+            if not isinstance(metadata[field], str):
+                raise ValueError(f"{details['id']}: maintained {field} must be a string")
+            frontmatter[field] = metadata[field]
+    header = yaml.safe_dump(frontmatter, sort_keys=False, allow_unicode=True, width=4096)
+    target = posixpath.relpath(details["maintained_entrypoint"], installed)
+    policy = posixpath.relpath("docs/agent-tools.md", installed)
+    return (
+        f"---\n{header}---\n\n"
+        f"Apply the [mandatory agent tools]({policy}) and follow the [maintained instructions]({target}).\n"
+    ).encode()
+
+
+def assemble(
+    root: Path,
+    revision: str,
+    identifiers: list[str],
+    output: Path,
+    *,
+    linux_cocoindex: bool = False,
+    maintained: bool = False,
+) -> None:
     rows = selected_rows(root, revision, identifiers)
+    overlays = _select_maintained(root, revision, rows) if maintained else {}
     files: dict[str, Any] = {}
     portable_paths: set[str] = set()
     skills: list[dict[str, Any]] = []
@@ -410,6 +537,8 @@ def assemble(root: Path, revision: str, identifiers: list[str], output: Path, *,
         for name, mode, oid, data in snapshot(root, revision, *runtime):
             write(name, data, mode, git_blob=oid)
         readme = PACKAGE_README + LINUX_README if linux_cocoindex else PACKAGE_README
+        if maintained:
+            readme += MAINTAINED_README
         policy = AGENT_POLICY
         if linux_cocoindex:
             policy += "\nFor Linux setup and source-bound search, see [local code search](../README.md#local-code-search-on-linux).\n"
@@ -420,6 +549,28 @@ def assemble(root: Path, revision: str, identifiers: list[str], output: Path, *,
 
         notices: dict[str, str] = {}
         for entry, source in rows:
+            if maintained:
+                item, details = overlays[entry["id"]]
+                for name, mode, oid, data in verified_overlay_files(
+                    item, snapshot(root, revision, item["overlay_path"])
+                ):
+                    write(name, data, mode, git_blob=oid)
+                    if name == details["maintained_entrypoint"]:
+                        write(details["entrypoint"], _maintained_wrapper(data, details))
+                skills.append(details)
+                results.extend(
+                    [
+                        f"## {entry['name']}",
+                        "",
+                        f"Catalog ID `{details['id']}`",
+                        f"Original source revision `{details['commit_sha']}`",
+                        "Maintained evaluation status `unbenchmarked`",
+                        "",
+                        f"[Pinned original instructions]({details['immutable_source_url']})",
+                        "",
+                    ]
+                )
+                continue
             alias = build_catalog.agent_ready_name(entry["install_name"])
             prefix = f".agents/skills/{alias}"
             mirror = relative_path(entry["mirrored_path"])
@@ -439,19 +590,10 @@ def assemble(root: Path, revision: str, identifiers: list[str], output: Path, *,
             [(_, _, _, archived)] = snapshot(root, revision, checkout_entrypoint)
             installed_entrypoint = prefix + "/SKILL.md"
             write(installed_entrypoint, _rebase_agent_ready(archived, entry, installed_entrypoint, expected_entrypoint))
-            details = {
-                key: entry[key]
-                for key in (
-                    "id",
-                    "source_repo",
-                    "commit_sha",
-                    "selected_ref",
-                    "source_path",
-                    "immutable_source_url",
-                    "skill_file_sha256",
-                    "skill_dir_sha256",
-                )
-            } | {"entrypoint": installed_entrypoint, "source_entrypoint": expected_entrypoint}
+            details = _source_details(entry) | {
+                "entrypoint": installed_entrypoint,
+                "source_entrypoint": expected_entrypoint,
+            }
             if notice := source.get("preserved_notice"):
                 if notice["commit_sha"] != entry["commit_sha"] or not notice["path"].startswith(
                     "artifacts/source-notices/"
@@ -491,10 +633,35 @@ def assemble(root: Path, revision: str, identifiers: list[str], output: Path, *,
         )
         write("docs/benchmark-results.md", "\n".join(results).encode())
         record: dict[str, Any] = {"schema_version": 1, "collection_commit": revision, "skills": skills, "files": files}
+        if maintained:
+            record.update(schema_version=2, variant="maintained")
         if linux_cocoindex:
             record["linux_cocoindex"] = True
         manifest = json_bytes(record)
         put(archive, MANIFEST, manifest, "100644")
+
+
+def _verify_maintained_routes(skill: dict[str, Any], alias: str, inventory: set[str]) -> str:
+    root = PurePosixPath(MAINTAINED_ROOT, alias)
+    original = PurePosixPath(relative_path(skill["source_entrypoint"]))
+    maintained_entrypoint = f"{root}/SKILL.md"
+    notice = f"{root}/LICENSE"
+    commit = skill["commit_sha"]
+    expected_url = f"https://github.com/{skill['source_repo']}/blob/{commit}/{skill['source_path']}"
+    if (
+        skill["maintained_entrypoint"] != maintained_entrypoint
+        or skill["source_notice"] != notice
+        or not original.parent.is_relative_to(root / "provenance")
+        or {maintained_entrypoint, notice, original.as_posix()} - inventory
+        or not isinstance(skill.get("license"), str)
+        or not skill["license"].strip()
+        or skill.get("performance_status") != "unbenchmarked"
+        or not isinstance(commit, str)
+        or re.fullmatch(r"[0-9a-f]{40}", commit) is None
+        or skill["immutable_source_url"] != expected_url
+    ):
+        raise ValueError(f"{skill['id']}: packaged maintained routes or source identity differ")
+    return root.as_posix()
 
 
 def _verify_package(path: Path, destination: Path | None = None) -> dict[str, Any]:
@@ -513,9 +680,12 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
         if not isinstance(manifest, dict):
             raise ValueError("Package manifest must be a JSON object")
         files, skills, revision = (manifest.get(key) for key in ("files", "skills", "collection_commit"))
+        schema = manifest.get("schema_version")
+        maintained = schema == 2
         if (
-            type(manifest.get("schema_version")) is not int
-            or manifest["schema_version"] != 1
+            type(schema) is not int
+            or schema not in (1, 2)
+            or manifest.get("variant") != ("maintained" if maintained else None)
             or not isinstance(files, dict)
             or inventory != set(files) | {MANIFEST}
             or MANIFEST in files
@@ -537,36 +707,45 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
             raise ValueError("The package is missing a required runtime or policy file")
         identities: set[str] = set()
         discovery = {f".agents/skills/{name}/SKILL.md" for name in TOOL_SKILLS}
+        maintained_roots = set()
         for skill in skills:
             identifier = skill["id"]
             entry = PurePosixPath(relative_path(skill["entrypoint"]))
-            mirror = PurePosixPath("sources", entry.parent.name, "SKILL.md")
             if (
                 not isinstance(identifier, str)
                 or not identifier
                 or identifier in identities
                 or entry.as_posix() not in inventory
-                or mirror.as_posix() not in inventory
                 or entry.name != "SKILL.md"
                 or entry.parent.parent.as_posix() != ".agents/skills"
                 or entry.as_posix() in discovery
                 or len(entry.parent.name) > 64
                 or build_catalog.agent_ready_name(entry.parent.name) != entry.parent.name
-                or skill["source_entrypoint"] != mirror.as_posix()
                 or ("source_notice" in skill and skill["source_notice"] not in inventory)
             ):
                 raise ValueError("A packaged skill has an inconsistent source or entrypoint")
+            if maintained:
+                maintained_roots.add(_verify_maintained_routes(skill, entry.parent.name, inventory))
+            else:
+                mirror = f"sources/{entry.parent.name}/SKILL.md"
+                if mirror not in inventory or skill["source_entrypoint"] != mirror:
+                    raise ValueError("A packaged skill has an inconsistent source or entrypoint")
             identities.add(identifier)
             discovery.add(entry.as_posix())
         if {name for name in files if name.startswith(".agents/skills/")} != discovery:
             raise ValueError("Package skill discovery inventory differs from the selected and mandatory skills")
+        if maintained:
+            roots = {"/".join(name.split("/", 4)[:4]) for name in files if name.startswith(MAINTAINED_ROOT + "/")}
+            if roots != maintained_roots or any(name.startswith("sources/") for name in files):
+                raise ValueError("Package maintained inventory differs from the selected skills")
+        committed_paths = (MAINTAINED_ROOT + "/",) if maintained else ("sources/", "docs/source-notices/")
         for name, row in files.items():
             member = archive.getinfo(name)
             mode = member.external_attr >> 16
             if row["mode"] not in GIT_MODES or mode != int(row["mode"], 8) or member.file_size != row["bytes"]:
                 raise ValueError(f"Package file metadata differs: {name}")
             blob = row.get("git_blob")
-            if (name in runtime or name.startswith(("sources/", "docs/source-notices/"))) and not isinstance(blob, str):
+            if (name in runtime or name.startswith(committed_paths)) and not isinstance(blob, str):
                 raise ValueError(f"Package Git blob identity is missing: {name}")
             sha256 = hashlib.sha256()
             sha1 = hashlib.sha1(git_blob_header(member.file_size), usedforsecurity=False) if blob is not None else None
@@ -602,6 +781,8 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
         }
         if linux_cocoindex:
             report["linux_cocoindex"] = True
+        if maintained:
+            report["variant"] = "maintained"
         return report
 
 
@@ -633,7 +814,9 @@ def extract(package: Path, destination: Path) -> dict[str, Any]:
     return report
 
 
-def export(root: Path, identifiers: list[str], output: Path, *, linux_cocoindex: bool = False) -> dict[str, Any]:
+def export(
+    root: Path, identifiers: list[str], output: Path, *, linux_cocoindex: bool = False, maintained: bool = False
+) -> dict[str, Any]:
     if output.suffix.lower() != ".zip" or output.is_symlink() or output.exists():
         raise ValueError("Choose a new .zip output file")
     revision = git_bytes(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
@@ -641,7 +824,7 @@ def export(root: Path, identifiers: list[str], output: Path, *, linux_cocoindex:
         raise ValueError("An immutable collection revision is required")
     with tempfile.TemporaryDirectory(prefix=".skill-package-", dir=output.parent) as scratch:
         package = Path(scratch) / "package.zip"
-        assemble(root, revision, identifiers, package, linux_cocoindex=linux_cocoindex)
+        assemble(root, revision, identifiers, package, linux_cocoindex=linux_cocoindex, maintained=maintained)
         report = verify(package)
         # Windows rename refuses an existing destination. POSIX link provides
         # the same atomic, no-clobber property for this sibling temporary file.
@@ -661,6 +844,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     builder.add_argument("--output", type=Path, required=True)
     builder.add_argument(
+        "--maintained", action="store_true", help="Export maintained instructions and their provenance"
+    )
+    builder.add_argument(
         "--linux-cocoindex", action="store_true", help="Include the Linux x86_64 CPU setup and search tools"
     )
     verifier = operation.add_parser("verify", help="Verify the file inventory and digests of a skill ZIP")
@@ -675,7 +861,9 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         if args.operation == "export":
-            result = export(ROOT, args.skill, args.output, linux_cocoindex=args.linux_cocoindex)
+            result = export(
+                ROOT, args.skill, args.output, linux_cocoindex=args.linux_cocoindex, maintained=args.maintained
+            )
         elif args.operation == "extract":
             result = extract(args.package, args.destination)
         else:

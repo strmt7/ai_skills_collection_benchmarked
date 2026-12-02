@@ -377,3 +377,189 @@ def test_concurrent_extract_publishes_one_installation(
 def test_installed_names_preserve_portable_path_identity(paths: tuple[str, ...]) -> None:
     with pytest.raises(ValueError, match="paths collide|paths overlap"):
         package_skills.portable_inventory(paths)
+
+
+OVERLAY = "included/improved/skills/example-maintained"
+ORIGINAL = f"{OVERLAY}/provenance/original-SKILL.md"
+OVERLAY_SCRIPT = f"{OVERLAY}/scripts/run.sh"
+
+
+def _commit_fixture_paths(root: Path, paths: list[str], executable: str | None = None) -> None:
+    commands = [["add", "--", *paths]]
+    if executable is not None:
+        commands.append(["update-index", "--chmod=+x", "--", executable])
+    commands.append(["commit", "-qm", "maintained package fixture"])
+    for arguments in commands:
+        subprocess.run(
+            [
+                "git",
+                "-c",
+                "core.autocrlf=false",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                "user.name=Fixture",
+                "-c",
+                "user.email=fixture@example.invalid",
+                "-C",
+                str(root),
+                *arguments,
+            ],
+            check=True,
+            capture_output=True,
+            timeout=20,
+        )
+
+
+def _maintained_fixture(root: Path, historical: bool = False) -> dict[str, Any]:
+    git = package_skills.git_bytes
+    digest = package_skills.build_catalog.sha256_normalized_bytes
+    current_source = git(root, "show", f"HEAD:{ENTRY['mirrored_path']}/SKILL.md")
+    current_entry = dict(ENTRY, skill_file_sha256=digest(current_source))
+    original = current_source.replace(b"\n", b"\r\n")
+    source = current_entry
+    payloads = {
+        f"{OVERLAY}/SKILL.md": (
+            b"---\nname: example-maintained\ndescription: Check maintained instructions.\nlicense: MIT\n"
+            b"compatibility: Fixture Python runtime\n---\n"
+            b"\nFollow [the fixture](scripts/run.sh).\n"
+        ),
+        f"{OVERLAY}/LICENSE": b"Fixture license notice\n",
+        OVERLAY_SCRIPT: b"#!/bin/sh\nexit 0\n",
+        ".gitattributes": f"{ORIGINAL} -text\n".encode(),
+        "data/skills_catalog.json": package_skills.json_bytes([current_entry]),
+    }
+    if historical:
+        original += b"Historical version.\r\n"
+        revision = "d" * 40
+        url = f"https://github.com/{ENTRY['source_repo']}/blob/{revision}/{ENTRY['source_path']}"
+        source = dict(current_entry, commit_sha=revision, immutable_source_url=url, skill_file_sha256=digest(original))
+        snapshot = "artifacts/source-history/fixture/original-SKILL.md"
+        payloads[snapshot] = original
+        payloads[package_skills.HISTORY_PATH] = package_skills.json_bytes(
+            {
+                "schema_version": 1,
+                "versions": [
+                    {
+                        "entry": source,
+                        "observed_catalog_revision": git(root, "rev-parse", "HEAD").decode().strip(),
+                        "observed_catalog_sha256": hashlib.sha256(
+                            git(root, "show", "HEAD:data/skills_catalog.json")
+                        ).hexdigest(),
+                        "skill_snapshot": snapshot,
+                        "skill_snapshot_sha256": hashlib.sha256(original).hexdigest(),
+                    }
+                ],
+            }
+        )
+    payloads[ORIGINAL] = original
+    lock = json.loads(git(root, "show", "HEAD:data/source_lock.json"))
+    lock["sources"][0]["skills"] = [current_entry]
+    payloads["data/source_lock.json"] = package_skills.json_bytes(lock)
+    declared = {
+        name.removeprefix(OVERLAY + "/"): digest(data)
+        for name, data in payloads.items()
+        if name.startswith(OVERLAY + "/")
+    }
+    item = {
+        "skill_id": ENTRY["id"],
+        "source_commit": source["commit_sha"],
+        "source_url": source["immutable_source_url"],
+        "source_file_sha256": source["skill_file_sha256"],
+        "overlay_path": OVERLAY,
+        "overlay_sha256": declared["SKILL.md"],
+        "original_path": ORIGINAL,
+        "license": "MIT",
+        "license_file_sha256": declared["LICENSE"],
+        "performance_status": "unbenchmarked",
+        "package_file_sha256": declared,
+    }
+    payloads[package_skills.OVERLAY_MANIFEST] = package_skills.json_bytes({"manifest_version": 1, "skills": [item]})
+    for name, data in payloads.items():
+        file = root / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(data)
+    _commit_fixture_paths(root, list(payloads), OVERLAY_SCRIPT)
+    return item
+
+
+@pytest.mark.parametrize("historical", [False, True])
+def test_maintained_export_preserves_original_source_and_relational_routes(
+    published_source: Path, tmp_path: Path, historical: bool
+) -> None:
+    item = _maintained_fixture(published_source, historical)
+    original = (published_source / ORIGINAL).read_bytes()
+    (published_source / ORIGINAL).write_bytes(b"private working copy\n")
+    (published_source / OVERLAY / "untracked.txt").write_bytes(b"local scratch\n")
+    output, repeat = tmp_path / "maintained.zip", tmp_path / "repeat.zip"
+    package = package_skills.export(
+        published_source, [ENTRY["id"]], output, maintained=True, linux_cocoindex=historical
+    )
+    assert package["variant"] == "maintained"
+    assert package.get("linux_cocoindex", False) is historical
+    assert (
+        package_skills.export(published_source, [ENTRY["id"]], repeat, maintained=True, linux_cocoindex=historical)
+        == package
+    )
+    assert output.read_bytes() == repeat.read_bytes()
+    destination = tmp_path / "Relocated técnico"
+    assert package_skills.extract(output, destination) == package
+    manifest = json.loads((destination / package_skills.MANIFEST).read_bytes())
+    [skill] = manifest["skills"]
+    assert manifest["schema_version"] == 2 and manifest["variant"] == "maintained"
+    assert skill["commit_sha"] == item["source_commit"]
+    assert skill["immutable_source_url"] == item["source_url"]
+    assert skill["performance_status"] == "unbenchmarked"
+    assert (destination / skill["source_entrypoint"]).read_bytes() == original
+    assert (destination / skill["source_notice"]).read_bytes() == b"Fixture license notice\n"
+    assert "\r\n" in original.decode("utf-8")
+    entry = destination / skill["entrypoint"]
+    modified = destination / skill["maintained_entrypoint"]
+    header, _ = package_skills.parse(entry.read_text(encoding="utf-8"))
+    assert header["description"] == "Check maintained instructions."
+    assert header["license"] == "MIT" and header["compatibility"] == "Fixture Python runtime"
+    assert (entry.parent / f"../../../{OVERLAY}/SKILL.md").samefile(modified)
+    assert "[the fixture](scripts/run.sh)" in modified.read_text(encoding="utf-8")
+    assert manifest["files"][OVERLAY_SCRIPT]["mode"] == "100755"
+    if os.name != "nt":
+        assert stat.S_IMODE((destination / OVERLAY_SCRIPT).stat().st_mode) == 0o755
+    assert not (destination / OVERLAY / "untracked.txt").exists()
+
+
+def test_maintained_export_requires_exact_committed_overlay(published_source: Path, tmp_path: Path) -> None:
+    item = _maintained_fixture(published_source)
+    output = tmp_path / "unqualified.zip"
+    file = published_source / OVERLAY_SCRIPT
+    file.write_bytes(b"#!/bin/sh\nexit 3\n")
+    _commit_fixture_paths(published_source, [OVERLAY_SCRIPT], OVERLAY_SCRIPT)
+    with pytest.raises(ValueError, match="committed package bytes differ"):
+        package_skills.export(published_source, [ENTRY["id"]], output, maintained=True)
+    assert not output.exists()
+    manifest = published_source / package_skills.OVERLAY_MANIFEST
+    item["license_file_sha256"] = "0" * 64
+    manifest.write_bytes(package_skills.json_bytes({"manifest_version": 1, "skills": [item]}))
+    _commit_fixture_paths(published_source, [package_skills.OVERLAY_MANIFEST])
+    with pytest.raises(ValueError, match="provenance or license"):
+        package_skills.export(published_source, [ENTRY["id"]], output, maintained=True)
+    assert not output.exists() and not list(tmp_path.glob(".skill-package-*"))
+
+
+@pytest.mark.parametrize("defect", ["missing-original", "missing-blob"])
+def test_verify_rejects_an_incomplete_maintained_package(published_source: Path, tmp_path: Path, defect: str) -> None:
+    _maintained_fixture(published_source)
+    original, changed = tmp_path / "maintained.zip", tmp_path / "changed.zip"
+    package_skills.export(published_source, [ENTRY["id"]], original, maintained=True)
+    with zipfile.ZipFile(original) as clean, zipfile.ZipFile(changed, "x") as altered:
+        manifest = json.loads(clean.read(package_skills.MANIFEST))
+        if defect == "missing-original":
+            del manifest["files"][ORIGINAL]
+        else:
+            del manifest["files"][OVERLAY_SCRIPT]["git_blob"]
+        for item in clean.infolist():
+            if item.filename in manifest["files"]:
+                altered.writestr(item, clean.read(item))
+        package_skills.put(altered, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
+    error = "maintained routes" if defect == "missing-original" else "Git blob identity is missing"
+    with pytest.raises(ValueError, match=error):
+        package_skills.extract(changed, tmp_path / "partial")
+    assert not (tmp_path / "partial").exists()

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "b3d3f9d1aed9c2e00d4cfb105442ab0259948eb1",
+  "scope": "Committed maintained ZIP admission, preserved discovery and provenance, and native execution after relocation.",
+  "source_sha256": {
+    "tools/package_skills.py": "a482959dd842f574e335a9f5a6e4a34f18a8bee26fde07c096d4ef67b4216f52",
+    "tools/_overlay_inventory.py": "fd8871a2ae569a7f763be2801e1a93e8505cc77712952f6c8185dceb0e024842",
+    "tools/_source_history.py": "d7d6cf43cd02790f34a7dfca82056a0b5277e24e4024dbf8f636702c9a47eb7e",
+    "tools/validate_improved_skills.py": "61df13d0ecfca6055cfe8cd702e6da607d94bfc7e0f10428b0c1b4d23d927ded",
+    "tests/test_package_skills.py": "83d45c28eefb45514c60d8faafe1a72c22351c82903ef13d458f9512350bb7d1",
+    "artifacts/research/2026-12-02/maintained-package-delivery/reproduce.py": "d6daa3ca93f39e31f0364de89223ad2222eb577d65d7a4dd296d16754986d046",
+    ".gitattributes": "25807913412b2e8d0b258863ed6928700b59b5c753d4feeefe00cbc6cb5b373c",
+    "docs/installation.md": "6272a01fefb571ff24ebabf60a3a06b9d4ceb23824d860b5192571b12b690517",
+    "docs/development-status.md": "1a38c89937ba399374beed6579440ba51d026a525692aebe2b8a8eb9a4c90b4b",
+    "docs/repository-architecture-review.md": "9a7ae432a1b98b4eb319a28661b919caa6ae1a6c71a86663f06aac2646020c3d"
+  },
+  "artifacts": {
+    "controls.json": "5bc19f8e4de0e8f562895f1d8f6057fa093f5a944feff6ee3acb28800ef25892"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1,
+      "last_line": 888,
+      "sha256": "a482959dd842f574e335a9f5a6e4a34f18a8bee26fde07c096d4ef67b4216f52"
+    },
+    {
+      "path": "tools/_overlay_inventory.py",
+      "first_line": 1,
+      "last_line": 70,
+      "sha256": "fd8871a2ae569a7f763be2801e1a93e8505cc77712952f6c8185dceb0e024842"
+    },
+    {
+      "path": "tools/_source_history.py",
+      "first_line": 1,
+      "last_line": 119,
+      "sha256": "d7d6cf43cd02790f34a7dfca82056a0b5277e24e4024dbf8f636702c9a47eb7e"
+    },
+    {
+      "path": "tools/validate_improved_skills.py",
+      "first_line": 1,
+      "last_line": 257,
+      "sha256": "61df13d0ecfca6055cfe8cd702e6da607d94bfc7e0f10428b0c1b4d23d927ded"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 1,
+      "last_line": 565,
+      "sha256": "83d45c28eefb45514c60d8faafe1a72c22351c82903ef13d458f9512350bb7d1"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/maintained-package-delivery/reproduce.py",
+      "first_line": 1,
+      "last_line": 204,
+      "sha256": "d6daa3ca93f39e31f0364de89223ad2222eb577d65d7a4dd296d16754986d046"
+    }
+  ],
+  "primary_research": [
+    {
+      "repository": "git/git",
+      "commit": "2fc11e33820f1032ad6f253f386717746a8dce97",
+      "committed_on": "2026-09-25",
+      "path": "Documentation/git-ls-tree.adoc",
+      "blob": "29bde9366d8a2c04824ae239ea3feca8ad9e53a8",
+      "sha256": "8bf8360d4566eb0356c1a3347174c7742c1e64903c0a5c561b213d00551e7f57",
+      "lines": [
+        [
+          52,
+          57
+        ],
+        [
+          115,
+          133
+        ]
+      ],
+      "observation": "The NUL-delimited long tree record binds an unquoted path, mode, object identity, and byte size to a selected tree."
+    },
+    {
+      "repository": "python/cpython",
+      "commit": "bd3be61c4a12058d7b4f8ac89804d4558ff68ea8",
+      "committed_on": "2026-10-30",
+      "path": "Doc/library/zipfile.rst",
+      "blob": "b64699300bf43bc5d91ef47cbfc52dbf1a4cfb79",
+      "sha256": "d4419b54f6e0d023f501bcf33f99cb838f15ff9cf774851e978c95e252cdc952",
+      "lines": [
+        [
+          78,
+          91
+        ],
+        [
+          179,
+          228
+        ],
+        [
+          301,
+          345
+        ]
+      ],
+      "observation": "ZIP objects expose stable member metadata, exclusive creation, and independent streamed reads. The exporter controls timestamps, modes, and ordering."
+    }
+  ],
+  "observations": [
+    "Schema 2 admission reads the selected committed overlay and binds its source version and whole file inventory before publication.",
+    "The 31 existing committed inventory reports reproduced exactly through the shared iterator.",
+    "The normal three-skill archive retained 24 package files, 15 working local links, and historical source and license identities.",
+    "The relocated Makefile and Cosmos packages completed 14 native component controls. Client activation and comparative model outcomes remain separate evidence.",
+    "The Windows qualification check exposed an implicit CRLF conversion of the pinned Cosmos mirror. An exact-scope LF attribute restored the committed hash under true, false and input Git checkout settings.",
+    "Both historical schema 1 archives reproduced their recorded bytes."
+  ]
+}

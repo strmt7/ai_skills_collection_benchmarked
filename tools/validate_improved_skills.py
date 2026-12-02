@@ -10,15 +10,15 @@ import json
 import re
 import subprocess
 from contextlib import AbstractContextManager, nullcontext
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from typing import Any
 
 from _catalog_publication import _writer_guard, checked_path
 from _lib_b.frontmatter_utils import parse
 from _lib_b.io_utils import read_json, write_json
-from _lib_b.source_identity import require_unique
+from _overlay_inventory import MANIFEST_PATH, canonical_package_path, committed_overlay, verified_overlay_files
 from _source_history import historical_entries
-from build_catalog import sha256_file, sha256_normalized_bytes
+from build_catalog import sha256_file
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
@@ -31,17 +31,6 @@ def inside(root: Path, value: Any) -> Path:
     if not path.resolve().is_relative_to(root.resolve()):
         raise ValueError("manifest path escapes the repository")
     return path.resolve()
-
-
-def canonical_package_path(name: Any) -> bool:
-    return (
-        isinstance(name, str)
-        and "\\" not in name
-        and ":" not in name
-        and not PurePosixPath(name).is_absolute()
-        and PurePosixPath(name).as_posix() == name
-        and ".." not in PurePosixPath(name).parts
-    )
 
 
 def refresh_packages(manifest: Any, skill_ids: list[str], root: Path) -> dict[str, Any]:
@@ -87,48 +76,25 @@ def package_inventory(manifest_path: Path, skill_id: str, root: Path) -> dict[st
 
     manifest_name = relative_path(manifest_path.absolute().relative_to(root).as_posix())
     revision = git_bytes(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
-    manifest = json.loads(git_bytes(root, "show", f"{revision}:{manifest_name}"))
-    if not isinstance(manifest, dict) or manifest.get("manifest_version") != 1:
-        raise ValueError("unsupported overlay manifest version")
-    item = require_unique(manifest["skills"], "skill_id", skill_id, f"Overlay {skill_id!r}")
-    overlay = relative_path(item["overlay_path"])
-    original = relative_path(item["original_path"])
+    item = committed_overlay(json.loads(git_bytes(root, "show", f"{revision}:{manifest_name}")), skill_id)
+    overlay = item["overlay_path"]
     prefix = overlay + "/"
-    declared = item.get("package_file_sha256")
-    if (
-        not isinstance(declared, dict)
-        or "SKILL.md" not in declared
-        or any(
-            not canonical_package_path(name) or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
-            for name, digest in declared.items()
-        )
-    ):
-        raise ValueError(f"{skill_id}: complete recorded package file hashes required")
-    if not original.startswith(prefix) or original.removeprefix(prefix) not in declared:
-        raise ValueError(f"{skill_id}: original provenance must be a declared package file")
-
-    files = {}
-    for path, mode, blob, data in snapshot(root, revision, overlay):
-        name = path.removeprefix(prefix)
-        if name == path or name not in declared:
-            raise ValueError(f"{skill_id}: committed package inventory differs from the manifest")
-        if sha256_normalized_bytes(data) != declared[name]:
-            raise ValueError(f"{skill_id}: committed package bytes differ from the normalized digest for {name}")
-        files[name] = {
-            "recorded_normalized_sha256": declared[name],
+    files = {
+        path.removeprefix(prefix): {
+            "recorded_normalized_sha256": item["package_file_sha256"][path.removeprefix(prefix)],
             "raw_sha256": hashlib.sha256(data).hexdigest(),
             "git_mode": mode,
             "git_blob": blob,
         }
-    if files.keys() != declared.keys():
-        raise ValueError(f"{skill_id}: committed package inventory differs from the manifest")
+        for path, mode, blob, data in verified_overlay_files(item, snapshot(root, revision, overlay))
+    }
     return {
         "collection_commit": revision,
         "git_state": "committed",
         "manifest_path": manifest_name,
         "skill_id": skill_id,
         "overlay_path": overlay,
-        "original_path": original,
+        "original_path": item["original_path"],
         "source_commit": item["source_commit"],
         "source_url": item["source_url"],
         "performance_status": item["performance_status"],
@@ -237,7 +203,7 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path, default=ROOT / "data/improved_skills_manifest.json")
+    parser.add_argument("--manifest", type=Path, default=ROOT / MANIFEST_PATH)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--refresh-package",
