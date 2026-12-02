@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "636fa36cb45e0e2094e7a5fe6c28227de1b71260",
+  "scope": "Routine mandatory-tool context, byte-exact reference material, Markdown routes and the existing validation contract.",
+  "source_sha256": {
+    "docs/agent-tools.md": "a719f33d20c36e8060cd2845c1c7eb09127a0adede6744c4c02598c66dadff0f",
+    "docs/agent-tool-reference.md": "790e3148fc622afcebe381585246ff5608d35456dfb606857cd4beea80f2e95e",
+    "docs/development-status.md": "b6d422c524d77560bfda28adaa6051b7d3e14bff5eb12493749b7e5c3d073bb9",
+    "artifacts/research/2026-12-02/mandatory-tool-context/reproduce.py": "7aef7e67caf67d548458de33bd2b69f61949eaf43d6c8b06d160133e8b3c75ad",
+    "tools/validate_agent_tool_policy.py": "a7af5ef70422547d7b6fc34b36bfd184f9c09807890caf27ba90dcfe26d8fcb8"
+  },
+  "artifacts": {
+    "controls.json": "947fc448dc15eef845606e36c4036448c7803d5b8a87a9485e2a08f7ce250469"
+  },
+  "code_read_ranges": [
+    {
+      "path": "docs/agent-tools.md",
+      "first_line": 1,
+      "last_line": 79,
+      "sha256": "a719f33d20c36e8060cd2845c1c7eb09127a0adede6744c4c02598c66dadff0f"
+    },
+    {
+      "path": "docs/agent-tool-reference.md",
+      "first_line": 1,
+      "last_line": 129,
+      "sha256": "790e3148fc622afcebe381585246ff5608d35456dfb606857cd4beea80f2e95e"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/mandatory-tool-context/reproduce.py",
+      "first_line": 1,
+      "last_line": 91,
+      "sha256": "7aef7e67caf67d548458de33bd2b69f61949eaf43d6c8b06d160133e8b3c75ad"
+    },
+    {
+      "path": "tools/validate_agent_tool_policy.py",
+      "first_line": 1,
+      "last_line": 267,
+      "sha256": "a7af5ef70422547d7b6fc34b36bfd184f9c09807890caf27ba90dcfe26d8fcb8"
+    }
+  ],
+  "observations": [
+    "The primary policy read fell from 2,447 to 1,093 tokens under the pinned WordPiece tokenizer.",
+    "The exact original opening and moved reference reconstruct all 10,862 bytes of the earlier policy. The reference keeps setup, execution scope, receipt fields and attribution together.",
+    "Pandoc retained all 17 prior link occurrences, resolved 19 distinct local destinations and found both existing headings. The negative controls rejected a broken section link and modified moved detail.",
+    "The current static tool validator returned the same report across all 673 catalog entrypoints. The current public Agent Skills specification describes on-demand reference loading. The token comparison covers the policy text."
+  ]
+}

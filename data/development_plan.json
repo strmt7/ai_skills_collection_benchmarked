@@ -1162,6 +1162,11 @@
           "path": "artifacts/research/2026-12-02/stable-client-discovery/review.json",
           "sha256": "0bca755d1441e05d64b5eb35efc472c8cf55b89e98a0307540166f37e6d49327",
           "scope": "Native client discovery, Unicode relocation, original archive compatibility and measured entrypoint context."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/mandatory-tool-context/review.json",
+          "sha256": "7e822df47d4d992895f785df0f3038c71ecfd999267910f46bdbffd682dc18e7",
+          "scope": "Measured mandatory tool context reduction with exact recovery of the prior text, rendered link controls and all catalog entrypoint routes verified."
         }
       ]
     },

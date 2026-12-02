@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "source_baseline": "636fa36cb45e0e2094e7a5fe6c28227de1b71260",
+  "policy_comparison_revision": "fe1177548cf7647bbf5e560d476fc8c262c801bc",
+  "tokenizer": {
+    "name": "pinned CocoIndex WordPiece",
+    "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+  },
+  "routine_policy_and_detailed_reference": {
+    "baseline-agent-tools.md": {
+      "bytes": 10862,
+      "lines": 169,
+      "tokens": 2447,
+      "sha256": "a435c1519954e6fa7bfa8f998086dad12d9c94ca84f8379658481b02aae33a01"
+    },
+    "agent-tools.md": {
+      "bytes": 4809,
+      "lines": 79,
+      "tokens": 1093,
+      "sha256": "a719f33d20c36e8060cd2845c1c7eb09127a0adede6744c4c02598c66dadff0f"
+    },
+    "agent-tool-reference.md": {
+      "bytes": 8086,
+      "lines": 129,
+      "tokens": 1819,
+      "sha256": "790e3148fc622afcebe381585246ff5608d35456dfb606857cd4beea80f2e95e"
+    }
+  },
+  "native_pandoc": "3.1.11.1",
+  "markdown_route_checks": {
+    "original_link_occurrences": 17,
+    "retained_link_occurrences": 17,
+    "resolved_local_destinations": 19,
+    "preserved_section_anchors": [
+      "enforcement-and-its-limits",
+      "source-bound-execution"
+    ],
+    "exact_reconstructed_sha256": "a435c1519954e6fa7bfa8f998086dad12d9c94ca84f8379658481b02aae33a01",
+    "moved_detail_bytes": 7894
+  },
+  "negative_controls": {
+    "missing-section-route": {
+      "rejected": true,
+      "exit": 1
+    },
+    "altered-moved-text": {
+      "rejected": true,
+      "exit": 1
+    }
+  },
+  "static_routing_unchanged": {
+    "ok": true,
+    "required_tools": [
+      "caveman",
+      "cocoindex-code-search",
+      "crawl4ai-research"
+    ],
+    "entrypoints_checked": 673,
+    "errors": []
+  },
+  "primary_documentation": [
+    {
+      "url": "https://agentskills.io/specification",
+      "http_status": 200,
+      "native_sha256": "df0f066263d937e8c029dbd98c082ff5582506145966a42d1ea7e1b8fc5728c7",
+      "reviewed_extracted_lines": [
+        281,
+        289
+      ],
+      "scope": "Progressive disclosure of complete skill instructions and on-demand reference resources, with relative package paths.",
+      "receipt_policy_passed": true
+    }
+  ],
+  "reproducer_sha256": "7aef7e67caf67d548458de33bd2b69f61949eaf43d6c8b06d160133e8b3c75ad"
+}
