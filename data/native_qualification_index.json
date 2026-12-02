@@ -899,18 +899,6 @@
       ]
     },
     {
-      "id": "native-source-topology",
-      "review": {
-        "path": "artifacts/research/2026-12-02/native-source-topology/review.json",
-        "sha256": "0bf69937f85c2f2b3b242aa6275b4ea417864838f8d5d7cebecfa3528798df03"
-      },
-      "sources": [
-        "docs/native-source-topology.md",
-        "tests/test_transfer_benchmark_topology.py",
-        "tools/transfer_benchmark_topology.py"
-      ]
-    },
-    {
       "id": "setup-node-action-pins",
       "review": {
         "path": "artifacts/research/2026-12-02/setup-node-action/review.json",
@@ -925,8 +913,20 @@
         ".github/workflows/offline-validation.yml",
         ".github/workflows/playwright-executor.yml",
         ".github/workflows/slides-navigation.yml",
-        ".github/workflows/yarn-cache-install.yml",
-        "docs/development-status.md"
+        ".github/workflows/yarn-cache-install.yml"
+      ]
+    },
+    {
+      "id": "native-large-files",
+      "review": {
+        "path": "artifacts/research/2026-12-02/native-large-files/review.json",
+        "sha256": "411e1895c732be424877dcf00507b6089fc5315333be1569670e87b3fec78353"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "docs/native-source-topology.md",
+        "tests/test_transfer_benchmark_topology.py",
+        "tools/transfer_benchmark_topology.py"
       ]
     }
   ],
@@ -1947,6 +1947,18 @@
       "review": {
         "path": "artifacts/research/2026-12-02/native-source-topology/review.json",
         "sha256": "0bf69937f85c2f2b3b242aa6275b4ea417864838f8d5d7cebecfa3528798df03"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/native-source-topology.md",
+        "tests/test_transfer_benchmark_topology.py",
+        "tools/transfer_benchmark_topology.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/setup-node-action/review.json",
+        "sha256": "08b2b2ab6be36b529825e04b79d667ab54e9d4a7f056934c697ca89a4603f562"
       },
       "superseded_sources": [
         "docs/development-status.md"

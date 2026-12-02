@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
+import re
 import shutil
 import stat
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path, PurePosixPath
-from typing import Any, NamedTuple
+from typing import Any, BinaryIO, NamedTuple
 
 from _trial_collection_manifest import validate_manifest
 from _trial_collection_policy import collection_policy, default_collection_policy, excluded_directory
@@ -24,6 +28,29 @@ from transfer_benchmark_submission import (
     _read_manifest,
     _sha,
 )
+
+CHUNK_DIRECTORY = ".native-source-chunks"
+TOPOLOGY_FIELDS = {"topology_version", "capture_sha256", "executables", "symlinks"}
+LARGE_FILE_FIELDS = {"max_native_file_bytes", "large_files"}
+
+
+def _chunk_path(name: str) -> bool:
+    return name.split("/", 1)[0].casefold() == CHUNK_DIRECTORY
+
+
+def _native_file_limit(value: Any, policy: dict[str, Any]) -> int:
+    if type(value) is not int or not policy["max_file_bytes"] <= value <= policy["max_total_bytes"]:
+        raise ValueError("Native file limit must be within the transport part size and total byte limits")
+    return value
+
+
+def _parts(name: str, total: int, maximum: int) -> Iterator[tuple[str, int]]:
+    yield name, min(total, maximum)
+    if total <= maximum:
+        return
+    key = _sha(name.encode("utf-8"))
+    for index, offset in enumerate(range(maximum, total, maximum), 1):
+        yield f"{CHUNK_DIRECTORY}/{key}-{index}", min(total - offset, maximum)
 
 
 def _require_posix() -> None:
@@ -44,7 +71,12 @@ def _stamp(info: os.stat_result) -> FileStamp:
     return FileStamp(info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
 
-def _scan(root: Path, policy: dict[str, Any], deadline: float) -> dict[str, FileStamp]:
+def _check_deadline(deadline: float) -> None:
+    if time.monotonic() > deadline:
+        raise ValueError("Native topology projection timed out")
+
+
+def _scan(root: Path, policy: dict[str, Any], deadline: float, native_limit: int | None) -> dict[str, FileStamp]:
     _ordinary(root, directory=True)
     entries = {"": _stamp(root.lstat())}
     pending = [root]
@@ -53,9 +85,10 @@ def _scan(root: Path, policy: dict[str, Any], deadline: float) -> dict[str, File
         with os.scandir(pending.pop()) as children:
             for child in children:
                 path = Path(child.path)
-                if time.monotonic() > deadline:
-                    raise ValueError("Native topology projection timed out")
+                _check_deadline(deadline)
                 name = relative_path(path.relative_to(root).as_posix(), workspace=True)
+                if native_limit is not None and _chunk_path(name):
+                    raise ValueError(f"Native topology input uses its reserved chunk directory: {name}")
                 info = child.stat(follow_symlinks=False)
                 path_bytes += len(name.encode("utf-8"))
                 directory = stat.S_ISDIR(info.st_mode)
@@ -67,9 +100,11 @@ def _scan(root: Path, policy: dict[str, Any], deadline: float) -> dict[str, File
                     pending.append(path)
                     directory_count += 1
                 elif stat.S_ISREG(info.st_mode) or stat.S_ISLNK(info.st_mode):
-                    if info.st_size > policy["max_file_bytes"]:
+                    maximum = policy["max_file_bytes"]
+                    limit = native_limit if native_limit is not None and stat.S_ISREG(info.st_mode) else maximum
+                    if info.st_size > limit:
                         raise ValueError(f"Native topology entry exceeds its size limit: {name}")
-                    file_count += 1
+                    file_count += 1 + max(0, info.st_size - 1) // maximum
                     total_bytes += info.st_size
                 else:
                     raise ValueError(f"Native topology has an unsupported entry: {name}")
@@ -104,51 +139,87 @@ def _check_target(name: str, target: str, directories: set[str], regular: set[st
         raise ValueError(f"Link target is missing or is another link: {name}")
 
 
-def _portable_bytes(path: Path, expected: FileStamp) -> bytes:
-    if stat.S_ISLNK(expected.mode):
-        data = os.fsencode(os.readlink(path))
-    else:
-        no_follow, nonblocking = getattr(os, "O_NOFOLLOW", 0), getattr(os, "O_NONBLOCK", 0)
-        if not (no_follow and nonblocking):
-            raise ValueError("Host cannot open native source files without following links")
-        fd = os.open(path, os.O_RDONLY | no_follow | nonblocking)
-        with os.fdopen(fd, "rb") as stream:
-            if _stamp(os.fstat(stream.fileno())) != expected:
-                raise ValueError(f"Native topology entry changed: {path.name}")
-            data = stream.read(expected.size + 1)
+@contextmanager
+def _source_stream(path: Path, expected: FileStamp) -> Iterator[BinaryIO]:
+    no_follow, nonblocking = getattr(os, "O_NOFOLLOW", 0), getattr(os, "O_NONBLOCK", 0)
+    if not (no_follow and nonblocking):
+        raise ValueError("Host cannot open native source files without following links")
+    fd = os.open(path, os.O_RDONLY | no_follow | nonblocking)
+    with os.fdopen(fd, "rb") as stream:
+        if _stamp(os.fstat(stream.fileno())) != expected:
+            raise ValueError(f"Native topology entry changed: {path.name}")
+        yield stream
+        if stream.read(1) or _stamp(os.fstat(stream.fileno())) != expected or _stamp(path.lstat()) != expected:
+            raise ValueError(f"Native topology entry changed: {path.name}")
+
+
+def _symlink_bytes(path: Path, expected: FileStamp) -> bytes:
+    data = os.fsencode(os.readlink(path))
     if len(data) != expected.size or _stamp(path.lstat()) != expected:
         raise ValueError(f"Native topology entry changed: {path.name}")
     return data
 
 
-def project(root: Path, output: Path, declared_policy: dict[str, Any]) -> dict[str, Any]:
+def _write_part(tree: Path, name: str, raw: bytes) -> dict[str, str | int]:
+    (tree / name).write_bytes(raw)
+    return {"sha256": _sha(raw), "bytes": len(raw)}
+
+
+def project(
+    root: Path, output: Path, declared_policy: dict[str, Any], *, max_native_file_bytes: int | None = None
+) -> dict[str, Any]:
     """Project a closed, controller-owned tree into ordinary byte payloads."""
     _require_posix()
     _disjoint(root, output)
     policy = collection_policy(declared_policy)
+    maximum = policy["max_file_bytes"]
+    native_limit = None if max_native_file_bytes is None else _native_file_limit(max_native_file_bytes, policy)
     deadline = time.monotonic() + policy["timeout_seconds"]
-    entries = _scan(root, policy, deadline)
+    entries = _scan(root, policy, deadline, native_limit)
     directories = {name for name, info in entries.items() if stat.S_ISDIR(info.mode)}
     links = {name for name, info in entries.items() if stat.S_ISLNK(info.mode)}
     regular = set(entries) - directories - links
     executable = sorted(name for name in regular if entries[name].mode & stat.S_IXUSR)
+    oversized = {name: entries[name].size for name in regular if entries[name].size > maximum}
+    transport_directories = directories - {""}
+    if oversized:
+        transport_directories.add(CHUNK_DIRECTORY)
+        path_bytes = sum(len(name.encode("utf-8")) for name in entries) + len(CHUNK_DIRECTORY)
+        path_bytes += sum(
+            len(part) for name, size in oversized.items() for part, _ in _parts(name, size, maximum) if part != name
+        )
+        if len(transport_directories) > policy["max_directories"] or path_bytes > policy["max_total_path_bytes"]:
+            raise ValueError("Native topology exceeds its projected collection limits")
     output.mkdir()
     try:
         tree = output / "tree"
         tree.mkdir()
-        ordered_directories = sorted(directories - {""})
+        ordered_directories = sorted(transport_directories)
         for name in ordered_directories:
             (tree / name).mkdir()
-        files = {}
+        files: dict[str, dict[str, str | int]] = {}
+        large_files = {}
         for name in sorted(regular | links):
-            if time.monotonic() > deadline:
-                raise ValueError("Native topology projection timed out")
-            raw = _portable_bytes(root / name, entries[name])
-            if name not in regular:
+            _check_deadline(deadline)
+            info = entries[name]
+            if name in links:
+                raw = _symlink_bytes(root / name, info)
                 _check_target(name, raw.decode("utf-8"), directories, regular)
-            (tree / name).write_bytes(raw)
-            files[name] = {"sha256": _sha(raw), "bytes": len(raw)}
-        if _scan(root, policy, deadline) != entries:
+                files[name] = _write_part(tree, name, raw)
+                continue
+            whole = hashlib.sha256() if name in oversized else None
+            with _source_stream(root / name, info) as stream:
+                for part, length in _parts(name, info.size, maximum):
+                    _check_deadline(deadline)
+                    raw = stream.read(length)
+                    if len(raw) != length:
+                        raise ValueError(f"Native topology entry changed: {name}")
+                    files[part] = _write_part(tree, part, raw)
+                    if whole is not None:
+                        whole.update(raw)
+            if whole is not None:
+                large_files[name] = {"bytes": info.size, "sha256": whole.hexdigest()}
+        if _scan(root, policy, deadline, native_limit) != entries:
             raise ValueError("Native topology changed during projection")
         capture = {
             "collection_version": 1,
@@ -159,7 +230,7 @@ def project(root: Path, output: Path, declared_policy: dict[str, Any]) -> dict[s
             "directory_count": len(ordered_directories),
             "excluded": [],
             "file_count": len(files),
-            "total_bytes": sum(entries[name].size for name in files),
+            "total_bytes": sum(entries[name].size for name in regular | links),
             "post_inventory_matches": True,
             "atomic_snapshot": False,
             "precondition": "All subject execution must be stopped before capture.",
@@ -167,14 +238,17 @@ def project(root: Path, output: Path, declared_policy: dict[str, Any]) -> dict[s
         raw_capture = _encoded(validate_manifest(capture, policy))
         if len(raw_capture) > MAX_MANIFEST_BYTES:
             raise ValueError("Native topology capture exceeds its manifest size limit")
-        topology = _encoded(
-            {
-                "topology_version": 1,
-                "capture_sha256": _sha(raw_capture),
-                "executables": executable,
-                "symlinks": sorted(links),
-            }
-        )
+        description = {
+            "topology_version": 1,
+            "capture_sha256": _sha(raw_capture),
+            "executables": executable,
+            "symlinks": sorted(links),
+        }
+        if native_limit is not None:
+            description.update(topology_version=2, max_native_file_bytes=native_limit, large_files=large_files)
+        topology = _encoded(description)
+        if len(topology) > MAX_MANIFEST_BYTES:
+            raise ValueError("Native topology sidecar exceeds its manifest size limit")
         (output / "capture.json").write_bytes(raw_capture)
         (output / "topology.json").write_bytes(topology)
     except BaseException:
@@ -194,6 +268,68 @@ def _members(topology: dict[str, Any], role: str, files: set[str]) -> set[str]:
     return set(paths)
 
 
+class LargeFile(NamedTuple):
+    size: int
+    sha256: str
+
+
+def _logical_inventory(
+    topology: dict[str, Any], manifest: dict[str, Any]
+) -> tuple[set[str], set[str], dict[str, LargeFile]]:
+    payloads = manifest["files"]
+    files = set(payloads)
+    directories = set(manifest["directories"])
+    if topology["topology_version"] == 1:
+        return files, directories, {}
+
+    policy = manifest["policy"]
+    maximum = policy["max_file_bytes"]
+    native_limit = _native_file_limit(topology["max_native_file_bytes"], policy)
+    declared = topology["large_files"]
+    if not isinstance(declared, dict) or len(declared) > len(files):
+        raise ValueError("Native topology has invalid large files")
+    extra_files = {name for name in files if _chunk_path(name)}
+    extra_directories = {name for name in directories if _chunk_path(name)}
+    files -= extra_files
+    directories -= extra_directories
+    expected_extras: set[str] = set()
+    large_files = {}
+    for name, identity in declared.items():
+        if (
+            name not in files
+            or not isinstance(identity, dict)
+            or set(identity) != {"bytes", "sha256"}
+            or type(identity["bytes"]) is not int
+            or not maximum < identity["bytes"] <= native_limit
+            or not isinstance(identity["sha256"], str)
+            or not re.fullmatch(r"[a-f0-9]{64}", identity["sha256"])
+        ):
+            raise ValueError(f"Native topology has an invalid large file: {name}")
+        size = identity["bytes"]
+        if (size - 1) // maximum > len(extra_files):
+            raise ValueError(f"Native topology has incomplete chunks: {name}")
+        for part, length in _parts(name, size, maximum):
+            if part not in payloads or payloads[part]["bytes"] != length:
+                raise ValueError(f"Native topology has a missing or mis-sized chunk: {part}")
+            if part != name:
+                expected_extras.add(part)
+        large_files[name] = LargeFile(size, identity["sha256"])
+    if expected_extras != extra_files or extra_directories != ({CHUNK_DIRECTORY} if expected_extras else set()):
+        raise ValueError("Native topology has an undeclared chunk path")
+    return files, directories, large_files
+
+
+def _join_file(tree: Path, name: str, destination: Path, identity: LargeFile, manifest: dict[str, Any]) -> None:
+    digest = hashlib.sha256()
+    with destination.open("wb") as stream:
+        for part, _ in _parts(name, identity.size, manifest["policy"]["max_file_bytes"]):
+            raw = _read_file(tree, part, manifest["files"][part])
+            digest.update(raw)
+            stream.write(raw)
+    if digest.hexdigest() != identity.sha256:
+        raise ValueError(f"Reassembled native file differs from its topology digest: {name}")
+
+
 def materialize(tree: Path, capture: bytes, metadata: bytes, digest: str, output: Path) -> dict[str, Any]:
     """Verify a byte handoff and reconstruct its declared native file kinds."""
     _require_posix()
@@ -205,35 +341,39 @@ def materialize(tree: Path, capture: bytes, metadata: bytes, digest: str, output
     topology, manifest = (strict_json(raw.decode("utf-8")) for raw in (metadata, capture))
     if (
         not isinstance(topology, dict)
-        or set(topology) != {"topology_version", "capture_sha256", "executables", "symlinks"}
-        or type(topology["topology_version"]) is not int
-        or topology["topology_version"] != 1
-        or topology["capture_sha256"] != _sha(capture)
+        or type(topology.get("topology_version")) is not int
+        or topology["topology_version"] not in (1, 2)
+        or set(topology) != TOPOLOGY_FIELDS | (LARGE_FILE_FIELDS if topology["topology_version"] == 2 else set())
+        or topology.get("capture_sha256") != _sha(capture)
         or not isinstance(manifest, dict)
     ):
         raise ValueError("Topology metadata differs from the completed capture")
     manifest = validate_manifest(manifest, collection_policy(manifest.get("policy")))
-    files = set(manifest["files"])
+    files, directories, large_files = _logical_inventory(topology, manifest)
     executables = _members(topology, "executables", files)
     links = _members(topology, "symlinks", files)
     if executables & links:
         raise ValueError("Native topology marks a link as executable")
+    if links & large_files.keys():
+        raise ValueError("Native topology marks a chunked file as a link")
     _inventory(tree, manifest)
-    directories = set(manifest["directories"]) | {""}
     regular = files - links
     output.mkdir()
     try:
-        for name in manifest["directories"]:
+        for name in sorted(directories):
             (output / name).mkdir()
-        for name, identity in sorted(manifest["files"].items()):
-            raw = _read_file(tree, name, identity)
+        directories.add("")
+        for name in sorted(files):
             dest = output / name
             if name in links:
-                target = raw.decode("utf-8")
+                target = _read_file(tree, name, manifest["files"][name]).decode("utf-8")
                 _check_target(name, target, directories, regular)
                 dest.symlink_to(target)
             else:
-                dest.write_bytes(raw)
+                if name in large_files:
+                    _join_file(tree, name, dest, large_files[name], manifest)
+                else:
+                    dest.write_bytes(_read_file(tree, name, manifest["files"][name]))
                 if name in executables:
                     mode = stat.S_IMODE(dest.stat().st_mode)
                     dest.chmod(mode | ((mode & 0o444) >> 2) | stat.S_IXUSR)
@@ -256,6 +396,7 @@ def main(argv: list[str] | None = None) -> int:
     prepare = commands.add_parser("project")
     prepare.add_argument("--source", type=Path, required=True)
     prepare.add_argument("--policy", type=Path)
+    prepare.add_argument("--max-native-file-bytes", type=int, help="Opt in to chunking within the v1 transport limits.")
     replay = commands.add_parser("materialize")
     replay.add_argument("--tree", type=Path, required=True)
     replay.add_argument("--capture", type=Path, required=True)
@@ -269,7 +410,7 @@ def main(argv: list[str] | None = None) -> int:
             policy = (
                 strict_json(_read_manifest(args.policy).decode("utf-8")) if args.policy else default_collection_policy()
             )
-            result = project(args.source, args.output, policy)
+            result = project(args.source, args.output, policy, max_native_file_bytes=args.max_native_file_bytes)
         else:
             result = materialize(
                 args.tree,

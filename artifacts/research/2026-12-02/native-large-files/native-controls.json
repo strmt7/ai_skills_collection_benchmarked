@@ -1,0 +1,178 @@
+{
+  "component_scope": "POSIX source projection, v1 byte payloads, and native materialization",
+  "tests": {
+    "bats": {
+      "archive_payloads": 0,
+      "archive_sha256": "d9166fefb15e00670676e959999a9f3400524c951076f5d44635321e839b9b12",
+      "capture_sha256": "609726b1ba3947a14ff0bd096fd40d0c5461e63f692eeba7d4cd3cfbea90244f",
+      "collection_policy": {
+        "excluded_directory_names": [
+          ".mypy_cache",
+          ".pytest_cache",
+          ".ruff_cache",
+          "__pycache__"
+        ],
+        "max_depth": 32,
+        "max_directories": 2048,
+        "max_file_bytes": 8388608,
+        "max_files": 2048,
+        "max_total_bytes": 67108864,
+        "max_total_path_bytes": 4194304,
+        "timeout_seconds": 60
+      },
+      "counted_attempts": 0,
+      "git_inventory_sha256": "780a14db4f8eb636d6239cb65f31f43b87948cc8f33bc8bbbb13a11791481f03",
+      "max_native_file_bytes": null,
+      "native_topology_version": 1,
+      "oversized_files": {},
+      "portable_bytes": 674119,
+      "repository": "bats-core/bats-core",
+      "restored_executables": 32,
+      "restored_symlinks": 10,
+      "revision": "d9faff0d7bc32e7adebc6552446f978118d3ab3b",
+      "source_scope": "complete pinned Git tree",
+      "topology_sha256": "ad48a3912c61f63c66108b1867b92796415a8667753886c8ef95dad35085beca",
+      "transport_file_count": 376,
+      "tree": "6a36de030cfb0accc8da2045063222fb4af54603",
+      "verified_directories": 83,
+      "verified_git_blobs": 376
+    },
+    "prometheus": {
+      "archive_payloads": 2,
+      "archive_sha256": "c7aa469261285f9459c99bd6d0b60c715f4d8d7595e625fc28d3db0a8350d463",
+      "capture_sha256": "57936d46eef63ec35ac289554cb0471e6859371dca0b324af56f31c0d70c5895",
+      "collection_policy": {
+        "excluded_directory_names": [
+          ".mypy_cache",
+          ".pytest_cache",
+          ".ruff_cache",
+          "__pycache__"
+        ],
+        "max_depth": 32,
+        "max_directories": 2048,
+        "max_file_bytes": 8388608,
+        "max_files": 2048,
+        "max_total_bytes": 67108864,
+        "max_total_path_bytes": 4194304,
+        "timeout_seconds": 60
+      },
+      "counted_attempts": 0,
+      "git_inventory_sha256": "374358103b1dba7c756e4c0a885a9b1c9251d4950a05d7922b4fd4c21dcf0995",
+      "max_native_file_bytes": 10003571,
+      "native_topology_version": 2,
+      "oversized_files": {
+        "tsdb/testdata/20kseries.json": {
+          "bytes": 10003571,
+          "git_blob": "27b4292016be95fcc6c0170f60035db9abfa7942",
+          "parts": 2
+        }
+      },
+      "portable_bytes": 10003571,
+      "repository": "prometheus/prometheus",
+      "restored_executables": 0,
+      "restored_symlinks": 0,
+      "revision": "df61021436e3aa53917a76ae8a4599d2c7fe6097",
+      "source_scope": "selected Git blob",
+      "topology_sha256": "fc4948db8a2af222b033034acc08da0f73f25afcd06db9fcb62d0f1fc6d2ab2e",
+      "transport_file_count": 2,
+      "tree": "f69e16e28bfbbcf86331c9b8ab92cade8cd86c22",
+      "verified_directories": 2,
+      "verified_git_blobs": 1
+    },
+    "tanstack": {
+      "archive_payloads": 2351,
+      "archive_sha256": "00fc47f23c8420910924bc06c80ed1c8a13992f3d2215d220b0be8ef61d6069b",
+      "capture_sha256": "0ee762fb64eecca59e0ab94c723b242e210d2f519fd5e3f7a4c3e569bcaa7d14",
+      "collection_policy": {
+        "excluded_directory_names": [
+          ".mypy_cache",
+          ".pytest_cache",
+          ".ruff_cache",
+          "__pycache__"
+        ],
+        "max_depth": 32,
+        "max_directories": 2048,
+        "max_file_bytes": 8388608,
+        "max_files": 2351,
+        "max_total_bytes": 67108864,
+        "max_total_path_bytes": 4194304,
+        "timeout_seconds": 60
+      },
+      "counted_attempts": 0,
+      "git_inventory_sha256": "a4fb015b1acbd486f59fd67d4081529e42142361d5b9ef5768d0dc07737564ba",
+      "max_native_file_bytes": 16824787,
+      "native_topology_version": 2,
+      "oversized_files": {
+        "media/logo.sketch": {
+          "bytes": 16824787,
+          "git_blob": "498c991be51b562790487aafbf8c4d57eda031e0",
+          "parts": 3
+        }
+      },
+      "portable_bytes": 26249138,
+      "repository": "tanstack/query",
+      "restored_executables": 3,
+      "restored_symlinks": 37,
+      "revision": "763782a2403aefaa52ce76601cf0f4912045be34",
+      "source_scope": "complete pinned Git tree",
+      "topology_sha256": "675eca6ade5ed2c1621b930f3e76ce4b5b2c42e88d0832c527ea90450ec0c272",
+      "transport_file_count": 2351,
+      "tree": "5260e8126438868b45cf8eceaac4d0a6788c841b",
+      "verified_directories": 511,
+      "verified_git_blobs": 2349
+    },
+    "nx": {
+      "archive_payloads": 3,
+      "archive_sha256": "cc66bbfcb9fdf05d71a1eef9356080f038fce4f41eb969f1a650fc8c4419d58d",
+      "capture_sha256": "cbb193c4659eb4a5df412efa00c3020e8587c4441723cddf3b022922b5a6cf3d",
+      "collection_policy": {
+        "excluded_directory_names": [
+          ".mypy_cache",
+          ".pytest_cache",
+          ".ruff_cache",
+          "__pycache__"
+        ],
+        "max_depth": 32,
+        "max_directories": 2048,
+        "max_file_bytes": 8388608,
+        "max_files": 2048,
+        "max_total_bytes": 67108864,
+        "max_total_path_bytes": 4194304,
+        "timeout_seconds": 60
+      },
+      "counted_attempts": 0,
+      "git_inventory_sha256": "8b9eb699ed41f79e9cfa0730ac27a9fbb46279aac5b6ed7ae36186e50663cdb5",
+      "max_native_file_bytes": 22288212,
+      "native_topology_version": 2,
+      "oversized_files": {
+        "docs/blog/images/2022-01-25/81krRElSXV5w2T54DiCBAA.avif": {
+          "bytes": 22288212,
+          "git_blob": "9ad8929705be641bd32aeac61669ed2efe5ee317",
+          "parts": 3
+        }
+      },
+      "portable_bytes": 22288212,
+      "repository": "nrwl/nx",
+      "restored_executables": 0,
+      "restored_symlinks": 0,
+      "revision": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+      "source_scope": "selected Git blob",
+      "topology_sha256": "bc4301c0791d7a0b42108bc9a30407671030fdf01d27d47c757b5ab255d1b933",
+      "transport_file_count": 3,
+      "tree": "e002b21d07f038965e68cec45cffd0e165e2dd40",
+      "verified_directories": 4,
+      "verified_git_blobs": 1
+    }
+  },
+  "full_scope_limits": {
+    "prometheus": {
+      "path": "AGENTS.md",
+      "reason": "Root workspace instruction path rejected by the existing collection contract."
+    },
+    "nx": {
+      "full_tree_bytes": 475331687,
+      "reason": "The complete tree and transfer copies exceed local storage."
+    }
+  },
+  "bats_legacy_receipts_reproduced_byte_for_byte": true
+}

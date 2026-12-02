@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "0ec3f7e31b4ea148dfd0cad9a56a42213e1474fb",
+  "scope": "Opt-in large regular files in the POSIX snapshot projection with each part bound by the existing v1 transfer limits.",
+  "source_sha256": {
+    "artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json": "62f2204b6e51314e20df448f1e5c6e8d7cbf1dd513954f987dc1407a1c324b46",
+    "artifacts/research/2026-12-02/native-source-topology/native-bats-topology.json": "aa0649c6a0fc58eb073165fd0e97358c6ab40a19815732cf9e6172df0aa7b045",
+    "docs/development-status.md": "412c9ffe2e4589642c4b757a4ee3b5a24af673e372e327df769623c900ad5dad",
+    "docs/native-source-topology.md": "9c1849c2f84dede0d1a9e54ba0ab62f43109be7c688d0c286c941c87a5d2e43c",
+    "tests/test_transfer_benchmark_topology.py": "c62ddbe0e5877860c84c079ca61fd3dbaf13a1e8b2797209332e30d7d9603b41",
+    "tools/_trial_collection_manifest.py": "92766b10b195a87884022c1cdb2b4d292e4464d31334abe8a4b969f3293f626b",
+    "tools/_trial_collection_policy.py": "ff2b6163130348c7f5c6a1315c3b93e94abd1e93e607d6759e73ab1df88ee2c8",
+    "tools/_trial_protocol.py": "086fa266058574b09c0ca72f970f9c64341a5e697f737cdd0955fb9883b351de",
+    "tools/_trial_transcript.py": "5d27850c37e4bcc99c5d1bbc7d47cb81ac74b7dd94dd2af17dffc36f953d38ec",
+    "tools/transfer_benchmark_submission.py": "aa8abf2156e2274200360465dc8bf7b36e7218f7843c2682fe0d6d34414c6faa",
+    "tools/transfer_benchmark_topology.py": "950fda0fb62140eec56cad97a5da269f413a1179ea4df9d6dd64edecbe9572cb"
+  },
+  "artifacts": {
+    "native-controls.json": "74025e29233121dda96b62471beb351d57852f8953dcaafdf149f5d5e5baad80"
+  },
+  "limitations": [
+    "Linux controls verified every blob and mode in the complete pinned TanStack Query Git tree.",
+    "Prometheus and Nx controls verified only the recorded oversized files.",
+    "The v1 capture contract, byte archive and Bats sidecar identities reproduced exactly.",
+    "Native controller integration and Windows capture require separate qualification. The controls counted no subject attempts."
+  ]
+}

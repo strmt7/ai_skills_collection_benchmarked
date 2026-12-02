@@ -1,11 +1,12 @@
 import hashlib
+import json
 import os
 from pathlib import Path
 
 import pytest
 from _trial_collection_policy import default_collection_policy
 from transfer_benchmark_submission import plan_handoff, restore, seal
-from transfer_benchmark_topology import materialize, project
+from transfer_benchmark_topology import CHUNK_DIRECTORY, materialize, project
 
 pytestmark = pytest.mark.skipif(os.name != "posix", reason="Native POSIX topology")
 
@@ -86,3 +87,117 @@ def test_link_counts_against_the_frozen_file_limit(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="collection limits"):
         project(source, destination, policy)
     assert not destination.exists()
+
+
+def test_large_file_delta_transfers_only_the_changed_chunk(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    (source / "bin").mkdir(parents=True)
+    original = b"abcdefghij" * 2
+    expected = original[:10] + b"X" + original[11:]
+    (source / "bin/run").write_bytes(original)
+    (source / "link").symlink_to("bin/run")
+    policy = {**default_collection_policy(), "max_file_bytes": 8}
+    base, candidate = tmp_path / "base", tmp_path / "candidate"
+    project(source, base, policy, max_native_file_bytes=24)
+    (source / "bin/run").write_bytes(expected)
+    (source / "bin/run").chmod(0o755)
+    result = project(source, candidate, policy, max_native_file_bytes=24)
+    previous = (base / "capture.json").read_bytes()
+    current = (candidate / "capture.json").read_bytes()
+    topology = (candidate / "topology.json").read_bytes()
+    handoff = plan_handoff(previous, current)
+    writes = handoff.delta["writes"]
+    assert len(writes) == 1
+    assert next(iter(writes)).startswith(CHUNK_DIRECTORY + "/")
+    assert handoff.submission["collection_version"] == 1
+    assert max(identity["bytes"] for identity in handoff.submission["files"].values()) == 8
+    assert json.loads(topology)["large_files"]["bin/run"]["bytes"] == len(expected)
+    bundle = tmp_path / "delta.tar"
+    receipt = seal(handoff, candidate / "tree", bundle)
+    transport, native = tmp_path / "bytes", tmp_path / "native"
+    restore(handoff, base / "tree", bundle, receipt["archive_sha256"], transport)
+    restored = materialize(transport, current, topology, result["topology_sha256"], native)
+    assert restored["files"] == 1 and restored["executables"] == 1 and restored["symlinks"] == 1
+    assert os.readlink(native / "link") == "bin/run"
+    assert (native / "link").read_bytes() == expected
+    assert (native / "bin/run").stat().st_mode & 0o100
+    assert not (native / CHUNK_DIRECTORY).exists()
+
+
+def test_shrinking_a_large_file_removes_its_transport_parts(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "file").write_bytes(b"0123456789")
+    policy = {**default_collection_policy(), "max_file_bytes": 4}
+    base, candidate = tmp_path / "base", tmp_path / "candidate"
+    project(source, base, policy, max_native_file_bytes=12)
+    (source / "file").write_bytes(b"0123")
+    report = project(source, candidate, policy, max_native_file_bytes=12)
+    current = (candidate / "capture.json").read_bytes()
+    handoff = plan_handoff((base / "capture.json").read_bytes(), current)
+    assert handoff.delta["writes"] == {}
+    assert len(handoff.delta["deletes"]) == 2
+    bundle = tmp_path / "delta.tar"
+    sealed = seal(handoff, candidate / "tree", bundle)
+    transport, native = tmp_path / "transport", tmp_path / "native"
+    restore(handoff, base / "tree", bundle, sealed["archive_sha256"], transport)
+    topology = (candidate / "topology.json").read_bytes()
+    materialize(transport, current, topology, report["topology_sha256"], native)
+    assert sorted(path.name for path in native.iterdir()) == ["file"]
+    assert (native / "file").read_bytes() == b"0123"
+
+
+@pytest.mark.parametrize(
+    ("limit", "overrides", "error"),
+    [
+        (None, {}, "size limit"),
+        (16, {}, "size limit"),
+        (24, {"max_files": 2}, "collection limits"),
+        (24, {"max_directories": 1}, "projected collection limits"),
+        (24, {"max_total_path_bytes": 20}, "projected collection limits"),
+    ],
+)
+def test_chunking_keeps_explicit_capture_bounds(
+    tmp_path: Path, limit: int | None, overrides: dict[str, int], error: str
+) -> None:
+    source = tmp_path / "source"
+    (source / "bin").mkdir(parents=True)
+    (source / "bin/file").write_bytes(b"x" * 17)
+    policy = {**default_collection_policy(), "max_file_bytes": 8, **overrides}
+    output = tmp_path / "out"
+    with pytest.raises(ValueError, match=error):
+        project(source, output, policy, max_native_file_bytes=limit)
+    assert not output.exists()
+
+
+def test_transport_directory_is_reserved_only_for_the_chunked_format(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / CHUNK_DIRECTORY).touch()
+    policy = default_collection_policy()
+    with pytest.raises(ValueError, match="reserved chunk directory"):
+        project(source, tmp_path / "chunked", policy, max_native_file_bytes=16 * 1024**2)
+    project(source, tmp_path / "legacy", policy)
+    assert (tmp_path / "legacy/tree" / CHUNK_DIRECTORY).is_file()
+
+
+@pytest.mark.parametrize("change", ["whole_digest", "undeclared_chunks"])
+def test_chunk_metadata_must_match_all_parts_and_the_whole_file(tmp_path: Path, change: str) -> None:
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "large").write_bytes(b"0123456789")
+    policy = {**default_collection_policy(), "max_file_bytes": 4}
+    projection, output = tmp_path / "projection", tmp_path / "native"
+    project(source, projection, policy, max_native_file_bytes=12)
+    capture = (projection / "capture.json").read_bytes()
+    topology = json.loads((projection / "topology.json").read_bytes())
+    if change == "whole_digest":
+        topology["large_files"]["large"]["sha256"] = "0" * 64
+        error = "differs from its topology digest"
+    else:
+        topology["large_files"].clear()
+        error = "undeclared chunk path"
+    forged = json.dumps(topology).encode()
+    with pytest.raises(ValueError, match=error):
+        materialize(projection / "tree", capture, forged, hashlib.sha256(forged).hexdigest(), output)
+    assert not output.exists()

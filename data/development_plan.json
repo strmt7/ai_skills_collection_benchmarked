@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Integrate the verified POSIX source projection into a native controller and qualify Windows subject topology capture separately. Qualify one full original two-stage task and seal its ordered aggregate for the same submission. Preserve frozen scopes and limits. Use the verified Python image and preserved Go archive, resolve both original Node images, and complete runtime, hardware and scorer evidence.",
+      "next_action": "Integrate the versioned POSIX topology and large-file projection into the native controller and qualify Windows capture separately. Preserve the frozen source and workspace context rules. Qualify one complete original CPU task and seal its ordered aggregate for the same submission. Resolve the remaining original publisher environments and complete the task-specific evidence before admission.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -371,6 +371,11 @@
           "path": "artifacts/research/2026-12-02/native-source-topology/review.json",
           "sha256": "0bf69937f85c2f2b3b242aa6275b4ea417864838f8d5d7cebecfa3528798df03",
           "scope": "Pinned Bats source modes and exact links survived the v1 byte transfer and native POSIX replay."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/native-large-files/review.json",
+          "sha256": "411e1895c732be424877dcf00507b6089fc5315333be1569670e87b3fec78353",
+          "scope": "Complete TanStack native file handoff, scoped Prometheus and Nx oversized blobs, and exact legacy Bats receipts."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."

@@ -42,3 +42,30 @@ The Linux control restored all 376 pinned Bats blobs, including 32 executable
 files and 10 links. The restored Bats CLI passed a test resolving both file
 and directory links. Windows subject capture and controller integration
 require separate qualification. [Native evidence](../artifacts/research/2026-12-02/native-source-topology/review.json) · [Development handoff](development-status.md)
+
+## Large regular files
+
+Use the same explicit `--max-native-file-bytes` value when projecting the
+baseline and submission for a large-file control. The value is a bound on a
+logical regular file and must fit within the selected collection's total byte
+budget. The option selects topology version 2. Each transport part must still
+fit the v1 capture's per-file limit.
+
+```sh
+python tools/transfer_benchmark_topology.py project \
+  --source "$submission_tree" --output "$work/submission" \
+  --policy "$collection_policy_json" --max-native-file-bytes "$native_file_limit"
+```
+
+The first part occupies the original path in the byte tree. Additional
+parts have stable names under the reserved `.native-source-chunks` directory.
+The byte handoff can reuse unchanged parts. Every part counts toward the
+transport file and path budgets. Source trees using the reserved directory
+require different handling. Materialization verifies every part and the
+reassembled file digest and restores the original path.
+
+The full pinned TanStack Query tree passed this path with 2,349 Git blobs and
+2,351 transport files. The actual oversized Prometheus fixture and largest
+pinned Nx blob passed scoped controls. Each control used an explicit bound for
+its input and retained the v1 transport constraints.
+[Large-file evidence](../artifacts/research/2026-12-02/native-large-files/review.json)
