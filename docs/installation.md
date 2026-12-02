@@ -135,6 +135,11 @@ For actual searches and page captures, follow the
 installation; they do not replace the search or crawl receipts required for
 relevant agent work.
 
+On Linux x86_64, manage and reuse a Crawl4AI profile with the qualified Linux
+wheel and CPython 3.13.18. A cached setup can run offline. Use the same
+artifacts to recreate the profile after moving it.
+[Linux Crawl4AI setup](../toolchains/crawl4ai/README.md#install-and-use-on-linux-x86_64)
+
 Run a small task in your actual agent environment and inspect its output before
 depending on broader behaviour. [Read the evidence guide](coverage.md) to
 distinguish packaging checks, component tests and agent trials.
@@ -142,11 +147,10 @@ distinguish packaging checks, component tests and agent trials.
 ## Requirements and troubleshooting
 
 Host-agnostic means no fixed machine, username, installation path or AI client.
-Each component keeps its documented operating-system requirements. The qualified
-[Crawl4AI](../toolchains/crawl4ai/README.md) and
-[local CocoIndex](../toolchains/cocoindex-code/README.md) providers support Windows x64.
-Catalog-validation CI also exercises Linux; that does not port the Windows
-provider or certify every mirrored skill on Linux.
+Each component keeps its documented operating-system requirements. Crawl4AI
+and local CocoIndex have separate Windows x64 and Linux x86_64 setup paths.
+Refer to each skill's own requirements for its supported environments.
+[Crawl4AI](../toolchains/crawl4ai/README.md) · [Local CocoIndex](../toolchains/cocoindex-code/README.md)
 
 If a resource link fails, open the skill from the intact clone. If a required
 provider is missing or stale, follow [the tool setup policy](agent-tools.md)

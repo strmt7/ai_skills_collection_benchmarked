@@ -995,8 +995,7 @@
         "pyproject.toml",
         "artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py",
         "toolchains/bootstrap/README.md",
-        "toolchains/cocoindex-code/README.md",
-        "toolchains/crawl4ai/README.md"
+        "toolchains/cocoindex-code/README.md"
       ]
     },
     {
@@ -1065,7 +1064,6 @@
         "tests/test_crawl4ai_source.py",
         "tests/test_crawl4ai_runtime.py",
         "artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py",
-        "docs/agent-tools.md",
         "toolchains/crawl4ai/linux.json"
       ]
     },
@@ -1076,9 +1074,23 @@
         "sha256": "0bca755d1441e05d64b5eb35efc472c8cf55b89e98a0307540166f37e6d49327"
       },
       "sources": [
-        "artifacts/research/2026-12-02/stable-client-discovery/reproduce.py",
+        "artifacts/research/2026-12-02/stable-client-discovery/reproduce.py"
+      ]
+    },
+    {
+      "id": "linux-crawler-setup",
+      "review": {
+        "path": "artifacts/research/2026-12-02/linux-crawler-setup/review.json",
+        "sha256": "d7d72eca35f17abb4b835f662e49c52f1842254b8edbe9370473bad5b3c8e2ad"
+      },
+      "sources": [
+        "tools/setup_crawl4ai_linux.py",
+        "tests/test_crawl4ai_linux_setup.py",
+        "artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py",
+        "docs/agent-tools.md",
+        "docs/development-status.md",
         "docs/installation.md",
-        "docs/development-status.md"
+        "toolchains/crawl4ai/README.md"
       ]
     }
   ],
@@ -2319,6 +2331,7 @@
         "docs/development-status.md",
         "docs/repository-architecture-review.md",
         "tests/test_package_skills.py",
+        "toolchains/crawl4ai/README.md",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
       ]
@@ -2347,6 +2360,25 @@
       "review": {
         "path": "artifacts/research/2026-12-02/maintained-package-delivery/review.json",
         "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/installation.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/linux-crawler-admission/review.json",
+        "sha256": "86549e46aeb66da816698432d794a4acfc6d872a63a458c9e9bcc44f43e198fc"
+      },
+      "superseded_sources": [
+        "docs/agent-tools.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/stable-client-discovery/review.json",
+        "sha256": "0bca755d1441e05d64b5eb35efc472c8cf55b89e98a0307540166f37e6d49327"
       },
       "superseded_sources": [
         "docs/development-status.md",

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "d4169e3cb5c9c1d05c110979378e2cd9270fd5d8",
+  "scope": "Managed Linux crawler installation, integrity and native recovery controls from the intact checkout.",
+  "source_sha256": {
+    "tools/setup_crawl4ai_linux.py": "68140339fb2052e1a7b51f4d02042e52ee6d084d0a1a61c8dfc4005a438e4ac4",
+    "tests/test_crawl4ai_linux_setup.py": "34c78b94d53227a1c1e2f127263d19586cf7841e778deaede6b165139b7efc5a",
+    "artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py": "ac111a38276536d937ba3c59f137640728391047bc832e2ca99ae3195aeaae14",
+    "docs/agent-tools.md": "a435c1519954e6fa7bfa8f998086dad12d9c94ca84f8379658481b02aae33a01",
+    "docs/development-status.md": "02ff37d397f046f0872a837505d1efb03904093ec27490a5c8e0b83437135318",
+    "docs/installation.md": "8098cdfcb4afa0d8a1ff569c7e8ef8c350735f51bfb42318ded6512a1261eeef",
+    "toolchains/crawl4ai/README.md": "d126cd991b0372e7591b10614e2f7f52852f2bd1fdb7f891944032cc002af8bf"
+  },
+  "artifacts": {
+    "controls.json": "544b8d185d162c2fc5e5310ad3abde2914d50ac3d151b702b0fa5245f01cade8"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/setup_crawl4ai_linux.py",
+      "first_line": 1,
+      "last_line": 390,
+      "sha256": "68140339fb2052e1a7b51f4d02042e52ee6d084d0a1a61c8dfc4005a438e4ac4"
+    },
+    {
+      "path": "tests/test_crawl4ai_linux_setup.py",
+      "first_line": 1,
+      "last_line": 104,
+      "sha256": "34c78b94d53227a1c1e2f127263d19586cf7841e778deaede6b165139b7efc5a"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py",
+      "first_line": 1,
+      "last_line": 83,
+      "sha256": "ac111a38276536d937ba3c59f137640728391047bc832e2ca99ae3195aeaae14"
+    }
+  ],
+  "observations": [
+    "The repository entrypoint completed a cold install in a network-disabled Linux sandbox with the qualified wheel and warmed caches.",
+    "Verification reused the active runtime, then rejected the same virtual environment after relocation. The failed repair preserved the active pointer bytes.",
+    "Recreation at a path with spaces and a non-ASCII character kept the previous generation and proved a live sandboxed Chromium launch before activation.",
+    "A separate fresh profile downloaded the official browser, verified all pinned files, and launched Chromium with automation disclosed.",
+    "The recreated profile fetched public Python virtual environment documentation. Its extracted Markdown matched the independently reviewed source.",
+    "The regression controls cover pointer preservation after a failed live launch and source inputs changed during that launch.",
+    "A cold install takes the explicitly qualified Linux wheel. The work order tracks reproducible source preparation and hosted setup qualification."
+  ]
+}

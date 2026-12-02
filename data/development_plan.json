@@ -719,7 +719,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Qualify managed Linux Crawl4AI setup, offline reuse and capture after relocation using the verified shared lock and browser profile. Keep the exact current Windows runtime and complete uv 0.13.12 qualification with the Windows and CocoIndex profiles.",
+      "next_action": "Qualify reproducible Linux Crawl4AI wheel preparation and cold hosted setup. Complete uv 0.13.12 qualification with Windows and CocoIndex before changing the shared pin.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -894,6 +894,11 @@
           "path": "artifacts/research/2026-12-02/linux-crawler-admission/review.json",
           "sha256": "86549e46aeb66da816698432d794a4acfc6d872a63a458c9e9bcc44f43e198fc",
           "scope": "Linux source and wheel admission, shared lock, 289 exact browser files, and native public-page research."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/linux-crawler-setup/review.json",
+          "sha256": "d7d72eca35f17abb4b835f662e49c52f1842254b8edbe9370473bad5b3c8e2ad",
+          "scope": "Native offline installation and reuse, failed relocation repair with pointer preservation, fresh download, and a public capture from the recreated Linux profile."
         }
       ]
     },

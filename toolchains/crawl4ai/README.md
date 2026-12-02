@@ -1,6 +1,6 @@
 # Crawl4AI research provider
 
-The Windows provider builds **0.9.6+catalog.portable1** from the published
+The provider uses **0.9.6+catalog.portable1**, built from the published
 [Crawl4AI 0.9.6 release](https://github.com/unclecode/crawl4ai/releases/tag/v0.9.6).
 The downstream version identifies this collection's portable adaptations.
 
@@ -51,6 +51,31 @@ For explicit profile management, the admitted CPython 3.13.18 interpreter can ru
 `crawl`. The automatic frontend manages its own profiles and rejects `--home`.
 Browser caches and host-specific receipts must remain outside Git.
 
+## Install and use on Linux x86_64
+
+Use the intact clone, CPython 3.13.18, uv 0.13.9, the qualified Linux
+wheel, and the system libraries Chromium needs. Set `CRAWL4AI_WHEEL` to
+the wheel path. The default profile lives in `.venv/agent-tools/crawl4ai-linux`.
+Supply `--home PATH` before the operation to select another dedicated directory.
+
+```bash
+python3.13 tools/setup_crawl4ai_linux.py setup --wheel "$CRAWL4AI_WHEEL"
+python3.13 tools/setup_crawl4ai_linux.py check
+mkdir -p .venv/research
+python3.13 tools/setup_crawl4ai_linux.py crawl --url https://docs.python.org/3/library/venv.html \
+  --output .venv/research/python-venv.native.json --metadata .venv/research/python-venv.metadata.json
+```
+
+Cold setup can fetch the pinned runtime dependencies and official headless
+browser. To install offline, supply `setup --offline --wheel PATH
+--browser-cache PATH --uv-cache PATH` with the complete cached dependencies
+and pinned Playwright payload. Reuse an admitted profile with `setup --offline`.
+Setup verifies the private runtime and browser files and launches Chromium
+before it activates a new profile. For a profile that moved to another path,
+run setup with the original artifacts to recreate its virtual environment.
+Failed replacement attempts retain the prior profile and active receipt.
+[Linux profile](linux.json) · [Native setup and recovery controls](../../artifacts/research/2026-12-02/linux-crawler-setup/controls.json) · [System browser dependencies](https://playwright.dev/python/docs/browsers#install-system-dependencies)
+
 ## Source adaptation
 
 The adaptation fixes Windows no-follow downloads, a conflicting `fit_html`
@@ -78,12 +103,11 @@ failures are retained as measurements; repaired failures fail the workflow.
 `verify_crawl4ai_wheel.py` admits exact wheel bytes and generates a local install
 lock replacing only the original Crawl4AI record. The version-controlled
 `requirements.txt` retains public upstream coordinates for advisory services.
-All runtime, build and bootstrap records are audited and tracked by Dependabot.
-These are Windows x64 CPython 3.13.18 locks, not universal dependency graphs.
-Paths are resolved from the current checkout and explicit stage arguments.
-The tools require no fixed drive, user account, global package installation,
-browser profile, MCP registration or particular AI agent. Windows is the
-qualified operating-system target for this provider.
+The runtime, build and bootstrap records are tracked by Dependabot. Windows
+uses the original qualified pins. Linux uses the shared runtime lock with a
+different admitted wheel and browser inventory. Paths come from the current
+checkout and explicit arguments. The Linux component replay takes an existing
+wheel and verifies its derived installation lock. [Linux component replay](../../artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py)
 
 The complete Windows graph uses current compatible releases. Patchright 1.64.4
 requires `pyee<15,>=13`, which resolves to 14.0.0. Crawl4AI 0.9.6 requires
@@ -102,11 +126,11 @@ provider. Building wheels executes reviewed upstream/build-tool code.
 
 Browser research still requires the [mandatory tool policy](../../docs/agent-tools.md),
 an isolated admitted runtime and actual native crawl receipts. The 20 CI controls
-launch no browser and qualify no external page. Separate local qualification
-also exercised eight actual headless-browser controls and nine NLTK controls,
-and three official pages were captured with the repaired provider. These local
-records do not constitute hosted browser qualification. This provider's
-qualified target remains Windows x64.
+exercise package contracts. Separate Windows tests exercised eight native
+headless-browser controls and nine NLTK controls, and captured three official
+pages. Local Linux qualification covers fresh offline setup, browser download,
+profile reuse and recreation after relocation, and a public page capture.
+[Linux setup replay](../../artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py)
 
 Public-page captures treat `robots.txt` as advisory and honor HTTP access denials.
 Captures use TLS verification, Chromium sandbox opt-in, `enable_stealth=False`,

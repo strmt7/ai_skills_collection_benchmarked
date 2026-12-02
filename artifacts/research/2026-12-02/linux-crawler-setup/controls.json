@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "installer_sha256": "68140339fb2052e1a7b51f4d02042e52ee6d084d0a1a61c8dfc4005a438e4ac4",
+  "immutable_wheel_sha256": "c50d793384ac5ab2ac8f758e3e4c2b2135dd86adbc515565f149256b1f9c0e2c",
+  "runtime": {
+    "source_files_admitted": 87,
+    "runtime_distributions": 97
+  },
+  "browser": {
+    "browser_files_admitted": 289,
+    "browser_version": "159.0.8154.6",
+    "browser_pin_sha256": "e42c4a88f5b618021b5d27ed6ed464511fd27c06fb790d7e7af0138b9690a26b"
+  },
+  "offline_install": {
+    "network_isolated": true,
+    "profile_reused": true,
+    "live_browser_launched": true
+  },
+  "online_browser_install": {
+    "official_headless_download": true,
+    "complete_file_inventory_verified": true
+  },
+  "relocation": {
+    "moved_environment_rejected": true,
+    "failed_recovery_preserved_previous_pointer": true,
+    "new_environment_created": true,
+    "unicode_and_space_path": true,
+    "previous_profile_retained": true
+  },
+  "relocated_capture": {
+    "url": "https://docs.python.org/3/library/venv.html",
+    "status": 200,
+    "native_sha256": "fdc66bd43d45deb6e4fd3aa9062e502d268236ee56806fc8a79d196995238046",
+    "same_extracted_markdown_as_reviewed_source": true,
+    "browser_sandbox": true,
+    "tls_verification": true,
+    "automation_disclosed": true,
+    "scope_receipt_verified": true
+  },
+  "public_documentation": [
+    {
+      "url": "https://docs.astral.sh/uv/pip/environments/",
+      "scope": "Virtual environments and explicit Python environment selection.",
+      "status": 200,
+      "native_sha256": "9cf5273702b3bfffb47fb73b2e87ed840437663a5c9f78761a53cf76b138bde5",
+      "reviewed_extracted_lines": [
+        [
+          126,
+          151
+        ]
+      ],
+      "receipt_policy_passed": true
+    },
+    {
+      "url": "https://playwright.dev/python/docs/browsers",
+      "scope": "Driver-version browser builds and the headless-shell-only installation.",
+      "status": 200,
+      "native_sha256": "4bd457a8d57c1503bf7de7330978c46afc01aef369bd79736d561961f51f2408",
+      "reviewed_extracted_lines": [
+        [
+          69,
+          72
+        ],
+        [
+          189,
+          202
+        ]
+      ],
+      "receipt_policy_passed": true
+    },
+    {
+      "url": "https://docs.python.org/3/library/venv.html",
+      "scope": "Creating and recreating environments and absolute script interpreter paths.",
+      "status": 200,
+      "native_sha256": "7c358cec8f0e51f3ac1a685dbb37f9df0202b03f89ec4fcfafcad81253759572",
+      "reviewed_extracted_lines": [
+        [
+          45,
+          50
+        ],
+        [
+          101,
+          109
+        ],
+        [
+          164,
+          170
+        ]
+      ],
+      "receipt_policy_passed": true
+    }
+  ]
+}

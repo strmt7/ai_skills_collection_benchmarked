@@ -108,12 +108,12 @@ disabling flags. The unmodified 0.9.6 package hides automation even when its
 stealth boolean is false. Installation and configuration alone do not prove
 policy compliance; keep live qualification and native page captures.
 
-On Linux x86_64, the component checks can verify a prepared Crawl4AI profile
-using CPython 3.13.18, the shared hashed lock, and the pinned headless
-Chromium payload. The Linux native replay verifies the wheel, complete
-installed graph, browser inventory, and result serialization. The runtime
-work order tracks managed setup and fresh-install confirmation.
-[Linux profile](../toolchains/crawl4ai/linux.json) · [Native replay](../artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py) · [Runtime work order](../data/development_plan.json)
+On Linux x86_64, `python3.13 tools/setup_crawl4ai_linux.py` manages an isolated
+Crawl4AI profile. Cold setup needs the qualified Linux wheel. The installer
+verifies the shared hashed lock and matching headless Chromium and launches
+the browser before it activates a profile. Use `check` to verify the active
+profile and `crawl` to capture a public page with new result destinations.
+[Linux installation](../toolchains/crawl4ai/README.md#install-and-use-on-linux-x86_64) · [Native setup replay](../artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py)
 
 If a required provider is unavailable or stale, diagnose and disclose the exact
 limitation, then restore it before dependent work. Do not bypass a mandatory tool.
