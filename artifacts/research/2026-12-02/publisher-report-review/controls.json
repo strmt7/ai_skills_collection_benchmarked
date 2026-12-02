@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_revision": "2c26cc06d25f638c4c5998579eddf7707c04b548",
+  "cohort_report": {
+    "original_report_reference": {
+      "path": "artifacts/research/2026-12-01/publisher-cohort-status/cohort-report.json",
+      "sha256": "fb8d5e12b56f0f2ee905e9d340d213b837bf0f28ac2c9627b2c5ccefcba56ea7"
+    },
+    "valid_default_bytes_reproduced": true,
+    "frozen_tasks": 12,
+    "frozen_slots": 36,
+    "cli_negative_attempt_count": {
+      "before": {
+        "exit": 0,
+        "reported_count": -3
+      },
+      "after": {
+        "exit": 1,
+        "error": "Invalid recorded attempt count"
+      },
+      "fixture_sha256": "255a503404c8fb8d7b7dc4cb3409628cba7c8fab9c2b23548986da4cfd70f20d"
+    },
+    "cli_malformed_configuration_digest": {
+      "before": {
+        "exit": 0,
+        "reported_digest": "invalid-digest"
+      },
+      "after": {
+        "exit": 1,
+        "error": "Invalid publisher configuration digest"
+      },
+      "fixture_sha256": "deabde7424e78e0ed8e5b761d0bb83941072433c0832f2ac95db8cb66d595384"
+    }
+  },
+  "report_lock_hosted_control": {
+    "collection_revision": "2c26cc06d25f638c4c5998579eddf7707c04b548",
+    "seeded_lock_job": 143376196819,
+    "seeded_lock_verification": "passed",
+    "windows_offline_job": 143376197723,
+    "windows_offline_run": 46857049481,
+    "failed_test": "tests/test_dependency_lock.py::test_report_lock_checks_report_extra_without_development_dependencies",
+    "observed_test_failure": "The normalized LF seed differed from a fixture written with platform-default CRLF.",
+    "corrected_test": "An explicit CRLF fixture now asserts an LF seed and exact retained source bytes."
+  },
+  "source_census": {
+    "baseline_revision": "16015bc6858ff2278268c703a6af62f738c83ead",
+    "scope": "Tracked Git objects and UTF-8 physical lines. Recognized source files use extensions, build names, or Git executable mode. Runnable Markdown examples require separate review.",
+    "totals": {
+      "tracked_blobs": 23254,
+      "text_files": 22806,
+      "text_lines": 3748615,
+      "source_files": 1956,
+      "source_lines": 528035
+    },
+    "by_directory": {
+      "(root)": {
+        "source_files": 4,
+        "source_lines": 320
+      },
+      ".github": {
+        "source_files": 50,
+        "source_lines": 4703
+      },
+      "artifacts": {
+        "source_files": 155,
+        "source_lines": 24133
+      },
+      "benchmarks": {
+        "source_files": 77,
+        "source_lines": 10407
+      },
+      "included/improved": {
+        "source_files": 23,
+        "source_lines": 2159
+      },
+      "included/repaired": {
+        "source_files": 40,
+        "source_lines": 8922
+      },
+      "included/skills": {
+        "source_files": 1197,
+        "source_lines": 392499
+      },
+      "tests": {
+        "source_files": 218,
+        "source_lines": 38945
+      },
+      "toolchains": {
+        "source_files": 8,
+        "source_lines": 1114
+      },
+      "tools": {
+        "source_files": 184,
+        "source_lines": 44833
+      }
+    },
+    "complete_inventory_sha256": "08fd58a46e2ad9acce5335fab5382bf2bbdd02b28766f82a3a50b06a540c687a",
+    "matches_independent_inventory": true
+  },
+  "crawl4ai_linux_candidate": {
+    "source_sha256": "2279e244bb73c2bbdfb2aff8dcfb957a7b2a1910a7fe680ac3df5512b9720a49",
+    "provider_version": "0.9.6+catalog.portable1",
+    "runtime_files_matching_pin": 87,
+    "build_python": "3.13.18",
+    "wheel_name": "crawl4ai-0.9.6+catalog.portable1-py3-none-any.whl",
+    "linux_wheel_sha256": "c50d793384ac5ab2ac8f758e3e4c2b2135dd86adbc515565f149256b1f9c0e2c",
+    "qualified_windows_wheel_sha256": "db7285b9873f20dacc810c57d8d9594a605711b994bc05ea0a3c7c10e047bf95",
+    "identical_linux_builds": 2,
+    "chrome_platform_preflight": {
+      "product": "Chrome/156.0.8078.79",
+      "webdriver": true,
+      "sandbox_disabled": false,
+      "automation_hidden": false
+    },
+    "package_resolution": {
+      "status": "resolved",
+      "interpreter": "CPython 3.13.18",
+      "wheel_target": "x86_64-manylinux_2_28",
+      "uv_version": "0.13.9",
+      "binary_only": true,
+      "packages": 96,
+      "input_constraints_sha256": "0704c9a8b808dd26e386112ca5abe8912473ef0bbb801bbe48a88653f927a199",
+      "candidate_lock_sha256": "4c75e6bd120a2933a7dfd130e58c2f8d629663d50e9b75ca7b422ff57a2141bf",
+      "selected_versions": {
+        "numpy": "2.5.5",
+        "patchright": "1.64.4",
+        "pillow": "13.0.0",
+        "playwright": "1.65.2",
+        "psutil": "7.2.2"
+      }
+    },
+    "remaining_controls": [
+      "Install the complete hash-locked Linux runtime in a separate owned profile.",
+      "Verify browser arguments and automation disclosure during an actual pinned crawler session.",
+      "Validate the source-bound receipt from a public-page capture."
+    ]
+  }
+}

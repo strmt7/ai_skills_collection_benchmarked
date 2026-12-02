@@ -48,6 +48,25 @@ def test_report_rejects_a_mismatched_preflight(tmp_path: Path, changed_identity:
         report(SELECTION, preflight)
 
 
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("config_sha256", "invalid-digest", "configuration digest"),
+        ("config_sha256", 42, "configuration digest"),
+        ("counted_attempts", -3, "attempt count"),
+        ("counted_attempts", True, "attempt count"),
+        ("counted_attempts", "0", "attempt count"),
+    ],
+)
+def test_report_rejects_invalid_preflight_summary(tmp_path: Path, field: str, value: object, message: str) -> None:
+    recorded = json.loads(PREFLIGHT.read_bytes())
+    recorded[field] = value
+    preflight = tmp_path / "preflight.json"
+    preflight.write_text(json.dumps(recorded), encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        report(preflight_path=preflight)
+
+
 @pytest.mark.parametrize("field", ["source_commit", "tree", "modes"])
 def test_report_rejects_invalid_source_topology(tmp_path: Path, field: str) -> None:
     recorded = json.loads(TOPOLOGY.read_bytes())

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "2c26cc06d25f638c4c5998579eddf7707c04b548",
+  "scope": "Whole-file review of the publisher cohort reporter and its tests, a reproducible repository code census, and the next Linux Crawl4AI qualification inputs.",
+  "source_sha256": {
+    "tools/report_publisher_cohort.py": "dd2fd1a8900e6a16a0bc6d78dee5b28d1ad52c39a168f0df81eecdd0cdd86aa2",
+    "tests/test_report_publisher_cohort.py": "bfc6ad986a10d78f5d2e338afee7d194ce614c5d07bb66e33a6b1b6d6c78eb79",
+    "tests/test_dependency_lock.py": "f61ebfb51cb93ef4192dab3e27dea9c1b8df1b2b9e737b18300c6fd4a2cf37c9",
+    "artifacts/research/2026-12-02/publisher-report-review/census.py": "e9ea512a6f64a0652cf1b6db032a4993633dcccd08cdf1227dc3b3b3e00cc830",
+    "docs/development-status.md": "ed0b3af4f02c0447a5dff7e51e5a202ab338edd1b61ebadeaa234bcc171dd365"
+  },
+  "artifacts": {
+    "controls.json": "66d0985ccffce7b21898ad77f88e0e2543be61be8959a59aa14dff94deca2e49"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/report_publisher_cohort.py",
+      "sha256": "f5e5c79049ac25c5844794f9ba22443495b62852a047f2f69cca3843866638ad",
+      "first_line": 1,
+      "last_line": 192
+    },
+    {
+      "path": "tests/test_report_publisher_cohort.py",
+      "sha256": "1bf9068e2b76243d363ed6f3a9ed8ee3617847b003b043a07512f7be5c179325",
+      "first_line": 1,
+      "last_line": 58
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/report_publisher_cohort.py",
+      "first_line": 1,
+      "last_line": 198,
+      "sha256": "dd2fd1a8900e6a16a0bc6d78dee5b28d1ad52c39a168f0df81eecdd0cdd86aa2"
+    },
+    {
+      "path": "tests/test_report_publisher_cohort.py",
+      "first_line": 1,
+      "last_line": 77,
+      "sha256": "bfc6ad986a10d78f5d2e338afee7d194ce614c5d07bb66e33a6b1b6d6c78eb79"
+    },
+    {
+      "path": "tests/test_dependency_lock.py",
+      "first_line": 1,
+      "last_line": 151,
+      "sha256": "f61ebfb51cb93ef4192dab3e27dea9c1b8df1b2b9e737b18300c6fd4a2cf37c9"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/publisher-report-review/census.py",
+      "first_line": 1,
+      "last_line": 160,
+      "sha256": "e9ea512a6f64a0652cf1b6db032a4993633dcccd08cdf1227dc3b3b3e00cc830"
+    }
+  ],
+  "primary_research": [
+    {
+      "repository": "agentskills/agentskills",
+      "revision": "83021e2be457a9b6679148719c1f6074f0ad975e",
+      "revision_committed_on": "2026-11-04",
+      "path": "docs/specification.mdx",
+      "git_blob": "d9a2db099d905da8b879a5c6f996728073985279",
+      "relevant_lines": "204–244",
+      "finding": "Load metadata for discovery, read instructions on activation, and open referenced resources on demand. Keep referenced paths relative and shallow.",
+      "collection_application": "Review discovery and activated instructions independently. Verify portable resource paths in detached installs."
+    },
+    {
+      "repository": "agentskills/agentskills",
+      "revision": "83021e2be457a9b6679148719c1f6074f0ad975e",
+      "revision_committed_on": "2026-11-04",
+      "path": "docs/skill-creation/evaluating-skills.mdx",
+      "git_blob": "7c90d54295be88ac40de7f19db0876cee6180c4e",
+      "finding": "Keep prompts matched between baselines and compare observable assertions, quality, elapsed time, and tokens.",
+      "collection_application": "Measure context changes with the pinned tokenizer and compare model outcomes through the existing paired trial protocol."
+    },
+    {
+      "repository": "SWE-bench/SWE-bench",
+      "revision": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+      "revision_committed_on": "2026-09-02",
+      "path": "README.md",
+      "git_blob": "67b0dcc8c3fa5255b0d027795affc2e93a7c10a9",
+      "finding": "The harness separates build and evaluation logs and warns that reusing a run and instance can reuse a previous result when a patch changes.",
+      "collection_application": "Trace the collection controller from the exact selected task through submission, evaluator identity, and recorded result before altering its reuse rules."
+    }
+  ],
+  "observations": [
+    "The reporter joins records by task ID and preserves the frozen task and condition order in JSON.",
+    "The format checks reject malformed summary inputs before constructing a report. A valid summary retains the recorded configuration digest format and an exact nonnegative integer count.",
+    "All fields in the default report reproduced the existing bytes. The two failure controls used modified copies of the preflight receipt.",
+    "A hosted Windows test clarified that the seeded verifier preserves the source and writes a normalized temporary copy. The revised test checks both requirements explicitly.",
+    "The inventory establishes the review denominator at a fixed revision. File dispositions remain independently tied to reviewed line ranges and hashes.",
+    "Two Linux wheel builds matched each other. The runtime resolution and standalone browser process probe establish separate prerequisites for future Linux page capture qualification."
+  ]
+}

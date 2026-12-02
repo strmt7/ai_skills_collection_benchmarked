@@ -49,6 +49,12 @@ def report(
         or preflight["benchmark_source_commit"] != selection["source_commit"]
     ):
         raise ValueError("Publisher preflight differs from the frozen selection identity")
+    config_digest = preflight.get("config_sha256")
+    if not isinstance(config_digest, str) or re.fullmatch(r"[0-9a-f]{64}", config_digest) is None:
+        raise ValueError("Invalid publisher configuration digest")
+    counted_attempts = preflight.get("counted_attempts")
+    if type(counted_attempts) is not int or counted_attempts < 0:
+        raise ValueError("Invalid recorded attempt count")
     if (
         not isinstance(topology, dict)
         or topology.get("schema_version") != 1
@@ -143,11 +149,11 @@ def report(
         "preflight_sha256": hashlib.sha256(preflight_raw).hexdigest(),
         "topology_sha256": hashlib.sha256(topology_raw).hexdigest(),
         "publisher_revision": preflight["benchmark_source_commit"],
-        "publisher_config_sha256": preflight["config_sha256"],
+        "publisher_config_sha256": config_digest,
         "planned_tasks": len(tasks),
         "planned_slots": attempts,
         "tasks_admitted_in_preflight": sum(task["common_execution_admitted_in_preflight"] for task in tasks),
-        "counted_attempts_in_preflight": preflight["counted_attempts"],
+        "counted_attempts_in_preflight": counted_attempts,
         "capture_file_ceiling": BOUNDS["max_files"],
         "source_trees_over_capture_file_ceiling": [
             task["task_id"] for task in tasks if task["tracked_leaves"] > BOUNDS["max_files"]

@@ -53,16 +53,18 @@ def test_report_lock_checks_report_extra_without_development_dependencies(tmp_pa
     project = tmp_path / "pyproject.toml"
     project.write_text("[project]\n", encoding="utf-8")
     lock = tmp_path / "reports.txt"
-    lock.write_text("pillow==13.0.0\n", encoding="utf-8")
+    original = b"pillow==13.0.0\r\n"
+    lock.write_bytes(original)
 
     def run(command, **kwargs):
         assert [arg for arg in command if arg.startswith("--extra=")] == ["--extra=reports"]
         target = Path(next(arg.split("=", 1)[1] for arg in command if arg.startswith("--output-file=")))
-        assert target.read_bytes() == lock.read_bytes()
+        assert target.read_bytes() == b"pillow==13.0.0\n"
         return subprocess.CompletedProcess(command, 0, "", "")
 
     monkeypatch.setattr(lockcheck.subprocess, "run", run)
     assert lockcheck.verify(project, lock, ("reports",))["valid"]
+    assert lock.read_bytes() == original
 
 
 def test_report_extra_cli_reaches_seeded_verifier(tmp_path, monkeypatch, capsys):
