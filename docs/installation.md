@@ -92,6 +92,11 @@ marks the maintained instructions as unbenchmarked. For citations to research
 outside the installed directory, use the collection revision in the manifest.
 Use the same `verify` and `extract` commands.
 
+Codex 0.173.0 discovered the selected skills and mandatory tools in both
+variants after extraction on Linux x86_64. Open the extracted directory as
+the workspace. The tested packages contained no Git directory.
+[Native discovery results](../artifacts/research/2026-12-02/stable-client-discovery/controls.json)
+
 `extract` verifies the archive while installing it into a new directory. On
 Linux it preserves executable permissions from the package. Open the directory
 in an agent that discovers `.agents/skills`, or provide the extracted `SKILL.md`

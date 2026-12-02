@@ -16,9 +16,31 @@ from _catalog_publication import checked_path
 from prepare_crawl4ai_source import INPUTS, ROOT, digest, files, runtime_sources
 
 
-def verify_wheel(root: Path, wheel: Path) -> tuple[dict[str, Any], bytes]:
+def linux_profile(root: Path, *, source_pin: bytes | None = None) -> tuple[dict[str, Any], bytes]:
     directory = root / INPUTS
-    pin = json.loads((directory / "source.json").read_bytes())
+    raw = (directory / "linux.json").read_bytes()
+    profile = json.loads(raw)
+    if source_pin is None:
+        source_pin = (directory / "source.json").read_bytes()
+    if (
+        not isinstance(profile, dict)
+        or type(profile.get("schema_version")) is not int
+        or profile["schema_version"] != 1
+        or profile.get("platform") != "linux-x86_64"
+        or profile.get("source_pin_sha256") != digest(source_pin)
+    ):
+        raise ValueError("Linux crawler admission requires the qualified source pin")
+    return profile, raw
+
+
+def verify_wheel(root: Path, wheel: Path, *, linux_x86_64: bool = False) -> tuple[dict[str, Any], bytes]:
+    directory = root / INPUTS
+    source_pin = (directory / "source.json").read_bytes()
+    pin = json.loads(source_pin)
+    profile = None
+    if linux_x86_64:
+        profile, _ = linux_profile(root, source_pin=source_pin)
+        pin = pin | {"qualified_wheel_sha256": profile["qualified_wheel_sha256"]}
     raw = wheel.read_bytes()
     if digest(raw) != pin["qualified_wheel_sha256"]:
         raise ValueError("wheel differs from qualified reproducible build")
@@ -48,7 +70,10 @@ def verify_wheel(root: Path, wheel: Path) -> tuple[dict[str, Any], bytes]:
     lock, count = re.subn(pattern, f"Crawl4AI=={pin['version']} --hash=sha256:{pin['qualified_wheel_sha256']}", lock)
     if count != 1:
         raise ValueError("public runtime lock must contain exactly one pinned upstream Crawl4AI record")
-    return pin, lock.encode("utf-8")
+    install_lock = lock.encode("utf-8")
+    if profile is not None and digest(install_lock) != profile["runtime_lock_sha256"]:
+        raise ValueError("Linux crawler admission requires the qualified runtime lock")
+    return pin, install_lock
 
 
 def installed_files(pin: dict[str, Any]) -> int:
@@ -62,12 +87,20 @@ def installed_files(pin: dict[str, Any]) -> int:
     return len(runtime_sources(pin))
 
 
-def prepare(root: Path, wheel: Path, stage: Path, *, check: bool = False, installed: bool = False) -> dict[str, Any]:
+def prepare(
+    root: Path,
+    wheel: Path,
+    stage: Path,
+    *,
+    check: bool = False,
+    installed: bool = False,
+    linux_x86_64: bool = False,
+) -> dict[str, Any]:
     root, stage = root.resolve(), stage.absolute()
     if stage == root / ".venv" or not stage.is_relative_to(root / ".venv"):
         raise ValueError("wheel admission stage must be under workspace .venv")
     stage = checked_path(root, stage.relative_to(root).as_posix())
-    pin, lock = verify_wheel(root, wheel)
+    pin, lock = verify_wheel(root, wheel, linux_x86_64=linux_x86_64)
     sources_checked = installed_files(pin) if installed else 0
     metadata = {
         "schema_version": 1,
@@ -106,6 +139,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--stage", type=Path, required=True, help="New workspace .venv directory for derived lock and admission"
     )
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--linux-x86-64", action="store_true", help="Use the qualified Linux x86_64 wheel and lock")
     parser.add_argument(
         "--installed", action="store_true", help="Also check every admitted installed runtime source file"
     )
@@ -116,7 +150,14 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        result = prepare(ROOT, args.wheel, args.stage, check=args.check, installed=args.installed)
+        result = prepare(
+            ROOT,
+            args.wheel,
+            args.stage,
+            check=args.check,
+            installed=args.installed,
+            linux_x86_64=args.linux_x86_64,
+        )
     except (
         OSError,
         ValueError,

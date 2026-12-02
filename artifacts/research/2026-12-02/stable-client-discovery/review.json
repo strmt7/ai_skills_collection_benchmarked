@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "c30d77328dfab022987f298f6098ddc685b20610",
+  "scope": "Native offline skill discovery and entrypoint context at the published maintained ZIP revision.",
+  "source_sha256": {
+    "artifacts/research/2026-12-02/stable-client-discovery/reproduce.py": "00eb25e4c5791b2d264813b89bcbf27c38f32c3e0bae4777ed39c63460dc2ca6",
+    "docs/installation.md": "825d1deecedfe02b8c8a1a10ecb650d39fd1bc2f0e06fb89c3ddf0d4a4ece218",
+    "docs/development-status.md": "f39d4690f505ed73a9c4c89d5bcd7cc665d138105c56379af07b6fd1ba25f346"
+  },
+  "artifacts": {
+    "controls.json": "daabde94d128e60ef4cea50a10461c449deee36bc100827a04c841bc4c08e79b"
+  },
+  "code_read_ranges": [
+    {
+      "path": "artifacts/research/2026-12-02/stable-client-discovery/reproduce.py",
+      "first_line": 1,
+      "last_line": 263,
+      "sha256": "00eb25e4c5791b2d264813b89bcbf27c38f32c3e0bae4777ed39c63460dc2ca6"
+    }
+  ],
+  "observations": [
+    "The current stable Codex release discovered all expected local entries in both ZIP variants at relocated paths.",
+    "Each installation returned three selected skills and three mandatory tools, and the empty control returned zero package entries.",
+    "The exact published archive reports and all discovered entries matched a fresh replay in an isolated client.",
+    "Three maintained entrypoints measured 505 WordPieces compared with 1,545 for the baseline entrypoints under the pinned tokenizer.",
+    "Discovery evidence distinguishes local client routing from agent efficacy."
+  ]
+}

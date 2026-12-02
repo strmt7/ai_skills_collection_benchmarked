@@ -280,14 +280,11 @@
         "sha256": "3ac7964ff7cc41f66d803e1cff785cb037f67888652e703011a3751cf4a7f77b"
       },
       "sources": [
-        "tests/test_crawl4ai_source.py",
         "toolchains/crawl4ai/CATALOG_BUILD_NOTICE.txt",
         "toolchains/crawl4ai/browser.json",
         "toolchains/crawl4ai/requirements-build.txt",
         "toolchains/crawl4ai/requirements.txt",
-        "toolchains/crawl4ai/source.json",
-        "tools/prepare_crawl4ai_source.py",
-        "tools/verify_crawl4ai_wheel.py"
+        "toolchains/crawl4ai/source.json"
       ]
     },
     {
@@ -788,7 +785,6 @@
       },
       "sources": [
         ".github/workflows/release.yml",
-        "docs/agent-tools.md",
         "docs/skill-improvement-method.md",
         "docs/skill-limitations.md",
         "tests/test_setup_cocoindex_linux.py",
@@ -1053,9 +1049,36 @@
         "tests/test_package_skills.py",
         "artifacts/research/2026-12-02/maintained-package-delivery/reproduce.py",
         ".gitattributes",
-        "docs/installation.md",
-        "docs/development-status.md",
         "docs/repository-architecture-review.md"
+      ]
+    },
+    {
+      "id": "linux-crawler-admission",
+      "review": {
+        "path": "artifacts/research/2026-12-02/linux-crawler-admission/review.json",
+        "sha256": "86549e46aeb66da816698432d794a4acfc6d872a63a458c9e9bcc44f43e198fc"
+      },
+      "sources": [
+        "tools/prepare_crawl4ai_source.py",
+        "tools/verify_crawl4ai_wheel.py",
+        "tools/crawl4ai_runtime.py",
+        "tests/test_crawl4ai_source.py",
+        "tests/test_crawl4ai_runtime.py",
+        "artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py",
+        "docs/agent-tools.md",
+        "toolchains/crawl4ai/linux.json"
+      ]
+    },
+    {
+      "id": "stable-client-discovery",
+      "review": {
+        "path": "artifacts/research/2026-12-02/stable-client-discovery/review.json",
+        "sha256": "0bca755d1441e05d64b5eb35efc472c8cf55b89e98a0307540166f37e6d49327"
+      },
+      "sources": [
+        "artifacts/research/2026-12-02/stable-client-discovery/reproduce.py",
+        "docs/installation.md",
+        "docs/development-status.md"
       ]
     }
   ],
@@ -1712,8 +1735,10 @@
       },
       "superseded_sources": [
         "docs/agent-tools.md",
+        "tests/test_crawl4ai_source.py",
         "toolchains/crawl4ai/README.md",
-        "tools/crawl4ai_capture.py"
+        "tools/crawl4ai_capture.py",
+        "tools/verify_crawl4ai_wheel.py"
       ]
     },
     {
@@ -2072,6 +2097,7 @@
       "superseded_sources": [
         ".gitattributes",
         "AGENTS.md",
+        "docs/agent-tools.md",
         "docs/installation.md",
         "docs/repository-architecture-review.md",
         "tests/test_dependency_lock.py",
@@ -2315,6 +2341,16 @@
       },
       "superseded_sources": [
         "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/maintained-package-delivery/review.json",
+        "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/installation.md"
       ]
     }
   ],

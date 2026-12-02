@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
+from types import SimpleNamespace
 
 import crawl4ai_runtime as runtime
 import pytest
@@ -65,3 +67,37 @@ def test_runtime_ownership_is_checked_before_provider_import(tmp_path, monkeypat
     with pytest.raises(ValueError, match="owned crawler runtime"):
         runtime.check_runtime(tmp_path)
     assert not touched
+
+
+def test_linux_browser_admission_binds_registry_and_executable_mode(browser, monkeypatch):
+    home, payload = browser
+    directory = runtime.ROOT / "toolchains/crawl4ai"
+    pin = json.loads((directory / "browser.json").read_bytes())
+    source = b"{}"
+    (directory / "source.json").write_bytes(source)
+    registry = home / "registry.json"
+    registry.write_bytes(b"fixture browser registry")
+    monkeypatch.setattr(sys, "prefix", str(home))
+    monkeypatch.setattr(
+        runtime.importlib.metadata, "distribution", lambda _: SimpleNamespace(locate_file=lambda _: registry)
+    )
+    pin["registry_sha256"] = hashlib.sha256(registry.read_bytes()).hexdigest()
+    actual_mode = bool(payload.stat().st_mode & 0o111)
+    pin["files"][0]["executable"] = actual_mode
+    profile = {
+        "schema_version": 1,
+        "platform": "linux-x86_64",
+        "source_pin_sha256": hashlib.sha256(source).hexdigest(),
+        "browser": pin,
+    }
+    linux = directory / "linux.json"
+    linux.write_text(json.dumps(profile), encoding="utf-8")
+    assert runtime.check_browser(home, linux_x86_64=True)["browser_files_admitted"] == 1
+    registry.write_bytes(b"changed browser registry")
+    with pytest.raises(ValueError, match="driver registry differs"):
+        runtime.check_browser(home, linux_x86_64=True)
+    registry.write_bytes(b"fixture browser registry")
+    pin["files"][0]["executable"] = not actual_mode
+    linux.write_text(json.dumps(profile), encoding="utf-8")
+    with pytest.raises(ValueError, match="qualified/browser.bin"):
+        runtime.check_browser(home, linux_x86_64=True)

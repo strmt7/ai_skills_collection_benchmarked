@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "c30d77328dfab022987f298f6098ddc685b20610",
+  "scope": "Linux wheel, complete runtime and browser admission with shared dependency pins and native public captures.",
+  "source_sha256": {
+    "tools/prepare_crawl4ai_source.py": "5a2f821b20f1424fa6fb8582bab6791eec1c2d0f4a159d8b9509d800689f5dcd",
+    "tools/verify_crawl4ai_wheel.py": "b7c27c968ce678114a2d65eebebf5bcd9decd9cf107c3574c4e8526050268578",
+    "tools/crawl4ai_runtime.py": "de8aa689a85c536ce4130ad3e9791e3e22efd5732110d6da7caa13cc76a6467d",
+    "tests/test_crawl4ai_source.py": "f38658393eeefd03c8c14717ca5b1b7e0fa92d433e01da2105bfbc3f9eeb8cdd",
+    "tests/test_crawl4ai_runtime.py": "3032da595ec85995b3f749cfc585aa96a906a920735c5de4614ee75ca63503c5",
+    "artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py": "15f24a4a5ec1183e25ec2900ecf4415157f760328ae035102e3d8faf5931e2e1",
+    "docs/agent-tools.md": "273fb6fe18be813c58386657d2172c18ed7a0e2bdd7389a8287f588cbf9eb403",
+    "toolchains/crawl4ai/linux.json": "e42c4a88f5b618021b5d27ed6ed464511fd27c06fb790d7e7af0138b9690a26b"
+  },
+  "artifacts": {
+    "controls.json": "3808c821dea8fe186439bf6ec8aefae02a0ef774680dff321ec19af63b76c412"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/prepare_crawl4ai_source.py",
+      "first_line": 1,
+      "last_line": 233,
+      "sha256": "5a2f821b20f1424fa6fb8582bab6791eec1c2d0f4a159d8b9509d800689f5dcd"
+    },
+    {
+      "path": "tools/verify_crawl4ai_wheel.py",
+      "first_line": 1,
+      "last_line": 175,
+      "sha256": "b7c27c968ce678114a2d65eebebf5bcd9decd9cf107c3574c4e8526050268578"
+    },
+    {
+      "path": "tools/crawl4ai_runtime.py",
+      "first_line": 1,
+      "last_line": 139,
+      "sha256": "de8aa689a85c536ce4130ad3e9791e3e22efd5732110d6da7caa13cc76a6467d"
+    },
+    {
+      "path": "tests/test_crawl4ai_source.py",
+      "first_line": 1,
+      "last_line": 282,
+      "sha256": "f38658393eeefd03c8c14717ca5b1b7e0fa92d433e01da2105bfbc3f9eeb8cdd"
+    },
+    {
+      "path": "tests/test_crawl4ai_runtime.py",
+      "first_line": 1,
+      "last_line": 103,
+      "sha256": "3032da595ec85995b3f749cfc585aa96a906a920735c5de4614ee75ca63503c5"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py",
+      "first_line": 1,
+      "last_line": 54,
+      "sha256": "15f24a4a5ec1183e25ec2900ecf4415157f760328ae035102e3d8faf5931e2e1"
+    }
+  ],
+  "observations": [
+    "The Linux wheel and complete browser payload have independent exact identities while the upstream source and dependency graph are shared.",
+    "The repository verifier admitted 97 installed distributions and 289 browser files and reproduced their checks from a new wheel admission stage.",
+    "A changed Linux lock and a lost executable mode failed their specific admission checks. The default Windows wheel identity remained distinct.",
+    "Streamed hashing reproduced all 293 raw browser digests, including installer markers, while keeping peak Python allocation under 361 KB.",
+    "The browser inventory verifier keeps the existing shared source preparer byte-identical and preserves the admitted CocoIndex setup identity.",
+    "Six scope-reviewed documents used the actual isolated Crawl4AI browser. The shared-lock runtime reproduced the reviewed Python ZIP documentation.",
+    "Managed Linux setup and release qualification are tracked in the work order."
+  ]
+}

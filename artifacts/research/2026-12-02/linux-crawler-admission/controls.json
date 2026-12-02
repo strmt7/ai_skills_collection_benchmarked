@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "baseline_collection": "c30d77328dfab022987f298f6098ddc685b20610",
+  "scope": "Native Linux component verification and public documentation research.",
+  "component_tests_passed": 103,
+  "wheel_admission_and_recheck": {
+    "ok": true,
+    "version": "0.9.6+catalog.portable1",
+    "wheel_sha256": "c50d793384ac5ab2ac8f758e3e4c2b2135dd86adbc515565f149256b1f9c0e2c",
+    "wheel_runtime_files_checked": 87,
+    "installed_source_files_checked": 0,
+    "dependencies_installed_by_this_tool": false,
+    "agent_efficacy_scored": false
+  },
+  "shared_runtime_lock": {
+    "prior_distributions": 96,
+    "shared_lock_distributions": 97,
+    "additional_pins": {
+      "pip": "26.3"
+    },
+    "missing": [],
+    "version_differences": {},
+    "committed_requirement_sha256": "0704c9a8b808dd26e386112ca5abe8912473ef0bbb801bbe48a88653f927a199",
+    "derived_requirement_sha256": "0b627bee1567532121c73dc7fe014c5eb41f0254423af85d2ebf85628ea67881"
+  },
+  "native_admission": {
+    "provider_version": "0.9.6+catalog.portable1",
+    "wheel_sha256": "c50d793384ac5ab2ac8f758e3e4c2b2135dd86adbc515565f149256b1f9c0e2c",
+    "runtime_lock_sha256": "0b627bee1567532121c73dc7fe014c5eb41f0254423af85d2ebf85628ea67881",
+    "runtime": {
+      "source_files_admitted": 87,
+      "runtime_distributions": 97
+    },
+    "browser": {
+      "browser_files_admitted": 289,
+      "browser_version": "159.0.8154.6",
+      "browser_pin_sha256": "e42c4a88f5b618021b5d27ed6ed464511fd27c06fb790d7e7af0138b9690a26b"
+    },
+    "native_result_controls": [
+      "native_failure_json",
+      "cli_style_failure_json",
+      "explicit_fit_html",
+      "assigned_fit_html",
+      "null_field_default",
+      "markdown_and_preprocessed_data"
+    ],
+    "native_result_schema_capability": {
+      "whole_result_json_schema_supported": false,
+      "error_type": "PydanticInvalidForJsonSchema",
+      "error": "Cannot generate a JsonSchema for core_schema.IsInstanceSchema (<class 'crawl4ai.ssl_certificate.SSLCertificate'>)\n\nFor further information visit https://errors.pydantic.dev/2.14/u/invalid-for-json-schema"
+    }
+  },
+  "native_failure_controls": {
+    "browser_executable_mode_rejection": "Installed browser payload differs: ffmpeg-1013/ffmpeg-linux",
+    "runtime_lock_change_rejection": "Linux crawler runtime lock differs from the qualified profile",
+    "windows_default_wheel_rejection": "wheel differs from qualified reproducible build"
+  },
+  "streamed_browser_inventory": {
+    "files_including_markers": 293,
+    "payload_files": 289,
+    "payload_bytes": 299138837,
+    "largest_file_bytes": 216255824,
+    "baseline_peak_python_bytes": 216269582,
+    "streamed_peak_python_bytes": 360223,
+    "same_name_and_digest_inventory": true,
+    "shared_source_preparer_unchanged": true
+  },
+  "cocoindex_setup_inputs_preserved": true,
+  "shared_lock_public_replay": {
+    "url": "https://docs.python.org/3/library/zipfile.html",
+    "status_code": 200,
+    "markdown_characters": 60829,
+    "native_sha256": "36e154e38ea9ef1d02f9b863bc9577da5aba0d2caf31454aa184895a8c77b864",
+    "same_extracted_markdown": true,
+    "strict_policy": {
+      "robots": false,
+      "tls_verification": true,
+      "sandbox": true,
+      "stealth": false,
+      "automation_disclosed": true,
+      "personal_profile": false,
+      "external_llm": false,
+      "max_retries": 0,
+      "fallback": false
+    }
+  },
+  "public_research": {
+    "observed_on": "2026-12-02",
+    "provider_version": "0.9.6+catalog.portable1",
+    "upstream_archive_sha256": "2279e244bb73c2bbdfb2aff8dcfb957a7b2a1910a7fe680ac3df5512b9720a49",
+    "linux_wheel_sha256": "c50d793384ac5ab2ac8f758e3e4c2b2135dd86adbc515565f149256b1f9c0e2c",
+    "browser_version": "159.0.8154.6",
+    "browser_sha256": "24eb0a14de64ab0c9c2e283a5512ca817db64af8fd853cdb4d818f19a8e23b9b",
+    "browser_registry_sha256": "38368519e09a8a988fdfdcc5b352d269bee040d4536c1cbd0ede48ffa8dde4a4",
+    "capture_implementation_sha256": "e86ed1d85d0b6f86eabe9d5b5717875d0bd4869b244eb58581d2437ca9da316d",
+    "captured_sources": [
+      {
+        "scope": "Exclusive creation, archive member identity and streamed reads.",
+        "url": "https://docs.python.org/3/library/zipfile.html",
+        "status": 200,
+        "markdown_characters": 60829,
+        "reviewed_extracted_lines": [
+          [
+            82,
+            91
+          ],
+          [
+            136,
+            146
+          ],
+          [
+            187,
+            200
+          ],
+          [
+            428,
+            438
+          ]
+        ],
+        "native_sha256": "8078451b7ae637bc1b4456e5f5278a0bc017dfbe18a2741ea0b0f85b4581d700",
+        "native_bytes": 500073,
+        "receipt_policy_passed": true
+      },
+      {
+        "scope": "Directory-matching names, bundle-relative routes, and progressive disclosure.",
+        "url": "https://agentskills.io/specification",
+        "status": 200,
+        "markdown_characters": 63639,
+        "reviewed_extracted_lines": [
+          [
+            65,
+            87
+          ],
+          [
+            115,
+            123
+          ],
+          [
+            195,
+            205
+          ],
+          [
+            281,
+            298
+          ]
+        ],
+        "native_sha256": "a0e3d88a622ca640d371e2074ee87ce49adcb22e19094129404c75b7f25f1166",
+        "native_bytes": 584826,
+        "receipt_policy_passed": true
+      },
+      {
+        "scope": "Wheel record verification, licenses and installation scheme for external resources.",
+        "url": "https://packaging.python.org/en/latest/specifications/binary-distribution-format/",
+        "status": 200,
+        "markdown_characters": 32274,
+        "reviewed_extracted_lines": [
+          [
+            166,
+            174
+          ],
+          [
+            197,
+            205
+          ],
+          [
+            214,
+            230
+          ]
+        ],
+        "native_sha256": "1901efc8664e98b5c82777ab09e4ae4fc2c8dda64daca0cbedb57bc3082d4196",
+        "native_bytes": 303483,
+        "receipt_policy_passed": true
+      },
+      {
+        "scope": "Zipapp entrypoints and native extensions that require an extracted filesystem.",
+        "url": "https://docs.python.org/3/library/zipapp.html",
+        "status": 200,
+        "markdown_characters": 22624,
+        "reviewed_extracted_lines": [
+          [
+            181,
+            184
+          ],
+          [
+            196,
+            209
+          ]
+        ],
+        "native_sha256": "4e4e2db214bd8513038d4b883c70149e03bd7ea8b627a95de866957daf6b01ec",
+        "native_bytes": 186431,
+        "receipt_policy_passed": true
+      },
+      {
+        "scope": "NUL-delimited paths, file modes, object IDs and byte lengths for Git snapshots.",
+        "url": "https://git-scm.com/docs/git-ls-tree",
+        "status": 200,
+        "markdown_characters": 19784,
+        "reviewed_extracted_lines": [
+          [
+            241,
+            245
+          ],
+          [
+            275,
+            295
+          ],
+          [
+            302,
+            319
+          ]
+        ],
+        "native_sha256": "b86d91ffe3da0c96ecefb2669963e03620c9ce07707667d138dcc91ec64533d3",
+        "native_bytes": 203786,
+        "receipt_policy_passed": true
+      },
+      {
+        "scope": "Local JSONL initialization and workspace-scoped skill discovery.",
+        "url": "https://learn.chatgpt.com/docs/app-server",
+        "status": 200,
+        "markdown_characters": 189774,
+        "reviewed_extracted_lines": [
+          [
+            1079,
+            1086
+          ],
+          [
+            2616,
+            2622
+          ],
+          [
+            2752,
+            2756
+          ],
+          [
+            4037,
+            4047
+          ]
+        ],
+        "native_sha256": "e162d6060f7121a9d69e11b1fcfc20982550eaf1b5e23a48c7339b4b4b5c7b7a",
+        "native_bytes": 2792487,
+        "receipt_policy_passed": true
+      }
+    ]
+  },
+  "prior_published_review_totals": {
+    "matching_files": 43,
+    "matching_lines": 10779,
+    "fully_reviewed_files": 42
+  }
+}

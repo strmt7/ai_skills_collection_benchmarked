@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "published_archive_revision": "c30d77328dfab022987f298f6098ddc685b20610",
+  "exact_client_release": {
+    "release": "0.173.0",
+    "released_on": "2026-12-02",
+    "source_commit": "fcff6f6317b59220fa4a928b10c8f75cc706960d",
+    "asset_sha256": "9f2e6e3cc1979d74c262aab702db9c1140d3c7480594e7bc02955544ccd24619",
+    "executable_sha256": "fd23df981d9e8453e0ce40dd40017ea0d171bc46d78e47dde3ce793ee31d9d63",
+    "generated_protocol_schema_sha256": {
+      "v1/InitializeParams.json": "c608ff6bdd94e661423dca9b44cd1dcea7eac610f74e1310284c61eab64280bc",
+      "v2/SkillsListParams.json": "1d245374e64c5acc9739dfc68a4fe5114c6c9147af04c480886f1846d2ca6239",
+      "v2/SkillsListResponse.json": "d11084bd4bfa50f747e880ab9a08eb8e8073c67d67c79907f4cff090db7b48f4"
+    }
+  },
+  "published_package_discovery": {
+    "release": "0.173.0",
+    "release_asset_sha256": "9f2e6e3cc1979d74c262aab702db9c1140d3c7480594e7bc02955544ccd24619",
+    "launcher_sha256": "fd23df981d9e8453e0ce40dd40017ea0d171bc46d78e47dde3ce793ee31d9d63",
+    "native_methods": [
+      "initialize",
+      "initialized",
+      "skills/list"
+    ],
+    "network_isolated": true,
+    "native_result_sha256": "62f9d5e001d7a00223ee0b7e552312a67205b953f3d1dcb32527b0ee18ab9ecc",
+    "archives": {
+      "maintained": {
+        "collection_commit": "c30d77328dfab022987f298f6098ddc685b20610",
+        "skills": 3,
+        "files": 93,
+        "sha256": "5395628da761829f09ba4aef8533cb9de566679e516f1c6034948660e5d1349f",
+        "variant": "maintained"
+      },
+      "baseline": {
+        "collection_commit": "c30d77328dfab022987f298f6098ddc685b20610",
+        "skills": 3,
+        "files": 88,
+        "sha256": "8c179a40f98690c0fe2666eec5b422e207b52210f45db80fdb238a66a20bbd02"
+      }
+    },
+    "workspaces": [
+      {
+        "workspace": "Relocated maintained é",
+        "entries": [
+          {
+            "name": "azure-cosmos-container",
+            "path": ".agents/skills/azure-cosmos-container/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "caveman",
+            "path": ".agents/skills/caveman/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "cocoindex-code-search",
+            "path": ".agents/skills/cocoindex-code-search/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "coding-standards-current",
+            "path": ".agents/skills/coding-standards-current/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "crawl4ai-research",
+            "path": ".agents/skills/crawl4ai-research/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "makefile-generator-cpp",
+            "path": ".agents/skills/makefile-generator-cpp/SKILL.md",
+            "enabled": true
+          }
+        ],
+        "workspace_errors": 0,
+        "git_directory_present": false
+      },
+      {
+        "workspace": "Relocated baseline é",
+        "entries": [
+          {
+            "name": "azure-cosmos-py",
+            "path": ".agents/skills/azure-cosmos-py/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "caveman",
+            "path": ".agents/skills/caveman/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "cocoindex-code-search",
+            "path": ".agents/skills/cocoindex-code-search/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "coding-standards",
+            "path": ".agents/skills/coding-standards/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "crawl4ai-research",
+            "path": ".agents/skills/crawl4ai-research/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "makefile-generator",
+            "path": ".agents/skills/makefile-generator/SKILL.md",
+            "enabled": true
+          }
+        ],
+        "workspace_errors": 0,
+        "git_directory_present": false
+      },
+      {
+        "workspace": "Unrelated workspace",
+        "entries": [],
+        "workspace_errors": 0,
+        "git_directory_present": false
+      }
+    ]
+  },
+  "repeat_preserved_archive_reports_and_discovery_entries": true,
+  "discovery_context": {
+    "metric": "Pinned tokenizer file context; no runtime model token accounting",
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "rows": {
+      "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md": {
+        "baseline_entrypoint": {
+          "bytes": 1831,
+          "wordpieces": 500
+        },
+        "maintained_entrypoint": {
+          "bytes": 610,
+          "wordpieces": 156
+        },
+        "maintained_instructions": {
+          "bytes": 3044,
+          "wordpieces": 598
+        }
+      },
+      "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md": {
+        "baseline_entrypoint": {
+          "bytes": 1707,
+          "wordpieces": 499
+        },
+        "maintained_entrypoint": {
+          "bytes": 641,
+          "wordpieces": 186
+        },
+        "maintained_instructions": {
+          "bytes": 4378,
+          "wordpieces": 959
+        }
+      },
+      "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-cosmos-py-skill-md": {
+        "baseline_entrypoint": {
+          "bytes": 1782,
+          "wordpieces": 546
+        },
+        "maintained_entrypoint": {
+          "bytes": 595,
+          "wordpieces": 163
+        },
+        "maintained_instructions": {
+          "bytes": 1857,
+          "wordpieces": 438
+        }
+      }
+    }
+  },
+  "primary_web_documentation": [
+    {
+      "scope": "Directory-matching names, bundle-relative routes, and progressive disclosure.",
+      "url": "https://agentskills.io/specification",
+      "status": 200,
+      "markdown_characters": 63639,
+      "reviewed_extracted_lines": [
+        [
+          65,
+          87
+        ],
+        [
+          115,
+          123
+        ],
+        [
+          195,
+          205
+        ],
+        [
+          281,
+          298
+        ]
+      ],
+      "native_sha256": "a0e3d88a622ca640d371e2074ee87ce49adcb22e19094129404c75b7f25f1166",
+      "native_bytes": 584826,
+      "receipt_policy_passed": true
+    },
+    {
+      "scope": "Local JSONL initialization and workspace-scoped skill discovery.",
+      "url": "https://learn.chatgpt.com/docs/app-server",
+      "status": 200,
+      "markdown_characters": 189774,
+      "reviewed_extracted_lines": [
+        [
+          1079,
+          1086
+        ],
+        [
+          2616,
+          2622
+        ],
+        [
+          2752,
+          2756
+        ],
+        [
+          4037,
+          4047
+        ]
+      ],
+      "native_sha256": "e162d6060f7121a9d69e11b1fcfc20982550eaf1b5e23a48c7339b4b4b5c7b7a",
+      "native_bytes": 2792487,
+      "receipt_policy_passed": true
+    }
+  ]
+}

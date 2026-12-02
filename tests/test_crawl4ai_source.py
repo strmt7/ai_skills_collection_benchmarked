@@ -145,7 +145,8 @@ def test_source_stage_cannot_overlap_repository_inputs(tmp_path, destination):
         source.prepare(tmp_path, Path("unused"), tmp_path / destination)
 
 
-def test_wheel_lock_substitution_retains_every_dependency(tmp_path):
+@pytest.mark.parametrize("linux_x86_64", [False, True])
+def test_wheel_lock_substitution_retains_every_dependency(tmp_path, linux_x86_64):
     import zipfile
 
     directory = tmp_path / source.INPUTS
@@ -160,24 +161,55 @@ def test_wheel_lock_substitution_retains_every_dependency(tmp_path):
         output.writestr("crawl4ai/source.py", b"source")
         output.writestr("fixture.dist-info/licenses/LICENSE", b"full license")
         output.writestr("fixture.dist-info/licenses/CATALOG_BUILD_NOTICE.txt", b"full notice")
+    wheel_sha256 = source.digest(package.read_bytes())
     pin = {
         "version": "0.9.5+catalog.portable3",
         "upstream_version": "0.9.5",
-        "qualified_wheel_sha256": source.digest(package.read_bytes()),
+        "qualified_wheel_sha256": "c" * 64 if linux_x86_64 else wheel_sha256,
         "runtime_files": [{"path": "crawl4ai/source.py", "sha256": source.digest(b"source")}],
     }
-    (directory / "source.json").write_text(json.dumps(pin))
-    _, lock = wheel.verify_wheel(tmp_path, package)
+    source_pin = directory / "source.json"
+    pin_bytes = json.dumps(pin).encode()
+    source_pin.write_bytes(pin_bytes)
+    requirements = directory / "requirements.txt"
+    if linux_x86_64:
+        expected = (
+            requirements.read_bytes().splitlines()[0]
+            + f"\nCrawl4AI=={pin['version']} --hash=sha256:{wheel_sha256}\n".encode()
+        )
+        (directory / "linux.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "platform": "linux-x86_64",
+                    "source_pin_sha256": source.digest(pin_bytes),
+                    "qualified_wheel_sha256": wheel_sha256,
+                    "runtime_lock_sha256": source.digest(expected),
+                }
+            )
+        )
+        with pytest.raises(ValueError, match="qualified reproducible"):
+            wheel.verify_wheel(tmp_path, package)
+        source_pin.write_bytes(pin_bytes + b"\n")
+        with pytest.raises(ValueError, match="qualified source pin"):
+            wheel.verify_wheel(tmp_path, package, linux_x86_64=True)
+        source_pin.write_bytes(pin_bytes)
+        original_lock = requirements.read_bytes()
+        requirements.write_bytes(original_lock.replace(b"other==1.2", b"other==1.3"))
+        with pytest.raises(ValueError, match="qualified runtime lock"):
+            wheel.verify_wheel(tmp_path, package, linux_x86_64=True)
+        requirements.write_bytes(original_lock)
+    _, lock = wheel.verify_wheel(tmp_path, package, linux_x86_64=linux_x86_64)
     assert lock.splitlines()[0] == (directory / "requirements.txt").read_bytes().splitlines()[0]
     assert b"Crawl4AI==0.9.5+catalog.portable3" in lock
     target = tmp_path / ".venv/admission"
-    assert wheel.prepare(tmp_path, package, target)["ok"]
-    assert wheel.prepare(tmp_path, package, target, check=True)["ok"]
+    assert wheel.prepare(tmp_path, package, target, linux_x86_64=linux_x86_64)["ok"]
+    assert wheel.prepare(tmp_path, package, target, check=True, linux_x86_64=linux_x86_64)["ok"]
     with pytest.raises(ValueError, match="already exists"):
-        wheel.prepare(tmp_path, package, target)
+        wheel.prepare(tmp_path, package, target, linux_x86_64=linux_x86_64)
     package.write_bytes(package.read_bytes() + b"alteration")
     with pytest.raises(ValueError, match="qualified reproducible"):
-        wheel.verify_wheel(tmp_path, package)
+        wheel.verify_wheel(tmp_path, package, linux_x86_64=linux_x86_64)
 
 
 def test_cli_errors_are_json_not_false_success(tmp_path, monkeypatch, capsys):

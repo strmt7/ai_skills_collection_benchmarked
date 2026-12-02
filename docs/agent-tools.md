@@ -108,6 +108,13 @@ disabling flags. The unmodified 0.9.6 package hides automation even when its
 stealth boolean is false. Installation and configuration alone do not prove
 policy compliance; keep live qualification and native page captures.
 
+On Linux x86_64, the component checks can verify a prepared Crawl4AI profile
+using CPython 3.13.18, the shared hashed lock, and the pinned headless
+Chromium payload. The Linux native replay verifies the wheel, complete
+installed graph, browser inventory, and result serialization. The runtime
+work order tracks managed setup and fresh-install confirmation.
+[Linux profile](../toolchains/crawl4ai/linux.json) · [Native replay](../artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py) · [Runtime work order](../data/development_plan.json)
+
 If a required provider is unavailable or stale, diagnose and disclose the exact
 limitation, then restore it before dependent work. Do not bypass a mandatory tool.
 Broad navigation must wait for CocoIndex Code; `rg` is not a substitute for its

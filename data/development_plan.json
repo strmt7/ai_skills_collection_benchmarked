@@ -556,6 +556,11 @@
           "path": "artifacts/research/2026-12-02/maintained-package-delivery/review.json",
           "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea",
           "scope": "Three selected maintained skills retain their package files and licenses through a detached export and native relocation controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/stable-client-discovery/review.json",
+          "sha256": "0bca755d1441e05d64b5eb35efc472c8cf55b89e98a0307540166f37e6d49327",
+          "scope": "Offline stable-client discovery for maintained and baseline installed skills, with prospective model evaluation tracked separately."
         }
       ]
     },
@@ -714,7 +719,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use the verified Python-floor report lock and compare its full native and hosted gates. Qualify uv 0.13.12 with the native Windows and CocoIndex profiles before changing the shared pin.",
+      "next_action": "Qualify managed Linux Crawl4AI setup, offline reuse and capture after relocation using the verified shared lock and browser profile. Keep the exact current Windows runtime and complete uv 0.13.12 qualification with the Windows and CocoIndex profiles.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -884,6 +889,11 @@
           "path": "artifacts/research/2026-12-02/portable-report-lock/review.json",
           "sha256": "997dce1d5c1bdcd97bfdd526c694152cbcc03f31bc3029d21dcadf199a8e5a4f",
           "scope": "Report-lock compatibility across Python 3.11 through 3.14, two native Linux report environments, and the Linux uv 0.13.12 graph comparison."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/linux-crawler-admission/review.json",
+          "sha256": "86549e46aeb66da816698432d794a4acfc6d872a63a458c9e9bcc44f43e198fc",
+          "scope": "Linux source and wheel admission, shared lock, 289 exact browser files, and native public-page research."
         }
       ]
     },
@@ -1023,7 +1033,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Retain exact schema 1 and maintained schema 2 archive replay. Verify supported-client activation and Windows relocation, resolve any missing operational routes, and continue the exact line review with source-bound functional controls.",
+      "next_action": "Retain exact archive and stable Linux client replay. Verify Windows client discovery and independent activation, resolve any missing operational routes, and continue the source-bound line and functional review.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1112,6 +1122,11 @@
           "path": "artifacts/research/2026-12-02/maintained-package-delivery/review.json",
           "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea",
           "scope": "Versioned maintained delivery, shared normalized inventory, exact baseline compatibility and native execution after relocation."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/stable-client-discovery/review.json",
+          "sha256": "0bca755d1441e05d64b5eb35efc472c8cf55b89e98a0307540166f37e6d49327",
+          "scope": "Native client discovery, Unicode relocation, original archive compatibility and measured entrypoint context."
         }
       ]
     },
@@ -1180,7 +1195,7 @@
     "Advance a task only from inspected evidence; record the path, source identity, scope and unresolved failures.",
     "Do not create a separate goal, agent, thread, scheduled job or persistent service to execute this plan.",
     "Refresh the plan after material gates; keep dated state snapshots and historical failures immutable.",
-    "Require the selected study\u2019s actual model/harness, execution/collection and native scorer evidence. Freeze candidate and analysis before holdout access.",
+    "Require the selected study’s actual model/harness, execution/collection and native scorer evidence. Freeze candidate and analysis before holdout access.",
     "Use the detailed numbered steps in docs/improvement-plan.md; maintain P0-P11 and R1-R12 rather than creating a competing plan.",
     "Record benchmark task exposure and preserve the original development frame; no solution-derived guidance, hidden exclusions or backdated registration.",
     "Treat Codecov processing, native component controls and static/source checks as distinct from agent effectiveness.",

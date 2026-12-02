@@ -1,12 +1,13 @@
 # Development status and implementation handoff
 
-This handoff uses `b3d3f9d1aed9c2e00d4cfb105442ab0259948eb1` as its published code baseline. The current update qualifies the opt-in maintained ZIP through export, verification, installation, and native execution after relocation. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b3d3f9d1aed9c2e00d4cfb105442ab0259948eb1) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `c30d77328dfab022987f298f6098ddc685b20610` as its published code baseline. The current update qualifies offline skill discovery in the stable Codex client and verifies the Linux Crawl4AI runtime and browser files. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/c30d77328dfab022987f298f6098ddc685b20610) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
 - The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 178 files. The effective ledger records 30 completed, 283 active, and 360 pending research reviews. Revision has 10 completed, 52 active, 604 pending, and seven inapplicable entries. Evaluation has six active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - Baseline and opt-in maintained ZIP export, verification, and relocation paths have native CPU evidence. The 98-file maintained control carried 24 committed package files across three skills. Export shares the committed inventory's normalized digest checks and records raw Git identities and modes. Aggregate distribution licensing and the intended Python distribution contents remain release decisions. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-02/maintained-package-delivery/controls.json)
+- Codex 0.173.0 discovered all six expected entries in each of two relocated installations. The empty control returned zero package entries. The Linux crawler admission verified 97 installed distributions, 87 provider source files, and 289 browser files. Six official public pages have native, scope-reviewed captures. [Offline client controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json) · [Linux crawler controls](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json)
 - The distribution inventory checked 29 of 31 pinned upstream trees. Two requests returned HTTP 404. Both source-lock notices match the original Git blobs and cover 27 catalog entries. Another 32 mirrored skill packages include conventional notice text files. All 30 maintained overlay notices match their recorded normalized digests. Two of those notices have distinct raw Git digests. [Distribution inventory](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json)
 - Release publishing is manually disabled. The owner separately authorizes any release, tag, or reactivation. P8 retains the scanner, alert, and history hold. [Release workflow](../.github/workflows/release.yml) · [Release criteria](improvement-plan.md#p11--exact-revision-readiness-evaluation-without-releasing)
 
@@ -46,12 +47,15 @@ This handoff uses `b3d3f9d1aed9c2e00d4cfb105442ab0259948eb1` as its published co
 | `d33a5488` | Bound detached package Git reads, preserve both installation errors, and repair managed citations. | The full serial suite passed 3,656 tests with 202 skips. Both published-source archives verified the 10 citations and installed after relocation. |
 | `2b2a4a10` | Verify each committed overlay digest and classify the syntax inventory. | The full serial suite passed 3,657 tests with 202 skips. The published inventory reproduced all 30 package reports and 170 file records. |
 | `b3d3f9d1` | Repair the Cosmos container helper and preserve Microsoft's original instructions, helper, and MIT license. | The published helper reproduced eight controls with the released SDK and an in-memory transport. All 31 inventories matched across 178 files. The full serial suite passed 3,662 tests with 202 skips. |
+| `c30d7732` | Export maintained packages with deterministic discovery and provenance. Stabilize the Cosmos mirror's Windows checkout bytes. | The serial suite passed 3,667 tests with 202 skips. Both historical ZIPs reproduced, and the published three-skill archive passed 14 component controls after relocation. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
 
 - The `b3d3f9d1` Windows Offline lane stopped at native source qualification. The Git checkout replay reproduced the hash mismatch by converting 334 lines in the normalized Cosmos mirror to CRLF. A scoped LF attribute preserved the exact existing blob under all three Git line-ending settings in the replay. The Windows hosted lane remains the platform confirmation. [Windows failure](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46898967878/job/143522966708) · [Checkout control](../artifacts/research/2026-12-02/maintained-package-delivery/controls.json)
+
+- All four Linux Offline lanes passed on `b3d3f9d1`. The downloaded coverage shards matched 182 committed Python sources. The aggregator skipped after the Windows qualification failure. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46898967878)
 
 - The `2b2a4a10` push completed 10 workflows and 57 jobs. Seven workflows passed, including all five Offline lanes and the coverage collector. The five downloaded shards matched 182 committed Python sources. The three held gates retained their outcomes. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46894281429) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46894281429/job/143514050223)
 
@@ -333,6 +337,54 @@ and license notice. [Native delivery replay](../artifacts/research/2026-12-02/ma
 1. Reproduce both schema 1 archives and the schema 2 sample at an exact collection commit. Compare each archive digest, original source, notice, and raw file inventory. Run the extracted Makefile and Cosmos controls with the recorded tool versions and wheels. [Native delivery replay](../artifacts/research/2026-12-02/maintained-package-delivery/reproduce.py)
 2. Verify that a supported client's discovery lists each intended maintained skill once and opens the declared entrypoint. Confirm that package-relative resources and the mandatory agent policy open from a fresh installation. Save the client version, archive digest, selected IDs, and activation result. Checkout research citations use the collection commit recorded in the manifest. [Installation](installation.md)
 3. Exercise the same source and license binding on Windows and fresh Linux installations. Record package contract failures per skill and rerun the serial repository checks after repairs. Keep broader license decisions and model comparisons in their respective work orders. [Development plan](../data/development_plan.json) · [Qualification index](../data/native_qualification_index.json)
+
+The published schema 1 and schema 2 archives each exposed three selected skills
+and three required tools to Codex 0.173.0. The stable binary ran with a private
+profile and disabled network access. The three baseline discovery files
+measured 1,545 WordPieces. The maintained discovery files measured 505 with
+the same pinned tokenizer, and link to 1,995 WordPieces of maintained
+instructions for use on demand. These counts describe the files delivered
+to the client. [Native discovery and context evidence](../artifacts/research/2026-12-02/stable-client-discovery/controls.json)
+
+To replay discovery on Linux x86_64, supply the recorded official release
+archive to the reproduction command. Bubblewrap provides the private,
+network-disabled client. Compare the selected entries, paths, and archive
+digests with the evidence for the collection commit being tested. The
+supported-client inventory and subsequent model comparisons use separate
+receipts. [Reproduction command](../artifacts/research/2026-12-02/stable-client-discovery/reproduce.py) · [Codex app-server protocol](https://learn.chatgpt.com/docs/app-server)
+
+### Linux Crawl4AI component qualification
+
+The shared lock installed the same 96 runtime packages on Linux and added
+its existing pip pin. The Linux admission binds the prepared wheel, the
+derived lock, the Playwright registry, and all 289 headless Chromium and
+FFmpeg files. Streamed verification reproduced every file digest and reduced
+peak Python allocation in the inventory from 216,269,582 bytes to 360,223.
+The verifier keeps browser inventory separate from the shared source preparer
+and reuses the already qualified CocoIndex setup identity.
+The installed profile passed six native result serialization controls and a
+public documentation replay. [Component results](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json) · [Linux profile](../toolchains/crawl4ai/linux.json)
+
+The public sources cover Agent Skills discovery and progressive disclosure,
+Git snapshot records, Python archive semantics, wheel installation, and the
+local Codex protocol. The offline client exercised the release's generated
+schema with its actual local server. The wheel format and Python zipapp have
+separate installation and execution contracts from the skill archives.
+[Research receipts](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json) · [Agent Skills specification](https://agentskills.io/specification) · [Wheel format](https://packaging.python.org/en/latest/specifications/binary-distribution-format/) · [Python zipapp](https://docs.python.org/3/library/zipapp.html)
+
+1. Use the same hash-pinned upstream source, build dependencies, and
+   public runtime lock for the Linux installer. Admit the Linux wheel with the
+   platform pin and verify the assembled interpreter in isolated mode.
+   [Wheel admission](../tools/verify_crawl4ai_wheel.py) · [Linux verification replay](../artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py)
+2. Verify each installed browser file, driver registry, and executable mode.
+   Use a new private profile for public capture and preserve the failed and
+   successful receipts. Review the returned document and its native result
+   before adding the capture to release evidence. [Profile verifier](../tools/crawl4ai_runtime.py) · [Capture command](../tools/crawl4ai_capture.py)
+3. Qualify managed setup from a fresh Linux x86_64 checkout, then verify
+   offline reuse and a completed capture after relocation. Keep the existing
+   Windows download controls in their platform lane and qualify Linux
+   packaging before offering an automatic installation entrypoint.
+   [Runtime work order](../data/development_plan.json)
 
 ### Native attempt evidence and cleanup
 
