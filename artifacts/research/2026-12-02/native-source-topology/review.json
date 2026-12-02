@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "92bd411f1787b304c43886c35b4a817f70ca69e3",
+  "scope": "Versioned POSIX topology sidecar transferred with a v1 byte capture and checked against the exact upstream Bats Git tree.",
+  "source_sha256": {
+    "artifacts/research/2026-12-01/publisher-aggregate/bats-source-restoration.json": "80fd943b8f77fd6eda11936c016013db0628c48379ae40ba154f71fdf2391dfc",
+    "docs/development-status.md": "e7371fc397f5de1a15851768b8842d14eb305b7413585737c172a9fbd100d532",
+    "docs/native-source-topology.md": "3f5aca5406ca668162b3d38dfe2e376f3de164734fcdcf48524592a2e91e17b8",
+    "tests/test_transfer_benchmark_topology.py": "b9a5370f1b3aad548eab05718be63ad24fb54fa36c2483c1d3486a6e6deb35cc",
+    "tools/_trial_collection_manifest.py": "92766b10b195a87884022c1cdb2b4d292e4464d31334abe8a4b969f3293f626b",
+    "tools/_trial_collection_policy.py": "ff2b6163130348c7f5c6a1315c3b93e94abd1e93e607d6759e73ab1df88ee2c8",
+    "tools/_trial_protocol.py": "086fa266058574b09c0ca72f970f9c64341a5e697f737cdd0955fb9883b351de",
+    "tools/_trial_transcript.py": "5d27850c37e4bcc99c5d1bbc7d47cb81ac74b7dd94dd2af17dffc36f953d38ec",
+    "tools/transfer_benchmark_submission.py": "aa8abf2156e2274200360465dc8bf7b36e7218f7843c2682fe0d6d34414c6faa",
+    "tools/transfer_benchmark_topology.py": "d0cffe9cb5cc1c44e175c346b01510ea2a851fdff79e1a04561df370bccedb76"
+  },
+  "artifacts": {
+    "native-bats-topology.json": "aa0649c6a0fc58eb073165fd0e97358c6ab40a19815732cf9e6172df0aa7b045"
+  },
+  "limitations": [
+    "The control used a closed Linux tree. It qualifies exact Git blobs, executable status and in-tree file and directory links.",
+    "Native benchmark controllers and Windows subject capture require separate integration and qualification.",
+    "The original publisher verifier remains separately blocked and zero attempts were counted."
+  ]
+}

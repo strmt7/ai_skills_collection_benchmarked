@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `fdc191a9377da6f8fbc7706105ef375dd25f8491` as its published code baseline. The current update records source notice coverage and aligns local verification with one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/fdc191a9377da6f8fbc7706105ef375dd25f8491) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `92bd411f1787b304c43886c35b4a817f70ca69e3` as its published code baseline. The current update adds a POSIX projection for native source topology. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/92bd411f1787b304c43886c35b4a817f70ca69e3) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -28,6 +28,7 @@ This handoff uses `fdc191a9377da6f8fbc7706105ef375dd25f8491` as its published co
 | `cadedb7f` | Shorten all 673 generated agent-ready entrypoints. | The full local suite passed with 3,577 tests and 202 skips. Real package export and extraction used the exact commit. |
 | `c32d459b` | Bind 12 source trees and 36 frozen slots to the recorded preflight and publish the implementation handoff. | The full serial suite passed with 3,585 tests and 202 skips. Metabase and GitLab exceeded the raw tracked-file ceiling comparison. |
 | `fdc191a9` | Verify ordered publisher aggregates and restore the exact pinned Bats source on Linux. | Four native scoring controls matched the original aggregate. The full serial suite passed with 3,597 tests and 202 skips. |
+| `92bd411f` | Audit source notice coverage and standardize serial development. | A relocated three-skill ZIP preserved all three selected notice files. All five hosted validation lanes and coverage passed. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -70,8 +71,8 @@ python tools/report_publisher_cohort.py --json > .venv/publisher-cohort.json
 ### Restore the original filesystem contract
 
 1. Bind each admitted source snapshot to the original repository, commit, tree, paths, and mode inventory. The full pinned trees contain executables in 11 projects and symlinks in five, with zero Git submodule entries. Metabase has 17,897 tracked leaves and GitLab has 65,786. Both exceed the current 16,384-file capture ceiling before declared exclusions. Check the complete effective capture and qualify a revised bounded contract where a required source scope exceeds it.
-2. Keep the existing v1 byte-inventory evidence readable. Add a versioned native projection that can represent tracked executable modes and validated links separately from the submitted mutable file bytes. Make source-tree mode and link identity part of the restored receipt when a task requires them.
-3. Confirm actual restoration with an ordinary executable and an in-tree link on both relevant sides of the boundary. Check the final tree identity and the task's normal invocation. Preserve clear errors for a scope that the selected runtime cannot reproduce.
+2. The POSIX projection now binds Git executable bits and verbatim link targets to the existing v1 byte capture. The pinned Bats tree passed the entire local projection, byte handoff, and native materialization path. Verify the topology receipt in a native controller before invoking the task. [Transfer guide](native-source-topology.md)
+3. Qualify Windows capture and handoff separately. Check metadata for ordinary executables and in-tree links on both sides, verify the final tree identity, and run the task's normal invocation. Retain the exact outcome when a source requires a link topology or filesystem behavior outside the supported scope.
 4. Use only the selected source scope and original dependency graph. Treat full-source path handling, managed runtime ownership, and original evaluator behavior as independent controls. [Transfer implementation](../tools/transfer_benchmark_submission.py) · [Native trial planning](../tools/_native_trial_plan.py) · [Filesystem controls](../artifacts/research/2026-12-01/repository-architecture-review/benchmark-controls.json)
 
 ### Complete the runtime and evaluator evidence

@@ -211,7 +211,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Qualify one full original two-stage task in the native controller and seal its ordered aggregate for the same submission. Carry the verified source modes and links through a versioned handoff, retaining frozen source scopes and capture limits. Use the verified Python image and preserved Go archive, resolve the two original Node images, and complete runtime, hardware and scorer evidence.",
+      "next_action": "Integrate the verified POSIX source projection into a native controller and qualify Windows subject topology capture separately. Qualify one full original two-stage task and seal its ordered aggregate for the same submission. Preserve frozen scopes and limits. Use the verified Python image and preserved Go archive, resolve both original Node images, and complete runtime, hardware and scorer evidence.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -366,6 +366,11 @@
           "path": "artifacts/research/2026-12-01/publisher-aggregate/review.json",
           "sha256": "c5ad7981bb03138c048611606fa6c98d47209b114021a9ed8d35ab0844f34d82",
           "scope": "Original publisher modular aggregation matched four CPU controls. Pinned Bats source restoration passed with exact tracked modes and bytes."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/native-source-topology/review.json",
+          "sha256": "0bf69937f85c2f2b3b242aa6275b4ea417864838f8d5d7cebecfa3528798df03",
+          "scope": "Pinned Bats source modes and exact links survived the v1 byte transfer and native POSIX replay."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."

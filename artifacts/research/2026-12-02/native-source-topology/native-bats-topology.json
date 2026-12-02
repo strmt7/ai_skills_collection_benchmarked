@@ -1,0 +1,42 @@
+{
+  "all_git_blob_identities_verified": true,
+  "byte_handoff": {
+    "archive_sha256": "d9166fefb15e00670676e959999a9f3400524c951076f5d44635321e839b9b12",
+    "baseline_manifest_sha256": "609726b1ba3947a14ff0bd096fd40d0c5461e63f692eeba7d4cd3cfbea90244f",
+    "deletes": [],
+    "directory_count": 83,
+    "file_count": 376,
+    "handoff_version": 1,
+    "status": "grader_tree_rebuilt",
+    "submission_manifest_sha256": "609726b1ba3947a14ff0bd096fd40d0c5461e63f692eeba7d4cd3cfbea90244f",
+    "total_bytes": 674119,
+    "writes": {}
+  },
+  "counted_attempts": 0,
+  "native_bats": "Bats 1.13.0",
+  "projection": {
+    "capture_sha256": "609726b1ba3947a14ff0bd096fd40d0c5461e63f692eeba7d4cd3cfbea90244f",
+    "status": "topology_projected",
+    "topology_sha256": "ad48a3912c61f63c66108b1867b92796415a8667753886c8ef95dad35085beca"
+  },
+  "restore": {
+    "capture_sha256": "609726b1ba3947a14ff0bd096fd40d0c5461e63f692eeba7d4cd3cfbea90244f",
+    "executables": 32,
+    "files": 366,
+    "status": "topology_materialized",
+    "symlinks": 10,
+    "topology_sha256": "ad48a3912c61f63c66108b1867b92796415a8667753886c8ef95dad35085beca"
+  },
+  "restored_modes": {
+    "040000": 83,
+    "100644": 334,
+    "100755": 32,
+    "120000": 10
+  },
+  "source_commit": "d9faff0d7bc32e7adebc6552446f978118d3ab3b",
+  "source_inventory_sha256": "d4a4fc6548cb31e3a0139f560efdc5e9cdcff4d130fcbc37143a8bde99809d3b",
+  "source_repository": "bats-core/bats-core",
+  "source_tree": "6a36de030cfb0accc8da2045063222fb4af54603",
+  "native_test_tap": "1..1\nok 1 restored directory and file links resolve inside the native tree\n",
+  "component_scope": "POSIX source projection, v1 byte handoff, and native materialization"
+}
