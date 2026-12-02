@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "16015bc6858ff2278268c703a6af62f738c83ead",
+  "scope": "Portable reporting dependency resolution and interpreter-specific seeded verification. Native Linux graph comparison for the current uv release candidate.",
+  "source_sha256": {
+    "requirements-reports-lock.txt": "ade6ccc33e03a303812758f579695670b3d02ca6b404711bda4d58f13c5adedb",
+    "tools/verify_dependency_lock.py": "aaf0f3b36aad1ed3f5291e19b5134cbe9beb51cabe09e04b9e7310a31e83c470",
+    "tests/test_dependency_lock.py": "ecab619c28c660d6ac43210d829fc0c898dbc3ad5737eb1eebbf3211785846d6",
+    "docs/development.md": "7c5e147b75583d6e562ac7ac221d4962308b0b880d1821a38dc2fb3a03b36fa7",
+    "docs/development-status.md": "f16411a9072735c2cd7ff2ad1dab7d1feac631f0111cf35bdac2d39ca16b3186"
+  },
+  "artifacts": {
+    "report-controls.json": "ef43e6dbfff39e1b4602aa5ee69e8c2237ee2de66e525798ca1bb391f9dec4ee",
+    "report-smoke.py.txt": "02a2861c4acae75ea270df87040b1c178c5982de72c766bd452cba19a0582de1"
+  },
+  "current_primary_source": {
+    "repository": "astral-sh/uv",
+    "path": "docs/concepts/resolution.md",
+    "production_commit": "6b2d39dcc390293d51c9c0d2bbcd650f4bcbfdce",
+    "production_git_blob": "40ed79502407e3e919b253d6bcfaf56f708873d2",
+    "candidate_commit": "093e301bd35d6fa65f4d3498389c8b13478cdd72",
+    "candidate_git_blob": "3475f077d7e990a21e5d0c01ee310a90115a8b18",
+    "observed_contract": "Universal compilation supports multiple marker-scoped versions when a single dependency version cannot cover the full requires-python range."
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/verify_dependency_lock.py",
+      "first_line": 1,
+      "last_line": 111,
+      "sha256": "aaf0f3b36aad1ed3f5291e19b5134cbe9beb51cabe09e04b9e7310a31e83c470"
+    },
+    {
+      "path": "tests/test_dependency_lock.py",
+      "first_line": 1,
+      "last_line": 149,
+      "sha256": "ecab619c28c660d6ac43210d829fc0c898dbc3ad5737eb1eebbf3211785846d6"
+    }
+  ],
+  "observations": [
+    "A reporting lock compiled from Python 3.14 omitted the dependency branch used by referencing on Python 3.11 and 3.12, and selected NumPy and contourpy versions with a Python 3.12 floor.",
+    "The regenerated lock preserves every modern pin and adds version branches for the older supported interpreter. Seeded compilation reproduced the normalized bytes and the committed file retains CRLF.",
+    "Report-only installs passed dependency closure, schema validation and raster output on both native Linux interpreters. Platform-specific pip-tools verification passed using the active projection of the universal lock.",
+    "A Windows 3.14 cross-target resolution preserved all 67 combined packages. Native Windows and CocoIndex qualification are the remaining controls for adopting the uv candidate."
+  ]
+}

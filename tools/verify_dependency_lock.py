@@ -5,11 +5,14 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Mapping
 from pathlib import Path
+
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,12 +22,42 @@ def requirement_lines(text: str) -> list[str]:
     return [line.strip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
 
 
+def active_report_lines(text: str, environment: Mapping[str, str] | None = None) -> list[str]:
+    """Project a universal report lock onto the interpreter used by pip-tools."""
+    result = []
+    active = True
+    for line in requirement_lines(text):
+        if line.startswith("--"):
+            if active or not line.startswith("--hash="):
+                result.append(line)
+            continue
+        requirement = Requirement(line.removesuffix("\\").rstrip())
+        active = requirement.marker is None or requirement.marker.evaluate(environment)
+        if active:
+            requirement.name = canonicalize_name(requirement.name)
+            requirement.marker = None
+            continuation = " \\" if line.endswith("\\") else ""
+            result.append(f"{requirement}{continuation}")
+    return result
+
+
 def verify(project: Path, lock: Path, extras: tuple[str, ...] = ("test", "lint", "security")) -> dict:
     # Seed the resolver with the actual lock. Resolving an empty output instead
     # silently upgrades dependencies and confuses new releases with stale inputs.
+    original = lock.read_bytes()
+    reports = extras == ("reports",)
+    read_lines = active_report_lines if reports else requirement_lines
+    expected = read_lines(original.decode("utf-8"))
     with tempfile.TemporaryDirectory(prefix="skills-lock-check-") as directory:
         candidate = Path(directory) / lock.name
-        shutil.copyfile(lock, candidate)
+        if reports:
+            candidate.write_text(
+                "\n".join("    " + line if line.startswith("--hash=") else line for line in expected) + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+        else:
+            candidate.write_bytes(original)
         result = subprocess.run(
             [
                 sys.executable,
@@ -47,9 +80,9 @@ def verify(project: Path, lock: Path, extras: tuple[str, ...] = ("test", "lint",
         )
         if result.returncode:
             return {"valid": False, "errors": ["dependency resolver failed"], "diagnostic": result.stderr[-4000:]}
-        same = requirement_lines(lock.read_text(encoding="utf-8")) == requirement_lines(
-            candidate.read_text(encoding="utf-8")
-        )
+        if lock.read_bytes() != original:
+            return {"valid": False, "errors": ["lock changed during verification"]}
+        same = expected == read_lines(candidate.read_text(encoding="utf-8"))
         return {"valid": same, "errors": [] if same else ["lock differs from seeded project resolution"]}
 
 
@@ -68,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         result = verify(args.project, args.lock, tuple(args.extra) if args.extra else ("test", "lint", "security"))
-    except (OSError, subprocess.TimeoutExpired) as exc:
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         result = {"valid": False, "errors": [str(exc)]}
     print(json.dumps(result, sort_keys=True) if args.json else result)
     return 0 if result["valid"] else 1

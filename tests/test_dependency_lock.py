@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import subprocess
+from importlib.metadata import requires
 from pathlib import Path
 
 import pytest
@@ -74,6 +75,38 @@ def test_report_extra_cli_reaches_seeded_verifier(tmp_path, monkeypatch, capsys)
     monkeypatch.setattr(lockcheck, "verify", verify)
     assert lockcheck.main(["--project", str(project), "--lock", str(lock), "--extra", "reports", "--json"]) == 0
     assert '"valid": true' in capsys.readouterr().out
+
+
+def test_report_projection_preserves_active_pins_and_their_hashes():
+    source = (
+        "sample==1 ; python_version < '3.12' \\\n    --hash=sha256:abc\n"
+        "sample==2 ; python_version >= '3.12' \\\n    --hash=sha256:def\n"
+        "typing-extensions==4.16.0 ; python_version < '3.13'\n"
+    )
+    assert lockcheck.active_report_lines(source, {"python_version": "3.11"}) == [
+        "sample==1 \\",
+        "--hash=sha256:abc",
+        "typing-extensions==4.16.0",
+    ]
+    assert lockcheck.active_report_lines(source, {"python_version": "3.14"}) == [
+        "sample==2 \\",
+        "--hash=sha256:def",
+    ]
+
+
+@pytest.mark.parametrize("python_version", ["3.11.18", "3.12.14", "3.13.18", "3.14.10"])
+def test_report_lock_includes_active_referencing_dependencies(python_version):
+    env = {"python_version": python_version.rsplit(".", 1)[0], "python_full_version": python_version}
+    text = (lockcheck.ROOT / "requirements-reports-lock.txt").read_text(encoding="utf-8")
+    active = {
+        canonicalize_name(Requirement(line.removesuffix("\\").rstrip()).name)
+        for line in lockcheck.active_report_lines(text, env)
+        if not line.startswith("--")
+    }
+    for dependency in requires("referencing") or []:
+        requirement = Requirement(dependency)
+        if requirement.marker is None or requirement.marker.evaluate(env):
+            assert canonicalize_name(requirement.name) in active
 
 
 def test_audit_lock_has_stable_checkout_bytes() -> None:

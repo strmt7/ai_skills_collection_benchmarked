@@ -24,16 +24,6 @@
       ]
     },
     {
-      "id": "publication-byte-retention",
-      "review": {
-        "path": "artifacts/research/2026-11-24/development-qualification/review.json",
-        "sha256": "388df47f34c894db266a144440d1ff24c786f4be0af6acdeb137e31f7d798182"
-      },
-      "sources": [
-        "requirements-reports-lock.txt"
-      ]
-    },
-    {
       "id": "cocoindex-project-roots",
       "review": {
         "path": "artifacts/research/2026-11-14/cocoindex-project-roots/review.json",
@@ -844,7 +834,6 @@
         "docs/skill-limitations.md",
         "tests/test_improved_skills.py",
         "tests/test_package_skills.py",
-        "tests/test_dependency_lock.py",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
         "tools/cocoindex_linux_search.py",
@@ -894,8 +883,7 @@
       "sources": [
         "AGENTS.md",
         "CONTRIBUTING.md",
-        "docs/coverage.md",
-        "docs/development.md"
+        "docs/coverage.md"
       ]
     },
     {
@@ -951,7 +939,20 @@
       "sources": [
         "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/reproduce.py",
         "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/pydicom-smoke.py",
-        "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/pydicom-build-lock.txt",
+        "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/pydicom-build-lock.txt"
+      ]
+    },
+    {
+      "id": "portable-report-lock",
+      "review": {
+        "path": "artifacts/research/2026-12-02/portable-report-lock/review.json",
+        "sha256": "997dce1d5c1bdcd97bfdd526c694152cbcc03f31bc3029d21dcadf199a8e5a4f"
+      },
+      "sources": [
+        "requirements-reports-lock.txt",
+        "tools/verify_dependency_lock.py",
+        "tests/test_dependency_lock.py",
+        "docs/development.md",
         "docs/development-status.md"
       ]
     }
@@ -1317,6 +1318,7 @@
         ".gitattributes",
         "docs/native-benchmark-controller.md",
         "requirements-dev-lock.txt",
+        "requirements-reports-lock.txt",
         "tests/test_grade_swe_skills_submission.py",
         "tests/test_native_benchmark_runtime.py",
         "tests/test_native_qualification_index.py",
@@ -1948,7 +1950,8 @@
         "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126"
       },
       "superseded_sources": [
-        "AGENTS.md"
+        "AGENTS.md",
+        "tests/test_dependency_lock.py"
       ]
     },
     {
@@ -1966,7 +1969,8 @@
         "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/development.md"
       ]
     },
     {
@@ -2004,6 +2008,15 @@
       "review": {
         "path": "artifacts/research/2026-12-02/azure-eventhubs-references/review.json",
         "sha256": "cbf0078b6c3850befad3a799c18c6447fde89dabbf7378cd6f983db31ebe7522"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/review.json",
+        "sha256": "55b89e16c5e82082066f4fda28ad73edca051b924bc5d752fa0dd99a642bf25c"
       },
       "superseded_sources": [
         "docs/development-status.md"

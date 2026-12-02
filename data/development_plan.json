@@ -689,7 +689,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Verify the aligned coverage and Hypothesis pins in the hosted test and audit graphs. Preserve exact canary outcomes by installed version, and continue publisher replays and portable provider qualification.",
+      "next_action": "Use the verified Python-floor report lock and compare its full native and hosted gates. Qualify uv 0.13.12 with the native Windows and CocoIndex profiles before changing the shared pin.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -854,6 +854,11 @@
           "path": "artifacts/research/2026-12-02/setup-node-action/review.json",
           "sha256": "08b2b2ab6be36b529825e04b79d667ab54e9d4a7f056934c697ca89a4603f562",
           "scope": "Thirteen exact setup-node action pins in nine workflows, released Node 24 bundle, and configured Node 26 cache hit."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/portable-report-lock/review.json",
+          "sha256": "997dce1d5c1bdcd97bfdd526c694152cbcc03f31bc3029d21dcadf199a8e5a4f",
+          "scope": "Report-lock compatibility across Python 3.11 through 3.14, two native Linux report environments, and the Linux uv 0.13.12 graph comparison."
         }
       ]
     },
@@ -993,7 +998,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "After substantive P3/P5/P6/P7/P8 closure, map actual consumers and perform the final complete architecture/folder/workflow/report refactor. Preserve migrations and historical evidence, then rewrite README as a short tested end-user path with generated badges and linked developer documentation.",
+      "next_action": "Continue the file-by-file code and architecture review against exact source revisions. Use recent primary references, verify normal entry points and failures, and retain measurements for changes that affect context, runtime, or artifact size.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",

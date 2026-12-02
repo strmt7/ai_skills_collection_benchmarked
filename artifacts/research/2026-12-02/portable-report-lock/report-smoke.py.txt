@@ -1,0 +1,22 @@
+import hashlib
+import json
+from io import BytesIO
+from importlib.metadata import distributions
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import numpy as np
+from jsonschema import Draft202012Validator
+from PIL import Image
+Draft202012Validator({'type': 'integer'}).validate(42)
+fig, axis = plt.subplots(figsize=(3, 2), dpi=80)
+points = np.arange(4)
+axis.plot(points, points**2)
+output = BytesIO()
+fig.savefig(output, format='png')
+image = Image.open(output)
+image.load()
+assert image.size == (240, 160)
+print(json.dumps({'png_sha256': hashlib.sha256(output.getvalue()).hexdigest(), 'pixels': image.size,
+                  'packages': sorted((row.metadata['Name'], row.version) for row in distributions()),
+                  'jsonschema_validated': True}, sort_keys=True))

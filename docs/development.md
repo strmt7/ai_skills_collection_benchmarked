@@ -123,17 +123,21 @@ Review dependency changes and run the affected checks before committing. Add
 `--upgrade` when intentionally updating the resolved versions. The test and
 lint lock does not replace the separate audit and report dependency locks.
 
-Resolve the report lock with the same pinned uv and the development lock as
-constraints. The reporting workflows use Python 3.14.10.
+Resolve the report lock with the same pinned uv, the development lock as
+constraints, and the project's oldest tested Python. Preserve the environment
+markers for newer interpreters. The hosted report checks use Python 3.14.10
+and verify the active packages and hashes for that environment.
 
 ```bash
-uv pip compile pyproject.toml --extra reports --universal --python-version 3.14.10 --generate-hashes --no-strip-markers --only-binary=:all: --no-annotate --no-header --no-config --default-index https://pypi.org/simple --constraint requirements-dev-lock.txt --output-file .venv/requirements-reports-lock.generated.txt
+cp requirements-reports-lock.txt .venv/requirements-reports-lock.generated.txt
+uv pip compile pyproject.toml --extra reports --universal --python-version 3.11.18 --generate-hashes --no-strip-markers --only-binary=:all: --no-annotate --no-header --no-config --default-index https://pypi.org/simple --constraint requirements-dev-lock.txt --output-file .venv/requirements-reports-lock.generated.txt
 ```
 
 Keep shared pins aligned in the development, reporting and bootstrap locks.
-Verify the combined installation through `./dev.ps1` and run the report tests
-before updating the evidence index. Preserve the report lock's recorded line
-endings when replacing the generated dependencies.
+Verify the reporting layer in isolated supported environments. Run
+`uv pip check` and exercise a schema validation and a rendered report. Verify
+the combined installation through `./dev.ps1`. Preserve the report lock's
+recorded line endings when replacing the generated dependencies.
 
 The lock tests compare active shared versions by canonical package name,
 including extras such as `coverage[toml]`. The tests cover the development and
