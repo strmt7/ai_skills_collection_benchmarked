@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "baseline_revision": "e4244c704a1a7869b90b62bbc78bd9d32dbf4fff",
+  "native_memory_reproduction": {
+    "baseline": "e4244c704a1a7869b90b62bbc78bd9d32dbf4fff",
+    "git_tree": "03ed7e7ff63d74da884909331f9f6b08aec37a7a",
+    "git_blob": "a1eb2a7baf24f61e626a448ebf0bb0566a24c0f1",
+    "before": {
+      "resources": 64,
+      "payload_bytes": 67108864,
+      "stream_sha256": "35b727c4a4fb84dcd4a334df5ee0ddb5fa9903c142d99c113e538046feb117bf",
+      "peak_allocated_bytes": 134709195
+    },
+    "after": {
+      "resources": 64,
+      "payload_bytes": 67108864,
+      "stream_sha256": "35b727c4a4fb84dcd4a334df5ee0ddb5fa9903c142d99c113e538046feb117bf",
+      "peak_allocated_bytes": 17905012
+    }
+  },
+  "git_batch_observation": {
+    "git_tree": "03ed7e7ff63d74da884909331f9f6b08aec37a7a",
+    "git_blob": "a1eb2a7baf24f61e626a448ebf0bb0566a24c0f1",
+    "before": {
+      "resources": 64,
+      "payload_bytes": 67108864,
+      "stream_sha256": "35b727c4a4fb84dcd4a334df5ee0ddb5fa9903c142d99c113e538046feb117bf",
+      "peak_allocated_bytes": 134715971,
+      "elapsed_seconds": 0.561,
+      "git_calls": [
+        {
+          "blobs": 64,
+          "timeout": 60
+        }
+      ]
+    },
+    "after": {
+      "resources": 64,
+      "payload_bytes": 67108864,
+      "stream_sha256": "35b727c4a4fb84dcd4a334df5ee0ddb5fa9903c142d99c113e538046feb117bf",
+      "peak_allocated_bytes": 17895222,
+      "elapsed_seconds": 0.252,
+      "git_calls": [
+        {
+          "blobs": 8,
+          "timeout": 60.0
+        },
+        {
+          "blobs": 8,
+          "timeout": 59.97302335600034
+        },
+        {
+          "blobs": 8,
+          "timeout": 59.94934923500114
+        },
+        {
+          "blobs": 8,
+          "timeout": 59.92666924099831
+        },
+        {
+          "blobs": 8,
+          "timeout": 59.90084719099832
+        },
+        {
+          "blobs": 8,
+          "timeout": 59.873518561998935
+        },
+        {
+          "blobs": 8,
+          "timeout": 59.86286083599771
+        },
+        {
+          "blobs": 8,
+          "timeout": 59.84482439099884
+        }
+      ]
+    }
+  },
+  "relocated_historic_zip_replay": [
+    {
+      "locked_skill": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",
+      "linux_cpuprovider": false,
+      "report": {
+        "collection_commit": "2c26cc06d25f638c4c5998579eddf7707c04b548",
+        "skills": 1,
+        "files": 68,
+        "sha256": "a4f860f5dc38f3ab0eb86c5536cf3d8950bbbcdf487633eb4769c4ebfb7c2d41"
+      },
+      "archive_bytes": 963851,
+      "restricted_batch_bytes": 131072,
+      "all_archive_bytes_match": true
+    },
+    {
+      "locked_skill": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",
+      "linux_cpuprovider": true,
+      "report": {
+        "collection_commit": "2c26cc06d25f638c4c5998579eddf7707c04b548",
+        "skills": 1,
+        "files": 73,
+        "sha256": "2df44e2e2340f7439be7e73f47fc58b77e518bd54062bcfd3b9dfa47f75c8854",
+        "linux_cocoindex": true
+      },
+      "archive_bytes": 980265,
+      "restricted_batch_bytes": 131072,
+      "all_archive_bytes_match": true
+    }
+  ],
+  "posix_installation_diagnostic": {
+    "before": {
+      "exit_code": 1,
+      "retained_user_file": true,
+      "owned_stage_removed": true,
+      "stderr": "Package error: [Errno 39] Directory not empty: '<fixture>/output'\n"
+    },
+    "after": {
+      "exit_code": 1,
+      "retained_user_file": true,
+      "owned_stage_removed": true,
+      "stderr": "Package error: synthetic installation rename failure\nCleanup of the installation reservation at <fixture>/output failed ([Errno 39] Directory not empty: '<fixture>/output')\n"
+    }
+  },
+  "managed_markdown_routes": {
+    "parser": "pandoc 3.1.11.1 commonmark",
+    "prior_published_archives": [
+      {
+        "linux_cocoindex": false,
+        "archive_sha256": "5715446c1de7c4dcd497602fed4218d15f9994d3ca72aa255b147248335688d1",
+        "managed_markdown_files": 11,
+        "local_links": 31,
+        "unresolved_links": [
+          {
+            "file": "toolchains/bootstrap/README.md",
+            "link": "../../artifacts/research/2026-11-25/codex-0172-runtime/review.json",
+            "resolved": "artifacts/research/2026-11-25/codex-0172-runtime/review.json"
+          },
+          {
+            "file": "toolchains/bootstrap/README.md",
+            "link": "../../artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json",
+            "resolved": "artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json"
+          },
+          {
+            "file": "toolchains/bootstrap/README.md",
+            "link": "../../artifacts/research/2026-11-13/native-vendor-catalog/review.json",
+            "resolved": "artifacts/research/2026-11-13/native-vendor-catalog/review.json"
+          },
+          {
+            "file": "toolchains/bootstrap/README.md",
+            "link": "../../.github/workflows/bootstrap.yml",
+            "resolved": ".github/workflows/bootstrap.yml"
+          },
+          {
+            "file": "toolchains/bootstrap/README.md",
+            "link": "../../.github/workflows/crawl4ai-provider.yml",
+            "resolved": ".github/workflows/crawl4ai-provider.yml"
+          },
+          {
+            "file": "toolchains/cocoindex-code/README.md",
+            "link": "../../.github/workflows/cocoindex-provider.yml",
+            "resolved": ".github/workflows/cocoindex-provider.yml"
+          },
+          {
+            "file": "toolchains/cocoindex-code/README.md",
+            "link": "../../CONTRIBUTING.md",
+            "resolved": "CONTRIBUTING.md"
+          },
+          {
+            "file": "toolchains/crawl4ai/README.md",
+            "link": "../../artifacts/research/2026-11-25/portable-crawl4ai-096/review.json",
+            "resolved": "artifacts/research/2026-11-25/portable-crawl4ai-096/review.json"
+          },
+          {
+            "file": "toolchains/crawl4ai/README.md",
+            "link": "../../.github/workflows/crawl4ai-provider.yml",
+            "resolved": ".github/workflows/crawl4ai-provider.yml"
+          },
+          {
+            "file": "toolchains/crawl4ai/README.md",
+            "link": "../../artifacts/research/2026-10-25/crawl4ai-dependency-pr-review.json",
+            "resolved": "artifacts/research/2026-10-25/crawl4ai-dependency-pr-review.json"
+          }
+        ],
+        "permanent_collection_files_verified": 0
+      },
+      {
+        "linux_cocoindex": true,
+        "archive_sha256": "1071d9702f2e0c5f37d7e872e749b2035669c2c599947f5092c7abdbb5ee290f",
+        "managed_markdown_files": 11,
+        "local_links": 33,
+        "unresolved_links": [
+          {
+            "file": "toolchains/bootstrap/README.md",
+            "link": "../../artifacts/research/2026-11-25/codex-0172-runtime/review.json",
+            "resolved": "artifacts/research/2026-11-25/codex-0172-runtime/review.json"
+          },
+          {
+            "file": "toolchains/bootstrap/README.md",
+            "link": "../../artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json",
+            "resolved": "artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json"
+          },
+          {
+            "file": "toolchains/bootstrap/README.md",
+            "link": "../../artifacts/research/2026-11-13/native-vendor-catalog/review.json",
+            "resolved": "artifacts/research/2026-11-13/native-vendor-catalog/review.json"
+          },
+          {
+            "file": "toolchains/bootstrap/README.md",
+            "link": "../../.github/workflows/bootstrap.yml",
+            "resolved": ".github/workflows/bootstrap.yml"
+          },
+          {
+            "file": "toolchains/bootstrap/README.md",
+            "link": "../../.github/workflows/crawl4ai-provider.yml",
+            "resolved": ".github/workflows/crawl4ai-provider.yml"
+          },
+          {
+            "file": "toolchains/cocoindex-code/README.md",
+            "link": "../../.github/workflows/cocoindex-provider.yml",
+            "resolved": ".github/workflows/cocoindex-provider.yml"
+          },
+          {
+            "file": "toolchains/cocoindex-code/README.md",
+            "link": "../../CONTRIBUTING.md",
+            "resolved": "CONTRIBUTING.md"
+          },
+          {
+            "file": "toolchains/crawl4ai/README.md",
+            "link": "../../artifacts/research/2026-11-25/portable-crawl4ai-096/review.json",
+            "resolved": "artifacts/research/2026-11-25/portable-crawl4ai-096/review.json"
+          },
+          {
+            "file": "toolchains/crawl4ai/README.md",
+            "link": "../../.github/workflows/crawl4ai-provider.yml",
+            "resolved": ".github/workflows/crawl4ai-provider.yml"
+          },
+          {
+            "file": "toolchains/crawl4ai/README.md",
+            "link": "../../artifacts/research/2026-10-25/crawl4ai-dependency-pr-review.json",
+            "resolved": "artifacts/research/2026-10-25/crawl4ai-dependency-pr-review.json"
+          }
+        ],
+        "permanent_collection_files_verified": 0
+      }
+    ],
+    "prospective_raw_document_projection": [
+      {
+        "linux_cocoindex": false,
+        "archive_sha256": "63b56ccd70e7d5abe2ae900f9531b34928be0e90963ef1c97e611c488999a27f",
+        "managed_markdown_files": 11,
+        "local_links": 21,
+        "unresolved_links": [],
+        "permanent_collection_files_verified": 10
+      },
+      {
+        "linux_cocoindex": true,
+        "archive_sha256": "0c959e882d81f86bdabf6bb72ac0d616ad8086618be765b29da3b76117385230",
+        "managed_markdown_files": 11,
+        "local_links": 23,
+        "unresolved_links": [],
+        "permanent_collection_files_verified": 10
+      }
+    ],
+    "historical_archive_recheck": {
+      "archive_sha256": "a4f860f5dc38f3ab0eb86c5536cf3d8950bbbcdf487633eb4769c4ebfb7c2d41",
+      "managed_markdown_files": 11,
+      "local_links": 31,
+      "permanent_collection_files_verified": 0,
+      "unresolved_links": [
+        {
+          "file": "toolchains/bootstrap/README.md",
+          "link": "../../artifacts/research/2026-11-25/codex-0172-runtime/review.json",
+          "resolved": "artifacts/research/2026-11-25/codex-0172-runtime/review.json"
+        },
+        {
+          "file": "toolchains/bootstrap/README.md",
+          "link": "../../artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json",
+          "resolved": "artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json"
+        },
+        {
+          "file": "toolchains/bootstrap/README.md",
+          "link": "../../artifacts/research/2026-11-13/native-vendor-catalog/review.json",
+          "resolved": "artifacts/research/2026-11-13/native-vendor-catalog/review.json"
+        },
+        {
+          "file": "toolchains/bootstrap/README.md",
+          "link": "../../.github/workflows/bootstrap.yml",
+          "resolved": ".github/workflows/bootstrap.yml"
+        },
+        {
+          "file": "toolchains/bootstrap/README.md",
+          "link": "../../.github/workflows/crawl4ai-provider.yml",
+          "resolved": ".github/workflows/crawl4ai-provider.yml"
+        },
+        {
+          "file": "toolchains/cocoindex-code/README.md",
+          "link": "../../.github/workflows/cocoindex-provider.yml",
+          "resolved": ".github/workflows/cocoindex-provider.yml"
+        },
+        {
+          "file": "toolchains/cocoindex-code/README.md",
+          "link": "../../CONTRIBUTING.md",
+          "resolved": "CONTRIBUTING.md"
+        },
+        {
+          "file": "toolchains/crawl4ai/README.md",
+          "link": "../../artifacts/research/2026-11-25/portable-crawl4ai-096/review.json",
+          "resolved": "artifacts/research/2026-11-25/portable-crawl4ai-096/review.json"
+        },
+        {
+          "file": "toolchains/crawl4ai/README.md",
+          "link": "../../.github/workflows/crawl4ai-provider.yml",
+          "resolved": ".github/workflows/crawl4ai-provider.yml"
+        },
+        {
+          "file": "toolchains/crawl4ai/README.md",
+          "link": "../../artifacts/research/2026-10-25/crawl4ai-dependency-pr-review.json",
+          "resolved": "artifacts/research/2026-10-25/crawl4ai-dependency-pr-review.json"
+        }
+      ]
+    }
+  },
+  "python_distribution": {
+    "unchanged_build_configuration_git_blob": "e66aa71264da043fbf640178b5d295c1bf1a438c",
+    "prior_build_evidence": "artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json"
+  },
+  "focused_tests_passed": 57,
+  "prior_published_review_totals": {
+    "matching_files": 27,
+    "matching_lines": 7305,
+    "fully_reviewed_files": 26
+  }
+}

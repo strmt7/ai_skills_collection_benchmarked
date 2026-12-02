@@ -42,7 +42,7 @@ starts with `scope_reviewed: false`. Failures retain native results and process
 diagnostics without retry or fallback. Setup controls qualify the crawler,
 not an external page or coding-agent improvement.
 
-The [Windows qualification](../../artifacts/research/2026-11-25/portable-crawl4ai-096/review.json)
+The [Windows qualification](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/artifacts/research/2026-11-25/portable-crawl4ai-096/review.json)
 records the browser payloads, package build, automatic install and interrupted
 setup recovery for this release.
 
@@ -64,7 +64,7 @@ portable3 source pins and native results remain recorded separately.
 
 ## Reproduction and checks
 
-The [native CI workflow](../../.github/workflows/crawl4ai-provider.yml) downloads
+The [native CI workflow](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/.github/workflows/crawl4ai-provider.yml) downloads
 the exact sdist, prepares two independent adaptations, installs the complete
 hashed build graph normally, and requires both wheels to match the qualified
 SHA-256 in `source.json`. No post-install source patching is used. The workflow
@@ -89,7 +89,7 @@ The complete Windows graph uses current compatible releases. Patchright 1.64.4
 requires `pyee<15,>=13`, which resolves to 14.0.0. Crawl4AI 0.9.6 requires
 `xxhash~=3.4` and `snowballstemmer~=2.2`, which resolve to 3.8.2 and 2.2.0.
 For earlier major-version resolution failures, see the
-[resolver review](../../artifacts/research/2026-10-25/crawl4ai-dependency-pr-review.json).
+[resolver review](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/artifacts/research/2026-10-25/crawl4ai-dependency-pr-review.json).
 
 **Build isolation matters:** upstream `setup.py` clears the cache under
 `CRAWL4_AI_BASE_DIRECTORY`, a different spelling from `CRAWL4AI_BASE_DIRECTORY`.

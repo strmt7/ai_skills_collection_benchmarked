@@ -114,6 +114,24 @@ def published_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return root
 
 
+def test_snapshot_reads_separate_blobs_under_the_batch_budget(published_source, monkeypatch):
+    revision = package_skills.git_bytes(published_source, "rev-parse", "HEAD").decode().strip()
+    expected = list(package_skills.snapshot(published_source, revision, ENTRY["mirrored_path"]))
+    assert [mode for _, mode, _, _ in expected] == ["100644", "100755"]
+    calls: list[bytes] = []
+    run = subprocess.run
+
+    def record(command, **kwargs):
+        if command[-2:] == ["cat-file", "--batch"]:
+            calls.append(kwargs["input"])
+        return run(command, **kwargs)
+
+    monkeypatch.setattr(package_skills, "MAX_GIT_BATCH_BYTES", 1)
+    monkeypatch.setattr(subprocess, "run", record)
+    assert list(package_skills.snapshot(published_source, revision, ENTRY["mirrored_path"])) == expected
+    assert calls == [(oid + "\n").encode("ascii") for _, _, oid, _ in expected]
+
+
 def test_export_uses_lock_and_resolves_all_delivered_routes(
     published_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -301,6 +319,28 @@ def test_extract_does_not_replace_an_existing_installation(published_source: Pat
         package_skills.extract(path, destination)
     assert set(destination.iterdir()) == {marker}
     assert marker.read_bytes() == b"user content"
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX extraction reserves an empty destination directory")
+def test_failed_install_keeps_rename_and_cleanup_errors(published_source, tmp_path, monkeypatch, capsys):
+    package = tmp_path / "skills.zip"
+    destination = tmp_path / "installation"
+    package_skills.export(published_source, ["example-skill"], package)
+    replace = Path.replace
+
+    def fail(path, target):
+        if target == destination:
+            (destination / "user-file.txt").write_bytes(b"keep concurrent user output")
+            raise PermissionError("fixture installation rename failed")
+        return replace(path, target)
+
+    monkeypatch.setattr(Path, "replace", fail)
+    assert package_skills.main(["extract", str(package), "--destination", str(destination)]) == 1
+    error = capsys.readouterr().err
+    assert "fixture installation rename failed" in error
+    assert "Cleanup of the installation reservation" in error
+    assert (destination / "user-file.txt").read_bytes() == b"keep concurrent user output"
+    assert not list(tmp_path.glob(".skill-install-*"))
 
 
 def test_concurrent_extract_publishes_one_installation(

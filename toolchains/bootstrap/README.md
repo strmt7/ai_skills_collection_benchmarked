@@ -63,14 +63,14 @@ boundary is qualified. Provisioning the CLI does not authorize a model request.
 The active package and complete payload are pinned in [codex.json](codex.json).
 Codex 0.172.0 passed fresh Windows x64 setup, verified reuse, context disposal
 and model-free Go and Python Packaging calibration.
-[Codex CLI 0.172.0 runtime qualification](../../artifacts/research/2026-11-25/codex-0172-runtime/review.json)
+[Codex CLI 0.172.0 runtime qualification](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/artifacts/research/2026-11-25/codex-0172-runtime/review.json)
 
-The [0.169.0 CLI and 0.13.8 installer review](../../artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json)
+The [0.169.0 CLI and 0.13.8 installer review](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json)
 records publisher integrity, nine native setup controls and Windows source,
 pytest and grading-handoff checks. It also revokes two earlier candidate
 claims that incorrectly relied on an echoed marker. These controls made no
 real model requests. The earlier
-[0.167.2 catalog review](../../artifacts/research/2026-11-13/native-vendor-catalog/review.json)
+[0.167.2 catalog review](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/artifacts/research/2026-11-13/native-vendor-catalog/review.json)
 remains historical evidence, not current-version qualification.
 
 The package is extracted with the admitted PowerShell runtime's managed tar
@@ -109,10 +109,10 @@ concurrent callers, command arguments, process limits and preservation of an
 unowned cache. The controls use a private Unicode temporary path and verify
 recovery when a required PowerShell module is missing. They also cover
 single-argument commands and Windows extended-path spelling for the engine. Records stay under `.venv/bootstrap-qualification/`; each run uses
-a separate owned runtime cache. The [Windows setup workflow](../../.github/workflows/bootstrap.yml)
+a separate owned runtime cache. The [Windows setup workflow](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/.github/workflows/bootstrap.yml)
 runs the same controls and retains their diagnostics. The code-search workflow
 exercises automatic CocoIndex installation and retrieval. The
-[crawler workflow](../../.github/workflows/crawl4ai-provider.yml) checks source
+[crawler workflow](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/.github/workflows/crawl4ai-provider.yml) checks source
 builds, automatic setup, native browser controls and reuse. Each provider has
 its own isolated profiles and verifies its complete declared runtime inputs.
 

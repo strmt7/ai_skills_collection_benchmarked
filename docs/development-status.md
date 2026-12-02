@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `f14b7f2ce774b9878f4b6670cd3cb17af7a66bed` as its published code baseline. The current update binds catalog validation to unique skill records and exact Git worktree roots, and verifies crash recovery across the publication steps. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `e4244c704a1a7869b90b62bbc78bd9d32dbf4fff` as its published code baseline. The current update reduces peak memory during detached export, preserves installation diagnostics, and makes managed guide citations reachable from the archive. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e4244c704a1a7869b90b62bbc78bd9d32dbf4fff) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -42,10 +42,13 @@ This handoff uses `f14b7f2ce774b9878f4b6670cd3cb17af7a66bed` as its published co
 | `66c4eca4` | Bound native packet allocation and keep grading output clear of captured source trees. | An accepted packet reproduced byte for byte. The full serial suite passed 3,643 tests with 202 skips. |
 | `8b7d93a6` | Fix metadata delimiters and expose scoped recovery through the catalog CLI. | All 673 parses matched. The interrupted transaction restored both original files. The full serial suite passed 3,647 tests with 202 skips. |
 | `f14b7f2c` | Compact the 15 category discovery pages and verify every skill guide route. | The pinned tokenizer measured 246,479 fewer tokens and all 673 detailed guides matched byte for byte. The full serial suite passed 3,648 tests with 202 skips. |
+| `e4244c70` | Bind catalog locks to unique mirror identities and exact Git worktree roots. | A real linked worktree passed. The recovery control exercised all 20 process-exit cuts. The full serial suite passed 3,654 tests with 202 skips. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `f14b7f2c` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector succeeded. Five downloaded shards matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their outcomes. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46882671211) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46882671211/job/143475218630)
 
 - The `8b7d93a6` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector succeeded. Five downloaded shards matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their outcomes. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46878257645) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46878257645/job/143463652955)
 
@@ -192,13 +195,13 @@ The `16015bc6` inventory found 1,956 recognized source and build configuration f
 
 The reporting review covers the lock verifier, the publisher cohort reporter, and their tests. The cohort CLI now rejects a negative attempt count and a malformed configuration digest. Its valid default JSON reproduces the recorded cohort report byte for byte. The complete file census was reproduced with an independent implementation. [Lock review](../artifacts/research/2026-12-02/portable-report-lock/review.json) · [Cohort review](../artifacts/research/2026-12-02/publisher-report-review/review.json)
 
-At `f14b7f2c`, indexed review ranges matched 21 files and 5,338 lines, including 20 complete files. The count verifies the coverage recorded so far. Continue adding exact ranges as each file is read and verified. [Review coverage](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+At `e4244c70`, indexed review ranges matched 27 files and 7,305 lines, including 26 complete files. The count verifies the coverage recorded so far. Continue adding exact ranges as each file is read and verified. [Review coverage](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 Use `--reviewed` to count the union of the recorded ranges whose file hashes match the selected commit. The count verifies the indexed review records against their exact artifact hashes. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision f14b7f2ce774b9878f4b6670cd3cb17af7a66bed --reviewed
+  --revision e4244c704a1a7869b90b62bbc78bd9d32dbf4fff --reviewed
 ```
 
 ```bash
@@ -253,6 +256,25 @@ The 15 category pages now contain 251,842 tokens under the pinned WordPiece toke
 ```bash
 /path/to/qualified/python artifacts/research/2026-12-02/compact-category-discovery/reproduce.py \
   --before 8b7d93a655ed0616c244defb29dd2abecf08a03d --after HEAD --tokenizer /path/to/tokenizer.json
+```
+
+### Detached package export and installation
+
+The exporter now groups Git blob reads with an 8 MiB payload limit per group and one 60-second Git time budget for a snapshot. A large individual file can occupy a group on its own. On a native 64 MiB fixture, peak traced Python allocations fell from about 128 MiB to 17 MiB. All 64 file bytes, modes, object IDs, and stream order matched. A retained 68-file ZIP and its 73-file Linux CPU variant reproduced byte for byte and verified after relocation to paths with spaces and Unicode. [Allocation and archive controls](../artifacts/research/2026-12-02/detached-package-boundaries/controls.json) · [Git batch read contract](https://github.com/git/git/blob/2fc11e33820f1032ad6f253f386717746a8dce97/Documentation/git-cat-file.adoc#L109)
+
+When a POSIX installation rename fails and the reserved directory contains a newly written file, the CLI reports the rename failure and the cleanup error. The fixture preserved the newly written file and removed the separate staging directory. [Installation diagnostics](../artifacts/research/2026-12-02/detached-package-boundaries/controls.json) · [CPython exception notes](https://github.com/python/cpython/blob/8aa5d657e4d3f1a4cca5ff6c976e2e868e0a9056/Objects/exceptions.c#L290)
+
+Three managed guides now link to the exact collection revision for citations outside the package. The detached control parsed 11 managed Markdown files in each variant. Both prototypes resolved every local link and verified all ten citation targets. [Managed route controls](../artifacts/research/2026-12-02/detached-package-boundaries/controls.json) · [Permanent file links](https://github.com/github/docs/blob/2bbf57a64839909eac94b7c759e27576b81dd1f3/content/repositories/working-with-files/using-files/getting-permanent-links-to-files.md#L32)
+
+1. Run the native snapshot measurement with Python 3.11 or later and Git. The probe creates a small Git object store and verifies a single stream digest across the 64 logical files. Keep the two allocation observations and their exact baseline. [Reproducer](../artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py)
+2. Export a selected locked skill, verify the ZIP, and extract to a fresh directory. Repeat with `--linux-cocoindex`. Use Pandoc to parse the archive's managed Markdown and verify exact pinned file targets against a checkout with the cited commit available. [Install guide](installation.md) · [Route checker](../artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py)
+3. For maintained delivery, compare the committed package inventory and normalized hashes before admitting a package to a detached export. Bind discovery, original source, notice, and helper resources in the same manifest, then exercise the installed package in a supported client. [Overlay inventory CLI](../tools/validate_improved_skills.py) · [Distribution evidence](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json)
+4. If the owner selects a Python distribution, define its importable modules and notices, inspect the wheel and source distribution, and verify a local install against the declared entry points and RECORD. The current build configuration matches the one from the metadata-only wheel control. [PyPA wheel specification](https://github.com/python/packaging.python.org/blob/5a968d27591a17eee361fcdab707d6532ee69276/source/specifications/binary-distribution-format.rst#L234) · [PyPA license metadata](https://github.com/python/packaging.python.org/blob/01ea1c45a17c1f2edd9ced0f04e14dab677f4cfb/source/guides/writing-pyproject-toml.rst#L332)
+
+```bash
+python3 artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py memory \
+  --baseline e4244c704a1a7869b90b62bbc78bd9d32dbf4fff --scratch /existing/scratch
+python3 artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py links /path/to/skills.zip
 ```
 
 ### Native attempt evidence and cleanup

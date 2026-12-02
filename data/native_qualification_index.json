@@ -149,7 +149,6 @@
         "tools/_lib_b/__init__.py",
         "tools/_lib_b/frontmatter_utils.py",
         "tests/test_frontmatter_utils.py",
-        "pyproject.toml",
         "tests/test_documentation_contracts.py"
       ]
     },
@@ -228,7 +227,6 @@
         "sha256": "f8421961875909bd86738f36d735e4147586e2231daf17b30fa0bfc34e8323cb"
       },
       "sources": [
-        "toolchains/bootstrap/README.md",
         "toolchains/bootstrap/codex.json",
         "tools/check_native_trial_readiness.py"
       ]
@@ -510,7 +508,6 @@
       },
       "sources": [
         "toolchains/cocoindex-code/CATALOG_BUILD_NOTICE.txt",
-        "toolchains/cocoindex-code/README.md",
         "toolchains/cocoindex-code/requirements.txt",
         "toolchains/cocoindex-code/source.json"
       ]
@@ -524,7 +521,6 @@
       "sources": [
         ".agents/skills/crawl4ai-research/SKILL.md",
         "tests/test_crawl4ai_launcher.py",
-        "toolchains/crawl4ai/README.md",
         "tools/crawl4ai_capture.py"
       ]
     },
@@ -798,12 +794,9 @@
         "docs/skill-improvement-method.md",
         "docs/skill-limitations.md",
         "tests/test_improved_skills.py",
-        "tests/test_package_skills.py",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
-        "tools/cocoindex_linux_search.py",
-        "tools/package_skills.py",
-        "tools/validate_improved_skills.py"
+        "tools/cocoindex_linux_search.py"
       ]
     },
     {
@@ -997,9 +990,26 @@
         "tests/test_catalog_publication.py",
         "artifacts/research/2026-12-02/catalog-source-identity/reproduce.py",
         "tools/build_catalog.py",
-        "docs/development.md",
+        "docs/development.md"
+      ]
+    },
+    {
+      "id": "detached-package-boundaries",
+      "review": {
+        "path": "artifacts/research/2026-12-02/detached-package-boundaries/review.json",
+        "sha256": "a8dd66b6ff0c50b298d0bbbf77c503240e72a8dbc5bc812c8339b45fa7599806"
+      },
+      "sources": [
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py",
+        "tests/test_package_skills.py",
+        "pyproject.toml",
+        "artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py",
+        "docs/development-status.md",
         "docs/repository-architecture-review.md",
-        "docs/development-status.md"
+        "toolchains/bootstrap/README.md",
+        "toolchains/cocoindex-code/README.md",
+        "toolchains/crawl4ai/README.md"
       ]
     }
   ],
@@ -1448,6 +1458,7 @@
         "docs/native-benchmark-controller.md",
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_account_readiness.py",
+        "toolchains/bootstrap/README.md",
         "tools/qualify_trial_context.py"
       ]
     },
@@ -1705,7 +1716,8 @@
         "sha256": "9c1214617d96045515507a5cf775316464242d0335f5ba206e9c11d81cb383f9"
       },
       "superseded_sources": [
-        "docs/agent-tools.md"
+        "docs/agent-tools.md",
+        "toolchains/crawl4ai/README.md"
       ]
     },
     {
@@ -2014,7 +2026,9 @@
       "superseded_sources": [
         "AGENTS.md",
         "docs/repository-architecture-review.md",
-        "tests/test_dependency_lock.py"
+        "tests/test_dependency_lock.py",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -2035,7 +2049,8 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/development.md",
-        "tools/build_catalog.py"
+        "tools/build_catalog.py",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -2104,7 +2119,8 @@
         "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e"
       },
       "superseded_sources": [
-        "tools/build_catalog.py"
+        "tools/build_catalog.py",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -2194,6 +2210,25 @@
         "docs/development-status.md",
         "docs/repository-architecture-review.md",
         "tools/build_catalog.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-26/cocoindex-0244-managed-native/review.json",
+        "sha256": "8ac0ca60d596119579d6e8ac65efad5a55424bafaf817c84f449b593d7dcef63"
+      },
+      "superseded_sources": [
+        "toolchains/cocoindex-code/README.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/catalog-source-identity/review.json",
+        "sha256": "131d5385f503203692b562391e7b6072e472249220847b681bc2a98b94627c0c"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/repository-architecture-review.md"
       ]
     }
   ],

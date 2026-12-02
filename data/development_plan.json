@@ -1013,7 +1013,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Measure memory across complete Git blob reads for detached export. Reproduce historical ZIP bytes and verify relocation for the baseline and Linux CPU variants. Continue exact line coverage through the overlay inventory and distribution contracts.",
+      "next_action": "Audit committed maintained overlay inventories and verify normalized hashes alongside raw Git identities. Exercise a private licensed package through the full discovery, notice, resource, and relocation path before expanding the export surface.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1087,6 +1087,11 @@
           "path": "artifacts/research/2026-12-02/catalog-source-identity/review.json",
           "sha256": "131d5385f503203692b562391e7b6072e472249220847b681bc2a98b94627c0c",
           "scope": "Exact checkout identity, unambiguous locked mirror routes and native recovery across every fixture publication step."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/detached-package-boundaries/review.json",
+          "sha256": "a8dd66b6ff0c50b298d0bbbf77c503240e72a8dbc5bc812c8339b45fa7599806",
+          "scope": "Bounded snapshot memory and installation diagnostics, exact historical ZIP replay, managed citation closure and Python distribution research."
         }
       ]
     },

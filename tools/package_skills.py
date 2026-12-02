@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from collections.abc import Iterable, Iterator
 from contextlib import nullcontext
@@ -26,6 +27,7 @@ from archive_catalog_source import git_bytes
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "package-manifest.json"
 MAX_BYTES = 512 * 1024**2
+MAX_GIT_BATCH_BYTES = 8 * 1024**2
 MAX_FILES = 32768
 GIT_MODES = {"100644", "100755"}
 TOOL_SKILLS = ("caveman", "cocoindex-code-search", "crawl4ai-research")
@@ -184,6 +186,23 @@ def git_blob_header(size: int) -> bytes:
     return f"blob {size}\0".encode("ascii")
 
 
+def _blob_batches(
+    expected: dict[str, tuple[str, str, int]],
+) -> Iterator[list[tuple[str, tuple[str, str, int]]]]:
+    batch: list[tuple[str, tuple[str, str, int]]] = []
+    total = 0
+    for name, metadata in expected.items():
+        size = metadata[2]
+        if batch and total + size > MAX_GIT_BATCH_BYTES:
+            yield batch
+            batch = []
+            total = 0
+        batch.append((name, metadata))
+        total += size
+    if batch:
+        yield batch
+
+
 def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str, str, bytes]]:
     """Read canonical Git blobs without checkout conversion or archive attributes."""
     expected: dict[str, tuple[str, str, int]] = {}
@@ -203,33 +222,41 @@ def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str,
     if len(expected) > MAX_FILES or sum(row[2] for row in expected.values()) > MAX_BYTES:
         raise ValueError("Package input exceeds the resource budget")
 
-    result = subprocess.run(
-        ["git", "--no-optional-locks", "-c", "core.longpaths=true", "-C", str(root), "cat-file", "--batch"],
-        input="".join(oid + "\n" for _, oid, _ in expected.values()).encode("ascii"),
-        capture_output=True,
-        check=True,
-        timeout=60,
-    )
-    if result.stderr.strip():
-        raise ValueError("Git reported diagnostics reading package objects")
-    raw = result.stdout
-    view = memoryview(raw)
-    position = 0
-    for name, (mode, oid, size) in expected.items():
-        header = f"{oid} blob {size}\n".encode("ascii")
-        start = position + len(header)
-        stop = start + size
-        if raw[position:start] != header or raw[stop : stop + 1] != b"\n":
-            raise ValueError(f"Git blob stream differs from its tree record: {name}")
-        data = bytes(view[start:stop])
-        digest = hashlib.sha1(git_blob_header(size), usedforsecurity=False)
-        digest.update(data)
-        if digest.hexdigest() != oid:
-            raise ValueError(f"Git blob checksum differs from its tree record: {name}")
-        yield name, mode, oid, data
-        position = stop + 1
-    if position != len(raw):
-        raise ValueError("Git returned unexpected package object bytes")
+    time_budget = 60.0
+    for batch in _blob_batches(expected):
+        if time_budget <= 0:
+            raise ValueError("Git package reads exceeded the time budget")
+        started = time.monotonic()
+        result = subprocess.run(
+            ["git", "--no-optional-locks", "-c", "core.longpaths=true", "-C", str(root), "cat-file", "--batch"],
+            input="".join(oid + "\n" for _, (_, oid, _) in batch).encode("ascii"),
+            capture_output=True,
+            check=True,
+            timeout=time_budget,
+        )
+        time_budget -= time.monotonic() - started
+        if result.stderr.strip():
+            raise ValueError("Git reported diagnostics reading package objects")
+        raw = result.stdout
+        view = memoryview(raw)
+        position = 0
+        for name, (mode, oid, size) in batch:
+            header = f"{oid} blob {size}\n".encode("ascii")
+            start = position + len(header)
+            stop = start + size
+            if raw[position:start] != header or raw[stop : stop + 1] != b"\n":
+                raise ValueError(f"Git blob stream differs from its tree record: {name}")
+            data = bytes(view[start:stop])
+            digest = hashlib.sha1(git_blob_header(size), usedforsecurity=False)
+            digest.update(data)
+            if digest.hexdigest() != oid:
+                raise ValueError(f"Git blob checksum differs from its tree record: {name}")
+            yield name, mode, oid, data
+            position = stop + 1
+        if position != len(raw):
+            raise ValueError("Git returned unexpected package object bytes")
+        # Release this capture before starting the next Git process.
+        del result, raw, view
 
 
 def selected_rows(root: Path, revision: str, identifiers: list[str]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
@@ -597,8 +624,11 @@ def extract(package: Path, destination: Path) -> dict[str, Any]:
             destination.mkdir(mode=0o700)
             try:
                 staging.replace(destination)
-            except BaseException:
-                destination.rmdir()
+            except BaseException as error:
+                try:
+                    destination.rmdir()
+                except OSError as cleanup_error:
+                    error.add_note(f"Cleanup of the installation reservation at {destination} failed ({cleanup_error})")
                 raise
     return report
 
@@ -659,6 +689,8 @@ def main(argv: list[str] | None = None) -> int:
         subprocess.SubprocessError,
     ) as error:
         print(f"Package error: {error}", file=sys.stderr)
+        for note in getattr(error, "__notes__", ()):
+            print(note, file=sys.stderr)
         return 1
     print(json.dumps(result, indent=2))
     return 0

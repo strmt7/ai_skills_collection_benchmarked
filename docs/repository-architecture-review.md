@@ -54,6 +54,27 @@ versions to restore the previous outputs or verify the committed outputs. The
 Linux control exercised all 20 process-exit boundaries in the fixture.
 [Process-exit reproduction](../artifacts/research/2026-12-02/catalog-source-identity/reproduce.py) · [SQLite commit phases](https://github.com/sqlite/sqlite/blob/f282fbf5e80cb7242f8f6f2cf3b44072a3eed230/src/pager.c#L6777)
 
+## Detached package resource and citation boundaries
+
+The baseline ZIP reads committed Git blobs and verifies each file's mode and
+identity before publishing the archive. Grouping Git reads bounds the
+combined payload held in memory while preserving the original per-file checks,
+archive order, and historical bytes. The local 64 MiB control recorded about
+128 MiB of peak Python allocations before the change and about 17 MiB after.
+[Archive and allocation controls](../artifacts/research/2026-12-02/detached-package-boundaries/controls.json)
+
+The archive carries the files needed for operation and discovery. Release
+workflows and historical reviews remain in the collection. Managed guides now
+link those citations to commit-pinned files, so they resolve after the package
+moves to another directory or machine. Keep each guide's operational links
+within the archive. [Route check](../artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py) · [Permanent file links](https://github.com/github/docs/blob/2bbf57a64839909eac94b7c759e27576b81dd1f3/content/repositories/working-with-files/using-files/getting-permanent-links-to-files.md#L32)
+
+PyPA specifies separate project license metadata and distributed notice files.
+Wheel installers verify the RECORD inventory during extraction. Keep the ZIP
+manifest as its own format and use the Python distribution requirements only
+if the owner selects a wheel or source distribution for the release.
+[PyPA wheel format](https://github.com/python/packaging.python.org/blob/5a968d27591a17eee361fcdab707d6532ee69276/source/specifications/binary-distribution-format.rst#L234) · [PyPA project metadata](https://github.com/python/packaging.python.org/blob/01ea1c45a17c1f2edd9ced0f04e14dab677f4cfb/source/guides/writing-pyproject-toml.rst#L332)
+
 ## The next benchmark boundary
 
 The frozen cohort has 12 tasks and 36 scheduled slots. A native transfer

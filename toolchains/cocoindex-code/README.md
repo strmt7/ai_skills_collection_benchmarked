@@ -109,6 +109,6 @@ package identity; only the admitted install lock substitutes the local wheel.
 Build and runtime graphs are audited separately because their constraints differ.
 
 For maintenance and evidence, see the
-[native qualification workflow](../../.github/workflows/cocoindex-provider.yml)
-and [contributing guide](../../CONTRIBUTING.md). Component qualification and
+[native qualification workflow](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/.github/workflows/cocoindex-provider.yml)
+and [contributing guide](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/CONTRIBUTING.md). Component qualification and
 source-bound retrieval do not establish a coding-agent benchmark advantage.

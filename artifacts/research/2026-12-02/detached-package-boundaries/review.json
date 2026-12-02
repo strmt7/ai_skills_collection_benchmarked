@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "e4244c704a1a7869b90b62bbc78bd9d32dbf4fff",
+  "scope": "Detached ZIP memory, installation errors, managed navigation, and Python distribution contracts.",
+  "source_sha256": {
+    "tools/package_skills.py": "046da1272ddd9b8b1bdf0f7fc49da8421af4995c39fd990f549e5b6d47905129",
+    "tools/validate_improved_skills.py": "a58f7712472a851b80a790c555983657f4eaad21bd97419b13735e3a7e04fa7c",
+    "tests/test_package_skills.py": "0367c5fa676b0838f4352138e18298cd338dd8c0680a310927cdaa27de804b2a",
+    "pyproject.toml": "c7bd185a7c8d9d396c86d68d34c0c28ea0e248a2198a00b59b75347e744c24d8",
+    "artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py": "a537174d70019155267777adc6f043a4f5629046e4c751703e59ba469670f2aa",
+    "docs/development-status.md": "5c77ab34a7a27301226f44dc6881525aaf0504e2caa60c58eb2ca6c828202176",
+    "docs/repository-architecture-review.md": "14061d8921aff7ee3441ccfee0d6d1f1bc4e9c98e3d479579c70cf1355fffad1",
+    "toolchains/bootstrap/README.md": "87b87ff8af93139f5de4475ecdd419a6ba939551b08032d3ada576b568d67ebd",
+    "toolchains/cocoindex-code/README.md": "f3a5d12b8aeb26e1ab071c11ffa3800bdf96293d33088f1e3a8d9ed18f73a36f",
+    "toolchains/crawl4ai/README.md": "4b94ca0a86e20683c0a1811b36dd6529ec76e0302d91a0ed7264ff8fb106b569"
+  },
+  "artifacts": {
+    "controls.json": "24bee6f250fffe793bb714aeef612916a6f59b092e7a312dc5f1a58b9c750417"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1,
+      "last_line": 700,
+      "sha256": "046da1272ddd9b8b1bdf0f7fc49da8421af4995c39fd990f549e5b6d47905129"
+    },
+    {
+      "path": "tools/validate_improved_skills.py",
+      "first_line": 1,
+      "last_line": 289,
+      "sha256": "a58f7712472a851b80a790c555983657f4eaad21bd97419b13735e3a7e04fa7c"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 1,
+      "last_line": 379,
+      "sha256": "0367c5fa676b0838f4352138e18298cd338dd8c0680a310927cdaa27de804b2a"
+    },
+    {
+      "path": "pyproject.toml",
+      "first_line": 1,
+      "last_line": 163,
+      "sha256": "c7bd185a7c8d9d396c86d68d34c0c28ea0e248a2198a00b59b75347e744c24d8"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py",
+      "first_line": 1,
+      "last_line": 149,
+      "sha256": "a537174d70019155267777adc6f043a4f5629046e4c751703e59ba469670f2aa"
+    }
+  ],
+  "primary_research": [
+    {
+      "repository": "git/git",
+      "commit": "2fc11e33820f1032ad6f253f386717746a8dce97",
+      "committed_on": "2026-09-25",
+      "path": "Documentation/git-cat-file.adoc",
+      "blob": "c4ea2524cf18a6037efcce687b94e271f8d3c4ee",
+      "lines": [
+        [
+          109,
+          118
+        ]
+      ],
+      "observation": "Batch input and output identify each requested object separately."
+    },
+    {
+      "repository": "python/cpython",
+      "commit": "8aa5d657e4d3f1a4cca5ff6c976e2e868e0a9056",
+      "committed_on": "2026-11-10",
+      "path": "Objects/exceptions.c",
+      "blob": "b0a559a4d8984d10f0c3c606f0982ce44f9e2931",
+      "lines": [
+        [
+          290,
+          325
+        ]
+      ],
+      "observation": "Exception notes append secondary detail to the existing exception object."
+    },
+    {
+      "repository": "github/docs",
+      "commit": "2bbf57a64839909eac94b7c759e27576b81dd1f3",
+      "committed_on": "2026-03-12",
+      "path": "content/repositories/working-with-files/using-files/getting-permanent-links-to-files.md",
+      "blob": "12421e69bb05e59788acc00d1f1b5646026e0b33",
+      "lines": [
+        [
+          32,
+          40
+        ]
+      ],
+      "observation": "A commit ID links to a specific version of a file."
+    },
+    {
+      "repository": "python/packaging.python.org",
+      "commit": "01ea1c45a17c1f2edd9ced0f04e14dab677f4cfb",
+      "committed_on": "2026-11-29",
+      "path": "source/guides/writing-pyproject-toml.rst",
+      "blob": "7ccf21c4a1fe90f96e433282dee2427958d398ac",
+      "lines": [
+        [
+          332,
+          345
+        ],
+        [
+          410,
+          428
+        ]
+      ],
+      "observation": "The SPDX declaration and distributed notice patterns have independent meanings."
+    },
+    {
+      "repository": "python/packaging.python.org",
+      "commit": "eae01500bd9545f987c9f1ca659cf983d53f46c9",
+      "committed_on": "2026-11-30",
+      "path": "source/tutorials/packaging-projects.rst",
+      "blob": "8fceffe5caa76d3ad37fef5c5e88cbc4c3c44abc",
+      "lines": [
+        [
+          299,
+          310
+        ],
+        [
+          345,
+          359
+        ],
+        [
+          471,
+          475
+        ]
+      ],
+      "observation": "The wheel and source archive have distinct roles. Local import checks exercise installed package contents."
+    },
+    {
+      "repository": "python/packaging.python.org",
+      "commit": "5a968d27591a17eee361fcdab707d6532ee69276",
+      "committed_on": "2026-11-10",
+      "path": "source/specifications/binary-distribution-format.rst",
+      "blob": "b2814f50c7d1f08ff6af6c1b4fd443640d62c335",
+      "lines": [
+        [
+          234,
+          253
+        ],
+        [
+          270,
+          277
+        ]
+      ],
+      "observation": "Wheel RECORD binds payload hashes. Modern License-File metadata names the distributed notice files."
+    }
+  ],
+  "observations": [
+    "Snapshot reads retain catalog order and use a shared subprocess time budget. Each batch checks its Git frame, object identity, and payload hash.",
+    "Both historical ZIP variants reproduced byte for byte. The POSIX installation failure preserves primary and cleanup diagnostics.",
+    "The prototype package resolved all managed local paths and verified ten cited collection files. Its projected source documents are qualified through an exact Git archive after publication.",
+    "The existing wheel and source distribution evidence forms the baseline for the owner distribution decision."
+  ]
+}
