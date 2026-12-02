@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `8b7d93a655ed0616c244defb29dd2abecf08a03d` as its published code baseline. The current update compacts category discovery and verifies every detailed skill route against the generator and a Markdown parser. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/8b7d93a655ed0616c244defb29dd2abecf08a03d) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `f14b7f2ce774b9878f4b6670cd3cb17af7a66bed` as its published code baseline. The current update binds catalog validation to unique skill records and exact Git worktree roots, and verifies crash recovery across the publication steps. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -41,10 +41,13 @@ This handoff uses `8b7d93a655ed0616c244defb29dd2abecf08a03d` as its published co
 | `5b04aa5c` | Recover failed native receipt writes and protect input paths during admission. | Failure controls kept prior receipt bytes and protected paths. The full serial suite passed 3,639 tests with 202 skips. |
 | `66c4eca4` | Bound native packet allocation and keep grading output clear of captured source trees. | An accepted packet reproduced byte for byte. The full serial suite passed 3,643 tests with 202 skips. |
 | `8b7d93a6` | Fix metadata delimiters and expose scoped recovery through the catalog CLI. | All 673 parses matched. The interrupted transaction restored both original files. The full serial suite passed 3,647 tests with 202 skips. |
+| `f14b7f2c` | Compact the 15 category discovery pages and verify every skill guide route. | The pinned tokenizer measured 246,479 fewer tokens and all 673 detailed guides matched byte for byte. The full serial suite passed 3,648 tests with 202 skips. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `8b7d93a6` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector succeeded. Five downloaded shards matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their outcomes. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46878257645) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46878257645/job/143463652955)
 
 - The `66c4eca4` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector succeeded. Five downloaded shards matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their outcomes. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46875238152) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46875238152/job/143449214088)
 
@@ -189,13 +192,13 @@ The `16015bc6` inventory found 1,956 recognized source and build configuration f
 
 The reporting review covers the lock verifier, the publisher cohort reporter, and their tests. The cohort CLI now rejects a negative attempt count and a malformed configuration digest. Its valid default JSON reproduces the recorded cohort report byte for byte. The complete file census was reproduced with an independent implementation. [Lock review](../artifacts/research/2026-12-02/portable-report-lock/review.json) · [Cohort review](../artifacts/research/2026-12-02/publisher-report-review/review.json)
 
-At `8b7d93a6`, indexed review ranges matched 18 complete files and 4,792 lines. The count verifies the coverage recorded so far. Continue adding exact ranges as each file is read and verified. [Review coverage](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+At `f14b7f2c`, indexed review ranges matched 21 files and 5,338 lines, including 20 complete files. The count verifies the coverage recorded so far. Continue adding exact ranges as each file is read and verified. [Review coverage](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 Use `--reviewed` to count the union of the recorded ranges whose file hashes match the selected commit. The count verifies the indexed review records against their exact artifact hashes. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision 8b7d93a655ed0616c244defb29dd2abecf08a03d --reviewed
+  --revision f14b7f2ce774b9878f4b6670cd3cb17af7a66bed --reviewed
 ```
 
 ```bash
@@ -226,6 +229,18 @@ The frontmatter reader now closes on a complete delimiter line. A literal `---` 
 A scoped publication can now be recovered through the normal CLI by passing the pending journal's exact output paths in order. A native interruption control stopped after the first replacement and recovered both original files. Keep the retained transaction directory for reviewing the operation. [Recovery commands](development.md) · [Recovery controls](../artifacts/research/2026-12-02/catalog-review-boundaries/review.json)
 
 The four measured Crawl4AI Linux dependency wheels require at least 124,792,613 download bytes. Qualifying the full runtime needs storage for the installed graph, the temporary build and capture files, and browser process diagnostics. [Wheel metadata receipts](../artifacts/research/2026-12-02/catalog-generation-boundaries/controls.json)
+
+### Catalog identity and publication recovery
+
+Offline validation now requires one catalog entry for each locked skill whenever the catalog is available. The old validator reported success for an unknown ID with zero mirror checks. The unchanged valid default reproduced its prior JSON and verified 673 mirrors. Strict live validation previously accepted a plain directory that inherited its Git identity from a parent checkout. Collection, lock generation, and live validation now compare the exact staged directory with Git's reported root. A linked Git worktree passed both collection and live validation. [Identity controls](../artifacts/research/2026-12-02/catalog-source-identity/controls.json) · [Git worktree root](https://github.com/git/git/blob/2fc11e33820f1032ad6f253f386717746a8dce97/Documentation/git-rev-parse.adoc#L284)
+
+1. Run the offline source-lock validator from the collection checkout and compare the reported mirror count with the selected lock. Run strict live validation with clean checkouts at the declared roots. Use one linked worktree as the portability control. [Catalog rebuild instructions](development.md#catalog-rebuild-requires-upstream-checkouts)
+2. Exercise publication recovery after every durable journal write and output move in the fixture. The 20 Linux process-exit cuts restored the exact original outputs in 18 cases and retained the committed outputs in two. All cases preserved the unrelated file and accepted a second recovery call. Repeat on native Windows before making corresponding platform claims. [Reproducer](../artifacts/research/2026-12-02/catalog-source-identity/reproduce.py) · [SQLite commit phases](https://github.com/sqlite/sqlite/blob/f282fbf5e80cb7242f8f6f2cf3b44072a3eed230/src/pager.c#L6777)
+3. Keep the validation layers distinct as delivery code changes. Check unique catalog identities, compare the pinned Git object and normalized mirror digests, and validate the relocated package inventory before enabling a new output mode. [Architecture view](repository-architecture-review.md) · [Detached installation](installation.md)
+
+```bash
+python3 artifacts/research/2026-12-02/catalog-source-identity/reproduce.py --output /existing/scratch/catalog-recovery.json
+```
 
 ### Category discovery and token use
 

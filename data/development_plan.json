@@ -1013,7 +1013,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Extend the exact source review to the catalog transaction, lock validation and detached delivery callers. Reproduce failure and retry boundaries before changing them. Then measure owned workflow, discovery and installation contexts against their task requirements.",
+      "next_action": "Measure memory across complete Git blob reads for detached export. Reproduce historical ZIP bytes and verify relocation for the baseline and Linux CPU variants. Continue exact line coverage through the overlay inventory and distribution contracts.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1082,6 +1082,11 @@
           "path": "artifacts/research/2026-12-02/compact-category-discovery/review.json",
           "sha256": "ed9f6fac2f83d1d344671659e1a61d9b06f106dd2c655391fffd74771afc511e",
           "scope": "Measured category compaction, CommonMark route checks and byte-identical replay of all 673 detailed guides."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/catalog-source-identity/review.json",
+          "sha256": "131d5385f503203692b562391e7b6072e472249220847b681bc2a98b94627c0c",
+          "scope": "Exact checkout identity, unambiguous locked mirror routes and native recovery across every fixture publication step."
         }
       ]
     },

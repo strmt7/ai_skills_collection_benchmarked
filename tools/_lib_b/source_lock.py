@@ -81,6 +81,11 @@ def portable_lock(lock: object) -> dict[str, Any]:
     return result
 
 
+def require_checkout_root(checkout: Path, git_root: str) -> None:
+    if Path(git_root).resolve() != checkout.resolve():
+        raise ValueError(f"source checkout root differs from staged directory: {checkout}")
+
+
 def resolve_source_root(explicit: str | None) -> Path | None:
     if explicit == "":
         raise ValueError("--source-root must name a directory")

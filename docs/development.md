@@ -238,8 +238,11 @@ A full rebuild needs clean upstream repositories at the intended commits. The
 generator looks in `--source-root`, then `AI_SKILL_SOURCE_ROOT`, then
 `.venv/source-checkouts` inside this checkout. Use the directory names from the
 source declarations in `tools/build_catalog.py`. The source-lock validator runs
-offline unless you pass a root or set the variable. A configured root that does
-not exist fails validation.
+offline unless you pass a root or set the variable. Each declared source
+directory must be the root reported by Git. A linked worktree qualifies when
+Git reports that directory as its own root. When a catalog is present, each
+locked skill must have a unique catalog entry and a valid mirror.
+[Git worktree root](https://github.com/git/git/blob/2fc11e33820f1032ad6f253f386717746a8dce97/Documentation/git-rev-parse.adoc#L284)
 
 ```bash
 export AI_SKILL_SOURCE_ROOT=$HOME/ai-skill-sources   # any directory you choose
@@ -278,7 +281,10 @@ Recovery acquires the writer lock and checks the actual target, backup and
 staged bytes. It restores an interrupted transaction or verifies a completed
 one before clearing its marker. It also removes an incomplete build from the
 owned staging slot. Legacy journals and conflicting files are preserved for
-inspection.
+inspection. The recovery evidence covers writer process termination and
+records each output move and journal boundary. Ordinary readers may briefly
+see a mixture of generations during publication.
+[Process-exit controls](../artifacts/research/2026-12-02/catalog-source-identity/controls.json)
 
 For a scoped publication, the pointer at
 `.venv/generation-staging/publication.lock` names the transaction directory.

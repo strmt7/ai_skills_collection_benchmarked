@@ -602,11 +602,7 @@
         "data/source_lock.json",
         "tests/test_compare_upstream_trees.py",
         "tests/test_locked_install_names.py",
-        "tests/test_validate_source_lock.py",
-        "tools/_catalog_publication.py",
-        "tools/_lib_b/source_lock.py",
-        "tools/compare_upstream_trees.py",
-        "tools/validate_source_lock.py"
+        "tools/compare_upstream_trees.py"
       ]
     },
     {
@@ -957,9 +953,7 @@
       "sources": [
         "artifacts/research/2026-12-02/publisher-report-review/census.py",
         "tests/test_build_catalog_components.py",
-        "tests/test_catalog_publication.py",
-        "tests/test_native_qualification_index.py",
-        "docs/development.md"
+        "tests/test_native_qualification_index.py"
       ]
     },
     {
@@ -969,11 +963,8 @@
         "sha256": "ed9f6fac2f83d1d344671659e1a61d9b06f106dd2c655391fffd74771afc511e"
       },
       "sources": [
-        "tools/build_catalog.py",
         "tests/test_catalog_data.py",
         "artifacts/research/2026-12-02/compact-category-discovery/reproduce.py",
-        "docs/development-status.md",
-        "docs/repository-architecture-review.md",
         "docs/catalog/by-category/agent-infrastructure-skill-creation.md",
         "docs/catalog/by-category/cloud-azure-microsoft-sdks.md",
         "docs/catalog/by-category/coding-refactoring-repository-automation.md",
@@ -989,6 +980,26 @@
         "docs/catalog/by-category/search-retrieval-web-automation.md",
         "docs/catalog/by-category/security-compliance-risk.md",
         "docs/catalog/by-category/testing-qa-benchmarking.md"
+      ]
+    },
+    {
+      "id": "catalog-source-identity",
+      "review": {
+        "path": "artifacts/research/2026-12-02/catalog-source-identity/review.json",
+        "sha256": "131d5385f503203692b562391e7b6072e472249220847b681bc2a98b94627c0c"
+      },
+      "sources": [
+        "tools/_catalog_publication.py",
+        "tools/validate_source_lock.py",
+        "tools/_lib_b/source_lock.py",
+        "tools/_lib_b/source_identity.py",
+        "tests/test_validate_source_lock.py",
+        "tests/test_catalog_publication.py",
+        "artifacts/research/2026-12-02/catalog-source-identity/reproduce.py",
+        "tools/build_catalog.py",
+        "docs/development.md",
+        "docs/repository-architecture-review.md",
+        "docs/development-status.md"
       ]
     }
   ],
@@ -1901,8 +1912,11 @@
         "docs/development.md",
         "tests/test_catalog_data.py",
         "tests/test_catalog_publication.py",
+        "tests/test_validate_source_lock.py",
+        "tools/_lib_b/source_lock.py",
         "tools/build_catalog.py",
-        "tools/validate_catalog.py"
+        "tools/validate_catalog.py",
+        "tools/validate_source_lock.py"
       ]
     },
     {
@@ -2166,6 +2180,19 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "docs/development.md",
+        "tests/test_catalog_publication.py",
+        "tools/build_catalog.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/compact-category-discovery/review.json",
+        "sha256": "ed9f6fac2f83d1d344671659e1a61d9b06f106dd2c655391fffd74771afc511e"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/repository-architecture-review.md",
         "tools/build_catalog.py"
       ]
     }

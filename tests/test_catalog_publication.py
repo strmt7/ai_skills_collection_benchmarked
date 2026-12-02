@@ -292,6 +292,8 @@ def complete_generator(tmp_path, monkeypatch):
     )
 
     def git(path, *args):
+        if args == ("rev-parse", "--show-toplevel"):
+            return str(path.resolve())
         if args[0] == "status":
             return ""
         if args[0] == "config":

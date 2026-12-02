@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "baseline_revision": "f14b7f2ce774b9878f4b6670cd3cb17af7a66bed",
+  "offline_cross_check": {
+    "prior_unknown": {
+      "checked_mirror_skills": 0,
+      "checked_source_skills": 0,
+      "checked_sources": 0,
+      "errors": [],
+      "mode": "offline",
+      "ok": true,
+      "source_root": null
+    },
+    "candidate_unknown": {
+      "checked_mirror_skills": 0,
+      "checked_source_skills": 0,
+      "checked_sources": 0,
+      "errors": [
+        "unmatched-catalog-identity-control: missing catalog entry for locked skill"
+      ],
+      "mode": "offline",
+      "ok": false,
+      "source_root": null
+    },
+    "known_subset_bytes_equal": true,
+    "default_report_sha256": "227de46eda80702a97289f33f2209df7747a1e7ff8eb0b787ab28eb446464ce5",
+    "default_report": {
+      "checked_mirror_skills": 673,
+      "checked_source_skills": 0,
+      "checked_sources": 0,
+      "errors": [],
+      "mode": "offline",
+      "ok": true,
+      "source_root": null
+    }
+  },
+  "strict_live_cross_check": {
+    "old_parent_fallback": {
+      "checked_mirror_skills": 0,
+      "checked_source_skills": 1,
+      "checked_sources": 1,
+      "errors": [],
+      "mode": "live",
+      "ok": true
+    },
+    "fixture_tree": "bde83e0225d8a09b3c5685a2de9007d3c54ee824",
+    "candidate_nested_directory_rejected": true,
+    "candidate_linked_worktree_accepted": true,
+    "native_regression": "tests/test_validate_source_lock.py::test_live_validation_requires_the_declared_git_root"
+  },
+  "native_process_exit": {
+    "process_exit": 47,
+    "native_platform": "linux",
+    "cases": [
+      {
+        "cut_after": "publish pointer",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal publishing",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal intent update.txt",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "back up update.txt",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal backed up update.txt",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "install update.txt",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal installed update.txt",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal intent remove.txt",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "back up remove.txt",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal backed up remove.txt",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal intent new.txt",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "install new.txt",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal installed new.txt",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal intent directory",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "back up directory",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal backed up directory",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "install directory",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal installed directory",
+        "recovery_status": "rolled_back",
+        "visible": "original"
+      },
+      {
+        "cut_after": "journal published",
+        "recovery_status": "published",
+        "visible": "committed"
+      },
+      {
+        "cut_after": "clear pointer",
+        "recovery_status": "none",
+        "visible": "committed"
+      }
+    ]
+  },
+  "focused_tests_passed": 110,
+  "prior_published_review_totals": {
+    "matching_files": 21,
+    "matching_lines": 5338,
+    "fully_reviewed_files": 20
+  }
+}

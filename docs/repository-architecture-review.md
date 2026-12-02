@@ -38,6 +38,22 @@ package boundary, where membership, license, provenance revision and raw bytes
 are checked together. The existing normalized hashes keep their v1 meaning.
 [Overlay method](skill-improvement-method.md) · [Delivery controls](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json)
 
+## Catalog identity and recovery
+
+The source lock owns the source revision and expected portable hashes. The
+catalog supplies the unique mirror route for each locked skill. Git verifies
+that a staged source directory is the worktree root before the generator or
+validator uses the commit and tree identities. These checks cover separate
+entry points with the same checkout-root rule.
+[Source identity controls](../artifacts/research/2026-12-02/catalog-source-identity/controls.json) · [Git worktree root](https://github.com/git/git/blob/2fc11e33820f1032ad6f253f386717746a8dce97/Documentation/git-rev-parse.adoc#L284)
+
+Catalog publication moves each output under an exclusive writer guard. The
+journal stores the intent before the corresponding rename and records the
+published state before it clears the pointer. Recovery uses the observed file
+versions to restore the previous outputs or verify the committed outputs. The
+Linux control exercised all 20 process-exit boundaries in the fixture.
+[Process-exit reproduction](../artifacts/research/2026-12-02/catalog-source-identity/reproduce.py) · [SQLite commit phases](https://github.com/sqlite/sqlite/blob/f282fbf5e80cb7242f8f6f2cf3b44072a3eed230/src/pager.c#L6777)
+
 ## The next benchmark boundary
 
 The frozen cohort has 12 tasks and 36 scheduled slots. A native transfer

@@ -219,6 +219,138 @@ def test_missing_required_skill_field_is_reported(tmp_path):
     assert "missing field" in err.getvalue()
 
 
+def test_live_validation_requires_the_declared_git_root(monkeypatch, tmp_path, capsys):
+    root = tmp_path / "source workspace"
+    sources = root / "staged"
+    candidate = sources / "candidate"
+    skill_file = candidate / "skills/example/SKILL.md"
+    skill_file.parent.mkdir(parents=True)
+    skill_file.write_text(
+        "---\nname: example\ndescription: An input fixture.\n---\n# Workflow\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    def git(*args):
+        return subprocess.check_output(
+            [
+                "git",
+                "-C",
+                str(root),
+                "-c",
+                "core.longpaths=true",
+                "-c",
+                "user.name=Fixture",
+                "-c",
+                "user.email=fixture@example.invalid",
+                "-c",
+                "commit.gpgSign=false",
+                *args,
+            ],
+            text=True,
+            timeout=10,
+        ).strip()
+
+    origin = "https://github.com/example/example.git"
+    git("init", "--initial-branch=main")
+    git("remote", "add", "origin", origin)
+    git("add", "--", "staged")
+    git("commit", "-m", "Add fixture skill")
+    skill = {
+        "id": "example",
+        "source_path": "skills/example/SKILL.md",
+        "skill_file_sha256": validate_source_lock.build_catalog.sha256_file(skill_file),
+        "skill_dir_sha256": validate_source_lock.build_catalog.sha256_tree(skill_file.parent),
+    }
+    source = {
+        "repo": "example/example",
+        "origin_url": origin,
+        "local_dir": candidate.name,
+        "commit_sha": git("rev-parse", "HEAD"),
+        "tree_sha": git("rev-parse", "HEAD^{tree}"),
+        "skill_count": 1,
+        "skills": [skill],
+    }
+    lock_path = tmp_path / "source_lock.json"
+    lock = {"lock_version": 2, "hash_algorithm": "sha256", "sources": [source]}
+    lock_path.write_text(json.dumps(lock), encoding="utf-8")
+    monkeypatch.setattr(validate_source_lock, "ROOT", tmp_path)
+    generator = validate_source_lock.build_catalog
+    monkeypatch.setattr(generator, "ROOT", tmp_path)
+    monkeypatch.setattr(generator, "SOURCE_ROOT", sources)
+    generator_sources = [
+        {
+            "repo": source["repo"],
+            "dir": candidate.name,
+            "tier": "reference",
+            "group": "Fixture",
+            "policy": "Fixture pin",
+        }
+    ]
+    with pytest.raises(ValueError, match="source checkout root differs"):
+        generator.collect(generator_sources)
+    command = ["--lock", str(lock_path), "--strict", "--json"]
+    assert validate_source_lock.main([*command, "--source-root", str(sources)]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result["checked_sources"] == result["checked_source_skills"] == 0
+    assert len(result["errors"]) == 1 and "source checkout root differs" in result["errors"][0]
+
+    linked_sources = tmp_path / "linked sources"
+    linked_sources.mkdir()
+    worktree = linked_sources / candidate.name
+    git("worktree", "add", "--detach", str(worktree), "HEAD")
+    assert (worktree / ".git").is_file()
+    skill["source_path"] = "staged/candidate/skills/example/SKILL.md"
+    lock_path.write_text(json.dumps(lock), encoding="utf-8")
+    assert validate_source_lock.main([*command, "--source-root", str(linked_sources)]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["checked_sources"] == result["checked_source_skills"] == 1
+    monkeypatch.setattr(generator, "SOURCE_ROOT", linked_sources)
+    [entry] = generator.collect(generator_sources)
+    [linked] = generator.build_source_lock([entry], generator_sources)["sources"]
+    assert linked["local_dir"] == source["local_dir"]
+    assert linked["origin_url"] == origin and linked["commit_sha"] == source["commit_sha"]
+    assert linked["skills"][0]["source_path"] == skill["source_path"]
+
+
+@pytest.mark.parametrize(
+    ("fault", "message"),
+    [
+        ("missing", "missing catalog entry for locked skill"),
+        ("duplicate", "duplicate catalog skill id"),
+        ("wrong-envelope", "catalog must be an array of skill entries"),
+        ("wrong-id", "catalog entries must have a text skill id"),
+        ("missing-path", "catalog entry must declare a mirror path"),
+    ],
+)
+def test_source_lock_reports_catalog_identity_errors(monkeypatch, tmp_path, capsys, fault, message):
+    lock = json.loads(validate_source_lock.DEFAULT_LOCK.read_bytes())
+    source = next(row for row in lock["sources"] if row["skills"] and not row.get("preserved_notice"))
+    skill = source["skills"][0]
+    catalog = {"id": skill["id"], "mirrored_path": "included/skills/example"}
+    entries = {
+        "missing": [],
+        "duplicate": [catalog, catalog],
+        "wrong-envelope": {"skills": [catalog]},
+        "wrong-id": [{**catalog, "id": 8}],
+        "missing-path": [{"id": skill["id"]}],
+    }
+    lock["sources"] = [{**source, "skill_count": 1, "skills": [skill]}]
+    data = tmp_path / "data"
+    data.mkdir()
+    lock_path = data / "source_lock.json"
+    lock_path.write_text(json.dumps(lock), encoding="utf-8")
+    (data / "skills_catalog.json").write_text(json.dumps(entries[fault]), encoding="utf-8")
+    monkeypatch.setattr(validate_source_lock, "ROOT", tmp_path)
+    monkeypatch.delenv("AI_SKILL_SOURCE_ROOT", raising=False)
+
+    assert validate_source_lock.main(["--lock", str(lock_path), "--json"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["ok"] is False
+    assert report["checked_mirror_skills"] == 0
+    assert len(report["errors"]) == 1 and message in report["errors"][0]
+
+
 def test_mirror_hash_check_is_stable_across_runs():
     """Running the validator twice must produce the same exit code and same JSON envelope
     (proves the lock + mirror + portable-hash triple is internally deterministic)."""

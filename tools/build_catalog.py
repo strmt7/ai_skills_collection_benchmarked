@@ -1344,6 +1344,7 @@ def collect(sources: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]
                 f"missing source checkout for {source['repo']}: expected {repo_dir}. "
                 "Clone the source repo there or rerun with --source-root /path/to/checkouts."
             )
+        lock_format.require_checkout_root(repo_dir, run_git(repo_dir, "rev-parse", "--show-toplevel"))
         if run_git(repo_dir, "status", "--porcelain=v1", "--untracked-files=all"):
             raise ValueError(f"source checkout contains uncommitted changes: {source['repo']}")
         commit = run_git(repo_dir, "rev-parse", "HEAD")
@@ -1842,6 +1843,7 @@ def build_source_lock(entries: list[dict[str, Any]], sources: list[dict[str, Any
         repo_entries = sorted(entries_by_pin.get((repo, selected_ref), []), key=lambda item: item["source_path"])
         if not repo_entries:
             continue
+        lock_format.require_checkout_root(repo_dir, run_git(repo_dir, "rev-parse", "--show-toplevel"))
         commit = run_git(repo_dir, "rev-parse", "HEAD")
         origin_url = lock_format.canonical_origin(source.get("upstream_repo", repo))
         checkout_origin = lock_format.normalize_origin(run_git(repo_dir, "config", "--get", "remote.origin.url"))

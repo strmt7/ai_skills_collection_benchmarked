@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "f14b7f2ce774b9878f4b6670cd3cb17af7a66bed",
+  "scope": "Exact staged worktree roots and complete mirror identity checks, plus native process-exit publication recovery.",
+  "source_sha256": {
+    "tools/_catalog_publication.py": "e6cdd657a3e77c2246db90ec9ee7368feb787210631ce1a433e978c33209aaac",
+    "tools/validate_source_lock.py": "1b073b2f704f05967912170f6bae5bde01064970403374a3b3c967c0049496a9",
+    "tools/_lib_b/source_lock.py": "04db66705ab6345ff88ac4bd61f9fecc56e5ab47ffb4673b9877b7effe62239d",
+    "tools/_lib_b/source_identity.py": "495773fc0a1a273c9d07f71b0ae0e0cf6456d2e32d581e00a9d3affcab3fc485",
+    "tests/test_validate_source_lock.py": "8f6784485f5f870cdaa36e8446c3c939ecdb0c880b91a85a79551e83d9f506af",
+    "tests/test_catalog_publication.py": "cc0c3c834f05c126148ad6e2077bd1405d607cb043a470b6e59ad1298a8e7e6c",
+    "artifacts/research/2026-12-02/catalog-source-identity/reproduce.py": "0c2ff3147ba4ece257c9e84bde25f3b47bf9d721215d2b479fc77236a2772b2c",
+    "tools/build_catalog.py": "cadb435f88121ba209ad3ffad9eb02e2a2c09c852399c874db8ae94f55dd5a78",
+    "docs/development.md": "49b26d035ced1819be170b12a8ce38fb79cb545efcb2aa82659a64c173f374b3",
+    "docs/repository-architecture-review.md": "5b73052f9f2436bfae7da3c0a51d396d4091dd8842e4aad3a65d56bcbd283855",
+    "docs/development-status.md": "5308494942b99f1460042c94fdcefc3b94a077204629a4b37777ccf3b7fc2ade"
+  },
+  "artifacts": {
+    "controls.json": "875c9731ead936472d23bf291fb499af8331568b2b4858d36f79dc446d0e1855"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 1,
+      "last_line": 382,
+      "sha256": "e6cdd657a3e77c2246db90ec9ee7368feb787210631ce1a433e978c33209aaac"
+    },
+    {
+      "path": "tools/validate_source_lock.py",
+      "first_line": 1,
+      "last_line": 372,
+      "sha256": "1b073b2f704f05967912170f6bae5bde01064970403374a3b3c967c0049496a9"
+    },
+    {
+      "path": "tools/_lib_b/source_lock.py",
+      "first_line": 1,
+      "last_line": 93,
+      "sha256": "04db66705ab6345ff88ac4bd61f9fecc56e5ab47ffb4673b9877b7effe62239d"
+    },
+    {
+      "path": "tools/_lib_b/source_identity.py",
+      "first_line": 1,
+      "last_line": 14,
+      "sha256": "495773fc0a1a273c9d07f71b0ae0e0cf6456d2e32d581e00a9d3affcab3fc485"
+    },
+    {
+      "path": "tests/test_validate_source_lock.py",
+      "first_line": 1,
+      "last_line": 367,
+      "sha256": "8f6784485f5f870cdaa36e8446c3c939ecdb0c880b91a85a79551e83d9f506af"
+    },
+    {
+      "path": "tests/test_catalog_publication.py",
+      "first_line": 1,
+      "last_line": 758,
+      "sha256": "cc0c3c834f05c126148ad6e2077bd1405d607cb043a470b6e59ad1298a8e7e6c"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/catalog-source-identity/reproduce.py",
+      "first_line": 1,
+      "last_line": 145,
+      "sha256": "0c2ff3147ba4ece257c9e84bde25f3b47bf9d721215d2b479fc77236a2772b2c"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1337,
+      "last_line": 1487,
+      "sha256": "cadb435f88121ba209ad3ffad9eb02e2a2c09c852399c874db8ae94f55dd5a78"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1833,
+      "last_line": 1899,
+      "sha256": "cadb435f88121ba209ad3ffad9eb02e2a2c09c852399c874db8ae94f55dd5a78"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1902,
+      "last_line": 2152,
+      "sha256": "cadb435f88121ba209ad3ffad9eb02e2a2c09c852399c874db8ae94f55dd5a78"
+    }
+  ],
+  "primary_research": [
+    {
+      "repository": "git/git",
+      "commit": "2fc11e33820f1032ad6f253f386717746a8dce97",
+      "committed_on": "2026-09-25",
+      "path": "Documentation/git-rev-parse.adoc",
+      "blob": "a6d4289e285cd93724613386be337c6d16e017e3",
+      "lines": [
+        [
+          284,
+          286
+        ]
+      ],
+      "observation": "Git reports the absolute working-tree root and errors when there is no working tree."
+    },
+    {
+      "repository": "git/git",
+      "commit": "2fc11e33820f1032ad6f253f386717746a8dce97",
+      "committed_on": "2026-09-25",
+      "path": "lockfile.h",
+      "blob": "1667612674b52a7ab1061f442b089e9c1a0cd599",
+      "lines": [
+        [
+          8,
+          30
+        ],
+        [
+          61,
+          70
+        ]
+      ],
+      "observation": "Git describes mutually exclusive updates and the final rename of a complete individual file."
+    },
+    {
+      "repository": "sqlite/sqlite",
+      "commit": "f282fbf5e80cb7242f8f6f2cf3b44072a3eed230",
+      "committed_on": "2026-11-30",
+      "path": "src/pager.c",
+      "blob": "616d5b1bf4d206124f3c6ff9dcf00f1fb941c23d",
+      "lines": [
+        [
+          6525,
+          6548
+        ],
+        [
+          6777,
+          6791
+        ]
+      ],
+      "observation": "SQLite describes separate data synchronization and commit phases in its pager. The collection verifies its own process-exit recovery and journal seal."
+    }
+  ],
+  "observations": [
+    "The offline validator checks catalog identity before choosing which mirror bytes to hash. A standalone lock remains eligible for structural checks.",
+    "Both catalog collection and live validation require the actual staged Git root and accept a linked worktree.",
+    "All 20 process-exit cases matched the expected output signatures and left the unrelated file intact.",
+    "The publisher protects its own process recovery scope. Readers can observe intermediate renames."
+  ]
+}

@@ -133,23 +133,40 @@ def validate_sources_structure(lock: dict[str, Any], report: Report) -> None:
 def validate_mirrors(lock: dict[str, Any], report: Report) -> None:
     """Compare lock hashes against the local mirrored skill trees.
 
-    Mirrors are always present (they are checked in), so this runs in both
-    offline and live modes. This is where the integration-critical portable-hash
-    invariant is exercised end-to-end. Mirror paths are looked up in the catalog
-    (keyed by skill id), not the lock: the lock holds hashes, the catalog holds
-    the authoritative mirror layout.
+    The catalog supplies one mirror path for every locked skill. Both offline
+    and live modes verify the identity and hashes when the catalog is available.
+    A standalone lock can still be checked structurally.
     """
     catalog_path = ROOT / "data" / "skills_catalog.json"
     if not catalog_path.is_file():
         return  # catalog optional for offline lock structural check
-    catalog = {entry["id"]: entry for entry in load_json(catalog_path)}
+    entries = load_json(catalog_path)
+    if not isinstance(entries, list):
+        report.fail("catalog must be an array of skill entries")
+        return
+    catalog: dict[str, dict[str, Any]] = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
+            report.fail("catalog entries must have a text skill id")
+            return
+        sid = entry["id"]
+        if sid in catalog:
+            report.fail(f"duplicate catalog skill id {sid!r}")
+            return
+        catalog[sid] = entry
 
     for source in lock.get("sources", []):
         for skill in source.get("skills", []):
-            sid = skill.get("id")
-            if not isinstance(sid, str) or sid not in catalog:
+            sid = skill["id"]
+            entry = catalog.get(sid)
+            if entry is None:
+                report.fail(f"{sid}: missing catalog entry for locked skill")
                 continue
-            mirror = ROOT / catalog[sid]["mirrored_path"]
+            mirror_path = entry.get("mirrored_path")
+            if not isinstance(mirror_path, str) or not mirror_path:
+                report.fail(f"{sid}: catalog entry must declare a mirror path")
+                continue
+            mirror = ROOT / mirror_path
             if not mirror.is_dir():
                 report.fail(f"{sid}: mirrored path missing: {mirror}")
                 continue
@@ -158,14 +175,14 @@ def validate_mirrors(lock: dict[str, Any], report: Report) -> None:
                 report.fail(f"{sid}: mirror SKILL.md missing at {skill_md}")
                 continue
             policy = skill.get("credential_policy_version", 1)
-            if catalog[sid].get("credential_policy_version", 1) != policy:
+            if entry.get("credential_policy_version", 1) != policy:
                 report.fail(f"{sid}: catalog and source lock credential policies differ")
             actual_file = build_catalog.sha256_file(skill_md, credential_policy=policy)
             if actual_file != skill["skill_file_sha256"]:
                 report.fail(
                     f"{sid}: mirror SKILL.md hash mismatch (expected {skill['skill_file_sha256']}, got {actual_file})"
                 )
-            if skill.get("file_modes") != catalog[sid].get("file_modes"):
+            if skill.get("file_modes") != entry.get("file_modes"):
                 report.fail(f"{sid}: catalog and source lock file modes differ")
             try:
                 actual_tree = build_catalog.sha256_tree(
@@ -207,6 +224,7 @@ def validate_live_checkouts(
             report.fail(f"missing source checkout: {source['local_dir']}")
             continue
         try:
+            lock_format.require_checkout_root(repo_dir, run_git(repo_dir, "rev-parse", "--show-toplevel"))
             if run_git(repo_dir, "rev-parse", "HEAD") != source["commit_sha"]:
                 report.fail(f"{source['repo']}: commit mismatch")
             if run_git(repo_dir, "rev-parse", "HEAD^{tree}") != source["tree_sha"]:
@@ -221,7 +239,7 @@ def validate_live_checkouts(
                 report.fail(f"{source['repo']}: origin mismatch")
             if strict and run_git(repo_dir, "status", "--short"):
                 report.fail(f"{source['repo']}: source checkout is dirty")
-        except RuntimeError as exc:
+        except (OSError, RuntimeError, ValueError) as exc:
             report.fail(str(exc))
             continue
 
