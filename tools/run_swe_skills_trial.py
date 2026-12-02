@@ -90,13 +90,21 @@ def _run_controller(
     output = checked_path(output)
     if not output.is_relative_to(ROOT / ".venv") or output == ROOT / ".venv":
         raise ValueError("Native attempt evidence requires a new owned directory")
-    output.mkdir(parents=True, exist_ok=False)
     report: dict[str, Any] = {"schema_version": 1, "status": "harness_error", "score": None, "stage": "admission"}
+    try:
+        admitted = load_plan(plan_path)
+        protected = (admitted["baseline"], admitted["tree"], plan_path, *admitted["runtime"]["roots"])
+        for path in protected:
+            path = path.resolve()
+            if output.is_relative_to(path) or path.is_relative_to(output):
+                raise ValueError("Native attempt inputs and output must be disjoint")
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+        return {**report, **exception_metadata(error)}
+    output.mkdir(parents=True, exist_ok=False)
     write_json(output / "attempt.json", report)
     setup_space: SpaceBudget | None = None
     scratch = ExitStack()
     try:
-        admitted = load_plan(plan_path)
         if qualification is not None:
             verify_binding(qualification)
             if admitted["plan_sha256"] != qualification.plan_sha256:
@@ -152,9 +160,6 @@ def _run_controller(
             grader_platform="Linux",
             execution_source_sha256=execution_sources(),
         )
-        for path in (admitted["baseline"], admitted["tree"], plan_path.resolve()):
-            if output.is_relative_to(path) or path.is_relative_to(output):
-                raise ValueError("Native attempt inputs and output must be disjoint")
         report["stage"] = "preflight"
         write_json(output / "attempt.json", report)
         client = DockerClient(ROOT, output / "preflight", admitted["grader_runtime"])

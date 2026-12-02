@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `e96edcc737375f2a91b9f0eb59a23497ed7b5b3c` as its published code baseline. The current update preserves failed native attempt records when workspace cleanup also fails. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e96edcc737375f2a91b9f0eb59a23497ed7b5b3c) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `8b482a96b87d08885596122ec8fa4f22c72e2b57` as its published code baseline. The current update preserves native receipts after an ordinary write failure and checks attempt and grading destinations before creating evidence. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/8b482a96b87d08885596122ec8fa4f22c72e2b57) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -37,11 +37,13 @@ This handoff uses `e96edcc737375f2a91b9f0eb59a23497ed7b5b3c` as its published co
 | `2c26cc06` | Repair the reporting lock for older supported Python versions and project its markers for seeded verification. | Linux Python 3.11 and 3.12 passed native smoke tests. Hosted seeded verification passed. The serial suite passed 3,622 tests with 202 skips. |
 | `d7f5ad8d` | Validate publisher report inputs, fix the lock test's line-ending assumption, and add an exact code census. | The default report reproduced the frozen JSON. The full serial suite passed 3,627 tests with 202 skips. |
 | `e96edcc7` | Separate catalog staging from source input roots and bound new installation names. | Native source fixtures passed replay, all 673 locked routes matched, and the detached ZIP reproduced byte for byte. The full serial suite passed 3,629 tests with 202 skips. |
+| `8b482a96` | Preserve both native attempt errors when grading and cleanup fail. | The fixture retained matching attempt and result records with the collection digest. The full serial suite passed 3,630 tests with 202 skips. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
 
+- The `e96edcc7` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector succeeded. The downloaded coverage bundle matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their failures. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46865629253) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46865629253/job/143414256780)
 - The `d7f5ad8d` push completed 10 workflows and 57 jobs. The corrected Windows lane passed. All five Offline lanes and the coverage collector succeeded and the downloaded coverage bundle matched 182 committed Python sources. Seven workflows succeeded and the three held gates retained their failures. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46862483305) · [Windows validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46862483305/job/143395107847) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46862483305/job/143403001224)
 - The `2c26cc06` hosted `lock-consistency` job passed its seeded report-lock verification against the report requirements. [Dependency verification job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46857049301/job/143376196819)
 - All eight report compatibility jobs passed at `2c26cc06`, covering Python 3.11 through 3.14 on Linux and Windows. [Offline report matrix](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46857049481)
@@ -180,6 +182,8 @@ The `16015bc6` inventory found 1,956 recognized source and build configuration f
 
 The reporting review covers the lock verifier, the publisher cohort reporter, and their tests. The cohort CLI now rejects a negative attempt count and a malformed configuration digest. Its valid default JSON reproduces the recorded cohort report byte for byte. The complete file census was reproduced with an independent implementation. [Lock review](../artifacts/research/2026-12-02/portable-report-lock/review.json) · [Cohort review](../artifacts/research/2026-12-02/publisher-report-review/review.json)
 
+At `8b482a96`, four indexed reviews recorded exact line ranges that matched 12 current files and 2,588 lines. This measures the files with explicit line-range records. Continue adding these records as each file is read and verified. [Review coverage](../artifacts/research/2026-12-02/native-receipt-write-review/controls.json)
+
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
   --revision 16015bc6858ff2278268c703a6af62f738c83ead --files > source-census.json
@@ -213,6 +217,13 @@ A synthetic grading failure followed by a cleanup `OSError` previously left the 
 
 1. Re-run the scoped native boundary controls with a plan and receipt bound to the changed controller bytes before scheduling a signed-in attempt. Keep the existing plan and qualification receipts available as historical evidence. [Native evidence requirements](native-benchmark-controller.md) · [Qualification index](../data/native_qualification_index.json)
 2. Read the grader and transfer implementation by execution stage. Verify that reconstruction, evaluator invocations, and scoring receipts refer to the same frozen task and sealed submission. Reproduce failure and retry behavior with controlled inputs. [Grader](../tools/grade_swe_skills_submission.py) · [Transfer](../tools/transfer_benchmark_submission.py) · [SWE-bench result reuse](https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/run_evaluation.py#L254)
+
+### Native receipts and isolated output paths
+
+The receipt writer retains the previous bytes when a write or replacement fails. It removes its interrupted staging file, so a later write can retry. An already existing staging file retains its exclusive claim. The grader rejects a destination inside either capture receipt directory. Admission rejects an attempt destination inside the known baseline capture, source tree, or runtime roots before writing any plan or input files. [Receipt and path controls](../artifacts/research/2026-12-02/native-receipt-write-review/controls.json) · [Native controller instructions](native-benchmark-controller.md)
+
+1. Exercise both entry points with a fresh output directory and keep the output paths separate from their admitted inputs. When the trial fails admission before creating its directory, retain the command JSON. Inspect existing attempt and grading receipts using the exact plan, task and archived implementation digests. [Grader and controller steps](native-benchmark-controller.md)
+2. Continue the transfer review from the capture's recorded content root through the sealed delta and the grader packet. Check capacity before assembling large packets. Qualify changes to the archive and evaluator interfaces with roundtrip controls and the exact native scope before any counted model attempt. [Transfer guide](native-source-topology.md) · [Grader evidence review](../artifacts/research/2026-12-02/native-receipt-write-review/review.json)
 
 ### P8, P9, P10, and P11
 

@@ -7,8 +7,7 @@
         "sha256": "0e43dd1b61f03561c079786ab0e6e859bb84142040cc5e4ea4120668b1fefe28"
       },
       "sources": [
-        "tools/_native_grader_go.py",
-        "tests/test_grade_swe_skills_submission.py"
+        "tools/_native_grader_go.py"
       ]
     },
     {
@@ -247,16 +246,6 @@
       ]
     },
     {
-      "id": "skillsbench-browser-pid-calibration",
-      "review": {
-        "path": "artifacts/research/2026-11-25/skillsbench-react-native/review.json",
-        "sha256": "cb02327aae970a7794554dfbd1a57e1707e4c77ccb5782c36d998d9990b094c7"
-      },
-      "sources": [
-        "tests/test_native_benchmark_runtime.py"
-      ]
-    },
-    {
       "id": "playwright-managed-service",
       "review": {
         "path": "artifacts/research/2026-11-25/webapp-managed-service/review.json",
@@ -428,7 +417,6 @@
       },
       "sources": [
         "benchmarks/agent-effectiveness/development/testeval-pilot-v2/native-profile.json",
-        "tools/_native_benchmark_runtime.py",
         "tools/prepare_testeval_inputs.py"
       ]
     },
@@ -795,12 +783,10 @@
         "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "docs/native-image-archives.md",
         "tests/test_native_image_archive.py",
         "tools/_native_image_archive.py",
-        "tools/_native_oci_image_archive.py",
-        "tools/grade_swe_skills_submission.py"
+        "tools/_native_oci_image_archive.py"
       ]
     },
     {
@@ -956,14 +942,19 @@
       ]
     },
     {
-      "id": "native-attempt-cleanup-review",
+      "id": "native-receipt-write-review",
       "review": {
-        "path": "artifacts/research/2026-12-02/native-attempt-cleanup-review/review.json",
-        "sha256": "8b4d5acff537bc7ea36f161383f31e04bfc6c1d7ba6a86515989e4bb561fe9ae"
+        "path": "artifacts/research/2026-12-02/native-receipt-write-review/review.json",
+        "sha256": "70266cf8c4c93e424561974a8e550c4aef770171d26c2248672684d9a2600969"
       },
       "sources": [
+        "tools/_native_benchmark_runtime.py",
+        "tools/grade_swe_skills_submission.py",
         "tools/run_swe_skills_trial.py",
+        "tests/test_native_benchmark_runtime.py",
+        "tests/test_grade_swe_skills_submission.py",
         "tests/test_native_trial_runner.py",
+        "docs/native-benchmark-controller.md",
         "docs/development-status.md"
       ]
     }
@@ -1360,6 +1351,7 @@
       "superseded_sources": [
         "docs/benchmark-execution-plan.md",
         "docs/native-benchmark-controller.md",
+        "tests/test_grade_swe_skills_submission.py",
         "tests/test_native_trial_runner.py",
         "tests/test_subject_toolchains.py",
         "tests/test_trial_context.py",
@@ -1422,6 +1414,7 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_native_benchmark_runtime.py",
         "tools/_native_benchmark_runtime.py"
       ]
     },
@@ -1554,6 +1547,7 @@
       "superseded_sources": [
         "docs/benchmark-execution-plan.md",
         "tests/test_collect_testeval_submission.py",
+        "tools/_native_benchmark_runtime.py",
         "tools/collect_testeval_submission.py"
       ]
     },
@@ -2076,6 +2070,27 @@
       },
       "superseded_sources": [
         "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/native-oci-archive-recovery/review.json",
+        "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tools/grade_swe_skills_submission.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/native-attempt-cleanup-review/review.json",
+        "sha256": "8b4d5acff537bc7ea36f161383f31e04bfc6c1d7ba6a86515989e4bb561fe9ae"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "tests/test_native_trial_runner.py",
+        "tools/run_swe_skills_trial.py"
       ]
     }
   ],

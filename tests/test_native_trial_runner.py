@@ -158,6 +158,26 @@ def invoke(attempt):
     return trials._run_controller(path, output, credential_source={"NATIVE_FIXTURE": "owned fixture credential"})
 
 
+@pytest.mark.parametrize("input_kind", ["baseline", "tree", "runtime"])
+def test_native_attempt_checks_input_overlap_before_writing(attempt, input_kind):
+    plan, output, state = attempt
+    protected = output.parent / "retained-input"
+    protected.mkdir(parents=True)
+    witness = protected / "witness.json"
+    witness.write_bytes(b"retained input")
+    admitted = trials.load_plan(plan)
+    if input_kind == "runtime":
+        admitted["runtime"]["roots"] = (protected,)
+    else:
+        admitted[input_kind] = protected
+    target = protected / "attempt"
+    result = trials._run_controller(plan, target, credential_source={"NATIVE_FIXTURE": "owned fixture credential"})
+    assert result["status"] == "harness_error" and result["score"] is None
+    assert result["stage"] == "admission" and result["error_type"] == "ValueError"
+    assert not target.exists() and witness.read_bytes() == b"retained input"
+    assert state["collection_calls"] == state["grade_calls"] == 0
+
+
 def test_native_cleanup_failure_withholds_a_completed_grade(attempt, monkeypatch):
     reserve = trials.temporary_trial_paths
 

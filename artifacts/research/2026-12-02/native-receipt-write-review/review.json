@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "8b482a96b87d08885596122ec8fa4f22c72e2b57",
+  "scope": "Native grading, transfer, receipt writes and isolated attempt and grader destinations.",
+  "source_sha256": {
+    "tools/_native_benchmark_runtime.py": "5c45c0aad2976fc9fad05c0271d057d2790d30cf2281dee64b76a76677de0d47",
+    "tools/grade_swe_skills_submission.py": "916e041641b35676b24662b8e941e71130cc7a84921b766028034356d225897b",
+    "tools/run_swe_skills_trial.py": "013b688657f5d58a026e05fafe339c8088fcce438cb9828526d76414142a0455",
+    "tests/test_native_benchmark_runtime.py": "dc13b221370937a1120d9c056fe1e995878ba5dfdf7a2aa85722404d97a6d268",
+    "tests/test_grade_swe_skills_submission.py": "aa6c838bda4af3aa5fa066bfb6d6e2b20c182ddd2b1d2e352ad578b5b73b3240",
+    "tests/test_native_trial_runner.py": "315665d344f809a8563def449d17d10f6c7bf9a52a0fa98ab787a6404b81cce0",
+    "docs/native-benchmark-controller.md": "8299156e76e0eabdc93ed1b9f091baaeba1b6bba53da5320f75748f6d6f542b2",
+    "docs/development-status.md": "c74833f1fb779e4359077bf522fc75a98f75665723d11efd5edf637330fe8ab6"
+  },
+  "artifacts": {
+    "controls.json": "a687ed063d03c6e220030538a4382f61167803db3e8dd0d44c7c585cabc0f597"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_native_benchmark_runtime.py",
+      "first_line": 1,
+      "last_line": 811,
+      "sha256": "5c45c0aad2976fc9fad05c0271d057d2790d30cf2281dee64b76a76677de0d47"
+    },
+    {
+      "path": "tools/grade_swe_skills_submission.py",
+      "first_line": 1,
+      "last_line": 649,
+      "sha256": "916e041641b35676b24662b8e941e71130cc7a84921b766028034356d225897b"
+    },
+    {
+      "path": "tools/run_swe_skills_trial.py",
+      "first_line": 1,
+      "last_line": 376,
+      "sha256": "013b688657f5d58a026e05fafe339c8088fcce438cb9828526d76414142a0455"
+    },
+    {
+      "path": "tools/transfer_benchmark_submission.py",
+      "first_line": 1,
+      "last_line": 261,
+      "sha256": "aa8abf2156e2274200360465dc8bf7b36e7218f7843c2682fe0d6d34414c6faa"
+    },
+    {
+      "path": "tools/_lib_b/io_utils.py",
+      "first_line": 1,
+      "last_line": 80,
+      "sha256": "370b18a72210d03170b8a5c6eff086ff0b039b0382220a25a12be2758c1f335c"
+    }
+  ],
+  "primary_research": [
+    {
+      "repository": "python/cpython",
+      "commit": "612dcabd3a85fde09c9887a91b7001681c2fd889",
+      "committed_on": "2026-11-22",
+      "path": "Doc/library/os.rst",
+      "blob": "c19a165ec49641b1dc4dd95bc0512f415861fcea",
+      "lines": [
+        [
+          1134,
+          1145
+        ],
+        [
+          2827,
+          2844
+        ]
+      ],
+      "observation": "Buffered writes need a flush before fsync. POSIX replacement is atomic when successful.",
+      "application": "Keep the receipt format, flush, fsync, and atomic replacement. Remove only the staging file owned by the failed write."
+    },
+    {
+      "repository": "pytest-dev/pytest",
+      "commit": "ae1d0ff57b8bd4252da9ade7353523ac0ac73281",
+      "release": "9.2.0",
+      "released_on": "2026-10-27",
+      "path": "doc/en/how-to/output.rst",
+      "blob": "7ea5091fe34f873535da54547c3ca9b16b0866ec",
+      "lines": [
+        [
+          592,
+          630
+        ]
+      ],
+      "observation": "JUnit XML uses an explicit output file and includes setup and teardown in default timings.",
+      "application": "Keep JUnit bytes separate from console streams, scoring results and cleanup state. Retain the publisher task runtime contract."
+    }
+  ],
+  "observations": [
+    "An ordinary failed buffered write or replacement no longer blocks a later write with its own stale staging file.",
+    "An exclusive open failure preserves the existing staging file. A successful replacement releases the staging name without unlinking a later writer.",
+    "The standalone grader rejects overlapping explicit input paths and requires a child of the ignored state root.",
+    "Trial plan validation and the protected path comparison occur before the attempt creates output or copies inputs.",
+    "Transfer verifies the exact capture and sealed delta before accepting reconstruction. Packet assembly and preflight bounds are the next review scope.",
+    "Transfer and grader source hashes participate in native qualification and historical artifacts remain available at their exact source revisions."
+  ]
+}

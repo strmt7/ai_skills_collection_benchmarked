@@ -154,6 +154,33 @@ def test_existing_grade_output_is_preserved(
     assert marker.read_bytes() == b"previous evidence"
 
 
+@pytest.mark.parametrize("parent", ["baseline", "submission"])
+def test_grade_rejects_output_inside_a_capture(
+    tmp_path: Path, frozen_task: dict[str, Any], monkeypatch: pytest.MonkeyPatch, parent: str
+) -> None:
+    monkeypatch.setattr(controller, "ROOT", tmp_path)
+    root = tmp_path / ".venv"
+    captures = {name: root / name for name in ("baseline", "submission")}
+    for capture in captures.values():
+        capture.mkdir(parents=True)
+        (capture / "result.json").write_bytes(b"retained capture\n")
+    output = captures[parent] / "new-grade"
+    with pytest.raises(ValueError, match="separate from its input paths"):
+        controller.grade(frozen_task, tmp_path / "runtime", captures["baseline"], captures["submission"], output)
+    assert not output.exists()
+    assert all(list(capture.iterdir()) == [capture / "result.json"] for capture in captures.values())
+
+
+def test_grade_rejects_a_missing_ignored_root_as_output(
+    tmp_path: Path, frozen_task: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(controller, "ROOT", tmp_path)
+    output = tmp_path / ".venv"
+    with pytest.raises(ValueError, match="new directory"):
+        controller.grade(frozen_task, tmp_path / "runtime", tmp_path / "base", tmp_path / "subject", output)
+    assert not output.exists()
+
+
 @pytest.mark.parametrize(
     "change", ["undeclared_path_mode", "missing_framework", "framework_from_source", "missing_project"]
 )

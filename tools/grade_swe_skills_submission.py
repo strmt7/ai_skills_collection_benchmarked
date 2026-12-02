@@ -375,8 +375,15 @@ def _run(
 
 def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path, output: Path) -> dict[str, Any]:
     """Grade a stopped subject's complete capture and retain every phase's evidence."""
-    if output.exists() or not output.resolve().is_relative_to(ROOT / ".venv"):
+    resolved_output = output.resolve()
+    evidence_root = ROOT / ".venv"
+    if output.exists() or resolved_output == evidence_root or not resolved_output.is_relative_to(evidence_root):
         raise ValueError("Native grade output must be a new directory in owned ignored state")
+    if any(
+        resolved_output.is_relative_to(path) or path.is_relative_to(resolved_output)
+        for path in (runtime.resolve(), baseline.resolve(), collection.resolve())
+    ):
+        raise ValueError("Native grade output must be separate from its input paths")
     output.mkdir()
     report: dict[str, Any] = {"status": "harness_error", "score": None, "model_requests": 0, "stage": "validate"}
     try:

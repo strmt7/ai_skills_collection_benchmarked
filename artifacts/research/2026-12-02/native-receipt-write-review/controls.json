@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "8b482a96b87d08885596122ec8fa4f22c72e2b57",
+  "scope": "Local CPU receipt-writer and destination controls using owned fixture files and directories.",
+  "model_requests": 0,
+  "failed_receipt_write": {
+    "before": {
+      "injected_error": "OSError",
+      "previous_bytes_retained": true,
+      "owned_staging_remained": true,
+      "retry_error": "FileExistsError",
+      "retry_succeeded": false
+    },
+    "after": {
+      "injected_error": "OSError",
+      "previous_bytes_retained": true,
+      "owned_staging_remained": false,
+      "retry_error": null,
+      "retry_succeeded": true
+    },
+    "existing_exclusive_staging_preserved": true,
+    "focused_fault_injection": [
+      "fsync",
+      "replace"
+    ]
+  },
+  "grade_output_inside_inputs": {
+    "before": {
+      "baseline": {
+        "returned_status": "harness_error",
+        "output_created": true,
+        "terminal_receipt_exists": true
+      },
+      "submission": {
+        "returned_status": "harness_error",
+        "output_created": true,
+        "terminal_receipt_exists": true
+      }
+    },
+    "after": {
+      "baseline": {
+        "raised": "ValueError",
+        "output_created": false,
+        "error": "Native grade output must be separate from its input paths"
+      },
+      "submission": {
+        "raised": "ValueError",
+        "output_created": false,
+        "error": "Native grade output must be separate from its input paths"
+      }
+    },
+    "capture_root_case": {
+      "before": {
+        "returned_status": "harness_error",
+        "output_created": true,
+        "terminal_receipt_exists": true
+      },
+      "after": {
+        "raised": "ValueError",
+        "output_created": false,
+        "error": "Native grade output must be a new directory in owned ignored state"
+      }
+    }
+  },
+  "attempt_output_inside_inputs": {
+    "before": {
+      "result_status": "harness_error",
+      "last_stage": "admission",
+      "attempt_directory_created_inside_capture": true,
+      "planned_inputs_written_inside_capture": true
+    },
+    "after": {
+      "tested_inputs": [
+        "baseline capture",
+        "captured source tree",
+        "runtime root"
+      ],
+      "status": "harness_error",
+      "stage": "admission",
+      "score": null,
+      "destination_created": false,
+      "retained_input_bytes_equal": true
+    }
+  },
+  "source_review_coverage_at_baseline": {
+    "revision": "8b482a96b87d08885596122ec8fa4f22c72e2b57",
+    "tracked_review_references": 111,
+    "reviews_with_explicit_file_ranges": 4,
+    "matching_files": 12,
+    "matching_reviewed_lines": 2588,
+    "fully_reviewed_files": 12,
+    "files": {
+      "artifacts/research/2026-12-02/publisher-report-review/census.py": {
+        "observed": 160,
+        "source_lines": 160,
+        "complete": true
+      },
+      "tests/test_dependency_lock.py": {
+        "observed": 151,
+        "source_lines": 151,
+        "complete": true
+      },
+      "tests/test_report_publisher_cohort.py": {
+        "observed": 77,
+        "source_lines": 77,
+        "complete": true
+      },
+      "tools/_catalog_publication.py": {
+        "observed": 382,
+        "source_lines": 382,
+        "complete": true
+      },
+      "tools/_lib_b/dependency_graphs.py": {
+        "observed": 76,
+        "source_lines": 76,
+        "complete": true
+      },
+      "tools/_lib_c/_catalog.py": {
+        "observed": 30,
+        "source_lines": 30,
+        "complete": true
+      },
+      "tools/_native_trial_plan.py": {
+        "observed": 286,
+        "source_lines": 286,
+        "complete": true
+      },
+      "tools/check_native_trial_readiness.py": {
+        "observed": 78,
+        "source_lines": 78,
+        "complete": true
+      },
+      "tools/package_skills.py": {
+        "observed": 668,
+        "source_lines": 668,
+        "complete": true
+      },
+      "tools/report_publisher_cohort.py": {
+        "observed": 198,
+        "source_lines": 198,
+        "complete": true
+      },
+      "tools/run_swe_skills_trial.py": {
+        "observed": 371,
+        "source_lines": 371,
+        "complete": true
+      },
+      "tools/verify_dependency_lock.py": {
+        "observed": 111,
+        "source_lines": 111,
+        "complete": true
+      }
+    }
+  },
+  "focused_tests": 263
+}

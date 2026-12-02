@@ -39,6 +39,35 @@ def _runtime(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, str
     return path, image_id
 
 
+@pytest.mark.parametrize("operation", ["fsync", "replace"])
+def test_failed_receipt_write_can_retry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, operation: str) -> None:
+    receipt = tmp_path / "receipt.json"
+    runtime.write_json(receipt, {"state": "previous"})
+    previous = receipt.read_bytes()
+
+    def fail(*args: object) -> None:
+        raise OSError("controlled receipt write failure")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(runtime.os, operation, fail)
+        with pytest.raises(OSError, match="controlled receipt write failure"):
+            runtime.write_json(receipt, {"state": "unfinished"})
+    assert receipt.read_bytes() == previous
+    assert not (tmp_path / "receipt.json.writing").exists()
+    runtime.write_json(receipt, {"state": "retried"})
+    assert receipt.read_bytes() == b'{\n  "state": "retried"\n}\n'
+
+
+def test_receipt_writer_preserves_an_existing_staging_file(tmp_path: Path) -> None:
+    receipt = tmp_path / "receipt.json"
+    staged = receipt.with_name(receipt.name + ".writing")
+    staged.write_bytes(b"existing exclusive writer")
+    with pytest.raises(FileExistsError):
+        runtime.write_json(receipt, {"state": "new"})
+    assert staged.read_bytes() == b"existing exclusive writer"
+    assert not receipt.exists()
+
+
 def test_runtime_rejects_cli_change_before_engine_use(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     spec, _ = _runtime(tmp_path, monkeypatch)
     (tmp_path / "docker.exe").write_bytes(b"changed")

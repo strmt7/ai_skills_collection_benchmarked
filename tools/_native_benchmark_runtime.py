@@ -26,12 +26,17 @@ def sha256(data: bytes) -> str:
 
 def write_json(path: Path, value: object) -> None:
     temporary = path.with_name(path.name + ".writing")
-    with temporary.open("x", encoding="utf-8", newline="\n") as stream:
-        json.dump(value, stream, indent=2)
-        stream.write("\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(temporary, path)
+    stream = temporary.open("x", encoding="utf-8", newline="\n")
+    try:
+        with stream:
+            json.dump(value, stream, indent=2)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
 
 
 def anonymous_registry_config() -> dict[str, object]:

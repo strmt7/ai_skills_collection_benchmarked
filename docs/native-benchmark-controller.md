@@ -10,10 +10,12 @@ is `batch1/python-packaging`.
 python tools/grade_swe_skills_submission.py --task task.json --runtime runtime.json --baseline-collection baseline/collection --submission-collection attempt/collection --output .venv/native-attempt
 ```
 
-Choose a new output directory under `.venv`. The caller must stop subject
-execution before using the repository's bounded collector. Supply its complete
-`collection` directories, including launch, process, native output and result
-receipts. Keep the pinned baseline capture separate from the attempted task.
+Choose a new child directory under `.venv` for grader output. Keep it separate
+from the runtime declaration and both capture directories. The caller must
+stop subject execution before using the repository's bounded collector.
+Supply its complete `collection` directories, including launch, process,
+native output and result receipts. Keep the pinned baseline capture separate
+from the attempted task.
 
 The controller returns exit code 0 for a task pass, 1 for a measured task
 failure and 2 for an incomplete or invalid grading operation. The final
@@ -460,6 +462,12 @@ must supply its admitted executable with `--installer`; no host PATH lookup is
 used. Selected imports are checked against the owned installation. This does
 not prove every transitive import or every task-specific build command works.
 Use unchanged project checks inside the subject sandbox to qualify each task.
+
+The native trial controller admits the frozen plan before creating the attempt
+directory. It checks the destination against the plan, baseline capture,
+captured source tree, and admitted runtime roots. A plan or destination error
+in this step returns a structured `harness_error` with exit code 2 before
+creating evidence at the requested path.
 
 Attempt evidence retains its exact plan, input assets, implementation sources,
 launch, transcript, process result, collection and native grading result.
