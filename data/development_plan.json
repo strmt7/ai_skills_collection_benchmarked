@@ -561,6 +561,11 @@
           "path": "artifacts/research/2026-12-02/stable-client-discovery/review.json",
           "sha256": "0bca755d1441e05d64b5eb35efc472c8cf55b89e98a0307540166f37e6d49327",
           "scope": "Offline stable-client discovery for maintained and baseline installed skills, with prospective model evaluation tracked separately."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/maintained-example-audit/review.json",
+          "sha256": "bead3e813c2db555245fdf18e67bf763949ba30c364c2be1603c36f9d2cb7b52",
+          "scope": "Exact Markdown block inventory for 19 maintained packages, compile-only results, and native verification of the documented async fragment."
         }
       ]
     },
@@ -909,6 +914,11 @@
           "path": "artifacts/research/2026-12-02/uv-01312-cocoindex/review.json",
           "sha256": "381ab9a3bdf504d1d0129d78e1935f3e281682cdca655166d8ff7a6e3b7a448e",
           "scope": "Linux CocoIndex cold setup and compatible graph on uv 0.13.12, real source index and search, and preserved primary and cleanup errors in the native command."
+        },
+        {
+          "path": "artifacts/research/2026-12-02/provider-import-architecture/review.json",
+          "sha256": "7306161e5c31f9564920010a25bc935792bef4cb0546ebd75d9e665a9234f5c7",
+          "scope": "Tool import inventory, reproducible argument handling, measured wheel-builder startup improvement, and exact offline wheel reconstruction."
         }
       ]
     },

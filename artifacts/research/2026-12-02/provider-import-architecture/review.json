@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "134c3985797bd191e9ee772c40719bd2a4ddc0c7",
+  "scope": "Direct Python tool import architecture and measured standalone Crawl4AI builder startup.",
+  "source_sha256": {
+    "tools/build_crawl4ai_wheel_linux.py": "fa04d864f0a04f89c5ad2ba01a4aa7b85165e0ef5f842fcfffc0b3a6f34d5101",
+    "artifacts/research/2026-12-02/provider-import-architecture/inventory.py": "60326ea78427e38c8a4f2f32416396d606e1828764ac1a16b5ff1a70d033427c",
+    "artifacts/research/2026-12-02/provider-import-architecture/measure_startup.py": "dd00c6266a2beaf7dbb408bcb06339c48293085c4a3c5d54a5beb528c9aa44f4",
+    "docs/development-status.md": "a2736f29b23dd6cd7c995049e7d4f102c2f1bb228a86d1914a521b0f9463572e"
+  },
+  "artifacts": {
+    "controls.json": "b3761e8cf3788011e5762156dffe12fdd3e703dfbc425a528b11826a1089465f"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/build_crawl4ai_wheel_linux.py",
+      "first_line": 1,
+      "last_line": 140,
+      "sha256": "fa04d864f0a04f89c5ad2ba01a4aa7b85165e0ef5f842fcfffc0b3a6f34d5101"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/provider-import-architecture/inventory.py",
+      "first_line": 1,
+      "last_line": 155,
+      "sha256": "60326ea78427e38c8a4f2f32416396d606e1828764ac1a16b5ff1a70d033427c"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/provider-import-architecture/measure_startup.py",
+      "first_line": 1,
+      "last_line": 49,
+      "sha256": "dd00c6266a2beaf7dbb408bcb06339c48293085c4a3c5d54a5beb528c9aa44f4"
+    }
+  ],
+  "observations": [
+    "The corpus contained 188 tool modules and 45,990 source lines. Direct eager local import edges formed an acyclic graph.",
+    "Before argument parsing, the wheel builder loaded both the CocoIndex setup and Windows launcher modules through its dependency tree.",
+    "The builder now imports provider dependencies when entering the build. Help and missing-argument output matched byte for byte.",
+    "Nine samples per variant measured lower median help startup time and peak resident memory.",
+    "An actual network-disabled build produced the same admitted wheel and matched all 87 runtime files."
+  ]
+}

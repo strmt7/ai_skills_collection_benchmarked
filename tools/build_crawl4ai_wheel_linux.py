@@ -13,16 +13,16 @@ import tarfile
 from pathlib import Path
 from typing import Any
 
-import prepare_crawl4ai_source as source
-import verify_crawl4ai_wheel as wheel
-from _catalog_publication import checked_path
-from _provider_launch import admit_owner, write_json
-from setup_crawl4ai_linux import ROOT, Crawler, native_environment, setup_lock
-
 
 def build(args: argparse.Namespace) -> dict[str, Any]:
     if sys.platform != "linux" or platform.machine() != "x86_64":
         raise ValueError("Crawl4AI wheel preparation requires Linux x86_64")
+    import prepare_crawl4ai_source as source
+    import verify_crawl4ai_wheel as wheel
+    from _catalog_publication import checked_path
+    from _provider_launch import admit_owner, write_json
+    from setup_crawl4ai_linux import ROOT, Crawler, native_environment, setup_lock
+
     inputs = ROOT / "toolchains/crawl4ai"
     pin = json.loads((inputs / "source.json").read_bytes())
     profile, _ = wheel.linux_profile(ROOT)

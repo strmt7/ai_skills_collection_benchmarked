@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "source_revision": "9198c38f07be94d8845392c0cb4ee995e07b0174",
+  "reproducer_sha256": "dd975a99dfc3b33ecc44f4c403f7f699138256c201ea288b555e4e5fb906c000",
+  "python": "3.14.10",
+  "pandoc": "3.1.11.1",
+  "node": "26.13.1",
+  "selected_overlays": 19,
+  "markdown_files": 72,
+  "code_blocks": 287,
+  "compiler_observations": {
+    "maintained": {
+      "found": 38,
+      "parsed": 35,
+      "parse_error": 1
+    },
+    "provenance": {
+      "found": 249,
+      "parse_error": 40,
+      "parsed": 123,
+      "node_strip_unsupported": 3
+    }
+  },
+  "documented_async_fragment": {
+    "path": "included/improved/skills/repository-conventions-current/SKILL.md",
+    "source_sha256": "4a7fea347cdcf45db596d16f5ce654b25bdb6c88abde1b1609557e0aa091f570",
+    "fence_line": 41,
+    "located_fragment": true,
+    "success_identity": true,
+    "failure_identity": true,
+    "abort_reason_identity": true
+  },
+  "replay_reproduced_all_diagnostic_rows": true,
+  "public_documentation": [
+    {
+      "url": "https://pandoc.org/MANUAL.html",
+      "status": 200,
+      "native_sha256": "eb0039d0cdd399e8d8543d09eb7473686ce1b5ffa358ab1afd916a00b45ac501",
+      "reviewed_extracted_lines": [
+        [
+          4694,
+          4701
+        ]
+      ],
+      "scope": "Source positions in the CommonMark family of input formats.",
+      "receipt_policy_passed": true
+    },
+    {
+      "url": "https://nodejs.org/download/release/v26.13.1/docs/api/module.html",
+      "status": 200,
+      "native_sha256": "6d6c42f07db716229758c49aebf6b30f8b0e90458f20f0b1daf9bd0e4ef0c93b",
+      "reviewed_extracted_lines": [
+        [
+          461,
+          483
+        ]
+      ],
+      "scope": "The strip-only TypeScript API syntax and supported options for the pinned Node release.",
+      "receipt_policy_passed": true
+    }
+  ]
+}

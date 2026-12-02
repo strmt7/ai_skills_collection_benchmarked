@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "134c3985797bd191e9ee772c40719bd2a4ddc0c7",
+  "scope": "Compile-only example audit and native async fragment replay on the selected maintained Markdown scope.",
+  "source_sha256": {
+    "artifacts/research/2026-12-02/maintained-example-audit/reproduce.py": "dd975a99dfc3b33ecc44f4c403f7f699138256c201ea288b555e4e5fb906c000",
+    "included/improved/skills/repository-conventions-current/SKILL.md": "4a7fea347cdcf45db596d16f5ce654b25bdb6c88abde1b1609557e0aa091f570"
+  },
+  "artifacts": {
+    "controls.json": "6e8aadb36ee340bba49004e893a09c4e9ed5f4a5aaf9ca66e58cd6a20dfe44d0"
+  },
+  "code_read_ranges": [
+    {
+      "path": "artifacts/research/2026-12-02/maintained-example-audit/reproduce.py",
+      "first_line": 1,
+      "last_line": 169,
+      "sha256": "dd975a99dfc3b33ecc44f4c403f7f699138256c201ea288b555e4e5fb906c000"
+    },
+    {
+      "path": "included/improved/skills/repository-conventions-current/SKILL.md",
+      "first_line": 1,
+      "last_line": 47,
+      "sha256": "4a7fea347cdcf45db596d16f5ce654b25bdb6c88abde1b1609557e0aa091f570"
+    }
+  ],
+  "observations": [
+    "Nineteen selected maintained packages contributed 72 Markdown files with exact committed normalized hashes.",
+    "The audit recorded 287 code blocks across maintained guidance and retained provenance. Thirty-five recognized maintained examples parsed as standalone code.",
+    "The documented async fragment preserved the original value, error and cancellation reason in a native Node fixture.",
+    "The standalone parser also reports original provenance contexts that require language or example-specific review.",
+    "Pandoc source positions and the pinned Node strip-only mode are bound to their primary documentation receipts."
+  ]
+}

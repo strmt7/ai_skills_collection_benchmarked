@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "source_revision": "9198c38f07be94d8845392c0cb4ee995e07b0174",
+  "builder_sha256": "fa04d864f0a04f89c5ad2ba01a4aa7b85165e0ef5f842fcfffc0b3a6f34d5101",
+  "tool_modules": 188,
+  "source_lines_parsed": 45990,
+  "eager_import_cycles": 0,
+  "startup_measurements": {
+    "samples_per_variant": 9,
+    "help_output_matches": true,
+    "missing_argument_output_matches": true,
+    "before": {
+      "import_events": 194,
+      "median_wall_time_ms": 101.26,
+      "median_peak_rss_kib": 24436,
+      "cocoindex_setup_imported": true,
+      "windows_launcher_imported": true
+    },
+    "after": {
+      "import_events": 103,
+      "median_wall_time_ms": 35.88,
+      "median_peak_rss_kib": 16192,
+      "cocoindex_setup_imported": false,
+      "windows_launcher_imported": false
+    }
+  },
+  "offline_wheel_reproduction": {
+    "archive_sha256": "2279e244bb73c2bbdfb2aff8dcfb957a7b2a1910a7fe680ac3df5512b9720a49",
+    "build_lock_sha256": "a0742c15ef6df0b6976de0333c7c66afc5ea8ba939e935bdab6e35abc8144bda",
+    "wheel_sha256": "c50d793384ac5ab2ac8f758e3e4c2b2135dd86adbc515565f149256b1f9c0e2c",
+    "runtime_lock_sha256": "0b627bee1567532121c73dc7fe014c5eb41f0254423af85d2ebf85628ea67881",
+    "runtime_files": 87
+  }
+}

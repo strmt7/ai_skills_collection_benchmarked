@@ -1095,7 +1095,6 @@
         "sha256": "8a00baaadca2e8bc36db7a0722719c1ea2a97e1d7e6325b990472852a5a6aef9"
       },
       "sources": [
-        "tools/build_crawl4ai_wheel_linux.py",
         "toolchains/crawl4ai/README.md"
       ]
     },
@@ -1119,7 +1118,29 @@
       },
       "sources": [
         "tools/cocoindex_linux_search.py",
-        "tests/test_setup_cocoindex_linux.py",
+        "tests/test_setup_cocoindex_linux.py"
+      ]
+    },
+    {
+      "id": "maintained-example-audit",
+      "review": {
+        "path": "artifacts/research/2026-12-02/maintained-example-audit/review.json",
+        "sha256": "bead3e813c2db555245fdf18e67bf763949ba30c364c2be1603c36f9d2cb7b52"
+      },
+      "sources": [
+        "artifacts/research/2026-12-02/maintained-example-audit/reproduce.py"
+      ]
+    },
+    {
+      "id": "provider-import-architecture",
+      "review": {
+        "path": "artifacts/research/2026-12-02/provider-import-architecture/review.json",
+        "sha256": "7306161e5c31f9564920010a25bc935792bef4cb0546ebd75d9e665a9234f5c7"
+      },
+      "sources": [
+        "tools/build_crawl4ai_wheel_linux.py",
+        "artifacts/research/2026-12-02/provider-import-architecture/inventory.py",
+        "artifacts/research/2026-12-02/provider-import-architecture/measure_startup.py",
         "docs/development-status.md"
       ]
     }
@@ -2434,13 +2455,23 @@
         "sha256": "8a00baaadca2e8bc36db7a0722719c1ea2a97e1d7e6325b990472852a5a6aef9"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/build_crawl4ai_wheel_linux.py"
       ]
     },
     {
       "review": {
         "path": "artifacts/research/2026-12-02/locked-release-build/review.json",
         "sha256": "9f0ec77de15e3b3f53db94d9d258a5b02b36cdf7b765c24b2712f893f70f02df"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/uv-01312-cocoindex/review.json",
+        "sha256": "381ab9a3bdf504d1d0129d78e1935f3e281682cdca655166d8ff7a6e3b7a448e"
       },
       "superseded_sources": [
         "docs/development-status.md"

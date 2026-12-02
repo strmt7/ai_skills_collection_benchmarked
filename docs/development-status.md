@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `9198c38f07be94d8845392c0cb4ee995e07b0174` as its published code baseline. The current update verifies uv 0.13.12 with the Linux CocoIndex provider and preserves native daemon failure diagnostics. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/9198c38f07be94d8845392c0cb4ee995e07b0174) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `134c3985797bd191e9ee772c40719bd2a4ddc0c7` as its published code baseline. The current update audits maintained code examples and reduces the wheel builder's argument-handling overhead. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/134c3985797bd191e9ee772c40719bd2a4ddc0c7) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -52,7 +52,8 @@ This handoff uses `9198c38f07be94d8845392c0cb4ee995e07b0174` as its published co
 | `d4169e3c` | Admit the Linux crawler profile and qualify offline skill discovery in Codex 0.173.0. | The serial suite passed 3,669 tests with 202 skips. Both skill archive formats discovered the same six routes. All five hosted Offline lanes and the collector passed, and the raw coverage reports matched 183 source files. |
 | `8d7e20bd` | Add managed Linux crawler setup and recovery. | The serial suite passed 3,674 tests with 202 skips. All five hosted Offline lanes and the collector passed, and the raw coverage reports matched 184 source files. |
 | `e4bdfeaa` | Reproduce the pinned Linux crawler wheel in a new local build stage. | The serial suite passed 3,675 tests with 202 skips. Five hosted coverage reports matched 185 source files. Two offline builds reproduced the wheel. |
-| `9198c38f` | Lock release build inputs and normalize the source archive. | The serial suite passed 3,678 tests with 202 skips. Two network-disabled builds produced identical archives and the normalized source reproduced the wheel. |
+| `9198c38f` | Lock release build inputs and normalize the source archive. | The serial suite passed 3,678 tests with 202 skips. Two offline builds reproduced both archives. Five hosted coverage reports matched 186 source files. |
+| `134c3985` | Preserve native CocoIndex startup errors and verify uv 0.13.12 on Linux. | The serial suite passed 3,679 tests with 202 skips. A fresh offline profile matched all 74 distributions, and a forced startup exit preserved both errors. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -227,22 +228,22 @@ python3 artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py
 
 ### Whole-repository code and architecture review
 
-The `9198c38f` inventory found 23,318 tracked blobs and 3,754,015 text lines. It found 1,974 recognized source and build files with 531,948 lines. Each review record identifies the exact file revision and ranges read, including runnable examples in Markdown. [Census baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/9198c38f07be94d8845392c0cb4ee995e07b0174)
+The `134c3985` inventory found 23,320 tracked blobs and 3,754,181 text lines. It found 1,974 recognized source and build files with 531,969 lines. Each review record identifies the exact file revision and ranges read, including runnable examples in Markdown. [Census baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/134c3985797bd191e9ee772c40719bd2a4ddc0c7)
 
 The reporting review covers the lock verifier, the publisher cohort reporter, and their tests. The cohort CLI now rejects a negative attempt count and a malformed configuration digest. Its valid default JSON reproduces the recorded cohort report byte for byte. The complete file census was reproduced with an independent implementation. [Lock review](../artifacts/research/2026-12-02/portable-report-lock/review.json) · [Cohort review](../artifacts/research/2026-12-02/publisher-report-review/review.json)
 
-At `9198c38f`, indexed review ranges matched 57 files and 13,018 lines, including 56 complete files. Add exact ranges as each file is read and verified. [Review range method](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+At `134c3985`, indexed review ranges matched 60 files and 14,043 lines, including 59 complete files. Add exact ranges as each file is read and verified. [Review range method](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 Use `--reviewed` to count the union of the recorded ranges whose file hashes match the selected commit. The count verifies the indexed review records against their exact artifact hashes. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision 9198c38f07be94d8845392c0cb4ee995e07b0174 --reviewed
+  --revision 134c3985797bd191e9ee772c40719bd2a4ddc0c7 --reviewed
 ```
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision 9198c38f07be94d8845392c0cb4ee995e07b0174 --files > source-census.json
+  --revision 134c3985797bd191e9ee772c40719bd2a4ddc0c7 --files > source-census.json
 ```
 
 1. Trace the catalog generator through its command, manifest readers, output writer, detached ZIP consumer, and regeneration tests. Check a fresh generated catalog against the committed bytes. Document which consumers depend on fields, ordering, and normalized file hashes before moving code. [Architecture inventory](repository-architecture-review.md)
@@ -251,6 +252,37 @@ python artifacts/research/2026-12-02/publisher-report-review/census.py \
 4. Use recent primary documentation to test architecture choices. Agent Skills documents progressive loading and paired evaluation with token costs. SWE-bench documents separate build and evaluation logs and a result cache keyed by run and instance. Use these references to check this repository's actual consumer and result identities before changing its interfaces. [Agent Skills specification](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx) · [Agent Skills evaluation guide](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/skill-creation/evaluating-skills.mdx) · [SWE-bench harness](https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/README.md)
 5. Use the managed Linux crawler for public-page research. Build the pinned wheel from source for a new installation, verify the live isolated browser, and record each document's native digest and relevant scope before citing it. [Linux build evidence](../artifacts/research/2026-12-02/linux-wheel-builder/controls.json) · [Crawl4AI setup](../toolchains/crawl4ai/README.md)
 6. Verify each refactor with the normal entry points and representative failure cases. Measure context, runtime, or artifact size where the change makes an efficiency claim. Retain independent task and scoring evidence for model performance claims. [Benchmark protocol](agent-trial-protocol.md)
+
+### Maintained Markdown examples and tool startup
+
+The scoped example audit read 72 Markdown files from 19 maintained packages
+and recorded 287 code blocks. Thirty-five recognized maintained snippets parsed
+as standalone code. One TypeScript fragment passed when wrapped in the async
+caller its guide specifies. The native fixture preserved the returned value,
+original error and cancellation reason. The retained provenance diagnostics
+need their documented compiler or surrounding example context.
+[Example controls](../artifacts/research/2026-12-02/maintained-example-audit/controls.json) · [Pandoc source positions](https://pandoc.org/MANUAL.html#extension-sourcepos) · [Node TypeScript parser](https://nodejs.org/download/release/v26.13.1/docs/api/module.html#modulestriptypescripttypescode-options)
+
+The direct import inventory parsed 45,990 lines across 188 Python tools at
+`9198c38f` and found zero eager cycles. The wheel builder now loads provider
+dependencies after argument parsing. Nine samples per variant measured median
+`--help` startup moving from 101.26 ms to 35.88 ms, median peak resident memory
+from 24,436 KiB to 16,192 KiB, and import events from 194 to 103. Help and missing
+argument output matched byte for byte. The offline build reproduced the admitted
+wheel and all 87 runtime files. [Startup and wheel controls](../artifacts/research/2026-12-02/provider-import-architecture/controls.json)
+
+```bash
+python3.14 artifacts/research/2026-12-02/maintained-example-audit/reproduce.py \
+  --revision 9198c38f07be94d8845392c0cb4ee995e07b0174 --node /path/to/node
+python3 artifacts/research/2026-12-02/provider-import-architecture/inventory.py \
+  --revision 9198c38f07be94d8845392c0cb4ee995e07b0174
+```
+
+For subsequent reviews, use the code block's source line and its surrounding
+instructions before changing the maintained example. Pair a native runtime
+control with each proposed behavior fix. For import changes, compare CLI output,
+startup samples and the actual operation with the pinned dependencies.
+[Skill review method](skill-improvement-method.md) · [Startup sampler](../artifacts/research/2026-12-02/provider-import-architecture/measure_startup.py)
 
 ### Catalog generation and detached delivery
 
