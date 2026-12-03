@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from pathlib import PurePosixPath
+from itertools import chain
 from typing import Any
 
 from _trial_collection_policy import ROOT_EXCLUSIONS, collection_policy, excluded_directory
@@ -66,11 +66,11 @@ def validate_manifest(record: Any, declared: dict[str, Any]) -> dict[str, Any]:
         omitted[path] = reason
     if list(omitted) != sorted(omitted):
         raise ValueError("source capture exclusions are not canonical")
-    names = [*files, *directories, *omitted]
     identities: set[str] = set()
     total_path_bytes = 0
-    for name in names:
-        relative_path(name, workspace=name not in omitted)
+    for name in chain(files, directories, omitted):
+        included = name not in omitted
+        relative_path(name, workspace=included)
         identity = name.casefold()
         if identity in identities:
             raise ValueError("source capture paths have conflicting file identities")
@@ -78,13 +78,16 @@ def validate_manifest(record: Any, declared: dict[str, Any]) -> dict[str, Any]:
         total_path_bytes += len(name.encode("utf-8"))
         if total_path_bytes > policy["max_total_path_bytes"]:
             raise ValueError("source capture path bytes exceed the frozen limit")
-        parents = [parent.as_posix() for parent in PurePosixPath(name).parents if parent.as_posix() != "."]
-        if any(parent not in directory_set for parent in parents):
-            raise ValueError("source capture is missing a parent directory")
-        candidates = [name, *parents] if name in directory_set else parents
-        if name not in omitted and any(excluded_directory(parent, policy) for parent in candidates):
+        excluded = included and name in directory_set and excluded_directory(name, policy) is not None
+        parent = name.rpartition("/")[0]
+        while parent:
+            if parent not in directory_set:
+                raise ValueError("source capture is missing a parent directory")
+            excluded = excluded or (included and excluded_directory(parent, policy) is not None)
+            parent = parent.rpartition("/")[0]
+        if excluded:
             raise ValueError("source capture includes a declared runtime or cache exclusion")
-        if len(PurePosixPath(name).parts) > policy["max_depth"] + (name in files):
+        if name.count("/") + 1 > policy["max_depth"] + (name in files):
             raise ValueError("source capture exceeds its frozen depth")
     total_bytes = 0
     for data in files.values():
@@ -102,11 +105,6 @@ def validate_manifest(record: Any, declared: dict[str, Any]) -> dict[str, Any]:
     if any(type(record[key]) is not int or record[key] != value for key, value in counts.items()):
         raise ValueError("source capture counts contradict its namespace")
     cache_directories = sum(path.casefold() not in ROOT_EXCLUSIONS for path in omitted)
-    if (
-        len(files) > policy["max_files"]
-        or len(directories) + cache_directories > policy["max_directories"]
-        or total_bytes > policy["max_total_bytes"]
-        or total_path_bytes > policy["max_total_path_bytes"]
-    ):
+    if len(directories) + cache_directories > policy["max_directories"] or total_bytes > policy["max_total_bytes"]:
         raise ValueError("source capture exceeds its frozen resource limits")
     return record

@@ -72,11 +72,12 @@ its input and retained the v1 transport constraints.
 
 ## Larger file inventories
 
-Set `policy_version` to `2` in a new, explicit collection policy to allow a
-declared `max_files` of up to 24,576. The earlier policy shape continues to
-allow up to 16,384. The versioned policy uses the same path, byte, directory
-and timeout bounds. The byte capture format still uses `collection_version`
-1. A version 2 topology sidecar independently describes split file contents.
+Choose the smallest collection policy that covers the verified source and all
+split parts. The original unversioned policy allows up to 16,384 files. Version
+2 allows up to 24,576 and version 3 allows up to 69,632. Set `policy_version`
+explicitly in a new policy for either larger limit. All three use the same path,
+byte, directory and timeout bounds. Byte captures use `collection_version` 1.
+A version 2 topology sidecar independently describes split files.
 
 The full pinned Metabase tree used `max_files` 18,000, `max_directories` 4,500,
 `max_total_bytes` 269,111,560 and a 300-second timeout. The original 16,384
@@ -92,10 +93,18 @@ required at least 1.7 GB of free storage for the five representations and
 filesystem overhead. Keep the exact policy and all three capture, topology
 and handoff digests in the receipt. [Reproducer](../artifacts/research/2026-12-03/large-source-collection-policy/reproduce.py)
 
-The exact GitLab tree inventory has 65,786 files and needs at least 65,787
-transport parts. Its 503,660,899 bytes and 4,144,124 projected path bytes fit
-the existing byte ceilings. Its object count exceeds both admitted policy
-versions. Qualify an explicit larger scope against the complete tree and
-budget for five representations, Git metadata and filesystem overhead.
-Windows transfer and common publisher admission remain separate steps.
-[Exact GitLab inventory](../artifacts/research/2026-12-03/large-source-collection-policy/controls.json)
+The full pinned GitLab tree used an explicit version 3 policy with `max_files`
+66,000 and `max_directories` 12,200. Its 65,787 parts hold 503,660,899 referenced
+bytes and use 4,144,124 projected path bytes. The 10,336,867-byte capture fits
+the existing 16 MiB manifest limit. Linux restored every one of the 65,786
+original Git blobs, all 12,102 directories, 282 executable bits and 12 symlinks.
+The original policy shapes rejected this full source.
+
+The GitLab reproducer checks the source archive and an exact raw Git blob for
+one transformed fixture. It rebuilds and checks the pinned Git root tree and
+verifies every native path, mode and blob again after materialization. It keeps
+at most two large transfer representations at a time and requires about
+1.43 GB of free storage in addition to the retained inputs. Run it on a POSIX
+filesystem with executable bits and symlinks. Qualify Windows, the exact Ruby
+runtime and the original task evaluator separately.
+[GitLab handoff and reproduction](../artifacts/research/2026-12-03/gitlab-source-handoff/README.md)

@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "source_baseline": "2698c6c85033e9524d763972542c9499d1bf8347",
+  "pinned_gitlab_handoff": {
+    "source_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "source_tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+    "official_archive_sha256": "29b78797724f9be191870498f78c122de9ec3d447e101e45eae17cf96602bfb0",
+    "verified_git_override_blob": "0c5e2c439ae34fe05d529efc85e6cd4930f92e1b",
+    "verified_git_trees": 12103,
+    "verified_git_blobs": 65786,
+    "native_directories": 12102,
+    "native_executables": 282,
+    "native_symlinks": 12,
+    "transport_parts": 65787,
+    "total_referenced_bytes": 503660899,
+    "declared_policy": {
+      "max_files": 66000,
+      "max_directories": 12200,
+      "max_depth": 32,
+      "max_file_bytes": 8388608,
+      "max_total_bytes": 503660899,
+      "max_total_path_bytes": 4194304,
+      "timeout_seconds": 300,
+      "excluded_directory_names": [
+        ".mypy_cache",
+        ".pytest_cache",
+        ".ruff_cache",
+        "__pycache__"
+      ],
+      "policy_version": 3
+    },
+    "collection_version": 1,
+    "topology_version": 2,
+    "capture_manifest_bytes": 10336867,
+    "capture_sha256": "2848bbc4da39f81fbd08eaafcec95ab4770859181a01bae9c994b0b6d0ed079c",
+    "topology_manifest_bytes": 11391,
+    "topology_sha256": "6f266ce7646441a6aada0650cd765ad1e5f8a6de04dced6fbfcde3d8f1938144",
+    "sealed_archive_bytes": 568268800,
+    "archive_sha256": "314cf34a841efd5eb19a0c86db8fe7b157f546a8d62f8eeffc9e22376b591a77",
+    "legacy_and_version_2_rejected_complete_tree": true,
+    "source_executed": false,
+    "counted_model_attempts": 0
+  },
+  "linux_interpreters": [
+    "Python 3.11.18",
+    "Python 3.12.14",
+    "Python 3.14.10"
+  ],
+  "portable_reproducer_sha256": "be99fb21352d81e7bcc6821c98e4eb95e72d2f22c3993245f4867679393ad6b9",
+  "authoritative_archive_and_git_inventory": {
+    "public_archive_url": "https://api.github.com/repos/gitlabhq/gitlabhq/tarball/d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "public_archive_bytes": 155566437,
+    "git_inventory_sha256_with_sizes": "c21c6312d7d0b2722b45bb4d5eadbbe05e599d1ccff867513eab46a6fbc1aff2",
+    "archive_paths_matching_git_objects_before_correction": 77887,
+    "archive_transformed_paths": 1,
+    "projected_path_bytes": 4144124
+  },
+  "official_archive_references": [
+    {
+      "url": "https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives",
+      "status_code": 200,
+      "sha256": "53ba1953f30f4cf50bf3b7bf00039bd3ebaf79c90faf2f03b9901082d68eeb64",
+      "reviewed_lines": [
+        {
+          "line": 191,
+          "text": "Source code archives are available at specific URLs for each repository. For example, consider the repository `github/codeql`. There are different URLs for downloading a branch, a tag, or a specific commit ID."
+        },
+        {
+          "line": 201,
+          "text": "* An archive of a commit ID will always have the same file contents whenever it's requested, assuming the commit ID is still in the repository and the repository's name has not changed."
+        },
+        {
+          "line": 202,
+          "text": "* Because branches and tags can move to different commit IDs, future downloads of an archive may have different contents than previously downloaded archives of the same branch or tag. Assuming the branch or tag still points at the same commit ID, it will have the same file contents."
+        },
+        {
+          "line": 203,
+          "text": "* The exact compression settings used to generate a zipball or tarball may change over time. The extracted contents won't change if the branch or tag doesn't change, but the outer compressed archive may have a different byte layout. GitHub will give at least six months' notice before changing compre"
+        },
+        {
+          "line": 207,
+          "text": "If you rely on stability of source code archives for reproducibility (ensuring you always get identical files inside the archive), we recommend using the [archives REST API](https://docs.github.com/en/rest/repos/contents#download-a-repository-archive-tar) with a commit ID for `:ref`. Using the commi"
+        }
+      ]
+    },
+    {
+      "url": "https://git-scm.com/docs/gitattributes",
+      "status_code": 200,
+      "sha256": "772efd14be7aa05d533c98b37054afa7e2da4d8a2d883be62f0f832e71ddabb6",
+      "reviewed_lines": [
+        {
+          "line": 810,
+          "text": "####  [](https://git-scm.com/docs/gitattributes#_export_ignore)`export-ignore`"
+        },
+        {
+          "line": 811,
+          "text": "Files and directories with the attribute `export-ignore` won’t be added to archive files."
+        },
+        {
+          "line": 812,
+          "text": "####  [](https://git-scm.com/docs/gitattributes#_export_subst)`export-subst`"
+        },
+        {
+          "line": 813,
+          "text": "If the attribute `export-subst` is set for a file then Git will expand several placeholders when adding this file to an archive. The expansion depends on the availability of a commit ID, i.e., if [git-archive[1]](https://git-scm.com/docs/git-archive) has been given a tree instead of a commit or a ta"
+        }
+      ]
+    }
+  ],
+  "bounded_capture_validation": {
+    "source_capture_sha256": "c8611501c60e0a9fe2f6875c7293ce413fcad985654b6462054b6cbe20493d5a",
+    "source_manifest_files": 17898,
+    "source_manifest_bytes": 3200362,
+    "small_namespace_parity": {
+      "accepted": 50,
+      "rejected": 18382,
+      "different_rejection_order": 0
+    },
+    "accepted_capture_unchanged": true,
+    "timings_seconds": {
+      "baseline": [
+        0.706009,
+        0.681779,
+        0.683412,
+        0.681662,
+        0.686222,
+        0.704309,
+        0.683048,
+        0.675036
+      ],
+      "candidate": [
+        0.368307,
+        0.377003,
+        0.385366,
+        0.363482,
+        0.388516,
+        0.372819,
+        0.392537,
+        0.376312
+      ]
+    },
+    "median_seconds": {
+      "baseline": 0.68323,
+      "candidate": 0.376657
+    },
+    "python_peak_bytes": {
+      "baseline": 5542220,
+      "candidate": 5451327
+    }
+  },
+  "official_python_reference": {
+    "url": "https://docs.python.org/3.14/builtins/stdtypes.html",
+    "status_code": 200,
+    "native_sha256": "1ff09a9ee37e4f353439ad7614ec83692593912b890c9b51a076a0e65a97eaf0",
+    "reviewed_lines": [
+      {
+        "line": 1487,
+        "text": "str.rpartition(_sep_ , _/_)[¶](https://docs.python.org/3.14/builtins/stdtypes.html#str.rpartition \"Link to this definition\") "
+      },
+      {
+        "line": 1489,
+        "text": "Split the string at the last occurrence of _sep_ , and return a 3-tuple containing the part before the separator, the separator itself, and the part after the separator. If the separator is not found, return a 3-tuple containing two empty s"
+      }
+    ]
+  },
+  "gitlab_publisher_ruby_component": {
+    "publisher_manifest_sha256": "fa5497839a3891571a70a5b8eb22ce510bf1932d801a4086fef78eb02c4406f5",
+    "publisher_configuration_sha256": "2796f0efe66516290fe0f987bd033ce5f9d52987f29f0b8af856f82f660ad37e",
+    "verified_runtime_layers": [
+      {
+        "layer": 1,
+        "stored_bytes": 177052563,
+        "stored_sha256": "sha256:5741642cfeeed3028f90de00d549fe26bfba5246a9df01de647f492db476b106",
+        "expanded_bytes": 519618560,
+        "diff_id": "sha256:15eaf9017752b97b8452ff38a140e855d594442774b90673ae81d319c407620c",
+        "members": 16840
+      },
+      {
+        "layer": 2,
+        "stored_bytes": 8411748,
+        "stored_sha256": "sha256:ae9d095391303a9b75ea1ccd2dffd90018b37171f49b899bf508af50003608cd",
+        "expanded_bytes": 33434112,
+        "diff_id": "sha256:77441d2b49286c3ee3f39bbe855aa374250887dff74f0c66eabcacd47e37e40b",
+        "members": 2289
+      }
+    ],
+    "pinned_project_runtime": {
+      "pinned_gitlab_ruby_version": "3.3.10",
+      "locked_ruby": null,
+      "locked_bundler": "2.7.1",
+      "locking_files": {
+        ".ruby-version": {
+          "sha256": "92946641ce45f0abdac522e48f71b115adf8da98953fb1552ffa0d0a8852d56e",
+          "git_blob": "5f6fc5edc2f9850e0cd2dcae63959e206d450051",
+          "bytes": 7
+        },
+        "Gemfile": {
+          "sha256": "82936740df77f06fc0727c86b41564405be222132a47856355b8657d8256a712",
+          "git_blob": "3173b12f17329d8bcb3e902be88132137f365a3a",
+          "bytes": 51226
+        },
+        "Gemfile.lock": {
+          "sha256": "cd09f53d7952498cc91f6747674218d6c49276db432087bf7a5300432395a1be",
+          "git_blob": "e061b89124a9d711132cb2c036c931f5b51f3669",
+          "bytes": 69061
+        }
+      },
+      "lock_sections": [
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "PATH",
+        "GEM",
+        "PLATFORMS",
+        "DEPENDENCIES",
+        "BUNDLED WITH"
+      ],
+      "locked_dependency_records": 746,
+      "complete_dependency_graph_restored": false,
+      "original_verifier_executed": false,
+      "counted_model_attempts": 0
+    },
+    "component_inventory": {
+      "verified_regular_files": 2706,
+      "total_verified_bytes": 27284198,
+      "unselected_symbolic_links": 5,
+      "restored_component_symbolic_links": {
+        "usr/bin/ruby": "ruby3.2",
+        "usr/lib/x86_64-linux-gnu/libruby-3.2.so.3.2": "libruby-3.2.so.3.2.3"
+      },
+      "inventory_sha256": "3aba251160cb330b1d896c71847d1b3265ab02d19be6c9fb12396b8008812dac",
+      "exact_executable_and_library": {
+        "usr/bin/bundle": {
+          "bytes": 560,
+          "mode": 493,
+          "sha256": "65a2c3d65783875ccc77ec41662d62f20652b89b4f0c9a7f872115a1dfd4671e",
+          "layer": 1
+        },
+        "usr/bin/bundle3.2": {
+          "bytes": 563,
+          "mode": 493,
+          "sha256": "8cbf945433f05c820c62834de613cca4047a57c2468ab72e54dd11515a8e630b",
+          "layer": 1
+        },
+        "usr/bin/bundler3.2": {
+          "bytes": 565,
+          "mode": 493,
+          "sha256": "d26200826bc55625ab8ce49b6db472976c70bc5758ca74a8b5e70c8836ca9f2c",
+          "layer": 1
+        },
+        "usr/bin/ruby3.2": {
+          "bytes": 14488,
+          "mode": 493,
+          "sha256": "d6c7cf5255d3342926f9e6fc737991fc4a1b79a204344c0443089a0cfeac94f8",
+          "layer": 1
+        },
+        "usr/lib/x86_64-linux-gnu/libruby-3.2.so.3.2.3": {
+          "bytes": 3836456,
+          "mode": 420,
+          "sha256": "f7c36ef56d6829005b166974ce090ba775831f99d5ec8fff3234b96721e5c1ea",
+          "layer": 1
+        }
+      },
+      "image_loaded": false,
+      "original_verifier_started": false,
+      "counted_model_attempts": 0
+    },
+    "offline_runtime_controls": {
+      "syntax_exit": 0,
+      "syntax_matched": true,
+      "yaml_exit": 0,
+      "ruby_version": "3.2.3",
+      "bundler_exit": 0,
+      "bundler_version": "2.4.20",
+      "network_isolated": true,
+      "uses_compatible_host_system_libraries": true,
+      "image_loaded": false,
+      "original_verifier_started": false,
+      "counted_model_attempts": 0
+    },
+    "original_evaluator": {
+      "identities": {
+        "gitlab-ci-patterns.md": {
+          "path": "tasks/batch7/gitlab-ci-patterns.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0b206e057330e2063f3220766f7078563949dacf",
+          "size": 5785,
+          "url": "https://api.github.com/repos/ControllableModel/SWE-Skills-Bench/git/blobs/0b206e057330e2063f3220766f7078563949dacf",
+          "sha256": "08c91e85bf0445abd1d35d50900b2dc5ce0b0fb623e9675e9f7ae7511a884437"
+        },
+        "test_gitlab_ci_patterns.py": {
+          "path": "tests/batch7/test_gitlab_ci_patterns.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "03be2d3d5785c6ab6352e4abda0157f2d7c97508",
+          "size": 6657,
+          "url": "https://api.github.com/repos/ControllableModel/SWE-Skills-Bench/git/blobs/03be2d3d5785c6ab6352e4abda0157f2d7c97508",
+          "sha256": "2417be0176bdc40b399c089101d855f2fb3745a6da5546a0ed2190d0a376ef5a"
+        }
+      },
+      "contract": {
+        "imports": [
+          "os",
+          "pytest",
+          "re",
+          "subprocess"
+        ],
+        "test_functions": 23,
+        "subprocess_sites": [
+          {
+            "line": 143,
+            "entry": "run",
+            "selectors": [
+              "ruby",
+              "-c"
+            ]
+          },
+          {
+            "line": 153,
+            "entry": "run",
+            "selectors": [
+              "ruby",
+              "-c"
+            ]
+          },
+          {
+            "line": 163,
+            "entry": "run",
+            "selectors": [
+              "bundle",
+              "exec"
+            ]
+          }
+        ],
+        "workspace_roots": [
+          "/workspace/gitlabhq"
+        ],
+        "original_verifier_executed": false,
+        "counted_model_attempts": 0
+      }
+    },
+    "official_ruby_references": [
+      {
+        "url": "https://www.ruby-lang.org/en/downloads/releases/",
+        "status_code": 200,
+        "sha256": "0573f129d44d65e31b941f1c01a7eb5f9a625e0391943caa40805f8cd6554cd4",
+        "reviewed_lines": [
+          {
+            "line": 76,
+            "text": "| Ruby 3.3.10  | 2025-10-23  | [download](https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.10.tar.gz)  | [more...](https://www.ruby-lang.org/en/news/2025/10/23/ruby-3-3-10-released/)  |"
+          }
+        ]
+      },
+      {
+        "url": "https://www.ruby-lang.org/en/news/2025/10/23/ruby-3-3-10-released/",
+        "status_code": 200,
+        "sha256": "989fd3177cf2ad881829795e5792a243ea18da21aba6b7fb6a82a6cf798d7736",
+        "reviewed_lines": [
+          {
+            "line": 30,
+            "text": "* <https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.10.tar.gz>"
+          },
+          {
+            "line": 33,
+            "text": "SIZE: 22233705"
+          },
+          {
+            "line": 35,
+            "text": "SHA256: b555baa467a306cfc8e6c6ed24d0d27b27e9a1bed1d91d95509859eac6b0e928"
+          }
+        ]
+      }
+    ],
+    "project_version_offline_control": {
+      "exit": 0,
+      "ruby_3_3_10_control_passed": true,
+      "psych_version": "5.1.2",
+      "bundler_version": "2.7.1",
+      "network_isolated": true,
+      "make_jobs": 1,
+      "original_verifier_started": false,
+      "benchmark_attempts": 0,
+      "ruby_build_sha256": "c4e8244058d6b68a750cffe9b1ea1edd36d568824e9060814f73bd31207e0fd8"
+    },
+    "project_version_inputs": {
+      "ruby_source": {
+        "url": "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.10.tar.gz",
+        "bytes": 22233705,
+        "sha256": "b555baa467a306cfc8e6c6ed24d0d27b27e9a1bed1d91d95509859eac6b0e928"
+      },
+      "bundler_archive": {
+        "url": "https://rubygems.org/gems/bundler-2.7.1.gem",
+        "bytes": 456192,
+        "sha256": "0ad5a002a879776b2a98be652f557ac8731be3353612d63fa4ef1b2706dc1e0b"
+      },
+      "bundler_metadata_url": "https://rubygems.org/api/v2/rubygems/bundler/versions/2.7.1.json",
+      "runtime_executed": false,
+      "benchmark_attempts": 0
+    },
+    "verified_debian_libyaml_headers": {
+      "verified_release": {
+        "url": "https://deb.debian.org/debian/dists/trixie/InRelease",
+        "bytes": 140420,
+        "sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+        "signature_verified": true,
+        "keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017"
+      },
+      "verified_index": {
+        "url": "https://deb.debian.org/debian/dists/trixie/main/binary-amd64/Packages.xz",
+        "bytes": 9679304,
+        "sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412"
+      },
+      "pinned_headers": {
+        "url": "https://deb.debian.org/debian/pool/main/liby/libyaml/libyaml-dev_0.2.5-2_amd64.deb",
+        "bytes": 63380,
+        "sha256": "4fb387d7b81dfe85dff67e371c0d77ee024a9aad921c368bcfc91c3b4b70a145"
+      },
+      "artifact_version": "0.2.5-2",
+      "header_sha256": "de39c9fc2b2c8584775e6d0dc0f13c8e778ceba47d419cff9d85465ca35d6954",
+      "host_system_package_installed": false
+    }
+  },
+  "black_offline_formatter_component": {
+    "source_commit": "8dcc4865c8f9a2769411db5638927696172cdf75",
+    "source_tree": "15bacf54c6999bb03e74464cd5c76420aad955ea",
+    "wheel_sha256": "e37ba2133740b0989cbcfe419aea5e3c59c636cfdc7fe4be042ad0dcc19bc54d",
+    "wheel_bytes": 212508,
+    "built_version": "black, 0.1.dev1+g8dcc4865c (compiled: no)",
+    "native_format_output_matched": true,
+    "native_check_accepted_formatted_source": true,
+    "native_check_rejected_format_drift": true,
+    "built_from_shallow_checkout": true,
+    "network_isolated_during_build_and_run": true,
+    "frozen_publisher_evaluator_started": false,
+    "benchmark_admitted": false
+  },
+  "black_component_dependency_graph": {
+    "component_dependency_modules": {
+      "click": "8.5.1",
+      "hatch-fancy-pypi-readme": "25.1.0",
+      "hatch-vcs": "0.5.0",
+      "vcs-versioning": "2.6.0",
+      "pathspec": "1.1.1",
+      "hatchling": "1.33.0",
+      "mypy_extensions": "1.2.0",
+      "tomlkit": "0.15.3",
+      "platformdirs": "4.14.9",
+      "pluggy": "1.7.0",
+      "setuptools": "84.2.1",
+      "packaging": "26.4",
+      "setuptools-scm": "10.3.4",
+      "trove-classifiers": "2026.9.21.13",
+      "pytokens": "0.4.1"
+    },
+    "closed_wheel_graph_sha256": "993b5f73ea5d03b2c3598f972ce72ec665028d54062b28677ab5a98c183861c0",
+    "package_index": "https://pypi.org/simple",
+    "verified_install_requires_hashes": true,
+    "publisher_equivalent_runtime": false,
+    "original_evaluator_executed": false
+  },
+  "black_exact_publisher_pytest_layer": {
+    "stored_bytes": 10599155,
+    "stored_sha256": "sha256:f2d2606c87c490e4c0e5f22691c44154e50486e750cdd403576a41699f08d2c5",
+    "expanded_bytes": 34504192,
+    "diff_id": "sha256:415a6c7ed1daa6c92f2d14f798a695b64284d23fd19aa95617e3073c5009c5f3",
+    "archive_members": 2846,
+    "publisher_python_test_packages": [
+      {
+        "module": "iniconfig",
+        "version": "2.3.0",
+        "archive_path": "usr/local/lib/python3.12/dist-packages/iniconfig-2.3.0.dist-info/METADATA",
+        "sha256": "40d773f84e4e112f495bbf4f1be9cbd2d456c0aeb6ef5311f75d1bf322f2165b"
+      },
+      {
+        "module": "packaging",
+        "version": "26.0",
+        "archive_path": "usr/local/lib/python3.12/dist-packages/packaging-26.0.dist-info/METADATA",
+        "sha256": "3362bb7d6a26da2962ba8daaa4785cd0bacac21aba908a1195cc8f59580a265a"
+      },
+      {
+        "module": "pluggy",
+        "version": "1.6.0",
+        "archive_path": "usr/local/lib/python3.12/dist-packages/pluggy-1.6.0.dist-info/METADATA",
+        "sha256": "7438c35ee25a095eb7416f84b461c2d74425c5e734ad54c3912453c65244e01c"
+      },
+      {
+        "module": "pygments",
+        "version": "2.19.2",
+        "archive_path": "usr/local/lib/python3.12/dist-packages/pygments-2.19.2.dist-info/METADATA",
+        "sha256": "7ae100d67d67006c6479803dd835fcf47a9b59fac794441ea8e66aa7f5984d82"
+      },
+      {
+        "module": "pytest",
+        "version": "9.0.2",
+        "archive_path": "usr/local/lib/python3.12/dist-packages/pytest-9.0.2.dist-info/METADATA",
+        "sha256": "14131718cc1f40cfecb5eac338037029a519b6392876100afec1e949f023d1ed"
+      }
+    ],
+    "component_executed": false,
+    "image_imported": false
+  },
+  "black_original_evaluator_contract": {
+    "pinned_publisher_commit": "4d3450d9216a590a8726fcb3604b5143daca776b",
+    "exact_task_and_verifier": {
+      "publisher-task.md": {
+        "bytes": 3186,
+        "git_blob": "09211bd91e7b0211536a98f9eff1a21abd0e12ed",
+        "sha256": "33b0cc653382e7c5d1fe505fdfcfb8c45dfdf7806ac1d1eaf03db5d68a95b20c"
+      },
+      "publisher-verifier.py": {
+        "bytes": 19313,
+        "git_blob": "9e8d796d535ddd6cfcc546285cd0488db3ab2a5f",
+        "sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf"
+      }
+    },
+    "imports": [
+      "os",
+      "subprocess",
+      "textwrap"
+    ],
+    "subprocess_sites": [
+      {
+        "line": 75,
+        "launcher": "subprocess.run",
+        "literal_command_selectors": [
+          "python",
+          "-c"
+        ],
+        "timeout": []
+      },
+      {
+        "line": 141,
+        "launcher": "subprocess.run",
+        "literal_command_selectors": [
+          "python",
+          "-c"
+        ],
+        "timeout": [
+          120
+        ]
+      },
+      {
+        "line": 446,
+        "launcher": "subprocess.run",
+        "literal_command_selectors": [
+          "python",
+          "-m",
+          "mypy"
+        ],
+        "timeout": [
+          600
+        ]
+      },
+      {
+        "line": 466,
+        "launcher": "subprocess.run",
+        "literal_command_selectors": [
+          "python",
+          "-m",
+          "-q"
+        ],
+        "timeout": [
+          600
+        ]
+      },
+      {
+        "line": 486,
+        "launcher": "subprocess.run",
+        "literal_command_selectors": [
+          "python",
+          "-c"
+        ],
+        "timeout": [
+          120
+        ]
+      }
+    ],
+    "test_functions": 19,
+    "workspace_roots": [
+      "/workspace/black"
+    ],
+    "original_evaluator_executed_during_contract_review": false,
+    "counted_model_attempts": 0
+  },
+  "common_benchmark_admission": false,
+  "counted_model_attempts": 0
+}

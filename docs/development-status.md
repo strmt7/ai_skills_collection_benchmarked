@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `dce6257211486f737b8de3968e48a85e8e3487fd` as its published code baseline. The current update completes the pinned Show HN skill review and qualifies discovery of an experimental readiness guide. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/dce6257211486f737b8de3968e48a85e8e3487fd) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `2698c6c85033e9524d763972542c9499d1bf8347` as its published code baseline. The current update qualifies the full pinned GitLab source handoff, speeds up capture validation and records offline Black and Ruby component controls. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/2698c6c85033e9524d763972542c9499d1bf8347) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -50,8 +50,8 @@ python tools/report_publisher_cohort.py --json > .venv/publisher-cohort.json
 
 ### Restore the original filesystem contract
 
-1. Bind each admitted source snapshot to the original repository, commit, tree, paths, and mode inventory. The full pinned trees contain executables in 11 projects and symlinks in five, with zero Git submodule entries. Metabase has 17,897 tracked leaves and GitLab has 65,786. Both exceed the 16,384-file legacy ceiling. The Metabase control restored its complete source under an explicit version 2 policy. GitLab needs at least 65,787 transport parts, above the 24,576-file limit for that version.
-2. The POSIX projection binds Git executable bits and verbatim link targets to the existing v1 byte capture. Seven complete pinned trees have passed Linux handoff controls. The five latest controls used empty baselines to transfer 1,606 blobs, including 17 executables and two symlinks. Verify the topology receipt in the native controller before invoking a task. [Transfer guide](native-source-topology.md) · [Five complete handoffs](../artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/roundtrips.json)
+1. Bind each admitted source snapshot to the original repository, commit, tree, paths, and mode inventory. The full pinned trees contain executables in 11 projects and symlinks in five, with zero Git submodule entries. Metabase has 17,897 tracked leaves and GitLab has 65,786. Both exceed the 16,384-file legacy ceiling. The Metabase control restored its complete source under an explicit version 2 policy. GitLab restored all 65,786 blobs using 65,787 transport parts under an explicit version 3 policy.
+2. The POSIX projection binds Git executable bits and verbatim link targets to the existing v1 byte capture. Nine complete pinned trees have passed Linux handoff controls. The five smaller recent controls used empty baselines to transfer 1,606 blobs, including 17 executables and two symlinks. Verify the topology receipt in the native controller before invoking a task. [Transfer guide](native-source-topology.md) · [Five complete handoffs](../artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/roundtrips.json)
 3. Use a prospectively qualified large-file projection for tasks that need it. The complete pinned TanStack tree passed a 2,351-part handoff and restored 2,349 Git blobs. Scoped tests also restored the 10,003,571-byte Prometheus fixture and the 22,288,212-byte Nx asset. The full Prometheus tree includes a root `AGENTS.md` prohibited by the current workspace context policy, and the full Nx tree needs additional disk space for the transfer copies. [Large-file evidence](../artifacts/research/2026-12-02/native-large-files/review.json)
 4. Qualify Windows capture and handoff separately. Check metadata for ordinary executables and in-tree links on both sides, verify the final tree identity, and run the task's normal invocation. Retain the exact outcome when a source requires a link topology or filesystem behavior outside the supported scope.
 5. Use only the selected source scope and original dependency graph for publisher execution. Verify source path handling, runtime ownership, and original evaluator behavior. The restored pydicom source built a wheel with hash-pinned Flit Core and read back a synthetic DICOM sample. Two runs produced identical receipts, wheel hashes, and DICOM hashes. [Transfer implementation](../tools/transfer_benchmark_submission.py) · [Native trial planning](../tools/_native_trial_plan.py) · [Pinned source-build evidence](../artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/review.json)
@@ -90,8 +90,8 @@ uv pip sync --offline --require-hashes --no-index --find-links /verified/wheels 
 | Bats shell testing | Unit test | Carry the qualified Linux source snapshot through the native handoff. Qualify any future corrected publisher protocol separately. |
 | TanStack Query patterns | Unit test | Resolve the exact Node image, preserve links and workspace identity, and qualify the full original test graph. |
 | GraphQL schema design | Unit test | Use the verified Apollo source handoff. Reconcile the original publisher runtime with the retained dependency and compile controls, then replay the original score. |
-| GitLab CI patterns | Unit test | Preserve the entire pinned source tree and qualify the publisher Ruby and task dependency graph. |
-| Mypy type checking | Unit test | Use the verified Black source handoff. Qualify the exact Python publisher dependencies and original native verifier. |
+| GitLab CI patterns | Unit test | Carry forward the full-tree handoff and recovered Ruby control. Resolve the Bundler version and gem graph, then run the original evaluator. |
+| Mypy type checking | Unit test | Use the verified Black source handoff and offline formatter control. Qualify publisher Python dependencies, Mypy and nested Pytest through the original verifier. |
 
 The source mode inventory describes the files at each pinned project tree. A mode count is an input to native qualification. Required execution semantics depend on the task's actual commands. [Mode inventory](../artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json) · [Recorded cohort](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 
@@ -749,12 +749,26 @@ skips. The control used the exact publisher Pytest 9.0.2 packages on locked
 Python 3.12.14. Retain the baseline and qualify the complete publisher setup
 and independent scorer before any model comparison. [Publisher component receipts](../artifacts/research/2026-12-03/large-source-collection-policy/controls.json)
 
-GitLab's complete pinned tree and all 12,103 Git tree objects verified from
-official metadata. The 503,660,899 referenced bytes and 4,144,124 projected
-path bytes fit existing ceilings. The 65,787 projected file parts need
-a larger explicit limit. Download the complete pinned source blobs, size the
-transfer copies and qualify a suitable policy before its publisher replay.
-[Git tree format](https://git-scm.com/docs/git-ls-tree)
+GitLab's complete pinned source passed projection, archive sealing, restore and
+native materialization with an explicit version 3 policy. Verify all 65,786
+blobs, 282 executable bits and 12 symlinks under the controller before
+qualifying the publisher Ruby graph and original evaluator. The capture
+validator preserved all outcomes across 18,432 namespace cases. On the actual
+Metabase capture it reduced median Python 3.12.14 validation time from
+683 ms to 377 ms. [GitLab evidence](../artifacts/research/2026-12-03/gitlab-source-handoff/controls.json)
+
+The recovered publisher tool layers ran Ruby 3.2.3 syntax and YAML probes
+and reported Bundler 2.4.20. The GitLab checkout declares Ruby 3.3.10 and its
+lockfile names Bundler 2.7.1. The declared versions also passed a separate
+offline control using verified Ruby source, Debian libyaml headers and the
+Bundler gem. Resolve the locked gem graph and qualify the verifier's two Ruby
+syntax checks and Bundler command against the chosen environment. [Ruby component evidence](../artifacts/research/2026-12-03/gitlab-source-handoff/controls.json)
+
+The pinned Black checkout built a wheel offline from the verified source and
+hashed dependency graph. Its CLI accepted correctly formatted input and
+rejected formatting drift. The original verifier has 19 tests. Its Mypy and
+nested Pytest stages still need the exact publisher dependencies, admission
+and native invocation. [Black component evidence](../artifacts/research/2026-12-03/gitlab-source-handoff/controls.json)
 
 Two locked offline builds of the published catalog revision produced matching
 source and wheel files. The source archive carried 228 files, with 221

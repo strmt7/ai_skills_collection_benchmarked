@@ -13,7 +13,7 @@ BOUNDS = {
     "max_total_path_bytes": 4 * 1024**2,
     "timeout_seconds": 300,
 }
-VERSION_2_MAX_FILES = 24576
+VERSIONED_FILE_LIMITS = {2: 24_576, 3: 69_632}
 CACHE_NAMES = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
 ROOT_EXCLUSIONS = {".trial-profile": "agent_runtime_profile", ".git": "repository_metadata"}
 
@@ -40,9 +40,9 @@ def collection_policy(value: Any) -> dict[str, Any]:
     bounds = BOUNDS
     if versioned:
         version = value["policy_version"]
-        if type(version) is not int or version != 2:
+        if type(version) is not int or version not in VERSIONED_FILE_LIMITS:
             raise ValueError("collection policy version is unsupported")
-        bounds = {**BOUNDS, "max_files": VERSION_2_MAX_FILES}
+        bounds = {**BOUNDS, "max_files": VERSIONED_FILE_LIMITS[version]}
     if any(type(value[key]) is not int or not 0 < value[key] <= bound for key, bound in bounds.items()):
         raise ValueError("collection limits must be positive integers within the admitted bounds")
     names = value["excluded_directory_names"]

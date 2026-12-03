@@ -226,7 +226,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Bind the seven complete Linux source restores to the native controller and qualify Windows capture independently. Complete the original runtime and independent evaluator receipts for each admitted publisher task. Retain the current context and storage limitations for the larger pinned trees.",
+      "next_action": "Bind the nine complete Linux source restores to the native controller and qualify Windows capture independently. Use the complete GitLab snapshot and verified publisher Ruby component to qualify the locked Bundler and gem graph, then the original evaluator. Qualify the Black verifier stages with exact publisher Python dependencies. Retain context and storage limits for the remaining pinned trees.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -406,6 +406,11 @@
           "path": "artifacts/research/2026-12-03/large-source-collection-policy/review.json",
           "sha256": "830d60b430fc6b6a39e8586ee9d4b538f775b16d52afe8f1a4a467d27941aac4",
           "scope": "Opt-in larger collection policy, 17,897-blob exact Metabase source reconstruction and isolated publisher SDK qualification."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/gitlab-source-handoff/review.json",
+          "sha256": "b97887bcce831a03655f2bc1597a9075b675a78f85954a36cf62de55a9222925",
+          "scope": "Complete GitLab Linux handoff, capture contract and offline Ruby and Black components."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."

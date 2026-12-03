@@ -51,7 +51,22 @@ def test_extended_file_count_requires_explicit_collection_version(receipt):
         collection_policy({**extended, "max_files": 24577})
 
 
-@pytest.mark.parametrize("version", [True, 1, 3])
+def test_largest_collection_version_increases_only_the_file_bound(receipt):
+    previous = {**default_collection_policy(), "policy_version": 2, "max_files": 66000}
+    with pytest.raises(ValueError, match="within the admitted bounds"):
+        collection_policy(previous)
+
+    expanded = {**previous, "policy_version": 3, "max_files": 69632}
+    assert collection_policy(expanded) == expanded
+    receipt["policy"] = expanded
+    assert validate_manifest(receipt, expanded) == receipt
+    with pytest.raises(ValueError, match="within the admitted bounds"):
+        collection_policy({**expanded, "max_files": 69633})
+    with pytest.raises(ValueError, match="within the admitted bounds"):
+        collection_policy({**expanded, "max_total_bytes": 512 * 1024**2 + 1})
+
+
+@pytest.mark.parametrize("version", [True, 1, 4, 3.0, "3"])
 def test_collection_policy_rejects_an_unsupported_version(version):
     with pytest.raises(ValueError, match="version is unsupported"):
         collection_policy({**default_collection_policy(), "policy_version": version})
@@ -103,7 +118,8 @@ def test_forged_capture_metadata_is_rejected(receipt, change):
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows owned collector process")
-def test_owned_worker_captures_new_sources_without_inheriting_controller_variables(tmp_path, monkeypatch):
+@pytest.mark.parametrize("policy", [default_collection_policy(), {**default_collection_policy(), "policy_version": 3}])
+def test_owned_worker_captures_new_sources_without_inheriting_controller_variables(tmp_path, monkeypatch, policy):
     workspace = tmp_path / "workspace"
     (workspace / "nested").mkdir(parents=True)
     (workspace / "nested/new.py").write_bytes(b"source")
@@ -114,8 +130,9 @@ def test_owned_worker_captures_new_sources_without_inheriting_controller_variabl
         transport, "BOOTSTRAP", "import os;assert 'COLLECTOR_PARENT_CANARY' not in os.environ;" + transport.BOOTSTRAP
     )
     output, observations = tmp_path / "output", tmp_path / "observations"
-    result = transport.capture_owned(workspace, output, observations, Path(sys.executable), default_collection_policy())
+    result = transport.capture_owned(workspace, output, observations, Path(sys.executable), policy)
     assert result["status"] == "collected" and set(result["files"]) == {"binary", "nested/new.py"}
+    assert result["policy"] == policy
     assert (output / "nested/new.py").read_bytes() == b"source"
     process = json.loads((observations / "process.json").read_bytes())
     assert process["exit_code"] == 0 and process["job_active_processes_after_cleanup"] == 0

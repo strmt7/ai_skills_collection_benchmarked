@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "2698c6c85033e9524d763972542c9499d1bf8347",
+  "scope": "Exact GitLab source handoff, capture validation and offline Ruby and Black component qualification on Linux.",
+  "source_sha256": {
+    "tools/_trial_collection_policy.py": "b880f1be906fcb6a66a9dcfbb162691f2a87be1a53022238af4fe55702e03e11",
+    "tools/_trial_collection_manifest.py": "19776702d4dc265ee537318874fb102c358893348ba6334d13e32d6fa8b46cd3",
+    "tests/test_trial_collection.py": "3d6b64c4b9e1dc47729fcc0c2583814f3d54b359954019d9caea66ac8799222e",
+    "docs/native-source-topology.md": "8c1a0ee2a60c7e6777928675a48390e7a71dc037f1fb53a6abd6ec2388694bb7",
+    "docs/development-status.md": "ccadb6317458caf5a1bc0434a73297edab81571534d184537e5ce50bf9bc7362",
+    "docs/development-history.md": "b9204762f1e6a643e4ced9ef6083a202376c94405e576f135fc8ee355fd8b7db",
+    "artifacts/research/2026-12-03/gitlab-source-handoff/reproduce.py": "be99fb21352d81e7bcc6821c98e4eb95e72d2f22c3993245f4867679393ad6b9",
+    "artifacts/research/2026-12-03/gitlab-source-handoff/README.md": "81e84fbee62d1012918aa8a293c9602761d52807f96b28cabcebf5884c7d7faa"
+  },
+  "artifacts": {
+    "controls.json": "604969a6466513b79882a017c3e07236bf6687cdbadcc9d5e4a136b82d1758be"
+  },
+  "observations": [
+    "Three supported Linux Python versions produced the same complete capture, topology and handoff digests.",
+    "The full tree passed only with the explicit larger file-count policy. Its frozen source, executable bits and link targets survived the handoff.",
+    "The capture validation path preserved its decisions and first diagnostics across the scoped exhaustive comparison.",
+    "Separate offline controls exercised the recovered publisher tools and the Ruby and Bundler versions declared by the project.",
+    "An offline Black wheel qualified the formatter CLI. Original evaluator stages remain pending."
+  ]
+}
