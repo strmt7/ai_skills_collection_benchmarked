@@ -1,78 +1,72 @@
 # Read coverage and benchmark results
 
-The Codecov badge measures tests of this collection's Python tooling under
-`tools/`. Use it to inspect exercised code and changed lines. It does not measure
-the quality of a skill, its instructions or an AI agent's coding ability.
+Use the Codecov badge to inspect exercised lines and branches in this
+collection's Python tooling under `tools/`. Use the separate evidence records
+for skill packaging, component behavior and evaluated tasks.
 
-| Evidence | What it helps you assess | What it does not establish |
+| Evidence | Measured scope | Where to read it |
 | --- | --- | --- |
-| Python tooling coverage | Which tooling lines and branches the test suite exercised | Skill efficacy or security completeness |
-| Catalog and source checks | Packaging, links, locked sources and generated-file consistency | Successful real-world execution |
-| Component controls | Specific executable examples against declared contracts | Whole-skill readiness or agent advantage |
-| Independent agent trials | Task outcomes under a recorded model, budget and environment | Results for untested tasks, models or installations |
+| Python tooling coverage | Lines and branches exercised by the measured pytest run | [Coverage producer](../tools/record_coverage_shard.py) and [coverage policy](../.github/codecov.yml) |
+| Catalog and source checks | Locked source identity, packaging, links and generated artifacts | [Development checks](development.md#run-validation) |
+| Component controls | Native examples and failure cases exercised against a declared contract | [Frontend controls](../benchmarks/component-controls/frontend/README.md) and [API/backend controls](../benchmarks/component-controls/backend/README.md) |
+| Independent agent trials | Task outcomes from the recorded model, budget and execution environment | [Benchmark results](benchmark-results.md) and [trial protocol](agent-trial-protocol.md) |
 
-See [benchmark results](benchmark-results.md),
-[frontend controls](../benchmarks/component-controls/frontend/README.md) and
-[API/backend controls](../benchmarks/component-controls/backend/README.md)
-for the corresponding methods and limitations. Selected excerpt improvements
-are useful evidence of repairs; an advantage over a default agent requires
-separate, independently scored model trials.
+## Interpret incomplete trial outcomes
 
-Multi-task trial reports keep the measured mean unavailable if any planned
-attempt is unscored. They also show hypothetical lower and upper bounds for
-the equal-task-weighted pass-rate difference: for each unscored attempt,
-consider a pass or a failure while retaining all planned attempts in the
-denominator. The chart labels this range when outcomes are missing. These are
-extreme assignments, not observed outcomes, predictions of reruns, confidence
-intervals or proof of an advantage. An invalid-scope attempt, for example,
-may not have a meaningful binary outcome until the experiment is corrected.
-The bounds do not address task selection, model identity, grading authenticity
-or other sources of bias. The [Cochrane Handbook](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10)
-describes the general use and limitations of extreme-case missing-data
-sensitivity analysis; its clinical setting differs from these agent trials.
+Multi-task reports leave the measured mean unavailable when any planned
+attempt is unscored. They can still show hypothetical bounds for the
+equal-task-weighted pass-rate difference. In each extreme case, assign an
+unscored attempt a pass or failure while retaining all planned attempts in
+the denominator. The chart labels the resulting sensitivity range.
+Interpret it as a range under extreme assignments. Task selection, model
+identity and grading authenticity require separate evidence. An invalid-scope
+attempt may require correcting the experiment before assigning a binary
+outcome. [Trial protocol](agent-trial-protocol.md) · [Missing-data sensitivity analysis](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10)
 
-Each Python and OS job records the tooling sources before and after pytest.
-A passing job retains the native XML and a producer receipt with the commit,
-the matrix lane and SHA-256 digests of the report and measured files. The
-upload job verifies all five expected lanes against its checkout before
-sending the XML to Codecov. Codecov merges the reports under the
-`python_tooling` flag with carryforward disabled.
+## Verify the hosted measurement
 
-The collector stages the verified bundle receipt in its output directory and
-replaces the receipt after the write succeeds. A failed replacement preserves
-the previous receipt. Upload paths are emitted after successful validation
-and receipt handling. [Collector evidence](../artifacts/research/2026-12-02/coverage-receipt-replacement/controls.json)
+The producer snapshots the tracked Python tooling before and after pytest.
+A passing measurement includes `coverage.xml` and a receipt identifying the
+commit, matrix lane, report SHA-256 and measured source SHA-256 values. The
+collector checks each of the five expected lanes against the checkout and
+verifies report location, source identity, measured lines and declared totals.
+It stages the bundle receipt before replacing the output. It emits upload
+paths after validation and successful receipt handling.
+[Collector controls](../artifacts/research/2026-12-02/coverage-receipt-replacement/controls.json) · [Hosted evidence](development-history.md#integration-evidence)
 
-The validator compares declared line totals and rates with the recorded lines.
-It can detect replaced reports even when two revisions share the same line
-numbers. The retained test runs and producer receipts give each measurement
-its execution context.
-
-The configuration follows FlitzZip's measured-report approach: SHA-pinned
-Codecov Action, a pinned CLI, GitHub OIDC, explicit report paths and upload
-failures that fail CI. No upload secret is stored. The project status compares
-with the base commit at zero tolerance; the 90% patch target is informational.
-The measured job enforces the 45% floor for a full suite run. See the
-[Codecov policy](../.github/codecov.yml) and
-[workflow](../.github/workflows/offline-validation.yml).
-
-An unavailable badge or failed upload means the hosted measurement is not
-confirmed; consult that commit's workflow and retained receipt. No green status
-or missing finding should be inferred from an absent report.
+Codecov merges the verified reports under `python_tooling` with carryforward
+disabled. The upload uses GitHub OIDC, a pinned action and CLI, and explicit
+report paths. Upload failures fail the measured job. The project status
+compares against the base commit at zero tolerance, the 90% patch target is
+informational, and the full measured suite enforces a 45% floor. If a badge
+or report is missing, use that commit's workflow and retained receipts to
+verify the result. [Codecov configuration](../.github/codecov.yml) · [Offline validation](../.github/workflows/offline-validation.yml)
 
 ## Run tests with coverage
 
-Use the [locked development environment](development.md#set-up-validation-from-a-fresh-clone).
-With a clean `tools/` checkout, run the full suite with the same producer
-used by CI. Choose a new output directory for every measurement.
+Activate the locked development environment, keep the tracked `tools/`
+sources at the commit being measured and choose a fresh output directory.
+Use the same producer as CI. `--lane` labels the receipt. Put pytest options
+after `--pytest-args`.
 
 ```sh
-python tools/record_coverage_shard.py --directory .venv/reports/local-coverage --lane coverage-local --pytest-args -q -n 0
+python tools/record_coverage_shard.py --directory .venv/reports/coverage-local \
+  --lane coverage-local --pytest-args -q -n 0
 ```
 
-For normal development, run `python -m pytest -q` with a test path or node ID
-to check just the behavior you changed.
+A successful run writes the XML and producer receipt to the chosen directory.
+Give the report directory the same name as its lane when you want to check it
+with the collector. Pass the parent directory and declare the exact lane.
 
-Contributors can inspect the
-[documentation and workflow research](documentation-guide.md) for the design
-choices and primary sources.
+```sh
+python tools/validate_coverage_bundle.py --directory .venv/reports \
+  --expected-reports 1 --expected-lanes coverage-local \
+  --output .venv/reports/local-coverage-bundle.json
+```
+
+Use a dedicated parent directory if it already contains other coverage lanes.
+Add `--check` to verify a previously written bundle.
+If pytest fails, the producer returns its exit status and leaves the available
+local artifacts for diagnosis. Use a focused test path or node ID with
+`python -m pytest -q -n 0` when checking a change without producing coverage.
+[Locked setup](development.md#set-up-validation-from-a-fresh-clone) · [Documentation research](documentation-guide.md)

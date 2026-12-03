@@ -25,7 +25,25 @@ LANE_PATTERN = re.compile(r"coverage-[a-z0-9][a-z0-9.-]{0,95}")
 
 
 def git_output(root: Path, *arguments: str) -> bytes:
-    """Resolve source information in the checkout being measured."""
+    """Read Git command output for a coverage checkout.
+
+    Parameters
+    ----------
+    root : Path
+        Checkout where the Git command runs.
+    *arguments : str
+        Arguments passed to Git without the executable name.
+
+    Returns
+    -------
+    bytes
+        Exact Git standard-output bytes.
+
+    Raises
+    ------
+    subprocess.SubprocessError
+        If Git exits with an error or exceeds its command timeout.
+    """
     return subprocess.run(
         ["git", "-c", "core.longpaths=true", *arguments],
         cwd=root,
@@ -36,7 +54,25 @@ def git_output(root: Path, *arguments: str) -> bytes:
 
 
 def source_revision(root: Path) -> str:
-    """Read the exact checkout commit."""
+    """Identify the measured checkout commit.
+
+    Parameters
+    ----------
+    root : Path
+        Git checkout containing the measured source files.
+
+    Returns
+    -------
+    str
+        Full lowercase Git object ID for the checked-out commit.
+
+    Raises
+    ------
+    ValueError
+        If Git produces an invalid object identity.
+    subprocess.SubprocessError
+        If the Git query fails.
+    """
     revision = git_output(root, "rev-parse", "--verify", "HEAD^{commit}").decode("ascii").strip()
     if not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", revision):
         raise ValueError("coverage checkout revision is not a Git object ID")
@@ -106,6 +142,7 @@ def _observed_sources(root: Path, document: CoverageElement) -> tuple[dict[str, 
         raise ValueError("coverage classes missing")
     sources: dict[str, str] = {}
     resolved_sources: set[Path] = set()
+    source_scope = (root / "tools").resolve()
     total = covered = 0
     for item in classes:
         name = item.attrib["filename"]
@@ -114,7 +151,7 @@ def _observed_sources(root: Path, document: CoverageElement) -> tuple[dict[str, 
             raise ValueError(f"duplicate coverage source: {name}")
         source = root / relative
         resolved = source.resolve()
-        if not source.is_file() or not resolved.is_relative_to((root / "tools").resolve()):
+        if not source.is_file() or not resolved.is_relative_to(source_scope):
             raise ValueError(f"coverage source is absent or outside tools: {name}")
         if resolved in resolved_sources:
             raise ValueError(f"duplicate coverage source: {name}")
@@ -150,7 +187,30 @@ def _check_metrics(document: CoverageElement, total: int, covered: int) -> None:
 
 
 def inspect_report(root: Path, path: Path, directory: Path) -> dict[str, Any]:
-    """Validate a native report and identify its observed source bytes."""
+    """Validate a native coverage report and identify its observed sources.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing the measured `tools/` Python files.
+    path : Path
+        Cobertura XML report to inspect.
+    directory : Path
+        Directory containing the admitted report paths.
+
+    Returns
+    -------
+    dict
+        Report path, raw SHA-256, measured source SHA-256 values and native
+        coverage metrics.
+
+    Raises
+    ------
+    ValueError
+        If source paths, observed lines or declared coverage totals are invalid.
+    OSError
+        If the report or a measured source cannot be read.
+    """
     raw, document = _report_document(path, directory)
     sources, total, covered = _observed_sources(root, document)
     _check_metrics(document, total, covered)
@@ -163,7 +223,27 @@ def inspect_report(root: Path, path: Path, directory: Path) -> dict[str, Any]:
 
 
 def shard_receipt(revision: str, lane: str, report: dict[str, Any]) -> dict[str, Any]:
-    """Describe the source snapshot and report from a successful pytest lane."""
+    """Build the identity receipt for a verified coverage shard.
+
+    Parameters
+    ----------
+    revision : str
+        Commit measured by the producing test job.
+    lane : str
+        Label of the measured matrix lane.
+    report : dict
+        Verified report with its XML SHA-256 and source SHA-256 values.
+
+    Returns
+    -------
+    dict
+        Versioned producer receipt binding the revision, lane and hashes.
+
+    Raises
+    ------
+    ValueError
+        If the lane does not match the allowed label pattern.
+    """
     if not LANE_PATTERN.fullmatch(lane):
         raise ValueError(f"invalid coverage matrix lane: {lane!r}")
     return {
@@ -199,7 +279,27 @@ def validate_bundle(
     *,
     expected_lanes: Sequence[str] = (),
 ) -> tuple[dict[str, Any], list[str]]:
-    """Validate every report and collect errors without discarding valid reports."""
+    """Verify report contents and producer receipts across a coverage bundle.
+
+    Parameters
+    ----------
+    root : Path
+        Checkout with the source files referenced by the reports.
+    directory : Path
+        Root directory with one coverage XML and receipt per lane subdirectory.
+    expected_reports : int
+        Required positive report count.
+    revision : str
+        Exact commit expected in every producer receipt.
+    expected_lanes : Sequence[str]
+        Optional complete list of distinct matrix lanes.
+
+    Returns
+    -------
+    tuple
+        Bundle record containing verified reports and the list of validation
+        errors. Publish only when the error list is empty.
+    """
     errors = []
     reports = []
     expected_sources: dict[str, str] | None = None
@@ -208,7 +308,7 @@ def validate_bundle(
         errors.append(f"Expected {expected_reports} coverage reports, found {len(paths)}")
     if expected_lanes:
         lanes = {path.parent.name for path in paths}
-        if len(set(expected_lanes)) != expected_reports or lanes != set(expected_lanes):
+        if len(expected_lanes) != expected_reports or lanes != set(expected_lanes):
             errors.append("Coverage reports must match the declared matrix lanes")
     for path in paths:
         try:
@@ -247,7 +347,26 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Validate the bundle and publish only verified upload paths."""
+    """Verify coverage reports and emit the bundle result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero for a verified bundle or one for reported validation errors.
+        Argument parsing uses argparse's usual exit behavior.
+
+    Notes
+    -----
+    Check mode compares the existing receipt. Write mode publishes a receipt
+    after validation. If requested, either mode appends verified upload paths
+    to the GitHub output file after its receipt operation succeeds.
+    """
     args = build_parser().parse_args(argv)
     revision = None
     errors: list[str] = []

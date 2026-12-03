@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import statistics
 import tempfile
@@ -43,6 +44,8 @@ from _trial_signin import SigninAdmissionError, verify_failed_signin_admission
 from _trial_transcript import parse_events, strict_json
 from _trial_workspace_changes import workspace_changes
 
+BYTECODE_EVIDENCE_MAX_BYTES = 16 * 1024 * 1024
+
 LIMITATIONS = [
     "Quality is checked externally; agent-written regression tests are not a coverage or mutation score.",
     "Token statistics are descriptive actual CLI usage, not priced cost, significance, or general efficiency claims.",
@@ -57,11 +60,50 @@ LIMITATIONS = [
 
 
 def read_json(path: Path) -> Any:
-    """Reject ambiguous or non-finite JSON in recorded trial metadata."""
+    """Read recorded trial metadata as strict UTF-8 JSON.
+
+    Parameters
+    ----------
+    path : Path
+        Existing file containing a single JSON document.
+
+    Returns
+    -------
+    object
+        Decoded JSON value. Callers validate the expected record schema.
+
+    Raises
+    ------
+    OSError
+        If the input file cannot be read.
+    ValueError
+        If the document is malformed or contains duplicate keys or
+        nonfinite numbers.
+    """
     return strict_json(path.read_text(encoding="utf-8"))
 
 
 def evidence_path(directory: Path, relative: str) -> Path:
+    """Resolve an evidence path inside a recorded attempt directory.
+
+    Parameters
+    ----------
+    directory : Path
+        Attempt directory that owns the evidence snapshot.
+    relative : str
+        Relative POSIX evidence path from the frozen record.
+
+    Returns
+    -------
+    Path
+        Candidate path within the attempt directory.
+
+    Raises
+    ------
+    ValueError
+        If the spelling is nonportable, the path escapes the attempt or the
+        evidence path is a symlink.
+    """
     if not isinstance(relative, str):
         raise ValueError("evidence names must be strings")
     name = PurePosixPath(relative)
@@ -73,7 +115,40 @@ def evidence_path(directory: Path, relative: str) -> Path:
     return path
 
 
+def _bytecode_member_names(archive: zipfile.ZipFile) -> list[str]:
+    entries = archive.infolist()
+    names = [entry.filename for entry in entries]
+    if sum(entry.file_size for entry in entries) > BYTECODE_EVIDENCE_MAX_BYTES or len(names) != len(set(names)):
+        raise ValueError("bytecode evidence archive is oversized or ambiguous")
+    return names
+
+
 def evidence_bytes(directory: Path, relative: str) -> bytes:
+    """Read exact captured evidence from an attempt or its bytecode transport.
+
+    Parameters
+    ----------
+    directory : Path
+        Attempt directory containing the captured evidence snapshot.
+    relative : str
+        Relative POSIX path declared in the result evidence.
+
+    Returns
+    -------
+    bytes
+        Captured bytes. A missing loose cache file may use an existing
+        bounded bytecode transport member with the same path.
+
+    Raises
+    ------
+    OSError
+        If the input cannot be read.
+    ValueError
+        If the evidence is missing, outside its allowed scope or has an
+        inconsistent archive inventory.
+    zipfile.BadZipFile
+        If the bytecode transport cannot be read as a ZIP.
+    """
     path = evidence_path(directory, relative)
     if path.is_file():
         return path.read_bytes()
@@ -90,10 +165,7 @@ def evidence_bytes(directory: Path, relative: str) -> bytes:
     ):
         raise ValueError(f"missing evidence: {relative}")
     with zipfile.ZipFile(archive) as zipped:
-        if sum(info.file_size for info in zipped.infolist()) > 16 * 1024 * 1024 or len(zipped.namelist()) != len(
-            set(zipped.namelist())
-        ):
-            raise ValueError("bytecode evidence archive is oversized or ambiguous")
+        _bytecode_member_names(zipped)
         try:
             return zipped.read(relative)
         except KeyError as exc:
@@ -101,29 +173,92 @@ def evidence_bytes(directory: Path, relative: str) -> bytes:
 
 
 def package_bytecode(directory: Path, evidence: dict[str, str]) -> None:
+    """Preserve the exact cache bytes declared by a captured attempt.
+
+    Parameters
+    ----------
+    directory : Path
+        Attempt directory containing the loose bytecode or its existing
+        transport archive.
+    evidence : dict[str, str]
+        Frozen evidence paths mapped to their lowercase SHA-256 digests.
+
+    Raises
+    ------
+    OSError
+        If the selected files cannot be read or a new transport cannot be
+        published.
+    ValueError
+        If the bytecode is missing, exceeds the transport's size limit or
+        differs from the declared evidence.
+    zipfile.BadZipFile
+        If an existing transport is not a readable ZIP.
+
+    Notes
+    -----
+    A new archive is staged and published after its members are written.
+    The transport stores data bytes for evidence verification.
+    """
     names = sorted(name for name in evidence if "__pycache__" in PurePosixPath(name).parts and name.endswith(".pyc"))
     if not names:
         return
     archive = directory / "bytecode-evidence.zip"
+    if archive.is_symlink():
+        raise ValueError("bytecode evidence archive must be an ordinary file")
     if archive.exists():
         with zipfile.ZipFile(archive) as zipped:
-            if zipped.namelist() != names or any(
+            if _bytecode_member_names(zipped) != names or any(
                 hashlib.sha256(zipped.read(name)).hexdigest() != evidence[name] for name in names
             ):
                 raise ValueError("existing bytecode transport differs from the frozen evidence")
         return
-    contents = {name: evidence_bytes(directory, name) for name in names}
-    if any(hashlib.sha256(contents[name]).hexdigest() != evidence[name] for name in names):
-        raise ValueError("cannot package changed bytecode evidence")
-    with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_STORED) as zipped:
-        for name in names:
-            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
-            info.external_attr = 0o100644 << 16
-            zipped.writestr(info, contents[name])
+    contents = {}
+    remaining = BYTECODE_EVIDENCE_MAX_BYTES
+    for name in names:
+        source = evidence_path(directory, name)
+        if not source.is_file():
+            if source.exists():
+                raise ValueError(f"evidence must be a file: {name}")
+            raise ValueError(f"missing evidence: {name}")
+        with source.open("rb") as stream:
+            raw = stream.read(remaining + 1)
+        if len(raw) > remaining:
+            raise ValueError("bytecode evidence archive is oversized or ambiguous")
+        if hashlib.sha256(raw).hexdigest() != evidence[name]:
+            raise ValueError("cannot package changed bytecode evidence")
+        contents[name] = raw
+        remaining -= len(raw)
+    with tempfile.TemporaryDirectory(prefix=".bytecode-evidence-", dir=directory) as scratch:
+        staged = Path(scratch) / archive.name
+        with zipfile.ZipFile(staged, "x", compression=zipfile.ZIP_STORED) as zipped:
+            for name in names:
+                info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+                info.external_attr = 0o100644 << 16
+                zipped.writestr(info, contents[name])
+        if os.name == "nt":
+            staged.rename(archive)
+        else:
+            os.link(staged, archive)
 
 
 def verify_transcript(directory: Path, result: dict[str, Any]) -> None:
-    """Cross-check recorded completion, usage and command counts with the native event stream."""
+    """Cross-check reported outcomes against the captured event stream.
+
+    Parameters
+    ----------
+    directory : Path
+        Attempt directory containing the retained `transcript.jsonl`.
+    result : dict
+        Trial result recording completion, usage, command counts or a
+        transcript failure.
+
+    Raises
+    ------
+    ValueError
+        If the event stream and reported measurements or failure disagree.
+    OSError
+        If the transcript cannot be read.
+    """
     allow_truncated = result["status"] in {"harness_error", "timed_out"} and (
         result["status"] == "timed_out" or result.get("process_exit_code") != 0
     )
@@ -503,7 +638,38 @@ def verify_result(
     *,
     result_bytes: bytes | None = None,
 ) -> tuple[dict[str, Any], tuple[str, bytes | None]]:
-    """Verify an attempt's identity and evidence against its captured result bytes."""
+    """Verify one captured attempt against the frozen protocol.
+
+    Parameters
+    ----------
+    directory : Path
+        Attempt directory containing the result and supporting evidence.
+    protocol : dict
+        Validated protocol fields that declare the task and condition.
+    protocol_hash : str
+        SHA-256 of the exact protocol bytes supplied by the controller.
+    condition : str
+        Planned condition for the attempt directory.
+    expected_cases : frozenset[str]
+        Frozen grading case names for a scored attempt.
+    result_bytes : bytes or None
+        Optional exact result snapshot already read by the caller. None reads
+        `result.json` from the directory.
+
+    Returns
+    -------
+    tuple
+        Verified result record and a runtime observation pair. The pair holds
+        the prompt path status and optional exact path bytes.
+
+    Raises
+    ------
+    ValueError
+        If attempt identity, grading, evidence or reported usage disagrees
+        with the recorded contract.
+    OSError
+        If the result or a required evidence file cannot be read.
+    """
     if result_bytes is None:
         result_bytes = (directory / "result.json").read_bytes()
     result = strict_json(result_bytes.decode("utf-8"))
@@ -530,7 +696,28 @@ def verify_result(
 def prompt_runtime_evidence(
     runtimes: dict[tuple[int, str], tuple[str, bytes | None]], conditions: set[str]
 ) -> dict[str, Any]:
-    """Compare recorded prompt path text within each block without publishing paths."""
+    """Count prompt path observations and comparisons within each block.
+
+    Parameters
+    ----------
+    runtimes : dict
+        Complete map of repetition and condition pairs to observation status
+        and optional captured path bytes.
+    conditions : set[str]
+        Exact planned condition names. Default comparisons require a
+        condition named `default`.
+
+    Returns
+    -------
+    dict
+        Observation counts and pair comparison counts. Paths remain private
+        to the comparison.
+
+    Raises
+    ------
+    ValueError
+        If a planned pair has missing, extra or inconsistent observations.
+    """
     repetitions = {repetition for repetition, _ in runtimes}
     if (
         not repetitions
@@ -573,6 +760,32 @@ def prompt_runtime_evidence(
 
 
 def summarize(protocol_path: Path, trials: Path, *, package_caches: bool = False) -> dict[str, Any]:
+    """Verify the complete planned attempt set and build its report data.
+
+    Parameters
+    ----------
+    protocol_path : Path
+        Frozen protocol JSON with its adjacent grading case manifest.
+    trials : Path
+        Root of the recorded repetition and condition attempt directories.
+    package_caches : bool
+        Stage bytecode evidence transports when requested. The default opens
+        the recorded evidence for verification only.
+
+    Returns
+    -------
+    dict
+        Verified attempt rows, condition summaries, matched comparisons and
+        interpretation limits.
+
+    Raises
+    ------
+    ValueError
+        If planned attempts are missing, extra results are present or
+        recorded evidence conflicts with the frozen plan.
+    OSError
+        If an input cannot be read or a requested transport cannot be written.
+    """
     protocol_bytes = protocol_path.read_bytes()
     protocol = strict_json(protocol_bytes.decode("utf-8"))
     if not isinstance(protocol, dict):
@@ -747,6 +960,18 @@ def _render_block_comparison(comparison: dict[str, Any]) -> list[str]:
 
 
 def render(report: dict[str, Any]) -> str:
+    """Render a verified trial report as Markdown.
+
+    Parameters
+    ----------
+    report : dict
+        Verified report data from `summarize`.
+
+    Returns
+    -------
+    str
+        Complete Markdown summary with a final newline.
+    """
     lines = [
         f"# Matched {report['partition']} trials",
         "",
@@ -815,6 +1040,23 @@ def render(report: dict[str, Any]) -> str:
 
 
 def plots(report: dict[str, Any], output: Path) -> None:
+    """Render quality and token charts into an existing directory.
+
+    Parameters
+    ----------
+    report : dict
+        Verified report data from `summarize`.
+    output : Path
+        Existing directory receiving `quality` and `tokens` charts in SVG and
+        PNG formats.
+
+    Raises
+    ------
+    ImportError
+        If the reports dependencies are unavailable.
+    OSError
+        If an output file cannot be written.
+    """
     import matplotlib
 
     matplotlib.use("Agg")
@@ -881,7 +1123,24 @@ def plots(report: dict[str, Any], output: Path) -> None:
 
 
 def verify_plots(report: dict[str, Any], output: Path) -> None:
-    """Compare rendered SVG content and PNG pixels without changing published files."""
+    """Verify published charts against fresh rendering in a temporary directory.
+
+    Parameters
+    ----------
+    report : dict
+        Verified report data used as the chart source.
+    output : Path
+        Directory containing the existing SVG and PNG chart files.
+
+    Raises
+    ------
+    ValueError
+        If SVG content or decoded PNG dimensions and pixels differ.
+    OSError
+        If an existing chart cannot be read.
+    ImportError
+        If the reports dependencies are unavailable.
+    """
     from PIL import Image
 
     with tempfile.TemporaryDirectory() as directory:
@@ -902,7 +1161,29 @@ def verify_plots(report: dict[str, Any], output: Path) -> None:
 
 
 def publish_report(report: dict[str, Any], output: Path, *, include_plots: bool) -> None:
-    """Prepare every requested artifact before replacing published files."""
+    """Prepare a complete report before replacing its output files.
+
+    Parameters
+    ----------
+    report : dict
+        Verified report data from `summarize`.
+    output : Path
+        Directory for `summary.json` and `README.md` and any requested charts.
+    include_plots : bool
+        Render SVG and PNG charts when true.
+
+    Raises
+    ------
+    OSError
+        If staging or replacing an output file fails.
+    ImportError
+        If requested chart dependencies are unavailable.
+
+    Notes
+    -----
+    Each replacement occurs after all requested files have been rendered.
+    Each file is replaced separately.
+    """
     staging_parent = output if output.is_dir() else output.parent
     staging_parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".trial-report-", dir=staging_parent) as scratch:
@@ -917,6 +1198,7 @@ def publish_report(report: dict[str, Any], output: Path, *, include_plots: bool)
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the CLI for offline report replay and verification."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--protocol", type=Path, required=True)
     parser.add_argument("--trials", type=Path, required=True)
@@ -925,12 +1207,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--check", action="store_true", help="Reverify all attempts and compare existing JSON/Markdown without writing"
     )
     parser.add_argument(
-        "--plots", action="store_true", help="Generate standalone SVG charts; requires the reports extra"
+        "--plots", action="store_true", help="Generate standalone SVG and PNG charts; requires the reports extra"
     )
     parser.add_argument(
         "--check-plots", action="store_true", help="With --check, verify published charts; requires the reports extra"
     )
-    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--json", action="store_true", help="Compatibility option; the result is always JSON")
     parser.add_argument(
         "--package-bytecode",
         action="store_true",
@@ -940,6 +1222,20 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verify or render a report and print its JSON result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero for a valid result or one for reported input or output errors.
+        Argument parsing uses argparse's usual exit behavior.
+    """
     args = build_parser().parse_args(argv)
     try:
         if args.check and (args.plots or args.package_bytecode):

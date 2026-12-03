@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a` as its published code baseline. The current update verifies the installation and locked developer setup guides and standardizes the package and lock contracts. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `05f82408ad5b5cbb1a184eea3702dca04f31f997` as its published code baseline. The current update standardizes reporting contracts and verifies the coverage and replay guides. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/05f82408ad5b5cbb1a184eea3702dca04f31f997) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -69,6 +69,27 @@ lock and the editable distribution with networking disabled. uv 0.13.9
 verified all 30 installed distributions. The contributor guide identifies the
 registry-dependent lock re-resolution step and the cached package setup path.
 [Development setup](development.md#set-up-validation-from-a-fresh-clone)
+
+## Reporting and command examples
+
+The reporting check replayed nine archived attempts offline. All six fresh
+report files matched byte for byte before and after the refactor. The
+historical JSON and Markdown also matched exactly. The historical charts
+matched as normalized SVG and decoded PNG pixels. The bytecode writer now
+checks the reader's 16 MiB limit before publishing an archive.
+[Trial replay](agent-trial-protocol.md#replay-the-archived-report) · [Reporting controls](../artifacts/research/2026-12-03/reporting-and-cli-contracts/controls.json)
+
+The coverage guide's producer and collector completed a local run against the
+published revision. Five retained hosted reports still match their 186 source
+files. The collector now rejects duplicate lane declarations.
+[Coverage guide](coverage.md#run-tests-with-coverage)
+
+A static audit checked 85 Python examples across 27 of 157 authored root
+guides. Of the 48 entry points, 47 show help in the locked base environment.
+The archived SimPO reproducer shows help once its pinned NumPy dependency is
+installed. Its original bytes remain bound to the archived evidence. The
+comparison reproduced all five synthetic cases with the pinned public input.
+[Comparison guide](research-skillsbench-simpo.md#separate-snapshot-comparison-control)
 
 ## Publisher cohort follow-through
 

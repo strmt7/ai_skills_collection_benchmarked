@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "source_baseline": "05f82408ad5b5cbb1a184eea3702dca04f31f997",
+  "archived_trial_replay": {
+    "archived_attempts_replayed": 9,
+    "matching_fresh_report_file_sha256": {
+      "README.md": "8dfd5464e1c7456a9c36c1032db6e5619324726a32d42d213f97517e4286d49d",
+      "quality.png": "70b8ea7004c8bd8f3d5a495570fc40c10a96ef80376a0eecaef6341bf64f2d7f",
+      "quality.svg": "657f8b3d11c0536acb04d0db0a260eed1337b7ba428c35955c1704b83d774c32",
+      "summary.json": "6b7eb92c679409eb116fb31ee50da299cc9c9b4f90558ade82f15114014be701",
+      "tokens.png": "240083ea3c99408e1ae1821628fc51eebd72237ca367d363915d62a00124c260",
+      "tokens.svg": "5c5943aea58aa0d50f5176dd4fb922734d430e9eee3ead07de84ba90f938fef0"
+    },
+    "historic_text_bytes_matched": 2,
+    "historic_svg_normalized_content_matched": 2,
+    "historic_png_pixels_matched": 2,
+    "fresh_archives_with_identical_bytes": 9,
+    "historic_archives_with_identical_members": 9,
+    "original_accepted_oversized_archive": true,
+    "candidate_rejects_oversized_archive_before_publish": true,
+    "bytecode_size_limit": 16777216,
+    "network_isolated_report_replay": true,
+    "new_model_attempts": 0
+  },
+  "multi_task_report_control": {
+    "report_bytes_match": true,
+    "plan_sha256": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5",
+    "report_sha256": "e0c0f86e433e1c71c9e20e3c6a165f975d18822bc23fa4af7efcb1f63e8d9d44",
+    "declared_tasks": 1,
+    "new_model_attempts": 0
+  },
+  "hosted_coverage_replay": {
+    "hosted_source_revision": "461a81f52eaa2841dde1ca9a86391190e0a45ac0",
+    "bound_source_files": 186,
+    "reports_verified": 5,
+    "original_and_candidate_valid_records_match": true,
+    "previous_duplicate_declaration_accepted": true,
+    "candidate_duplicate_declaration_rejected": true
+  },
+  "documented_local_coverage": {
+    "source_revision": "05f82408ad5b5cbb1a184eea3702dca04f31f997",
+    "measurement_kind": "python_tooling_test_coverage",
+    "lane": "coverage-local",
+    "local_serial_passed": 3725,
+    "local_serial_skipped": 203,
+    "seconds": 518.03,
+    "bound_source_files": 186,
+    "bundle_sha256": "75deee077258ee4b704a8d0a4289b033d816614303499a326f98aadfdaca3760",
+    "producer_and_collector_and_check_passed": true,
+    "candidate_collector_checked_published_receipt": true
+  },
+  "documented_cli_help_control": {
+    "coverage": {
+      "authored_docs_pages": 157,
+      "documented_python_invocations": 85,
+      "docs_with_invocations": 27,
+      "unique_cli_scripts": 48
+    },
+    "audited_baseline": "1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a",
+    "network_disabled_for_help_and_comparison": true,
+    "exact_reference_git_blob": "75044184e62c088a2b914b2f940606ff0e9ef94f",
+    "component_lock_sha256": "c3799146f85ce133c4e75403c40d2807a7b1f8797076cf7cf33906dafb66f7c7",
+    "checked_linux_lock_install": {
+      "pytest": "9.1.1",
+      "iniconfig": "2.3.1",
+      "Pygments": "2.21.0",
+      "pluggy": "1.7.0",
+      "packaging": "26.3",
+      "numpy": "2.5.4"
+    },
+    "help_passed_with_documented_dependencies": 48,
+    "help_passed_with_base_dependencies": 47,
+    "archived_reproducer_sha256": "dfeb83ca251756ae9b534637e025c498ac1fac40a3ddffd941932c0483b45869",
+    "comparison": {
+      "output_sha256": "835d3878a67299c9edacccc9c85c88b753e6f07584a8f6ec5b35c77c9d26ac38",
+      "result": {
+        "schema_version": 1,
+        "platform": "Linux",
+        "python": "3.13.18",
+        "numpy": "2.5.4",
+        "reference_sha256": "162e3cd015afa98503a8419c6955523ba7c4401cd50f34e7d8f7e601e8489d2c",
+        "comparator_sha256": "b68f95f298f0ea12039e5b5bc8caa43bf9abdb45ba58f61fa5191121ef414ed0",
+        "reference_shape": [
+          100
+        ],
+        "prior_correct_sha256": "162e3cd015afa98503a8419c6955523ba7c4401cd50f34e7d8f7e601e8489d2c",
+        "regenerated_cases": {
+          "correct": {
+            "reference_sha256": "162e3cd015afa98503a8419c6955523ba7c4401cd50f34e7d8f7e601e8489d2c",
+            "generated_sha256": "162e3cd015afa98503a8419c6955523ba7c4401cd50f34e7d8f7e601e8489d2c",
+            "shape": [
+              100
+            ],
+            "rtol": 1e-05,
+            "atol": 1e-06,
+            "generation_proven": false,
+            "agent_performance_tested": false,
+            "status": "matching",
+            "reason": "within_tolerance"
+          },
+          "wrong_values": {
+            "reference_sha256": "162e3cd015afa98503a8419c6955523ba7c4401cd50f34e7d8f7e601e8489d2c",
+            "generated_sha256": "6f73763319f197935f23eff8c4608210d400c6d3431e8237817d04aca0343717",
+            "shape": [
+              100
+            ],
+            "rtol": 1e-05,
+            "atol": 1e-06,
+            "generation_proven": false,
+            "agent_performance_tested": false,
+            "status": "nonmatching",
+            "reason": "values_outside_tolerance"
+          },
+          "wrong_key": {
+            "reference_sha256": "162e3cd015afa98503a8419c6955523ba7c4401cd50f34e7d8f7e601e8489d2c",
+            "generated_sha256": "02dd8698ce143050c4204e2c3d62adde0e22e16968ffa91105537b2f90ca433e",
+            "shape": [
+              100
+            ],
+            "rtol": 1e-05,
+            "atol": 1e-06,
+            "generation_proven": false,
+            "agent_performance_tested": false,
+            "status": "nonmatching",
+            "reason": "missing_or_duplicate_losses"
+          },
+          "broadcastable_shape": {
+            "reference_sha256": "162e3cd015afa98503a8419c6955523ba7c4401cd50f34e7d8f7e601e8489d2c",
+            "generated_sha256": "8594ce5285f181f2b670c436b0dc4e82382ef3956f2d9b5dfe4c6d603bd7b879",
+            "shape": [
+              100
+            ],
+            "rtol": 1e-05,
+            "atol": 1e-06,
+            "generation_proven": false,
+            "agent_performance_tested": false,
+            "status": "nonmatching",
+            "reason": "shape_mismatch"
+          },
+          "nonfinite": {
+            "reference_sha256": "162e3cd015afa98503a8419c6955523ba7c4401cd50f34e7d8f7e601e8489d2c",
+            "generated_sha256": "514016c9f4342ae5c788380d338b6929bcc9e26efd7e36c870429b4a1d429116",
+            "shape": [
+              100
+            ],
+            "rtol": 1e-05,
+            "atol": 1e-06,
+            "generation_proven": false,
+            "agent_performance_tested": false,
+            "status": "nonmatching",
+            "reason": "nonfinite_values"
+          }
+        },
+        "subprocess_or_regeneration_executed": false,
+        "actual_generation_proven": false,
+        "benchmark_harness_executed": false,
+        "agent_performance_tested": false
+      }
+    }
+  },
+  "documentation_token_counts": {
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "pages": {
+      "docs/agent-trial-protocol.md": {
+        "published": 11166,
+        "candidate": 11082
+      },
+      "docs/coverage.md": {
+        "published": 1034,
+        "candidate": 1084
+      },
+      "docs/research-skillsbench-simpo.md": {
+        "published": 1118,
+        "candidate": 1015
+      }
+    }
+  },
+  "primary_references": [
+    {
+      "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html",
+      "status_code": 200,
+      "native_sha256": "ce32d4ca2eff9473921891a9bad569b46ea22459b1cbeaad45028301eee5e851",
+      "reviewed_lines": [
+        200,
+        203,
+        205,
+        222,
+        224,
+        226,
+        227,
+        229
+      ],
+      "edition": "Matplotlib 3.11.2 stable documentation",
+      "observations": [
+        "The filename can be a path. Explicit format selects the image encoding. By default the file suffix determines the format.",
+        "Metadata keys and defaults depend on the artifact format and backend."
+      ]
+    },
+    {
+      "url": "https://docs.python.org/3.14/library/zipfile.html",
+      "status_code": 200,
+      "sha256": "38ac780dc2efe1f4698b07221a7eb356566a933538a0898116af8b2e0c8fb20b",
+      "reviewed_lines": [
+        {
+          "line": 85,
+          "text": "Changed in version 3.13: A public `compress_level` attribute has been added to expose the formerly protected `_compresslevel`. The older protected name continues to work as a property for backwards compatibility."
+        },
+        {
+          "line": 135,
+          "text": "class zipfile.ZipFile(_file_ , _mode ='r'_, _compression =ZIP_STORED_, _allowZip64 =True_, _compresslevel =None_, _*_ , _strict_timestamps =True_, _metadata_encoding =None_)[¶](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile \"Link to this def"
+        },
+        {
+          "line": 141,
+          "text": "The _compresslevel_ parameter controls the compression level to use when writing files to the archive. When using [`ZIP_STORED`](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZIP_STORED \"zipfile.ZIP_STORED\") or [`ZIP_LZMA`](https://docs.python.org/"
+        },
+        {
+          "line": 162,
+          "text": "Changed in version 3.7: Add the _compresslevel_ parameter."
+        },
+        {
+          "line": 182,
+          "text": "ZipFile.open(_name_ , _mode ='r'_, _pwd =None_, _*_ , _force_zip64 =False_)[¶](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile.open \"Link to this definition\")"
+        },
+        {
+          "line": 184,
+          "text": "Access a member of the archive as a binary file-like object. _name_ can be either the name of a file within the archive or a [`ZipInfo`](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipInfo \"zipfile.ZipInfo\") object. The _mode_ parameter, if inclu"
+        },
+        {
+          "line": 201,
+          "text": "Changed in version 3.6: `ZipFile.open()` can now be used to write files into the archive with the `mode='w'` option."
+        },
+        {
+          "line": 240,
+          "text": "ZipFile.write(_filename_ , _arcname =None_, _compress_type =None_, _compresslevel =None_)[¶](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile.write \"Link to this definition\")"
+        },
+        {
+          "line": 242,
+          "text": "Write the file named _filename_ to the archive, giving it the archive name _arcname_ (by default, this will be the same as _filename_ , but without a drive letter and with leading path separators removed). If given, _compress_type_ overrides the value given fo"
+        },
+        {
+          "line": 253,
+          "text": "ZipFile.writestr(_zinfo_or_arcname_ , _data_ , _compress_type =None_, _compresslevel =None_)[¶](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile.writestr \"Link to this definition\")"
+        },
+        {
+          "line": 256,
+          "text": "If given, _compress_type_ overrides the value given for the _compression_ parameter to the constructor for the new entry, or in the _zinfo_or_arcname_ (if that is a [`ZipInfo`](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipInfo \"zipfile.ZipInfo\""
+        },
+        {
+          "line": 298,
+          "text": "Invoke [`ZipFile.open()`](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile.open \"zipfile.ZipFile.open\") on the current path. Allows opening for read or write, text or binary through supported modes: ‘r’, ‘w’, ‘rb’, ‘wb’. Positional and keyword"
+        }
+      ]
+    }
+  ],
+  "counted_model_attempts": 0
+}

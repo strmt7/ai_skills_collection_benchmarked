@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 from typing import Any
@@ -334,6 +335,48 @@ def test_transcript_usage_requires_exact_numeric_types(matched):
     )
     with pytest.raises(ValueError, match="transcript"):
         summary.summarize(path, trials)
+
+
+@pytest.mark.parametrize("existing", [False, True])
+def test_bytecode_transport_uses_the_same_budget_for_loose_and_archived_bytes(tmp_path, monkeypatch, existing):
+    relative = "__pycache__/example.pyc"
+    payload = b"reported-cache-bytes"
+    evidence = {relative: hashlib.sha256(payload).hexdigest()}
+    source = tmp_path / relative
+    source.parent.mkdir()
+    source.write_bytes(payload)
+    archive = tmp_path / "bytecode-evidence.zip"
+    if existing:
+        summary.package_bytecode(tmp_path, evidence)
+        captured = archive.read_bytes()
+    monkeypatch.setattr(summary, "BYTECODE_EVIDENCE_MAX_BYTES", len(payload) - 1)
+
+    with pytest.raises(ValueError, match="oversized"):
+        summary.package_bytecode(tmp_path, evidence)
+
+    if existing:
+        assert archive.read_bytes() == captured
+    else:
+        assert not archive.exists()
+
+
+def test_bytecode_transport_preserves_a_fresh_destination_on_write_failure(tmp_path, monkeypatch):
+    relative = "__pycache__/example.pyc"
+    payload = b"reported-cache-bytes"
+    source = tmp_path / relative
+    source.parent.mkdir()
+    source.write_bytes(payload)
+    evidence = {relative: hashlib.sha256(payload).hexdigest()}
+
+    def fail_write(*args, **kwargs):
+        raise OSError("temporary storage failed")
+
+    monkeypatch.setattr(summary.zipfile.ZipFile, "writestr", fail_write)
+    with pytest.raises(OSError, match="temporary storage failed"):
+        summary.package_bytecode(tmp_path, evidence)
+
+    assert not (tmp_path / "bytecode-evidence.zip").exists()
+    assert list(tmp_path.iterdir()) == [source.parent]
 
 
 def test_archived_bytecode_keeps_git_transport_verifiable(matched, tmp_path):

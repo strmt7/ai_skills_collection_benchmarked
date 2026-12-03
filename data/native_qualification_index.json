@@ -445,16 +445,6 @@
       ]
     },
     {
-      "id": "coverage-producer-binding",
-      "review": {
-        "path": "artifacts/research/2026-11-26/coverage-producer-binding/review.json",
-        "sha256": "d65f0ba3b867d2a4f4cb98a6731b74be9163edb6031c5c01df15037c239527ec"
-      },
-      "sources": [
-        "tools/record_coverage_shard.py"
-      ]
-    },
-    {
       "id": "cocoindex-0244-managed-native",
       "review": {
         "path": "artifacts/research/2026-11-26/cocoindex-0244-managed-native/review.json",
@@ -500,7 +490,6 @@
         "sha256": "d5df23eff962f481ac29192e662721c043f330975b1236b7b997c31a7c3732a5"
       },
       "sources": [
-        "docs/agent-trial-protocol.md",
         "docs/improvement-plan.md",
         "tests/test_agent_trial_runner.py",
         "tests/test_qualify_trial_context.py",
@@ -1082,18 +1071,6 @@
       ]
     },
     {
-      "id": "coverage-receipt-replacement",
-      "review": {
-        "path": "artifacts/research/2026-12-02/coverage-receipt-replacement/review.json",
-        "sha256": "7d62e7966029e0da7af2205c2f869282424ee6fbe5415f6a6d271b1029e6c761"
-      },
-      "sources": [
-        "tools/validate_coverage_bundle.py",
-        "tests/test_coverage_bundle.py",
-        "docs/coverage.md"
-      ]
-    },
-    {
       "id": "release-archive-pax-order",
       "review": {
         "path": "artifacts/research/2026-12-03/release-archive-pax-order/review.json",
@@ -1144,12 +1121,9 @@
         "sha256": "677c093f1ca759749560e205a2046284877db0678e3d8c4005f75694127b6ef3"
       },
       "sources": [
-        "tools/summarize_agent_trials.py",
         "tools/_trial_comparisons.py",
         "tools/_trial_summary.py",
-        "tools/summarize_multi_task_trials.py",
-        "artifacts/research/2026-12-03/matched-trial-report-publication/reproduce.py",
-        "tests/test_summarize_agent_trials.py"
+        "artifacts/research/2026-12-03/matched-trial-report-publication/reproduce.py"
       ]
     },
     {
@@ -1297,7 +1271,25 @@
         "tools/verify_dev_lock.py",
         "tests/test_package_skills.py",
         "docs/installation.md",
-        "docs/development.md",
+        "docs/development.md"
+      ]
+    },
+    {
+      "id": "reporting-and-cli-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-03/reporting-and-cli-contracts/review.json",
+        "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a"
+      },
+      "sources": [
+        "tools/record_coverage_shard.py",
+        "tools/summarize_agent_trials.py",
+        "tools/summarize_multi_task_trials.py",
+        "tools/validate_coverage_bundle.py",
+        "tests/test_coverage_bundle.py",
+        "tests/test_summarize_agent_trials.py",
+        "docs/agent-trial-protocol.md",
+        "docs/coverage.md",
+        "docs/research-skillsbench-simpo.md",
         "docs/development-status.md",
         "docs/development-history.md"
       ]
@@ -2158,6 +2150,7 @@
         "sha256": "d5df23eff962f481ac29192e662721c043f330975b1236b7b997c31a7c3732a5"
       },
       "superseded_sources": [
+        "docs/agent-trial-protocol.md",
         "tests/test_native_trial_runner.py",
         "tests/test_trial_context.py",
         "tools/_trial_context.py",
@@ -2216,6 +2209,7 @@
         ".github/workflows/offline-validation.yml",
         "docs/coverage.md",
         "tests/test_coverage_bundle.py",
+        "tools/record_coverage_shard.py",
         "tools/validate_coverage_bundle.py"
       ]
     },
@@ -2808,7 +2802,10 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_summarize_agent_trials.py",
+        "tools/summarize_agent_trials.py",
+        "tools/summarize_multi_task_trials.py"
       ]
     },
     {
@@ -2915,6 +2912,28 @@
       "review": {
         "path": "artifacts/research/2026-12-03/source-handoff-contracts/review.json",
         "sha256": "0028d35d4f4f6e21376aa4a7ffb43afb777579feabae23f83f97a4f49c16f752"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/coverage-receipt-replacement/review.json",
+        "sha256": "7d62e7966029e0da7af2205c2f869282424ee6fbe5415f6a6d271b1029e6c761"
+      },
+      "superseded_sources": [
+        "docs/coverage.md",
+        "tests/test_coverage_bundle.py",
+        "tools/record_coverage_shard.py",
+        "tools/validate_coverage_bundle.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/installation-contracts/review.json",
+        "sha256": "67e4987a287efc62ac27e72826e33120b10950af818a93a1b111a8a7f12d4977"
       },
       "superseded_sources": [
         "docs/development-history.md",

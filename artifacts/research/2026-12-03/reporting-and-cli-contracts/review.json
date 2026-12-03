@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "05f82408ad5b5cbb1a184eea3702dca04f31f997",
+  "scope": "Offline reporting, coverage tooling, consistent callable contracts and authored Python CLI examples.",
+  "source_sha256": {
+    "tools/record_coverage_shard.py": "583874f5a9f05f39a980b2e29e3749b23cd45bc1ac0cfc3efce5153b6d6cb15e",
+    "tools/summarize_agent_trials.py": "a685e507524994bef721170125c6b838890f7577d7197177a09807ed8ea57708",
+    "tools/summarize_multi_task_trials.py": "c2eb1155d6b8ff9aa6c1b3143dd337045e8c39e6ea150191da2ad0108e9b5ead",
+    "tools/validate_coverage_bundle.py": "9c6fb5015e811c71568a14dbe3e7a75009062a08afbae82a99029f4ee67baecb",
+    "tests/test_coverage_bundle.py": "49900cd8cddd5916c34562299be4efe99279498880fdf8e064d0464dad75088d",
+    "tests/test_summarize_agent_trials.py": "03aaef7363aa732851a88891eb521b601f113df3e50ef87b9577b894ffbc3b15",
+    "docs/agent-trial-protocol.md": "fa71c21deacbb5fed036f7f7e6ba5a84f2d8d2c7903a8d34f0cc200ade97886d",
+    "docs/coverage.md": "e8a12eb665362b8108c5c341e0c712273d04bf0c4d431faa78a2cdc9c44e4532",
+    "docs/research-skillsbench-simpo.md": "9ed91e537112529d854601a718c666202a2ca7f1e6be57d57bfff4e24f7a076c",
+    "docs/development-status.md": "6dfde20fb75a86d74da4eea00c8cbbd0c4bfc117d497aee8eedb503454e57a0c",
+    "docs/development-history.md": "cbda9e279591246db6899076f547e13004fac31916c66f4ad7a4bf7de401f483"
+  },
+  "artifacts": {
+    "controls.json": "f1a6750458cb9550110e19840f00952c3e400e6a5f10e7efa3323a4e1ef0c0d7"
+  },
+  "observations": [
+    "Nine archived trials produced six identical fresh report artifacts and nine identical rebuilt bytecode archives.",
+    "Oversized bytecode archives are rejected before publishing and duplicate coverage lanes are rejected by the collector.",
+    "The documented serial coverage producer and collector passed against the published tools source.",
+    "The 48 audited Python entry points show help with their documented dependencies.",
+    "The unchanged, hash-bound SimPO script reproduced five synthetic cases with the pinned Linux lock."
+  ]
+}

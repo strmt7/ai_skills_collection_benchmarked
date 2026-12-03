@@ -203,78 +203,70 @@ was demonstrated. The improved bundle's input-token range was 248,768–402,912,
 versus 297,738–353,213 for default. Smaller output counts in some runs do not
 establish lower total cost or consistent efficiency.
 
-The [verified report](../artifacts/agent-trials/development-v2-report/README.md)
-contains all attempts, raw token summaries and standalone charts. Its publisher
-checks protocol identity, each captured evidence hash, grading consistency,
-failure denominators and missing or unplanned runs. It also compares completion,
-usage and completed-command counts against the captured CLI transcript. Scored
-attempts must report every case in the adjacent grading manifest, which is bound
-to the protocol and grader hashes, and failed or invalid-scope outcomes must
-agree with their recorded evidence. The 17-case v2 manifest was reconstructed
-after the trials from a Git blob matching the frozen grader hash; it was not
-precommitted before those trials. It prevents consistent omission of a recorded
-case during report generation, but does not prove that the grader ran or that
-the observations are authentic. The quality chart separates passed, failed and
-unscored attempts. With the optional reports dependencies installed, verify the
-published SVG content and PNG pixels against freshly rendered charts from the
-repository root:
+The report retains every attempt with quality and token charts. The publisher
+verifies the frozen protocol, evidence hashes, denominators, grading case list,
+and transcript-derived completion, usage and command counts. The v2 grading
+manifest came from the frozen grader's Git blob after execution. It catches
+omissions during reporting. Grader execution and observation authenticity need
+independent evidence. [Verified report](../artifacts/agent-trials/development-v2-report/README.md)
+
+### Replay the archived report
+
+Install the pinned reporting dependencies in an isolated environment, then
+run the command from the checkout. [Report lock](../requirements-reports-lock.txt)
 
 ```bash
-python tools/summarize_agent_trials.py --protocol benchmarks/agent-effectiveness/development/protocol-v2.json --trials artifacts/agent-trials/development-v2 --output-dir artifacts/agent-trials/development-v2-report --check --check-plots
+python tools/summarize_agent_trials.py \
+  --protocol benchmarks/agent-effectiveness/development/protocol-v2.json \
+  --trials artifacts/agent-trials/development-v2 \
+  --output-dir artifacts/agent-trials/development-v2-report \
+  --check --check-plots
 ```
 
-The single-task reporter derives the partition and number of matched attempts
-from each protocol. Condition definitions belong to that protocol; the reporter
-does not assume that another experiment used this historical three-condition
-bundle. This keeps future development and holdout reports distinct without
-changing the recorded historical attempts or their scores.
+| Mode | Checks or outputs |
+| --- | --- |
+| `--check` | Verify each declared attempt and compare `summary.json` and `README.md` with the archived report. |
+| `--check --check-plots` | Also compare SVG content and PNG dimensions and pixels using temporary renderings. |
+| Render | Write `summary.json` and `README.md`. Add `--plots` to stage the quality and token charts in SVG and PNG formats. |
+| Render with `--package-bytecode` | Stage a `bytecode-evidence.zip` for declared grader cache bytes. Each transport allows up to 16 MiB of captured bytes and is published after all members are written. |
 
-Future experiments must establish their case manifest before execution and
-retain independent grading evidence.
-The current runner requires protocol version 4. In addition to the case
-commitment below, `execution_source_sha256` must equal
-`run_agent_trial.execution_source_hashes()`: the declared controller,
-collector and confined evaluator sources, their helpers and runtime source
-specifications. A changed, missing or additional source entry stops the launch.
-These hashes establish consistency, not independent execution or efficacy.
-For protocol version 3 or later, `grading_cases_sha256` commits the case set:
-sort the unique names, serialize them as compact ASCII JSON, and hash the UTF-8
-bytes with SHA-256. The adjacent `<protocol-stem>.grading.json` records that
-case list, the completed protocol hash and the grader hash. The protocol also
-pins `trial_manifest_sha256`, the hash of `tools/_trial_manifest.py`. Commit the
-protocol and manifest before collecting attempts. The runner checks these
-bindings before launching, but a hash alone does not prove when a commitment
-was made or whether grading evidence is authentic.
-Null usage remains null. Malformed event streams cannot produce a scored result;
-their retained transcript and matching parser error are counted as a harness
-failure without inventing usage or command counts. New protocols must also pin
-the shared transcript parser by its `transcript_parser_sha256` before launch.
-The frozen results are unchanged. Grader-created bytecode bytes are preserved
-in nonexecuted `bytecode-evidence.zip` transports because loose Python caches
-are correctly ignored by Git. Raw trial text is exempt from Git newline
-conversion so a checkout preserves the original evidence digests.
+Use a fresh output directory to render independently. The CLI prints validity
+and completed attempts as JSON and returns `1` for reported validation or output
+errors. Replay is offline and retains the declared case manifest, partition,
+order and conditions. Development and holdout reports remain distinct.
 
-Those trials used the original experimental `strategic-compact` overlay at its
-frozen path. The later `strategic-compact-current` overlay is a separate,
-unbenchmarked revision; the historical results do not measure it. See the
-[token-accounting review](research-context-token-accounting.md).
+For new attempts, commit the protocol and adjacent grading manifest before
+execution and retain independent grading evidence. The runner requires
+protocol v4 and verifies `execution_source_sha256` against
+`run_agent_trial.execution_source_hashes()`. The map binds the controller,
+collector, confined evaluator, helpers and runtime specifications.
+Protocol v3 and later commit the unique case names through
+`grading_cases_sha256` over sorted compact ASCII JSON encoded as UTF-8.
+The adjacent `<protocol-stem>.grading.json` lists those cases and the protocol
+and grader hashes. The protocol also pins `trial_manifest_sha256` and
+`transcript_parser_sha256`. These hashes verify consistency. Commitment
+timing and authentic execution need independent evidence.
 
-The historical v2 grading driver executed submitted Python on the host in a
-separate process. A newer Windows AppContainer grader has been qualified with
-known-good and boundary-attack controls. The trial runner now passes its
-explicit fixture revision, runtime, dependency bundle and output to that grader;
-missing configuration remains a harness error, with no host-grading fallback.
-Submission collection uses bounded native reads that reject linked, oversized
-or concurrently writable files. These integrations have component controls,
-but the complete agent execution and collection boundary is not yet qualified.
-The frozen v2 protocol
-rejects the changed execution tooling before launch. Do not run a new model
-trial until the runner and confined grader are integrated and independently
-qualified. The runner now refuses new model launches before creating a workspace
-or starting a process until those prerequisites are implemented. It also rejects
-scored grader responses whose cases, counts or outcomes disagree with the frozen
-case set. The historical evidence establishes neither container isolation nor
-provider-resolved model identity.
+A malformed event stream leaves usage null and records a harness failure with
+the retained stream and parser error. The frozen results retain grader-created
+cache bytes in nonexecuted `bytecode-evidence.zip` transports because Git ignores
+loose Python caches. Raw trial text is exempt from Git newline conversion to
+preserve evidence digests at checkout.
+
+The trials used the frozen `strategic-compact` overlay. The later
+`strategic-compact-current` revision awaits evaluation.
+[Token-accounting review](research-context-token-accounting.md)
+
+The v2 grading driver ran submitted Python in a separate host process. The
+newer Windows AppContainer grader has passed component controls. The runner
+requires the explicit fixture revision, runtime, dependency bundle and output,
+with missing configuration reported as a harness error. Submission collection
+rejects linked, oversized and concurrently writable files. The full boundary
+still needs integration qualification. The changed tooling fails the frozen
+v2 checks before launch. The runner blocks new launches before workspace or
+process creation and rejects scored responses that disagree with the frozen
+case set. Historical isolation and provider-resolved model identity remain
+unverified.
 
 The 9 November qualification work uses the official stable Codex CLI 0.167.0
 in a private provider directory. Native MXC probes permit workspace operations
@@ -618,16 +610,23 @@ coverage, grading authenticity or commercial readiness.
 
 ## Comparing multiple task reports
 
-`tools/summarize_multi_task_trials.py` reads a declared plan of task IDs,
-protocol hashes, protocol paths and trial directories. It revalidates every
-single-task report, rejects missing attempts, duplicate tasks, changed protocol
-bytes and mismatched model, partition or condition definitions, then preserves
-per-task attempts and their result hashes, status counts, matched-block
-comparisons, grading provenance, limitations and model-snapshot availability. It reports pass-rate differences
-with equal weight per task using exact fractions. If either compared condition
-has an unscored attempt on any planned task, its aggregate difference is
-unavailable; that attempt remains visible rather than being counted as a fail
-or silently dropped.
+Run the multi-task reporter with an exact plan of task IDs, protocol paths
+and hashes, and the corresponding trial directories. Relative paths resolve
+against the plan's directory. The command prints a JSON report, including
+its verified plan SHA-256, or an error result with exit status `1`.
+
+```bash
+python tools/summarize_multi_task_trials.py \
+  --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json
+```
+
+The reporter revalidates every single-task result and rejects missing attempts,
+duplicate tasks, changed protocol bytes and inconsistent model, partition or
+condition definitions. It preserves result hashes, status counts, matched-block
+comparisons, grading provenance, limitations and model-snapshot availability.
+Pass-rate differences use exact fractions with equal weight per task. If either
+condition has an unscored attempt on any planned task, the report retains that
+attempt and leaves the aggregate difference unavailable.
 
 ### Describing subsets of attempts
 

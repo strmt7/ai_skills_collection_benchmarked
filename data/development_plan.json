@@ -989,6 +989,11 @@
           "path": "artifacts/research/2026-12-03/llvm-publisher-archive/observations.json",
           "sha256": "fef87663a79dd290ee36ad5cf660624dc4dcdc35ab509fb457495abbddba7ca5",
           "scope": "Exact official LLVM 23.1.7 archive and Windows executable identities verified on Linux. Native Windows qualification pending."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/reporting-and-cli-contracts/review.json",
+          "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a",
+          "scope": "Documented local coverage measurement, exact hosted collector replay and duplicate lane validation."
         }
       ]
     },
@@ -1262,6 +1267,11 @@
           "path": "artifacts/research/2026-12-03/installation-contracts/review.json",
           "sha256": "67e4987a287efc62ac27e72826e33120b10950af818a93a1b111a8a7f12d4977",
           "scope": "Authored installation and developer setup guides, package callable contracts, exact archive checks and an offline developer replay."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/reporting-and-cli-contracts/review.json",
+          "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a",
+          "scope": "Offline archived report replay, bounded bytecode publication, callable contracts and documented CLI audit."
         }
       ]
     },

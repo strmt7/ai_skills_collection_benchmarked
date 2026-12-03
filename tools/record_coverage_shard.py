@@ -24,7 +24,27 @@ from validate_coverage_bundle import (
 
 
 def snapshot_sources(root: Path) -> tuple[str, dict[str, str]]:
-    """Capture the Python sources tracked at the checkout commit."""
+    """Capture the exact Python tooling inputs for a coverage lane.
+
+    Parameters
+    ----------
+    root : Path
+        Git checkout with its tracked `tools/` files at the measured commit.
+
+    Returns
+    -------
+    tuple
+        Collection commit and repository-relative Python source SHA-256 map.
+
+    Raises
+    ------
+    OSError
+        If a source file cannot be read.
+    ValueError
+        If the tooling differs from the commit or contains no tracked Python.
+    subprocess.SubprocessError
+        If the required Git operations fail.
+    """
     revision = source_revision(root)
     if git_output(root, "diff", "--no-ext-diff", "--name-only", revision, "--", "tools/"):
         raise ValueError("coverage measurement requires an unchanged tools checkout")
@@ -40,7 +60,32 @@ def snapshot_sources(root: Path) -> tuple[str, dict[str, str]]:
 
 
 def measure(root: Path, directory: Path, lane: str, pytest_args: Sequence[str]) -> int:
-    """Publish a producer receipt only after successful tests on unchanged sources."""
+    """Run one coverage lane and bind successful XML to its source inputs.
+
+    Parameters
+    ----------
+    root : Path
+        Git checkout where pytest runs and the tooling inputs are measured.
+    directory : Path
+        New directory for coverage data, XML and the producer receipt.
+    lane : str
+        Measurement label within the allowed lane naming pattern.
+    pytest_args : Sequence[str]
+        Options and test selectors passed to pytest before coverage options.
+
+    Returns
+    -------
+    int
+        Zero after the receipt is written or the nonzero pytest exit status.
+
+    Raises
+    ------
+    OSError
+        If a file or output directory cannot be read or written.
+    ValueError
+        If the lane is invalid, the measured sources change, or the coverage
+        report disagrees with the source snapshot.
+    """
     if not LANE_PATTERN.fullmatch(lane):
         raise ValueError(f"invalid coverage matrix lane: {lane!r}")
     revision, sources = snapshot_sources(root)
@@ -85,7 +130,20 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Run the requested pytest lane."""
+    """Run a coverage lane and return its command status.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Pytest's exit status, or one for reported setup and report errors.
+        Argument parsing uses argparse's usual exit behavior.
+    """
     args = build_parser().parse_args(argv)
     try:
         return measure(args.root.resolve(), args.directory.resolve(), args.lane, args.pytest_args)

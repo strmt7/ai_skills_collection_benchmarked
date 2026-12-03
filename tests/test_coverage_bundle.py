@@ -286,10 +286,11 @@ def test_bundle_requires_the_exact_producer_receipt(bundle, change):
     assert len(record["reports"]) == len(errors) == 1
 
 
-def test_bundle_requires_the_declared_lane_set(bundle):
+@pytest.mark.parametrize("lanes", [[LINUX, "coverage-macos"], [LINUX, WINDOWS, LINUX]])
+def test_bundle_requires_the_declared_lane_set(bundle, lanes):
     """An unintended lane cannot fill a missing lane's slot."""
     root, directory = bundle
-    _, errors = coverage.validate_bundle(root, directory, 2, REVISION, expected_lanes=[LINUX, "coverage-macos"])
+    _, errors = coverage.validate_bundle(root, directory, 2, REVISION, expected_lanes=lanes)
     assert errors == ["Coverage reports must match the declared matrix lanes"]
 
 
