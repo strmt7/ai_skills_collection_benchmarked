@@ -14,10 +14,15 @@ ENTRIES = [
 ]
 
 
-def build(path, entries, timestamp, owner, *, extra_fields=()):
+def build(path, entries, timestamp, owner, *, extra_fields=(), directory_mode=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     extra_fields = dict(extra_fields)
     with tarfile.open(path, "w:gz", format=tarfile.PAX_FORMAT) as archive:
+        if directory_mode is not None:
+            directory = tarfile.TarInfo(ROOT)
+            directory.type = tarfile.DIRTYPE
+            directory.mode = directory_mode
+            archive.addfile(directory)
         for name, content, mode in entries:
             member = tarfile.TarInfo(f"{ROOT}/{name}")
             member.size = len(content)
@@ -60,3 +65,24 @@ def test_rejected_source_archive_preserves_existing_bytes(tmp_path):
         normalize(path, 2819)
     assert path.read_bytes() == original
     assert list(tmp_path.iterdir()) == [path]
+
+
+def test_normalized_source_archive_removes_umask_variation(tmp_path):
+    private = tmp_path / "private" / f"{ROOT}.tar.gz"
+    shared = tmp_path / "shared" / f"{ROOT}.tar.gz"
+    private_entries = [(name, content, mode & 0o700) for name, content, mode in ENTRIES]
+    build(private, private_entries, 23, 123, directory_mode=0o700)
+    build(shared, ENTRIES, 23, 123, directory_mode=0o775)
+    private.chmod(0o600)
+    shared.chmod(0o644)
+    private_mode = private.stat().st_mode & 0o777
+    shared_mode = shared.stat().st_mode & 0o777
+
+    assert normalize(private, 2819) == normalize(shared, 2819)
+    assert private.read_bytes() == shared.read_bytes()
+    assert private.stat().st_mode & 0o777 == private_mode
+    assert shared.stat().st_mode & 0o777 == shared_mode
+    with tarfile.open(private) as archive:
+        assert archive.getmember(ROOT).mode == 0o755
+        for name, _, mode in ENTRIES:
+            assert archive.getmember(f"{ROOT}/{name}").mode == mode

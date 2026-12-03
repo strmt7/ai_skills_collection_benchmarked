@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "233dfc7548aff0d6a4e364e4610bc2ee26b81cd7",
+  "scope": "Source archive mode normalization, fixed build permissions, and offline Python distribution artifact verification.",
+  "source_sha256": {
+    "tools/normalize_release_sdist.py": "e7819587205fb0e42dec19365f60b2a2bfaa8dda4158a0b3877726a2bd6effa0",
+    "tests/test_normalize_release_sdist.py": "159e8ad6ddf472ef3567bfb1248f83d8368982f5d0374e3c5eccf7baa75bf80d",
+    "docs/development-status.md": "ebedaf2095d8a46eb7c30523090326e2841e7de3f1fa221f01be8d9441fa1599",
+    "docs/improvement-plan.md": "0cc152f68209cdca5e62ff53ca0917b6e8ece9212427f6182c4af4e2c923cac4",
+    "docs/development-history.md": "5ce00326a624609f753992efe54300c001ae316d838211e677d53f0035270f85"
+  },
+  "artifacts": {
+    "controls.json": "36552ec407f5b4263a8c05e22309d79d81ce584276254bffa8fb1c8a02fa1d1a"
+  },
+  "observations": [
+    "The original source archive preserved the checkout permission differences.",
+    "The original wheel had identical file payloads with differing ZIP modes for two metadata entries.",
+    "The fixed local build umask and source normalizer reproduced both artifacts across the two observed permission settings.",
+    "The archived metadata wheel installed with the pinned graph on CPython 3.11.18 and 3.14.10. The normalized build wheel passed both installs with the same graphs."
+  ]
+}

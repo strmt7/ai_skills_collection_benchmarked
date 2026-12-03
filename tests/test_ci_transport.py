@@ -52,6 +52,29 @@ def test_frozen_trial_protocol_survives_lf_git_transport(tmp_path):
         assert (clone / name).read_bytes() == content
 
 
+def test_ledger_review_json_survives_crlf_checkout(tmp_path):
+    relative = "data/improvement_ledger_reviews/example-skill.json"
+    original = b'{\n  "schema_version": 1\n}\n'
+    (tmp_path / ".gitattributes").write_bytes((ROOT / ".gitattributes").read_bytes())
+    review = tmp_path / relative
+    review.parent.mkdir(parents=True)
+    review.write_bytes(original)
+    subprocess.run(["git", "init", "--initial-branch=main", "-q"], cwd=tmp_path, check=True, timeout=20)
+    subprocess.run(
+        ["git", "-c", "core.autocrlf=false", "add", ".gitattributes", relative],
+        cwd=tmp_path,
+        check=True,
+        timeout=20,
+    )
+    for autocrlf in ("false", "true"):
+        filtered = subprocess.check_output(
+            ["git", "-c", f"core.autocrlf={autocrlf}", "cat-file", "--filters", f"--path={relative}", f":{relative}"],
+            cwd=tmp_path,
+            timeout=20,
+        )
+        assert filtered == original
+
+
 def test_windows_jobs_enable_long_paths_before_checkout():
     jobs = []
     for path in (ROOT / ".github/workflows").glob("*.yml"):

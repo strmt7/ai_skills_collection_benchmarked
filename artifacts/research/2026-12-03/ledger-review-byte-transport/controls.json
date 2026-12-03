@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source_revision": "233dfc7548aff0d6a4e364e4610bc2ee26b81cd7",
+  "hosted_workflow_run": 47190703094,
+  "hosted_windows_job": 144555096800,
+  "hosted_failed_step": "Verify current native qualification and historical source supersessions",
+  "scope": "Direct child review JSON files in the improvement ledger",
+  "tracked_review_records": 16,
+  "raw_git_blobs_preserved": true,
+  "records_rewritten_by_previous_crlf_filters": 16,
+  "review_record": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
+  "review_sha256": "9be04d582ff163a3f37ab8bbd7418213ce5a9162d41188d9c2072a6696a7b871",
+  "previous_crlf_byte_count": 102,
+  "exact_under_both_checkout_settings": true,
+  "candidate_gitattributes_sha256": "265cb1ac4cccf1225bebd7ddc842b3f31ded60ba8584e7c1090b0910b69b7d6b"
+}

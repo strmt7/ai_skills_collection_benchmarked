@@ -1,4 +1,4 @@
-"""Normalize ownership and timestamps in the local release source archive."""
+"""Normalize metadata in the local release source archive."""
 
 from __future__ import annotations
 
@@ -19,6 +19,35 @@ VARIABLE_PAX_FIELDS = {"atime", "ctime", "mtime", "uid", "gid", "uname", "gname"
 
 
 def normalize(path: Path, epoch: int) -> dict[str, int | str]:
+    """Rewrite a release sdist with stable metadata and entry ordering.
+
+    Parameters
+    ----------
+    path : Path
+        Source distribution to replace atomically after validation.
+    epoch : int
+        Unix timestamp applied to gzip and tar metadata.
+
+    Returns
+    -------
+    dict[str, int | str]
+        Archive SHA-256, member and file counts, and the applied timestamp.
+
+    Raises
+    ------
+    ValueError
+        If the input name, timestamp, or archive member is invalid, or the
+        input changes during normalization.
+    OSError
+        If the archive cannot be read, written, or replaced.
+    tarfile.TarError
+        If the input cannot be parsed as a tar archive.
+
+    Notes
+    -----
+    Directories and executable files use mode 0755. Other files use 0644.
+    Payloads, executable status, and the archive file's mode are preserved.
+    """
     if path.suffixes[-2:] != [".tar", ".gz"] or not 0 <= epoch <= 0xFFFFFFFF:
         raise ValueError("Choose a .tar.gz source distribution and a valid source timestamp")
     path = path.absolute()
@@ -59,6 +88,7 @@ def normalize(path: Path, epoch: int) -> dict[str, int | str]:
                         converted.uid = converted.gid = 0
                         converted.uname = converted.gname = ""
                         converted.mtime = epoch
+                        converted.mode = 0o755 if member.isdir() or member.mode & 0o111 else 0o644
                         converted.pax_headers = {
                             key: value
                             for key, value in sorted(member.pax_headers.items())
@@ -92,6 +122,23 @@ def normalize(path: Path, epoch: int) -> dict[str, int | str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Parse release archive arguments and print the normalization receipt.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command-line arguments, defaulting to the current process arguments.
+
+    Returns
+    -------
+    int
+        Zero when the normalized archive and receipt are written.
+
+    Raises
+    ------
+    SystemExit
+        If argument parsing or archive normalization fails.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--source-date-epoch", required=True, type=int)

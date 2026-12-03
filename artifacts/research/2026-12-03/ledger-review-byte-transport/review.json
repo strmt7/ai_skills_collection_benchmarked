@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "233dfc7548aff0d6a4e364e4610bc2ee26b81cd7",
+  "scope": "Git checkout byte identity for generated ledger review JSON.",
+  "source_sha256": {
+    ".gitattributes": "265cb1ac4cccf1225bebd7ddc842b3f31ded60ba8584e7c1090b0910b69b7d6b",
+    "tests/test_ci_transport.py": "ea6dd15afaddc06a3aaf2541b492274a622ed8ad1b1e4c3cd3b8e6cd49b655fb"
+  },
+  "artifacts": {
+    "controls.json": "c7431937d749099b24a696070c47e5df3f739a4d24d60a4c8922d1f9604767fa"
+  },
+  "observations": [
+    "The Windows qualification gate rejected the native review digest after newline conversion.",
+    "All sixteen tracked review JSON records now match their Git blobs with either autocrlf setting.",
+    "The correction adds a checkout rule and regression test while preserving the review records."
+  ]
+}

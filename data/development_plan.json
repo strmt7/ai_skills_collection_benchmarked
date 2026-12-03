@@ -1014,6 +1014,11 @@
           "path": "artifacts/research/2026-12-03/source-lock-windows-diagnostic/review.json",
           "sha256": "980bef0fcdcf13b824d17abef447df80b9b20d835a3805d78b5b5b40edafe088",
           "scope": "Official hosted Windows diagnostic failure and platform-aware source-lock assertion."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/ledger-review-byte-transport/review.json",
+          "sha256": "41e9453655cc01c3e2d0ab243d36509dc3836ae88cf91ab115e5c7f97eac2e86",
+          "scope": "Native Windows checkout failure and exact Git byte transport for generated review records."
         }
       ]
     },
@@ -1385,6 +1390,11 @@
           "path": "artifacts/research/2026-12-03/exact-catalog-release-build/controls.json",
           "sha256": "aa97ff9cd14348cf48b39975aff613612f21382b14a60807ab62ddd918de9066",
           "scope": "Two matching exact-revision offline builds, source Git member comparison, and metadata-only wheel installation."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/release-archive-permissions/review.json",
+          "sha256": "997a9e3eeaac7f63e3005adb1c237a9f5eaaab6b9107072e09ab2ab56d8eebe2",
+          "scope": "Network-disabled package reproducibility across checkout permission settings and exact archived wheel installation on the supported Python floor and build version."
         }
       ]
     }

@@ -764,8 +764,11 @@ end-user instructions. Structure alone does not repair missing capability proof.
    catalog/resource disposition and manual S01–S15/AISC-01–AISC-06 outcome. Record
    adoption, verified non-applicability or a real unresolved/held requirement.
 2. Verify candidate/source/upstream/version identities, distribution licenses,
-   automatic setup and supported host/agent scopes. Recheck dependency and hosted
-   observations for the final revision; an old green commit is not final acceptance.
+   automatic setup and supported host/agent scopes. Recheck dependencies and
+   hosted observations on the final revision. For each selected Python artifact,
+   replay the locked build offline, check the sdist inventory and canonical
+   permissions, and install the rebuilt wheel with its pinned runtime graph.
+   [Release assembly and replay](development-status.md#locked-release-build-and-source-archive)
 3. Audit independent confirmation, both baseline comparisons, practical/statistical
    thresholds, contamination, missing attempts, adverse effects and claim scope.
    Independently recompute report tables/graphs from validated raw artifacts.

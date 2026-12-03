@@ -4,6 +4,7 @@
 /tests/** text eol=lf
 /.github/** text eol=lf
 /data/*.json text eol=lf
+/data/improvement_ledger_reviews/*.json text eol=lf
 /docs/catalog/** text eol=lf
 /included/agent-ready/** text eol=lf
 /included/selected/** text eol=lf

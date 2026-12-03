@@ -68,10 +68,25 @@
 | `e8e693bf` | Verify reporting, coverage and Python command examples. | The serial suite passed 3,729 tests with 203 skips. The replay preserved all six fresh report files and the bytecode writer now checks the archive budget before publication. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92) |
 | `39e40816` | Verify catalog recovery and hash-bound npm package graph processing. | The serial suite passed 3,733 tests with 203 skips. The full mirror fingerprint and both replacement package files stayed identical. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/39e40816b70b9ab1ceaec699e966d40ddc6a6222) |
 | `472b877d` | Validate source-lock paths and isolate provider path identity. | The serial suite passed 3,743 tests with 203 skips. The normal offline report still covers 673 mirrors and both provider package variants verified after relocation. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/472b877d31a474f1ad845564b3bf3effd97e2c0e) |
+| `233dfc75` | Verify GitLab event routing, restore an installation section URL, and correct a Windows diagnostic assertion. | The serial suite passed 3,744 tests with 203 skips. The pinned evaluator passed 12 event cases, the authored link audit corrected one stale fragment, and the source-lock assertion accepts the native missing-path representation. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/233dfc7548aff0d6a4e364e4610bc2ee26b81cd7) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `233dfc75` Windows lane detected a qualification digest mismatch
+  before running tests. Git's Windows checkout converted a ledger review to
+  CRLF. The LF rule preserves the committed bytes of all 16 direct review
+  JSON files under both checkout settings.
+  [Hosted Windows job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47190703094/job/144555096800) · [Git filter controls](../artifacts/research/2026-12-03/ledger-review-byte-transport/controls.json)
+
+- The `472b877d` push completed 16 workflows and 64 jobs. The four
+  Linux coverage reports matched 187 exact tooling sources. GitHub skipped
+  the collector after the Windows test assertion failed. A separate native
+  control stopped at its LLVM release check, which still requires Windows
+  requalification for 23.1.7. 3 existing held
+  gates also remained open.
+  [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47178835204) · [LLVM qualification job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47178835285/job/144512093962)
 
 - The `472b877d` Windows 3.14 lane passed 3,850 tests and skipped 95.
   One source-lock test compared a raw path string with the escaped path in

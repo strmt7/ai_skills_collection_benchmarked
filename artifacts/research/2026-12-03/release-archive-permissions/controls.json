@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "source_layout": "221 exact committed build inputs selected from the observed source distribution.",
+  "controlled_build": {
+    "schema_version": 1,
+    "source_revision": "e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92",
+    "python": "3.14.10",
+    "uv": "0.13.9",
+    "git_members_used": 221,
+    "network_disabled": true,
+    "source_payloads_match": true,
+    "historical_wheel_member_permission_differences": {
+      "WHEEL": [
+        "0600",
+        "0644"
+      ],
+      "top_level.txt": [
+        "0600",
+        "0644"
+      ]
+    },
+    "artifacts": {
+      "historical-077": {
+        "sha256": "2e800faaf4439f5b5404ef22d1421bb2757b4de8c9a856268b4a6b2940c5888f",
+        "files": 228,
+        "directories": 3,
+        "file_modes": {
+          "0600": 226,
+          "0644": 2
+        },
+        "directory_modes": {
+          "0700": 3
+        }
+      },
+      "historical-022": {
+        "sha256": "b4a649e56634096554b1b89c0b36168d967b7acc81723b09593e29688fc6ed8b",
+        "files": 228,
+        "directories": 3,
+        "file_modes": {
+          "0644": 228
+        },
+        "directory_modes": {
+          "0755": 3
+        }
+      },
+      "dist-077": {
+        "sha256": "b4a649e56634096554b1b89c0b36168d967b7acc81723b09593e29688fc6ed8b",
+        "files": 228,
+        "directories": 3,
+        "file_modes": {
+          "0644": 228
+        },
+        "directory_modes": {
+          "0755": 3
+        }
+      },
+      "dist-022": {
+        "sha256": "b4a649e56634096554b1b89c0b36168d967b7acc81723b09593e29688fc6ed8b",
+        "files": 228,
+        "directories": 3,
+        "file_modes": {
+          "0644": 228
+        },
+        "directory_modes": {
+          "0755": 3
+        }
+      },
+      "fixed-077": {
+        "sha256": "b4a649e56634096554b1b89c0b36168d967b7acc81723b09593e29688fc6ed8b",
+        "files": 228,
+        "directories": 3,
+        "file_modes": {
+          "0644": 228
+        },
+        "directory_modes": {
+          "0755": 3
+        }
+      },
+      "fixed-022": {
+        "sha256": "b4a649e56634096554b1b89c0b36168d967b7acc81723b09593e29688fc6ed8b",
+        "files": 228,
+        "directories": 3,
+        "file_modes": {
+          "0644": 228
+        },
+        "directory_modes": {
+          "0755": 3
+        }
+      }
+    },
+    "wheel_sha256": {
+      "dist-077": "1e74eb128f6be480cb0af7184dc3822ae70998e02f48c36236955cc1b1e36211",
+      "dist-022": "6ec4ce2944707ca1e2b361122edcfb29152f431792f03ee36b80b856b9a97820",
+      "fixed-077": "6ec4ce2944707ca1e2b361122edcfb29152f431792f03ee36b80b856b9a97820",
+      "fixed-022": "6ec4ce2944707ca1e2b361122edcfb29152f431792f03ee36b80b856b9a97820"
+    },
+    "wheel_from_candidate_sdist_matches": true,
+    "local_wheel_build_umask": "022"
+  },
+  "historical_artifact": {
+    "schema_version": 1,
+    "source_revision": "e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92",
+    "wheel_sha256": "1e74eb128f6be480cb0af7184dc3822ae70998e02f48c36236955cc1b1e36211",
+    "sdist_sha256": "2e800faaf4439f5b5404ef22d1421bb2757b4de8c9a856268b4a6b2940c5888f",
+    "wheel_members": [
+      "ai_skills_collection_benchmarked-0.2.0.dist-info/METADATA",
+      "ai_skills_collection_benchmarked-0.2.0.dist-info/RECORD",
+      "ai_skills_collection_benchmarked-0.2.0.dist-info/WHEEL",
+      "ai_skills_collection_benchmarked-0.2.0.dist-info/top_level.txt"
+    ],
+    "wheel_record_hashed_members_verified": 3,
+    "wheel_importable_modules": 0,
+    "sdist_regular_files": 228,
+    "sdist_members_with_git_blob_and_executable_status": 221,
+    "sdist_modes_for_git_members": {
+      "100644->0600": 221
+    },
+    "sdist_generated_members": [
+      "PKG-INFO",
+      "ai_skills_collection_benchmarked.egg-info/PKG-INFO",
+      "ai_skills_collection_benchmarked.egg-info/SOURCES.txt",
+      "ai_skills_collection_benchmarked.egg-info/dependency_links.txt",
+      "ai_skills_collection_benchmarked.egg-info/requires.txt",
+      "ai_skills_collection_benchmarked.egg-info/top_level.txt",
+      "setup.cfg"
+    ],
+    "sdist_top_level_inventory": {
+      "PKG-INFO": 1,
+      "README.md": 1,
+      "ai_skills_collection_benchmarked.egg-info": 5,
+      "pyproject.toml": 1,
+      "setup.cfg": 1,
+      "tests": 219
+    },
+    "offline_installed_runtime_dependencies": {
+      "3.11.18": {
+        "runtime_dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.26.0",
+          "jsonschema-specifications": "2025.9.1",
+          "pyyaml": "6.0.4",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing-extensions": "4.16.0"
+        },
+        "runtime_lock_sha256": "417dfc9e901d0398912a096b659506f6bb332ffbb3d789707ac0cea3ac2721cc"
+      },
+      "3.14.10": {
+        "runtime_dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.26.0",
+          "jsonschema-specifications": "2025.9.1",
+          "pyyaml": "6.0.4",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1"
+        },
+        "runtime_lock_sha256": "5525e23dd55bc3120956df1b8d7df310b2acbe3c89b73cd82ceb2e32463f1ea5"
+      }
+    },
+    "sdist_contains_development_lock": false
+  },
+  "candidate_wheel_installation": {
+    "schema_version": 1,
+    "collection_source_revision": "e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92",
+    "wheel_sha256": "6ec4ce2944707ca1e2b361122edcfb29152f431792f03ee36b80b856b9a97820",
+    "installations": {
+      "3.11.18": {
+        "runtime_dependencies": {
+          "jsonschema": "4.26.0",
+          "referencing": "0.37.0",
+          "jsonschema-specifications": "2025.9.1",
+          "rpds-py": "2026.9.1",
+          "pyyaml": "6.0.4",
+          "attrs": "26.1.0",
+          "typing-extensions": "4.16.0"
+        },
+        "runtime_lock_sha256": "417dfc9e901d0398912a096b659506f6bb332ffbb3d789707ac0cea3ac2721cc",
+        "network_disabled": true,
+        "uv_pip_check_passed": true
+      },
+      "3.14.10": {
+        "runtime_dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema-specifications": "2025.9.1",
+          "referencing": "0.37.0",
+          "pyyaml": "6.0.4",
+          "jsonschema": "4.26.0",
+          "rpds-py": "2026.9.1"
+        },
+        "runtime_lock_sha256": "5525e23dd55bc3120956df1b8d7df310b2acbe3c89b73cd82ceb2e32463f1ea5",
+        "network_disabled": true,
+        "uv_pip_check_passed": true
+      }
+    }
+  },
+  "cross_python_normalization": {
+    "schema_version": 1,
+    "runtimes": {
+      "3.11.18": {
+        "build_zlib": "1.4",
+        "runtime_zlib": "1.4",
+        "sdist_sha256": "b4a649e56634096554b1b89c0b36168d967b7acc81723b09593e29688fc6ed8b",
+        "tar_sha256": "f9a5fe8f95da3d6e64bd5866d0903b70b2273727108c7a8887c10e047055bf7e",
+        "outer_file_mode": "0600",
+        "idempotent": true
+      },
+      "3.12.14": {
+        "build_zlib": "1.3.2",
+        "runtime_zlib": "1.3.2",
+        "sdist_sha256": "b4a649e56634096554b1b89c0b36168d967b7acc81723b09593e29688fc6ed8b",
+        "tar_sha256": "f9a5fe8f95da3d6e64bd5866d0903b70b2273727108c7a8887c10e047055bf7e",
+        "outer_file_mode": "0600",
+        "idempotent": true
+      },
+      "3.14.10": {
+        "build_zlib": "1.4",
+        "runtime_zlib": "1.4",
+        "sdist_sha256": "b4a649e56634096554b1b89c0b36168d967b7acc81723b09593e29688fc6ed8b",
+        "tar_sha256": "f9a5fe8f95da3d6e64bd5866d0903b70b2273727108c7a8887c10e047055bf7e",
+        "outer_file_mode": "0600",
+        "idempotent": true
+      }
+    },
+    "network_disabled": true,
+    "all_gzip_archives_match": true
+  },
+  "primary_references": [
+    {
+      "url": "https://reproducible-builds.org/docs/archives/",
+      "native_result_sha256": "5d0f7986ab07fa845e895b8bbbaadca2e5252cef619ab722dad6bdf65a2b35bf",
+      "observed_on": "2026-12-03",
+      "status_code": 200,
+      "reviewed_markdown_lines": [
+        15,
+        77,
+        78,
+        79,
+        80
+      ]
+    },
+    {
+      "url": "https://packaging.python.org/en/latest/specifications/source-distribution-format/",
+      "native_result_sha256": "29530d5542cd34e469b0a9c24da440f7c685ef6aa22ef97052f3f15de28d9613",
+      "observed_on": "2026-12-03",
+      "status_code": 200,
+      "reviewed_markdown_lines": [
+        102,
+        127,
+        131
+      ]
+    }
+  ]
+}

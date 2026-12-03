@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `472b877d31a474f1ad845564b3bf3effd97e2c0e` as its published code baseline. The current update verifies an experimental GitLab event guide and repairs an installation section link. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/472b877d31a474f1ad845564b3bf3effd97e2c0e) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `233dfc7548aff0d6a4e364e4610bc2ee26b81cd7` as its published code baseline. The current update verifies release archive assembly under two checkout permission settings. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/233dfc7548aff0d6a4e364e4610bc2ee26b81cd7) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -131,12 +131,8 @@ load from a relocated installation. Historical and current fixture support
 imports passed on Linux.
 [Mandatory agent tools](agent-tools.md)
 
-The reporting checkpoint built the source archive and wheel twice offline.
-Both runs matched byte for byte, and a wheel rebuilt from the source archive
-matched both. A fresh install with all six pinned runtime dependencies passed.
-The wheel contains four metadata members. The distribution contents remain
-an owner decision.
-[Release build and install evidence](../artifacts/research/2026-12-03/source-lock-cli-contracts/controls.json)
+The reporting checkpoint also reproduced the Python distribution offline.
+[Build and install evidence](#locked-release-build-and-source-archive)
 
 ## Publisher cohort follow-through
 
@@ -509,50 +505,49 @@ python3 artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py l
 
 ### Locked release build and source archive
 
-The manual Release workflow provisions the validated development lock with
-CPython 3.14.10 and the repository's pinned uv. Artifact assembly uses that
-environment offline. Setuptools determines the package contents. The normalizer
-uses the commit timestamp for the source archive and preserves member paths,
-contents and modes. The native controls reproduced both artifacts twice and
-rebuilt an identical wheel from the normalized source archive.
-[Native release build controls](../artifacts/research/2026-12-02/locked-release-build/controls.json) · [PyPA source distribution format](https://packaging.python.org/en/latest/specifications/source-distribution-format/) · [uv build contract](https://docs.astral.sh/uv/concepts/projects/build/)
+The local release replay uses CPython 3.14.10, pinned uv and the locked
+development environment. Set build umask 022 before offline assembly.
+The source normalizer applies the commit timestamp, orders POSIX PAX metadata,
+and sets directories and executable files to 0755 and other files to 0644.
+It retains member paths, payloads, executable status and the archive file's
+existing mode.
+[Previous locked build](../artifacts/research/2026-12-02/locked-release-build/controls.json) · [PyPA sdist format](https://packaging.python.org/en/latest/specifications/source-distribution-format/) · [uv build](https://docs.astral.sh/uv/concepts/projects/build/)
 
-The normalizer sorts retained POSIX PAX metadata fields before serialization.
-The native control used opposite field orders and a long UTF-8 path. Both
-inputs now produce the same archive, and a second normalization preserves
-its bytes. Two network-disabled builds at `04a9dfa9` reproduced both artifacts
-and rebuilt an identical wheel from the sdist. The candidate kept that
-standard sdist byte-identical. The sdist carried 227 regular files and the
-wheel contained four metadata members. [PAX and build controls](../artifacts/research/2026-12-03/release-archive-pax-order/controls.json) · [Reproducer](../artifacts/research/2026-12-03/release-archive-pax-order/reproduce.py) · [Python PAX format](https://docs.python.org/3.14/library/tarfile.html#supported-tar-formats)
+Controls at `04a9dfa9`, `eaea0662` and `c8b3235a` each reproduced a
+227-file sdist and a four-member wheel and rebuilt the same wheel from that
+revision's sdist. The PAX test used a long UTF-8 path, reversed header order
+and a second normalization. The `c8b3235a` wheel also installed offline.
+[PAX controls](../artifacts/research/2026-12-03/release-archive-pax-order/controls.json) · [Reproducer](../artifacts/research/2026-12-03/release-archive-pax-order/reproduce.py) · [Offline replay](../artifacts/research/2026-12-03/compact-development-handoff/release-build.json) · [Reporting build workflow](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/c8b3235a743fe5c58fa3cae2c374f5d11b7cb1ea/.github/workflows/release.yml#L60) · [Python PAX format](https://docs.python.org/3.14/library/tarfile.html#supported-tar-formats)
 
-At `eaea0662`, two offline builds reproduced both artifacts, and the source
-archive rebuilt the same wheel. The source archive contained 227 regular files
-and the wheel contained four distribution metadata records. [Exact offline replay](../artifacts/research/2026-12-03/compact-development-handoff/release-build.json)
-
-1. Prepare the locked validation environment from a fresh checkout. Use the
-   selected commit timestamp and a new output directory when assembling the
-   artifacts. Record the lock digest, source archive digest and wheel digest.
-   [Locked build commands](../.github/workflows/release.yml) · [Normalizer](../tools/normalize_release_sdist.py)
-2. Verify each wheel RECORD member, compare source archive member paths and
-   modes, and reconstruct and install the wheel from the source distribution.
-   The packaged wheel currently contains project metadata, and the source
-   archive omits the operational catalog, skills and tools.
-   [Native replay results](../artifacts/research/2026-12-02/locked-release-build/controls.json) · [Setuptools file selection](https://setuptools.pypa.io/en/latest/userguide/miscellaneous.html)
-3. Decide the role and contents of each release artifact. For a distribution
-   that includes maintained code or upstream skill files, record the applicable
-   terms and notices for that exact payload and verify their presence after
-   installation. [Distribution inventory](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json) · [PEP 639](https://peps.python.org/pep-0639/)
-
-The locked build at `c8b3235a` reproduced the sdist and wheel twice with
-Python 3.14.10 and uv 0.13.9 in a network-disabled namespace. A wheel built from the
-sdist matched both direct builds. A clean offline install verified the project
-metadata. The sdist has 227 regular files and the wheel archive has four
-metadata members. [Build workflow at the replay revision](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/c8b3235a743fe5c58fa3cae2c374f5d11b7cb1ea/.github/workflows/release.yml#L60)
-
-| Artifact | SHA-256 |
+| `c8b3235a` artifact | SHA-256 |
 | --- | --- |
 | Source archive | `b68b5d15bc8225b4794347d9ef45ae1713f47fc490d1cd6f1b970617316e27e0` |
 | Wheel | `02696f9f1ed3baaae5d9b31d6e1f894d2925078d2b16732e35337c3742b257c3` |
+
+At `e8e693bf`, two offline builds and a wheel rebuilt from the sdist matched.
+The three hashed wheel RECORD entries matched, and fresh locked installs
+passed under CPython 3.11.18 and 3.14.10. The sdist has 228 files, including
+219 tests. A controlled replay with checkout umasks 077 and 022 reproduced
+identical artifacts with the source normalizer and a fixed local build
+umask. Its rebuilt wheel matched and installed against both Python graphs. Normalization
+also produced identical bytes on Python 3.11, 3.12 and 3.14.
+[Original build and install](../artifacts/research/2026-12-03/source-lock-cli-contracts/controls.json) · [Permission and installation controls](../artifacts/research/2026-12-03/release-archive-permissions/controls.json) · [Archive permissions](https://reproducible-builds.org/docs/archives/#file-permissions)
+
+1. Prepare the locked validation environment from a fresh checkout. Build
+   offline in a fresh output directory with the selected commit timestamp and
+   umask 022. Record the lock, sdist and wheel digests.
+   [Locked build commands](../.github/workflows/release.yml) · [Normalizer](../tools/normalize_release_sdist.py)
+2. Verify each wheel RECORD member and compare sdist paths, payloads and
+   executable status with Git. Check canonical modes. Rebuild the wheel
+   from the sdist and install it against the pinned runtime graph. The wheel
+   carries project metadata. Use the checkout for the development lock,
+   catalog, skills and tools.
+   [Setuptools file selection](https://setuptools.pypa.io/en/latest/userguide/miscellaneous.html)
+3. Confirm each artifact's intended contents. For a distribution that includes
+   maintained code or upstream skill files, record the applicable terms and
+   notices for the exact payload and verify their presence after installation.
+   [Distribution inventory](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json) · [PEP 639](https://peps.python.org/pep-0639/)
+
 
 ### Qualification evidence reads
 
