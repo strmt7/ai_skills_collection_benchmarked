@@ -601,6 +601,11 @@
           "path": "artifacts/research/2026-12-03/ledger-resource-revalidation/review.json",
           "sha256": "d8dc387e3f9fffe8a23025bab1d199076a36d0a298d94b6e11fc618b1a8e8f77",
           "scope": "Canonical resource inventory revalidation and deterministic research-ledger synchronization."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/show-hn-readiness/controls.json",
+          "sha256": "2193194a0fb5351bb6f22ce9424af45b3dc8b1978b52de9eb77d4bf92c9577cd",
+          "scope": "Six pinned source resources, official policy captures, original guide token count and offline client discovery."
         }
       ]
     },

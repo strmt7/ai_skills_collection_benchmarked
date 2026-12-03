@@ -1,10 +1,10 @@
 # Development status and implementation handoff
 
-This handoff uses `a2d9f2817a3dc55a62f4cbcbf1c0ba0534802a5c` as its published code baseline. The current update qualifies an opt-in collection policy against the complete pinned Metabase source on Linux. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/a2d9f2817a3dc55a62f4cbcbf1c0ba0534802a5c) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `dce6257211486f737b8de3968e48a85e8e3487fd` as its published code baseline. The current update completes the pinned Show HN skill review and qualifies discovery of an experimental readiness guide. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/dce6257211486f737b8de3968e48a85e8e3487fd) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
-- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 182 files. The effective ledger records 31 completed, 282 active, and 360 pending research reviews. Revision has 10 completed, 52 active, 604 pending, and seven inapplicable entries. Evaluation has six active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 182 files. The effective ledger records 32 completed, 281 active, and 360 pending research reviews. Revision has 10 completed, 53 active, 603 pending, and 7 inapplicable entries. Evaluation has 6 active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - Baseline and opt-in maintained ZIP export, verification, and relocation paths have native CPU evidence. The 98-file maintained control carried 24 committed package files across three skills. Export shares the committed inventory's normalized digest checks and records raw Git identities and modes. Aggregate distribution licensing and the intended Python distribution contents remain release decisions. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-02/maintained-package-delivery/controls.json)
 - Codex 0.173.0 discovered all six expected entries in each of two relocated installations. The empty control returned zero package entries. The Linux crawler admission verified 97 installed distributions, 87 provider source files, and 289 browser files. Six official public pages have native, scope-reviewed captures. [Offline client controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json) · [Linux crawler controls](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json)
@@ -116,6 +116,17 @@ The source mode inventory describes the files at each pinned project tree. A mod
 python tools/manage_improvement_ledger.py --list-open research --limit 3
 python tools/validate_improved_skills.py --package-inventory anthropics-skills-skills-mcp-builder-skill-md --json
 ```
+
+#### Show HN authorship and readiness
+
+The review covered all six pinned resources. Hacker News asks authors to
+write their own submissions and comments. The experimental guide checks who
+made the work and what a visitor can try, then gives the author private
+factual notes. Codex 0.173.0 discovered the guide in a relocated workspace
+and reported zero local entries in the empty control. The guide contains
+359 pinned WordPiece tokens. The archived drafting workflow contains 3,359.
+Use independent readiness cases to qualify the new guide before any promotion.
+[Show HN review](research-show-hn-readiness.md) · [Native discovery](../artifacts/research/2026-12-03/show-hn-readiness/controls.json)
 
 #### Replay the maintained MCP Builder package
 

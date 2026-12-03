@@ -1271,9 +1271,21 @@
         "tools/_trial_collection_manifest.py",
         "tools/transfer_benchmark_topology.py",
         "tests/test_trial_collection.py",
-        "docs/native-source-topology.md",
+        "docs/native-source-topology.md"
+      ]
+    },
+    {
+      "id": "show-hn-readiness",
+      "review": {
+        "path": "artifacts/research/2026-12-03/show-hn-readiness/review.json",
+        "sha256": "b19a5c763c6264486664833468780783cd98cf4b7e2cd0c01182ef51058f86cb"
+      },
+      "sources": [
         "docs/development-status.md",
-        "docs/development-history.md"
+        "docs/development-history.md",
+        "docs/research-show-hn-readiness.md",
+        "included/improved/skills/show-hn-readiness/SKILL.md",
+        "included/improved/skills/show-hn-readiness/NOTICE.md"
       ]
     }
   ],
@@ -2824,6 +2836,16 @@
       "review": {
         "path": "artifacts/research/2026-12-03/native-image-layer-identities/review.json",
         "sha256": "3c49a953541bd7a6e9777e8f24dfe395b4e58b9135c9cd13f8c117df0de07822"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/large-source-collection-policy/review.json",
+        "sha256": "830d60b430fc6b6a39e8586ee9d4b538f775b16d52afe8f1a4a467d27941aac4"
       },
       "superseded_sources": [
         "docs/development-history.md",

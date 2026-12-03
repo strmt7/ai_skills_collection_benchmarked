@@ -1,0 +1,190 @@
+{
+  "catalog_source_signature": {
+    "commit_sha": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+    "skill_dir_sha256": "4db02ff34cc830978e9c462e0f4a0082416bae3758c38d9a50680e309af66e49",
+    "skill_file_sha256": "37642287d833b24b41a408518b67de11415d610fa226dda9c78c51b064e25266"
+  },
+  "current_upstream_entrypoint_observation": {
+    "entrypoint": {
+      "bytes": 11245,
+      "current_policy_constraint": false,
+      "draft_body": true,
+      "git_blob": "0f64f35d6d2801d7fa83d093fe16e6a8e72f51d9",
+      "lines": 302,
+      "retired_model_reference": false,
+      "source_url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/caac7cda5621e289591e4e74b400e66ac72ad25b/skills/show-hn-writer/SKILL.md",
+      "submission_words": false
+    },
+    "metadata": {
+      "date": "2026-10-17T10:01:15Z",
+      "sha": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+      "tree": "64195a45103c4e40497badd4768dde9e82d5f77a"
+    }
+  },
+  "draft_frontmatter_and_wordpiece_control": {
+    "candidate_entrypoint_sha256": "c8b5780570ec17df2e594aedaf9c693d2760de90db3d283029f3e411b2b0e0f6",
+    "candidate_tokens": 359,
+    "frontmatter_parse_passed": true,
+    "mandatory_tool_reference_present": true,
+    "original_tokens": 3359,
+    "padding": false,
+    "registrable_name": "show-hn-readiness",
+    "special_tokens": false,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "truncation": false
+  },
+  "independent_model_effectiveness": "pending",
+  "license_observations": {
+    "conventional_license_file_observed": false,
+    "directory_scopes": [
+      "",
+      "packages/cli",
+      "packages/cli/skills",
+      "packages/cli/skills/show-hn-writer"
+    ],
+    "pinned_readme_declaration": "MIT"
+  },
+  "official_public_guidelines": [
+    {
+      "excerpts": [
+        {
+          "line": 8,
+          "text": "Show HN is for something you've made that other people can play with. HN users can try it out, give you feedback, and ask questions in the thread.  On topic: things peo"
+        },
+        {
+          "line": 8,
+          "text": "ter is ok.  Off topic: blog posts, sign-up pages, newsletters, lists, and other reading material. Those can't be tried out, so can't be Show HNs. Make a "
+        },
+        {
+          "line": 8,
+          "text": " isn't ready for users to try out, please don't do a Show HN. Once it's ready, come back and do it then. Don't post landing pages or fundraisers.  To "
+        },
+        {
+          "line": 8,
+          "text": "mbinator.com/submit) a story whose title begins with \"Show HN\".  Every Show HN appears on [shownew](https://news.ycombinator.com/shownew). Once i"
+        },
+        {
+          "line": 8,
+          "text": "ok.  Please don't ask friends to upvote or comment. That's [not ok](https://news.ycombinator.com/newsfaq.html#ring) on HN.  **In Comments** Be r"
+        }
+      ],
+      "native_sha256": "9158b25d15141b1928995b928571bd8e22b7b681181dbe045387822a966dbc0d",
+      "status_code": 200,
+      "url": "https://news.ycombinator.com/showhn.html"
+    },
+    {
+      "excerpts": [
+        {
+          "line": 8,
+          "text": "e for curiosity.  Please don't put generated text in HN posts. [Write](https://paulgraham.com/writes.html) [your](https://x.com/paulg/status/2058863028523"
+        },
+        {
+          "line": 8,
+          "text": "een submitted in the first place.  Don't solicit upvotes, comments, or submissions. Users should vote and comment when they run across something they per"
+        },
+        {
+          "line": 8,
+          "text": "in the first place.  Don't solicit upvotes, comments, or submissions. Users should vote and comment when they run across something they personally "
+        },
+        {
+          "line": 8,
+          "text": " another site, submit the latter.  Please don't use HN primarily for promotion. It's ok to post your own stuff part of the time, but the primary use of the sit"
+        },
+        {
+          "line": 8,
+          "text": " rigidly or generically negative.  Don't post generated text or AI-edited text. HN is for conversation between humans.  Please don't fulminate. Please don't sne"
+        }
+      ],
+      "native_sha256": "4cce605906e19d15df57f8e89a266ffe5d78ebb7be9cbbee2ae9329a4e643476",
+      "status_code": 200,
+      "url": "https://news.ycombinator.com/newsguidelines.html"
+    }
+  ],
+  "offline_client_discovery": {
+    "binary_sha256": "fd23df981d9e8453e0ce40dd40017ea0d171bc46d78e47dde3ce793ee31d9d63",
+    "codex_release": "0.173.0",
+    "model_requests": 0,
+    "native_methods": [
+      "initialize",
+      "initialized",
+      "skills/list"
+    ],
+    "native_result_sha256": "ab921c6d40df14e6abb6e95399be8cd8a82955a824b57de5aa4837c366b25619",
+    "network_isolated": true,
+    "private_empty_profile": true,
+    "workspaces": [
+      {
+        "enabled_local_routes": 1,
+        "errors": 0,
+        "guide_installed": true
+      },
+      {
+        "enabled_local_routes": 0,
+        "errors": 0,
+        "guide_installed": false
+      }
+    ]
+  },
+  "original_source_publication": {
+    "model_requests": 0,
+    "site_submissions": 0
+  },
+  "schema_version": 1,
+  "source_baseline": "dce6257211486f737b8de3968e48a85e8e3487fd",
+  "source_resource_reviews": {
+    ".env.example": {
+      "catalog_normalized_sha256": "ff768a0e26ff465037f940e336d0cc3f535dc6dd19daa112dc98b73846216f7c",
+      "mirror_git_blob": "b7e1f055cfedef93c7f8c161ac60996656bd8729",
+      "mode": "100644",
+      "physical_lines": 14,
+      "raw_sha256": "ff768a0e26ff465037f940e336d0cc3f535dc6dd19daa112dc98b73846216f7c",
+      "review_scope": "Reviewed the setup example and its placeholder-only fields for the optional model reviewer and external posting workflow.",
+      "upstream_git_blob": "b7e1f055cfedef93c7f8c161ac60996656bd8729"
+    },
+    "README.md": {
+      "catalog_normalized_sha256": "6b405ab218d299bfc44d0f7266b6442ab7ad54494471f3b05388805fad082e0f",
+      "mirror_git_blob": "947873535658c44b6fdaf991dc93481af3e523b7",
+      "mode": "100644",
+      "physical_lines": 88,
+      "raw_sha256": "6b405ab218d299bfc44d0f7266b6442ab7ad54494471f3b05388805fad082e0f",
+      "review_scope": "Reviewed scope, prerequisites, setup, examples and the declared MIT notice. Compared the documented output with the official authorship rule.",
+      "upstream_git_blob": "947873535658c44b6fdaf991dc93481af3e523b7"
+    },
+    "SKILL.md": {
+      "catalog_normalized_sha256": "37642287d833b24b41a408518b67de11415d610fa226dda9c78c51b064e25266",
+      "mirror_git_blob": "3127be8b21b3d78a822f38d3584638aa729f99ac",
+      "mode": "100644",
+      "physical_lines": 299,
+      "raw_sha256": "37642287d833b24b41a408518b67de11415d610fa226dda9c78c51b064e25266",
+      "review_scope": "Reviewed the entrypoint for input gathering, generated title and body, review model, result format and human-authorship conflict.",
+      "upstream_git_blob": "354e78214fed79b58b020f1b07a0927212ea5241"
+    },
+    "evals/evals.json": {
+      "catalog_normalized_sha256": "d499487ba0942b689d7af3634f7add9d09822e912f9e27c4c1d34fc41b3e36b6",
+      "mirror_git_blob": "409d8bbcfbd53170c91b8dc997dd8f80c68d70a9",
+      "mode": "100644",
+      "physical_lines": 35,
+      "raw_sha256": "d499487ba0942b689d7af3634f7add9d09822e912f9e27c4c1d34fc41b3e36b6",
+      "review_scope": "Reviewed all five expected outputs. Each checks instructions specific to the source workflow rather than independent agent evidence.",
+      "upstream_git_blob": "409d8bbcfbd53170c91b8dc997dd8f80c68d70a9"
+    },
+    "references/hn-rules.md": {
+      "catalog_normalized_sha256": "0ed19decefaf4048f577bb2399a735e750036709a63bb88ec4e872e11f34ae57",
+      "mirror_git_blob": "d2e91eec71cd9e5f772b19cb0d77ba4994b9ed85",
+      "mode": "100644",
+      "physical_lines": 74,
+      "raw_sha256": "0ed19decefaf4048f577bb2399a735e750036709a63bb88ec4e872e11f34ae57",
+      "review_scope": "Compared eligibility, votes, availability, resubmission, timing and comments guidance with the current official pages.",
+      "upstream_git_blob": "d2e91eec71cd9e5f772b19cb0d77ba4994b9ed85"
+    },
+    "references/title-formulas.md": {
+      "catalog_normalized_sha256": "bb5318126f222d3dfa14f18605266eecccebaa4096e0bcea3ac8fc2c7dd9747b",
+      "mirror_git_blob": "8755cc2cd6f5f7574b58d996e650ef5d8003e5f6",
+      "mode": "100644",
+      "physical_lines": 93,
+      "raw_sha256": "bb5318126f222d3dfa14f18605266eecccebaa4096e0bcea3ac8fc2c7dd9747b",
+      "review_scope": "Reviewed the supplied formats, length assumptions and punctuation examples against the required official title prefix.",
+      "upstream_git_blob": "8755cc2cd6f5f7574b58d996e650ef5d8003e5f6"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "base_phases_sha256": "4725c021c17bea439405828fc009ff4ffafd2b5f17a20941bd7f7e7053f2b800",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-authoring-and-api.md",
+          "sha256": "a3d1eced629ef1316309e756a94d819bb8eeda79e1576e88e5426a756b6269c3"
+        },
+        {
+          "path": "docs/research-retired-gemini-model.md",
+          "scope": "Source-bound retired model inventory and official lifecycle documentation; no model API or agent performance test.",
+          "sha256": "b35ea4546482a95e8303997a399f798a4bcacdd5a161b7bf1d8381565a20b17a"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/gemini-retirement/reproduce.py",
+          "scope": "Source-bound retired model inventory and official lifecycle documentation; no model API or agent performance test.",
+          "sha256": "4ac81f4ec14698f1a1bd9f1d1896f87a2703650300376e207b20ae254e8c6476"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/gemini-retirement/source-evidence.json",
+          "scope": "Source-bound retired model inventory and official lifecycle documentation; no model API or agent performance test.",
+          "sha256": "0a51e78d4b4441dd8f7cf8f3de1934ec6a84c359d64dad5832cb42640c66ad43"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/gemini-retirement/windows-result.json",
+          "scope": "Source-bound retired model inventory and official lifecycle documentation; no model API or agent performance test.",
+          "sha256": "24d6b370b831cb9021e083ba3ce12a78614b10943d6b6743435faf5f19608f61"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/gemini-retirement/linux-result.json",
+          "scope": "Source-bound retired model inventory and official lifecycle documentation; no model API or agent performance test.",
+          "sha256": "24d6b370b831cb9021e083ba3ce12a78614b10943d6b6743435faf5f19608f61"
+        },
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "docs/research-show-hn-readiness.md",
+          "scope": "Source-bound review of all six package resources and current official Hacker News guidance.",
+          "sha256": "a18107dcfb2c7929831eca96158c065477fa592be372025c1b91c8ab866dbda5"
+        },
+        {
+          "path": "artifacts/research/2026-12-03/show-hn-readiness/controls.json",
+          "scope": "Six pinned source resources, official policy captures, original guide token count and offline client discovery.",
+          "sha256": "2193194a0fb5351bb6f22ce9424af45b3dc8b1978b52de9eb77d4bf92c9577cd"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".env.example": {
+          "review_scope": "Reviewed the setup example and its placeholder-only fields for the optional model reviewer and external posting workflow.",
+          "sha256": "ff768a0e26ff465037f940e336d0cc3f535dc6dd19daa112dc98b73846216f7c",
+          "status": "reviewed"
+        },
+        "README.md": {
+          "review_scope": "Reviewed scope, prerequisites, setup, examples and the declared MIT notice. Compared the documented output with the official authorship rule.",
+          "sha256": "6b405ab218d299bfc44d0f7266b6442ab7ad54494471f3b05388805fad082e0f",
+          "status": "reviewed"
+        },
+        "SKILL.md": {
+          "review_scope": "Reviewed the entrypoint for input gathering, generated title and body, review model, result format and human-authorship conflict.",
+          "sha256": "37642287d833b24b41a408518b67de11415d610fa226dda9c78c51b064e25266",
+          "status": "reviewed"
+        },
+        "evals/evals.json": {
+          "review_scope": "Reviewed all five expected outputs. Each checks instructions specific to the source workflow rather than independent agent evidence.",
+          "sha256": "d499487ba0942b689d7af3634f7add9d09822e912f9e27c4c1d34fc41b3e36b6",
+          "status": "reviewed"
+        },
+        "references/hn-rules.md": {
+          "review_scope": "Compared eligibility, votes, availability, resubmission, timing and comments guidance with the current official pages.",
+          "sha256": "0ed19decefaf4048f577bb2399a735e750036709a63bb88ec4e872e11f34ae57",
+          "status": "reviewed"
+        },
+        "references/title-formulas.md": {
+          "review_scope": "Reviewed the supplied formats, length assumptions and punctuation examples against the required official title prefix.",
+          "sha256": "bb5318126f222d3dfa14f18605266eecccebaa4096e0bcea3ac8fc2c7dd9747b",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/show-hn-readiness/SKILL.md",
+          "scope": "Experimental readiness workflow and private factual notes for a human author.",
+          "sha256": "c8b5780570ec17df2e594aedaf9c693d2760de90db3d283029f3e411b2b0e0f6"
+        },
+        {
+          "path": "included/improved/skills/show-hn-readiness/NOTICE.md",
+          "scope": "Official guidance and upstream attribution.",
+          "sha256": "15ed203a5bf7dfc8bc177ab6e9ef4e18f5377004d8febeee4d4ac915026d299c"
+        },
+        {
+          "path": "artifacts/research/2026-12-03/show-hn-readiness/controls.json",
+          "scope": "Six pinned source resources, official policy captures, original guide token count and offline client discovery.",
+          "sha256": "2193194a0fb5351bb6f22ce9424af45b3dc8b1978b52de9eb77d4bf92c9577cd"
+        }
+      ],
+      "open_work": [
+        "Verify functional guidance using independent readiness cases with different project types.",
+        "Record the decision for scope and license notices before including this experimental guide in distribution."
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+    "skill_dir_sha256": "4db02ff34cc830978e9c462e0f4a0082416bae3758c38d9a50680e309af66e49",
+    "skill_file_sha256": "37642287d833b24b41a408518b67de11415d610fa226dda9c78c51b064e25266"
+  }
+}

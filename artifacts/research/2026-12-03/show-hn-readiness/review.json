@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "dce6257211486f737b8de3968e48a85e8e3487fd",
+  "scope": "Source-bound Show HN readiness guide, official policy checks and offline client discovery.",
+  "source_sha256": {
+    "docs/development-status.md": "a8e72757207e6bc160ecddaa36f7d3519fb9a52cee7542dfdd6b490144cba0f3",
+    "docs/development-history.md": "cda7cca399ce1650076609b81914d3e8ec172a50d7a9ce79f21837256f41b92f",
+    "docs/research-show-hn-readiness.md": "a18107dcfb2c7929831eca96158c065477fa592be372025c1b91c8ab866dbda5",
+    "included/improved/skills/show-hn-readiness/SKILL.md": "c8b5780570ec17df2e594aedaf9c693d2760de90db3d283029f3e411b2b0e0f6",
+    "included/improved/skills/show-hn-readiness/NOTICE.md": "15ed203a5bf7dfc8bc177ab6e9ef4e18f5377004d8febeee4d4ac915026d299c"
+  },
+  "artifacts": {
+    "controls.json": "2193194a0fb5351bb6f22ce9424af45b3dc8b1978b52de9eb77d4bf92c9577cd"
+  },
+  "observations": [
+    "The pinned OpenDirectory package has six inventoried resources with exact source and mirror identities.",
+    "Both official Hacker News policy captures completed with the managed crawler and were scoped to project eligibility and human authorship.",
+    "Network-disabled Codex discovered the guide in the relocated workspace and produced zero local routes in an empty control."
+  ]
+}
