@@ -880,8 +880,7 @@
         "tools/_lib_b/source_identity.py",
         "tests/test_validate_source_lock.py",
         "tests/test_catalog_publication.py",
-        "artifacts/research/2026-12-02/catalog-source-identity/reproduce.py",
-        "docs/development.md"
+        "artifacts/research/2026-12-02/catalog-source-identity/reproduce.py"
       ]
     },
     {
@@ -938,11 +937,9 @@
         "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea"
       },
       "sources": [
-        "tools/package_skills.py",
         "tools/_overlay_inventory.py",
         "tools/_source_history.py",
         "tools/validate_improved_skills.py",
-        "tests/test_package_skills.py",
         "artifacts/research/2026-12-02/maintained-package-delivery/reproduce.py",
         ".gitattributes",
         "docs/repository-architecture-review.md"
@@ -982,8 +979,7 @@
       "sources": [
         "tools/setup_crawl4ai_linux.py",
         "tests/test_crawl4ai_linux_setup.py",
-        "artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py",
-        "docs/installation.md"
+        "artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py"
       ]
     },
     {
@@ -1287,7 +1283,21 @@
         "tests/test_transfer_benchmark_topology.py",
         "CONTRIBUTING.md",
         "docs/documentation-guide.md",
-        "docs/native-source-topology.md",
+        "docs/native-source-topology.md"
+      ]
+    },
+    {
+      "id": "installation-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-03/installation-contracts/review.json",
+        "sha256": "67e4987a287efc62ac27e72826e33120b10950af818a93a1b111a8a7f12d4977"
+      },
+      "sources": [
+        "tools/package_skills.py",
+        "tools/verify_dev_lock.py",
+        "tests/test_package_skills.py",
+        "docs/installation.md",
+        "docs/development.md",
         "docs/development-status.md",
         "docs/development-history.md"
       ]
@@ -2590,6 +2600,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "docs/development.md",
         "docs/repository-architecture-review.md",
         "tools/build_catalog.py"
       ]
@@ -2637,7 +2648,9 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/installation.md"
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -2668,6 +2681,7 @@
       "superseded_sources": [
         "docs/agent-tools.md",
         "docs/development-status.md",
+        "docs/installation.md",
         "toolchains/crawl4ai/README.md"
       ]
     },
@@ -2895,6 +2909,16 @@
         "docs/native-source-topology.md",
         "tools/_trial_collection_manifest.py",
         "tools/_trial_collection_policy.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/source-handoff-contracts/review.json",
+        "sha256": "0028d35d4f4f6e21376aa4a7ffb43afb777579feabae23f83f97a4f49c16f752"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
       ]
     }
   ],

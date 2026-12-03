@@ -1,163 +1,122 @@
 # Install and use a skill
 
-You can [browse the catalog](catalog/index.md) without installing the Python
-tooling. Each entry links to its locked source, bundled resources and recorded
-evidence. Catalog inclusion does not establish compatibility with your agent or
-successful execution in your environment.
+Browse the catalog before installing tooling. Each entry links to its locked
+source, bundled resources and evidence. Check the skill's operating system,
+runtime, external service and data requirements against the agent that will
+use it. [Catalog](catalog/index.md) · [Selected skills](selected-skills.md) · [Skill limitations](skill-limitations.md)
 
-## Get a local copy
+## Use the collection from a checkout
 
-Clone the collection into a directory you choose:
-
-```powershell
+```sh
 git clone https://github.com/strmt7/ai_skills_collection_benchmarked.git
 cd ai_skills_collection_benchmarked
 ```
 
-Keep the repository structure intact. Agent-ready entrypoints and maintained
-overlays contain relative links to resources, provenance and the agent-tool
-policy. Copying a `SKILL.md` file alone can break those links.
+1. Choose the original source mirror or a documented maintained overlay that
+   covers your task. Read its linked license, prerequisites and observations.
+   [Source mirrors](../included/skills/README.md)
+2. For a client that loads local skills, point its documented discovery
+   settings to the selected folder. For a client that reads files, give it
+   the selected `SKILL.md` path. [Agent-ready entrypoints](../included/agent-ready/README.md)
+3. Keep the checkout and its relative links together so the agent can
+   resolve the source, resources, benchmark guide and required tool policy.
+   [Mandatory agent tools](agent-tools.md)
 
-## Choose a skill
+## Export and verify a portable ZIP
 
-1. Find your task in the [catalog](catalog/index.md) or
-   [selected skills](selected-skills.md).
-2. Read the skill's requirements, licence and evidence. Check the required
-   operating system, runtime, external service and data access.
-3. Choose the locked [source mirror](../included/skills/README.md) for the
-   original instructions, or an explicitly documented repaired/maintained
-   overlay when its tested scope fits your task. The original mirror remains
-   available for comparison.
+Use the exact catalog ID listed on the skill page. The exporter reads the
+catalog, selected inputs and tool support files from the checkout's committed
+`HEAD`. Repeat `--skill` for each ID. For maintained instructions, add
+`--maintained` to `export` and select IDs with committed maintained packages.
+The maintained variant includes its resources, original source, notice and
+recorded provenance. Its manifest labels the maintained instructions as unbenchmarked.
 
-Check the [documented skill limitations](skill-limitations.md) for your
-selected skill and follow its linked reviews before using it.
+### Windows x64
 
-## Load it in your agent
-
-For an agent that accepts local skill folders, use that agent's documented
-configuration to point to the selected folder in your clone. For a file-reading
-agent, provide the selected `SKILL.md` path and ask it to read linked resources
-as needed. Compact starting points are under
-[agent-ready skills](../included/agent-ready/README.md). Their folder names
-match the Agent Skills names. Keep the checkout together so each entrypoint can
-resolve its mirror, benchmark guide and mandatory tool instructions.
-
-Agents using this collection must follow the
-[mandatory agent tools](agent-tools.md): Caveman for every task, source-bound
-CocoIndex Code before conceptual repository navigation, and Crawl4AI for web-page
-research. Keep the local policy and all linked resources accessible. Tool setup
-and actual execution receipts are required where those scopes apply; installing
-a skill or copying an entrypoint does not prove compliance.
-
-### Export a portable installation
-
-From the collection checkout, export one or more catalog IDs into a new ZIP.
-Find each ID on the skill's catalog page. The Windows launcher prepares the
-export tool and its dependencies using the collection's locked setup.
+Open PowerShell in the collection checkout. The launcher prepares the locked
+Python environment for these commands.
 
 ```powershell
-$package = Join-Path $env:TEMP 'ai-skills-package.zip'
-.\dev.ps1 python tools/package_skills.py export --skill '<catalog-id>' --output $package
+$catalogId = '<catalog-id>'
+$work = Join-Path $env:TEMP ([Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $work | Out-Null
+$package = Join-Path $work 'ai-skills-package.zip'
+$installation = Join-Path $work 'installation'
+.\dev.ps1 python tools/package_skills.py export --skill $catalogId --output $package
 .\dev.ps1 python tools/package_skills.py verify $package
-```
-
-Repeat `--skill` for each additional ID. The exporter records the current
-Git revision and the upstream commit and digests for each selected skill.
-Retain the output SHA-256 to verify a copy before extraction.
-
-```powershell
-$installation = Join-Path $env:TEMP 'ai-skills-installation'
 .\dev.ps1 python tools/package_skills.py extract $package --destination $installation
 ```
 
-On Linux x86_64, export and verify a package with the Linux CPU CocoIndex tools
-from a locked development environment. Use a new destination for extraction.
-[Locked development setup](development.md#set-up-validation-from-a-fresh-clone)
+### Linux x86_64
+
+Activate the locked development environment in the collection checkout. The
+`--linux-cocoindex` flag includes the CPU setup and code search files. Use
+an admitted Crawl4AI profile for page research. [Locked setup](development.md#set-up-validation-from-a-fresh-clone) · [Linux Crawl4AI](../toolchains/crawl4ai/README.md#install-and-use-on-linux-x86_64)
 
 ```sh
-python3 tools/package_skills.py export --linux-cocoindex --skill '<catalog-id>' --output ai-skills-package.zip
-python3 tools/package_skills.py verify ai-skills-package.zip
-python3 tools/package_skills.py extract ai-skills-package.zip --destination ai-skills-installation
+catalog_id='<catalog-id>'
+work=$(mktemp -d)
+python3 tools/package_skills.py export --linux-cocoindex \
+  --skill "$catalog_id" --output "$work/ai-skills-package.zip"
+python3 tools/package_skills.py verify "$work/ai-skills-package.zip"
+python3 tools/package_skills.py extract "$work/ai-skills-package.zip" \
+  --destination "$work/installation"
 ```
 
-The extracted `README.md` gives the Linux setup and search commands. The
-provider installs in the extracted package, and search binds to a separately
-selected Git project. Page research requires an admitted Crawl4AI provider.
+### Read the result and open the installation
 
-Add `--maintained` to export the maintained instructions for each selected
-catalog ID. Each ID must have a committed maintained package. The ZIP keeps the
-package's relative resource paths, original instructions, and recorded license
-notice. The manifest identifies the exact collection and source revisions and
-marks the maintained instructions as unbenchmarked. For citations to research
-outside the installed directory, use the collection revision in the manifest.
-Use the same `verify` and `extract` commands.
+`export`, `verify` and `extract` report the collection commit, selected
+skill and file counts, and the archive `sha256`. Retain the SHA-256 from
+the original export and compare it with the `verify` report for any copy.
+The ZIP also contains a manifest with the recorded source identities and
+file digests. A verification failure reports the error and returns status `1`.
 
-Codex 0.173.0 discovered the selected skills and mandatory tools in both
-variants after extraction on Linux x86_64. Open the extracted directory as
-the workspace. The tested packages contained no Git directory.
-[Native discovery results](../artifacts/research/2026-12-02/stable-client-discovery/controls.json)
+`extract` verifies the archive and installs it at a fresh destination below
+an existing parent. POSIX extraction preserves executable permissions from
+the package. Open that directory as the agent workspace if the client
+loads `.agents/skills`, or provide the extracted `SKILL.md` path. The
+included `README.md` has setup and search instructions. To move the
+installation, extract the verified ZIP at the new location and prepare
+provider caches there.
 
-`extract` verifies the archive while installing it into a new directory. On
-Linux it preserves executable permissions from the package. Open the directory
-in an agent that discovers `.agents/skills`, or provide the extracted `SKILL.md`
-path to your agent.
-Keep the package together so the agent can read the source material and
-mandatory policy. The extracted `README.md` explains provider setup.
-On Windows x64, the included launcher provisions missing mandatory tools
-using isolated caches. To move an installation, extract the ZIP at its new
-location and allow the launcher to prepare caches for that location.
+Codex 0.173.0 discovered both package variants and their required tool skills
+after Linux x86_64 extraction. Use the manifest's collection revision to
+resolve citations outside an installation. [Client discovery controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json)
 
-### Set up the required providers
+## Set up the providers for actual work
 
-On Windows x64, the required providers have automatic setup entrypoints:
+Apply Caveman on each task. Use source-bound CocoIndex Code before conceptual
+repository navigation and Crawl4AI for web research where those scopes
+apply. Record the search and crawl receipts from the relevant work.
+[Mandatory tool policy](agent-tools.md)
 
-Use CocoIndex Code's `--root` option to search the project where you apply a
-skill. The provider stays in this collection clone, while the selected project's
-index and search receipts stay under its own `.venv`. See
-[searching another project](../toolchains/cocoindex-code/README.md#search-another-project).
+On Windows x64, run the launcher from the checkout or extracted package.
+It provisions missing packages, native dependencies and the model or browser
+in isolated caches. Fresh setup needs network access. If verification fails,
+setup can prepare a fresh profile and retain the earlier profiles and failure
+diagnostics.
 
 ```powershell
 .\dev.ps1 cocoindex check
 .\dev.ps1 crawl4ai check
 ```
 
-Run the command for the operation you need. Missing Python, native libraries,
-packages and the matching model or browser install into owned isolated caches
-from verified, locked inputs. Setup needs network access and preserves global
-packages, persistent PATH, registry settings and other applications' providers.
-If a provider fails verification, setup creates a fresh profile and retains
-earlier profiles and failure diagnostics. A failed download or readiness check
-remains an error, with diagnostics to investigate.
+Use CocoIndex Code's `--root` option when searching a different Git project.
+The provider stays in the collection installation. The chosen project's
+index and receipts use that project's `.venv` directory. Run the actual
+search or crawl after checking provider setup. [Search another project](../toolchains/cocoindex-code/README.md#search-another-project) · [Crawl4AI operations](../toolchains/crawl4ai/README.md)
 
-For actual searches and page captures, follow the
-[local CocoIndex guide](../toolchains/cocoindex-code/README.md) and
-[Crawl4AI guide](../toolchains/crawl4ai/README.md). Their `check` commands verify
-installation; they do not replace the search or crawl receipts required for
-relevant agent work.
+On Linux x86_64, follow the provider-specific prerequisite and setup guides.
+The qualified Crawl4AI profile uses the Linux wheel and CPython 3.13.18.
+Cached setup can run offline. Use the retained artifacts to recreate that
+profile after a move. [Linux CocoIndex](../toolchains/cocoindex-code/README.md) · [Linux Crawl4AI](../toolchains/crawl4ai/README.md#install-and-use-on-linux-x86_64)
 
-On Linux x86_64, manage and reuse a Crawl4AI profile with the qualified Linux
-wheel and CPython 3.13.18. A cached setup can run offline. Use the same
-artifacts to recreate the profile after moving it.
-[Linux Crawl4AI setup](../toolchains/crawl4ai/README.md#install-and-use-on-linux-x86_64)
+## Troubleshoot an installation
 
-Run a small task in your actual agent environment and inspect its output before
-depending on broader behaviour. [Read the evidence guide](coverage.md) to
-distinguish packaging checks, component tests and agent trials.
+- If a link fails, start from the intact checkout or re-extract the full ZIP.
+- If a provider is missing or stale, follow its setup guide and retain the
+  failure diagnostics. Keep other projects' provider registrations and caches.
+- If a skill's behavior is uncertain, try a small task in your actual agent
+  environment and check the result against the listed evidence. [Evidence guide](coverage.md)
 
-## Requirements and troubleshooting
-
-Host-agnostic means no fixed machine, username, installation path or AI client.
-Each component keeps its documented operating-system requirements. Crawl4AI
-and local CocoIndex have separate Windows x64 and Linux x86_64 setup paths.
-Refer to each skill's own requirements for its supported environments.
-[Crawl4AI](../toolchains/crawl4ai/README.md) · [Local CocoIndex](../toolchains/cocoindex-code/README.md)
-
-If a resource link fails, open the skill from the intact clone. If a required
-provider is missing or stale, follow [the tool setup policy](agent-tools.md)
-and restore it before dependent work. Keep other projects' provider registrations
-and caches intact.
-
-For changes to this collection, use the separate
-[contributor guide](../CONTRIBUTING.md) and
-[development setup](development.md), including reproducible regeneration and
-all local quality gates.
+For changes to the collection, use the contributor guides. [Contributing](../CONTRIBUTING.md) · [Development and validation](development.md)

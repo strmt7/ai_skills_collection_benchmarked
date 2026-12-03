@@ -1,114 +1,89 @@
 # Develop and validate the collection
 
-For installation and skill use, start with [the user guide](installation.md).
-This page covers maintaining and validating the collection.
+Use this guide to set up a development environment, validate a change and
+regenerate the catalog. For skill selection and client setup, use the
+[installation guide](installation.md). Follow the repository's
+[source-bound workflow](../AGENTS.md#communication-and-execution-efficiency)
+and use focused checks before running the pre-publication gates on a frozen
+batch. [Pre-publication gates](../CONTRIBUTING.md#quality-gates-must-pass-before-push)
 
-Host-agnostic means no dependency on a particular machine, user profile,
-installation path or AI agent. Operating-system requirements remain explicit
-for each component. The qualified [Crawl4AI](../toolchains/crawl4ai/README.md) and
-[local CocoIndex](../toolchains/cocoindex-code/README.md) providers target Windows
-x64. Their guides cover fresh isolated setup without a fixed host path or AI
-client.
+## Supported validation environments
 
-Follow the [agent efficiency rules](../AGENTS.md#communication-and-execution-efficiency):
-bound source reads and tool output, reuse applicable evidence and maintained
-runners, and reserve the complete required checks for a frozen publication
-batch. These rules preserve reasoning depth, verification and failure reporting.
+The main offline matrix uses Python 3.11.18, 3.12.16, 3.13.18 and 3.14.10 on
+Linux, plus 3.14.10 on Windows. The Ruff job uses Python 3.14.10. Mypy uses
+all four series. Specialized jobs declare their own interpreter versions.
+Native controls in the main matrix use Node 26.13.1. On Windows, use the
+active environment's `Scripts/python.exe` for commands shown with `python3`.
 
-Windows thread diagnostics use the native Toolhelp snapshot API without starting
-PowerShell. They report thread IDs and base priorities; wait states and per-thread
-CPU time are unavailable through that API. Process CPU measurements remain
-separate. Error and cancellation controls verify ownership of snapshot handles.
+CocoIndex Code and Crawl4AI have separate qualified Windows x64 and Linux
+x86_64 configurations. Check the provider instructions for the native model,
+browser and runtime requirements. Live services, GPUs, devices and installed
+agents require their own qualification. [CocoIndex Code](../toolchains/cocoindex-code/README.md) · [Crawl4AI](../toolchains/crawl4ai/README.md)
 
-Catalog validation and Python unit tests exercise supported Python 3.11–3.14
-on Linux and the current validation runtime on Windows. Native provider controls
-use their documented Windows interpreter and dependency graph. These checks need
-no administrator access, specific username or fixed installation path.
-
-Use a supported Python 3.11–3.14 environment. The main offline validation
-matrix uses Python 3.11.18, 3.12.16, 3.13.18 and 3.14.10 on Linux, plus
-3.14.10 on Windows. The Ruff job uses 3.14.10 and mypy checks all four series.
-Some specialized jobs use their own documented interpreter versions. Python
-3.10 has reached end of life. Live services, devices, GPUs, external data sources,
-and installed agent runtimes need separate qualification; an offline catalog
-check does not prove their behavior. On Windows, use the active environment's
-`Scripts/python.exe` in place of `python3` in the commands below.
-
-The main offline-validation matrix explicitly provisions Node 26.13.1 for its
-native controls. When qualifying external Python tools in isolated mode, use
-explicit text encodings and, where required by the tool, `-I -X utf8 -B`.
-`-I` ignores `PYTHONUTF8`; setting that environment variable does not establish
-UTF-8 mode for an isolated interpreter.
+Use explicit encoding when running a Python tool in isolated mode. For tools
+that need UTF-8 mode, pass `-I -X utf8 -B`. Isolated mode bypasses Python
+environment variables such as `PYTHONUTF8`.
 
 ## Set up validation from a fresh clone
 
-On Windows x64, the automatic entrypoint provisions the complete qualified
-validation toolset into an owned cache:
+### Windows x64 managed setup
+
+The launcher provisions the qualified Python, uv, Git, Node and JDK tools
+into an owned cache and supplies the verified paths to child processes.
+Use its private temporary directory for the full suite. Git fixtures need
+that separation to avoid finding the collection as a parent repository.
 
 ```powershell
 .\dev.ps1 doctor
 .\dev.ps1 python --version
 ```
 
-Use focused checks while editing and run the
-[pre-publication gates](../CONTRIBUTING.md#quality-gates-must-pass-before-push)
-on the batch you intend to publish.
+The bootstrap verifies pinned inputs, supports long Git paths for child
+commands and retains previous profiles during recovery. Native setup
+qualification recompiles the tracked process supervisor twice and checks
+source identity before changing its cache. [Bootstrap and rebuild instructions](../toolchains/bootstrap/README.md)
 
-The qualification index binds current components to their tested source bytes.
-Historical reviews retain their original source digests and native artifacts.
-Ordinary edits and removals outside current qualification scopes can proceed
-without qualifying an old revision again.
+Keep the exact source and fixture inputs for a native qualification until its
+process ends and the terminal receipt is present. Retain the output, cleanup
+and exit status for failed and interrupted cases. Investigate an observation
+timeout using the existing process and verify the actual failure cause. Windows
+thread diagnostics use the native Toolhelp snapshot API. They report IDs and
+base priorities. Wait-state and per-thread CPU measurements use separate sources.
 
-No preinstalled Python, uv, Git, Node or JDK is required. Setup checks pinned
-downloads, creates isolated Python environments and supplies native tool paths
-to child processes. It preserves global packages, persistent PATH, registry
-settings and shell profiles. Missing components trigger automatic setup;
-recovery preserves prior profiles. See the
-[bootstrap guide](../toolchains/bootstrap/README.md) for cache selection and
-readiness diagnostics. Native provider setup remains documented separately.
+### Locked Python setup
 
-The managed Windows environment enables Git's long-path support for child
-commands without changing host Git configuration. Keep full-suite temporary
-directories outside the checkout: Git's non-repository fixtures must not
-discover the collection as a parent repository. The automatic entrypoint
-provides a private temporary directory; use its default for the full suite.
-
-Native setup qualification also recompiles the tracked process supervisor twice
-and rejects stale or altered inputs before cache mutation. See the
-[rebuild instructions](../toolchains/bootstrap/README.md). Keep a qualification's
-complete source and test-fixture inputs unchanged until its process has ended
-and its terminal receipt is present. Preserve failed and interrupted attempts;
-an observation timeout is not permission to launch a duplicate. Admit actual
-output and cleanup evidence as well as exit status. Verify fixture completeness
-and the intended failure cause before treating a failed control as a product bug.
-
-For an existing supported Python environment or the Linux CI jobs, use the
-locked setup below.
-
-The Ruff, mypy and main offline-validation jobs use
-`requirements-dev-lock.txt` with the version pinned in
-[`toolchains/bootstrap/uv.toml`](../toolchains/bootstrap/uv.toml).
-It locks the project runtime, test, lint and build requirements, including
-distribution hashes. Their lock check resolves the existing pins again against
-PyPI and rejects changed inputs or hashes. To reproduce the locked environment,
-install that version of uv,
-create and activate a Python 3.11–3.14 virtual environment, then run:
+Use the uv version in the bootstrap manifest and an installed supported
+Python interpreter. Create a virtual environment and sync the combined
+runtime, test, lint and build requirements from their hashed lock. The jobs
+that produce locked coverage use this dependency graph. [Pinned uv setup](../toolchains/bootstrap/uv.toml) · [uv pip sync](https://docs.astral.sh/uv/pip/compile/#syncing-an-environment)
 
 ```bash
-python tools/verify_dev_lock.py --json
+uv venv --python python3 .venv
+source .venv/bin/activate
 uv pip sync --require-hashes --only-binary=:all: requirements-dev-lock.txt
 uv pip install --no-deps --no-build-isolation -e .
 uv pip check
 ```
 
-Lock verification requires network access. The offline verifier controls use
-synthetic wheels and are required in the Ruff and main offline-validation jobs;
-without the pinned uv executable they are skipped in other local test runs. A
-universal resolution is not a guarantee that binary distributions exist for
-every Python or platform. On the weekly schedule and manual dispatch, a separate
-test matrix resolves the latest versions allowed by the project requirements and
-runs the suite. Those canary environments do not produce the locked coverage
-reports or replace the pinned validation jobs.
+With the declared packages already cached, add `--offline` to the sync and
+install commands for a disconnected replay. To refresh lock evidence, run
+`python tools/verify_dev_lock.py --json` with connectivity to the declared
+package source. That verifier resolves the seeded pins again and checks their
+hashes. The offline unit controls use synthetic wheels and require the pinned
+uv for the Ruff and main validation jobs. Binary availability is checked for
+each supported runtime. The weekly and manual latest-compatible matrix has
+its own dependency resolution and evidence.
+
+A fresh Linux environment reproduced the cached developer lock with
+networking disabled. uv 0.13.9 installed the hashed graph on Python 3.12.14
+and `uv pip check` passed for 30 distributions. [Locked setup evidence](../artifacts/research/2026-12-03/installation-contracts/controls.json)
+
+The qualification index binds current components to their tested source bytes.
+When changing a qualified component, update its evidence for the changed
+scope. Historical rows retain their original source digests and artifacts.
+[Development status](development-status.md)
+
+## Update the dependency locks
 
 To regenerate the developer lock after changing project or build requirements,
 first create and activate `.venv` and install the pinned uv version. Then run:
@@ -163,7 +138,9 @@ python tools/verify_dependency_lock.py --lock requirements-reports-lock.txt --ex
 python -m pip install --dry-run --ignore-installed --only-binary=:all: --require-hashes -r requirements-lock.txt -r requirements-reports-lock.txt -r requirements-coverage-lock.txt
 ```
 
-With the locked environment activated, run the applicable checks:
+## Run validation
+
+Activate the locked environment and run the applicable checks.
 
 ```bash
 # 1. Catalog & cross-reference validation (collects all errors, exits non-zero
@@ -214,8 +191,9 @@ The in-repository scanner checks its known patterns in replacement-decoded text
 and binary file bytes. It does not unpack archives or recognize every encoding
 or credential. CI also runs Gitleaks across fetched Git history.
 
-After dependency installation, the validation commands above run without network access. Initial package installation needs the declared package sources. CI uses the same gates plus
-`gitleaks` (MIT, pinned binary) as a second-opinion secret scan.
+The local validation block runs with the installed dependencies and checkout.
+Initial package installation and lock re-resolution use their declared package
+sources. CI uses the same validation gates and its pinned Gitleaks binary.
 
 ## Reproducible / deterministic regeneration
 

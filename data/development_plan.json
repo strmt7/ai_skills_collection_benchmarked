@@ -1257,6 +1257,11 @@
           "path": "artifacts/research/2026-12-03/source-handoff-contracts/review.json",
           "sha256": "0028d35d4f4f6e21376aa4a7ffb43afb777579feabae23f83f97a4f49c16f752",
           "scope": "Preparatory callable and documentation baseline, complete native CLI example and policy size boundary."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/installation-contracts/review.json",
+          "sha256": "67e4987a287efc62ac27e72826e33120b10950af818a93a1b111a8a7f12d4977",
+          "scope": "Authored installation and developer setup guides, package callable contracts, exact archive checks and an offline developer replay."
         }
       ]
     },

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a",
+  "scope": "Portable skill installation, package selection, developer lock replay and callable contracts.",
+  "source_sha256": {
+    "tools/package_skills.py": "e00e4f8a7f038490c63dbaf9ee5f007bf252163bad42dcffef58a50fa1197739",
+    "tools/verify_dev_lock.py": "b116bce435030d313388e69c9e9314fe58ae8a49b8b491ab5297f91e603d65e3",
+    "tests/test_package_skills.py": "ea265094bbaa482ea336718c3d615519ac8f5f33bfccf1360ddbe7d6a516371b",
+    "docs/installation.md": "ec7d5b2acd5184ce0d8ae97469c005be1cf31b4f31632714365fd5e9aee913db",
+    "docs/development.md": "628c5b8b8fb2ca81909ce41f171cbccb9e94d65f7fca4402296aff7042a86874",
+    "docs/development-status.md": "f159ec4e0702992b74117a559c348da7b160427a793ebc05182fa17c6ad31c77",
+    "docs/development-history.md": "0e8b894b2ed6026f23177053783962f5655bed0c03bb000335a2fa243b423e09"
+  },
+  "artifacts": {
+    "controls.json": "c330b44e9667a0d35eecf9d6253aad846315763d94f62892bf59d4f02b2bfb34"
+  },
+  "observations": [
+    "The Linux installation example completed all three documented CLI operations.",
+    "Both package variants retained exact archive bytes and both installed successfully under relocated paths.",
+    "Batch selection preserved canonical entries, order and native admission checks for 31 maintained IDs.",
+    "The locked developer environment installed and verified its full active graph with networking disabled."
+  ]
+}

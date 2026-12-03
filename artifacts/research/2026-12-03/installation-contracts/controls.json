@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "source_baseline": "1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a",
+  "package_delivery_controls": {
+    "source_revision": "1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a",
+    "documented_linux_cli_operations_passed": 3,
+    "documented_archive": {
+      "collection_commit": "1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a",
+      "skills": 1,
+      "files": 83,
+      "sha256": "1ff09a5a5b452da74846c5f6f89122590b43db8907a6a07d1fb61880b5d9839c",
+      "linux_cocoindex": true
+    },
+    "exact_archive_comparisons": [
+      {
+        "maintained": false,
+        "receipt": {
+          "collection_commit": "1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a",
+          "skills": 1,
+          "files": 83,
+          "sha256": "1ff09a5a5b452da74846c5f6f89122590b43db8907a6a07d1fb61880b5d9839c",
+          "linux_cocoindex": true
+        },
+        "exact_archive_bytes_preserved": true,
+        "unicode_space_relocation_verified": true
+      },
+      {
+        "maintained": true,
+        "receipt": {
+          "collection_commit": "1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a",
+          "skills": 2,
+          "files": 93,
+          "sha256": "3fa1e49f104d9c27266c69dae346ffebacd4ad3b2c63c8804314f8c2e180b802",
+          "linux_cocoindex": true,
+          "variant": "maintained"
+        },
+        "exact_archive_bytes_preserved": true,
+        "unicode_space_relocation_verified": true
+      }
+    ],
+    "candidate_package_source_sha256": "e00e4f8a7f038490c63dbaf9ee5f007bf252163bad42dcffef58a50fa1197739",
+    "validation_command_sha256": "2720ec70af3e34e2ec78b04378e0395c10d1ead52bf0bb75c99af8586e4d826a"
+  },
+  "batch_catalog_selection_work": {
+    "source_revision": "461a81f52eaa2841dde1ca9a86391190e0a45ac0",
+    "catalog_ids": 31,
+    "indexed_work": {
+      "original": {
+        "catalog_rows_visited": 20863,
+        "locked_rows_visited": 20863,
+        "native_admission_calls": 31
+      },
+      "candidate": {
+        "catalog_rows_visited": 673,
+        "locked_rows_visited": 673,
+        "native_admission_calls": 31
+      }
+    },
+    "selected_records_identical": true
+  },
+  "offline_developer_setup": {
+    "python": "3.12.14",
+    "yaml": "6.0.4",
+    "installed_distributions": 30,
+    "editable_metadata_version": "0.2.0",
+    "uv_version": "0.13.9",
+    "network_isolated": true,
+    "pip_check_passed": true,
+    "linter_and_build_graph": "requirements-dev-lock.txt",
+    "lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359"
+  },
+  "installation_guide_tokens": {
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "previous": 1884,
+    "candidate": 1601
+  },
+  "primary_references": [
+    {
+      "url": "https://docs.python.org/3.14/library/zipfile.html",
+      "status_code": 200,
+      "sha256": "38ac780dc2efe1f4698b07221a7eb356566a933538a0898116af8b2e0c8fb20b",
+      "reviewed_lines": [
+        {
+          "line": 85,
+          "text": "Changed in version 3.13: A public `compress_level` attribute has been added to expose the formerly protected `_compresslevel`. The older protected name continues to work as a property for backwards compatibility."
+        },
+        {
+          "line": 135,
+          "text": "class zipfile.ZipFile(_file_ , _mode ='r'_, _compression =ZIP_STORED_, _allowZip64 =True_, _compresslevel =None_, _*_ , _strict_timestamps =True_, _metadata_encoding =None_)[¶](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile \"Link to this def"
+        },
+        {
+          "line": 141,
+          "text": "The _compresslevel_ parameter controls the compression level to use when writing files to the archive. When using [`ZIP_STORED`](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZIP_STORED \"zipfile.ZIP_STORED\") or [`ZIP_LZMA`](https://docs.python.org/"
+        },
+        {
+          "line": 162,
+          "text": "Changed in version 3.7: Add the _compresslevel_ parameter."
+        },
+        {
+          "line": 182,
+          "text": "ZipFile.open(_name_ , _mode ='r'_, _pwd =None_, _*_ , _force_zip64 =False_)[¶](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile.open \"Link to this definition\")"
+        },
+        {
+          "line": 184,
+          "text": "Access a member of the archive as a binary file-like object. _name_ can be either the name of a file within the archive or a [`ZipInfo`](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipInfo \"zipfile.ZipInfo\") object. The _mode_ parameter, if inclu"
+        },
+        {
+          "line": 201,
+          "text": "Changed in version 3.6: `ZipFile.open()` can now be used to write files into the archive with the `mode='w'` option."
+        },
+        {
+          "line": 240,
+          "text": "ZipFile.write(_filename_ , _arcname =None_, _compress_type =None_, _compresslevel =None_)[¶](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile.write \"Link to this definition\")"
+        },
+        {
+          "line": 242,
+          "text": "Write the file named _filename_ to the archive, giving it the archive name _arcname_ (by default, this will be the same as _filename_ , but without a drive letter and with leading path separators removed). If given, _compress_type_ overrides the value given fo"
+        },
+        {
+          "line": 253,
+          "text": "ZipFile.writestr(_zinfo_or_arcname_ , _data_ , _compress_type =None_, _compresslevel =None_)[¶](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile.writestr \"Link to this definition\")"
+        },
+        {
+          "line": 256,
+          "text": "If given, _compress_type_ overrides the value given for the _compression_ parameter to the constructor for the new entry, or in the _zinfo_or_arcname_ (if that is a [`ZipInfo`](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipInfo \"zipfile.ZipInfo\""
+        },
+        {
+          "line": 298,
+          "text": "Invoke [`ZipFile.open()`](https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipFile.open \"zipfile.ZipFile.open\") on the current path. Allows opening for read or write, text or binary through supported modes: ‘r’, ‘w’, ‘rb’, ‘wb’. Positional and keyword"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.astral.sh/uv/pip/compile/",
+      "status_code": 200,
+      "sha256": "49e2af9defa1b59792e511e8a9927510d237a1c048ef8ffb1d17af0f3ce95d71",
+      "reviewed_lines": [
+        {
+          "line": 227,
+          "text": "## [Syncing an environment](https://docs.astral.sh/uv/pip/compile/#syncing-an-environment)"
+        },
+        {
+          "line": 229,
+          "text": "When installing with `uv pip install`, packages that are already installed will not be removed unless they conflict with the lockfile. This means that the environment can have dependencies that aren't declared in the lockfile, which isn't great for reproducibi"
+        },
+        {
+          "line": 233,
+          "text": "[](https://docs.astral.sh/uv/pip/compile/#__codelineno-12-1)$ uv pip sync requirements.txt"
+        },
+        {
+          "line": 240,
+          "text": "[](https://docs.astral.sh/uv/pip/compile/#__codelineno-13-1)$ uv pip sync pylock.toml"
+        },
+        {
+          "line": 296,
+          "text": "This option only applies to build dependencies. To check runtime dependencies with `uv pip install` or `uv pip sync`, use `--require-hashes`. For details and limitations, see [project build dependency hashes](https://docs.astral.sh/uv/concepts/projects/build/#"
+        }
+      ]
+    }
+  ],
+  "counted_model_attempts": 0
+}

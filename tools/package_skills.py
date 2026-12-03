@@ -217,7 +217,31 @@ def _blob_batches(
 
 
 def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str, str, bytes]]:
-    """Read canonical Git blobs without checkout conversion or archive attributes."""
+    """Read exact regular-file Git objects from a committed tree.
+
+    Parameters
+    ----------
+    root : Path
+        Collection Git checkout containing the requested revision.
+    revision : str
+        Git revision from which to read the package inputs.
+    *paths : str
+        Repository-relative files or directories required in that revision.
+
+    Yields
+    ------
+    tuple
+        Repository-relative path, Git mode, blob SHA-1 and verified raw bytes
+        for each selected member.
+
+    Raises
+    ------
+    ValueError
+        If a required input is missing, a resource exceeds package bounds or
+        Git object identities differ from the requested tree.
+    subprocess.SubprocessError
+        If Git cannot complete a bounded tree or object read.
+    """
     expected: dict[str, tuple[str, str, int]] = {}
     for record in git_bytes(root, "ls-tree", "-r", "-l", "-z", revision, "--", *paths).split(b"\0"):
         if not record:
@@ -273,17 +297,48 @@ def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str,
 
 
 def selected_rows(root: Path, revision: str, identifiers: list[str]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+    """Select catalog rows and validate their committed source lock entries.
+
+    Parameters
+    ----------
+    root : Path
+        Collection Git checkout used for catalog and source admission reads.
+    revision : str
+        Git revision containing the catalog and its source lock.
+    identifiers : list[str]
+        Exact catalog IDs. Repeated IDs select the same entry once.
+
+    Returns
+    -------
+    list[tuple[dict, dict]]
+        Catalog and source-lock records in ascending catalog ID order.
+
+    Raises
+    ------
+    ValueError
+        If selection is empty, an ID has ambiguous or missing records, or its
+        committed source identity fails admission.
+    """
     catalog: list[dict[str, Any]] = json.loads(git_bytes(root, "show", f"{revision}:data/skills_catalog.json"))
     lock = json.loads(git_bytes(root, "show", f"{revision}:data/source_lock.json"))
+    selected = set(identifiers)
+    catalog_matches: dict[str, list[dict[str, Any]]] = {identifier: [] for identifier in selected}
+    locked_matches: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {identifier: [] for identifier in selected}
+    for entry in catalog:
+        if entry["id"] in selected:
+            catalog_matches[entry["id"]].append(entry)
+    for source in lock["sources"]:
+        for skill in source["skills"]:
+            if skill["id"] in selected:
+                locked_matches[skill["id"]].append((source, skill))
+
     rows: list[tuple[dict[str, Any], dict[str, Any]]] = []
-    for identifier in sorted(set(identifiers)):
-        matches = [row for row in catalog if row["id"] == identifier]
+    for identifier in sorted(selected):
+        matches = catalog_matches[identifier]
         if len(matches) != 1:
             raise ValueError(f"Expected one catalog entry for {identifier!r}")
         entry = matches[0]
-        locked = [
-            (source, skill) for source in lock["sources"] for skill in source["skills"] if skill["id"] == identifier
-        ]
+        locked = locked_matches[identifier]
         if len(locked) != 1:
             raise ValueError(f"Expected one source lock for {identifier!r}")
         source, skill = locked[0]
@@ -310,7 +365,24 @@ def put(archive: zipfile.ZipFile, name: str, data: bytes, mode: str) -> None:
 
 
 def portable_inventory(names: Iterable[str]) -> set[str]:
-    """Check file and directory spelling on a case-insensitive installation."""
+    """Validate file names for case-insensitive installation.
+
+    Parameters
+    ----------
+    names : iterable of str
+        ZIP member names using relative POSIX paths.
+
+    Returns
+    -------
+    set[str]
+        Validated member names in their original spelling.
+
+    Raises
+    ------
+    ValueError
+        If a member path is nonportable, case-folded names collide or one
+        spelling is used for both a file and directory.
+    """
     members: set[str] = set()
     directories: dict[str, str] = {}
     file_keys: set[str] = set()
@@ -509,6 +581,29 @@ def assemble(
     linux_cocoindex: bool = False,
     maintained: bool = False,
 ) -> None:
+    """Assemble a new package archive from one committed collection tree.
+
+    Parameters
+    ----------
+    root : Path
+        Collection Git checkout containing the required package inputs.
+    revision : str
+        Commit supplying the catalog, selected packages and tool runtime.
+    identifiers : list[str]
+        Exact catalog IDs to include.
+    output : Path
+        New archive path with an existing parent directory.
+    linux_cocoindex : bool
+        Include Linux x86_64 CPU setup and search files when true.
+    maintained : bool
+        Include the committed maintained package for each selected ID when
+        true. The default uses the source-mirror package variant.
+
+    Notes
+    -----
+    This step writes a ZIP. `export` assembles into a private staging path,
+    verifies the ZIP and only then publishes it to the caller's output path.
+    """
     rows = selected_rows(root, revision, identifiers)
     overlays = _select_maintained(root, revision, rows) if maintained else {}
     files: dict[str, Any] = {}
@@ -787,10 +882,60 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
 
 
 def verify(path: Path) -> dict[str, Any]:
+    """Verify a skill ZIP and report its content identity.
+
+    Parameters
+    ----------
+    path : Path
+        Existing package ZIP to read without extracting members.
+
+    Returns
+    -------
+    dict
+        Collection commit, selected skill and file counts, ZIP SHA-256 and
+        any selected package variant or Linux runtime flag.
+
+    Raises
+    ------
+    OSError
+        If the package cannot be read.
+    ValueError
+        If its inventory, recorded identities or resource limits are invalid.
+    zipfile.BadZipFile
+        If the input cannot be parsed as a ZIP.
+    """
     return _verify_package(path)
 
 
 def extract(package: Path, destination: Path) -> dict[str, Any]:
+    """Verify and install a skill ZIP into a fresh directory.
+
+    Parameters
+    ----------
+    package : Path
+        Existing package ZIP supplying the installed files and manifest.
+    destination : Path
+        New installation directory beneath an existing parent.
+
+    Returns
+    -------
+    dict
+        The same package identity and counts returned by `verify`.
+
+    Raises
+    ------
+    OSError
+        If the archive cannot be read or the installation cannot be written.
+    ValueError
+        If the destination already exists or archive verification fails.
+    zipfile.BadZipFile
+        If the input cannot be parsed as a ZIP.
+
+    Notes
+    -----
+    Members are verified in a private staging directory before the chosen
+    path is installed. POSIX extraction preserves portable executable modes.
+    """
     if destination.exists() or destination.is_symlink():
         raise ValueError("Choose a new installation directory")
     with tempfile.TemporaryDirectory(prefix=".skill-install-", dir=destination.parent) as scratch:
@@ -817,6 +962,36 @@ def extract(package: Path, destination: Path) -> dict[str, Any]:
 def export(
     root: Path, identifiers: list[str], output: Path, *, linux_cocoindex: bool = False, maintained: bool = False
 ) -> dict[str, Any]:
+    """Export selected skills from the current committed collection revision.
+
+    Parameters
+    ----------
+    root : Path
+        Collection Git checkout whose committed HEAD supplies the inputs.
+    identifiers : list[str]
+        Exact catalog IDs to export. The result uses one entry per ID.
+    output : Path
+        New `.zip` path under an existing parent directory.
+    linux_cocoindex : bool
+        Include the Linux x86_64 CPU setup and search files when true.
+    maintained : bool
+        Export each selected ID's committed maintained package when true.
+
+    Returns
+    -------
+    dict
+        Verified archive identity and counts, including the ZIP SHA-256.
+
+    Raises
+    ------
+    OSError
+        If Git inputs or the ZIP output cannot be read or written.
+    ValueError
+        If a selection or its source identity is invalid, an archive bound is
+        exceeded, or the output is unavailable.
+    subprocess.SubprocessError
+        If a required Git operation fails.
+    """
     if output.suffix.lower() != ".zip" or output.is_symlink() or output.exists():
         raise ValueError("Choose a new .zip output file")
     revision = git_bytes(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
@@ -836,6 +1011,7 @@ def export(
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the package CLI with export, verify and extract operations."""
     parser = argparse.ArgumentParser(description=__doc__)
     operation = parser.add_subparsers(dest="operation", required=True)
     builder = operation.add_parser("export", help="Export selected published skills into a new ZIP")
@@ -858,6 +1034,21 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run one package operation with its normal JSON result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero on success or one for reported operation errors. Success prints
+        the archive report as JSON. Operation errors go to standard error.
+        Argument parsing uses argparse's usual exit behavior.
+    """
     args = build_parser().parse_args(argv)
     try:
         if args.operation == "export":

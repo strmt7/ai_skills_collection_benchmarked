@@ -19,6 +19,19 @@ MINIMUM_PYTHON = "3.11.18"
 
 
 def requirement_lines(content: str) -> list[str]:
+    """Normalize the lines that contribute to a requirement lock.
+
+    Parameters
+    ----------
+    content : str
+        Decoded requirements file text.
+
+    Returns
+    -------
+    list[str]
+        Nonempty requirement and option lines in file order with surrounding
+        whitespace removed. Comment lines are omitted.
+    """
     return [line.strip() for line in content.splitlines() if line.strip() and not line.lstrip().startswith("#")]
 
 
@@ -28,6 +41,36 @@ def verify(
     uv: str,
     resolver_source: tuple[str, ...] = ("--default-index", "https://pypi.org/simple"),
 ) -> dict[str, object]:
+    """Resolve the seeded developer lock again and compare its contents.
+
+    Parameters
+    ----------
+    project : Path
+        Project TOML supplying the base, build, test and lint requirements.
+    lock : Path
+        Existing hashed developer lock used to seed package versions.
+    uv : str
+        Executable path or command name for the pinned uv version.
+    resolver_source : tuple[str, ...]
+        uv resolver source arguments. The CLI uses the published PyPI index.
+
+    Returns
+    -------
+    dict
+        Validity and errors, with input SHA-256 digests and resolver version
+        information when resolution succeeds. A failed resolver includes its
+        bounded standard-error diagnostic.
+
+    Raises
+    ------
+    OSError
+        If a required input or temporary resolver file cannot be accessed.
+    ValueError
+        If a dependency declaration, lock, resolver version or input identity
+        is invalid.
+    subprocess.TimeoutExpired
+        If a resolver command exceeds its configured time limit.
+    """
     executable = shutil.which(uv)
     if executable is None:
         raise ValueError("Required uv executable is unavailable")
@@ -59,7 +102,8 @@ def verify(
     if not requirements:
         raise ValueError("build-system.requires must not be empty")
     lock_text = lock_bytes.decode("utf-8")
-    for line in requirement_lines(lock_text):
+    locked_requirements = requirement_lines(lock_text)
+    for line in locked_requirements:
         if line.startswith("--"):
             if not re.fullmatch(r"--hash=sha256:[0-9a-f]{64}(?: \\)?", line):
                 raise ValueError("lock contains a noncanonical hash or option")
@@ -127,7 +171,7 @@ def verify(
         )
         if result.returncode:
             return {"valid": False, "errors": ["uv resolution failed"], "diagnostic": result.stderr[-3000:]}
-        same = requirement_lines(lock_bytes.decode("utf-8")) == requirement_lines(candidate.read_text(encoding="utf-8"))
+        same = locked_requirements == requirement_lines(candidate.read_text(encoding="utf-8"))
         if project.read_bytes() != project_bytes or lock.read_bytes() != lock_bytes:
             raise ValueError("project or lock changed during verification")
     return {
@@ -141,6 +185,7 @@ def verify(
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the developer lock CLI with project, lock and uv defaults."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=ROOT / "pyproject.toml")
     parser.add_argument("--lock", type=Path, default=ROOT / "requirements-dev-lock.txt")
@@ -150,6 +195,20 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verify the developer lock and print the validity report.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero for a matching lock or one for reported setup, resolution or
+        lock errors. Argument parsing uses argparse's usual exit behavior.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = verify(args.project, args.lock, args.uv)

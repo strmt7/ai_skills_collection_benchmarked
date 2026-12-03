@@ -114,6 +114,27 @@ def published_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return root
 
 
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    [("data/skills_catalog.json", "Expected one catalog entry"), ("data/source_lock.json", "Expected one source lock")],
+)
+def test_selected_rows_preserves_duplicate_diagnostics(published_source, monkeypatch, path, expected):
+    git_bytes = package_skills.git_bytes
+
+    def read(root, *arguments):
+        data = git_bytes(root, *arguments)
+        if arguments == ("show", f"HEAD:{path}"):
+            record = json.loads(data)
+            rows = record if isinstance(record, list) else record["sources"][0]["skills"]
+            rows.append(rows[0])
+            return json.dumps(record).encode()
+        return data
+
+    monkeypatch.setattr(package_skills, "git_bytes", read)
+    with pytest.raises(ValueError, match=expected):
+        package_skills.selected_rows(published_source, "HEAD", [ENTRY["id"]])
+
+
 def test_snapshot_reads_separate_blobs_under_the_batch_budget(published_source, monkeypatch):
     revision = package_skills.git_bytes(published_source, "rev-parse", "HEAD").decode().strip()
     expected = list(package_skills.snapshot(published_source, revision, ENTRY["mirrored_path"]))

@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `461a81f52eaa2841dde1ca9a86391190e0a45ac0` as its published code baseline. The current update standardizes the first group of callable contracts and verifies the complete native source handoff guide. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/461a81f52eaa2841dde1ca9a86391190e0a45ac0) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a` as its published code baseline. The current update verifies the installation and locked developer setup guides and standardizes the package and lock contracts. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -53,6 +53,22 @@ pages under `docs/`. Review authored setup, catalog delivery, evaluation and
 contributor guides against their current entry points. Update generated pages
 through their producers. Keep source mirrors, license notices and historical
 benchmark evidence fixed. [Architecture work order](../data/development_plan.json)
+
+## Installation and developer setup review
+
+The rewritten Linux installation commands exported, verified and extracted a
+real catalog package. The package refactor produced byte-identical baseline
+and maintained ZIPs and preserved installation in a path with spaces and
+Unicode. For 31 maintained IDs it inspected 673 rows per catalog and source
+lock, down from 20,863, with the same 31 source admission checks. The guide
+contains 1,601 pinned WordPiece tokens, down from 1,884.
+[Installation](installation.md) · [Package controls](../artifacts/research/2026-12-03/installation-contracts/controls.json)
+
+A fresh Linux Python 3.12.14 environment installed the exact hashed developer
+lock and the editable distribution with networking disabled. uv 0.13.9
+verified all 30 installed distributions. The contributor guide identifies the
+registry-dependent lock re-resolution step and the cached package setup path.
+[Development setup](development.md#set-up-validation-from-a-fresh-clone)
 
 ## Publisher cohort follow-through
 
