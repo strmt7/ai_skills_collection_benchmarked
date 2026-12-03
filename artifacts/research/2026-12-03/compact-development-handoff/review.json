@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "02255b8a62f3db75a83df72993e652f23ecdb35c",
+  "scope": "Current development handoff, historical checkpoint links and anchors, exact published MCP package delivery, and offline source and wheel replay.",
+  "source_sha256": {
+    "docs/development-status.md": "3668a831a3ac045d50bc7f54559c401f7631d6558169c91dedc9409d2a617207",
+    "docs/development-history.md": "f27ef7ee4e3841f1cc3c017b8af382ee62fa516ebc43929a81e92b0dcb30e2cd"
+  },
+  "artifacts": {
+    "controls.json": "5a63f770e702f5b925104ce424541f234393b78f805f8af89559eb3c80c351a4",
+    "mcp-package.json": "16668f5314a67b3a6ab1be4c186f0a1c5ea69a8e90faf0108b0ece95c0378feb",
+    "release-build.json": "4332567490df14f9998d102caef2a4aadbb524c0800b6b6e8d8ed84d40c4c948"
+  },
+  "observations": [
+    "The current handoff retains its headings and implementation steps. The historical file carries the earlier checkpoint table and integration notes.",
+    "Pandoc verified the retained link occurrences and stable heading anchors. The pinned WordPiece tokenizer measured the change in the current handoff.",
+    "The published MCP package reproduced two identical ZIP exports, qualified both SDKs after relocation, and passed isolated Codex discovery plus the empty-workspace control.",
+    "Two local offline builds from the exact published revision reproduced both distributions and the wheel from the source distribution."
+  ]
+}

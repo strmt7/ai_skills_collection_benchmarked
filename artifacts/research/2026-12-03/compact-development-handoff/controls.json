@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source_baseline": "02255b8a62f3db75a83df72993e652f23ecdb35c",
+  "measurements": {
+    "headed_sections_preserved": 37,
+    "link_occurrences_preserved": 294,
+    "new_navigation_routes": [
+      "development-history.md#integration-evidence",
+      "development-history.md#published-development-checkpoints",
+      "development-status.md"
+    ],
+    "pinned_wordpiece_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "added_special_tokens": false,
+    "measurements": {
+      "expanded": {
+        "sha256": "f5e7f2da6e8223f0b822dc821c9d80af93b00e394a7d380d084b21757ed7a3cb",
+        "bytes": 99672,
+        "tokens": 25390
+      },
+      "current": {
+        "sha256": "3668a831a3ac045d50bc7f54559c401f7631d6558169c91dedc9409d2a617207",
+        "bytes": 75557,
+        "tokens": 18745
+      },
+      "history": {
+        "sha256": "f27ef7ee4e3841f1cc3c017b8af382ee62fa516ebc43929a81e92b0dcb30e2cd",
+        "bytes": 24589,
+        "tokens": 6735
+      }
+    }
+  },
+  "official_reference": {
+    "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax",
+    "http_status": 200,
+    "native_sha256": "3b47db7b4499008137a539a9c628ebd2c3d48513e6264cc18ffdef7c5597741c",
+    "reviewed_extracted_lines": [
+      [
+        286,
+        307
+      ],
+      [
+        311,
+        322
+      ]
+    ],
+    "scope": "GitHub derives reusable section anchors from headings and resolves a relative link from the file containing it."
+  },
+  "baseline_handoff_sha256": "3db2cb82fc140e33113c47dd472beb63e69773f54aa874e503f43590969f3c8f",
+  "context_scope": "The expanded copy includes the new package and release receipts in the prior layout. Heading and link checks compare that same content before and after the historical sections were moved."
+}

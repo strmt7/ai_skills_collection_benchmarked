@@ -581,6 +581,11 @@
           "path": "artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/review.json",
           "sha256": "6be0c779dbf8d959ac5dfd590a372e0aa924ff7708eacdb555d0c377ab919c66",
           "scope": "Pinned TypeScript and Python MCP local stdio controls with two explicit protocol eras, exact maintained package sources, shorter entrypoint, and scoped upstream helper review."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
+          "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897",
+          "scope": "Exact published MCP package export, extraction and offline SDK and client discovery controls."
         }
       ]
     },
@@ -1187,6 +1192,11 @@
           "path": "artifacts/research/2026-12-02/canonical-text-normalization/review.json",
           "sha256": "86e2830feb50aa3b12965d02d9a6a6210d26a1c1eba88005e02afd499786a310",
           "scope": "Canonical text normalization equivalence, the 673-mirror native report and measured bounded ledger lookup improvement."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
+          "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897",
+          "scope": "Shorter current handoff with its original links and anchors and preserved checkpoint history."
         }
       ]
     },
@@ -1255,6 +1265,11 @@
           "path": "artifacts/research/2026-12-03/release-archive-pax-order/review.json",
           "sha256": "a75c84f461c6ff24e640a33e39df9bde501d73278cc080afe8bd507b35f7b8db",
           "scope": "Canonical PAX header ordering and two exact offline source and wheel builds with wheel reconstruction on the pinned Python and dependency graph."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
+          "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897",
+          "scope": "Exact published revision offline source and wheel build and reconstruction."
         }
       ]
     }

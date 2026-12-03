@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "collection_revision": "eaea06624452a7384761a9c9b46d806dcbc38bf6",
+  "python": "3.14.10",
+  "uv": "0.13.9",
+  "identical_offline_builds": 2,
+  "identical_wheel_from_source": true,
+  "observed_source_files": 227,
+  "wheel_metadata_members": 4,
+  "source_sha256": "583cab8b9d3659483e432e8aca74802c9bddab89def3ebad999aa87ec321d9d3",
+  "wheel_sha256": "c49e2ab85229d92ec3f62b00f14051bb9f87c892b150368f4a7da8e74c36feb7"
+}

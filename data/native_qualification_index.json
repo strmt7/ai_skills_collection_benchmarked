@@ -1209,8 +1209,18 @@
         "tools/validate_native_qualification_index.py",
         "tests/test_native_qualification_index.py",
         "tools/_lib_b/hashing.py",
-        "artifacts/research/2026-12-03/bounded-qualification-reader/reproduce.py",
-        "docs/development-status.md"
+        "artifacts/research/2026-12-03/bounded-qualification-reader/reproduce.py"
+      ]
+    },
+    {
+      "id": "compact-development-handoff",
+      "review": {
+        "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
+        "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "docs/development-history.md"
       ]
     }
   ],
@@ -2623,6 +2633,15 @@
       "review": {
         "path": "artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/review.json",
         "sha256": "6be0c779dbf8d959ac5dfd590a372e0aa924ff7708eacdb555d0c377ab919c66"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/bounded-qualification-reader/review.json",
+        "sha256": "2ed821fd8d15c205bf5dfbefe18143363ec436da12fdf793966882f412e058ba"
       },
       "superseded_sources": [
         "docs/development-status.md"
