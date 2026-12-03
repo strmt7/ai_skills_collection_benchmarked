@@ -13,6 +13,7 @@ import pytest
 import record_coverage_shard as producer
 import validate_coverage_bundle as coverage
 import yaml
+from _lib_b import io_utils
 from packaging.requirements import Requirement
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -234,6 +235,26 @@ def test_receipt_check_detects_source_change_and_emits_only_valid_report_paths(b
     (root / "tools/example.py").write_text("print('changed')\n", encoding="utf-8")
     assert coverage.main([*args, "--check"]) == 1
     assert json.loads(output.read_text(encoding="utf-8"))["source_revision"] == REVISION
+
+
+def test_failed_receipt_replacement_preserves_existing_bundle(bundle, monkeypatch):
+    root, directory = bundle
+    monkeypatch.setattr(coverage, "source_revision", lambda _root: REVISION)
+    output = root / "receipt.json"
+    github = root / "github-output.txt"
+    args = ["--root", str(root), "--directory", str(directory), "--expected-reports", "2", "--output", str(output)]
+    assert coverage.main(args) == 0
+    original = output.read_bytes()
+
+    def fail_replacement(staged, target):
+        assert staged.read_bytes() == original and target == output
+        raise OSError("controlled replacement failure")
+
+    monkeypatch.setattr(io_utils, "_replace_file", fail_replacement)
+    assert coverage.main([*args, "--github-output", str(github)]) == 1
+    assert output.read_bytes() == original
+    assert not github.exists()
+    assert not list(root.glob(".write-*.tmp"))
 
 
 @pytest.mark.parametrize(

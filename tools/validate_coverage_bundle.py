@@ -12,6 +12,7 @@ from collections.abc import Sequence
 from pathlib import Path, PurePosixPath
 from typing import Any, Protocol
 
+from _lib_b.io_utils import write_text
 from _trial_transcript import strict_json
 from defusedxml import ElementTree as ET
 from defusedxml.common import DefusedXmlException
@@ -261,7 +262,8 @@ def main(argv: list[str] | None = None) -> int:
                 if json.loads(args.output.read_text(encoding="utf-8")) != report:
                     errors.append("Coverage bundle receipt differs from current reports or sources")
             else:
-                args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+                output = args.output.parent.resolve(strict=True) / args.output.name
+                write_text(output, json.dumps(report, indent=2) + "\n")
             if args.github_output and not errors:
                 with args.github_output.open("a", encoding="utf-8", newline="\n") as stream:
                     stream.write("files=" + ",".join(item["path"] for item in report["reports"]) + "\n")

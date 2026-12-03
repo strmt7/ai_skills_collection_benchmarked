@@ -492,9 +492,7 @@
         "sha256": "d65f0ba3b867d2a4f4cb98a6731b74be9163edb6031c5c01df15037c239527ec"
       },
       "sources": [
-        "tests/test_coverage_bundle.py",
-        "tools/record_coverage_shard.py",
-        "tools/validate_coverage_bundle.py"
+        "tools/record_coverage_shard.py"
       ]
     },
     {
@@ -797,8 +795,7 @@
       },
       "sources": [
         "AGENTS.md",
-        "CONTRIBUTING.md",
-        "docs/coverage.md"
+        "CONTRIBUTING.md"
       ]
     },
     {
@@ -923,7 +920,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-02/publisher-report-review/census.py",
-        "tests/test_build_catalog_components.py",
         "tests/test_native_qualification_index.py"
       ]
     },
@@ -1136,7 +1132,6 @@
         "sha256": "a1cd8cefa260a0a9918f075e6f01fbc5555645e4729d0079f35c213b7e5dcd4d"
       },
       "sources": [
-        "tools/build_catalog.py",
         "tools/manage_improvement_ledger.py",
         "tests/test_improvement_ledger.py",
         "artifacts/research/2026-12-02/ledger-inventory-source/reproduce.py",
@@ -1163,8 +1158,33 @@
       "sources": [
         "docs/agent-tools.md",
         "docs/agent-tool-reference.md",
-        "docs/development-status.md",
         "artifacts/research/2026-12-02/mandatory-tool-context/reproduce.py"
+      ]
+    },
+    {
+      "id": "canonical-text-normalization",
+      "review": {
+        "path": "artifacts/research/2026-12-02/canonical-text-normalization/review.json",
+        "sha256": "86e2830feb50aa3b12965d02d9a6a6210d26a1c1eba88005e02afd499786a310"
+      },
+      "sources": [
+        "tools/build_catalog.py",
+        "tests/test_build_catalog_components.py",
+        "docs/development-status.md",
+        "artifacts/research/2026-12-02/canonical-text-normalization/compare-normalization.py",
+        "artifacts/research/2026-12-02/canonical-text-normalization/measure-queue.py"
+      ]
+    },
+    {
+      "id": "coverage-receipt-replacement",
+      "review": {
+        "path": "artifacts/research/2026-12-02/coverage-receipt-replacement/review.json",
+        "sha256": "7d62e7966029e0da7af2205c2f869282424ee6fbe5415f6a6d271b1029e6c761"
+      },
+      "sources": [
+        "tools/validate_coverage_bundle.py",
+        "tests/test_coverage_bundle.py",
+        "docs/coverage.md"
       ]
     }
   ],
@@ -2040,7 +2060,9 @@
       },
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
-        "docs/coverage.md"
+        "docs/coverage.md",
+        "tests/test_coverage_bundle.py",
+        "tools/validate_coverage_bundle.py"
       ]
     },
     {
@@ -2216,6 +2238,7 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "docs/coverage.md",
         "docs/development-status.md",
         "docs/development.md",
         "tools/build_catalog.py",
@@ -2367,6 +2390,7 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/development.md",
+        "tests/test_build_catalog_components.py",
         "tests/test_catalog_publication.py",
         "tools/build_catalog.py"
       ]
@@ -2520,13 +2544,23 @@
         "sha256": "a1cd8cefa260a0a9918f075e6f01fbc5555645e4729d0079f35c213b7e5dcd4d"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/build_catalog.py"
       ]
     },
     {
       "review": {
         "path": "artifacts/research/2026-12-02/claude-md-shared-instructions/review.json",
         "sha256": "a3622d2176cab41897bd948b3669cae261a09613504c02cf9d4695c587536a9e"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/mandatory-tool-context/review.json",
+        "sha256": "7e822df47d4d992895f785df0f3038c71ecfd999267910f46bdbffd682dc18e7"
       },
       "superseded_sources": [
         "docs/development-status.md"

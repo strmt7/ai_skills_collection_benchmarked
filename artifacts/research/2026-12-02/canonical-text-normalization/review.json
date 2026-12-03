@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "88169398e76a804115119609864ba97adcd500ca",
+  "scope": "Canonical catalog whitespace, exact mirror identities and real bounded ledger lookup latency.",
+  "source_sha256": {
+    "tools/build_catalog.py": "6dff9002d285081b0a0c883364e303fc1326650dfcd899b6245d383f84751b2a",
+    "tests/test_build_catalog_components.py": "85195366236a0a3f009f0fe2969a628abf7677301c2983697b8be1ecc65edb8e",
+    "docs/development-status.md": "e6ae236ea55266fc55793bd082a13e214d05e669513a3780dc45e32cc0c4cac8",
+    "artifacts/research/2026-12-02/canonical-text-normalization/compare-normalization.py": "0744480bc7bdeb9b23e9ea259f10952f5826be626875cff0f5df851401a7b983",
+    "artifacts/research/2026-12-02/canonical-text-normalization/measure-queue.py": "9c06dbd1ce14507d3321193a8f478722f5056d414d0efb25275a9d06aa96248c"
+  },
+  "artifacts": {
+    "controls.json": "4b716415cdf9a0b83102ed583743b6348e2aea1fe524c3c8edc6656d39913ad6"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 931,
+      "last_line": 939,
+      "sha256": "6dff9002d285081b0a0c883364e303fc1326650dfcd899b6245d383f84751b2a"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 969,
+      "last_line": 1132,
+      "sha256": "6dff9002d285081b0a0c883364e303fc1326650dfcd899b6245d383f84751b2a"
+    },
+    {
+      "path": "tests/test_build_catalog_components.py",
+      "first_line": 26,
+      "last_line": 35,
+      "sha256": "85195366236a0a3f009f0fe2969a628abf7677301c2983697b8be1ecc65edb8e"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/canonical-text-normalization/compare-normalization.py",
+      "first_line": 1,
+      "last_line": 60,
+      "sha256": "0744480bc7bdeb9b23e9ea259f10952f5826be626875cff0f5df851401a7b983"
+    },
+    {
+      "path": "artifacts/research/2026-12-02/canonical-text-normalization/measure-queue.py",
+      "first_line": 1,
+      "last_line": 69,
+      "sha256": "9c06dbd1ce14507d3321193a8f478722f5056d414d0efb25275a9d06aa96248c"
+    }
+  ],
+  "observations": [
+    "The direct Unicode string operations applied the existing ASCII whitespace rules and produced exactly the same normalized bytes on 335,923 exhaustive and five extended controls.",
+    "The normal offline validator checked 673 committed mirrors and emitted the same report with both implementations.",
+    "Nine alternating samples per implementation measured the real bounded ledger lookup at 2.265095 seconds median before and 2.023977 seconds after. All responses matched byte for byte.",
+    "The catalog tree hashing lines previously reviewed under the ledger change were compared byte-for-byte at their shifted line ranges."
+  ]
+}

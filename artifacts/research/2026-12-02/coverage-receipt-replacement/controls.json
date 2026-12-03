@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source_baseline": "88169398e76a804115119609864ba97adcd500ca",
+  "native_linked_worktree": {
+    "verified_reports": 2,
+    "verified_sources": 5,
+    "duplicate_basenames_remain_distinct": true,
+    "edited_source_rejected_by_producer_and_collector": true,
+    "restored_bundle_matches": true,
+    "fixture_commit": "55e04150e35a1aa378b915fe5abdebc223edc9d2"
+  },
+  "native_limited_write": {
+    "write_limit_bytes": 512,
+    "original_receipt_bytes": 2561,
+    "prior_receipt_truncated_bytes": 512,
+    "candidate_preserved_receipt": true,
+    "normal_receipt_exact": true,
+    "candidate_staging_files_removed": true
+  },
+  "producer_platforms": [
+    "Linux CPython 3.12.14",
+    "Linux CPython 3.14.10"
+  ]
+}

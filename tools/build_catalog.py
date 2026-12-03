@@ -929,8 +929,13 @@ def sanitize_secret_like_text(text: str, *, credential_policy: int = 1) -> str:
 
 
 def normalize_text_file(text: str) -> str:
+    """Normalize newlines and the catalog's ASCII whitespace rules."""
     text = text.replace("\r\n", "\n").replace("\r", "\n")
-    lines = [re.sub(r"^ +\t", "\t", line.rstrip(" \t")) for line in text.split("\n")]
+    lines = []
+    for raw_line in text.split("\n"):
+        line = raw_line.rstrip(" \t")
+        without_leading_spaces = line.lstrip(" ")
+        lines.append(without_leading_spaces if without_leading_spaces.startswith("\t") else line)
     return "\n".join(lines).rstrip("\n") + "\n"
 
 

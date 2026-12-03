@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `636fa36cb45e0e2094e7a5fe6c28227de1b71260` as its published code baseline. The current update shortens routine mandatory-tool context and retains the detailed execution reference. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/636fa36cb45e0e2094e7a5fe6c28227de1b71260) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `88169398e76a804115119609864ba97adcd500ca` as its published code baseline. The current update speeds up canonical catalog validation and stages verified coverage receipts before replacing their output. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/88169398e76a804115119609864ba97adcd500ca) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -56,7 +56,8 @@ This handoff uses `636fa36cb45e0e2094e7a5fe6c28227de1b71260` as its published co
 | `134c3985` | Preserve native CocoIndex startup errors and verify uv 0.13.12 on Linux. | The serial suite passed 3,679 tests with 202 skips. A fresh offline profile matched all 74 distributions, and a forced startup exit preserved both errors. All five hosted coverage reports matched 186 source files. |
 | `12dd8c2a` | Audit maintained examples and defer imports in the wheel builder CLI. | The serial suite passed 3,679 tests with 202 skips. The audit reproduced all counts and diagnostics, and the wheel rebuilt offline. All five hosted coverage reports matched 186 source files. |
 | `fe117754` | Verify pinned mirror identity before inventorying research resources. | The serial suite passed 3,682 tests with 202 skips. All 673 catalog identities matched. Seven stale-source writes were rejected, and five hosted coverage reports matched 186 files. |
-| `636fa36c` | Preserve shared project instructions in the Claude Code guide. | The serial suite passed 3,682 tests with 202 skips. All five source resources were reviewed, and the guide now uses 466 pinned WordPiece tokens. |
+| `636fa36c` | Preserve shared project instructions in the Claude Code guide. | The serial suite passed 3,682 tests with 202 skips. All five source resources were reviewed, the guide uses 466 pinned WordPiece tokens, and five hosted coverage reports matched 186 files. |
+| `88169398` | Shorten the mandatory-tool policy and retain the complete execution reference. | The serial suite passed 3,682 tests with 202 skips. The routine read uses 1,093 pinned WordPiece tokens and preserves the earlier routes. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -339,6 +340,28 @@ accepts all 673 catalog entrypoints. [Mandatory tool policy](agent-tools.md) · 
 Start with the primary policy and open the detailed instructions for the tools
 the task requires. Reproduce the links and byte-exact transfer with Pandoc,
 then run the existing routing and task-receipt checks. [Markdown reproducer](../artifacts/research/2026-12-02/mandatory-tool-context/reproduce.py) · [Agent Skills progressive disclosure](https://agentskills.io/specification#progressive-disclosure)
+
+### Canonical normalization and coverage receipt publication
+
+Direct string operations preserve the catalog's ASCII whitespace contract.
+The two implementations matched 335,923 exhaustive strings, five extended
+fixtures, and the offline report for all 673 mirrors. In nine alternating
+samples per implementation, median bounded ledger lookup time fell from
+2.265 to 2.024 seconds with byte-identical output. [Normalization controls](../artifacts/research/2026-12-02/canonical-text-normalization/controls.json)
+
+The coverage collector stages its verified receipt beside the output before
+replacing it. A native file-size limit reproduced truncation in the previous
+collector. The corrected collector retained the earlier receipt and emitted
+identical bytes on a successful write. A relocated linked worktree passed the
+producer and collector on Python 3.12 and 3.14 and kept two same-basename
+source files distinct. [Coverage controls](../artifacts/research/2026-12-02/coverage-receipt-replacement/controls.json) · [Coverage guide](coverage.md)
+
+1. Compare an exact baseline and candidate normalizer using the exhaustive
+   fixture. Run the normal offline source-lock validator and compare the
+   complete report before accepting a canonicalization change. [Equivalence replay](../artifacts/research/2026-12-02/canonical-text-normalization/compare-normalization.py)
+2. Run the coverage regression through the collector entrypoint. Verify the
+   prior receipt and upload-file output after a failed replacement, then
+   reproduce the successful receipt from the original reports. [Collector tests](../tests/test_coverage_bundle.py)
 
 ### Catalog generation and detached delivery
 

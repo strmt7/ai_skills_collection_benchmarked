@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-02",
+  "collection_source_revision": "88169398e76a804115119609864ba97adcd500ca",
+  "scope": "Coverage producer and collector contracts, relocated linked worktree qualification, and atomic receipt replacement.",
+  "source_sha256": {
+    "tools/validate_coverage_bundle.py": "a8d33ebca84ca8993a8c3f75f39baa8cc569782433722e7dd4ad59b1216b9c1a",
+    "tests/test_coverage_bundle.py": "0fee18804ba7402ceafd0612680f74e3e1378030236aa4aaf7a6ba301b8f53a1",
+    "docs/coverage.md": "1f0b993a85bb0c6b9a1f3a93beede6a3d699deae756d89d3f802f9a159507667",
+    "tools/record_coverage_shard.py": "23c4cf4c9bb9ff2de84557f7e97515bed78a4cd688e3bf091922c8bb85e1245b"
+  },
+  "artifacts": {
+    "controls.json": "551dd1e5cdba6594f8da85498574cc132c1c127f7894b2e6b0fd9c467beade07"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 1,
+      "last_line": 277,
+      "sha256": "a8d33ebca84ca8993a8c3f75f39baa8cc569782433722e7dd4ad59b1216b9c1a"
+    },
+    {
+      "path": "tools/record_coverage_shard.py",
+      "first_line": 1,
+      "last_line": 98,
+      "sha256": "23c4cf4c9bb9ff2de84557f7e97515bed78a4cd688e3bf091922c8bb85e1245b"
+    },
+    {
+      "path": "tests/test_coverage_bundle.py",
+      "first_line": 240,
+      "last_line": 257,
+      "sha256": "0fee18804ba7402ceafd0612680f74e3e1378030236aa4aaf7a6ba301b8f53a1"
+    }
+  ],
+  "observations": [
+    "Both native Python lanes produced receipts for five source files, including two distinct files with the same basename.",
+    "The existing producer and collector rejected an edited fixture source. Restoring it restored receipt validation.",
+    "The previous collector left a truncated output after a real file-size limit. The atomic writer kept the original and removed its attempted staging file. Successful output matched byte for byte."
+  ]
+}

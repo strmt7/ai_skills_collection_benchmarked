@@ -23,6 +23,18 @@ def test_slug_lowercases_and_dashes():
     assert build_catalog.slug("Hello World!") == "hello-world"
 
 
+@pytest.mark.parametrize(
+    ("text", "normalized"),
+    [
+        ("", "\n"),
+        ("  \tfirst \t\r\n    second\r\n\tthird\t \r\n\r\n", "\tfirst\n    second\n\tthird\n"),
+        ("\u00a0\tvalue\u00a0\t \r", "\u00a0\tvalue\u00a0\n"),
+    ],
+)
+def test_normalize_text_preserves_catalog_whitespace_contract(text, normalized):
+    assert build_catalog.normalize_text_file(text) == normalized
+
+
 def test_versioned_credentials_preserve_legacy_hashes_and_neutralize_new_policy(tmp_path):
     import hashlib
 

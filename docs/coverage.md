@@ -38,6 +38,11 @@ upload job verifies all five expected lanes against its checkout before
 sending the XML to Codecov. Codecov merges the reports under the
 `python_tooling` flag with carryforward disabled.
 
+The collector stages the verified bundle receipt in its output directory and
+replaces the receipt after the write succeeds. A failed replacement preserves
+the previous receipt. Upload paths are emitted after successful validation
+and receipt handling. [Collector evidence](../artifacts/research/2026-12-02/coverage-receipt-replacement/controls.json)
+
 The validator compares declared line totals and rates with the recorded lines.
 It can detect replaced reports even when two revisions share the same line
 numbers. The retained test runs and producer receipts give each measurement
