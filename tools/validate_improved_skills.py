@@ -16,7 +16,13 @@ from typing import Any
 from _catalog_publication import _writer_guard, checked_path
 from _lib_b.frontmatter_utils import parse
 from _lib_b.io_utils import read_json, write_json
-from _overlay_inventory import MANIFEST_PATH, canonical_package_path, committed_overlay, verified_overlay_files
+from _overlay_inventory import (
+    MANIFEST_PATH,
+    canonical_package_path,
+    committed_overlay,
+    has_supported_manifest_version,
+    verified_overlay_files,
+)
 from _source_history import historical_entries
 from build_catalog import sha256_file
 
@@ -25,16 +31,61 @@ ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata",
 
 
 def inside(root: Path, value: Any) -> Path:
+    """Resolve a canonical manifest path within the collection checkout.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing the package.
+    value : Any
+        Manifest path value to validate and resolve.
+
+    Returns
+    -------
+    Path
+        Resolved path inside the checkout.
+
+    Raises
+    ------
+    ValueError
+        If the path is noncanonical or escapes the checkout.
+    """
     if not isinstance(value, str) or not value or Path(value).is_absolute():
         raise ValueError("manifest paths must be nonempty relative strings")
-    path = root / value
-    if not path.resolve().is_relative_to(root.resolve()):
+    if value == ".." or value.startswith("../"):
         raise ValueError("manifest path escapes the repository")
-    return path.resolve()
+    if not canonical_package_path(value):
+        raise ValueError("manifest paths must use canonical relative POSIX paths")
+    path = (root / value).resolve()
+    if not path.is_relative_to(root.resolve()):
+        raise ValueError("manifest path escapes the repository")
+    return path
 
 
 def refresh_packages(manifest: Any, skill_ids: list[str], root: Path) -> dict[str, Any]:
-    """Rehash declared maintained files before validating the entire candidate."""
+    """Rehash declared files for the selected maintained packages.
+
+    Parameters
+    ----------
+    manifest : Any
+        Parsed overlay manifest containing the selected skill records.
+    skill_ids : list[str]
+        Exact catalog IDs to refresh. Repeated IDs are processed once.
+    root : Path
+        Collection checkout containing the selected packages.
+
+    Returns
+    -------
+    dict[str, Any]
+        Copied manifest with refreshed maintained file and entrypoint digests.
+
+    Raises
+    ------
+    ValueError
+        If the selection, package paths, or file declarations are invalid.
+    OSError
+        If a declared input cannot be read.
+    """
     if not isinstance(manifest, dict) or not isinstance(manifest.get("skills"), list):
         raise ValueError("Overlay manifest must contain a skills list")
     candidate = copy.deepcopy(manifest)
@@ -69,7 +120,29 @@ def refresh_packages(manifest: Any, skill_ids: list[str], root: Path) -> dict[st
 
 
 def package_inventory(manifest_path: Path, skill_id: str, root: Path) -> dict[str, Any]:
-    """Verify the normalized digests and report exact identities of one committed overlay."""
+    """Report the byte identities of a selected committed overlay.
+
+    Parameters
+    ----------
+    manifest_path : Path
+        Checkout path of the manifest to read from the same Git commit.
+    skill_id : str
+        Exact catalog ID to report.
+    root : Path
+        Collection Git checkout.
+
+    Returns
+    -------
+    dict[str, Any]
+        Git commit, provenance and per-file raw and normalized identities.
+
+    Raises
+    ------
+    ValueError
+        If the path, selection, or committed package inventory is invalid.
+    subprocess.SubprocessError
+        If Git cannot read a required commit or blob.
+    """
     from _trial_protocol import relative_path
     from archive_catalog_source import git_bytes
     from package_skills import snapshot
@@ -103,10 +176,26 @@ def package_inventory(manifest_path: Path, skill_id: str, root: Path) -> dict[st
 
 
 def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[str]:
+    """Validate maintained packages against the catalog and retained provenance.
+
+    Parameters
+    ----------
+    manifest : Any
+        Decoded overlay manifest with the current package records.
+    catalog : list[dict[str, Any]]
+        Catalog entries identifying original sources and immutable mirrors.
+    root : Path
+        Collection checkout for repository-relative source and package paths.
+
+    Returns
+    -------
+    list[str]
+        Diagnostics in manifest order. An empty list means validation passed.
+    """
     errors = []
     if not isinstance(manifest, dict):
         return ["overlay manifest must be an object"]
-    if manifest.get("manifest_version") != 1:
+    if not has_supported_manifest_version(manifest):
         errors.append("unsupported manifest_version")
     by_id = {entry["id"]: entry for entry in catalog}
     try:
@@ -202,6 +291,13 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the maintained package inspection and refresh options.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser with distinct package inspection and refresh modes.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=ROOT / MANIFEST_PATH)
     mode = parser.add_mutually_exclusive_group()
@@ -221,6 +317,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Validate, refresh, or inspect maintained packages.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        CLI arguments, defaulting to the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for success or one when input or validation errors are reported.
+
+    Raises
+    ------
+    SystemExit
+        If argument parsing exits on invalid usage or help.
+    """
     args = build_parser().parse_args(argv)
     try:
         if args.package_inventory is not None:

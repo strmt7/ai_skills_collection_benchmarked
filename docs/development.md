@@ -143,8 +143,7 @@ python -m pip install --dry-run --ignore-installed --only-binary=:all: --require
 Activate the locked environment and run the applicable checks.
 
 ```bash
-# 1. Catalog & cross-reference validation (collects all errors, exits non-zero
-#    on any drift). Runs offline; no source checkouts required.
+# 1. Offline catalog and cross-reference validation.
 python3 tools/validate_catalog.py
 python3 tools/validate_agent_tool_policy.py --check --json
 
@@ -170,6 +169,10 @@ ruff format --check tools tests
 mypy tools tests
 python3 -m pytest -q -n 0
 ```
+
+Use `python tools/validate_catalog.py --json` for catalog counts and
+diagnostics, including input read and decoding errors. Validation failures
+return exit status 1. In text mode, `--max-errors 0` prints the failure total.
 
 For a focused check, pass a test path or node ID. The standard test command
 reports test outcomes without generating a coverage report. Use the

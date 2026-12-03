@@ -49,6 +49,10 @@ digests as the work progresses. Each file binds its phases to the exact source
 signature and baseline phase digest. For an example, see the
 [Strategic Compact record](../data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md.json).
 
+Use one operation per invocation. The read-only `--gate NAME` command reads
+the base ledger and prints a JSON eligibility result. It exits 0 when open or
+3 while closed. Combine `--at` with `--gate` to supply an explicit UTC timestamp.
+
 Run the ledger command without a mode after updating catalog pins. It keeps
 superseded or retired reviews in the ledger's history and validates the current
 reviews against their own source revisions.
@@ -61,8 +65,9 @@ overlays in one update.
 python tools/validate_improved_skills.py --refresh-package anthropics-skills-skills-mcp-builder-skill-md --json
 ```
 
-The command validates the complete manifest before saving. Record package
-membership changes alongside the source edits.
+The command validates the complete manifest before saving. Declare manifest
+version `1` as a JSON integer and use canonical repository-relative POSIX
+paths. Record package membership changes alongside the source edits.
 
 Inspect the delivery identity of a committed overlay by its catalog ID.
 

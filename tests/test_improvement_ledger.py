@@ -139,7 +139,14 @@ def test_invalid_phase_status_does_not_crash_or_overwrite_ledger(tmp_path, capsy
 
 
 @pytest.mark.parametrize(
-    "bad", [[], {"time_gates": {}}, {"time_gates": [None]}, {"time_gates": [{"id": "gate", "not_before_utc": None}]}]
+    "bad",
+    [
+        [],
+        {"time_gates": {}},
+        {"time_gates": [None]},
+        {"time_gates": [{"id": "gate"}]},
+        {"time_gates": [{"id": "gate", "not_before_utc": None}]},
+    ],
 )
 def test_malformed_gate_fails_closed(bad):
     with pytest.raises(ValueError):
@@ -468,6 +475,53 @@ def test_list_open_rejects_misused_filters_before_any_write(flags, review_worksp
         ledger.main([*args, *flags])
     assert exc.value.code == 2
     assert "error:" in capsys.readouterr().err
+    assert path.read_bytes() == original
+    assert not list(directory.iterdir()) and not (tmp_path / ".venv").exists()
+
+
+@pytest.mark.parametrize(
+    "flags",
+    [
+        ["--at", "2026-10-02T12:47:13Z"],
+        ["--check", "--gate", "example"],
+        ["--inventory-skill", "one", "--gate", "example"],
+        ["--show-skill", "one", "--at", "2026-10-02T12:47:13Z"],
+    ],
+)
+def test_gate_options_reject_wrong_modes_without_writes(flags, review_workspace, tmp_path, capsys):
+    _, path, _, directory, args = review_workspace
+    original = path.read_bytes()
+    with pytest.raises(SystemExit) as exc:
+        ledger.main([*args, *flags])
+    assert exc.value.code == 2
+    assert "error:" in capsys.readouterr().err
+    assert path.read_bytes() == original
+    assert not list(directory.iterdir()) and not (tmp_path / ".venv").exists()
+
+
+@pytest.mark.parametrize("flags", [["--gate", ""], ["--gate", "example", "--at", ""]])
+def test_explicit_empty_gate_arguments_never_select_synchronization(flags, review_workspace, tmp_path, capsys):
+    _, path, _, directory, args = review_workspace
+    original = path.read_bytes()
+    assert ledger.main([*args, *flags]) == 1
+    assert json.loads(capsys.readouterr().out)["errors"]
+    assert path.read_bytes() == original
+    assert not list(directory.iterdir()) and not (tmp_path / ".venv").exists()
+
+
+def test_gate_cli_checks_exact_boundary_without_catalog_or_review_writes(review_workspace, tmp_path, capsys):
+    data, path, catalog, directory, args = review_workspace
+    data["time_gates"] = [{"id": "example", "not_before_utc": "2026-10-02T12:47:13Z"}]
+    ledger.write_json(path, data)
+    original = path.read_bytes()
+    catalog.unlink()
+
+    for timestamp, exit_code, eligible in [
+        ("2026-10-02T12:47:12Z", 3, False),
+        ("2026-10-02T12:47:13Z", 0, True),
+    ]:
+        assert ledger.main([*args, "--gate", "example", "--at", timestamp]) == exit_code
+        assert json.loads(capsys.readouterr().out) == {"gate": "example", "eligible": eligible}
     assert path.read_bytes() == original
     assert not list(directory.iterdir()) and not (tmp_path / ".venv").exists()
 

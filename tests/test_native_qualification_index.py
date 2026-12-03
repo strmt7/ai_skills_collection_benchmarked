@@ -74,19 +74,26 @@ def test_explicit_fresh_source_proof_preserves_historical_review_bytes(qualified
 def test_qualification_review_is_opened_once_for_hashing_and_parsing(
     qualified_history: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    review = qualified_history / "current/review.json"
+    path = qualified_history / INDEX
+    index = json.loads(path.read_bytes())
+    index["components"].append(
+        {"id": "stable-component", "review": index["historical_reviews"][0]["review"], "sources": ["stable.py"]}
+    )
+    write(path, index)
     open_file = Path.open
-    review_reads = 0
+    reads = dict.fromkeys(
+        (qualified_history / name for name in ("current/review.json", "old/review.json", "old/native.txt")),
+        0,
+    )
 
     def observe_open(path: Path, *args: Any, **kwargs: Any) -> Any:
-        nonlocal review_reads
-        if path == review:
-            review_reads += 1
+        if path in reads:
+            reads[path] += 1
         return open_file(path, *args, **kwargs)
 
     monkeypatch.setattr(Path, "open", observe_open)
     assert validate(qualified_history)["ok"]
-    assert review_reads == 1
+    assert list(reads.values()) == [1, 1, 1]
 
 
 def test_over_budget_qualification_is_rejected_without_reading_contents(
@@ -174,6 +181,19 @@ def test_components_can_reuse_unchanged_scopes_from_an_older_review(qualified_hi
     assert not validate(qualified_history)["ok"]
 
 
+def test_shared_review_rejects_conflicting_digests(qualified_history: Path) -> None:
+    path = qualified_history / INDEX
+    index = json.loads(path.read_bytes())
+    historical = index["historical_reviews"][0]["review"]
+    index["components"].append({"id": "stable-component", "review": dict(historical), "sources": ["stable.py"]})
+    historical["sha256"] = "0" * 64
+    write(path, index)
+
+    result = validate(qualified_history)
+    assert not result["ok"]
+    assert result["errors"] == [f"Conflicting qualification digests: {Path('old/review.json')}"]
+
+
 def test_archived_sources_can_change_or_leave_the_checkout(qualified_history: Path) -> None:
     path = qualified_history / "stable.py"
     archived_review = (qualified_history / "old/review.json").read_bytes()
@@ -199,6 +219,41 @@ def test_historical_source_inventory_requires_portable_ids_and_digests(
     write(index_file, index)
 
     assert not validate(qualified_history)["ok"]
+
+
+def test_byte_bound_qualification_paths_have_explicit_git_transport() -> None:
+    git = shutil.which("git")
+    if git is None or not (ROOT / ".git").exists():
+        pytest.skip("Git checkout is required for qualification transport")
+
+    index = json.loads((ROOT / INDEX).read_bytes())
+    paths = {path for component in index["components"] for path in component["sources"]}
+    references = {item["review"]["path"] for group in ("components", "historical_reviews") for item in index[group]}
+    for reference in references:
+        review_path = Path(reference)
+        paths.add(reference)
+        artifacts = json.loads((ROOT / review_path).read_bytes())["artifacts"]
+        paths.update((review_path.parent / path).as_posix() for path in artifacts)
+
+    environment = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
+    environment.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+    raw = subprocess.check_output(
+        [git, "-c", "core.longpaths=true", "check-attr", "-z", "--stdin", "text", "eol"],
+        cwd=ROOT,
+        env=environment,
+        input="\0".join(sorted(paths)).encode() + b"\0",
+        timeout=20,
+    )
+    fields = raw.decode().split("\0")[:-1]
+    attributes: dict[str, dict[str, str]] = {}
+    for name, attribute, value in zip(fields[::3], fields[1::3], fields[2::3], strict=True):
+        attributes.setdefault(name, {})[attribute] = value
+
+    assert set(attributes) == paths
+    unqualified = sorted(
+        name for name, settings in attributes.items() if settings["text"] != "unset" and settings["eol"] != "lf"
+    )
+    assert not unqualified
 
 
 @pytest.mark.parametrize("autocrlf", ["true", "false"])

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "publisher_image": "zhangyiiiiii/swe-skills-bench-python",
+  "publisher_manifest_sha256": "51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "publisher_configuration_sha256": "bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+  "archive_qualified_baseline": {
+    "source_commit": "8dcc4865c8f9a2769411db5638927696172cdf75",
+    "source_tree": "15bacf54c6999bb03e74464cd5c76420aad955ea",
+    "verified_source_blobs": 456,
+    "git_inventory_sha256": "6bf32efe4a5ecf5a046c222fcb21631ad29ee33cded4c1e3041724588b57b945"
+  },
+  "verifier": {
+    "publisher_commit": "4d3450d9216a590a8726fcb3604b5143daca776b",
+    "bytes": 19313,
+    "git_blob": "9e8d796d535ddd6cfcc546285cd0488db3ab2a5f",
+    "sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf"
+  },
+  "cpu_interpreter": {
+    "python": "3.12.3",
+    "libc": "glibc 2.39"
+  },
+  "base_library_layer": {
+    "publisher_layer": 0,
+    "stored_bytes": 29727611,
+    "stored_sha256": "sha256:01d7766a2e4a62b74e0bebf2cd12c47e675e9221174f6570854203e84ffe68b0",
+    "expanded_bytes": 80642048,
+    "expanded_sha256": "sha256:efafae78d70c98626c521c246827389128e7d7ea442db31bc433934647f0c791",
+    "selected_regular_files": 20,
+    "selected_bytes": 12555416
+  },
+  "python_runtime_layer": {
+    "publisher_layer": 1,
+    "stored_bytes": 206090280,
+    "stored_sha256": "sha256:0795fbd0e2e39c081fc70cbe751dbd3624b7884d3559e7301380fac2d9593a07",
+    "expanded_bytes": 592213504,
+    "expanded_sha256": "sha256:e727dd370db9922d0634f3f0ce3bee838909dc942b3fc524a850f3b1b7e2cd88",
+    "selected_regular_files": 1207,
+    "selected_bytes": 35246288,
+    "dpkg_versions": {
+      "libc6": "2.39-0ubuntu8.7",
+      "libpython3.12-minimal": "3.12.3-1ubuntu0.11",
+      "libpython3.12-stdlib": "3.12.3-1ubuntu0.11",
+      "python3": "3.12.3-0ubuntu2.1",
+      "python3-pip": "24.0+dfsg-1ubuntu1.3",
+      "python3-venv": "3.12.3-0ubuntu2.1",
+      "python3.12": "3.12.3-1ubuntu0.11",
+      "python3.12-minimal": "3.12.3-1ubuntu0.11"
+    },
+    "python_distribution_metadata_seen": []
+  },
+  "archived_pytest": {
+    "schema_version": 1,
+    "stored_layer_sha256": "sha256:f2d2606c87c490e4c0e5f22691c44154e50486e750cdd403576a41699f08d2c5",
+    "expanded_layer_sha256": "sha256:415a6c7ed1daa6c92f2d14f798a695b64284d23fd19aa95617e3073c5009c5f3",
+    "selected_regular_files": 920,
+    "selected_bytes": 11995691,
+    "runtime_distributions": {
+      "iniconfig": "2.3.0",
+      "packaging": "26.0",
+      "pluggy": "1.6.0",
+      "pygments": "2.19.2",
+      "pytest": "9.0.2"
+    },
+    "raw_metadata_hashes_verified": 5,
+    "verified_pytest_compatibility_module": {
+      "path": "py.py",
+      "sha256": "b71675b5d9845ba0814e9e88767f88dac3b3cc0d3128da028bd45edbb523e871",
+      "source": "pytest wheel RECORD in pinned publisher layer"
+    },
+    "native_smoke_passed": true
+  },
+  "publisher_delivery_layer": {
+    "publisher_layer": 10,
+    "stored_bytes": 151488977,
+    "stored_sha256": "sha256:daf7064846123cd858762f19076db9e57c6f4b9b3991596daebc67efb28be803",
+    "expanded_bytes": 316250624,
+    "expanded_sha256": "sha256:b91207e59afa81cb0062d71a74b52c5af3dcedf272bcf25ffb0064ec30c9af3a",
+    "archive_members": 119,
+    "python_distributions": []
+  },
+  "unmodified_source_verifier_control": {
+    "schema_version": 1,
+    "dispatch": "Direct serial calls of the unchanged original verifier methods",
+    "methods": 19,
+    "pristine_baseline_assertions_failed": 19,
+    "pristine_baseline_assertions_passed": 0,
+    "verified_black_git_blobs": 456,
+    "python": "3.12.3",
+    "libc": "glibc 2.39",
+    "counted_model_attempts": 0,
+    "publisher_equivalence_admitted": false,
+    "mypy_module_missing_in_selected_runtime": true,
+    "nested_pytest_started_and_reported_missing_baseline_test": true
+  },
+  "locked_mypy_variation": {
+    "distributions": {
+      "mypy": "2.4.1",
+      "mypy-extensions": "1.2.0",
+      "librt": "0.17.0",
+      "pathspec": "1.1.1",
+      "typing-extensions": "4.16.0",
+      "ast-serialize": "0.13.1"
+    },
+    "runtime_lock_sha256": "12dd822026b46bad67e0d8b7de32b86c33c7037b7eadde31bbb47873795c03e5",
+    "parent_collection_lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+    "network_disabled": true,
+    "version": "2.4.1",
+    "clean_type_fixture_passed": true,
+    "invalid_type_fixture_reported_return_value_error": true,
+    "unmodified_source_verifier_control": {
+      "schema_version": 1,
+      "dispatch": "Direct serial calls of the unchanged original verifier methods",
+      "methods": 19,
+      "pristine_baseline_assertions_failed": 19,
+      "pristine_baseline_assertions_passed": 0,
+      "verified_black_git_blobs": 456,
+      "python": "3.12.3",
+      "libc": "glibc 2.39",
+      "counted_model_attempts": 0,
+      "publisher_equivalence_admitted": false,
+      "mypy_reported_missing_baseline_module": true,
+      "nested_pytest_started_and_reported_missing_baseline_test": true
+    }
+  },
+  "scope_limits": [
+    "The Linux process used inspectable components from verified layers and the local kernel.",
+    "The Mypy variation uses six packages from the collection development lock.",
+    "A compatible replacement environment and independent comparisons still require admission."
+  ]
+}

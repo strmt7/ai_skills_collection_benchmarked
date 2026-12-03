@@ -14,12 +14,45 @@ from build_catalog import sha256_normalized_bytes
 MANIFEST_PATH = "data/improved_skills_manifest.json"
 
 
+def has_supported_manifest_version(manifest: Any) -> bool:
+    """Validate the manifest version used by checkout and committed package modes.
+
+    Parameters
+    ----------
+    manifest : Any
+        Decoded overlay manifest.
+
+    Returns
+    -------
+    bool
+        Whether the manifest declares the supported integer version.
+    """
+    if not isinstance(manifest, dict):
+        return False
+    version = manifest.get("manifest_version")
+    return type(version) is int and version == 1
+
+
 def canonical_package_path(name: Any) -> bool:
+    """Check whether a package path uses the canonical relative POSIX form.
+
+    Parameters
+    ----------
+    name : Any
+        Manifest path value to validate.
+
+    Returns
+    -------
+    bool
+        Whether the value is a nonempty, canonical relative file path.
+    """
     if not isinstance(name, str):
         return False
     path = PurePosixPath(name)
     return (
-        "\\" not in name
+        bool(path.parts)
+        and "\x00" not in name
+        and "\\" not in name
         and ":" not in name
         and not path.is_absolute()
         and path.as_posix() == name
@@ -28,8 +61,26 @@ def canonical_package_path(name: Any) -> bool:
 
 
 def committed_overlay(manifest: Any, skill_id: str) -> dict[str, Any]:
-    """Resolve the selected record and its declared committed inventory."""
-    if not isinstance(manifest, dict) or manifest.get("manifest_version") != 1:
+    """Resolve a selected record and its declared committed inventory.
+
+    Parameters
+    ----------
+    manifest : Any
+        Decoded versioned overlay manifest from the target Git revision.
+    skill_id : str
+        Exact catalog ID of the requested overlay.
+
+    Returns
+    -------
+    dict[str, Any]
+        The selected overlay record with its validated file declarations.
+
+    Raises
+    ------
+    ValueError
+        If the version, selection, paths, or package inventory are invalid.
+    """
+    if not has_supported_manifest_version(manifest):
         raise ValueError("unsupported overlay manifest version")
     item = require_unique(manifest["skills"], "skill_id", skill_id, f"Overlay {skill_id!r}")
     overlay = relative_path(item["overlay_path"])
@@ -53,7 +104,25 @@ def committed_overlay(manifest: Any, skill_id: str) -> dict[str, Any]:
 def verified_overlay_files(
     item: dict[str, Any], entries: Iterable[tuple[str, str, str, bytes]]
 ) -> Iterator[tuple[str, str, str, bytes]]:
-    """Check normalized identities while yielding the untouched Git payloads."""
+    """Verify normalized identities and yield the original Git payloads.
+
+    Parameters
+    ----------
+    item : dict[str, Any]
+        Selected committed overlay record with a validated inventory.
+    entries : Iterable[tuple[str, str, str, bytes]]
+        Git snapshot entries containing the path, mode, blob ID and bytes.
+
+    Yields
+    ------
+    tuple[str, str, str, bytes]
+        Verified entries in their incoming order with identical payload bytes.
+
+    Raises
+    ------
+    ValueError
+        If a Git entry or its normalized hash differs from the inventory.
+    """
     skill_id = item["skill_id"]
     prefix = item["overlay_path"] + "/"
     declared = item["package_file_sha256"]

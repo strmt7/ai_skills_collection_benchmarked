@@ -58,6 +58,24 @@ def test_absolute_manifest_paths_rejected(tmp_path):
 
 
 @pytest.mark.parametrize(
+    "path", [".", "relative//file", "relative/../file", r"relative\file", "drive:file", "null\x00file"]
+)
+def test_noncanonical_relative_manifest_paths_rejected(tmp_path, path):
+    with pytest.raises(ValueError, match="canonical relative POSIX paths"):
+        overlays.inside(tmp_path, path)
+
+
+@pytest.mark.parametrize("version", [True, 1.0])
+def test_manifest_version_requires_the_declared_integer(version):
+    manifest = read_json(overlays.ROOT / "data/improved_skills_manifest.json")
+    manifest["manifest_version"] = version
+    catalog = read_json(overlays.ROOT / "data/skills_catalog.json")
+    assert overlays.validate(manifest, catalog, overlays.ROOT) == ["unsupported manifest_version"]
+    with pytest.raises(ValueError, match="unsupported overlay manifest version"):
+        overlays.committed_overlay(manifest, manifest["skills"][0]["skill_id"])
+
+
+@pytest.mark.parametrize(
     "manifest",
     [None, [], {}, {"manifest_version": 1, "skills": [None]}, {"manifest_version": 1, "skills": [{"skill_id": []}]}],
 )

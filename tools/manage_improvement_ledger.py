@@ -23,10 +23,39 @@ STATUSES = {"pending", "in_progress", "complete", "not_applicable"}
 
 
 def review_directory(path: Path) -> Path:
+    """Locate the per-skill directory beside a ledger.
+
+    Parameters
+    ----------
+    path : Path
+        Base ledger path.
+
+    Returns
+    -------
+    Path
+        Sibling path named from the ledger stem and the _reviews suffix.
+    """
     return path.with_name(path.stem + "_reviews")
 
 
 def read_reviews(directory: Path) -> dict[str, dict[str, Any]]:
+    """Load and validate per-skill review records.
+
+    Parameters
+    ----------
+    directory : Path
+        Sibling directory containing per-skill review records.
+
+    Returns
+    -------
+    dict[str, dict[str, Any]]
+        Overlays indexed by filename stem. A missing directory yields an empty mapping.
+
+    Raises
+    ------
+    ValueError
+        If a review path, version, or record structure is invalid.
+    """
     if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
         raise ValueError("Review records require a regular directory")
     if not directory.is_dir():
@@ -59,11 +88,37 @@ def read_reviews(directory: Path) -> dict[str, dict[str, Any]]:
 
 
 def phase_digest(base: dict[str, Any]) -> str:
+    """Bind all three phase records to a stable digest.
+
+    Parameters
+    ----------
+    base : dict[str, Any]
+        One skill's baseline research, revision and evaluation records.
+
+    Returns
+    -------
+    str
+        SHA-256 of those phase records in deterministic JSON.
+    """
     baseline = dumps_deterministic({phase: base[phase] for phase in PHASES})
     return hashlib.sha256(baseline.encode("utf-8")).hexdigest()
 
 
 def review_record(base: dict[str, Any], phases: dict[str, Any]) -> dict[str, Any]:
+    """Create an overlay bound to its exact source and baseline phases.
+
+    Parameters
+    ----------
+    base : dict[str, Any]
+        Skill state with its source signature and all baseline phases.
+    phases : dict[str, Any]
+        Phase records replaced by the overlay.
+
+    Returns
+    -------
+    dict[str, Any]
+        Versioned review record containing the source signature, phase digest and replacements.
+    """
     return {
         "schema_version": 1,
         "source_signature": base["source_signature"],
@@ -73,6 +128,20 @@ def review_record(base: dict[str, Any], phases: dict[str, Any]) -> dict[str, Any
 
 
 def contains_review(state: Any, review: dict[str, Any]) -> bool:
+    """Check whether a state already contains the supplied overlay.
+
+    Parameters
+    ----------
+    state : Any
+        Candidate active, superseded, or retired skill state.
+    review : dict[str, Any]
+        Validated per-skill review overlay.
+
+    Returns
+    -------
+    bool
+        Whether source identity and every supplied phase agree.
+    """
     return (
         isinstance(state, dict)
         and state.get("source_signature") == review["source_signature"]
@@ -81,6 +150,26 @@ def contains_review(state: Any, review: dict[str, Any]) -> bool:
 
 
 def apply_reviews(base: dict[str, Any], reviews: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Build the effective ledger from baseline and review overlays.
+
+    Parameters
+    ----------
+    base : dict[str, Any]
+        Unmodified baseline ledger.
+    reviews : dict[str, dict[str, Any]]
+        Validated overlays keyed by skill ID.
+
+    Returns
+    -------
+    dict[str, Any]
+        Ledger with applicable active phases replaced. An empty overlay mapping returns the
+        input.
+
+    Raises
+    ------
+    ValueError
+        If a review conflicts with changed baseline phases or matches no source state.
+    """
     if not reviews:
         return base
     if not isinstance(base, dict):
@@ -107,13 +196,41 @@ def apply_reviews(base: dict[str, Any], reviews: dict[str, dict[str, Any]]) -> d
 
 
 def read_ledger(path: Path) -> dict[str, Any]:
+    """Load the effective ledger for an exact base path.
+
+    Parameters
+    ----------
+    path : Path
+        Base ledger JSON path.
+
+    Returns
+    -------
+    dict[str, Any]
+        Baseline ledger with its sibling review records applied.
+    """
     return apply_reviews(read_json(path), read_reviews(review_directory(path)))
 
 
 def without_active_reviews(
     updated: dict[str, Any], base: dict[str, Any], reviews: dict[str, dict[str, Any]]
 ) -> dict[str, Any]:
-    """Keep active records separate while retaining superseded and retired states."""
+    """Project a synchronized ledger back to its persisted baseline.
+
+    Parameters
+    ----------
+    updated : dict[str, Any]
+        Synchronized effective ledger.
+    base : dict[str, Any]
+        Unmodified baseline ledger.
+    reviews : dict[str, dict[str, Any]]
+        Validated overlays keyed by skill ID.
+
+    Returns
+    -------
+    dict[str, Any]
+        Ledger with active overlay phases restored to baseline. Retired and superseded states
+        remain.
+    """
     if not reviews:
         return updated
     projected = copy.deepcopy(updated)
@@ -133,6 +250,26 @@ def write_review_inventories(
     updated: dict[str, Any],
     reviews: dict[str, dict[str, Any]],
 ) -> None:
+    """Write changed resource inventories as individual overlays.
+
+    Parameters
+    ----------
+    directory : Path
+        Sibling directory containing per-skill review records.
+    base : dict[str, Any]
+        Unmodified baseline ledger.
+    previous : dict[str, Any]
+        Effective ledger before inventory.
+    updated : dict[str, Any]
+        Effective ledger after inventory.
+    reviews : dict[str, dict[str, Any]]
+        Validated overlays keyed by skill ID.
+
+    Raises
+    ------
+    ValueError
+        If a changed skill ID cannot name a review record.
+    """
     pending = {}
     for skill_id, state in updated["skills"].items():
         if state["research"] == previous["skills"][skill_id]["research"]:
@@ -149,7 +286,25 @@ def write_review_inventories(
 
 
 def synchronize(catalog: list[dict[str, Any]], previous: dict[str, Any]) -> dict[str, Any]:
-    """Preserve work and retire disappeared entries; invalidate changed inputs."""
+    """Reconcile an effective ledger with the catalog's current source signatures.
+
+    Parameters
+    ----------
+    catalog : list[dict[str, Any]]
+        Catalog entries with unique IDs and source signatures.
+    previous : dict[str, Any]
+        Existing ledger, including any retired and superseded work.
+
+    Returns
+    -------
+    dict[str, Any]
+        Synchronized ledger with changed sources reset and previous studies retained.
+
+    Raises
+    ------
+    ValueError
+        If IDs are duplicated or the ledger state has an invalid shape.
+    """
     if not isinstance(previous, dict):
         raise ValueError("ledger root must be an object")
     ids = [entry["id"] for entry in catalog]
@@ -190,6 +345,23 @@ def synchronize(catalog: list[dict[str, Any]], previous: dict[str, Any]) -> dict
 
 
 def validate(ledger: dict[str, Any], root: Path, *, file_modes: dict[str, dict[str, str]] | None = None) -> list[str]:
+    """Validate current phase, evidence, resource and time-gate records.
+
+    Parameters
+    ----------
+    ledger : dict[str, Any]
+        Effective, source-bound ledger.
+    root : Path
+        Collection root for mirror and evidence paths.
+    file_modes : dict[str, dict[str, str]] or None
+        Optional Git file modes indexed by skill ID and resource path.
+
+    Returns
+    -------
+    list[str]
+        Diagnostic messages in validation order. An empty list means the checked records are
+        valid.
+    """
     errors = []
     if not isinstance(ledger, dict):
         return ["ledger root must be an object"]
@@ -249,14 +421,44 @@ def validate(ledger: dict[str, Any], root: Path, *, file_modes: dict[str, dict[s
 
 
 def is_mirrored_resource(path: Path, mirror: Path) -> bool:
-    """Exclude the same transient directories as catalog source hashing."""
+    """Check whether a resource is part of source hashing.
+
+    Parameters
+    ----------
+    path : Path
+        Candidate descendant of the mirror.
+    mirror : Path
+        Directory holding the mirrored skill resources.
+
+    Returns
+    -------
+    bool
+        Whether the relative path avoids excluded transient directories.
+    """
     return not {".git", "__pycache__"}.intersection(path.relative_to(mirror).parts)
 
 
 def validate_resources(
     skill_id: str, state: dict[str, Any], root: Path, *, file_modes: dict[str, str] | None = None
 ) -> list[str]:
-    """Check optional resource-level progress without treating inventory as review."""
+    """Validate the resource inventory against the pinned mirror.
+
+    Parameters
+    ----------
+    skill_id : str
+        Exact catalog skill ID.
+    state : dict[str, Any]
+        Source-bound state for the selected skill.
+    root : Path
+        Collection root for mirror and evidence paths.
+    file_modes : dict[str, str] or None
+        Optional Git modes keyed by resource path.
+
+    Returns
+    -------
+    list[str]
+        Diagnostics for incomplete coverage, changed digests or invalid dispositions.
+    """
     errors = []
     hash_policy = state["research"].get("resource_hash_policy", "raw")
     if hash_policy not in ("raw", "catalog-canonical-v1"):
@@ -323,7 +525,29 @@ def validate_resources(
 def resource_tree_hashes(
     skill_id: str, mirror: Path, root: Path, *, file_modes: dict[str, str] | None = None
 ) -> tuple[str, dict[str, str]]:
-    """Hash the complete resource tree using the catalog package boundary."""
+    """Hash the complete resource tree using the catalog boundary.
+
+    Parameters
+    ----------
+    skill_id : str
+        Exact catalog skill ID.
+    mirror : Path
+        Directory holding the mirrored skill resources.
+    root : Path
+        Collection root for mirror and evidence paths.
+    file_modes : dict[str, str] or None
+        Optional Git modes keyed by resource path.
+
+    Returns
+    -------
+    tuple[str, dict[str, str]]
+        Package digest and relative resource digests.
+
+    Raises
+    ------
+    ValueError
+        If the mirror is external, empty, linked, or differs from the catalog boundary.
+    """
     resolved_mirror = mirror.resolve()
     if not mirror.is_dir() or not resolved_mirror.is_relative_to(root.resolve()):
         raise ValueError("Resource mirror missing or external")
@@ -347,6 +571,22 @@ def resource_tree_hashes(
 
 
 def matches_catalog_signature(state: dict[str, Any], tree_sha256: str, file_hashes: dict[str, str]) -> bool:
+    """Compare resource hashes with a catalog source signature.
+
+    Parameters
+    ----------
+    state : dict[str, Any]
+        Source-bound state for the selected skill.
+    tree_sha256 : str
+        SHA-256 of normalized resource contents, paths and Git modes.
+    file_hashes : dict[str, str]
+        Resource SHA-256 digests keyed by relative POSIX path.
+
+    Returns
+    -------
+    bool
+        Whether both the package and SKILL.md digests agree.
+    """
     signature = state["source_signature"]
     return (
         tree_sha256 == signature["skill_dir_sha256"] and file_hashes.get("SKILL.md") == signature["skill_file_sha256"]
@@ -360,7 +600,29 @@ def inventory_category(
     *,
     file_modes: dict[str, dict[str, str]] | None = None,
 ) -> tuple[dict[str, Any], int]:
-    """Add pending source-bound resource records without replacing previous reviews."""
+    """Inventory eligible skills in the exact category.
+
+    Parameters
+    ----------
+    ledger : dict[str, Any]
+        Effective, source-bound ledger.
+    root : Path
+        Collection root for mirror and evidence paths.
+    category : str
+        Exact catalog category.
+    file_modes : dict[str, dict[str, str]] or None
+        Optional Git file modes indexed by skill ID and resource path.
+
+    Returns
+    -------
+    tuple[dict[str, Any], int]
+        Updated ledger and the number of newly inventoried skills.
+
+    Raises
+    ------
+    ValueError
+        If the category is absent or a selected skill cannot be inventoried.
+    """
     skill_ids = [skill_id for skill_id, state in ledger["skills"].items() if state["category"] == category]
     if not skill_ids:
         raise ValueError("Unknown or empty category")
@@ -374,7 +636,29 @@ def inventory_skills(
     *,
     file_modes: dict[str, dict[str, str]] | None = None,
 ) -> tuple[dict[str, Any], int]:
-    """Inventory explicitly selected skills, preserving all other records."""
+    """Add pending resource records for explicitly selected skills.
+
+    Parameters
+    ----------
+    ledger : dict[str, Any]
+        Effective, source-bound ledger.
+    root : Path
+        Collection root for mirror and evidence paths.
+    skill_ids : list[str]
+        Exact catalog IDs. Repeated IDs are processed once.
+    file_modes : dict[str, dict[str, str]] or None
+        Optional Git file modes indexed by skill ID and resource path.
+
+    Returns
+    -------
+    tuple[dict[str, Any], int]
+        Updated ledger and the number of newly inventoried skills.
+
+    Raises
+    ------
+    ValueError
+        If a selection is unknown, empty, finished without an inventory, or no longer pinned.
+    """
     if not skill_ids or any(skill_id not in ledger["skills"] for skill_id in skill_ids):
         raise ValueError("Unknown or empty skill selection")
     updated = copy.deepcopy(ledger)
@@ -398,6 +682,23 @@ def inventory_skills(
 
 
 def parse_utc(value: str) -> datetime:
+    """Parse an explicit UTC ISO 8601 timestamp.
+
+    Parameters
+    ----------
+    value : str
+        Timestamp with a UTC offset or Z suffix.
+
+    Returns
+    -------
+    datetime
+        Offset-aware timestamp with zero UTC offset.
+
+    Raises
+    ------
+    ValueError
+        If the timestamp is invalid, timezone-naive or has a nonzero offset.
+    """
     if not isinstance(value, str):
         raise ValueError("timestamp must be an explicit UTC string")
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -407,6 +708,27 @@ def parse_utc(value: str) -> datetime:
 
 
 def gate_open(ledger: dict[str, Any], gate_id: str, at: datetime) -> bool:
+    """Evaluate one time gate at the supplied instant.
+
+    Parameters
+    ----------
+    ledger : dict[str, Any]
+        Effective, source-bound ledger.
+    gate_id : str
+        Exact time-gate ID.
+    at : datetime
+        Timezone-aware instant to evaluate.
+
+    Returns
+    -------
+    bool
+        Whether the time gate has reached its inclusive not-before timestamp.
+
+    Raises
+    ------
+    ValueError
+        If the gate is missing, duplicated or invalid, or the instant is naive.
+    """
     if at.tzinfo is None:
         raise ValueError("gate check requires an aware time")
     if not isinstance(ledger, dict):
@@ -417,10 +739,22 @@ def gate_open(ledger: dict[str, Any], gate_id: str, at: datetime) -> bool:
     gates = [gate for gate in entries if gate.get("id") == gate_id]
     if len(gates) != 1:
         raise ValueError(f"expected exactly one time gate named {gate_id}")
-    return at >= parse_utc(gates[0]["not_before_utc"])
+    return at >= parse_utc(gates[0].get("not_before_utc"))
 
 
 def summary(ledger: dict[str, Any]) -> dict[str, Any]:
+    """Count effective records by category, phase and status.
+
+    Parameters
+    ----------
+    ledger : dict[str, Any]
+        Effective, source-bound ledger.
+
+    Returns
+    -------
+    dict[str, Any]
+        Skill and category totals with per-category phase counts.
+    """
     categories: dict[str, Any] = {}
     for state in ledger["skills"].values():
         counts = categories.setdefault(state["category"], {"skills": 0, **{phase: {} for phase in PHASES}})
@@ -432,6 +766,31 @@ def summary(ledger: dict[str, Any]) -> dict[str, Any]:
 
 
 def open_reviews(ledger: dict[str, Any], phase: str, category: str | None, offset: int, limit: int) -> dict[str, Any]:
+    """Page through unfinished effective records for one phase.
+
+    Parameters
+    ----------
+    ledger : dict[str, Any]
+        Effective, source-bound ledger.
+    phase : str
+        Research, revision, or evaluation phase key.
+    category : str or None
+        Exact catalog category, or None across all categories.
+    offset : int
+        Zero-based record offset.
+    limit : int
+        Maximum number of records to return.
+
+    Returns
+    -------
+    dict[str, Any]
+        Page metadata and rows, ordered by status, category and skill ID.
+
+    Raises
+    ------
+    ValueError
+        If a supplied category has no skills.
+    """
     skills = ledger["skills"]
     if category is not None and not any(state["category"] == category for state in skills.values()):
         raise ValueError("Unknown or empty category")
@@ -471,10 +830,29 @@ def open_reviews(ledger: dict[str, Any], phase: str, category: str | None, offse
 
 
 def is_read_only(args: argparse.Namespace) -> bool:
+    """Identify operations that display or validate the effective ledger.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Options validated by the ledger CLI parser.
+
+    Returns
+    -------
+    bool
+        Whether the selected operation checks, shows or lists ledger records.
+    """
     return args.check or args.show_skill is not None or args.list_open is not None
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the ledger CLI's modes and argument types.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser with a mutually exclusive operation group.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ledger", type=Path, default=ROOT / "data/improvement_ledger.json")
     parser.add_argument("--catalog", type=Path, default=ROOT / "data/skills_catalog.json")
@@ -492,15 +870,29 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--limit", type=int, help="Maximum number of rows for --list-open (default: 25)")
     parser.add_argument("--offset", type=int, help="Number of rows to skip for --list-open (default: 0)")
     parser.add_argument("--json", action="store_true", help="Print machine-readable coverage and errors")
-    parser.add_argument("--gate", help="Check a named time gate; exit 3 while it is closed")
+    mode.add_argument("--gate", help="Check a named time gate; exit 3 while it is closed")
     parser.add_argument("--at", help="UTC time for an explicit gate check (default: current UTC)")
     return parser
 
 
 def run(args: argparse.Namespace, directory: Path) -> int:
+    """Execute one parsed operation and print its report.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Options validated by the ledger CLI parser.
+    directory : Path
+        Sibling directory containing per-skill review records.
+
+    Returns
+    -------
+    int
+        Zero on success, one on validation failure, or three for a closed time gate.
+    """
     base = read_json(args.ledger) if args.ledger.exists() else {"ledger_version": 1}
-    if args.gate:
-        at = parse_utc(args.at) if args.at else datetime.now(UTC)
+    if args.gate is not None:
+        at = parse_utc(args.at) if args.at is not None else datetime.now(UTC)
         eligible = gate_open(base, args.gate, at)
         print(json.dumps({"gate": args.gate, "eligible": eligible}, sort_keys=True))
         return 0 if eligible else 3
@@ -551,14 +943,31 @@ def run(args: argparse.Namespace, directory: Path) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Parse ledger arguments, guard writes and report failures.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Arguments to parse, defaulting to the process arguments.
+
+    Returns
+    -------
+    int
+        Operation exit status. Validation and input failures return one.
+
+    Raises
+    ------
+    SystemExit
+        If argument parsing exits on invalid usage or help.
+    """
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.at is not None and args.gate is None:
+        parser.error("--at requires --gate")
     if args.list_open is None:
         if any(value is not None for value in (args.category, args.limit, args.offset)):
             parser.error("--category, --limit and --offset require --list-open")
     else:
-        if args.gate or args.at:
-            parser.error("--list-open cannot be combined with --gate or --at")
         args.limit = 25 if args.limit is None else args.limit
         args.offset = 0 if args.offset is None else args.offset
         if args.limit < 1 or args.offset < 0:
@@ -566,7 +975,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         directory = review_directory(args.ledger)
         guard: AbstractContextManager[None] = nullcontext()
-        if not (is_read_only(args) or args.gate) and directory.is_dir():
+        if not is_read_only(args) and args.gate is None and directory.is_dir():
             staging = directory.parent / ".venv" / directory.name
             staging.mkdir(parents=True, exist_ok=True)
             guard = _writer_guard(staging)

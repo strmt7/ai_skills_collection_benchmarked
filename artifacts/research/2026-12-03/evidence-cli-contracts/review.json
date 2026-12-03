@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1",
+  "scope": "Ledger operations, frozen cohort inputs, catalog diagnostics, maintained packages, and shared qualification reviews.",
+  "source_sha256": {
+    "tools/manage_improvement_ledger.py": "088296a2a56514c7a9ab62d41c4a1e9b7897702dc708d6f49e301505e14fe148",
+    "tests/test_improvement_ledger.py": "bd0ff861262b78d321b4d87411ae700f2084d5864ac736f3dc7922a916554118",
+    "docs/skill-improvement-method.md": "9feed3b4b29bd0fff804e1fa4e207ceebd1478e1abd0c93183854c36b275817f",
+    "tools/report_publisher_cohort.py": "aab994865ebc979b24c139552bf86104178cf02b7b2e8ea25e35c80f87991245",
+    "tests/test_report_publisher_cohort.py": "99a4c77264eb091ce1e32820c4e75bc2714ed9ef67d4bd6efb2ed7c4d4661c0e",
+    "tools/validate_native_qualification_index.py": "d8c4574eb469a979682d04dc3ee963397456e70e6f7b191ea87686d8ecc95603",
+    "tests/test_native_qualification_index.py": "12a4dfdce5c9e3dc18e457471cccc7795bd7980ed6a15bcffad5a21b5d9bef20",
+    "tools/validate_catalog.py": "891e7e880db98d7b63c587d32d7312233be8a6c72bad8b7b801cb594a55e0fad",
+    "tests/test_catalog_reference_validation.py": "ad1240d23201f5d98a68247aafe3c059061d19981ba06ac0bf6474d558475489",
+    "docs/development.md": "cf3e94811c87f5b4d9605725ad1e511490102f4631fd5495d7969f2c8e880c2a",
+    "tools/_overlay_inventory.py": "1838053074227f618a8158bad83eb5581e8ed487b365f4b4b2074c7bd1813529",
+    "tools/validate_improved_skills.py": "ae7eabffbfa846fa3f78db265bccf938e2492ea3238334c5e52c74566a6ad21c",
+    "tests/test_improved_skills.py": "baa15b3aed81b61bee40a43b88612a942828e08ebabbc20d381f76fd8d4d9464",
+    "docs/development-status.md": "dcade70f0e3135cf455754d1346b0719d31d10b10ad33351392cb8e03210888d",
+    "docs/development-history.md": "fc3f467f8bdeaa79fd4b9142b6660ef8a5346349602094fd794c13971788e9a8"
+  },
+  "artifacts": {
+    "controls.json": "ee1de6ac3f535b9d48d9d4bfa0605bccb327524aa2b69b458bc0be8b146f454d"
+  },
+  "observations": [
+    "The baseline accepted mixed operations and could synchronize when given a timestamp or empty gate name.",
+    "The revised CLI enforces one mode and rejects a timestamp without an explicit gate.",
+    "All five ordinary read-only commands emitted byte-identical output and preserved all ledger inputs checked.",
+    "The scoped ledger suite passed all 62 tests and documents 25 module functions.",
+    "The cohort report rejected six invalid inputs and preserved text and JSON outputs for the frozen schedule.",
+    "All 18 cohort report tests passed and its three public functions document their callable contracts.",
+    "Shared qualification reviews retain only needed source inventories and reduce repeat opens without changing the result.",
+    "All 22 qualification tests passed, including conflicting digests, single reads and tracked Git transport.",
+    "Catalog decoding and filesystem input errors now use the JSON report. Text and JSON output for all 673 catalog entries matched.",
+    "All eight reference-validation tests passed, including invalid diagnostic limit handling.",
+    "Checkout and committed package validation reject two non-integer versions and six noncanonical path spellings.",
+    "Read-only validation and 31 committed inventories remained byte-identical. The 184 checked inputs stayed unchanged.",
+    "All 40 maintained package tests passed and ten module functions document their inputs and outputs."
+  ]
+}

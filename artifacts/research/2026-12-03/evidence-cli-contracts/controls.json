@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "collection_source_revision": "9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1",
+  "validated_ledger_contract": {
+    "schema_version": 1,
+    "candidate_sha256": "088296a2a56514c7a9ab62d41c4a1e9b7897702dc708d6f49e301505e14fe148",
+    "effective_ledger_inputs_checked": 18,
+    "readonly_operations": [
+      {
+        "arguments": [
+          "--check",
+          "--json"
+        ],
+        "stdout_sha256": "8587ce2e251f2c3b754595f53b5308779a2b592756ddee6b5b1b7bf9080f16a9",
+        "bytes": 4513
+      },
+      {
+        "arguments": [
+          "--list-open",
+          "research",
+          "--limit",
+          "3"
+        ],
+        "stdout_sha256": "4a7d10a89726364f8480c2f701dc2ef6edf1e63bff68e4fec8691531c1f1369d",
+        "bytes": 2217
+      },
+      {
+        "arguments": [
+          "--list-open",
+          "revision",
+          "--offset",
+          "2",
+          "--limit",
+          "3"
+        ],
+        "stdout_sha256": "5e8f868f8277c8c991a803da90363ebe54588f90d892c744625376e65c831d39",
+        "bytes": 2278
+      },
+      {
+        "arguments": [
+          "--list-open",
+          "evaluation"
+        ],
+        "stdout_sha256": "112c7d57ba8dc1a6966f322cea4e3e0829f470ac63b85b31209b761005ca0494",
+        "bytes": 18113
+      },
+      {
+        "arguments": [
+          "--show-skill",
+          "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md"
+        ],
+        "stdout_sha256": "ae3ba3022c3f1b8a5ccc12aaaed2e9285e9e6f96b2e076b3b3c471ec778c0a1f",
+        "bytes": 4571
+      }
+    ],
+    "numpydoc_function_contracts": [
+      "review_directory",
+      "read_reviews",
+      "phase_digest",
+      "review_record",
+      "contains_review",
+      "apply_reviews",
+      "read_ledger",
+      "without_active_reviews",
+      "write_review_inventories",
+      "synchronize",
+      "validate",
+      "is_mirrored_resource",
+      "validate_resources",
+      "resource_tree_hashes",
+      "matches_catalog_signature",
+      "inventory_category",
+      "inventory_skills",
+      "parse_utc",
+      "gate_open",
+      "summary",
+      "open_reviews",
+      "is_read_only",
+      "build_parser",
+      "run",
+      "main"
+    ],
+    "candidate_ledger_tests": 62
+  },
+  "validated_cohort_report": {
+    "schema_version": 1,
+    "newly_rejected_input_shapes": 6,
+    "revised_tests_passed": 18,
+    "unchanged_reports": {
+      "text": {
+        "sha256": "940a374ea13898845c3e4c3d19632b13a2c86e5a7e330a5ab3b117f82ddb198a",
+        "bytes": 1280
+      },
+      "json": {
+        "sha256": "fb8d5e12b56f0f2ee905e9d340d213b837bf0f28ac2c9627b2c5ccefcba56ea7",
+        "bytes": 12451
+      }
+    },
+    "planned_tasks": 12,
+    "planned_slots": 36,
+    "counted_attempts": 0,
+    "candidate_sha256": "aab994865ebc979b24c139552bf86104178cf02b7b2e8ea25e35c80f87991245"
+  },
+  "qualification_review_reads": {
+    "schema_version": 1,
+    "base_revision": "9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1",
+    "qualification_index_sha256": "10891761f93f5c8acdd40241f9fd262fba254586e1710d2a98c9f8204b36786a",
+    "candidate_source_sha256": "d8c4574eb469a979682d04dc3ee963397456e70e6f7b191ea87686d8ecc95603",
+    "current_components": 101,
+    "historical_reviews": 140,
+    "returned_report_preserved": true,
+    "before": {
+      "review_opens": 241,
+      "artifact_opens": 752
+    },
+    "after": {
+      "review_opens": 157,
+      "artifact_opens": 520
+    },
+    "median_milliseconds": {
+      "published": 180.39,
+      "candidate": 140.72
+    }
+  },
+  "qualification_focused_tests": 22,
+  "catalog_input_diagnostics": {
+    "schema_version": 1,
+    "base_revision": "233dfc7548aff0d6a4e364e4610bc2ee26b81cd7",
+    "candidate_source_sha256": "891e7e880db98d7b63c587d32d7312233be8a6c72bad8b7b801cb594a55e0fad",
+    "cases": {
+      "missing": {
+        "published_exit": 1,
+        "published_exception": null,
+        "candidate_exit": 1
+      },
+      "malformed-json": {
+        "published_exit": 1,
+        "published_exception": null,
+        "candidate_exit": 1
+      },
+      "invalid-utf8": {
+        "published_exit": null,
+        "published_exception": "UnicodeDecodeError",
+        "candidate_exit": 1
+      },
+      "directory": {
+        "published_exit": null,
+        "published_exception": "IsADirectoryError",
+        "candidate_exit": 1
+      },
+      "negative-limit": {
+        "published_exit": 1,
+        "published_exception": null,
+        "candidate_exit": 2
+      }
+    },
+    "valid_catalog_reports": {
+      "text": {
+        "bytes": 58,
+        "sha256": "2018afc9d351b06d11575c94669ca2af7f387959630ac491d7bc5f706660b33a"
+      },
+      "json": {
+        "bytes": 115,
+        "sha256": "44d92bd33e5f62b99e66e7aa9cf5d0c25ffaf2120b41b7b9106911a77c517f51"
+      }
+    },
+    "catalog_entries": 673
+  },
+  "catalog_focused_tests": 8,
+  "maintained_overlay_input_contracts": {
+    "schema_version": 1,
+    "collection_source_revision": "9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1",
+    "candidate_source_sha256": {
+      "tools/_overlay_inventory.py": "1838053074227f618a8158bad83eb5581e8ed487b365f4b4b2074c7bd1813529",
+      "tools/validate_improved_skills.py": "ae7eabffbfa846fa3f78db265bccf938e2492ea3238334c5e52c74566a6ad21c"
+    },
+    "manifest_sha256": "7502bc50a7478f8fb5af8cd2b8b608334d1fd3c09bd288db3b9a4ceb7d14c66f",
+    "catalog_sha256": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+    "unchanged_tracked_inputs": 184,
+    "byte_identical_read_only_reports": [
+      {
+        "arguments": [
+          "--json"
+        ],
+        "bytes": 19,
+        "sha256": "339acc3b09add3c3d0e689adf17878a1bd264d3a3f00fccce7db538630e20066"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-bun-runtime-skill-md",
+          "--json"
+        ],
+        "bytes": 1608,
+        "sha256": "3d321db79ead9c2652c425a943fabca9f147c96138ecacbae5269d7bbcd43e3c"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md",
+          "--json"
+        ],
+        "bytes": 2273,
+        "sha256": "b38d7671744d0321fa308782019a2f18aaf215ccba524f479dcc4fe94980f324"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+          "--json"
+        ],
+        "bytes": 1977,
+        "sha256": "a8a17516cc4fc08284bda7766de1eb000bfce557bf143fd217ed3128af441ded"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "anthropics-skills-skills-mcp-builder-skill-md",
+          "--json"
+        ],
+        "bytes": 3862,
+        "sha256": "1d1cab3d7ba3a9b93a5b5ba44273fb6fe1c9eb93996bafee1fc4a4d35c10ffa7"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+          "--json"
+        ],
+        "bytes": 2282,
+        "sha256": "d872d89ce2c393f1400d8365eb9f3417344a84b40981d286bc1d082354c56642"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md",
+          "--json"
+        ],
+        "bytes": 5536,
+        "sha256": "da680b46078d099c24b14f876eadcb8b805d99be4960e71fc167fde9c0f37ccd"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "anthropics-skills-skills-webapp-testing-skill-md",
+          "--json"
+        ],
+        "bytes": 3214,
+        "sha256": "fec950bc6d4299f2dc15892d4810632823a278e945773233a78d54d95932bf74"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+          "--json"
+        ],
+        "bytes": 2307,
+        "sha256": "2b1b843564262d1946e3794f4e24b224da59966a5587c5a1ca6f5832e36eb109"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "anthropics-skills-skills-skill-creator-skill-md",
+          "--json"
+        ],
+        "bytes": 2557,
+        "sha256": "1e9625fe1a8e1b1ff08e0311bccff9cfa0ce638ce760a2d18df4cc5288793bf5"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-atheris-skill-md",
+          "--json"
+        ],
+        "bytes": 2282,
+        "sha256": "53333c419982d08d1610d7fe628785f971a54381d4fe3f7d94f58d215fc6bead"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-ruzzy-skill-md",
+          "--json"
+        ],
+        "bytes": 1949,
+        "sha256": "8d8cbf7fffdc1f7be48c916950a47a6ee05dbf93584feaf7783e475cc2b80982"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-libfuzzer-skill-md",
+          "--json"
+        ],
+        "bytes": 2290,
+        "sha256": "4bc34fae984bf531f65e16fbda634bce6895fa8f5ac4a8485580f78e721d2a53"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-coverage-analysis-skill-md",
+          "--json"
+        ],
+        "bytes": 2621,
+        "sha256": "421e4cf9f441f1a8977b5935b21ead8f5a8ed3ad88112d5e6ca4ae40e2926542"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-wycheproof-skill-md",
+          "--json"
+        ],
+        "bytes": 2292,
+        "sha256": "e5d270c1d9830ece797ff02701dd026aa71f26e2d029b88fbe3d65c5a02169cb"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-trailmark-skills-genotoxic-skill-md",
+          "--json"
+        ],
+        "bytes": 2246,
+        "sha256": "8100b55a07edd0793d1bac2e93f16958dcbd9a27279ddd2eef8b45bfd3cd7507"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-trailmark-skills-vector-forge-skill-md",
+          "--json"
+        ],
+        "bytes": 2258,
+        "sha256": "915d8d8f7cd6d9bcc9e4f71b9c56ae0c611011033b43311c61fad0110d44916c"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md",
+          "--json"
+        ],
+        "bytes": 2611,
+        "sha256": "3a80cfcbdd0ec61028812b7714df92dee0fa73cfb0931a1ffc4c8a9115599a8b"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md",
+          "--json"
+        ],
+        "bytes": 2613,
+        "sha256": "c32be08fc26d2442dfcbfbfdb82177f2c4d3e8ee09aac520f3d9c6e8406c6451"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-api-design-skill-md",
+          "--json"
+        ],
+        "bytes": 2913,
+        "sha256": "d8f3dd729337347fbbef893464b99a35a78020928a129ca2e8e5bb73fc1462de"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md",
+          "--json"
+        ],
+        "bytes": 2936,
+        "sha256": "330bcaa9cacc6bd358772d4742e124ea414010d0cd44d29999091f04e971ab2c"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md",
+          "--json"
+        ],
+        "bytes": 2314,
+        "sha256": "1f5eda0bcb2ca1c1dcf9e1fb98d14cc3000d9e5077692c1c811e183536a3d87d"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+          "--json"
+        ],
+        "bytes": 2306,
+        "sha256": "1f3a3820b288b163f47670db9e7baa6d9ad650a375125c36339dddda84714ec2"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md",
+          "--json"
+        ],
+        "bytes": 2310,
+        "sha256": "ce6c06421f08780024edf6670eb47c8f967311aa62f95f27fd448f25426c8fa6"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md",
+          "--json"
+        ],
+        "bytes": 2013,
+        "sha256": "e45a9210783a5209efe0b7a83e761d6cb8b7a40869a29cb27ec72521222ecf9d"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md",
+          "--json"
+        ],
+        "bytes": 2318,
+        "sha256": "615c575f8f52d424296ac332a2e35e300aad67d32e9841b75d7b047f5f0c072a"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md",
+          "--json"
+        ],
+        "bytes": 1950,
+        "sha256": "29716e6ba13132db5d51e2a818bcaa8b5e4cbc8837c1168212baa0166f5884c7"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+          "--json"
+        ],
+        "bytes": 1919,
+        "sha256": "ebfbca1633448cd14ac3244c86e58e42eea7b10bacc48f334c4e5f709336c116"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+          "--json"
+        ],
+        "bytes": 3906,
+        "sha256": "d978dc13cb7040822fbabc6ecb006114556abe02ff8d49e45b685d2e858a2f9e"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md",
+          "--json"
+        ],
+        "bytes": 2247,
+        "sha256": "775520f11b4b38a376c2288263a990bfa1df2e6533c42b1c3e28bddc3fb91bfd"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md",
+          "--json"
+        ],
+        "bytes": 2284,
+        "sha256": "fa3a99687b2281dd660b74ea21b38d3401ef7be3bad049327c6afb8f6c3c367c"
+      },
+      {
+        "arguments": [
+          "--package-inventory",
+          "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-cosmos-py-skill-md",
+          "--json"
+        ],
+        "bytes": 3296,
+        "sha256": "3210aeba5c3a01e2827c9b388573c515a9d8a89ec289345a50be506ccd8146c6"
+      }
+    ],
+    "callable_parameter_contracts": {
+      "tools/_overlay_inventory.py": {
+        "has_supported_manifest_version": [
+          "manifest"
+        ],
+        "canonical_package_path": [
+          "name"
+        ],
+        "committed_overlay": [
+          "manifest",
+          "skill_id"
+        ],
+        "verified_overlay_files": [
+          "item",
+          "entries"
+        ]
+      },
+      "tools/validate_improved_skills.py": {
+        "inside": [
+          "root",
+          "value"
+        ],
+        "refresh_packages": [
+          "manifest",
+          "skill_ids",
+          "root"
+        ],
+        "package_inventory": [
+          "manifest_path",
+          "skill_id",
+          "root"
+        ],
+        "validate": [
+          "manifest",
+          "catalog",
+          "root"
+        ],
+        "build_parser": [],
+        "main": [
+          "argv"
+        ]
+      }
+    },
+    "malformed_manifest_versions_rejected": [
+      "boolean true",
+      "numeric 1.0"
+    ],
+    "noncanonical_path_cases_rejected": 6,
+    "baseline_failing_regressions": 8,
+    "candidate_focused_tests": 40,
+    "python_type_targets_checked": [
+      "linux-3.11",
+      "win32-3.14"
+    ]
+  },
+  "corrected_checkout_transport": {
+    "source_revision": "233dfc7548aff0d6a4e364e4610bc2ee26b81cd7",
+    "frozen_tree": "ce9c606df720d060bb3887b1c5ec98cf3d784e90",
+    "required_byte_bound_paths": 1109,
+    "raw_lf_or_changed_paths_verified": 416,
+    "raw_bytes_checked_per_autocrlf_setting": 16015537,
+    "autocrlf_both_exact": true,
+    "missing_explicit_transport_rules": 0,
+    "explicit_binary_paths_checked_by_git_attributes": 695
+  },
+  "primary_reference": {
+    "url": "https://docs.python.org/3.14/library/argparse.html",
+    "status_code": 200,
+    "native_result_sha256": "cb559fdc02c3d3b8e493b49c8368a84cbd333a75f49022402c4907e5254fb856",
+    "observed_on": "2026-12-03",
+    "reviewed_markdown_lines": [
+      1608,
+      1612
+    ]
+  },
+  "baseline_failing_gate_regressions": 5,
+  "python_type_targets_checked": [
+    "linux-3.11",
+    "win32-3.14"
+  ]
+}

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+import pytest
 import validate_catalog
 
 
@@ -106,3 +107,40 @@ def test_catalog_requires_distinct_scenarios_even_when_all_references_exist(monk
     assert f"{identity} repeats a benchmark scenario" in errors
     assert f"{identity} has insufficient distinct scenarios" in errors
     assert not any("unknown scenario" in error for error in errors)
+
+
+@pytest.mark.parametrize(
+    ("content", "message"),
+    [
+        (None, "required input missing:"),
+        (b"{", "invalid JSON in input:"),
+        (b"\xff", "invalid UTF-8 in required input:"),
+        ("directory", "required input unreadable:"),
+    ],
+)
+def test_catalog_input_failures_use_the_json_envelope(monkeypatch, tmp_path, capsys, content, message):
+    monkeypatch.setattr(validate_catalog, "ROOT", tmp_path)
+    path = tmp_path / "data/skills_catalog.json"
+    path.parent.mkdir()
+    if content == "directory":
+        path.mkdir()
+    elif content is not None:
+        path.write_bytes(content)
+
+    assert validate_catalog.main(["--json"]) == 1
+    captured = capsys.readouterr()
+    result = json.loads(captured.out)
+    assert not result["ok"] and result["error_count"] == 1
+    assert result["catalog_entries"] == result["tracks"] == result["scenarios"] == 0
+    assert result["errors"][0].startswith(message) and not captured.err
+
+
+def test_negative_diagnostic_limit_is_rejected_before_validation(monkeypatch, capsys):
+    def unexpected(_report):
+        pytest.fail("catalog validation ran with an invalid display limit")
+
+    monkeypatch.setattr(validate_catalog, "validate_catalog", unexpected)
+    with pytest.raises(SystemExit) as error:
+        validate_catalog.main(["--max-errors", "-1"])
+    assert error.value.code == 2
+    assert "--max-errors must be nonnegative" in capsys.readouterr().err

@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -75,3 +76,43 @@ def test_report_rejects_invalid_source_topology(tmp_path: Path, field: str) -> N
     topology.write_text(json.dumps(recorded), encoding="utf-8")
     with pytest.raises(ValueError, match="differs from the pinned project"):
         report(topology_path=topology)
+
+
+@pytest.mark.parametrize(
+    ("location", "field", "message"),
+    [
+        ("selection", "schema_version", "v1 frozen selection"),
+        ("selection", "source_commit", "publisher revision"),
+        ("selection", "planned_tasks", "task inventory"),
+        ("selection", "planned_attempts", "frozen attempt count"),
+        ("topology", "schema_version", "topology differs"),
+        ("project", "entries", "topology differs from the pinned project"),
+    ],
+)
+def test_report_requires_exact_types_for_frozen_identities_and_counts(
+    tmp_path: Path, location: str, field: str, message: str
+) -> None:
+    selection = json.loads(SELECTION.read_bytes())
+    preflight = json.loads(PREFLIGHT.read_bytes())
+    topology = json.loads(TOPOLOGY.read_bytes())
+    if field == "schema_version":
+        (selection if location == "selection" else topology)[field] = True
+    elif field == "source_commit":
+        selection[field] = preflight["benchmark_source_commit"] = topology["publisher_revision"] = "invalid"
+    elif location == "selection":
+        selection[field] = float(selection[field])
+    else:
+        project = topology["projects"][0]
+        project[field] = float(project[field])
+
+    raw = json.dumps(selection).encode("utf-8")
+    digest = hashlib.sha256(raw).hexdigest()
+    preflight["selection_sha256"] = topology["selection_sha256"] = digest
+    selection_path = tmp_path / "selection.json"
+    preflight_path = tmp_path / "preflight.json"
+    topology_path = tmp_path / "topology.json"
+    selection_path.write_bytes(raw)
+    preflight_path.write_text(json.dumps(preflight), encoding="utf-8")
+    topology_path.write_text(json.dumps(topology), encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        report(selection_path, preflight_path, topology_path)

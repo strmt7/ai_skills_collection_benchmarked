@@ -7,10 +7,11 @@ import hashlib
 import json
 import os
 import re
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 from _lib_b.hashing import sha256_file
 from _trial_protocol import relative_path
 from _trial_transcript import strict_json
@@ -21,7 +22,27 @@ DOCUMENT_BYTE_LIMIT = 16 * 1024**2
 
 
 def validate(root: Path = ROOT) -> dict[str, Any]:
+    """Verify current source bindings and retained native evidence.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing the qualification index and reviews.
+
+    Returns
+    -------
+    dict[str, Any]
+        Validation result with a success flag, diagnostic messages, and
+        the verified scope.
+
+    Notes
+    -----
+    Shared review references are validated once per call. The validator
+    retains their source digests until the final reference.
+    """
     errors: list[str] = []
+    remaining_reviews: Counter[str] = Counter()
+    reviews: dict[str, tuple[str, dict[str, str]]] = {}
 
     def read(path: Path, expected_digest: str | None = None) -> dict[str, Any]:
         with path.open("rb") as stream:
@@ -47,19 +68,33 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         if sha256_file(path) != digest:
             errors.append("Qualification bytes differ: " + str(path.relative_to(root)))
 
-    def review(reference: Any) -> tuple[Path, dict[str, Any]]:
+    def review(reference: Any) -> tuple[Path, dict[str, str]]:
         if not isinstance(reference, dict) or set(reference) != {"path", "sha256"}:
             raise ValueError("A review requires its exact path and digest")
-        path = checked_path(root, reference["path"])
-        require_digest(path.name, reference["sha256"])
-        value = read(path, reference["sha256"])
+        name = reference["path"]
+        path = checked_path(root, name)
+        expected_digest = reference["sha256"]
+        require_digest(path.name, expected_digest)
+        remaining_reviews[name] -= 1
+        cached = reviews.get(name)
+        if cached is not None:
+            recorded_digest, source_digests = cached
+            if recorded_digest != expected_digest:
+                raise ValueError("Conflicting qualification digests: " + str(path.relative_to(root)))
+            if not remaining_reviews[name]:
+                del reviews[name]
+            return path, source_digests
+        value = read(path, expected_digest)
         if not isinstance(value.get("artifacts"), dict) or not isinstance(value.get("source_sha256"), dict):
             raise ValueError("A review requires artifact and source inventories")
-        for name, digest in value["source_sha256"].items():
-            require_digest(relative_path(name), digest)
-        for name, digest in value["artifacts"].items():
-            check_digest(checked_path(path.parent, name), digest)
-        return path, value
+        for source, digest in value["source_sha256"].items():
+            require_digest(relative_path(source), digest)
+        for artifact, digest in value["artifacts"].items():
+            check_digest(checked_path(path.parent, artifact), digest)
+        source_digests = value["source_sha256"]
+        if remaining_reviews[name]:
+            reviews[name] = (expected_digest, source_digests)
+        return path, source_digests
 
     try:
         index = read(checked_path(root, INDEX))
@@ -72,6 +107,13 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
             or not isinstance(index["historical_reviews"], list)
         ):
             raise ValueError("Expected a versioned current/historical qualification index")
+        remaining_reviews.update(
+            reference["path"]
+            for row in (*index["components"], *index["historical_reviews"])
+            if isinstance(row, dict)
+            and isinstance(reference := row.get("review"), dict)
+            and isinstance(reference.get("path"), str)
+        )
         sources = {}
         component_ids = set()
         for component in index["components"]:
@@ -89,16 +131,16 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
             if not isinstance(selected, list) or not selected or any(not isinstance(name, str) for name in selected):
                 raise ValueError("Each component must select qualified source paths")
             for name in selected:
-                if name in sources or name not in current["source_sha256"]:
+                if name in sources or name not in current:
                     raise ValueError("Source ownership overlaps or lacks qualification: " + name)
-                sources[name] = current["source_sha256"][name]
+                sources[name] = current[name]
         for name, digest in sources.items():
             check_digest(checked_path(root, name), digest)
         seen = set()
         for entry in index["historical_reviews"]:
             if not isinstance(entry, dict) or set(entry) != {"review", "superseded_sources"}:
                 raise ValueError("Historical entries must declare their source supersessions")
-            path, historical = review(entry["review"])
+            path, previous = review(entry["review"])
             if path in seen:
                 raise ValueError("Historical review is repeated")
             seen.add(path)
@@ -107,7 +149,6 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
                 raise ValueError("Superseded sources must be distinct paths")
             if len(set(declared)) != len(declared):
                 raise ValueError("Superseded source is repeated")
-            previous = historical["source_sha256"]
             changed = {name for name in previous.keys() & sources.keys() if previous[name] != sources[name]}
             if set(declared) != changed:
                 errors.append("Source supersessions differ: " + str(path.relative_to(root)))
@@ -117,6 +158,13 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the qualification check's read-only CLI options.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for selecting validation and JSON output.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Validate without modifying any record")
     parser.add_argument("--json", action="store_true")
@@ -124,6 +172,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Check qualification bindings and print the requested output.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        CLI arguments, defaulting to the process arguments.
+
+    Returns
+    -------
+    int
+        Zero when qualification passes, or one when validation reports errors.
+    """
     args = build_parser().parse_args(argv)
     result = validate()
     print(json.dumps(result, indent=2) if args.json else ("OK" if result["ok"] else "\n".join(result["errors"])))

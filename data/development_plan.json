@@ -411,6 +411,16 @@
           "path": "artifacts/research/2026-12-03/gitlab-source-handoff/review.json",
           "sha256": "b97887bcce831a03655f2bc1597a9075b675a78f85954a36cf62de55a9222925",
           "scope": "Complete GitLab Linux handoff, capture contract and offline Ruby and Black components."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/black-publisher-runtime/review.json",
+          "sha256": "a4e482de15ee5d8b3c43bea43306e05e53cbaf80f40719b08397ac05beb218a9",
+          "scope": "Pristine Black publisher runtime, locked Mypy variation, and original verifier method controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
+          "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
+          "scope": "Exact cohort report identity and count validation with unchanged frozen outputs."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -616,6 +626,11 @@
           "path": "artifacts/research/2026-12-03/gitlab-pipeline-events/review.json",
           "sha256": "28408156b88282c91af905dadc9ce0a945965aa225549375545e9a36ab48ace6",
           "scope": "Scoped GitLab pipeline event research, job selection checks, and discovery of the experimental guide."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
+          "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
+          "scope": "Effective ledger operation isolation and gate eligibility at the exact UTC boundary."
         }
       ]
     },
@@ -1019,6 +1034,11 @@
           "path": "artifacts/research/2026-12-03/ledger-review-byte-transport/review.json",
           "sha256": "41e9453655cc01c3e2d0ab243d36509dc3836ae88cf91ab115e5c7f97eac2e86",
           "scope": "Native Windows checkout failure and exact Git byte transport for generated review records."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
+          "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
+          "scope": "Shared qualification review reads, stable catalog diagnostics, and canonical maintained package inputs."
         }
       ]
     },
@@ -1312,6 +1332,11 @@
           "path": "artifacts/research/2026-12-03/authored-guide-links/review.json",
           "sha256": "6e91bc47343eca274db1a0e4612c8b8ee39f93149354bf754f4115bfdacd0ff6",
           "scope": "Exact authored GitHub Markdown section-link audit and installation URL compatibility."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
+          "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
+          "scope": "Consistent callable contracts for ledger, cohort, qualification, catalog and maintained package functions."
         }
       ]
     },

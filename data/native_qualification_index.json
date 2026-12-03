@@ -766,8 +766,6 @@
         "sha256": "2ce74cc46b61a8e3f519c924a31a362c7f456fdb87bf963b45c81f2af7b19547"
       },
       "sources": [
-        "tools/report_publisher_cohort.py",
-        "tests/test_report_publisher_cohort.py",
         "tests/test_dependency_lock.py"
       ]
     },
@@ -863,7 +861,6 @@
         "sha256": "c7960111fae40f059b0eb208f924eb1b9717be92489d9c2dbaba21805ba8b7eb"
       },
       "sources": [
-        "tests/test_improved_skills.py",
         "included/improved/skills/makefile-generator-cpp/generate.py",
         "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
         "included/improved/skills/makefile-generator-cpp/test_generator.py",
@@ -897,9 +894,7 @@
         "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea"
       },
       "sources": [
-        "tools/_overlay_inventory.py",
         "tools/_source_history.py",
-        "tools/validate_improved_skills.py",
         "artifacts/research/2026-12-02/maintained-package-delivery/reproduce.py",
         "docs/repository-architecture-review.md"
       ]
@@ -977,8 +972,7 @@
         "sha256": "a1cd8cefa260a0a9918f075e6f01fbc5555645e4729d0079f35c213b7e5dcd4d"
       },
       "sources": [
-        "artifacts/research/2026-12-02/ledger-inventory-source/reproduce.py",
-        "docs/skill-improvement-method.md"
+        "artifacts/research/2026-12-02/ledger-inventory-source/reproduce.py"
       ]
     },
     {
@@ -1051,8 +1045,6 @@
         "sha256": "2ed821fd8d15c205bf5dfbefe18143363ec436da12fdf793966882f412e058ba"
       },
       "sources": [
-        "tools/validate_native_qualification_index.py",
-        "tests/test_native_qualification_index.py",
         "tools/_lib_b/hashing.py",
         "artifacts/research/2026-12-03/bounded-qualification-reader/reproduce.py"
       ]
@@ -1067,17 +1059,6 @@
         "tools/_trial_comparisons.py",
         "tools/_trial_summary.py",
         "artifacts/research/2026-12-03/matched-trial-report-publication/reproduce.py"
-      ]
-    },
-    {
-      "id": "ledger-resource-revalidation",
-      "review": {
-        "path": "artifacts/research/2026-12-03/ledger-resource-revalidation/review.json",
-        "sha256": "d8dc387e3f9fffe8a23025bab1d199076a36d0a298d94b6e11fc618b1a8e8f77"
-      },
-      "sources": [
-        "tools/manage_improvement_ledger.py",
-        "tests/test_improvement_ledger.py"
       ]
     },
     {
@@ -1135,9 +1116,7 @@
         "tools/create_independent_runtime_batch.py",
         "tools/create_repaired_skill_overlays.py",
         "tools/create_source_proof_batch.py",
-        "tests/test_deterministic_generation_inputs.py",
-        "tools/validate_catalog.py",
-        "tests/test_catalog_reference_validation.py"
+        "tests/test_deterministic_generation_inputs.py"
       ]
     },
     {
@@ -1248,7 +1227,6 @@
       "sources": [
         "tools/validate_source_lock.py",
         "tools/_lib_b/source_lock.py",
-        "docs/development.md",
         "docs/documentation-guide.md",
         "tools/_bootstrap_paths.py",
         "tools/_catalog_publication.py",
@@ -1318,9 +1296,7 @@
       "sources": [
         "tools/normalize_release_sdist.py",
         "tests/test_normalize_release_sdist.py",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
-        "docs/development-history.md"
+        "docs/improvement-plan.md"
       ]
     },
     {
@@ -1342,6 +1318,40 @@
       },
       "sources": [
         ".github/workflows/release.yml"
+      ]
+    },
+    {
+      "id": "evidence-cli-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
+        "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc"
+      },
+      "sources": [
+        "tools/manage_improvement_ledger.py",
+        "tests/test_improvement_ledger.py",
+        "docs/skill-improvement-method.md",
+        "tools/report_publisher_cohort.py",
+        "tests/test_report_publisher_cohort.py",
+        "tools/validate_native_qualification_index.py",
+        "tests/test_native_qualification_index.py",
+        "tools/validate_catalog.py",
+        "tests/test_catalog_reference_validation.py",
+        "docs/development.md",
+        "tools/_overlay_inventory.py",
+        "tools/validate_improved_skills.py",
+        "tests/test_improved_skills.py",
+        "docs/development-status.md",
+        "docs/development-history.md"
+      ]
+    },
+    {
+      "id": "black-publisher-runtime",
+      "review": {
+        "path": "artifacts/research/2026-12-03/black-publisher-runtime/review.json",
+        "sha256": "a4e482de15ee5d8b3c43bea43306e05e53cbaf80f40719b08397ac05beb218a9"
+      },
+      "sources": [
+        "docs/research-black-publisher-runtime.md"
       ]
     }
   ],
@@ -2558,7 +2568,9 @@
       },
       "superseded_sources": [
         "artifacts/research/2026-12-02/publisher-report-review/census.py",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_report_publisher_cohort.py",
+        "tools/report_publisher_cohort.py"
       ]
     },
     {
@@ -2695,6 +2707,7 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/repository-architecture-review.md",
+        "tests/test_improved_skills.py",
         "tools/build_catalog.py",
         "tools/validate_improved_skills.py"
       ]
@@ -2719,7 +2732,9 @@
         "docs/development-status.md",
         "docs/installation.md",
         "tests/test_package_skills.py",
-        "tools/package_skills.py"
+        "tools/_overlay_inventory.py",
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -2806,6 +2821,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "docs/skill-improvement-method.md",
         "tests/test_improvement_ledger.py",
         "tools/build_catalog.py",
         "tools/manage_improvement_ledger.py"
@@ -2866,7 +2882,9 @@
         "sha256": "2ed821fd8d15c205bf5dfbefe18143363ec436da12fdf793966882f412e058ba"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_native_qualification_index.py",
+        "tools/validate_native_qualification_index.py"
       ]
     },
     {
@@ -2901,7 +2919,9 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "tools/_lib_b/io_utils.py"
+        "tests/test_improvement_ledger.py",
+        "tools/_lib_b/io_utils.py",
+        "tools/manage_improvement_ledger.py"
       ]
     },
     {
@@ -2947,7 +2967,9 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_catalog_reference_validation.py",
+        "tools/validate_catalog.py"
       ]
     },
     {
@@ -3075,6 +3097,7 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
+        "docs/development.md",
         "tests/test_validate_source_lock.py"
       ]
     },
@@ -3082,6 +3105,16 @@
       "review": {
         "path": "artifacts/research/2026-12-03/gitlab-pipeline-events/review.json",
         "sha256": "28408156b88282c91af905dadc9ce0a945965aa225549375545e9a36ab48ace6"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/release-archive-permissions/review.json",
+        "sha256": "997a9e3eeaac7f63e3005adb1c237a9f5eaaab6b9107072e09ab2ab56d8eebe2"
       },
       "superseded_sources": [
         "docs/development-history.md",

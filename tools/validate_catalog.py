@@ -14,9 +14,8 @@ Invariants checked:
 * vulnerable package-lock minimums respected in mirrored node_modules entries;
 * assignment and scenario coverage for candidate skills.
 
-The tool collects every failure before exiting so a single run surfaces the
-full remediation list rather than forcing one-at-a-time fixes. Add ``--json``
-to emit a machine-readable envelope for CI automation.
+Validation collects cross-reference and source findings in catalog order.
+Add ``--json`` for the machine-readable report.
 """
 
 from __future__ import annotations
@@ -37,6 +36,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_catalog  # noqa: E402
 from _lib_b import dependency_graphs  # noqa: E402
 from _lib_b import source_lock as lock_format  # noqa: E402
+from _lib_b.io_utils import read_json  # noqa: E402
 from _source_admission import require_admitted_source  # noqa: E402
 from _source_history import historical_entries  # noqa: E402
 from report_local_markdown_link_failures import extract_local_links  # noqa: E402
@@ -71,24 +71,50 @@ DELEGATION_FORBIDDEN_PHRASES = ("subagent", "parallel agent", "multi-agent orche
 
 @dataclass
 class Report:
+    """Track catalog counts and validation diagnostics."""
+
     errors: list[str] = field(default_factory=list)
     catalog_entries: int = 0
     tracks: int = 0
     scenarios: int = 0
 
     def require(self, condition: bool, message: str) -> None:
+        """Record the diagnostic when the condition is false."""
         if not condition:
             self.errors.append(message)
 
     def fail(self, message: str) -> None:
+        """Append a validation diagnostic."""
         self.errors.append(message)
 
     def ok(self) -> bool:
+        """Return True when validation succeeds."""
         return not self.errors
 
 
 def load(path: str | Path) -> Any:
-    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+    """Read and decode a UTF-8 JSON input.
+
+    Parameters
+    ----------
+    path : str or Path
+        Absolute input path or a path relative to the collection checkout.
+
+    Returns
+    -------
+    Any
+        Decoded JSON value.
+
+    Raises
+    ------
+    OSError
+        If the input cannot be read.
+    UnicodeDecodeError
+        If the input is not UTF-8.
+    json.JSONDecodeError
+        If the decoded input is not valid JSON.
+    """
+    return read_json(ROOT / path)
 
 
 def _index_rows(report: Report, items: Any, key: str, label: str) -> dict[str, dict[str, Any]]:
@@ -150,7 +176,19 @@ def _version_tuple(version: Any) -> tuple[int, ...]:
 
 
 def validate_readme(report: Report, readme: str, catalog: list[dict[str, Any]], scenario_count: int) -> None:
-    """Check the snapshot and the public catalog and evidence routes."""
+    """Check the snapshot and the public catalog and evidence routes.
+
+    Parameters
+    ----------
+    report : Report
+        Report that receives README inconsistencies.
+    readme : str
+        Source of the root README.
+    catalog : list[dict[str, Any]]
+        Current catalog entries used to calculate snapshot values.
+    scenario_count : int
+        Number of current benchmark scenario templates.
+    """
     _, _, table = readme.partition("| Collection snapshot | Count |\n")
     snapshot = table.split("\n\n", 1)[0]
     reported = dict(re.findall(r"^\| ([^|\n]+?) \| (\d+(?: each)?) \|$", snapshot, flags=re.MULTILINE))
@@ -183,6 +221,22 @@ def validate_readme(report: Report, readme: str, catalog: list[dict[str, Any]], 
 
 
 def validate_catalog(report: Report) -> None:
+    """Check catalog, manifest, source, and benchmark data together.
+
+    Parameters
+    ----------
+    report : Report
+        Report that receives the observed counts and validation diagnostics.
+
+    Raises
+    ------
+    OSError
+        If a required input cannot be read.
+    UnicodeDecodeError
+        If a required input cannot be decoded as UTF-8.
+    json.JSONDecodeError
+        If a required JSON document cannot be parsed.
+    """
     catalog = load("data/skills_catalog.json")
     track_items = load("data/benchmark_tracks.json")
     scenario_items = load("data/benchmark_scenarios.json")
@@ -646,8 +700,15 @@ def _validate_entry(
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the catalog validation options.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for JSON output and the human-readable diagnostic limit.
+    """
     parser = argparse.ArgumentParser(
-        description="Validate the AI skills catalog and its cross-references. Collects all failures before exiting.",
+        description="Validate the AI skills catalog and its cross-references.",
     )
     parser.add_argument("--json", action="store_true", help="Emit a machine-readable JSON summary instead of text.")
     parser.add_argument(
@@ -660,12 +721,36 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    """Validate current catalog inputs and print the requested report.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        CLI arguments, defaulting to the process arguments.
+
+    Returns
+    -------
+    int
+        Zero after successful validation or one when diagnostics were collected.
+
+    Raises
+    ------
+    SystemExit
+        If argument parsing exits on invalid usage or help.
+    """
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.max_errors < 0:
+        parser.error("--max-errors must be nonnegative")
     report = Report()
     try:
         validate_catalog(report)
     except FileNotFoundError as exc:
         report.fail(f"required input missing: {exc}")
+    except OSError as exc:
+        report.fail(f"required input unreadable: {exc}")
+    except UnicodeDecodeError as exc:
+        report.fail(f"invalid UTF-8 in required input: {exc}")
     except json.JSONDecodeError as exc:
         report.fail(f"invalid JSON in input: {exc}")
 

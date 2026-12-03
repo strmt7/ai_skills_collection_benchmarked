@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1",
+  "scope": "Read-only Black publisher runtime checks, pristine verifier diagnostics, and a locked Mypy variation.",
+  "source_sha256": {
+    "docs/research-black-publisher-runtime.md": "727c6c08bd869da8a1e5115911299e9275ea0664b044bd9c5ebe7a67da966168"
+  },
+  "artifacts": {
+    "controls.json": "e881b31d3aac104cc99713ffa5737ec2bcf66e530ad1db177e0b00abe9e276dc"
+  },
+  "observations": [
+    "The verified publisher interpreter and archived Pytest packages executed in a network-disabled CPU namespace.",
+    "The unchanged verifier methods ran serially against the pristine 456-blob source.",
+    "A six-package locked Mypy variation passed independent type checks and reached the original missing-source diagnostic.",
+    "The diagnostic added no counted benchmark attempts."
+  ]
+}

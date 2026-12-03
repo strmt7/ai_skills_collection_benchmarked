@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `233dfc7548aff0d6a4e364e4610bc2ee26b81cd7` as its published code baseline. The current update verifies release archive assembly under two checkout permission settings. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/233dfc7548aff0d6a4e364e4610bc2ee26b81cd7) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1` as its published code baseline. The current update verifies ledger, cohort, catalog and maintained package inputs and shared qualification reviews. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -143,6 +143,11 @@ python tools/report_publisher_cohort.py
 python tools/report_publisher_cohort.py --json > .venv/publisher-cohort.json
 ```
 
+The cohort report verifies schema versions, publisher revision and integer
+counts before rendering the frozen schedule. The text and JSON controls retain
+the original evaluator order and all 36 scheduled slots.
+[Input controls](../artifacts/research/2026-12-03/evidence-cli-contracts/controls.json)
+
 ### Restore the original filesystem contract
 
 1. Bind each admitted source snapshot to the original repository, commit, tree, paths, and mode inventory. The full pinned trees contain executables in 11 projects and symlinks in five, with zero Git submodule entries. Metabase has 17,897 tracked leaves and GitLab has 65,786. Both exceed the 16,384-file legacy ceiling. The Metabase control restored its complete source under an explicit version 2 policy. GitLab restored all 65,786 blobs using 65,787 transport parts under an explicit version 3 policy.
@@ -186,7 +191,7 @@ uv pip sync --offline --require-hashes --no-index --find-links /verified/wheels 
 | TanStack Query patterns | Unit test | Resolve the exact Node image, preserve links and workspace identity, and qualify the full original test graph. |
 | GraphQL schema design | Unit test | Use the verified Apollo source handoff. Reconcile the original publisher runtime with the retained dependency and compile controls, then replay the original score. |
 | GitLab CI patterns | Unit test | Carry forward the full-tree handoff and recovered Ruby control. Resolve the Bundler version and gem graph, then run the original evaluator. |
-| Mypy type checking | Unit test | Use the verified Black source handoff and offline formatter control. Qualify publisher Python dependencies, Mypy and nested Pytest through the original verifier. |
+| Mypy type checking | Unit test | Reuse the verified interpreter and Pytest controls. Freeze the selected Mypy graph and complete execution admission before counted attempts. |
 
 The source mode inventory describes the files at each pinned project tree. A mode count is an input to native qualification. Required execution semantics depend on the task's actual commands. [Mode inventory](../artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json) · [Recorded cohort](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 
@@ -241,6 +246,15 @@ The authored link audit checked 160 root guides. The development handoff now
 links to the current installation heading, and the previous section URL has
 a compatibility anchor.
 [Link audit](../artifacts/research/2026-12-03/authored-guide-links/controls.json)
+
+#### Ledger operation contracts
+
+Time-gate checks read the base ledger and return JSON eligibility. The CLI
+rejects mixed operations and requires a gate for explicit timestamps before
+it can enter synchronization. Five read-only commands kept byte-identical
+output and left 18 ledger inputs unchanged. The ledger tests passed, and
+all 25 module functions document their applicable arguments and return values.
+[Ledger guide](skill-improvement-method.md#record-individual-skill-reviews) · [Contract controls](../artifacts/research/2026-12-03/evidence-cli-contracts/controls.json)
 
 #### Replay the maintained MCP Builder package
 
@@ -550,6 +564,12 @@ also produced identical bytes on Python 3.11, 3.12 and 3.14.
 
 
 ### Qualification evidence reads
+
+Shared reviews are validated once per invocation. The validator retains
+source digest mappings only until their final reference. On the preceding
+index, review opens fell from 241 to 157
+and artifact opens fell from 752 to 520, with the same result.
+[Qualification controls](../artifacts/research/2026-12-03/evidence-cli-contracts/controls.json)
 
 The qualification validator checks a document's size on the open file before
 reading it. It hashes and parses the same review bytes. Artifact and source
@@ -877,11 +897,14 @@ offline control using verified Ruby source, Debian libyaml headers and the
 Bundler gem. Resolve the locked gem graph and qualify the verifier's two Ruby
 syntax checks and Bundler command against the chosen environment. [Ruby component evidence](../artifacts/research/2026-12-03/gitlab-source-handoff/controls.json)
 
-The pinned Black checkout built a wheel offline from the verified source and
-hashed dependency graph. Its CLI accepted correctly formatted input and
-rejected formatting drift. The original verifier has 19 tests. Its Mypy and
-nested Pytest stages still need the exact publisher dependencies, admission
-and native invocation. [Black component evidence](../artifacts/research/2026-12-03/gitlab-source-handoff/controls.json)
+The pinned Black checkout built an offline formatter wheel that accepted
+formatted input and detected drift. The recovered publisher Python 3.12.3
+and Pytest 9.0.2 passed a native smoke test. Direct calls to the 19 unchanged
+verifier methods identified the missing Mypy dependency in the selected
+runtime. A six-package locked variation passed independent type checks and
+reached the original missing-file diagnostic. Execution admission remains
+open and counted cohort attempts remain zero.
+[Formatter controls](../artifacts/research/2026-12-03/gitlab-source-handoff/controls.json) · [Black runtime and verifier controls](research-black-publisher-runtime.md)
 
 Two locked offline builds of the published catalog revision produced matching
 source and wheel files. The source archive carried 228 files, with 221
