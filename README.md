@@ -18,57 +18,39 @@
 **Security notice:** Avoid running the `ppt-master` local SVG editor until its
 [browser-origin issue](docs/ppt-master-security.md) has a qualified repair.
 
-Evidence-backed catalog of AI agent skills, with benchmark scenarios tied to real datasets and real repository workflows.
+Browse AI agent skills from pinned public GitHub sources. The collection
+pairs its catalog with scenarios built from real datasets and repositories.
+Results link to the run artifacts that support them.
 
-Repository scope:
+## Use the collection
 
-- Catalog entries come from observed `SKILL.md` files in public GitHub repositories.
-- Each entry records source repo, path, selected ref, immutable commit URL, category, and readiness caveat.
-- Source discovery used a broad web and repository search, then offline verification against local checkouts.
-- Selected-entry ordering follows the source policy and lock files, not README-only claims.
-- Scenario-covered candidates must have multiple benchmark scenarios before any runtime claim is considered.
-- The benchmark suite defines realistic workflows and datasets; it does not claim a skill passed until a run artifact is recorded.
+- [Install and load a skill](docs/installation.md)
+- [Browse the catalog](docs/catalog/index.md) or [selected skills](docs/selected-skills.md)
+- [Read the user guide](docs/README.md) for compact entrypoints and original skill mirrors
 
-Current snapshot:
+## Review the evidence
 
-- `673` source-backed skill entries.
-- `673` written skill mirrors under `included/skills/`.
-- `673` compact agent-ready skill entrypoints under `included/agent-ready/`.
-- `34` repaired skill overlays under `included/repaired/skills/` address packaging-readiness failures; `2` additional experimental [native-testing overlays](docs/research-native-testing-contracts.md) address qualified LLVM contracts.
-- `14` selected external benchmark method adapters with smoke artifacts.
-- `80` selected repository entries.
-- `15` categories.
-- `718` real-data scenario templates.
-- Minimum `3` benchmark scenarios assigned per scenario-covered candidate.
+The catalog records the source repository, path, selected ref, immutable
+commit, category and readiness for each entry. Repository and web discoveries
+are checked against local checkouts. Selection follows the source policy and
+locks. [Source policy](docs/source-policy.md) · [Methodology](docs/methodology.md)
 
-Start here:
+| Collection snapshot | Count |
+| --- | ---: |
+| Source-backed skills, mirrors and compact entrypoints | 673 each |
+| Skill categories | 15 |
+| Selected repository entries | 80 |
+| Scenario templates | 718 |
+| Minimum scenarios per covered skill | 3 |
+| Repaired overlays | 34 |
+| Experimental LLVM overlays | 2 |
+| External benchmark adapters with smoke artifacts | 14 |
 
-- [Install and use a skill](docs/installation.md)
-- [User documentation](docs/README.md)
-- [Methodology](docs/methodology.md)
-- [Source policy](docs/source-policy.md)
-- [Included skill mirrors](included/skills/README.md)
-- [Agent-ready skills](included/agent-ready/README.md)
-- [Selected skills](docs/selected-skills.md)
-- [Catalog index](docs/catalog/index.md)
-- [Benchmark suite](docs/benchmarks.md)
-- [Benchmark results](docs/benchmark-results.md)
-- [Runtime benchmark batch 01](docs/runtime-benchmark-batch-01.md)
-- [Runtime benchmark batch 02](docs/runtime-benchmark-batch-02.md)
-- [Runtime benchmark batch 03](docs/runtime-benchmark-batch-03.md)
-- [Local Markdown link failures](docs/local-markdown-link-failures.md)
-- [Repaired skill readiness](docs/repaired-skill-readiness.md)
-- [Objective benchmark methods](docs/objective-benchmark-methods.md)
-- [External benchmark adapter smoke](docs/external-benchmark-adapter-smoke.md)
-- [Skill quality findings](docs/skill-quality-findings.md)
-- [Skill risk findings](docs/skill-risk-findings.md)
-- [Immutable audit model](docs/immutable-audit-model.md)
-- [Benchmark runner requirements](docs/benchmark-runner-requirements.md)
-- [Host-agnostic installation](docs/installation.md)
-- [Agent consumability checklist](docs/agent-consumability.md)
-- [Contributing guide](CONTRIBUTING.md)
-- [Continue development from GitHub or Codex Cloud](docs/development-handoff.md)
-- [Changelog](CHANGELOG.md)
+[Benchmark suite](docs/benchmarks.md) · [Benchmark results](docs/benchmark-results.md) · [Readiness and research](docs/README.md#evidence-and-references)
+
+## Contribute
+
+[Contributing guide](CONTRIBUTING.md) · [Development handoff](docs/development-handoff.md) · [Changelog](CHANGELOG.md)
 
 For local validation on Windows x64, run:
 

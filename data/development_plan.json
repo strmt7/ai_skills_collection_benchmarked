@@ -1207,6 +1207,11 @@
           "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
           "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897",
           "scope": "Shorter current handoff with its original links and anchors and preserved checkpoint history."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/readme-entrypoints/review.json",
+          "sha256": "cfa94d48fb9713094a8c18a3e6cf5f19c37c337ebbf744d388629f3bc9348171",
+          "scope": "Repository introduction, user documentation routes, preserved references and measured prompt cost."
         }
       ]
     },

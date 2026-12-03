@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "source_baseline": "6687fb6235b64579677ff1f1da7d57368884033a",
+  "navigation": {
+    "former_direct_destinations": 29,
+    "revised_direct_destinations": 14,
+    "previous_destinations_within_two_clicks": 29,
+    "existing_notices_badges_and_validation_block_preserved": true,
+    "route_via": {
+      ".github/workflows": [
+        ".github/workflows"
+      ],
+      "CHANGELOG.md": [
+        "CHANGELOG.md"
+      ],
+      "CONTRIBUTING.md": [
+        "CONTRIBUTING.md"
+      ],
+      "docs/README.md": [
+        "docs/README.md"
+      ],
+      "docs/agent-consumability.md": [
+        "docs/README.md",
+        "docs/agent-consumability.md"
+      ],
+      "docs/benchmark-results.md": [
+        "docs/benchmark-results.md"
+      ],
+      "docs/benchmark-runner-requirements.md": [
+        "docs/benchmarks.md",
+        "docs/benchmark-runner-requirements.md"
+      ],
+      "docs/benchmarks.md": [
+        "docs/benchmarks.md"
+      ],
+      "docs/catalog/index.md": [
+        "docs/catalog/index.md"
+      ],
+      "docs/development-handoff.md": [
+        "docs/development-handoff.md"
+      ],
+      "docs/development.md": [
+        "docs/development.md"
+      ],
+      "docs/external-benchmark-adapter-smoke.md": [
+        "docs/README.md",
+        "docs/external-benchmark-adapter-smoke.md"
+      ],
+      "docs/immutable-audit-model.md": [
+        "docs/README.md",
+        "docs/immutable-audit-model.md"
+      ],
+      "docs/installation.md": [
+        "docs/installation.md"
+      ],
+      "docs/local-markdown-link-failures.md": [
+        "docs/benchmarks.md",
+        "docs/local-markdown-link-failures.md"
+      ],
+      "docs/methodology.md": [
+        "docs/methodology.md"
+      ],
+      "docs/objective-benchmark-methods.md": [
+        "docs/README.md",
+        "docs/objective-benchmark-methods.md"
+      ],
+      "docs/ppt-master-security.md": [
+        "docs/ppt-master-security.md"
+      ],
+      "docs/repaired-skill-readiness.md": [
+        "docs/README.md",
+        "docs/repaired-skill-readiness.md"
+      ],
+      "docs/research-native-testing-contracts.md": [
+        "CONTRIBUTING.md",
+        "docs/research-native-testing-contracts.md"
+      ],
+      "docs/runtime-benchmark-batch-01.md": [
+        "docs/benchmarks.md",
+        "docs/runtime-benchmark-batch-01.md"
+      ],
+      "docs/runtime-benchmark-batch-02.md": [
+        "docs/benchmarks.md",
+        "docs/runtime-benchmark-batch-02.md"
+      ],
+      "docs/runtime-benchmark-batch-03.md": [
+        "docs/benchmarks.md",
+        "docs/runtime-benchmark-batch-03.md"
+      ],
+      "docs/selected-skills.md": [
+        "docs/selected-skills.md"
+      ],
+      "docs/skill-quality-findings.md": [
+        "docs/README.md",
+        "docs/skill-quality-findings.md"
+      ],
+      "docs/skill-risk-findings.md": [
+        "docs/README.md",
+        "docs/skill-risk-findings.md"
+      ],
+      "docs/source-policy.md": [
+        "docs/source-policy.md"
+      ],
+      "included/agent-ready/README.md": [
+        "docs/README.md",
+        "included/agent-ready/README.md"
+      ],
+      "included/skills/README.md": [
+        "docs/README.md",
+        "included/skills/README.md"
+      ]
+    }
+  },
+  "pinned_context_token_counts": {
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "count_kind": "WordPiece, complete document, no added special tokens",
+    "overview": {
+      "former": 1874,
+      "revised": 1443
+    },
+    "user_guide": {
+      "former": 481,
+      "revised": 604
+    },
+    "combined": {
+      "former": 2355,
+      "revised": 2047
+    }
+  },
+  "former_pages_sha256": {
+    "README.md": "2ed26cec8dcb48f78b58b26f133fd0ce38f02f301a94bc4e59a2427c7e3972c9",
+    "docs/README.md": "e7ac8ced9e642ba216cfc38b78887387c71c425457660ab44ff5ffb5504e96cb"
+  },
+  "revised_pages_sha256": {
+    "README.md": "24dc1006542e4cdb156157880488a22767321b77cf9f5a76141d0061ada7544f",
+    "docs/README.md": "3d12d9d9bb67292af3d8446bbf2992cd3fdf3ba24f347abd7d4f271eb242c0a8"
+  },
+  "github_readme_reference": {
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+    "http_status": 200,
+    "native_sha256": "cfa7d40fc20bca69ab1fecac18cfaa8822de96dd6256d1ab5b99df42dbc921e8",
+    "reviewed_extracted_lines": [
+      [
+        165,
+        173
+      ]
+    ],
+    "scope": "GitHub describes the project purpose, getting started, help and contribution information in a repository README."
+  }
+}

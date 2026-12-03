@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "6687fb6235b64579677ff1f1da7d57368884033a",
+  "scope": "Root repository entry page and user documentation navigation, retained links and complete prompt token measurements.",
+  "source_sha256": {
+    "README.md": "24dc1006542e4cdb156157880488a22767321b77cf9f5a76141d0061ada7544f",
+    "docs/README.md": "3d12d9d9bb67292af3d8446bbf2992cd3fdf3ba24f347abd7d4f271eb242c0a8",
+    "tools/validate_catalog.py": "1d0d79751d1ab1000b47bcaabe6e1e73e7f28c96e835e25e0fa216881cab74b8",
+    "tests/test_documentation_contracts.py": "934a90af38e2f19f8b70e5acf785d489c0e6e4f751601bd8d496141e94b2aaaf",
+    "tests/test_catalog_reference_validation.py": "524da864cf0502c5dfc0b2eaea0aca887295e9058aa30c1a46712539edfd5ef0",
+    "docs/development-status.md": "574b85d8a37265c04a3b4ef58dbd151495909e32418e86b2dd721d79ed80a7c3",
+    "docs/development-history.md": "b7d9b43d209c7c3ec75fc89f87082c7c3d31a9f089a0be9cd6d602ab02913dfa"
+  },
+  "artifacts": {
+    "controls.json": "500176a887ceec31489a778b976318f4771ca3d05f2c5c85c82a49903e63910d"
+  },
+  "observations": [
+    "The landing page introduces the collection and leads with basic use, evidence and contribution routes.",
+    "All 29 previous internal destinations remain reachable within two clicks, with 14 direct landing-page destinations. The catalog validator checks the count table and public routes by destination.",
+    "The complete pinned WordPiece count for both pages fell from 2,355 to 2,047. Badge, notice and Windows validation blocks match byte for byte."
+  ]
+}

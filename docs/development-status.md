@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `c8b3235a743fe5c58fa3cae2c374f5d11b7cb1ea` as its published code baseline. The current update binds canonical research inventories to their catalog source signatures and reduces copying during ledger synchronization. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/c8b3235a743fe5c58fa3cae2c374f5d11b7cb1ea) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `6687fb6235b64579677ff1f1da7d57368884033a` as its published code baseline. The current update shortens the repository entry page and preserves evidence routes through the user guide. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/6687fb6235b64579677ff1f1da7d57368884033a) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -414,6 +414,17 @@ and the wheel contained four distribution metadata records. [Exact offline repla
    terms and notices for that exact payload and verify their presence after
    installation. [Distribution inventory](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json) · [PEP 639](https://peps.python.org/pep-0639/)
 
+The locked build at `c8b3235a` reproduced the sdist and wheel twice with
+Python 3.14.10 and uv 0.13.9 in a network-disabled namespace. A wheel built from the
+sdist matched both direct builds. A clean offline install verified the project
+metadata. The sdist has 227 regular files and the wheel archive has four
+metadata members. [Build workflow at the replay revision](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/c8b3235a743fe5c58fa3cae2c374f5d11b7cb1ea/.github/workflows/release.yml#L60)
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Source archive | `b68b5d15bc8225b4794347d9ef45ae1713f47fc490d1cd6f1b970617316e27e0` |
+| Wheel | `02696f9f1ed3baaae5d9b31d6e1f894d2925078d2b16732e35337c3742b257c3` |
+
 ### Qualification evidence reads
 
 The qualification validator checks a document's size on the open file before
@@ -591,6 +602,22 @@ independent and the retire-and-restore control retained the original record.
 python tools/manage_improvement_ledger.py --check --json
 python -m pytest -n 0 tests/test_improvement_ledger.py
 ```
+
+### Repository entry page and user guide
+
+The root README leads with installation, discovery, benchmark results, and
+contribution. It links to 14 internal destinations directly, down from 29.
+Every previous destination remains reachable within two clicks. The root
+uses 1,443 pinned WordPiece tokens, down from 1,874. Reading the root and user
+guide together uses 2,047 tokens, down from 2,355. The generated badges, alpha
+caution, existing editor notice, and Windows validation commands match the
+prior bytes. [Navigation and token controls](../artifacts/research/2026-12-03/readme-entrypoints/controls.json)
+
+The documentation checks compare the visible counts with the catalog, repair
+inventory, and historical adapter smoke manifest. The same check follows the
+main routes and verifies the evidence links remain reachable. Use the root
+README for the first read and the user guide when you need the replay, method,
+or provenance references. [User guide](README.md) · [Documentation contracts](../tests/test_documentation_contracts.py) · [GitHub README guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
 
 ### P8, P9, P10, and P11
 

@@ -30,6 +30,13 @@ For Azure Key Vault Java, see the [safer examples overlay](keyvault-java-securit
 
 Before using the `ppt-master` SVG editor, read its [security notice](ppt-master-security.md).
 
+## Evidence and references
+
+- [Repaired skill readiness](repaired-skill-readiness.md) · [Agent compatibility checklist](agent-consumability.md)
+- [Skill quality findings](skill-quality-findings.md) · [Skill risk findings](skill-risk-findings.md)
+- [Objective benchmark methods](objective-benchmark-methods.md) · [External adapter smoke tests](external-benchmark-adapter-smoke.md)
+- [Immutable audit model](immutable-audit-model.md)
+
 To improve this collection, use the separate
 [contributor guide](../CONTRIBUTING.md) and
 [development setup](development.md). Research records, test harnesses and source

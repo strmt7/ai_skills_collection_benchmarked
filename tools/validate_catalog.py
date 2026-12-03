@@ -39,6 +39,7 @@ from _lib_b import dependency_graphs  # noqa: E402
 from _lib_b import source_lock as lock_format  # noqa: E402
 from _source_admission import require_admitted_source  # noqa: E402
 from _source_history import historical_entries  # noqa: E402
+from report_local_markdown_link_failures import extract_local_links  # noqa: E402
 
 MIN_CATALOG = 200
 MIN_SCENARIOS = 3
@@ -148,6 +149,39 @@ def _version_tuple(version: Any) -> tuple[int, ...]:
     return tuple(int(part) for part in str(version).split(".")[:3] if part.isdigit())
 
 
+def validate_readme(report: Report, readme: str, catalog: list[dict[str, Any]], scenario_count: int) -> None:
+    """Check the snapshot and the public catalog and evidence routes."""
+    _, _, table = readme.partition("| Collection snapshot | Count |\n")
+    snapshot = table.split("\n\n", 1)[0]
+    reported = dict(re.findall(r"^\| ([^|\n]+?) \| (\d+(?: each)?) \|$", snapshot, flags=re.MULTILINE))
+    expected = {
+        "Source-backed skills, mirrors and compact entrypoints": f"{len(catalog)} each",
+        "Skill categories": str(
+            len({entry["category"] for entry in catalog if isinstance(entry.get("category"), str)})
+        ),
+        "Selected repository entries": str(sum(1 for entry in catalog if entry.get("selected_subset"))),
+        "Scenario templates": str(scenario_count),
+        "Minimum scenarios per covered skill": str(MIN_SCENARIOS),
+    }
+    for label, count in expected.items():
+        report.require(reported.get(label) == count, f"README {label} is stale")
+
+    report.require("Early alpha" in readme, "README missing early alpha note")
+    report.require(
+        "priority entries from requested repositories" not in readme, "README uses requested repositories wording"
+    )
+    direct = {(ROOT / path).resolve() for path in extract_local_links(readme)}
+    report.require(ROOT / "docs/selected-skills.md" in direct, "README missing selected skills link")
+    guide = ROOT / "docs/README.md"
+    reachable = direct
+    if guide in direct and guide.is_file():
+        reachable = direct | {
+            (guide.parent / path).resolve() for path in extract_local_links(guide.read_text(encoding="utf-8"))
+        }
+    report.require(ROOT / "docs/skill-risk-findings.md" in reachable, "README missing skill risk link")
+    report.require(ROOT / "docs/immutable-audit-model.md" in reachable, "README missing immutable audit model link")
+
+
 def validate_catalog(report: Report) -> None:
     catalog = load("data/skills_catalog.json")
     track_items = load("data/benchmark_tracks.json")
@@ -192,26 +226,7 @@ def validate_catalog(report: Report) -> None:
     }
     report.require(not missing_required, f"missing required repos: {sorted(missing_required)}")
 
-    readme_expectations = {
-        f"- `{len(catalog)}` source-backed skill entries.": "catalog count",
-        f"- `{len(catalog)}` written skill mirrors under `included/skills/`.": "mirror count",
-        f"- `{len(catalog)}` compact agent-ready skill entrypoints under `included/agent-ready/`.": "agent-ready count",
-        f"- `{sum(1 for entry in catalog if entry.get('selected_subset'))}` selected repository entries.": "selected count",
-        f"- `{len({entry['category'] for entry in catalog if isinstance(entry.get('category'), str)})}` categories.": "category count",
-        f"- `{len(scenarios)}` real-data scenario templates.": "scenario count",
-        f"- Minimum `{MIN_SCENARIOS}` benchmark scenarios assigned per scenario-covered candidate.": "minimum scenario count",
-    }
-    for snippet, label in readme_expectations.items():
-        report.require(snippet in readme, f"README {label} is stale")
-    report.require("Early alpha" in readme, "README missing early alpha note")
-    report.require(
-        "priority entries from requested repositories" not in readme, "README uses requested repositories wording"
-    )
-    report.require("[Selected skills](docs/selected-skills.md)" in readme, "README missing selected skills link")
-    report.require("[Skill risk findings](docs/skill-risk-findings.md)" in readme, "README missing skill risk link")
-    report.require(
-        "[Immutable audit model](docs/immutable-audit-model.md)" in readme, "README missing immutable audit model link"
-    )
+    validate_readme(report, readme, catalog, len(scenarios))
     report.require(not (ROOT / "docs" / "priority-skills.md").exists(), "legacy priority skills document still exists")
     report.require(not (ROOT / "included" / "priority").exists(), "legacy priority manifest directory still exists")
     for forbidden in README_FORBIDDEN_SOURCES:

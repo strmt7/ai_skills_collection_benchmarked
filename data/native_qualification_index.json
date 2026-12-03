@@ -135,8 +135,7 @@
         "docs/benchmark-subject-policy.md",
         "tools/_lib_b/__init__.py",
         "tools/_lib_b/frontmatter_utils.py",
-        "tests/test_frontmatter_utils.py",
-        "tests/test_documentation_contracts.py"
+        "tests/test_frontmatter_utils.py"
       ]
     },
     {
@@ -545,8 +544,7 @@
         "sha256": "4611ec7f46e9d51df1fa3fdab687782b38ec7671f63e436bbf5ad8da8425a2d4"
       },
       "sources": [
-        "docs/recognized-skill-benchmarks.md",
-        "tests/test_catalog_reference_validation.py"
+        "docs/recognized-skill-benchmarks.md"
       ]
     },
     {
@@ -859,16 +857,6 @@
         "tools/report_publisher_cohort.py",
         "tests/test_report_publisher_cohort.py",
         "tests/test_dependency_lock.py"
-      ]
-    },
-    {
-      "id": "catalog-generation-boundaries",
-      "review": {
-        "path": "artifacts/research/2026-12-02/catalog-generation-boundaries/review.json",
-        "sha256": "067db89d1fb885712ebcd65b41e5ef7a6f7a3121f526becf3e548eabff32feda"
-      },
-      "sources": [
-        "tools/validate_catalog.py"
       ]
     },
     {
@@ -1232,7 +1220,21 @@
       "sources": [
         "tools/manage_improvement_ledger.py",
         "tools/_lib_b/io_utils.py",
-        "tests/test_improvement_ledger.py",
+        "tests/test_improvement_ledger.py"
+      ]
+    },
+    {
+      "id": "readme-entrypoints",
+      "review": {
+        "path": "artifacts/research/2026-12-03/readme-entrypoints/review.json",
+        "sha256": "cfa94d48fb9713094a8c18a3e6cf5f19c37c337ebbf744d388629f3bc9348171"
+      },
+      "sources": [
+        "README.md",
+        "docs/README.md",
+        "tools/validate_catalog.py",
+        "tests/test_documentation_contracts.py",
+        "tests/test_catalog_reference_validation.py",
         "docs/development-status.md",
         "docs/development-history.md"
       ]
@@ -1531,6 +1533,7 @@
         "included/improved/skills/verification-loop-shell-status/SKILL.md",
         "tests/test_agent_tool_policy.py",
         "tests/test_coverage_bundle.py",
+        "tests/test_documentation_contracts.py",
         "tests/test_native_trial_boundary.py",
         "tests/test_qualify_trial_context.py",
         "tools/qualify_native_trial_boundary.py",
@@ -1958,6 +1961,7 @@
         "sha256": "4611ec7f46e9d51df1fa3fdab687782b38ec7671f63e436bbf5ad8da8425a2d4"
       },
       "superseded_sources": [
+        "tests/test_catalog_reference_validation.py",
         "tools/validate_catalog.py"
       ]
     },
@@ -2391,7 +2395,8 @@
         "docs/development-status.md",
         "tests/test_build_catalog_components.py",
         "tests/test_catalog_publication.py",
-        "tools/build_catalog.py"
+        "tools/build_catalog.py",
+        "tools/validate_catalog.py"
       ]
     },
     {
@@ -2678,6 +2683,16 @@
       "review": {
         "path": "artifacts/research/2026-12-03/matched-trial-report-publication/review.json",
         "sha256": "677c093f1ca759749560e205a2046284877db0678e3d8c4005f75694127b6ef3"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/ledger-resource-revalidation/review.json",
+        "sha256": "d8dc387e3f9fffe8a23025bab1d199076a36d0a298d94b6e11fc618b1a8e8f77"
       },
       "superseded_sources": [
         "docs/development-history.md",

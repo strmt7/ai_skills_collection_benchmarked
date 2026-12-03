@@ -1,6 +1,7 @@
 import re
 
 from helpers import MIN_SCENARIOS, ROOT, load
+from report_local_markdown_link_failures import extract_local_links
 
 LOCAL_LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 
@@ -15,29 +16,22 @@ def test_generated_counts_are_documented():
     catalog = load("data/skills_catalog.json")
     scenarios = load("data/benchmark_scenarios.json")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert f"- `{len(catalog)}` source-backed skill entries." in readme
-    assert f"- `{len(catalog)}` written skill mirrors under `included/skills/`." in readme
-    assert f"- `{len(catalog)}` compact agent-ready skill entrypoints under `included/agent-ready/`." in readme
-    assert "- `34` repaired skill overlays under `included/repaired/skills/`" in readme
-    assert "- `14` selected external benchmark method adapters with smoke artifacts." in readme
-    assert f"- `{sum(1 for entry in catalog if entry['selected_subset'])}` selected repository entries." in readme
-    assert f"- `{len({entry['category'] for entry in catalog})}` categories." in readme
-    assert f"- `{len(scenarios)}` real-data scenario templates." in readme
-    assert f"- Minimum `{MIN_SCENARIOS}` benchmark scenarios assigned per scenario-covered candidate." in readme
-    assert "[Benchmark runner requirements](docs/benchmark-runner-requirements.md)" in readme
-    assert "[Benchmark results](docs/benchmark-results.md)" in readme
-    assert "[Runtime benchmark batch 01](docs/runtime-benchmark-batch-01.md)" in readme
-    assert "[Runtime benchmark batch 02](docs/runtime-benchmark-batch-02.md)" in readme
-    assert "[Runtime benchmark batch 03](docs/runtime-benchmark-batch-03.md)" in readme
-    assert "[Local Markdown link failures](docs/local-markdown-link-failures.md)" in readme
-    assert "[Repaired skill readiness](docs/repaired-skill-readiness.md)" in readme
-    assert "[Objective benchmark methods](docs/objective-benchmark-methods.md)" in readme
-    assert "[External benchmark adapter smoke](docs/external-benchmark-adapter-smoke.md)" in readme
-    assert "[Skill risk findings](docs/skill-risk-findings.md)" in readme
-    assert "[Immutable audit model](docs/immutable-audit-model.md)" in readme
-    assert "[Included skill mirrors](included/skills/README.md)" in readme
-    assert "[Agent-ready skills](included/agent-ready/README.md)" in readme
-    assert "[Selected skills](docs/selected-skills.md)" in readme
+    repairs = load("included/repaired/skills/manifest.json")
+    adapters = load(
+        "artifacts/external-benchmark-integrations/2026-04-19-external-benchmark-method-smoke/manifest.json"
+    )
+    snapshot = readme.split("| Collection snapshot | Count |\n", 1)[1].split("\n\n", 1)[0]
+    reported = dict(re.findall(r"^\| ([^|\n]+?) \| (\d+(?: each)?) \|$", snapshot, flags=re.MULTILINE))
+    assert reported == {
+        "Source-backed skills, mirrors and compact entrypoints": f"{len(catalog)} each",
+        "Skill categories": str(len({entry["category"] for entry in catalog})),
+        "Selected repository entries": str(sum(1 for entry in catalog if entry["selected_subset"])),
+        "Scenario templates": str(len(scenarios)),
+        "Minimum scenarios per covered skill": str(MIN_SCENARIOS),
+        "Repaired overlays": str(len(repairs["repairs"])),
+        "Experimental LLVM overlays": "2",
+        "External benchmark adapters with smoke artifacts": str(adapters["summary"]["adapter_ready"]),
+    }
     assert "Early alpha" in readme
     assert "priority entries from requested repositories" not in readme
     assert "AI-generated" not in readme
@@ -50,6 +44,44 @@ def test_generated_counts_are_documented():
     ]:
         assert forbidden not in readme
     assert not (ROOT / "docs" / "priority-skills.md").exists()
+
+
+def test_readme_supports_direct_use_and_two_click_evidence_access():
+    direct = {(ROOT / link).resolve() for link in extract_local_links((ROOT / "README.md").read_text(encoding="utf-8"))}
+    assert direct >= {
+        ROOT / path
+        for path in (
+            "docs/README.md",
+            "docs/installation.md",
+            "docs/catalog/index.md",
+            "docs/selected-skills.md",
+            "docs/benchmark-results.md",
+            "CONTRIBUTING.md",
+        )
+    }
+    reachable = direct | {
+        (page.parent / link).resolve()
+        for page in direct
+        if page.suffix == ".md" and page.is_file()
+        for link in extract_local_links(page.read_text(encoding="utf-8"))
+    }
+    assert reachable >= {
+        ROOT / path
+        for path in (
+            "docs/benchmark-runner-requirements.md",
+            "docs/runtime-benchmark-batch-01.md",
+            "docs/runtime-benchmark-batch-02.md",
+            "docs/runtime-benchmark-batch-03.md",
+            "docs/local-markdown-link-failures.md",
+            "docs/repaired-skill-readiness.md",
+            "docs/objective-benchmark-methods.md",
+            "docs/external-benchmark-adapter-smoke.md",
+            "docs/skill-risk-findings.md",
+            "docs/immutable-audit-model.md",
+            "included/skills/README.md",
+            "included/agent-ready/README.md",
+        )
+    }
 
 
 def test_benchmark_runner_requirements_are_explicit():

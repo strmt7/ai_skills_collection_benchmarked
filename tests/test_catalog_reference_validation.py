@@ -60,3 +60,28 @@ def test_catalog_reports_independent_reference_drift_in_one_diagnostic_report(mo
         f"assignment {first_id} requires a list of nonempty scenario IDs",
         f"{first_id} benchmark_status must remain artifact-gated until validated runtime artifacts exist",
     } <= set(report["errors"])
+
+
+def test_catalog_readme_checks_the_snapshot_and_two_click_evidence_routes(monkeypatch, tmp_path):
+    root = validate_catalog.ROOT
+    original = (root / "README.md").read_text(encoding="utf-8")
+    catalog = validate_catalog.load("data/skills_catalog.json")
+    scenario_count = len(validate_catalog.load("data/benchmark_scenarios.json"))
+    guide = tmp_path / "docs/README.md"
+    guide.parent.mkdir()
+    guide.write_bytes((root / "docs/README.md").read_bytes())
+    monkeypatch.setattr(validate_catalog, "ROOT", tmp_path)
+
+    valid = validate_catalog.Report()
+    validate_catalog.validate_readme(valid, original, catalog, scenario_count)
+    assert valid.ok(), valid.errors
+
+    changed = original.replace(f"| Scenario templates | {scenario_count} |", "| Scenario templates | 0 |")
+    guide.write_text("# Evidence\n", encoding="utf-8")
+    stale = validate_catalog.Report()
+    validate_catalog.validate_readme(stale, changed, catalog, scenario_count)
+    assert stale.errors == [
+        "README Scenario templates is stale",
+        "README missing skill risk link",
+        "README missing immutable audit model link",
+    ]
