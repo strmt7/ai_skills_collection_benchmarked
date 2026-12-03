@@ -1,7 +1,8 @@
 # Qualified Python MCP contracts, 14 November 2026
 
 These calls were exercised with Python 3.14.10 and official MCP 2.3.0. The portable
-fixture contains exact executable examples; the table records their scope.
+fixture contains exact executable examples. For migrations from the SDK’s
+former `FastMCP` class, update server imports and instantiation to `MCPServer`.
 
 | Operation | Current tested contract |
 |---|---|
@@ -34,7 +35,8 @@ truthiness drops valid continuations. They do not stand for pagination support
 in every deployed server.
 
 Remote transport, authentication, concurrent request isolation, resource access,
-form/URL elicitation and TypeScript compatibility still need dedicated fixtures.
+and form/URL elicitation still need dedicated fixtures. See the [TypeScript
+stdio contracts](typescript-contracts.md) for the separate SDK fixture.
 Do not extrapolate local stdio results to those contracts.
 
 Primary sources:

@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "source_baseline": "caae7352c1f980b38d45d4196d3369cbfb3beca1",
+  "official_releases": [
+    {
+      "repository": "modelcontextprotocol/python-sdk",
+      "tag": "v2.3.0",
+      "commit": "2118f14f8a19bc158d8a1cf90af58d85d187f849",
+      "published_at": "2026-10-02T22:02:27Z",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0"
+    },
+    {
+      "repository": "modelcontextprotocol/typescript-sdk",
+      "tag": "v2.4.0",
+      "commit": "951fe5603a7ec0b2dcb6a0b95d92cd86f93ad9e5",
+      "published_at": "2026-10-23T18:32:25Z",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.4.0"
+    }
+  ],
+  "primary_documentation": [
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports",
+      "http_status": 200,
+      "native_sha256": "e096902e3d20dc50b7278b794beb412d0f090ee771b6cf88ba44262ce1753fec",
+      "reviewed_extracted_lines": [
+        [
+          76,
+          80
+        ]
+      ],
+      "scope": "The published protocol describes the stdio binding as newline-delimited messages over streams owned by a client-launched subprocess.",
+      "receipt_policy_passed": true
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio",
+      "http_status": 200,
+      "native_sha256": "3f28fb15c5f63ab84d810c639f3d086ac8609d1b5251aa4a9d1fe787e0b10956",
+      "reviewed_extracted_lines": [
+        [
+          78,
+          85
+        ],
+        [
+          110,
+          116
+        ]
+      ],
+      "scope": "The published stdio binding describes the subprocess lifecycle, stdout framing, stderr logging, and separate modern discovery and legacy initialization.",
+      "receipt_policy_passed": true
+    }
+  ],
+  "pinned_sdk_sources": [
+    {
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/951fe5603a7ec0b2dcb6a0b95d92cd86f93ad9e5/packages/client/src/client/client.ts#L201-L234",
+      "scope": "Client default and explicit version negotiation policy."
+    },
+    {
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/951fe5603a7ec0b2dcb6a0b95d92cd86f93ad9e5/packages/server/src/server/serveStdio.ts#L84-L109",
+      "scope": "Server transport ownership and legacy policy."
+    },
+    {
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/951fe5603a7ec0b2dcb6a0b95d92cd86f93ad9e5/packages/server/src/server/serveStdio.ts#L359-L377",
+      "scope": "Public stdio factory and era selection."
+    }
+  ],
+  "relocated_package": {
+    "package_files": 10,
+    "path_with_spaces": true,
+    "path_with_non_ascii": true,
+    "network_disabled_during_replay": true,
+    "copy_bytes_matched": true
+  },
+  "python": {
+    "runtime": {
+      "python": "3.14.10",
+      "sdk": "2.3.0",
+      "lock_sha256": "c4097bed7f12949c9af7844e4742dfb92c001570a72a120523dc9f92a0a49540",
+      "packages": [
+        [
+          "PyJWT",
+          "2.15.1"
+        ],
+        [
+          "annotated-types",
+          "0.8.0"
+        ],
+        [
+          "anyio",
+          "4.16.0"
+        ],
+        [
+          "attrs",
+          "26.1.0"
+        ],
+        [
+          "cffi",
+          "2.1.1"
+        ],
+        [
+          "click",
+          "8.5.1"
+        ],
+        [
+          "cryptography",
+          "51.0.0"
+        ],
+        [
+          "h11",
+          "0.16.0"
+        ],
+        [
+          "httpcore2",
+          "2.17.0"
+        ],
+        [
+          "httpx2",
+          "2.17.0"
+        ],
+        [
+          "idna",
+          "3.20"
+        ],
+        [
+          "jsonschema",
+          "4.26.0"
+        ],
+        [
+          "jsonschema-specifications",
+          "2025.9.1"
+        ],
+        [
+          "mcp",
+          "2.3.0"
+        ],
+        [
+          "mcp-types",
+          "2.3.0"
+        ],
+        [
+          "opentelemetry-api",
+          "1.45.3"
+        ],
+        [
+          "pycparser",
+          "3.12"
+        ],
+        [
+          "pydantic",
+          "2.14.4"
+        ],
+        [
+          "pydantic_core",
+          "2.50.5"
+        ],
+        [
+          "python-multipart",
+          "0.0.34"
+        ],
+        [
+          "referencing",
+          "0.37.0"
+        ],
+        [
+          "rpds-py",
+          "2026.9.1"
+        ],
+        [
+          "sse-starlette",
+          "3.7.1"
+        ],
+        [
+          "starlette",
+          "1.10.0"
+        ],
+        [
+          "truststore",
+          "0.10.5"
+        ],
+        [
+          "typing-inspection",
+          "0.4.5"
+        ],
+        [
+          "typing_extensions",
+          "4.16.0"
+        ],
+        [
+          "uvicorn",
+          "0.55.0"
+        ]
+      ]
+    },
+    "modes": {
+      "modern": {
+        "python_version": "3.14.10",
+        "mcp_version": "2.3.0",
+        "reproducer_sha256": "c381fa57afa274d0bb2e0b23bca9f4d2e6043363a84e19b8136d9a452305b0cc",
+        "protocol_version": "2026-07-28",
+        "checks": {
+          "protocol_negotiation": true,
+          "actual_local_tool_listing": true,
+          "structured_and_text_result": true,
+          "typed_error_status_preserved": true,
+          "progress_notification": true,
+          "request_timeout": true,
+          "lifespan_finally_cleanup": true,
+          "typed_multi_page_listing": true,
+          "pagination_cycle_rejected": true,
+          "opaque_empty_cursor_preserved": true,
+          "empty_cursor_cycle_rejected": true,
+          "tool_count_limit_rejected": true,
+          "pagination_page_limit_rejected": true
+        },
+        "success_envelope": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "current-sdk-fixture",
+              "version": ""
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"values\": [\n    2,\n    3,\n    -1\n  ],\n  \"sum\": 4,\n  \"lifespan_ready\": true\n}",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": {
+            "values": [
+              2,
+              3,
+              -1
+            ],
+            "sum": 4,
+            "lifespan_ready": true
+          },
+          "isError": false,
+          "resultType": "complete"
+        },
+        "failure_envelope": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "current-sdk-fixture",
+              "version": ""
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Error executing tool fail",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": true,
+          "resultType": "complete"
+        },
+        "local_stdio_fixture_connections": 1
+      },
+      "legacy": {
+        "python_version": "3.14.10",
+        "mcp_version": "2.3.0",
+        "reproducer_sha256": "c381fa57afa274d0bb2e0b23bca9f4d2e6043363a84e19b8136d9a452305b0cc",
+        "protocol_version": "2025-11-25",
+        "checks": {
+          "protocol_negotiation": true,
+          "actual_local_tool_listing": true,
+          "structured_and_text_result": true,
+          "typed_error_status_preserved": true,
+          "progress_notification": true,
+          "request_timeout": true,
+          "lifespan_finally_cleanup": true,
+          "typed_multi_page_listing": true,
+          "pagination_cycle_rejected": true,
+          "opaque_empty_cursor_preserved": true,
+          "empty_cursor_cycle_rejected": true,
+          "tool_count_limit_rejected": true,
+          "pagination_page_limit_rejected": true
+        },
+        "success_envelope": {
+          "_meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"values\": [\n    2,\n    3,\n    -1\n  ],\n  \"sum\": 4,\n  \"lifespan_ready\": true\n}",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": {
+            "values": [
+              2,
+              3,
+              -1
+            ],
+            "sum": 4,
+            "lifespan_ready": true
+          },
+          "isError": false,
+          "resultType": "complete"
+        },
+        "failure_envelope": {
+          "_meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "Error executing tool fail",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": true,
+          "resultType": "complete"
+        },
+        "local_stdio_fixture_connections": 1
+      }
+    }
+  },
+  "typescript": {
+    "node": "26.13.1",
+    "npm": "12.2.1",
+    "compiler": "5.9.3",
+    "sdk": "2.4.0",
+    "package_lock_sha256": "834d3a5566a77186d25443fa9c095b788181fd12e079eea8d43c11c7d77b46c1",
+    "locked_distributions": 17,
+    "clean_offline_install_from_cache": true,
+    "strict_typecheck_passed": true,
+    "hand_wired_transport_controls": [
+      {
+        "server_configuration": "default_server_versions",
+        "script_sha256": "d1ef3969ee0e96e064e5b2ba1fdd4e6c959d3c1ffdefd61bec2bb84e90baa52b",
+        "default_client_selected": "2025-11-25",
+        "modern_pin_error": "ERA_NEGOTIATION_FAILED"
+      },
+      {
+        "server_configuration": "explicit_server_versions",
+        "script_sha256": "b12a637c91f8a83ae183303b79901251f2463660f9a933375b8d8e50b3a79567",
+        "default_client_selected": "2025-11-25",
+        "modern_pin_error": "ERA_NEGOTIATION_FAILED"
+      }
+    ],
+    "factory_modes": {
+      "modern": {
+        "protocol": "2026-07-28",
+        "era": "modern",
+        "toolCount": 2,
+        "structuredSum": 4,
+        "errorPreserved": true,
+        "scriptSha256": "a3c48e5cbda3f9ca0295557674998d575fa570c9c8503b0ce9f535e5331497af"
+      },
+      "legacy": {
+        "protocol": "2025-11-25",
+        "era": "legacy",
+        "toolCount": 2,
+        "structuredSum": 4,
+        "errorPreserved": true,
+        "scriptSha256": "a3c48e5cbda3f9ca0295557674998d575fa570c9c8503b0ce9f535e5331497af"
+      }
+    }
+  },
+  "independent_sample_answer_review": {
+    "source": "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/example_evaluation.xml",
+    "source_sha256": "9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a",
+    "values_matching_keys_with_displacement": [
+      "11614.72",
+      "87.25",
+      "304.65",
+      "7.61",
+      "4.46"
+    ],
+    "projectile_trajectory_length_meters": "87.73",
+    "scope": "The second question can refer to straight-line displacement or distance along the trajectory. The exact upstream answers serve only as illustration."
+  },
+  "upstream_checkout_control": {
+    "files": [
+      {
+        "path": "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/connections.py",
+        "git_content_sha256": "9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e",
+        "autocrlf_checkout_sha256": "9db2f1ff6442010b131817c1ec127dcf29949c787e7d7948049145c0a39627a9",
+        "converted_lines": 151
+      },
+      {
+        "path": "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/evaluation.py",
+        "git_content_sha256": "49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7",
+        "autocrlf_checkout_sha256": "0797ae0f3c50bfa5d7281ebc8bc936ac89f33450aca6a36b95c4862ca8c21482",
+        "converted_lines": 373
+      },
+      {
+        "path": "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/example_evaluation.xml",
+        "git_content_sha256": "9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a",
+        "autocrlf_checkout_sha256": "4df64ca67ca193021364d4d148997b8821f392353dab73c852fa41cfaa822048",
+        "converted_lines": 22
+      },
+      {
+        "path": "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/requirements.txt",
+        "git_content_sha256": "d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7",
+        "autocrlf_checkout_sha256": "f53f4d884919bbc75bc971f62d196c6f0a443eccf2539f534fd2b66e0618c49d",
+        "converted_lines": 2
+      }
+    ],
+    "review_binding": "Exact pinned Git bytes for mirrored files. Active checkout qualification covers maintained files and research fixtures."
+  },
+  "entrypoint_tokens": {
+    "tokenizer": "CocoIndex pinned WordPiece",
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "add_special_tokens": false,
+    "baseline": {
+      "sha256": "8c1a2afa115b71d8b468d05cdfc5c0da1d5b1232e0eb9368e08062281be13176",
+      "bytes": 6312,
+      "tokens": 1329
+    },
+    "revised": {
+      "sha256": "2b8ee820a87827ed7b835853d0fd77abd0fa0780c5d5b23ab1ebcf93fb0d6575",
+      "bytes": 5761,
+      "tokens": 1252
+    }
+  },
+  "provider_requests": 0,
+  "counted_benchmark_attempts": 0
+}

@@ -1,10 +1,10 @@
 # Development status and implementation handoff
 
-This handoff uses `04a9dfa975b05756c1b292ea3a7422a1db5fd16f` as its published code baseline. The current update fixes PAX metadata ordering and restages the local release build from the locked environment. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/04a9dfa975b05756c1b292ea3a7422a1db5fd16f) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `caae7352c1f980b38d45d4196d3369cbfb3beca1` as its published code baseline. The current update qualifies two official MCP SDKs from a relocated maintained package. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/caae7352c1f980b38d45d4196d3369cbfb3beca1) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
-- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 178 files. The effective ledger records 31 completed, 282 active, and 360 pending research reviews. Revision has 10 completed, 52 active, 604 pending, and seven inapplicable entries. Evaluation has six active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 182 files. The effective ledger records 31 completed, 282 active, and 360 pending research reviews. Revision has 10 completed, 52 active, 604 pending, and seven inapplicable entries. Evaluation has six active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - Baseline and opt-in maintained ZIP export, verification, and relocation paths have native CPU evidence. The 98-file maintained control carried 24 committed package files across three skills. Export shares the committed inventory's normalized digest checks and records raw Git identities and modes. Aggregate distribution licensing and the intended Python distribution contents remain release decisions. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-02/maintained-package-delivery/controls.json)
 - Codex 0.173.0 discovered all six expected entries in each of two relocated installations. The empty control returned zero package entries. The Linux crawler admission verified 97 installed distributions, 87 provider source files, and 289 browser files. Six official public pages have native, scope-reviewed captures. [Offline client controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json) · [Linux crawler controls](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json)
@@ -59,6 +59,7 @@ This handoff uses `04a9dfa975b05756c1b292ea3a7422a1db5fd16f` as its published co
 | `636fa36c` | Preserve shared project instructions in the Claude Code guide. | The serial suite passed 3,682 tests with 202 skips. All five source resources were reviewed, the guide uses 466 pinned WordPiece tokens, and five hosted coverage reports matched 186 files. |
 | `88169398` | Shorten the mandatory-tool policy and retain the complete execution reference. | The serial suite passed 3,682 tests with 202 skips. The routine read uses 1,093 pinned WordPiece tokens, and five hosted coverage reports matched 186 files. |
 | `04a9dfa9` | Speed catalog verification and preserve coverage receipts. | The serial suite passed 3,686 tests with 202 skips. All 673 mirror checks matched. The collector retained its prior receipt under a native write limit. |
+| `caae7352` | Canonicalize retained PAX fields in source archives. | The serial suite passed 3,686 tests with 202 skips. Reversing retained PAX field order produced identical archive bytes. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -193,6 +194,30 @@ The source mode inventory describes the files at each pinned project tree. A mod
 python tools/manage_improvement_ledger.py --list-open research --limit 3
 python tools/validate_improved_skills.py --package-inventory anthropics-skills-skills-mcp-builder-skill-md --json
 ```
+
+#### Replay the maintained MCP Builder package
+
+The TypeScript SDK 2.4.0 selected `2025-11-25` by default. A client pinned to
+`2026-07-28` failed with `ERA_NEGOTIATION_FAILED` when the server connected a
+plain `StdioServerTransport`, including when the server listed both versions.
+The official `serveStdio` factory passed both eras. The Python 2.3.0 fixture
+passed 13 checks per era. The entrypoint fell from 1,329 to 1,252 tokens under
+the pinned WordPiece tokenizer. [SDK controls](../artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/controls.json) · [TypeScript fixture](../included/improved/skills/mcp-builder-current/references/typescript-contracts.md) · [Python fixture](../included/improved/skills/mcp-builder-current/references/python-contracts.md)
+
+1. Verify the committed ten-file package inventory, export it with
+   `--maintained`, and extract to a fresh path. Compare the raw Git digests,
+   normalized manifest digests, original instructions, and package notice.
+   [Maintained delivery](installation.md)
+2. From the relocated package, use the integrity-locked npm graph and a
+   hash-locked Python SDK environment. Run strict TypeScript compilation and
+   both stdio protocol modes per SDK. Retain the selected versions, structured
+   results, and error receipts. The relocated checkout copy passed this step.
+   [Native controls](../artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/controls.json)
+3. Before using the mirrored sample as evaluation input, freeze precise task
+   wording and independently verify every answer. The projectile question's
+   expected `87.25` m matches displacement. The trajectory length is `87.73` m.
+   Track the remaining upstream resource review and the independent efficacy
+   work separately. [Scoped review](../artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/review.json) · [Evaluation method](skill-improvement-method.md)
 
 #### Bind research inventories to the catalog source
 

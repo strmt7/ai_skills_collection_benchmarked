@@ -1,0 +1,8 @@
+{
+  "name": "mcp-local-contract-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {"@modelcontextprotocol/client": "2.4.0", "@modelcontextprotocol/server": "2.4.0", "zod": "4.2.0"},
+  "devDependencies": {"@types/node": "22.15.3", "typescript": "5.9.3"}
+}

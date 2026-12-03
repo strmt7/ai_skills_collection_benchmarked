@@ -46,19 +46,6 @@
       ]
     },
     {
-      "id": "mcp-sdk230-pagination",
-      "review": {
-        "path": "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
-        "sha256": "b521001d32e22ee22b0614e44d584bd4f44201695a019a4082f04752bc2330d3"
-      },
-      "sources": [
-        "included/improved/skills/mcp-builder-current/SKILL.md",
-        "included/improved/skills/mcp-builder-current/NOTICE.md",
-        "included/improved/skills/mcp-builder-current/references/python-contracts.md",
-        "included/improved/skills/mcp-builder-current/scripts/qualify_sdk.py"
-      ]
-    },
-    {
       "id": "plan-workflow-checkpoint",
       "review": {
         "path": "artifacts/research/2026-11-14/plan-workflow-checkpoint/review.json",
@@ -1010,8 +997,7 @@
         "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py",
         "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py",
         "tests/test_azure_cosmos_overlay.py",
-        "artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py",
-        "data/improved_skills_manifest.json"
+        "artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py"
       ]
     },
     {
@@ -1193,8 +1179,27 @@
       "sources": [
         "tools/normalize_release_sdist.py",
         "tests/test_normalize_release_sdist.py",
-        "artifacts/research/2026-12-03/release-archive-pax-order/reproduce.py",
-        "docs/development-status.md"
+        "artifacts/research/2026-12-03/release-archive-pax-order/reproduce.py"
+      ]
+    },
+    {
+      "id": "mcp-stdio-sdk-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/review.json",
+        "sha256": "6be0c779dbf8d959ac5dfd590a372e0aa924ff7708eacdb555d0c377ab919c66"
+      },
+      "sources": [
+        "included/improved/skills/mcp-builder-current/SKILL.md",
+        "included/improved/skills/mcp-builder-current/NOTICE.md",
+        "included/improved/skills/mcp-builder-current/references/python-contracts.md",
+        "included/improved/skills/mcp-builder-current/references/typescript-contracts.md",
+        "included/improved/skills/mcp-builder-current/scripts/qualify_sdk.py",
+        "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+        "benchmarks/dependency-regressions/mcp_builder_current_sdk.py",
+        "included/improved/skills/mcp-builder-current/scripts/typescript/package-lock.json",
+        "included/improved/skills/mcp-builder-current/scripts/typescript/package.json",
+        "docs/development-status.md",
+        "data/improved_skills_manifest.json"
       ]
     }
   ],
@@ -1506,7 +1511,10 @@
         "sha256": "b521001d32e22ee22b0614e44d584bd4f44201695a019a4082f04752bc2330d3"
       },
       "superseded_sources": [
-        ".github/workflows/mcp-python-sdk.yml"
+        ".github/workflows/mcp-python-sdk.yml",
+        "included/improved/skills/mcp-builder-current/NOTICE.md",
+        "included/improved/skills/mcp-builder-current/SKILL.md",
+        "included/improved/skills/mcp-builder-current/references/python-contracts.md"
       ]
     },
     {
@@ -2468,6 +2476,7 @@
         "sha256": "083e3b1f12c9d43e3f16627d05a55d3862985b1a17fc69c7c0db8dfb637cb0c7"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-status.md"
       ]
     },
@@ -2582,6 +2591,15 @@
       "review": {
         "path": "artifacts/research/2026-12-02/canonical-text-normalization/review.json",
         "sha256": "86e2830feb50aa3b12965d02d9a6a6210d26a1c1eba88005e02afd499786a310"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/release-archive-pax-order/review.json",
+        "sha256": "a75c84f461c6ff24e640a33e39df9bde501d73278cc080afe8bd507b35f7b8db"
       },
       "superseded_sources": [
         "docs/development-status.md"

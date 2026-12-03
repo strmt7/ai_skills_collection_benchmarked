@@ -576,6 +576,11 @@
           "path": "artifacts/research/2026-12-02/claude-md-shared-instructions/review.json",
           "sha256": "a3622d2176cab41897bd948b3669cae261a09613504c02cf9d4695c587536a9e",
           "scope": "All five pinned OpenDirectory instruction-generator resources, documented shared instruction routing and native offline path and command controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/review.json",
+          "sha256": "6be0c779dbf8d959ac5dfd590a372e0aa924ff7708eacdb555d0c377ab919c66",
+          "scope": "Pinned TypeScript and Python MCP local stdio controls with two explicit protocol eras, exact maintained package sources, shorter entrypoint, and scoped upstream helper review."
         }
       ]
     },

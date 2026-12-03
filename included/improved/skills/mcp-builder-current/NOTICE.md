@@ -14,3 +14,7 @@ evidence. The original mirrored package remains unchanged.
 Modified on 14 November 2026: qualified Python 3.14.10 and MCP 2.3.0;
 preserved opaque empty-string pagination cursors; added tool-count bounds and
 controls for empty cursors, cycles and page/tool limits.
+
+Modified on 3 December 2026. Added the authored TypeScript local stdio fixture
+and locked dependency graph. Qualified Node 26.13.1 with the official TypeScript
+MCP SDK 2.4.0 for modern discovery and the legacy handshake.

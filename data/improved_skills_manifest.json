@@ -65,14 +65,18 @@
       "license_source_sha": "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c",
       "original_path": "included/improved/skills/mcp-builder-current/provenance/original-SKILL.md",
       "overlay_path": "included/improved/skills/mcp-builder-current",
-      "overlay_sha256": "8c1a2afa115b71d8b468d05cdfc5c0da1d5b1232e0eb9368e08062281be13176",
+      "overlay_sha256": "2b8ee820a87827ed7b835853d0fd77abd0fa0780c5d5b23ab1ebcf93fb0d6575",
       "package_file_sha256": {
         "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-        "NOTICE.md": "6f4e6d1aae9b132c491bc7a7e522ce67204510a99e02f9837d3775011c93c895",
-        "SKILL.md": "8c1a2afa115b71d8b468d05cdfc5c0da1d5b1232e0eb9368e08062281be13176",
+        "NOTICE.md": "eb6baa4b541d26621b822eca3b546bb5d8ccca789ba5d81fc3e5c05a59c7ecec",
+        "SKILL.md": "2b8ee820a87827ed7b835853d0fd77abd0fa0780c5d5b23ab1ebcf93fb0d6575",
         "provenance/original-SKILL.md": "0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295",
-        "references/python-contracts.md": "7483ffb98125522aafa2f5544179cb4d7cbccf2ba262e37fcef7e64d4c4957e2",
-        "scripts/qualify_sdk.py": "c381fa57afa274d0bb2e0b23bca9f4d2e6043363a84e19b8136d9a452305b0cc"
+        "references/python-contracts.md": "232e166456d12b1f791b0d76ec3d53dee3c5cebec37440c7dd5812fb35a3050f",
+        "references/typescript-contracts.md": "096e74153d052f09106551f669585159c3b8bc5abf85d25a7df88026c42dff2c",
+        "scripts/qualify_sdk.py": "c381fa57afa274d0bb2e0b23bca9f4d2e6043363a84e19b8136d9a452305b0cc",
+        "scripts/typescript/package-lock.json": "834d3a5566a77186d25443fa9c095b788181fd12e079eea8d43c11c7d77b46c1",
+        "scripts/typescript/package.json": "f3c6c7671f190a6bebc70eebfaad4d885c786414ed57159a305252ff3241798c",
+        "scripts/typescript/qualify.mts": "a3c48e5cbda3f9ca0295557674998d575fa570c9c8503b0ce9f535e5331497af"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "anthropics-skills-skills-mcp-builder-skill-md",

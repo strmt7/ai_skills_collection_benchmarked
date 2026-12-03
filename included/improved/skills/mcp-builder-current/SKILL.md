@@ -2,7 +2,7 @@
 name: mcp-builder-current
 description: Build, migrate, or test MCP servers and clients with explicit protocol versions, installed SDK contracts, bounded tool execution, and independently verified workflow outcomes. Use for MCP integrations, not ordinary API clients or unrelated code review.
 license: Apache-2.0
-compatibility: Python examples require Python 3.11+ and the official MCP 2.x SDK; qualified with Python 3.14.10 and MCP 2.3.0. Other SDKs and remote transports need their own qualification.
+compatibility: Python examples require Python 3.11+. Local stdio qualified with Python 3.14.10 and MCP 2.3.0, and Node 26.13.1 and TypeScript MCP 2.4.0.
 metadata:
   source: anthropics/skills
   source-commit: 2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c
@@ -19,22 +19,14 @@ consequential missing choices.
 
 ## Bind protocol and SDK behavior
 
-Resolve current stable packages through their official release metadata, then
-pin a reproducible environment and inspect the installed APIs. Record both the
-requested protocol and the version actually selected. A recent SDK does not
-mean every connection uses the newest protocol.
+Pin official release dependencies. Verify the installed API and exercise the
+chosen language and transport. Record the requested and negotiated revisions.
+Choose and test any legacy fallback explicitly.
 
-For Python MCP 2.3.0, `MCPServer` replaces the removed SDK `FastMCP` class.
-The 2026-07-28 stateless protocol uses discovery; `ClientSession.initialize()`
-negotiates the older handshake era. Use `discover()` for a known modern peer.
-Support legacy fallback only as an explicit compatibility policy, recording the
-selected version. Do not invent support by changing a version string.
-
-Read [the tested Python contracts](references/python-contracts.md) for exact
-client/server calls. Use the installed TypeScript SDK's types and current
-official examples when the project uses TypeScript; the older mirrored guide
-is a historical baseline, and TypeScript examples are not qualified by Python
-results. Compile and exercise the chosen language and transport.
+- [Python MCP 2.3.0](references/python-contracts.md) uses `MCPServer` and
+  `discover()` for `2026-07-28`. Use `initialize()` for the legacy handshake.
+- [TypeScript MCP 2.4.0](references/typescript-contracts.md) defaults to legacy.
+  Use `serveStdio` on the server and pin `2026-07-28` on the client for modern stdio.
 
 ## Design bounded, authorized operations
 

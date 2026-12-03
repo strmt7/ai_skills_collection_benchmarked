@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "caae7352c1f980b38d45d4196d3369cbfb3beca1",
+  "scope": "Maintained MCP Builder Python and TypeScript SDK contracts over local stdio, scoped review of the original helper scripts, and exact maintained package identities.",
+  "source_sha256": {
+    "included/improved/skills/mcp-builder-current/SKILL.md": "2b8ee820a87827ed7b835853d0fd77abd0fa0780c5d5b23ab1ebcf93fb0d6575",
+    "included/improved/skills/mcp-builder-current/NOTICE.md": "eb6baa4b541d26621b822eca3b546bb5d8ccca789ba5d81fc3e5c05a59c7ecec",
+    "included/improved/skills/mcp-builder-current/references/python-contracts.md": "232e166456d12b1f791b0d76ec3d53dee3c5cebec37440c7dd5812fb35a3050f",
+    "included/improved/skills/mcp-builder-current/references/typescript-contracts.md": "096e74153d052f09106551f669585159c3b8bc5abf85d25a7df88026c42dff2c",
+    "included/improved/skills/mcp-builder-current/scripts/qualify_sdk.py": "c381fa57afa274d0bb2e0b23bca9f4d2e6043363a84e19b8136d9a452305b0cc",
+    "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts": "a3c48e5cbda3f9ca0295557674998d575fa570c9c8503b0ce9f535e5331497af",
+    "benchmarks/dependency-regressions/mcp_builder_current_sdk.py": "725fd09153111498be89e934c78f3adc7e45b135e97f2c257c564c186f66adf5",
+    "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/connections.py": "9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e",
+    "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/evaluation.py": "49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7",
+    "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/example_evaluation.xml": "9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a",
+    "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/requirements.txt": "d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7",
+    "included/improved/skills/mcp-builder-current/scripts/typescript/package-lock.json": "834d3a5566a77186d25443fa9c095b788181fd12e079eea8d43c11c7d77b46c1",
+    "included/improved/skills/mcp-builder-current/scripts/typescript/package.json": "f3c6c7671f190a6bebc70eebfaad4d885c786414ed57159a305252ff3241798c",
+    "docs/development-status.md": "818e246ec8fd8653776476dc6cf5d88c822234f46abc1f21835e6d182609bd51",
+    "data/improved_skills_manifest.json": "7502bc50a7478f8fb5af8cd2b8b608334d1fd3c09bd288db3b9a4ceb7d14c66f"
+  },
+  "artifacts": {
+    "controls.json": "ec5cc9ff1a83f00b7d1ab339aa5a3879e1736fbdc589b904768adfdef8e9c4a3"
+  },
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/mcp-builder-current/SKILL.md",
+      "first_line": 1,
+      "last_line": 100,
+      "sha256": "2b8ee820a87827ed7b835853d0fd77abd0fa0780c5d5b23ab1ebcf93fb0d6575"
+    },
+    {
+      "path": "included/improved/skills/mcp-builder-current/NOTICE.md",
+      "first_line": 1,
+      "last_line": 20,
+      "sha256": "eb6baa4b541d26621b822eca3b546bb5d8ccca789ba5d81fc3e5c05a59c7ecec"
+    },
+    {
+      "path": "included/improved/skills/mcp-builder-current/references/python-contracts.md",
+      "first_line": 1,
+      "last_line": 48,
+      "sha256": "232e166456d12b1f791b0d76ec3d53dee3c5cebec37440c7dd5812fb35a3050f"
+    },
+    {
+      "path": "included/improved/skills/mcp-builder-current/references/typescript-contracts.md",
+      "first_line": 1,
+      "last_line": 42,
+      "sha256": "096e74153d052f09106551f669585159c3b8bc5abf85d25a7df88026c42dff2c"
+    },
+    {
+      "path": "included/improved/skills/mcp-builder-current/scripts/qualify_sdk.py",
+      "first_line": 1,
+      "last_line": 238,
+      "sha256": "c381fa57afa274d0bb2e0b23bca9f4d2e6043363a84e19b8136d9a452305b0cc"
+    },
+    {
+      "path": "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+      "first_line": 1,
+      "last_line": 72,
+      "sha256": "a3c48e5cbda3f9ca0295557674998d575fa570c9c8503b0ce9f535e5331497af"
+    },
+    {
+      "path": "benchmarks/dependency-regressions/mcp_builder_current_sdk.py",
+      "first_line": 1,
+      "last_line": 191,
+      "sha256": "725fd09153111498be89e934c78f3adc7e45b135e97f2c257c564c186f66adf5"
+    },
+    {
+      "path": "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/connections.py",
+      "first_line": 1,
+      "last_line": 151,
+      "sha256": "9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e"
+    },
+    {
+      "path": "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/evaluation.py",
+      "first_line": 1,
+      "last_line": 373,
+      "sha256": "49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7"
+    },
+    {
+      "path": "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/example_evaluation.xml",
+      "first_line": 1,
+      "last_line": 22,
+      "sha256": "9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a"
+    },
+    {
+      "path": "included/skills/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/scripts/requirements.txt",
+      "first_line": 1,
+      "last_line": 2,
+      "sha256": "d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7"
+    }
+  ],
+  "observations": [
+    "Both legacy and modern Python fixtures passed 13 checks each in a fresh locked environment.",
+    "The modern TypeScript pin failed with hand-wired stdio even when both server versions were explicitly supplied. The SDK stdio factory served both protocol eras, preserving the structured sum and deliberate tool error.",
+    "A relocated copy passed a clean offline npm install, strict compilation, and both SDKs’ stdio controls.",
+    "The original evaluator follows up after the first tool call in a multi-call assistant response and collects only one text block. Its example set includes an ambiguous distance question. The pinned original package was preserved.",
+    "The maintained guide and package fixture cover local behavior. Remote transports, automatic fallback, full original resource review, and independent efficacy remain separate work."
+  ]
+}
