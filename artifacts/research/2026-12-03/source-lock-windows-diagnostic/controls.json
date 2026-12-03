@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "472b877d31a474f1ad845564b3bf3effd97e2c0e",
+  "hosted_run_id": 47178835204,
+  "windows_job_id": 144512093763,
+  "failure": "Missing-file diagnostic carries a Python representation of the path, including escaped Windows path separators.",
+  "windows_hosted_tests": {
+    "passed": 3850,
+    "failed": 1,
+    "skipped": 95
+  },
+  "synthetic_json_diagnostic": {
+    "original_assertion_passes": false,
+    "revised_assertion_passes": true
+  },
+  "candidate_test_sha256": "c47704f4150d692cc76f43d14acccc8a184b5de5b8408e45c151f807e4564268"
+}

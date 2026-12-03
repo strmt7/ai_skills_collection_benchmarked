@@ -46,7 +46,7 @@ tasks as the repository rules allow.
 - [Detached skill delivery](../artifacts/research/2026-11-26/detached-skill-installation/review.json)
   covers a two-skill installation, native discovery, fresh provider setup, and
   a source-bound search in a separate Git project. Use the
-  [package instructions](installation.md#export-a-portable-installation) to extend
+  [package instructions](installation.md#export-and-verify-a-portable-zip) to extend
   qualification to more skills and supported clients.
 - The frozen Prometheus source builds offline with the staged Go SDK. The
   original publisher verifier ran all 19 cases on the starting tree, with two

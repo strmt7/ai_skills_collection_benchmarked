@@ -118,6 +118,22 @@ def test_documentation_local_links_resolve():
     assert not broken
 
 
+def test_installation_handoff_section_and_legacy_anchor_resolve():
+    handoff = (ROOT / "docs/development-handoff.md").read_text(encoding="utf-8")
+    installation = (ROOT / "docs/installation.md").read_text(encoding="utf-8")
+    fragments = {
+        target.partition("#")[2] for target in LOCAL_LINK.findall(handoff) if target.startswith("installation.md#")
+    }
+    headings = {
+        re.sub(r"[^a-z0-9_-]", "", label.lower().replace(" ", "-"))
+        for label in re.findall(r"^#{1,6} +(.+)$", installation, re.MULTILINE)
+    }
+    anchors = headings | set(re.findall(r'<a name="([^"]+)"></a>', installation))
+
+    assert fragments and fragments <= anchors
+    assert "export-a-portable-installation" in anchors
+
+
 def test_agent_instructions_link_the_skill_review_method():
     text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
     assert "](docs/skill-improvement-method.md)" in text

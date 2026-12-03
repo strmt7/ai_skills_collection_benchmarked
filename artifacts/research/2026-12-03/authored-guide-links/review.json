@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "472b877d31a474f1ad845564b3bf3effd97e2c0e",
+  "scope": "Authored local Markdown section links and an installation heading compatibility anchor.",
+  "source_sha256": {
+    "docs/development-handoff.md": "fd1c7f1c29eb974f65d9461bfb5981c62db5702b3c4f5f700841ea04780c4762",
+    "docs/installation.md": "352ed89724eda4476f770777eb8025239df3aab28034ed503a7524f8aa994f52",
+    "tests/test_documentation_contracts.py": "37f214518fb94efc4bafadbb5ac4ace7f4f7e81dbc9f845ae2acf553bc4ad280"
+  },
+  "artifacts": {
+    "controls.json": "16e97b02648926a9d9a3e076dc8b5e7df5cb1c2f8c0ea384c5bfa85fc7d2213a"
+  },
+  "observations": [
+    "One stale installation link was found and corrected across 160 root guides.",
+    "The previous section URL still resolves through a custom anchor."
+  ]
+}

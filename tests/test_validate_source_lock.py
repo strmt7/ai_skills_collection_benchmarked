@@ -143,7 +143,8 @@ def test_json_mode_reports_unreadable_or_invalid_locks(monkeypatch, tmp_path, ca
     report = json.loads(captured.out)
     assert report["mode"] == "offline" and report["ok"] is False
     assert report["checked_mirror_skills"] == 0
-    assert len(report["errors"]) == 1 and str(path) in report["errors"][0]
+    expected_path = repr(str(path)) if contents is None else str(path)
+    assert len(report["errors"]) == 1 and expected_path in report["errors"][0]
     assert captured.err == ""
 
 

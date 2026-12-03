@@ -1,0 +1,444 @@
+{
+  "catalog_source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "631d23618023e2ab5ca74dfac823c26648811158c12fa3f938954991f0319c36",
+    "skill_file_sha256": "5933f0ba4ba588c832a1ec0ec7c9db58f95c95c770940e909240bd5cbdb92509"
+  },
+  "common_benchmark_admission": false,
+  "counted_model_attempts": 0,
+  "documented_job_control": {
+    "gitlab_instance_invoked": false,
+    "job_actions": [
+      {
+        "case": "branch push without MR",
+        "verify": "on_success"
+      },
+      {
+        "case": "branch push with MR",
+        "verify": "no_pipeline"
+      },
+      {
+        "case": "merge-request event",
+        "verify": "on_success"
+      },
+      {
+        "case": "tag push",
+        "verify": "on_success"
+      },
+      {
+        "case": "schedule with MR",
+        "verify": "on_success"
+      },
+      {
+        "case": "trigger with MR",
+        "verify": "on_success"
+      },
+      {
+        "case": "downstream pipeline with MR",
+        "verify": "on_success"
+      },
+      {
+        "case": "web event outside example scope",
+        "verify": "no_pipeline"
+      },
+      {
+        "case": "child event outside example scope",
+        "verify": "no_pipeline"
+      },
+      {
+        "case": "push without a branch or tag",
+        "verify": "no_pipeline"
+      },
+      {
+        "case": "main push with MR",
+        "verify": "no_pipeline"
+      },
+      {
+        "case": "unrecognized event",
+        "verify": "no_pipeline"
+      }
+    ],
+    "matching_workflow_decisions": true,
+    "native_workflow_cases_reproduced": 12,
+    "network_isolated": true,
+    "result_sha256": "2741d47393137eca9ec0e7ab086bde52823109a61f82c13db4ed3b836e9ce580"
+  },
+  "gitlab_expression_subject": {
+    "pinned_support_gem_identities": {
+      "activesupport": {
+        "gem_bytes": 251392,
+        "gem_sha256": "5675c9770dac93e371412684249f9dc3c8cec104efd0624362a520ae685c7b10",
+        "url": "https://rubygems.org/gems/activesupport-7.2.3.gem",
+        "version": "7.2.3"
+      },
+      "concurrent-ruby": {
+        "gem_bytes": 350720,
+        "gem_sha256": "6b56837e1e7e5292f9864f34b69c5a2cbc75c0cf5338f1ce9903d10fa762d5ab",
+        "url": "https://rubygems.org/gems/concurrent-ruby-1.3.6.gem",
+        "version": "1.3.6"
+      },
+      "i18n": {
+        "gem_bytes": 46592,
+        "gem_sha256": "ceba573f8138ff2c0915427f1fc5bdf4aa3ab8ae88c8ce255eb3ecf0a11a5d0f",
+        "url": "https://rubygems.org/gems/i18n-1.14.7.gem",
+        "version": "1.14.7"
+      }
+    },
+    "reproducer_sha256": "255a0777de85b97523ca17d44bcf4835a1fe8e9d22a121f1dd60f05838d6ff0b",
+    "source_sha256": {
+      "Gemfile.lock": "cd09f53d7952498cc91f6747674218d6c49276db432087bf7a5300432395a1be",
+      "gems/gitlab-utils/lib/gitlab/utils/strong_memoize.rb": "7b979d08b1603f75879a590bd7f7c75c13203dc8ebe548e431c27a3ab82ef125",
+      "lib/gitlab/ci/config/entry/rules.rb": "723264081195f148c096b1e2d7890c66f03ed3295fd30f056237979c407b3873",
+      "lib/gitlab/ci/config/entry/workflow.rb": "ee780e7b1bad2a8398b623fb591aa3ac4f13f3228901e0f46db3b527cf7d56d3",
+      "lib/gitlab/ci/pipeline/expression.rb": "291054ef189f4cd810c95451c70d633fe5786365b17a56f73284405b4b71a63e",
+      "lib/gitlab/ci/pipeline/expression/lexeme/and.rb": "e18e00cde4b693bb32732455de96cdedd9b9d036cde76b697d522948687c80a0",
+      "lib/gitlab/ci/pipeline/expression/lexeme/base.rb": "d24933816219b61f85f3feb17029196eeb076a66a7cc5fa6febfa895158ddec0",
+      "lib/gitlab/ci/pipeline/expression/lexeme/boolean.rb": "0f648f8f9b44a2d3bb76a29db70002639abbb741674ce3a994a387cc9b286ae8",
+      "lib/gitlab/ci/pipeline/expression/lexeme/equals.rb": "40bb92f9c7a043d76b6d1a5183e349a763581a5017cc44b0f3b8234a624d44f5",
+      "lib/gitlab/ci/pipeline/expression/lexeme/input.rb": "9f489212dcdbb528e1692b46d5dbe8e9d4f69acd840fd4d806aba297e855f631",
+      "lib/gitlab/ci/pipeline/expression/lexeme/logical_operator.rb": "3648e8eb22300fd8355ae74a994632dc11bf1e5b507fc7e53ded23920956ce1e",
+      "lib/gitlab/ci/pipeline/expression/lexeme/matches.rb": "31a87b3a2d3b42b3a7dc192907b044bb8aa0442f49b00391ed711657e3f7e720",
+      "lib/gitlab/ci/pipeline/expression/lexeme/not.rb": "0184e3bed046fcdec8de81cb9aaaf3ba19ce72a7232254260877fb9483d8a26c",
+      "lib/gitlab/ci/pipeline/expression/lexeme/not_equals.rb": "fa1941231cf9e75cf05d2e277050230425b60acffefe5ace34e04bb62b13d4d2",
+      "lib/gitlab/ci/pipeline/expression/lexeme/not_matches.rb": "740e6042c27ecfd81de06ae67fad8a6a01fcc7bede39d31a4ce850683e72a511",
+      "lib/gitlab/ci/pipeline/expression/lexeme/null.rb": "09ecd8286d5b155e7501a039c96a0e5e3fa947c946f93def0a3952832941290e",
+      "lib/gitlab/ci/pipeline/expression/lexeme/operator.rb": "e64962f9755e44d8907f627259c71625c46b67825e280ed7161dec256be1447d",
+      "lib/gitlab/ci/pipeline/expression/lexeme/or.rb": "73e912269bc8b9e0e64ad8c48e66a1fdd626551381db084e9a69f74c2ff06657",
+      "lib/gitlab/ci/pipeline/expression/lexeme/parenthesis_close.rb": "d295f4739724d3d5f9d1f26586ff99ba6a0ed82fa1ea3bedb741cb01759de053",
+      "lib/gitlab/ci/pipeline/expression/lexeme/parenthesis_open.rb": "1266faecc72365cd8cb8a05825484c60ffc0dcd68c9a4127c5b796033fd6f50e",
+      "lib/gitlab/ci/pipeline/expression/lexeme/pattern.rb": "216317de6fbbb5c9728357b0da02dcb84076b77cd779ca8bf3570556a8455d57",
+      "lib/gitlab/ci/pipeline/expression/lexeme/pattern/regular_expression.rb": "b5a85151a712fd4b6fbcd96516ff7d472dd83f3fb7626e7c22b99784663c2f60",
+      "lib/gitlab/ci/pipeline/expression/lexeme/string.rb": "e629514a887abf062060813fcc3d21addd6c5d1d938f24d2ec31de482f804bc2",
+      "lib/gitlab/ci/pipeline/expression/lexeme/unary_operator.rb": "5b28c3cc5262160b2981001b37a0fc939bd2949f1897d90c1c68ea34139c2ea3",
+      "lib/gitlab/ci/pipeline/expression/lexeme/value.rb": "a6c5ee800ef44f200a22b4cb595ab2457e6c704809b5069b231f712b3d6dc69e",
+      "lib/gitlab/ci/pipeline/expression/lexeme/variable.rb": "5d1d7e8e72aef1789af5c1f1383eaf6b3669d14f48889bc0efb3697f3a4b6244",
+      "lib/gitlab/ci/pipeline/expression/lexer.rb": "da9d796c24d89018a0389bd3114004b7e61b2292da5a14b1f6d2856500214e7f",
+      "lib/gitlab/ci/pipeline/expression/parser.rb": "c4d4293ea72eb3c8000afe8811c487496d888e10868c060fcf0a022f3ee308f4",
+      "lib/gitlab/ci/pipeline/expression/statement.rb": "74070d8f215ad3d23bc466e6937825dcc5f636ab837eb4b5840e8070a0e86914",
+      "lib/gitlab/ci/pipeline/expression/token.rb": "6e991fa4b68b3a04bf36a176c708e0d997c5ea97663c8224529f8f8ab27ea3d6",
+      "lib/gitlab/ci/variables/collection.rb": "371fccac0ef8c2de6fdaaa54c13a96c03954f2848c979fb77407d2f801b51118"
+    },
+    "source_tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa"
+  },
+  "native_client_discovery": {
+    "binary_sha256": "fd23df981d9e8453e0ce40dd40017ea0d171bc46d78e47dde3ce793ee31d9d63",
+    "codex_release": "0.173.0",
+    "model_requests": 0,
+    "native_methods": [
+      "initialize",
+      "initialized",
+      "skills/list"
+    ],
+    "native_result_sha256": "828be912dc62d7d15bd563ffc2ad4c1b727dc83c887a535fc697441c3c70321f",
+    "network_isolated": true,
+    "private_empty_profile": true,
+    "resource_sha256": {
+      "NOTICE.md": "c5923d50b86b6f1ed3a9c29dd9f35e195abacac10e442434ae1fea097d32d0d6",
+      "SKILL.md": "712fe9a5def0f88f62e0c98a359cbe1b09fa620dc47367789d72744633a62a8c",
+      "pipeline-sources.yml": "6c2253d32c8352ed8331a058f82b273f443814d3b077c7b8aede11c72934e68d"
+    },
+    "workspaces": [
+      {
+        "enabled_local_routes": 1,
+        "errors": 0,
+        "guide_installed": true
+      },
+      {
+        "enabled_local_routes": 0,
+        "errors": 0,
+        "guide_installed": false
+      }
+    ]
+  },
+  "native_expression_control": {
+    "archived_main_push_and_merge_request_both_admitted": true,
+    "conditions_validated": 5,
+    "counted_model_attempts": 0,
+    "event_decisions": [
+      {
+        "case": "branch push without MR",
+        "decision": "on_success",
+        "event": "push"
+      },
+      {
+        "case": "branch push with MR",
+        "decision": "never",
+        "event": "push"
+      },
+      {
+        "case": "merge-request event",
+        "decision": "on_success",
+        "event": "merge_request_event"
+      },
+      {
+        "case": "tag push",
+        "decision": "on_success",
+        "event": "push"
+      },
+      {
+        "case": "schedule with MR",
+        "decision": "on_success",
+        "event": "schedule"
+      },
+      {
+        "case": "trigger with MR",
+        "decision": "on_success",
+        "event": "trigger"
+      },
+      {
+        "case": "downstream pipeline with MR",
+        "decision": "on_success",
+        "event": "pipeline"
+      },
+      {
+        "case": "web event outside example scope",
+        "decision": "no_match",
+        "event": "web"
+      },
+      {
+        "case": "child event outside example scope",
+        "decision": "no_match",
+        "event": "parent_pipeline"
+      },
+      {
+        "case": "push without a branch or tag",
+        "decision": "no_match",
+        "event": "push"
+      },
+      {
+        "case": "main push with MR",
+        "decision": "never",
+        "event": "push"
+      },
+      {
+        "case": "unrecognized event",
+        "decision": "no_match",
+        "event": "other"
+      }
+    ],
+    "full_gitlab_instance_invoked": false,
+    "gitlab_expression_evaluator": true,
+    "network_isolated": true,
+    "ruby_version": "3.3.10"
+  },
+  "official_gitlab_documentation": [
+    {
+      "reviewed_lines": [
+        {
+          "line": 142,
+          "text": "If you use both pipeline types at the same time, [duplicate pipelines](https://docs.gitlab.com/ci/jobs/job_rules/#avoid-duplicate-pipelines) might run at the same time. To prevent duplicate pipelines, use the [`CI_OPEN_MERGE_REQUESTS` variable](https://docs.gitlab.com/ci/variables/predefined_variabl"
+        },
+        {
+          "line": 154,
+          "text": "- if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS"
+        },
+        {
+          "line": 172,
+          "text": "- if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == \"push\""
+        },
+        {
+          "line": 177,
+          "text": "[Triggered pipelines](https://docs.gitlab.com/ci/triggers/) that run on a branch have a `$CI_COMMIT_BRANCH` set and could be blocked by a similar rule. Triggered pipelines have a pipeline source of `trigger` or `pipeline`, so `&& $CI_PIPELINE_SOURCE == \"push\"` ensures the rule does not block trigger"
+        }
+      ],
+      "sha256": "ad5886d9d6d10b68df3aff2c5da4b0938229750a55632eaffc5a88699a1c7b7d",
+      "status_code": 200,
+      "url": "https://docs.gitlab.com/ci/yaml/workflow/"
+    },
+    {
+      "reviewed_lines": [
+        {
+          "line": 104,
+          "text": "Rules are evaluated in order until the first match. When a match is found, the job is either included or excluded from the pipeline, depending on the configuration."
+        },
+        {
+          "line": 149,
+          "text": "If you use a `when` clause as the final rule (not including `when: never`), two simultaneous pipelines may start. Both push pipelines and merge request pipelines can be triggered by the same event (a push to the source branch for an open merge request). See how to [avoid duplicate pipelines](https:/"
+        },
+        {
+          "line": 325,
+          "text": "## Avoid duplicate pipelines[](https://docs.gitlab.com/ci/jobs/job_rules/#avoid-duplicate-pipelines \"Permalink\")"
+        },
+        {
+          "line": 340,
+          "text": "To avoid duplicate pipelines, you can:"
+        },
+        {
+          "line": 354,
+          "text": "You can also avoid duplicate pipelines by changing the job rules to avoid either push (branch) pipelines or merge request pipelines. However, if you use a `- when: always` rule without `workflow: rules`, GitLab displays a [pipeline warning](https://docs.gitlab.com/ci/debugging/#pipeline-warnings)."
+        },
+        {
+          "line": 649,
+          "text": "* [Avoid duplicate pipelines](https://docs.gitlab.com/ci/jobs/job_rules/#avoid-duplicate-pipelines)"
+        },
+        {
+          "line": 391,
+          "text": "For every change pushed to the branch with an open merge request, duplicate pipelines run. One branch pipeline runs a single job (`job-with-no-rules`), and one merge request pipeline runs the other job (`job-with-rules`). Jobs with no rules default to [`except: merge_requests`](https://docs.gitlab.c"
+        }
+      ],
+      "sha256": "9dffb45d34ff96d618ffb3209879dcf074bdef163858f0a0b1dd9baf5be31ee3",
+      "status_code": 200,
+      "url": "https://docs.gitlab.com/ci/jobs/job_rules/"
+    }
+  ],
+  "pinned_source_inventory": {
+    "resources": {
+      ".gitignore": {
+        "exists_in_mirror": true,
+        "mirror_matches_git_blob": true,
+        "mirror_physical_lines": 9,
+        "mirrored_sha256": "8e695554c3aae03bd25e3e7e7691f5cfc6e2e69dcc573e89207f08837182eee6",
+        "mode": "100644",
+        "path": "devops-skills-plugin/skills/gitlab-ci-generator/.gitignore",
+        "raw_or_line_ending_match": "exact",
+        "sha": "8af56cd078c5026596b278d0f39b49d4513fe76f",
+        "size": 107
+      },
+      "SKILL.md": {
+        "exists_in_mirror": true,
+        "mirror_matches_git_blob": true,
+        "mirror_physical_lines": 1216,
+        "mirrored_sha256": "5933f0ba4ba588c832a1ec0ec7c9db58f95c95c770940e909240bd5cbdb92509",
+        "mode": "100644",
+        "path": "devops-skills-plugin/skills/gitlab-ci-generator/SKILL.md",
+        "raw_or_line_ending_match": "exact",
+        "sha": "bf07b2b3ae84650e11289ae1d77366b37185db0a",
+        "size": 43464
+      },
+      "assets/templates/basic-pipeline.yml": {
+        "exists_in_mirror": true,
+        "mirror_matches_git_blob": false,
+        "mirror_physical_lines": 281,
+        "mirror_size": 7861,
+        "mirrored_sha256": "1e946446d12ca6a324304cf1b5a4d0fc88ad883a4dbe56e7c7fbd7a2870bdeb7",
+        "mode": "100644",
+        "path": "devops-skills-plugin/skills/gitlab-ci-generator/assets/templates/basic-pipeline.yml",
+        "raw_or_line_ending_match": "final_newline_only",
+        "sha": "a76a32fa37d98b6b978a7045957074cfadaba5e5",
+        "size": 7860
+      },
+      "assets/templates/docker-build.yml": {
+        "exists_in_mirror": true,
+        "mirror_matches_git_blob": false,
+        "mirror_physical_lines": 319,
+        "mirror_size": 8764,
+        "mirrored_sha256": "5caf720114b4f37890d9054e01aa9c35c3010a995db577cb60025d84ecff8a5f",
+        "mode": "100644",
+        "path": "devops-skills-plugin/skills/gitlab-ci-generator/assets/templates/docker-build.yml",
+        "raw_or_line_ending_match": "final_newline_only",
+        "sha": "906a67b8933cc47775d9e837cf49bea00b481489",
+        "size": 8763
+      },
+      "assets/templates/kubernetes-deploy.yml": {
+        "exists_in_mirror": true,
+        "mirror_matches_git_blob": false,
+        "mirror_physical_lines": 449,
+        "mirror_size": 11089,
+        "mirrored_sha256": "9bfb90ce52f4f798e5ac76322653dd8c74fd442275cb6db3133898a8bb8dcad6",
+        "mode": "100644",
+        "path": "devops-skills-plugin/skills/gitlab-ci-generator/assets/templates/kubernetes-deploy.yml",
+        "raw_or_line_ending_match": "final_newline_only",
+        "sha": "6e56f1b797a3d269f5ca426174acea502e4d5505",
+        "size": 11088
+      },
+      "assets/templates/multi-project.yml": {
+        "exists_in_mirror": true,
+        "mirror_matches_git_blob": false,
+        "mirror_physical_lines": 348,
+        "mirror_size": 8394,
+        "mirrored_sha256": "0160460f1ee12913667527e75273474f354987cf7fe5e79fd00cfd539c49fb25",
+        "mode": "100644",
+        "path": "devops-skills-plugin/skills/gitlab-ci-generator/assets/templates/multi-project.yml",
+        "raw_or_line_ending_match": "final_newline_only",
+        "sha": "4d68527925f88d0658eaafbffa57e357a9f71644",
+        "size": 8393
+      },
+      "references/best-practices.md": {
+        "exists_in_mirror": true,
+        "mirror_matches_git_blob": true,
+        "mirror_physical_lines": 921,
+        "mirrored_sha256": "b1638949de1cff441c062e9382f96a8a9a8c12ebcb083b9c4f96179abf577157",
+        "mode": "100644",
+        "path": "devops-skills-plugin/skills/gitlab-ci-generator/references/best-practices.md",
+        "raw_or_line_ending_match": "exact",
+        "sha": "acab884664b8273b09e56c356ef3324b8b8648e7",
+        "size": 17359
+      },
+      "references/common-patterns.md": {
+        "exists_in_mirror": true,
+        "mirror_matches_git_blob": false,
+        "mirror_physical_lines": 976,
+        "mirror_size": 20126,
+        "mirrored_sha256": "4419c017b3c3b65b072874dda5309eaf44259c8119ad0cd87c620bf5800a0b18",
+        "mode": "100644",
+        "path": "devops-skills-plugin/skills/gitlab-ci-generator/references/common-patterns.md",
+        "raw_or_line_ending_match": "final_newline_only",
+        "sha": "fd0c40c8f702c2c0f568b36ea3ae8c447225f978",
+        "size": 20125
+      },
+      "references/gitlab-ci-reference.md": {
+        "exists_in_mirror": true,
+        "mirror_matches_git_blob": false,
+        "mirror_physical_lines": 1047,
+        "mirror_size": 18296,
+        "mirrored_sha256": "ed419df4e86aadbc24d782db5bffe24a306117916c6b3419aaf8107aaf17c45d",
+        "mode": "100644",
+        "path": "devops-skills-plugin/skills/gitlab-ci-generator/references/gitlab-ci-reference.md",
+        "raw_or_line_ending_match": "final_newline_only",
+        "sha": "3fe26ab09ca4c46379b87980d42c102de88d8f2e",
+        "size": 18295
+      },
+      "references/security-guidelines.md": {
+        "exists_in_mirror": true,
+        "mirror_matches_git_blob": false,
+        "mirror_physical_lines": 758,
+        "mirror_size": 15919,
+        "mirrored_sha256": "d9f2ec8cb77ce31271972c1bee56917ea7cbc89928bafc04a51d7c967658ca47",
+        "mode": "100644",
+        "path": "devops-skills-plugin/skills/gitlab-ci-generator/references/security-guidelines.md",
+        "raw_or_line_ending_match": "beyond_line_endings",
+        "sha": "332c0a238c76927ff77dfa402043f75ba23fe60e",
+        "size": 15914
+      },
+      "tests/test_skill_contract.py": {
+        "exists_in_mirror": true,
+        "mirror_matches_git_blob": true,
+        "mirror_physical_lines": 124,
+        "mirrored_sha256": "d0fd5ba7f9fecbee8c38ef3696fbb3c0a61a097d4dbe1d76a996fb70219507d5",
+        "mode": "100644",
+        "path": "devops-skills-plugin/skills/gitlab-ci-generator/tests/test_skill_contract.py",
+        "raw_or_line_ending_match": "exact",
+        "sha": "706b2d014306b94b577bb2fed044f6e0997abd66",
+        "size": 4613
+      }
+    },
+    "upstream_notice": [
+      {
+        "mode": "100644",
+        "path": "LICENSE",
+        "sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+        "size": 11356
+      }
+    ]
+  },
+  "schema_version": 1,
+  "source_baseline": "472b877d31a474f1ad845564b3bf3effd97e2c0e",
+  "source_review_status": "scoped",
+  "token_control": {
+    "candidate_entrypoint_sha256": "712fe9a5def0f88f62e0c98a359cbe1b09fa620dc47367789d72744633a62a8c",
+    "candidate_event_guide_tokens": 375,
+    "candidate_example_sha256": "6c2253d32c8352ed8331a058f82b273f443814d3b077c7b8aede11c72934e68d",
+    "candidate_yaml_example_tokens": 159,
+    "original_full_generator_tokens": 11250,
+    "same_task_scope": false,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+  },
+  "upstream_license_identity": {
+    "git_blob": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "observed_license": "Apache-2.0",
+    "path": "LICENSE",
+    "raw_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "source_repository": "akin-ozer/cc-devops-skills"
+  }
+}

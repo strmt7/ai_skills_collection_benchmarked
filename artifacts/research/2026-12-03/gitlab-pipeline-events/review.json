@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "472b877d31a474f1ad845564b3bf3effd97e2c0e",
+  "scope": "Pinned GitLab event routing, experimental authored guide, native expression and test job selection controls, and local discovery.",
+  "source_sha256": {
+    "artifacts/research/2026-12-03/gitlab-pipeline-events/reproduce.rb": "255a0777de85b97523ca17d44bcf4835a1fe8e9d22a121f1dd60f05838d6ff0b",
+    "docs/research-gitlab-pipeline-events.md": "f6782d63352f09599e97e7c548c3dc9694e18a8cd3fd986f4804faa5f297b037",
+    "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json": "9be04d582ff163a3f37ab8bbd7418213ce5a9162d41188d9c2072a6696a7b871",
+    "included/improved/skills/gitlab-pipeline-events/SKILL.md": "712fe9a5def0f88f62e0c98a359cbe1b09fa620dc47367789d72744633a62a8c",
+    "included/improved/skills/gitlab-pipeline-events/NOTICE.md": "c5923d50b86b6f1ed3a9c29dd9f35e195abacac10e442434ae1fea097d32d0d6",
+    "included/improved/skills/gitlab-pipeline-events/pipeline-sources.yml": "6c2253d32c8352ed8331a058f82b273f443814d3b077c7b8aede11c72934e68d",
+    "docs/development-status.md": "a6b59d617ecea6c999fbc0e5e8845b6a3859a6cc32a22837f6eb7920c735c303",
+    "docs/development-history.md": "241c4abc119fce65e435a93ed6fd412720976ea6621e8ba98fcedf7ad9449206"
+  },
+  "artifacts": {
+    "controls.json": "7c1aa6a2c4dfc7fec8fc261f78ea8213ec6535266ababaf0093ff00a576c7409"
+  },
+  "observations": [
+    "The archived example admits a main push and a merge-request event for the same branch context.",
+    "The revised example matches all twelve pipeline cases and runs its test job in six admitted cases.",
+    "The pinned client discovers the guide in the relocated workspace and finds no local entry in the empty control.",
+    "Complete GitLab configuration merge and instance-level validation remain pending."
+  ]
+}

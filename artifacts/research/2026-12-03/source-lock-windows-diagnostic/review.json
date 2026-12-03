@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "472b877d31a474f1ad845564b3bf3effd97e2c0e",
+  "scope": "Portable assertion for source-lock JSON diagnostics on Windows.",
+  "source_sha256": {
+    "tests/test_validate_source_lock.py": "c47704f4150d692cc76f43d14acccc8a184b5de5b8408e45c151f807e4564268"
+  },
+  "artifacts": {
+    "controls.json": "167be88a54e2c565c42887cd0d8286b2bd45938178b40467a9e389a9df030383"
+  },
+  "observations": [
+    "The hosted Windows test failed at the expected path assertion after the valid JSON diagnostic was emitted.",
+    "The corrected assertion checks the actual Python path representation for file-opening errors.",
+    "The same four missing, malformed, invalid UTF-8 and directory paths are exercised."
+  ]
+}

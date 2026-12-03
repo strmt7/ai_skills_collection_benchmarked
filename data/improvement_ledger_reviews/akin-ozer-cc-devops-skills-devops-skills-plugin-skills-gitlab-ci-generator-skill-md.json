@@ -1,0 +1,102 @@
+{
+  "base_phases_sha256": "cb15ec62b21d18424239264404114853d09ca7b24b9d1c91c2a0e9d15d239521",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "docs/research-gitlab-pipeline-events.md",
+          "scope": "Scoped workflow and job event review; complete package research remains active.",
+          "sha256": "f6782d63352f09599e97e7c548c3dc9694e18a8cd3fd986f4804faa5f297b037"
+        },
+        {
+          "path": "artifacts/research/2026-12-03/gitlab-pipeline-events/controls.json",
+          "scope": "Pinned source inventory, official GitLab event guidance, 12 GitLab parser and job-routing cases and offline client discovery.",
+          "sha256": "7c1aa6a2c4dfc7fec8fc261f78ea8213ec6535266ababaf0093ff00a576c7409"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".gitignore": {
+          "sha256": "8e695554c3aae03bd25e3e7e7691f5cfc6e2e69dcc573e89207f08837182eee6",
+          "status": "pending"
+        },
+        "SKILL.md": {
+          "sha256": "5933f0ba4ba588c832a1ec0ec7c9db58f95c95c770940e909240bd5cbdb92509",
+          "status": "pending"
+        },
+        "assets/templates/basic-pipeline.yml": {
+          "sha256": "1e946446d12ca6a324304cf1b5a4d0fc88ad883a4dbe56e7c7fbd7a2870bdeb7",
+          "status": "pending"
+        },
+        "assets/templates/docker-build.yml": {
+          "sha256": "5caf720114b4f37890d9054e01aa9c35c3010a995db577cb60025d84ecff8a5f",
+          "status": "pending"
+        },
+        "assets/templates/kubernetes-deploy.yml": {
+          "sha256": "9bfb90ce52f4f798e5ac76322653dd8c74fd442275cb6db3133898a8bb8dcad6",
+          "status": "pending"
+        },
+        "assets/templates/multi-project.yml": {
+          "sha256": "0160460f1ee12913667527e75273474f354987cf7fe5e79fd00cfd539c49fb25",
+          "status": "pending"
+        },
+        "references/best-practices.md": {
+          "sha256": "b1638949de1cff441c062e9382f96a8a9a8c12ebcb083b9c4f96179abf577157",
+          "status": "pending"
+        },
+        "references/common-patterns.md": {
+          "sha256": "4419c017b3c3b65b072874dda5309eaf44259c8119ad0cd87c620bf5800a0b18",
+          "status": "pending"
+        },
+        "references/gitlab-ci-reference.md": {
+          "sha256": "ed419df4e86aadbc24d782db5bffe24a306117916c6b3419aaf8107aaf17c45d",
+          "status": "pending"
+        },
+        "references/security-guidelines.md": {
+          "sha256": "d9f2ec8cb77ce31271972c1bee56917ea7cbc89928bafc04a51d7c967658ca47",
+          "status": "pending"
+        },
+        "tests/test_skill_contract.py": {
+          "sha256": "d0fd5ba7f9fecbee8c38ef3696fbb3c0a61a097d4dbe1d76a996fb70219507d5",
+          "status": "pending"
+        }
+      },
+      "scope": "Upstream source-tree observation only; skill quality, licensing, runtime behavior and agent efficacy remain unreviewed.",
+      "status": "in_progress"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/gitlab-pipeline-events/SKILL.md",
+          "scope": "Experimental source routing guide for GitLab pipelines.",
+          "sha256": "712fe9a5def0f88f62e0c98a359cbe1b09fa620dc47367789d72744633a62a8c"
+        },
+        {
+          "path": "included/improved/skills/gitlab-pipeline-events/pipeline-sources.yml",
+          "scope": "Scoped example with explicit sources and ordered push suppression.",
+          "sha256": "6c2253d32c8352ed8331a058f82b273f443814d3b077c7b8aede11c72934e68d"
+        },
+        {
+          "path": "artifacts/research/2026-12-03/gitlab-pipeline-events/controls.json",
+          "scope": "Pinned source inventory, official GitLab event guidance, 12 GitLab parser and job-routing cases and offline client discovery.",
+          "sha256": "7c1aa6a2c4dfc7fec8fc261f78ea8213ec6535266ababaf0093ff00a576c7409"
+        }
+      ],
+      "open_work": [
+        "Validate the merged configuration and expected jobs in an authorized project GitLab instance.",
+        "Qualify independent client activation and record distribution scope before promotion."
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "631d23618023e2ab5ca74dfac823c26648811158c12fa3f938954991f0319c36",
+    "skill_file_sha256": "5933f0ba4ba588c832a1ec0ec7c9db58f95c95c770940e909240bd5cbdb92509"
+  }
+}

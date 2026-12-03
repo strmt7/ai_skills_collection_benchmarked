@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "source_baseline": "472b877d31a474f1ad845564b3bf3effd97e2c0e",
+  "authored_guides_before": {
+    "source_revision": "472b877d31a474f1ad845564b3bf3effd97e2c0e",
+    "uses_published_git_bytes": true,
+    "root_guides_checked": 160,
+    "overlay_applied": false,
+    "parser": "4.2.0",
+    "counts": {
+      "section_fragments_checked": 45
+    },
+    "missing": [
+      {
+        "source": "docs/development-handoff.md",
+        "line": 46,
+        "target": "installation.md#export-a-portable-installation",
+        "destination": "docs/installation.md",
+        "suggestions": [
+          "troubleshoot-an-installation",
+          "export-and-verify-a-portable-zip",
+          "read-the-result-and-open-the-installation"
+        ]
+      }
+    ]
+  },
+  "authored_guides_after": {
+    "source_revision": "472b877d31a474f1ad845564b3bf3effd97e2c0e",
+    "uses_published_git_bytes": true,
+    "root_guides_checked": 160,
+    "overlay_applied": true,
+    "parser": "4.2.0",
+    "counts": {
+      "section_fragments_checked": 45
+    },
+    "missing": [],
+    "compatibility_anchor_verified": true
+  },
+  "primary_reference": {
+    "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#section-links",
+    "status_code": 200,
+    "native_sha256": "3b1c7f8d133a649a8dcec39a0157ec50301fb0fd0256d2570a7fbf7c6b891d22",
+    "reviewed_lines": [
+      160,
+      273,
+      274,
+      276,
+      332,
+      335,
+      354
+    ]
+  },
+  "canonical_fragment": "export-and-verify-a-portable-zip",
+  "legacy_fragment": "export-a-portable-installation"
+}

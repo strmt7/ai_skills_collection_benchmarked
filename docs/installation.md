@@ -22,6 +22,8 @@ cd ai_skills_collection_benchmarked
    resolve the source, resources, benchmark guide and required tool policy.
    [Mandatory agent tools](agent-tools.md)
 
+<a name="export-a-portable-installation"></a>
+
 ## Export and verify a portable ZIP
 
 Use the exact catalog ID listed on the skill page. The exporter reads the

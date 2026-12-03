@@ -611,6 +611,11 @@
           "path": "artifacts/research/2026-12-03/show-hn-readiness/controls.json",
           "sha256": "2193194a0fb5351bb6f22ce9424af45b3dc8b1978b52de9eb77d4bf92c9577cd",
           "scope": "Six pinned source resources, official policy captures, original guide token count and offline client discovery."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/gitlab-pipeline-events/review.json",
+          "sha256": "28408156b88282c91af905dadc9ce0a945965aa225549375545e9a36ab48ace6",
+          "scope": "Scoped GitLab pipeline event research, job selection checks, and discovery of the experimental guide."
         }
       ]
     },
@@ -1004,6 +1009,11 @@
           "path": "artifacts/research/2026-12-03/source-lock-cli-contracts/review.json",
           "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a",
           "scope": "Stable offline source-lock reports, strict linked checkout validation and structured CLI errors."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/source-lock-windows-diagnostic/review.json",
+          "sha256": "980bef0fcdcf13b824d17abef447df80b9b20d835a3805d78b5b5b40edafe088",
+          "scope": "Official hosted Windows diagnostic failure and platform-aware source-lock assertion."
         }
       ]
     },
@@ -1292,6 +1302,11 @@
           "path": "artifacts/research/2026-12-03/source-lock-cli-contracts/review.json",
           "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a",
           "scope": "Source-lock callable contracts, verified developer commands and exact signature inventory."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/authored-guide-links/review.json",
+          "sha256": "6e91bc47343eca274db1a0e4612c8b8ee39f93149354bf754f4115bfdacd0ff6",
+          "scope": "Exact authored GitHub Markdown section-link audit and installation URL compatibility."
         }
       ]
     },

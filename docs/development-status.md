@@ -1,10 +1,10 @@
 # Development status and implementation handoff
 
-This handoff uses `39e40816b70b9ab1ceaec699e966d40ddc6a6222` as its published code baseline. The current update verifies checkout paths, source-lock reports and native provider input boundaries. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/39e40816b70b9ab1ceaec699e966d40ddc6a6222) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `472b877d31a474f1ad845564b3bf3effd97e2c0e` as its published code baseline. The current update verifies an experimental GitLab event guide and repairs an installation section link. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/472b877d31a474f1ad845564b3bf3effd97e2c0e) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
-- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 182 files. The effective ledger records 32 completed, 281 active, and 360 pending research reviews. Revision has 10 completed, 53 active, 603 pending, and 7 inapplicable entries. Evaluation has 6 active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 182 files. The effective ledger records 32 completed, 281 active, and 360 pending research reviews. Revision has 10 completed, 54 active, 602 pending, and 7 inapplicable entries. Evaluation has 6 active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - Baseline and opt-in maintained ZIP export, verification, and relocation paths have native CPU evidence. The 98-file maintained control carried 24 committed package files across three skills. Export shares the committed inventory's normalized digest checks and records raw Git identities and modes. Aggregate distribution licensing and the intended Python distribution contents remain release decisions. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-02/maintained-package-delivery/controls.json)
 - Codex 0.173.0 discovered all six expected entries in each of two relocated installations. The empty control returned zero package entries. The Linux crawler admission verified 97 installed distributions, 87 provider source files, and 289 browser files. Six official public pages have native, scope-reviewed captures. [Offline client controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json) · [Linux crawler controls](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json)
@@ -226,6 +226,25 @@ and reported zero local entries in the empty control. The guide contains
 359 pinned WordPiece tokens. The archived drafting workflow contains 3,359.
 Use independent readiness cases to qualify the new guide before any promotion.
 [Show HN review](research-show-hn-readiness.md) · [Native discovery](../artifacts/research/2026-12-03/show-hn-readiness/controls.json)
+
+#### GitLab pipeline events
+
+The experimental guide makes pipeline admission and job inclusion explicit.
+The pinned GitLab expression evaluator reproduced 12 event decisions. Six
+events admit a pipeline and its test job, including the merge-request event.
+The archived example admits a main push and a merge-request event in the same
+case. The new example suppresses that push and preserves selected triggers.
+The native client discovered the relocated guide. Its entrypoint uses 375
+pinned WordPiece tokens and the YAML example uses 159.
+[Guide](research-gitlab-pipeline-events.md) · [Native controls](../artifacts/research/2026-12-03/gitlab-pipeline-events/controls.json)
+
+Full CI configuration merge and job selection on an authorized GitLab instance
+remain open. The separate security-specific source resource remains held.
+
+The authored link audit checked 160 root guides. The development handoff now
+links to the current installation heading, and the previous section URL has
+a compatibility anchor.
+[Link audit](../artifacts/research/2026-12-03/authored-guide-links/controls.json)
 
 #### Replay the maintained MCP Builder package
 

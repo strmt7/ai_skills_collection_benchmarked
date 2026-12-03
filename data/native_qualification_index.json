@@ -554,16 +554,6 @@
       ]
     },
     {
-      "id": "linux-cocoindex-managed-setup",
-      "review": {
-        "path": "artifacts/research/2026-12-01/linux-provider-phase-reaping/review.json",
-        "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab"
-      },
-      "sources": [
-        "docs/development-handoff.md"
-      ]
-    },
-    {
       "id": "linux-cocoindex-supervised-search",
       "review": {
         "path": "artifacts/research/2026-12-01/linux-provider-phase-reaping/review.json",
@@ -1112,8 +1102,7 @@
       },
       "sources": [
         "README.md",
-        "docs/README.md",
-        "tests/test_documentation_contracts.py"
+        "docs/README.md"
       ]
     },
     {
@@ -1230,8 +1219,7 @@
       },
       "sources": [
         "tools/verify_dev_lock.py",
-        "tests/test_package_skills.py",
-        "docs/installation.md"
+        "tests/test_package_skills.py"
       ]
     },
     {
@@ -1274,7 +1262,6 @@
       "sources": [
         "tools/validate_source_lock.py",
         "tools/_lib_b/source_lock.py",
-        "tests/test_validate_source_lock.py",
         "docs/development.md",
         "docs/documentation-guide.md",
         "tools/_bootstrap_paths.py",
@@ -1296,9 +1283,46 @@
         "tools/grade_validator_appcontainer_modern.py",
         "docs/agent-tools.md",
         "tests/test_setup_cocoindex_linux.py",
-        "tests/test_appcontainer_modern_grader.py",
+        "tests/test_appcontainer_modern_grader.py"
+      ]
+    },
+    {
+      "id": "gitlab-pipeline-event-guide",
+      "review": {
+        "path": "artifacts/research/2026-12-03/gitlab-pipeline-events/review.json",
+        "sha256": "28408156b88282c91af905dadc9ce0a945965aa225549375545e9a36ab48ace6"
+      },
+      "sources": [
+        "artifacts/research/2026-12-03/gitlab-pipeline-events/reproduce.rb",
+        "docs/research-gitlab-pipeline-events.md",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
+        "included/improved/skills/gitlab-pipeline-events/SKILL.md",
+        "included/improved/skills/gitlab-pipeline-events/NOTICE.md",
+        "included/improved/skills/gitlab-pipeline-events/pipeline-sources.yml",
         "docs/development-status.md",
         "docs/development-history.md"
+      ]
+    },
+    {
+      "id": "authored-guide-section-links",
+      "review": {
+        "path": "artifacts/research/2026-12-03/authored-guide-links/review.json",
+        "sha256": "6e91bc47343eca274db1a0e4612c8b8ee39f93149354bf754f4115bfdacd0ff6"
+      },
+      "sources": [
+        "docs/development-handoff.md",
+        "docs/installation.md",
+        "tests/test_documentation_contracts.py"
+      ]
+    },
+    {
+      "id": "source-lock-windows-diagnostic",
+      "review": {
+        "path": "artifacts/research/2026-12-03/source-lock-windows-diagnostic/review.json",
+        "sha256": "980bef0fcdcf13b824d17abef447df80b9b20d835a3805d78b5b5b40edafe088"
+      },
+      "sources": [
+        "tests/test_validate_source_lock.py"
       ]
     }
   ],
@@ -2105,6 +2129,7 @@
       },
       "superseded_sources": [
         "docs/agent-tools.md",
+        "docs/development-handoff.md",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
         "tools/_agent_tool_runtime.py",
@@ -2310,6 +2335,7 @@
         "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab"
       },
       "superseded_sources": [
+        "docs/development-handoff.md",
         "tests/test_semantic_search.py",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
@@ -2863,6 +2889,7 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "tests/test_catalog_reference_validation.py",
+        "tests/test_documentation_contracts.py",
         "tools/validate_catalog.py"
       ]
     },
@@ -2979,6 +3006,7 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/development.md",
+        "docs/installation.md",
         "tools/package_skills.py"
       ]
     },
@@ -3013,6 +3041,17 @@
         "docs/development-status.md",
         "docs/development.md",
         "tools/_catalog_publication.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/source-lock-cli-contracts/review.json",
+        "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_validate_source_lock.py"
       ]
     }
   ],
