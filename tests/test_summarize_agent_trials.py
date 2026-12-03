@@ -534,15 +534,19 @@ def test_duplicate_metadata_keys_are_rejected_even_when_evidence_hashes_match(ma
         summary.summarize(path, trials)
 
 
-@pytest.mark.parametrize("changed", ["protocol", "manifest"])
-def test_protocol_inputs_cannot_change_during_report_verification(matched, monkeypatch, changed):
-    """Do not publish a report if its protocol inputs change mid-verification."""
+@pytest.mark.parametrize("changed", ["protocol", "manifest", "result"])
+def test_inputs_cannot_change_during_report_verification(matched, monkeypatch, changed):
+    """Require stable report input bytes throughout verification."""
     path, trials = matched
-    target = path if changed == "protocol" else path.with_name("protocol.grading.json")
+    target = {
+        "protocol": path,
+        "manifest": path.with_name("protocol.grading.json"),
+        "result": trials / "repetition-1/default/result.json",
+    }[changed]
     verify = summary.verify_result
 
     def change_input(*args, **kwargs):
-        """Simulate a protocol input changing during verification."""
+        """Simulate replacing one input after it was verified."""
         result = verify(*args, **kwargs)
         target.write_text(target.read_text(encoding="utf-8") + " ", encoding="utf-8")
         return result
@@ -560,6 +564,23 @@ def test_report_check_detects_changed_publication(matched, tmp_path):
     assert summary.main([*argv, "--check"]) == 0
     (output / "README.md").write_text("unsupported improvement claim", encoding="utf-8")
     assert summary.main([*argv, "--check"]) == 1
+
+
+def test_failed_plot_preparation_preserves_the_existing_report(matched, tmp_path, monkeypatch):
+    path, trials = matched
+    output = tmp_path / "report"
+    argv = ["--protocol", str(path), "--trials", str(trials), "--output-dir", str(output)]
+    assert summary.main(argv) == 0
+    (output / "quality.svg").write_bytes(b"published quality chart")
+    previous = {file.name: file.read_bytes() for file in output.iterdir()}
+
+    def fail_plot(report, staging):
+        (staging / "quality.svg").write_bytes(b"incomplete render")
+        raise ValueError("controlled chart rendering failure")
+
+    monkeypatch.setattr(summary, "plots", fail_plot)
+    assert summary.main([*argv, "--plots"]) == 1
+    assert {file.name: file.read_bytes() for file in output.iterdir()} == previous
 
 
 def test_report_exposes_full_block_outcomes_and_comparable_usage(matched):

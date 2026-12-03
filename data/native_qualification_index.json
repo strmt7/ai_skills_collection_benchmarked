@@ -363,7 +363,6 @@
         "included/improved/skills/verification-loop-shell-status/references/native-command-status.md",
         "tests/test_deterministic_writes.py",
         "tests/test_select_testeval_tasks.py",
-        "tools/_lib_b/io_utils.py",
         "tools/select_testeval_tasks.py"
       ]
     },
@@ -536,8 +535,7 @@
         "tools/_trial_execution_evidence.py",
         "tools/_trial_signin.py",
         "tools/qualify_trial_context.py",
-        "tools/run_agent_trial.py",
-        "tools/summarize_agent_trials.py"
+        "tools/run_agent_trial.py"
       ]
     },
     {
@@ -1213,12 +1211,19 @@
       ]
     },
     {
-      "id": "compact-development-handoff",
+      "id": "matched-trial-report-publication",
       "review": {
-        "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
-        "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897"
+        "path": "artifacts/research/2026-12-03/matched-trial-report-publication/review.json",
+        "sha256": "677c093f1ca759749560e205a2046284877db0678e3d8c4005f75694127b6ef3"
       },
       "sources": [
+        "tools/summarize_agent_trials.py",
+        "tools/_trial_comparisons.py",
+        "tools/_trial_summary.py",
+        "tools/summarize_multi_task_trials.py",
+        "tools/_lib_b/io_utils.py",
+        "artifacts/research/2026-12-03/matched-trial-report-publication/reproduce.py",
+        "tests/test_summarize_agent_trials.py",
         "docs/development-status.md",
         "docs/development-history.md"
       ]
@@ -2049,7 +2054,8 @@
         "tests/test_native_trial_runner.py",
         "tests/test_trial_context.py",
         "tools/_trial_context.py",
-        "tools/run_swe_skills_trial.py"
+        "tools/run_swe_skills_trial.py",
+        "tools/summarize_agent_trials.py"
       ]
     },
     {
@@ -2644,6 +2650,16 @@
         "sha256": "2ed821fd8d15c205bf5dfbefe18143363ec436da12fdf793966882f412e058ba"
       },
       "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
+        "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
         "docs/development-status.md"
       ]
     }

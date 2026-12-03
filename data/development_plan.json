@@ -657,6 +657,11 @@
           "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry-hosted/review.json",
           "sha256": "096ad7953d0ee906a9b63e916df55d4cf116dbdcd156c88711f1c8fea9137148",
           "scope": "Hosted Windows native recovery from a transient sharing violation and retained persistent-lock failure."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/matched-trial-report-publication/review.json",
+          "sha256": "677c093f1ca759749560e205a2046284877db0678e3d8c4005f75694127b6ef3",
+          "scope": "Report result snapshot binding, complete output preparation, and exact frozen report and chart reconstruction."
         }
       ],
       "dependency_scope": "Per study"

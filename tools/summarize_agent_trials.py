@@ -15,6 +15,7 @@ from collections import Counter
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from _lib_b.hashing import sha256_file as sha256
 from _lib_b.io_utils import dumps_deterministic, write_json, write_text
 from _trial_collection_contract import process_complete, verify_collector_launch
 from _trial_collection_manifest import validate_manifest
@@ -53,10 +54,6 @@ LIMITATIONS = [
     "A case manifest checks the reported denominator but cannot independently prove that the grader ran "
     "or that observations are authentic.",
 ]
-
-
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def read_json(path: Path) -> Any:
@@ -498,10 +495,18 @@ def _verify_outcome(result: dict[str, Any], grade: dict[str, Any], checks: list[
 
 
 def verify_result(
-    directory: Path, protocol: dict[str, Any], protocol_hash: str, condition: str, expected_cases: frozenset[str]
+    directory: Path,
+    protocol: dict[str, Any],
+    protocol_hash: str,
+    condition: str,
+    expected_cases: frozenset[str],
+    *,
+    result_bytes: bytes | None = None,
 ) -> tuple[dict[str, Any], tuple[str, bytes | None]]:
-    """Verify an attempt's identity, evidence, grading outcome and usage."""
-    result = read_json(directory / "result.json")
+    """Verify an attempt's identity and evidence against its captured result bytes."""
+    if result_bytes is None:
+        result_bytes = (directory / "result.json").read_bytes()
+    result = strict_json(result_bytes.decode("utf-8"))
     if not isinstance(result, dict):
         raise ValueError("trial result must be an object")
     _verify_identity(result, protocol, protocol_hash, condition)
@@ -597,9 +602,13 @@ def summarize(protocol_path: Path, trials: Path, *, package_caches: bool = False
             relative = f"repetition-{repetition}/{condition}"
             planned_paths.add(relative + "/result.json")
             directory = trials / relative
-            if not (directory / "result.json").is_file():
+            result_file = directory / "result.json"
+            if not result_file.is_file():
                 raise ValueError(f"planned attempt has not completed: {relative}")
-            result, runtime = verify_result(directory, protocol, protocol_hash, condition, expected_cases)
+            result_bytes = result_file.read_bytes()
+            result, runtime = verify_result(
+                directory, protocol, protocol_hash, condition, expected_cases, result_bytes=result_bytes
+            )
             runtimes[repetition, condition] = runtime
             if package_caches:
                 package_bytecode(directory, result["evidence_sha256"])
@@ -614,7 +623,7 @@ def summarize(protocol_path: Path, trials: Path, *, package_caches: bool = False
                     "elapsed_seconds_diagnostic_only": result.get("elapsed_seconds"),
                     "provider_model_snapshot": result.get("provider_model_snapshot"),
                     "result_path": relative + "/result.json",
-                    "result_sha256": sha256(directory / "result.json"),
+                    "result_sha256": hashlib.sha256(result_bytes).hexdigest(),
                     "bytecode_transport_sha256": sha256(directory / "bytecode-evidence.zip")
                     if (directory / "bytecode-evidence.zip").is_file()
                     else None,
@@ -631,6 +640,9 @@ def summarize(protocol_path: Path, trials: Path, *, package_caches: bool = False
     manifest_path = protocol_path.with_name(protocol_path.stem + ".grading.json")
     if manifest_path.is_symlink() or sha256(protocol_path) != protocol_hash or sha256(manifest_path) != manifest_hash:
         raise ValueError("trial protocol or grading manifest changed during verification")
+    for row in rows:
+        if sha256(trials / row["result_path"]) != row["result_sha256"]:
+            raise ValueError(f"trial result changed during verification: {row['result_path']}")
     summaries = {}
     for condition in sorted(conditions):
         matched = [row for row in rows if row["condition"] == condition]
@@ -889,6 +901,21 @@ def verify_plots(report: dict[str, Any], output: Path) -> None:
                     raise ValueError(f"published {name} pixels differ from the verified trial report")
 
 
+def publish_report(report: dict[str, Any], output: Path, *, include_plots: bool) -> None:
+    """Prepare every requested artifact before replacing published files."""
+    staging_parent = output if output.is_dir() else output.parent
+    staging_parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".trial-report-", dir=staging_parent) as scratch:
+        staging = Path(scratch)
+        write_json(staging / "summary.json", report)
+        write_text(staging / "README.md", render(report))
+        if include_plots:
+            plots(report, staging)
+        output.mkdir(parents=True, exist_ok=True)
+        for path in sorted(staging.iterdir()):
+            path.replace(output / path.name)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--protocol", type=Path, required=True)
@@ -928,11 +955,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.check_plots:
                 verify_plots(report, args.output_dir)
         else:
-            args.output_dir.mkdir(parents=True, exist_ok=True)
-            write_json(args.output_dir / "summary.json", report)
-            write_text(args.output_dir / "README.md", render(report))
-            if args.plots:
-                plots(report, args.output_dir)
+            publish_report(report, args.output_dir, include_plots=args.plots)
         print(
             json.dumps(
                 {

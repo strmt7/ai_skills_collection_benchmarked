@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "source_baseline": "a1da445a900f1ed8d25486dd1f81fdd9ff7e5147",
+  "result_replacement": {
+    "former": {
+      "unmodified_trial_summary_sha256": "a125af4294bd881507c889aa6aab78372720e8823aa2354c845c10bd59edb6a4",
+      "changed_trial_result": {
+        "accepted": true,
+        "reported_elapsed_seconds": null,
+        "elapsed_seconds_in_hashed_result": 2.5,
+        "digest_matches_modified_result": true
+      },
+      "provider_requests": 0
+    },
+    "revised": {
+      "unmodified_trial_summary_sha256": "a125af4294bd881507c889aa6aab78372720e8823aa2354c845c10bd59edb6a4",
+      "changed_trial_result": {
+        "accepted": false,
+        "diagnostic": "trial result changed during verification: repetition-1/default/result.json"
+      },
+      "provider_requests": 0
+    }
+  },
+  "render_preparation_failure": {
+    "former": {
+      "exit": 1,
+      "renderer_error": "No module named 'matplotlib'",
+      "previous_summary_kept": false,
+      "previous_readme_kept": false
+    },
+    "revised": {
+      "exit": 1,
+      "renderer_error": "No module named 'matplotlib'",
+      "previous_summary_kept": true,
+      "previous_readme_kept": true
+    }
+  },
+  "frozen_report_replay": {
+    "python": "3.14.10",
+    "dependencies": {
+      "matplotlib": "3.11.2",
+      "Pillow": "13.0.0"
+    },
+    "reports_lock_sha256": "ade6ccc33e03a303812758f579695670b3d02ca6b404711bda4d58f13c5adedb",
+    "archived_protocol_attempts": 9,
+    "new_model_calls": 0,
+    "network_disabled_during_replay": true,
+    "both_implementations_verified_original_rendered_report": true,
+    "byte_identical_generated_report": {
+      "README.md": {
+        "bytes": 4335,
+        "sha256": "8dfd5464e1c7456a9c36c1032db6e5619324726a32d42d213f97517e4286d49d"
+      },
+      "quality.png": {
+        "bytes": 45674,
+        "sha256": "70b8ea7004c8bd8f3d5a495570fc40c10a96ef80376a0eecaef6341bf64f2d7f"
+      },
+      "quality.svg": {
+        "bytes": 12536,
+        "sha256": "657f8b3d11c0536acb04d0db0a260eed1337b7ba428c35955c1704b83d774c32"
+      },
+      "summary.json": {
+        "bytes": 14130,
+        "sha256": "6b7eb92c679409eb116fb31ee50da299cc9c9b4f90558ade82f15114014be701"
+      },
+      "tokens.png": {
+        "bytes": 67667,
+        "sha256": "240083ea3c99408e1ae1821628fc51eebd72237ca367d363915d62a00124c260"
+      },
+      "tokens.svg": {
+        "bytes": 21263,
+        "sha256": "5c5943aea58aa0d50f5176dd4fb922734d430e9eee3ead07de84ba90f938fef0"
+      }
+    }
+  },
+  "historical_plan_replay": {
+    "verified_tasks": 1,
+    "report_sha256": "e0c0f86e433e1c71c9e20e3c6a165f975d18822bc23fa4af7efcb1f63e8d9d44",
+    "same_as_former_summary": true,
+    "new_model_calls": 0
+  },
+  "reproducer_sha256": "ca3466ea4933579b547ed9fec042b4d87fffe3e40d09cc69bd6a6543fdbdc7a1",
+  "official_file_replacement_reference": {
+    "url": "https://docs.python.org/3.14/library/pathlib.html",
+    "http_status": 200,
+    "native_sha256": "ef014e6465e1e6235e8752245ba3fc213fadee1f5e2f91886af02940e8604700",
+    "reviewed_extracted_lines": [
+      [
+        1425,
+        1430
+      ]
+    ],
+    "scope": "Path.replace publishes a staged file to the requested target and replaces an existing regular file at that name."
+  },
+  "new_model_requests": 0,
+  "new_counted_benchmark_attempts": 0
+}

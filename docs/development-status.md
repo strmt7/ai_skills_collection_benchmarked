@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `02255b8a62f3db75a83df72993e652f23ecdb35c` as its published code baseline. The current update records the verified MCP package installation and keeps the detailed implementation steps with the current work order. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/02255b8a62f3db75a83df72993e652f23ecdb35c) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `a1da445a900f1ed8d25486dd1f81fdd9ff7e5147` as its published code baseline. The current update binds verified trial results to report digests and prepares reports and charts before publication. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/a1da445a900f1ed8d25486dd1f81fdd9ff7e5147) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -553,6 +553,22 @@ The receipt writer retains the previous bytes when a write or replacement fails.
 1. Exercise both entry points with a fresh output directory and keep the output paths separate from their admitted inputs. When the trial fails admission before creating its directory, retain the command JSON. Inspect existing attempt and grading receipts using the exact plan, task and archived implementation digests. [Grader and controller steps](native-benchmark-controller.md)
 2. Measure the payload bytes and minimum TAR overhead before building the grader packet. The sender and receiver share the 64 MiB limit, and the sender checks the final archive size after PAX headers and padding. In the over-budget control, peak additional Python allocation fell from 66.9 MiB to 968 bytes. A three-file accepted packet with long and Unicode names reproduced byte for byte. [Packet controls](../artifacts/research/2026-12-02/native-packet-budget-review/controls.json) · [CPython TAR implementation](https://github.com/python/cpython/blob/8aa5d657e4d3f1a4cca5ff6c976e2e868e0a9056/Lib/tarfile.py#L2172)
 3. Use a prospective native scope for larger workloads and roundtrip the selected source trees before changing the transfer limit. Verify evaluator contracts and source identity after reconstruction. Maintain explicit file-range coverage as the code review moves from the native controller to the remaining publication and skill-processing paths. [Transfer guide](native-source-topology.md) · [Grader evidence review](../artifacts/research/2026-12-02/native-packet-budget-review/review.json)
+
+### Matched trial report verification and output preparation
+
+The report hashes the same result bytes used for outcome verification and
+rechecks that the result files stayed stable. It prepares the summary, README,
+and requested charts before replacing the output files. A controlled result
+replacement now stops verification. A failed chart render preserves the
+previous report. The archived nine-attempt report and all six generated files
+matched their prior bytes. [Report controls](../artifacts/research/2026-12-03/matched-trial-report-publication/controls.json) · [Replacement reproducer](../artifacts/research/2026-12-03/matched-trial-report-publication/reproduce.py) · [Path replacement](https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.replace)
+
+1. Compare a retained development report with its exact protocol and trial
+   directory using `--check`. Install the locked report graph for `--check-plots`.
+   [Historical report](../artifacts/agent-trials/development-v2-report/README.md) · [Reporting lock](../requirements-reports-lock.txt)
+2. Verify new reports from completed declared attempts. Keep unscored attempts
+   visible and use the protocol and grading manifest for each denominator.
+   [Trial protocol](agent-trial-protocol.md)
 
 ### P8, P9, P10, and P11
 

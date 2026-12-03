@@ -52,10 +52,16 @@
 | `caae7352` | Canonicalize retained PAX fields in source archives. | The serial suite passed 3,686 tests with 202 skips. Reversing retained PAX field order produced identical archive bytes. |
 | `eaea0662` | Qualify both MCP SDKs from the maintained package. | The serial suite passed 3,686 tests with 202 skips. Two ZIP exports matched byte for byte, and both SDKs passed both protocol modes after extraction. |
 | `02255b8a` | Bound qualification reads and verify each review from one snapshot. | The serial suite passed 3,688 tests with 202 skips. A 64 MiB retained artifact verified with under 266 KiB of peak Python allocations on three supported runtimes. |
+| `a1da445a` | Shorten the development handoff and publish the exact MCP and build receipts. | The serial suite passed 3,688 tests with 202 skips. The current read saved 6,645 pinned WordPiece tokens and preserved all 37 headings and 294 existing link occurrences. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `02255b8a` push completed 10 workflows and 57 jobs. All five Offline
+  lanes and the coverage collector passed. The downloaded reports matched 186
+  exact source files. Seven workflows passed, and the three held gates retained
+  their outcomes. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47080956164) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47080956164/job/144180876155)
 
 - The `eaea0662` push completed 11 workflows and 58 jobs. All five Offline lanes,
   the coverage collector, and the Windows MCP stdio job passed. The downloaded

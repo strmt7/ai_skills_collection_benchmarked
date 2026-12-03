@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "a1da445a900f1ed8d25486dd1f81fdd9ff7e5147",
+  "scope": "Matched report verification and output preparation, descriptive aggregation code review, and historical report and chart reconstruction.",
+  "source_sha256": {
+    "tools/summarize_agent_trials.py": "854ee83fadcdc1275097d03f0d61e2c03d010025d959800fdafc85ae6b1f0710",
+    "tools/_trial_comparisons.py": "fda308dc35b24f588be4bf458d12a407c357754b2e0ef581db7fb172087e4018",
+    "tools/_trial_summary.py": "cf1ca87ca54aa1417d2ea958546d0fd3dff03070dcdf6605da395dc2114fe2c8",
+    "tools/summarize_multi_task_trials.py": "2bdf816096aae9986087251a10ec83d351e077e73ca728b28c7c814d985b54ad",
+    "tools/_lib_b/io_utils.py": "370b18a72210d03170b8a5c6eff086ff0b039b0382220a25a12be2758c1f335c",
+    "artifacts/research/2026-12-03/matched-trial-report-publication/reproduce.py": "ca3466ea4933579b547ed9fec042b4d87fffe3e40d09cc69bd6a6543fdbdc7a1",
+    "tests/test_summarize_agent_trials.py": "d30e4f20b1230b6242f4546ae6d817142aee94bd2efa733b4968b1627c946c15",
+    "docs/development-status.md": "088c350c4be37c3148072cfb6d24f4d02cab8d34f968db9965d0693b31e17f20",
+    "docs/development-history.md": "e4b2706ff592511fdda8ed92ad53dac8b71fbddb039806441e29bf63c4dee0e0"
+  },
+  "artifacts": {
+    "controls.json": "efe8892f276a5cb971a7d015cb1a4a7761e2576c735a8f4c40381c25db432604"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/summarize_agent_trials.py",
+      "first_line": 1,
+      "last_line": 975,
+      "sha256": "854ee83fadcdc1275097d03f0d61e2c03d010025d959800fdafc85ae6b1f0710"
+    },
+    {
+      "path": "tools/_trial_comparisons.py",
+      "first_line": 1,
+      "last_line": 112,
+      "sha256": "fda308dc35b24f588be4bf458d12a407c357754b2e0ef581db7fb172087e4018"
+    },
+    {
+      "path": "tools/_trial_summary.py",
+      "first_line": 1,
+      "last_line": 609,
+      "sha256": "cf1ca87ca54aa1417d2ea958546d0fd3dff03070dcdf6605da395dc2114fe2c8"
+    },
+    {
+      "path": "tools/summarize_multi_task_trials.py",
+      "first_line": 1,
+      "last_line": 124,
+      "sha256": "2bdf816096aae9986087251a10ec83d351e077e73ca728b28c7c814d985b54ad"
+    },
+    {
+      "path": "tools/_lib_b/io_utils.py",
+      "first_line": 1,
+      "last_line": 80,
+      "sha256": "370b18a72210d03170b8a5c6eff086ff0b039b0382220a25a12be2758c1f335c"
+    },
+    {
+      "path": "artifacts/research/2026-12-03/matched-trial-report-publication/reproduce.py",
+      "first_line": 1,
+      "last_line": 71,
+      "sha256": "ca3466ea4933579b547ed9fec042b4d87fffe3e40d09cc69bd6a6543fdbdc7a1"
+    }
+  ],
+  "observations": [
+    "When a result changed after validation, the former report associated the new file digest with statistics from the old result. The revised path hashes the parsed snapshot and rejects changes before writing.",
+    "A missing Matplotlib dependency previously replaced two existing report files before returning an error. Preparing all requested files in a temporary directory preserves the existing report when rendering fails.",
+    "The archived report and chart verification passed for all nine earlier records. Both implementations produced the same six files byte for byte and verified the historical plan aggregate."
+  ]
+}
