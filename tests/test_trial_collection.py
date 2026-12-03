@@ -10,7 +10,7 @@ from pathlib import Path
 import _trial_collection as transport
 import pytest
 from _trial_collection_manifest import validate_manifest
-from _trial_collection_policy import default_collection_policy
+from _trial_collection_policy import collection_policy, default_collection_policy
 
 
 @pytest.fixture
@@ -33,6 +33,28 @@ def receipt():
 
 def test_manifest_accepts_a_complete_canonical_source_namespace(receipt):
     assert validate_manifest(receipt, default_collection_policy()) == receipt
+
+
+def test_extended_file_count_requires_explicit_collection_version(receipt):
+    legacy = {**default_collection_policy(), "max_files": 18000}
+    with pytest.raises(ValueError, match="within the admitted bounds"):
+        collection_policy(legacy)
+
+    extended = {**legacy, "policy_version": 2}
+    assert collection_policy(extended) == extended
+    receipt["policy"] = extended
+    assert validate_manifest(receipt, extended) == receipt
+    with pytest.raises(ValueError, match="frozen policy"):
+        validate_manifest(receipt, default_collection_policy())
+
+    with pytest.raises(ValueError, match="within the admitted bounds"):
+        collection_policy({**extended, "max_files": 24577})
+
+
+@pytest.mark.parametrize("version", [True, 1, 3])
+def test_collection_policy_rejects_an_unsupported_version(version):
+    with pytest.raises(ValueError, match="version is unsupported"):
+        collection_policy({**default_collection_policy(), "policy_version": version})
 
 
 @pytest.mark.parametrize(

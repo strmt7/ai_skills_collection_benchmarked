@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "offline_build": {
+    "collection_revision": "5da9fc7309abe24a03a9e5219c34693d50e20c86",
+    "python": "3.14.10",
+    "uv": "0.13.9",
+    "observed_source_files": 228,
+    "wheel_metadata_members": 4,
+    "source_sha256": "64beb43ad8b0b48bbeeb5293612c608d9f63ca38017c65e58f90b38cca2fb67a",
+    "wheel_sha256": "89be31111f518f3acca336eb6d871df74a3036ed897ed269ac5fdb733b25cdf2",
+    "identical_offline_builds": 2,
+    "identical_wheel_from_source": true,
+    "network_enabled_during_build": false
+  },
+  "offline_install_and_source_verification": {
+    "collection_revision": "5da9fc7309abe24a03a9e5219c34693d50e20c86",
+    "tracked_source_member_bytes_verified": 221,
+    "generated_source_members": 7,
+    "new_deterministic_generation_test_in_source_archive": true,
+    "wheel_installed_record_count": 8,
+    "wheel_install_declared_entrypoints": 0,
+    "project_importable": false,
+    "network_enabled_during_install": false,
+    "release_published": false
+  }
+}

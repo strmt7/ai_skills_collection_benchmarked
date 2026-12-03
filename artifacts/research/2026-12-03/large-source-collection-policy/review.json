@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "a2d9f2817a3dc55a62f4cbcbf1c0ba0534802a5c",
+  "scope": "Versioned collection ceilings with exact Metabase POSIX source projection, byte handoff and reconstruction.",
+  "source_sha256": {
+    "tools/_trial_collection_policy.py": "deb45ea667056a4af967091d0e4171c260d9098c9de4ffba6e501e6878b98166",
+    "tools/_trial_collection_manifest.py": "92766b10b195a87884022c1cdb2b4d292e4464d31334abe8a4b969f3293f626b",
+    "tools/transfer_benchmark_topology.py": "950fda0fb62140eec56cad97a5da269f413a1179ea4df9d6dd64edecbe9572cb",
+    "tests/test_trial_collection.py": "175c55b37e8dc29614582424d6fac08d7780111727ad53d0ee5b8951a889b76d",
+    "docs/native-source-topology.md": "42465a5ae07954600c12ff34dc9487b2a7496bfa069a80598545c73d5fb34c48",
+    "docs/development-status.md": "ebb4ac69ec9040eb9157069c0c21841e5e1a3114ee1e39274e9bf1fa97c5d2bf",
+    "docs/development-history.md": "24640c49debf4c71ba01e61f5d00581a7a4e01222834820b9b8a76e13097f28d"
+  },
+  "artifacts": {
+    "controls.json": "dc771ce179c3f771a5ee44fec238a05fc03583341e994efc66c18b36ef94033a",
+    "reproduce.py": "fdd80f48bc6a805258e2a60075476b001e27276118d8ff00eff86ea7fff813ec"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_trial_collection_policy.py",
+      "first_line": 1,
+      "last_line": 76,
+      "sha256": "deb45ea667056a4af967091d0e4171c260d9098c9de4ffba6e501e6878b98166"
+    },
+    {
+      "path": "tools/_trial_collection_manifest.py",
+      "first_line": 1,
+      "last_line": 112,
+      "sha256": "92766b10b195a87884022c1cdb2b4d292e4464d31334abe8a4b969f3293f626b"
+    },
+    {
+      "path": "tools/transfer_benchmark_topology.py",
+      "first_line": 1,
+      "last_line": 430,
+      "sha256": "950fda0fb62140eec56cad97a5da269f413a1179ea4df9d6dd64edecbe9572cb"
+    }
+  ],
+  "observations": [
+    "An earlier unversioned policy at its 16,384-file ceiling rejected the actual complete Metabase tree.",
+    "Policy version 2 permits a separately declared file count of up to 24,576. The verified Metabase policy declared 18,000.",
+    "The exact 269,111,560-byte source restored all 17,897 original Git blobs and 54 executable bits across three Linux Python versions.",
+    "The complete pinned GitLab metadata fits existing byte and path budgets. Its 65,787 projected transport parts exceed both file count ceilings.",
+    "The exact publisher JDK and Clojure CLI were recovered from two verified image layers and passed isolated local component checks.",
+    "The original Python verifier ran unchanged against the complete read-only baseline with the exact publisher Pytest files. The standalone control did not admit the publisher execution route.",
+    "The original task declaration and its admission state were unchanged."
+  ]
+}

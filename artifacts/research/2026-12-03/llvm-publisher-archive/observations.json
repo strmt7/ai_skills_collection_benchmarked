@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "publisher_and_hosted_metadata": {
+    "revision": "d509a8a11cb26a53ecad39ac4fa7ff9e039b4e5d",
+    "workflow": "Native fuzzing contracts",
+    "run": 47108701458,
+    "id": 144261306317,
+    "job": "native-controls",
+    "failedSteps": [
+      "Capture latest stable identity and download the pinned official archive"
+    ],
+    "recorded_pin": "llvmorg-23.1.6",
+    "official_latest": "llvmorg-23.1.7",
+    "published": "2026-12-02T02:35:09Z",
+    "official_release_url": "https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.7",
+    "asset": {
+      "name": "clang+llvm-23.1.7-x86_64-pc-windows-msvc.tar.zst",
+      "bytes": 275136225,
+      "digest": "sha256:525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322"
+    },
+    "failure_scope": "The hosted job rejected an earlier LLVM release before downloading the archive.",
+    "windows_requalification_pending": true
+  },
+  "linux_stream_verification": {
+    "official_release": "llvmorg-23.1.7",
+    "archive_sha256": "525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322",
+    "archive_bytes": 275136225,
+    "archive_members": 4986,
+    "expanded_data_bytes": 4278625279,
+    "selected_member_identities": {
+      "compiler": {
+        "member": "clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang++.exe",
+        "bytes": 113268224,
+        "sha256": "91be9fca29b5750b4e407f530cc81b4f29783721a1818fdd14a288c78ef164d8"
+      },
+      "compiler_runtime": {
+        "member": "clang+llvm-23.1.7-x86_64-pc-windows-msvc/lib/clang/23/lib/windows/clang_rt.asan_dynamic-x86_64.dll",
+        "bytes": 532480,
+        "sha256": "d8833242715cbe74578c493277c33a10d0aca00cdf7623ccd231785fa1c7f7a6"
+      }
+    },
+    "host": "Linux",
+    "windows_executables_started": false,
+    "windows_qualification_pending": true
+  }
+}

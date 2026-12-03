@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `5da9fc7309abe24a03a9e5219c34693d50e20c86` as its published code baseline. The current update verifies ordered native image layer identities and qualifies the pinned publisher Go SDK on CPU. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/5da9fc7309abe24a03a9e5219c34693d50e20c86) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `a2d9f2817a3dc55a62f4cbcbf1c0ba0534802a5c` as its published code baseline. The current update qualifies an opt-in collection policy against the complete pinned Metabase source on Linux. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/a2d9f2817a3dc55a62f4cbcbf1c0ba0534802a5c) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -50,7 +50,7 @@ python tools/report_publisher_cohort.py --json > .venv/publisher-cohort.json
 
 ### Restore the original filesystem contract
 
-1. Bind each admitted source snapshot to the original repository, commit, tree, paths, and mode inventory. The full pinned trees contain executables in 11 projects and symlinks in five, with zero Git submodule entries. Metabase has 17,897 tracked leaves and GitLab has 65,786. Both exceed the current 16,384-file capture ceiling before declared exclusions. Check the complete effective capture and qualify a revised bounded contract where a required source scope exceeds it.
+1. Bind each admitted source snapshot to the original repository, commit, tree, paths, and mode inventory. The full pinned trees contain executables in 11 projects and symlinks in five, with zero Git submodule entries. Metabase has 17,897 tracked leaves and GitLab has 65,786. Both exceed the 16,384-file legacy ceiling. The Metabase control restored its complete source under an explicit version 2 policy. GitLab needs at least 65,787 transport parts, above the 24,576-file limit for that version.
 2. The POSIX projection binds Git executable bits and verbatim link targets to the existing v1 byte capture. Seven complete pinned trees have passed Linux handoff controls. The five latest controls used empty baselines to transfer 1,606 blobs, including 17 executables and two symlinks. Verify the topology receipt in the native controller before invoking a task. [Transfer guide](native-source-topology.md) · [Five complete handoffs](../artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/roundtrips.json)
 3. Use a prospectively qualified large-file projection for tasks that need it. The complete pinned TanStack tree passed a 2,351-part handoff and restored 2,349 Git blobs. Scoped tests also restored the 10,003,571-byte Prometheus fixture and the 22,288,212-byte Nx asset. The full Prometheus tree includes a root `AGENTS.md` prohibited by the current workspace context policy, and the full Nx tree needs additional disk space for the transfer copies. [Large-file evidence](../artifacts/research/2026-12-02/native-large-files/review.json)
 4. Qualify Windows capture and handoff separately. Check metadata for ordinary executables and in-tree links on both sides, verify the final tree identity, and run the task's normal invocation. Retain the exact outcome when a source requires a link topology or filesystem behavior outside the supported scope.
@@ -83,7 +83,7 @@ uv pip sync --offline --require-hashes --no-index --find-links /verified/wheels 
 | Clap CLI patterns | Unit test | Use the verified ripgrep source handoff. Qualify the pinned Rust image and independently replay the original verifier. |
 | Prometheus configuration | Build and unit test | Finish the original Go build and test graph and bind both stage receipts to the same restored tree. |
 | Vector index tuning | Build and unit test | Complete the original Faiss GPU-enabled build and scorer under a compatible GPU profile. |
-| Clojure write | Unit test | Qualify the publisher Java and Clojure graph against the full pinned Metabase source and exact verifier. |
+| Clojure write | Unit test | Retain the static baseline receipt. Qualify the full publisher runtime and dependency graph for common admission. |
 | pydicom DICOM parsing | Unit test | Use the verified source handoff and wheel control. The v5 scripted diagnostic uses the original 300-second timeout. Retain the original environment and independent execution evidence for admission. |
 | Nx workspace patterns | Build and unit test | Resolve the original Node image, preserve pnpm 10.28.2 and the complete workspace, and qualify both evaluator stages. |
 | Go monads | Unit test | Restore the exact publisher Go archive, run the original locked setup, and verify its native package graph and score. |
@@ -686,6 +686,11 @@ the verified compiler, runtime and native results. Retain the 23.1.6 results
 as historical evidence and confirm a successful run at the updated pin.
 [Hosted failure](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47108701458/job/144261306317) · [Official LLVM 23.1.7 release](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.7) · [Native qualification guide](research-native-testing-contracts.md)
 
+Linux now verifies the complete official archive, including 4,986 members,
+4,278,625,279 expanded bytes, and exact compiler and runtime hashes. The
+existing pin and Windows results remain at 23.1.6 pending a new native run.
+[Archive verification](../artifacts/research/2026-12-03/llvm-publisher-archive/observations.json)
+
 ### Native image identity and publisher Go archive
 
 The legacy verifier now checks each uncompressed filesystem layer against its
@@ -708,6 +713,43 @@ complete restore still needs space for 1,734,397,952 bytes of expanded layers
 and storage-driver copies. Use the same image identity, verify the restored
 filesystem and retain separate receipts for dependency setup and the original
 evaluator. [Restoration steps](native-image-archives.md) · [Historical Go controls](../artifacts/research/2026-11-30/go-monads-publisher-components/observations.json)
+
+### Complete large-source handoff
+
+The opt-in version 2 collection policy restored all 17,897 Metabase Git
+blobs and 54 executable bits. It declared a file limit of 18,000 and kept the
+existing byte, directory, depth and path limits. The only file larger than
+8 MiB became two transport parts. Linux Python 3.11.18, 3.12.14 and 3.14.10
+produced identical capture, topology and archive digests. The original task
+and common admission records were preserved. [Source transfer guide](native-source-topology.md) · [Measured controls](../artifacts/research/2026-12-03/large-source-collection-policy/controls.json)
+
+The pinned image configuration verified against its exact registry digest.
+Two image layers supplied OpenJDK 21.0.10 and Clojure CLI 1.12.4.1602. The
+recovered JDK compiled and ran a Java control. The recovered Clojure CLI and
+its bundled Clojure 1.12.4 ran using that JDK with networking disabled.
+Metabase itself declares Clojure 1.12.3, 146 direct dependencies and 55
+aliases. Its declared language and spec JARs passed a separate offline
+control on the publisher JDK. Resolve the full dependency graph and restore
+the publisher runtime for common admission.
+
+The unchanged original verifier ran all 17 static Pytest checks on the complete
+read-only Metabase tree. One passed and sixteen failed, with zero errors or
+skips. The control used the exact publisher Pytest 9.0.2 packages on locked
+Python 3.12.14. Retain the baseline and qualify the complete publisher setup
+and independent scorer before any model comparison. [Publisher component receipts](../artifacts/research/2026-12-03/large-source-collection-policy/controls.json)
+
+GitLab's complete pinned tree and all 12,103 Git tree objects verified from
+official metadata. The 503,660,899 referenced bytes and 4,144,124 projected
+path bytes fit existing ceilings. The 65,787 projected file parts need
+a larger explicit limit. Download the complete pinned source blobs, size the
+transfer copies and qualify a suitable policy before its publisher replay.
+[Git tree format](https://git-scm.com/docs/git-ls-tree)
+
+Two locked offline builds of the published catalog revision produced matching
+source and wheel files. The source archive carried 228 files, with 221
+tracked members matching Git byte for byte. The clean wheel install contained
+distribution metadata and exposed zero entry points. The intended distribution
+scope remains an owner decision. [Exact catalog build](../artifacts/research/2026-12-03/exact-catalog-release-build/controls.json)
 
 ### P8, P9, P10, and P11
 

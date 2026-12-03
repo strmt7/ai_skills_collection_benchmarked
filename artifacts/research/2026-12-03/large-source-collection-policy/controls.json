@@ -1,0 +1,680 @@
+{
+  "schema_version": 1,
+  "source_baseline": "a2d9f2817a3dc55a62f4cbcbf1c0ba0534802a5c",
+  "complete_pinned_metabase_roundtrip": {
+    "source_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+    "source_tree": "a7522cd34cdf39dee3fcb0a198cd87a9898a44ed",
+    "cohort_sha256": "62f2204b6e51314e20df448f1e5c6e8d7cbf1dd513954f987dc1407a1c324b46",
+    "git_inventory_sha256_with_sizes": "aaf4fb8cee4860cf2af656c536b9ba5cb5951fb5cfc95f0288b073c773a90c1d",
+    "legacy_max_files_rejected_complete_source": true,
+    "applied_policy": {
+      "max_files": 18000,
+      "max_directories": 4500,
+      "max_depth": 32,
+      "max_file_bytes": 8388608,
+      "max_total_bytes": 269111560,
+      "max_total_path_bytes": 4194304,
+      "timeout_seconds": 300,
+      "excluded_directory_names": [
+        ".mypy_cache",
+        ".pytest_cache",
+        ".ruff_cache",
+        "__pycache__"
+      ],
+      "policy_version": 2
+    },
+    "collection_version": 1,
+    "projected_transport_parts": 17898,
+    "topology_version": 2,
+    "restored_files": 17897,
+    "restored_directories": 4485,
+    "verified_git_blobs": 17897,
+    "restored_executables": 54,
+    "restored_symlinks": 0,
+    "total_bytes": 269111560,
+    "capture_sha256": "c8611501c60e0a9fe2f6875c7293ce413fcad985654b6462054b6cbe20493d5a",
+    "topology_sha256": "1e07e1e0fcd68941b2d0f01ed3865724f4caf4e68685f95a87efd56fd2bbb985",
+    "handoff_archive_sha256": "04c680e456ee5b192ef295beb4eefb62a3dcbd6ddfe030026271f80437e98a52",
+    "performance_stages": [
+      {
+        "stage": "exact source reconstruction",
+        "elapsed_seconds": 3.906
+      },
+      {
+        "stage": "legacy capture rejects full source",
+        "elapsed_seconds": 5.277
+      },
+      {
+        "stage": "version 2 capture project",
+        "elapsed_seconds": 11.027
+      },
+      {
+        "stage": "ordered archive seal",
+        "elapsed_seconds": 14.333
+      },
+      {
+        "stage": "archive restore",
+        "elapsed_seconds": 16.109
+      },
+      {
+        "stage": "every original Git blob and mode verified",
+        "elapsed_seconds": 20.383
+      }
+    ],
+    "publisher_evaluator_started": false,
+    "counted_model_attempts": 0
+  },
+  "exact_source_byte_measurements": {
+    "source_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+    "source_tree": "a7522cd34cdf39dee3fcb0a198cd87a9898a44ed",
+    "real_git_blob_byte_count": 269111560,
+    "files": 17897,
+    "directories": 4485,
+    "tracked_executable_files": 54,
+    "complete_inventory_sha256_with_sizes": "aaf4fb8cee4860cf2af656c536b9ba5cb5951fb5cfc95f0288b073c773a90c1d",
+    "largest_file_bytes": 9465586,
+    "largest_file": "docs/questions/images/map-tiles.png",
+    "files_above_current_part_size_limit": 1,
+    "part_size_limit_bytes": 8388608,
+    "projected_transport_parts": 17898,
+    "projected_reconstruction_minimum_bytes_for_four_trees_and_one_bundle": 1345557800,
+    "frozen_case_modified": false,
+    "benchmark_attempts": 0
+  },
+  "legacy_and_large_tree_limits": {
+    "scope": "Git tree inventory only; no checkout, workload, or subject execution.",
+    "policy_ceilings": {
+      "max_files": 16384,
+      "max_directories": 16384,
+      "max_depth": 128,
+      "max_file_bytes": 8388608,
+      "max_total_bytes": 536870912,
+      "max_total_path_bytes": 4194304,
+      "timeout_seconds": 300
+    },
+    "source_trees": {
+      "metabase/metabase": {
+        "commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+        "tree": "a7522cd34cdf39dee3fcb0a198cd87a9898a44ed",
+        "complete_exact_mode_inventory_in_prior_review": true,
+        "complete_path_list_replayed": true,
+        "expected_full_files": 17897,
+        "expected_full_directories": 4485,
+        "file_ceiling": 16384,
+        "minimum_files_over_current_ceiling": 1513,
+        "replayed_paths": 22382,
+        "replayed_path_bytes": 1508539,
+        "maximum_depth_observed": 12,
+        "case_folded_collisions_observed": 0,
+        "reserved_workspace_root_names": [],
+        "path_validation_observations": {},
+        "bytes_of_blobs_with_reported_size": 0,
+        "largest_reported_blob_bytes": 0
+      },
+      "gitlabhq/gitlabhq": {
+        "commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+        "tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+        "complete_exact_mode_inventory_in_prior_review": true,
+        "complete_path_list_replayed": false,
+        "expected_full_files": 65786,
+        "expected_full_directories": 12102,
+        "file_ceiling": 16384,
+        "minimum_files_over_current_ceiling": 49402,
+        "replayed_paths": 63610,
+        "replayed_path_bytes": 3400204,
+        "maximum_depth_observed": 10,
+        "case_folded_collisions_observed": 0,
+        "reserved_workspace_root_names": [],
+        "path_validation_observations": {
+          "blobs_with_reported_size": 54124
+        },
+        "bytes_of_blobs_with_reported_size": 433159232,
+        "largest_reported_blob_bytes": 13450054
+      }
+    }
+  },
+  "complete_gitlab_tree_metadata": {
+    "source_tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+    "verified_tree_objects": 12103,
+    "source_modes": {
+      "040000": 12102,
+      "100644": 65492,
+      "100755": 282,
+      "120000": 12
+    },
+    "complete_path_inventory_sha256_with_sizes": "c21c6312d7d0b2722b45bb4d5eadbbe05e599d1ccff867513eab46a6fbc1aff2",
+    "logical_files": 65786,
+    "logical_directories": 12102,
+    "total_referenced_blob_bytes": 503660899,
+    "unique_blob_objects": 65147,
+    "files_exceeding_current_part_limit": 1,
+    "minimum_transport_files": 65787,
+    "original_path_bytes": 4144015,
+    "minimum_transport_path_bytes": 4144124,
+    "largest_blob_bytes": 13450054,
+    "largest_blob_path": "public/-/graphql/introspection_result.json",
+    "path_contract_issues": {},
+    "first_example_by_path_contract_issue": {},
+    "part_limit_bytes": 8388608,
+    "prior_partially_returned_records": 63610,
+    "exact_additional_subtrees": 35,
+    "git_blobs_downloaded": false,
+    "benchmark_attempts": 0
+  },
+  "pinned_metabase_runtime_components": {
+    "image_config": {
+      "manifest_sha256": "23dbff2f54f64213ea8b2a627594e6b72ec2c9d160902f51a55f2fd397cf462f",
+      "configuration_sha256": "1afe99cfe14daf981b23c7410cbd141fd19cf42468fc2615b20b78b15fe3d0c1",
+      "configuration_bytes": 5399,
+      "platform": "linux/amd64",
+      "version_environment": {},
+      "layers": [
+        {
+          "layer": 0,
+          "stored_sha256": "sha256:01d7766a2e4a62b74e0bebf2cd12c47e675e9221174f6570854203e84ffe68b0",
+          "diff_id": "sha256:efafae78d70c98626c521c246827389128e7d7ea442db31bc433934647f0c791",
+          "stored_bytes": 29727611,
+          "build_history_markers": [],
+          "documented_numbers": []
+        },
+        {
+          "layer": 1,
+          "stored_sha256": "sha256:8894a2d14f30b108d2e6867ac830aa9e3216bf857f3665bc067eafe923bbbd08",
+          "diff_id": "sha256:8840f28e90ac0039a607bfb79e7d5560c6b1094380ab8fe2d8d012fa9de4e516",
+          "stored_bytes": 428501535,
+          "build_history_markers": [
+            "curl",
+            "jdk"
+          ],
+          "documented_numbers": []
+        },
+        {
+          "layer": 2,
+          "stored_sha256": "sha256:2e1d18fff43ca240b0f2d8df3672eeb035ef0e4456dca18ce8d13f7f6ca83a20",
+          "diff_id": "sha256:a4bc4ea9a25e5ad5a131d8e628cbd583e0f816c2c2e565279166580ffd8a05ae",
+          "stored_bytes": 15381023,
+          "build_history_markers": [
+            "clojure",
+            "curl"
+          ],
+          "documented_numbers": []
+        },
+        {
+          "layer": 3,
+          "stored_sha256": "sha256:0e08678c2353488742d09e1b120f30897ec44e89486f1ac7a68225699dff7a70",
+          "diff_id": "sha256:58733c81a6cdaee15e58391fd863bfae328a265cf849271f379ef93fd5d9d2c1",
+          "stored_bytes": 48192900,
+          "build_history_markers": [
+            "curl"
+          ],
+          "documented_numbers": []
+        },
+        {
+          "layer": 4,
+          "stored_sha256": "sha256:9403c28ff2bee30dcf11cf2b0477f81b01097d7b8856cfc7676da1930c37df4d",
+          "diff_id": "sha256:dd8f1b4c5f888f0d95d7e423680bb9ddce0b7e020041368945c2e66280583092",
+          "stored_bytes": 4529,
+          "build_history_markers": [],
+          "documented_numbers": []
+        },
+        {
+          "layer": 5,
+          "stored_sha256": "sha256:c6b20bc0ced119ff37d98effa76b7fab574f60463b9a92db8154f826d4035873",
+          "diff_id": "sha256:d7c362faf28803068e81e1a712f7df3d11211cb6767ea0a8ac59046ff552306c",
+          "stored_bytes": 10599047,
+          "build_history_markers": [],
+          "documented_numbers": []
+        },
+        {
+          "layer": 6,
+          "stored_sha256": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+          "diff_id": "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+          "stored_bytes": 32,
+          "build_history_markers": [],
+          "documented_numbers": []
+        },
+        {
+          "layer": 7,
+          "stored_sha256": "sha256:fc1063dd4e44e6e772ef1d5591b0b40ff1724a6cfc1239c25634e55b81c89f9f",
+          "diff_id": "sha256:7ac32ceae74b17bce22cdd869701e0a51a1553f84c3ce8da562ad214442c4cab",
+          "stored_bytes": 75936843,
+          "build_history_markers": [
+            "npm"
+          ],
+          "documented_numbers": []
+        },
+        {
+          "layer": 8,
+          "stored_sha256": "sha256:16828c0a7cb7c8c8a7af537cacc436e5e256ce9fc78c7d484fdba3ac53c9838d",
+          "diff_id": "sha256:17eaf25f0a629b1b54c0778af0b7eae4cb042c92d1b02414fbe6f3cbfd9dbb72",
+          "stored_bytes": 212,
+          "build_history_markers": [],
+          "documented_numbers": []
+        },
+        {
+          "layer": 9,
+          "stored_sha256": "sha256:3f27d0e1b2514219da6cd038e0c3f7d999647395a7dff28836b920a0005169e2",
+          "diff_id": "sha256:621b7cf012f68efc0e33e03bc642ec816d3d00d53da143bc6026cfcdea3188b9",
+          "stored_bytes": 151488973,
+          "build_history_markers": [],
+          "documented_numbers": []
+        }
+      ],
+      "archive_or_layers_downloaded": false,
+      "runtime_started": false,
+      "new_counted_attempts": 0
+    },
+    "java_layer": {
+      "stored_bytes": 428501535,
+      "stored_sha256": "sha256:8894a2d14f30b108d2e6867ac830aa9e3216bf857f3665bc067eafe923bbbd08",
+      "expanded_bytes": 1128503808,
+      "diff_id": "sha256:8840f28e90ac0039a607bfb79e7d5560c6b1094380ab8fe2d8d012fa9de4e516",
+      "archive_members": 30399,
+      "jdk_component_members": 430,
+      "jdk_component_bytes": 298971205,
+      "member_modes": {
+        "regular": 238,
+        "dirs": 94,
+        "symlinks": 98,
+        "hardlinks": 0
+      },
+      "native_jdk_started": false,
+      "image_imported": false
+    },
+    "java_component": {
+      "source_layer_sha256": "sha256:8894a2d14f30b108d2e6867ac830aa9e3216bf857f3665bc067eafe923bbbd08",
+      "source_layer_diff_id": "sha256:8840f28e90ac0039a607bfb79e7d5560c6b1094380ab8fe2d8d012fa9de4e516",
+      "java_version": "21.0.10",
+      "verified_jdk_regular_files": 238,
+      "jdk_symlinks": 98,
+      "external_symlink_target_count": 4,
+      "java_executable": {
+        "bytes": 14456,
+        "mode": 493,
+        "sha256": "6d149ff34a0cbe1560bb9a64860ac0177befd1bdce6eff033df6d70879020301"
+      },
+      "javac_executable": {
+        "bytes": 14512,
+        "mode": 493,
+        "sha256": "9786a0c906051c0558a172a8aae5b427d50aa8ce83a578b621d8b62d90c54f68"
+      },
+      "file_inventory_sha256": "ea9b2a091582d9e44e56256cc91340ecac9c90b49a796d00c5d11980f5fdd957"
+    },
+    "clojure_component": {
+      "source_layer_sha256": "sha256:2e1d18fff43ca240b0f2d8df3672eeb035ef0e4456dca18ce8d13f7f6ca83a20",
+      "source_layer_diff_id": "sha256:a4bc4ea9a25e5ad5a131d8e628cbd583e0f816c2c2e565279166580ffd8a05ae",
+      "compiler_sdk_files": {
+        "usr/local/bin/clj": {
+          "bytes": 255,
+          "sha256": "7ffef067d30392e320b6456fc9290768cf82556253398231a9ddb4879ef005eb",
+          "mode": 493
+        },
+        "usr/local/bin/clojure": {
+          "bytes": 13975,
+          "sha256": "8db5f832dd29a37939844ed6efdf408b961290508fcaea4ee1851b1321b9dd78",
+          "mode": 493
+        },
+        "usr/local/lib/clojure/deps.edn": {
+          "bytes": 478,
+          "sha256": "da68ab697bd146f4cfa7f26a4c2f1fa0bfcfd46da0c686a8be44fc94b0cad2fb",
+          "mode": 420
+        },
+        "usr/local/lib/clojure/example-deps.edn": {
+          "bytes": 59,
+          "sha256": "83b067294f04c8012b026416d7a8135feab7be25a979f8393652338abbac461d",
+          "mode": 420
+        },
+        "usr/local/lib/clojure/libexec/clojure-tools-1.12.4.1602.jar": {
+          "bytes": 17390998,
+          "sha256": "39cf5bce5f46c6d804ce4550c8fd13999898b679bb249c3a28c31351c5df83c3",
+          "mode": 420
+        },
+        "usr/local/lib/clojure/libexec/exec.jar": {
+          "bytes": 4067,
+          "sha256": "a7c6ffe28a91a429eaf3524c182cbb61d70c7e7c21d8368264379f964e030120",
+          "mode": 420
+        },
+        "usr/local/lib/clojure/tools.edn": {
+          "bytes": 126,
+          "sha256": "9bab1ff8e785008c53ccb7167a5e42ded1419a6f86f7e5acfb17df556cf7fe80",
+          "mode": 420
+        },
+        "usr/local/share/man/man1/clj.1": {
+          "bytes": 4272,
+          "sha256": "9091a578167ee7f9ceb69417a8496036b3a2891e83860200e59c0d93765d452e",
+          "mode": 420
+        },
+        "usr/local/share/man/man1/clojure.1": {
+          "bytes": 4272,
+          "sha256": "9091a578167ee7f9ceb69417a8496036b3a2891e83860200e59c0d93765d452e",
+          "mode": 420
+        }
+      },
+      "embedded_language_version_keys": {
+        "META-INF/maven/org.clojure/clojure/pom.properties": "1.12.4",
+        "clojure/version.properties": "1.12.4"
+      }
+    },
+    "native_joint_control": {
+      "publisher_java_version": "21.0.10",
+      "java_compile_and_runtime_verified": true,
+      "publisher_clojure_tools_version": "1.12.4.1602",
+      "publisher_clojure_runtime_version": "1.12.4",
+      "native_observation_sha256": {
+        "java-version.native": "06976c4713006f062fefb19084ddfd28fb20e931f015217bd61b0b47e59f4c1d",
+        "javac.native": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "java.native": "39336fd1f3af2f3a159ede204a53bcfae8814fe113409782452a2c4775d99b1a",
+        "describe.native": "97fa41573fa1f233486e58ac81f27c372f4e5f1b1bbdb5dcd47eae2c4cdd5e29",
+        "clojure.native": "414e648340c877ec927b9d9666c529e576690923bb464bdd428cd3261bbb6b55"
+      },
+      "network_isolated": true,
+      "exact_publisher_rootfs_loaded": false,
+      "original_task_evaluator_started": false,
+      "new_counted_attempts": 0
+    },
+    "project_dependency_declarations": {
+      "pinned_dependency_file_sha256": "ddb86a2660579b9e1a1c9c2aac41f8768ad63f506959638389fb54e298ab05fb",
+      "native_observation_sha256": "9107327f94ed55c3e9cc586fa98780574ec78c3cb5d73a8aeed0f6aa82ea5b10",
+      "direct_dependency_kinds": {
+        "git": 3,
+        "maven": 143
+      },
+      "selected_alias_dependency_counts": [
+        {
+          "alias": "dev",
+          "extra": 22,
+          "override": 0,
+          "replacement": 0
+        },
+        {
+          "alias": "test",
+          "extra": 0,
+          "override": 0,
+          "replacement": 0
+        },
+        {
+          "alias": "eastwood/test",
+          "extra": 0,
+          "override": 0,
+          "replacement": 0
+        }
+      ],
+      "resolved_transitive_graph": false,
+      "original_task_evaluator_started": false,
+      "declared_clojure_version": "1.12.3",
+      "direct": 146,
+      "aliases": 55
+    },
+    "exact_language_runtime_artifacts": {
+      "project_declared_clojure_version": "1.12.3",
+      "release_pom": {
+        "url": "https://repo.maven.apache.org/maven2/org/clojure/clojure/1.12.3/clojure-1.12.3.pom",
+        "published_checksum_algorithm": "sha256",
+        "published_checksum": "ab60a6cb2b8cc57c86db5102b5ee29f215ac83cff6d3011b955f9fc5be5d019d",
+        "sha256": "ab60a6cb2b8cc57c86db5102b5ee29f215ac83cff6d3011b955f9fc5be5d019d",
+        "bytes": 10100
+      },
+      "exact_language_runtime_jars": [
+        {
+          "module": "org.clojure:clojure:1.12.3",
+          "leaf": "clojure-1.12.3.jar",
+          "url": "https://repo.maven.apache.org/maven2/org/clojure/clojure/1.12.3/clojure-1.12.3.jar",
+          "published_checksum_algorithm": "sha256",
+          "published_checksum": "cb2a1a3db1c2cd76ef4fa4a545d5a65f10b1b48b7f7672f0a109f5476f057166",
+          "sha256": "cb2a1a3db1c2cd76ef4fa4a545d5a65f10b1b48b7f7672f0a109f5476f057166",
+          "bytes": 4230055
+        },
+        {
+          "module": "org.clojure:spec.alpha:0.5.238",
+          "leaf": "spec.alpha-0.5.238.jar",
+          "url": "https://repo.maven.apache.org/maven2/org/clojure/spec.alpha/0.5.238/spec.alpha-0.5.238.jar",
+          "published_checksum_algorithm": "sha1",
+          "published_checksum": "4eb5dea521c4e6e1f68c2c47517f14a922003e60",
+          "sha256": "94cd99b6ea639641f37af4860a643b6ed399ee5a8be5d717cff0b663c8d75077",
+          "bytes": 636643
+        },
+        {
+          "module": "org.clojure:core.specs.alpha:0.4.74",
+          "leaf": "core.specs.alpha-0.4.74.jar",
+          "url": "https://repo.maven.apache.org/maven2/org/clojure/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar",
+          "published_checksum_algorithm": "sha1",
+          "published_checksum": "d56a8d4c666ff8140e6d0a62d41263134be39254",
+          "sha256": "eb73ac08cf49ba840c88ba67beef11336ca554333d9408808d78946e0feb9ddb",
+          "bytes": 4306
+        }
+      ],
+      "complete_metabase_dependencies_resolved": false
+    },
+    "exact_language_runtime_control": {
+      "publisher_java_version": "21.0.10",
+      "project_declared_clojure_version": "1.12.3",
+      "language_and_spec_controls_passed": true,
+      "native_observation_sha256": "1e56dc8580f765d7658bd4f2f55d9f5d6ed3ed081c67d08ca31fc7c697dc9dd3",
+      "network_isolated": true,
+      "complete_metabase_dependencies_resolved": false,
+      "original_task_evaluator_started": false,
+      "new_counted_attempts": 0
+    }
+  },
+  "original_metabase_verifier": {
+    "publisher_contract": {
+      "pinned_publisher_commit": "4d3450d9216a590a8726fcb3604b5143daca776b",
+      "exact_task_and_verifier": {
+        "publisher-task.md": {
+          "bytes": 5742,
+          "git_blob": "b049988b36ef9b5497294b6f2985221ebbec3996",
+          "sha256": "c56294e04946f9c5c8eb93d441483026a7f50c0773c22f450d18beac41471e06"
+        },
+        "publisher-verifier.py": {
+          "bytes": 7016,
+          "git_blob": "bf54f1298b74c8d103068ab12b1128911ec9eae3",
+          "sha256": "b30d7fd16641e15da08c702f3e686a5c78fb3e7a393d467eb07fb785516ba38e"
+        }
+      },
+      "subprocess_sites": [],
+      "test_functions": 17,
+      "task_text_mentions_clojure": true,
+      "task_contains_metabase_project_commit": false,
+      "counted_model_attempts": 0,
+      "original_evaluator_executed_during_contract_review": false
+    },
+    "python_components": {
+      "publisher_layer_sha256": "sha256:c6b20bc0ced119ff37d98effa76b7fab574f60463b9a92db8154f826d4035873",
+      "verified_publisher_python_package_files": 920,
+      "publisher_package_inode_inventory_sha256": "705eb8ad05e703eb32e8de6c30dae48ed51183cde73b3162fe97c8cd25081f9b",
+      "verified_publisher_versions": {
+        "iniconfig": "2.3.0",
+        "packaging": "26.0",
+        "pluggy": "1.6.0",
+        "pygments": "2.19.2",
+        "pytest": "9.0.2"
+      },
+      "extra_serial_plugin_versions": {
+        "pytest-xdist": "3.8.0",
+        "execnet": "2.1.2"
+      },
+      "exact_original_verifier_sha256": "b30d7fd16641e15da08c702f3e686a5c78fb3e7a393d467eb07fb785516ba38e",
+      "host_python": "3.12.14",
+      "root_py_compatibility_module_sha256": "b71675b5d9845ba0814e9e88767f88dac3b3cc0d3128da028bd45edbb523e871"
+    },
+    "unchanged_source_baseline": {
+      "source_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+      "source_tree": "a7522cd34cdf39dee3fcb0a198cd87a9898a44ed",
+      "exact_unmodified_verifier_sha256": "b30d7fd16641e15da08c702f3e686a5c78fb3e7a393d467eb07fb785516ba38e",
+      "source_tree_read_only": true,
+      "python_version": "3.12.14",
+      "publisher_pytest_version": "9.0.2",
+      "serial_workers": 0,
+      "tests": 17,
+      "passed": 1,
+      "failed": 16,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "aee817225a122c64e2040c6086a345d75a917ab86ef82713606a453ad4dc69fa",
+      "stdout_sha256": "0b541321a92d525692afa78841c51853659629f0dcd03900462f6ceaa409ca73",
+      "python_exit_code": 1,
+      "network_isolated": true,
+      "runtime_scope": "Verified publisher test packages on the locked host Python within Linux isolation.",
+      "full_publisher_image_loaded": false,
+      "benchmark_common_execution_admitted": false,
+      "counted_model_attempts": 0
+    }
+  },
+  "supported_python_controls": {
+    "3.11.18": {
+      "source_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+      "source_tree": "a7522cd34cdf39dee3fcb0a198cd87a9898a44ed",
+      "cohort_sha256": "62f2204b6e51314e20df448f1e5c6e8d7cbf1dd513954f987dc1407a1c324b46",
+      "git_inventory_sha256_with_sizes": "aaf4fb8cee4860cf2af656c536b9ba5cb5951fb5cfc95f0288b073c773a90c1d",
+      "legacy_max_files_rejected_complete_source": true,
+      "applied_policy": {
+        "max_files": 18000,
+        "max_directories": 4500,
+        "max_depth": 32,
+        "max_file_bytes": 8388608,
+        "max_total_bytes": 269111560,
+        "max_total_path_bytes": 4194304,
+        "timeout_seconds": 300,
+        "excluded_directory_names": [
+          ".mypy_cache",
+          ".pytest_cache",
+          ".ruff_cache",
+          "__pycache__"
+        ],
+        "policy_version": 2
+      },
+      "collection_version": 1,
+      "projected_transport_parts": 17898,
+      "topology_version": 2,
+      "restored_files": 17897,
+      "restored_directories": 4485,
+      "verified_git_blobs": 17897,
+      "restored_executables": 54,
+      "restored_symlinks": 0,
+      "total_bytes": 269111560,
+      "capture_sha256": "c8611501c60e0a9fe2f6875c7293ce413fcad985654b6462054b6cbe20493d5a",
+      "topology_sha256": "1e07e1e0fcd68941b2d0f01ed3865724f4caf4e68685f95a87efd56fd2bbb985",
+      "handoff_archive_sha256": "04c680e456ee5b192ef295beb4eefb62a3dcbd6ddfe030026271f80437e98a52",
+      "performance_stages": [
+        {
+          "stage": "exact source reconstruction",
+          "elapsed_seconds": 4.058
+        },
+        {
+          "stage": "legacy capture rejects full source",
+          "elapsed_seconds": 4.688
+        },
+        {
+          "stage": "version 2 capture project",
+          "elapsed_seconds": 7.929
+        },
+        {
+          "stage": "ordered archive seal",
+          "elapsed_seconds": 10.271
+        },
+        {
+          "stage": "archive restore",
+          "elapsed_seconds": 11.704
+        },
+        {
+          "stage": "every original Git blob and mode verified",
+          "elapsed_seconds": 14.163
+        }
+      ],
+      "publisher_evaluator_started": false,
+      "counted_model_attempts": 0
+    },
+    "3.14.10": {
+      "source_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+      "source_tree": "a7522cd34cdf39dee3fcb0a198cd87a9898a44ed",
+      "cohort_sha256": "62f2204b6e51314e20df448f1e5c6e8d7cbf1dd513954f987dc1407a1c324b46",
+      "git_inventory_sha256_with_sizes": "aaf4fb8cee4860cf2af656c536b9ba5cb5951fb5cfc95f0288b073c773a90c1d",
+      "legacy_max_files_rejected_complete_source": true,
+      "applied_policy": {
+        "max_files": 18000,
+        "max_directories": 4500,
+        "max_depth": 32,
+        "max_file_bytes": 8388608,
+        "max_total_bytes": 269111560,
+        "max_total_path_bytes": 4194304,
+        "timeout_seconds": 300,
+        "excluded_directory_names": [
+          ".mypy_cache",
+          ".pytest_cache",
+          ".ruff_cache",
+          "__pycache__"
+        ],
+        "policy_version": 2
+      },
+      "collection_version": 1,
+      "projected_transport_parts": 17898,
+      "topology_version": 2,
+      "restored_files": 17897,
+      "restored_directories": 4485,
+      "verified_git_blobs": 17897,
+      "restored_executables": 54,
+      "restored_symlinks": 0,
+      "total_bytes": 269111560,
+      "capture_sha256": "c8611501c60e0a9fe2f6875c7293ce413fcad985654b6462054b6cbe20493d5a",
+      "topology_sha256": "1e07e1e0fcd68941b2d0f01ed3865724f4caf4e68685f95a87efd56fd2bbb985",
+      "handoff_archive_sha256": "04c680e456ee5b192ef295beb4eefb62a3dcbd6ddfe030026271f80437e98a52",
+      "performance_stages": [
+        {
+          "stage": "exact source reconstruction",
+          "elapsed_seconds": 2.227
+        },
+        {
+          "stage": "legacy capture rejects full source",
+          "elapsed_seconds": 3.03
+        },
+        {
+          "stage": "version 2 capture project",
+          "elapsed_seconds": 6.549
+        },
+        {
+          "stage": "ordered archive seal",
+          "elapsed_seconds": 8.805
+        },
+        {
+          "stage": "archive restore",
+          "elapsed_seconds": 10.112
+        },
+        {
+          "stage": "every original Git blob and mode verified",
+          "elapsed_seconds": 13.06
+        }
+      ],
+      "publisher_evaluator_started": false,
+      "counted_model_attempts": 0
+    }
+  },
+  "official_git_tree_reference": {
+    "url": "https://git-scm.com/docs/git-ls-tree",
+    "status_code": 200,
+    "native_sha256": "2be1dc6e8103c7d712ae5e4c722b1fe96682661404361a1efdd47addcdcb311d",
+    "reviewed_lines": [
+      {
+        "line": 239,
+        "text": "Show object size of blob (file) entries. "
+      },
+      {
+        "line": 243,
+        "text": "\\0 line termination on output and do not quote filenames. See OUTPUT FORMAT below for more information. "
+      },
+      {
+        "line": 270,
+        "text": "or example `%x00` interpolates to _\\0_ (NUL), `%x09` to _\\t_ (TAB) and `%x0a` to _\\n_ (LF). When specified, `--format` cannot be combined with other for"
+      },
+      {
+        "line": 291,
+        "text": "Object size identified by <objectname> is given in bytes, and right-justified with minimum width of 7 characters. Object size "
+      }
+    ]
+  },
+  "focused_tests": {
+    "passed": 135,
+    "windows_only_skipped": 11
+  },
+  "new_model_requests": 0,
+  "new_counted_benchmark_attempts": 0
+}

@@ -69,3 +69,33 @@ The full pinned TanStack Query tree passed this path with 2,349 Git blobs and
 pinned Nx blob passed scoped controls. Each control used an explicit bound for
 its input and retained the v1 transport constraints.
 [Large-file evidence](../artifacts/research/2026-12-02/native-large-files/review.json)
+
+## Larger file inventories
+
+Set `policy_version` to `2` in a new, explicit collection policy to allow a
+declared `max_files` of up to 24,576. The earlier policy shape continues to
+allow up to 16,384. The versioned policy uses the same path, byte, directory
+and timeout bounds. The byte capture format still uses `collection_version`
+1. A version 2 topology sidecar independently describes split file contents.
+
+The full pinned Metabase tree used `max_files` 18,000, `max_directories` 4,500,
+`max_total_bytes` 269,111,560 and a 300-second timeout. The original 16,384
+limit rejected the complete source. The opt-in policy restored all 17,897
+Git blobs and 4,485 directories, including 54 executable files. Its one large
+file used two parts, for 17,898 total transport files. The final tree matched
+every original Git blob and executable bit. [Source handoff controls](../artifacts/research/2026-12-03/large-source-collection-policy/controls.json)
+
+Prepare a new policy for the prospective scope and use it for the baseline
+and submission. Budget separately for the original source, byte projection,
+archive, restored byte tree and reconstructed source. The Metabase control
+required at least 1.7 GB of free storage for the five representations and
+filesystem overhead. Keep the exact policy and all three capture, topology
+and handoff digests in the receipt. [Reproducer](../artifacts/research/2026-12-03/large-source-collection-policy/reproduce.py)
+
+The exact GitLab tree inventory has 65,786 files and needs at least 65,787
+transport parts. Its 503,660,899 bytes and 4,144,124 projected path bytes fit
+the existing byte ceilings. Its object count exceeds both admitted policy
+versions. Qualify an explicit larger scope against the complete tree and
+budget for five representations, Git metadata and filesystem overhead.
+Windows transfer and common publisher admission remain separate steps.
+[Exact GitLab inventory](../artifacts/research/2026-12-03/large-source-collection-policy/controls.json)

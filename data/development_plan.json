@@ -401,6 +401,11 @@
           "path": "artifacts/research/2026-12-03/native-image-layer-identities/review.json",
           "sha256": "3c49a953541bd7a6e9777e8f24dfe395b4e58b9135c9cd13f8c117df0de07822",
           "scope": "Ordered uncompressed layer validation, exact pinned Go archive and SDK verification, and measured local engine capacity."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/large-source-collection-policy/review.json",
+          "sha256": "830d60b430fc6b6a39e8586ee9d4b538f775b16d52afe8f1a4a467d27941aac4",
+          "scope": "Opt-in larger collection policy, 17,897-blob exact Metabase source reconstruction and isolated publisher SDK qualification."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -969,6 +974,11 @@
           "path": "artifacts/research/2026-12-03/bounded-native-runtime-inputs/review.json",
           "sha256": "ffb4c5259308381a37d0b273f8ec2db21847913d9d232b33cf25e2d3db97a4f3",
           "scope": "Bounded native runtime admission and full byte-for-byte reconstruction of the pinned Windows Python archive."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/llvm-publisher-archive/observations.json",
+          "sha256": "fef87663a79dd290ee36ad5cf660624dc4dcdc35ab509fb457495abbddba7ca5",
+          "scope": "Exact official LLVM 23.1.7 archive and Windows executable identities verified on Linux. Native Windows qualification pending."
         }
       ]
     },
@@ -1305,6 +1315,11 @@
           "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
           "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897",
           "scope": "Exact published revision offline source and wheel build and reconstruction."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/exact-catalog-release-build/controls.json",
+          "sha256": "aa97ff9cd14348cf48b39975aff613612f21382b14a60807ab62ddd918de9066",
+          "scope": "Two matching exact-revision offline builds, source Git member comparison, and metadata-only wheel installation."
         }
       ]
     }

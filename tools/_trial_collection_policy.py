@@ -13,6 +13,7 @@ BOUNDS = {
     "max_total_path_bytes": 4 * 1024**2,
     "timeout_seconds": 300,
 }
+VERSION_2_MAX_FILES = 24576
 CACHE_NAMES = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
 ROOT_EXCLUSIONS = {".trial-profile": "agent_runtime_profile", ".git": "repository_metadata"}
 
@@ -32,9 +33,17 @@ def default_collection_policy() -> dict[str, Any]:
 
 def collection_policy(value: Any) -> dict[str, Any]:
     """Validate explicit limits; booleans, absent limits and unknown exclusions fail."""
-    if not isinstance(value, dict) or set(value) != set(BOUNDS) | {"excluded_directory_names"}:
+    fields = set(BOUNDS) | {"excluded_directory_names"}
+    if not isinstance(value, dict) or set(value) not in (fields, fields | {"policy_version"}):
         raise ValueError("collection policy must declare every resource limit and cache exclusion")
-    if any(type(value[key]) is not int or not 0 < value[key] <= bound for key, bound in BOUNDS.items()):
+    versioned = "policy_version" in value
+    bounds = BOUNDS
+    if versioned:
+        version = value["policy_version"]
+        if type(version) is not int or version != 2:
+            raise ValueError("collection policy version is unsupported")
+        bounds = {**BOUNDS, "max_files": VERSION_2_MAX_FILES}
+    if any(type(value[key]) is not int or not 0 < value[key] <= bound for key, bound in bounds.items()):
         raise ValueError("collection limits must be positive integers within the admitted bounds")
     names = value["excluded_directory_names"]
     if (
@@ -43,7 +52,10 @@ def collection_policy(value: Any) -> dict[str, Any]:
         or len(names) != len(set(names))
     ):
         raise ValueError("collection cache exclusions must be distinct admitted directory names")
-    return {**{key: value[key] for key in BOUNDS}, "excluded_directory_names": list(names)}
+    policy = {**{key: value[key] for key in BOUNDS}, "excluded_directory_names": list(names)}
+    if versioned:
+        policy["policy_version"] = value["policy_version"]
+    return policy
 
 
 def excluded_directory(relative: str, policy: dict[str, Any]) -> str | None:
