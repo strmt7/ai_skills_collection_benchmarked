@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "source_baseline": "04a9dfa975b05756c1b292ea3a7422a1db5fd16f",
+  "previous_fixture_result": {
+    "archive_hashes": [
+      "0ccd2cbfec75167a8cc5f353f6534f5436bd997bdd71fde666b5f7a61b3cc009",
+      "f42cff41a0c55741c04db1684ad294a23aa597f2e2245cb7b61baa448e64388a"
+    ],
+    "byte_identical": false,
+    "retained_fields": [
+      "comment",
+      "example.note"
+    ],
+    "payload_files": 3,
+    "idempotent": true
+  },
+  "current_fixture_result": {
+    "archive_hashes": [
+      "0ccd2cbfec75167a8cc5f353f6534f5436bd997bdd71fde666b5f7a61b3cc009",
+      "0ccd2cbfec75167a8cc5f353f6534f5436bd997bdd71fde666b5f7a61b3cc009"
+    ],
+    "byte_identical": true,
+    "retained_fields": [
+      "comment",
+      "example.note"
+    ],
+    "payload_files": 3,
+    "idempotent": true
+  },
+  "locked_standard_build": {
+    "collection_revision": "04a9dfa975b05756c1b292ea3a7422a1db5fd16f",
+    "python": "3.14.10",
+    "uv": "0.13.9",
+    "observed_source_files": 227,
+    "wheel_metadata_members": 4,
+    "source_sha256": "45cc1b0753da6bfb5da1897bece5141d1b1c67033aa81ebd6f442fc2e7dd71b2",
+    "wheel_sha256": "82a24048ea920b7fe0cfacab502d66e8738caf3a4f505ad81f63d4aa2aa263ee",
+    "identical_offline_builds": 2,
+    "identical_wheel_from_source": true,
+    "candidate_standard_sdist_bytes_match": true
+  },
+  "primary_documentation": [
+    {
+      "url": "https://packaging.python.org/en/latest/specifications/source-distribution-format/",
+      "http_status": 200,
+      "native_sha256": "c7ea549c80a45e83cd79c51db97ac63061d487c26b95ba405bf74793fe5c46f1",
+      "reviewed_extracted_lines": [
+        [
+          101,
+          103
+        ]
+      ],
+      "scope": "PyPA requires a UTF-8 POSIX PAX source archive readable by the Python standard library.",
+      "receipt_policy_passed": true
+    },
+    {
+      "url": "https://docs.python.org/3.14/library/tarfile.html",
+      "http_status": 200,
+      "native_sha256": "f1e223bb666fd3116cdd0cee71c3f549a5c84bc15f2aa35ea3ba1bedfd3499a8",
+      "reviewed_extracted_lines": [
+        [
+          284,
+          284
+        ],
+        [
+          884,
+          886
+        ]
+      ],
+      "scope": "The Python 3.14 tarfile reference describes PAX header fields and long filename support.",
+      "receipt_policy_passed": true
+    }
+  ],
+  "reproducer_sha256": "e4a1bfa217863bf66a50e526395d86b58b77acdd28d7982371427ed9e6f8333f"
+}

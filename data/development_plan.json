@@ -1240,6 +1240,11 @@
           "path": "artifacts/research/2026-12-02/locked-release-build/review.json",
           "sha256": "9f0ec77de15e3b3f53db94d9d258a5b02b36cdf7b765c24b2712f893f70f02df",
           "scope": "Locked local release build, byte-identical Python artifacts, source payload inventory and offline wheel reconstruction."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/release-archive-pax-order/review.json",
+          "sha256": "a75c84f461c6ff24e640a33e39df9bde501d73278cc080afe8bd507b35f7b8db",
+          "scope": "Canonical PAX header ordering and two exact offline source and wheel builds with wheel reconstruction on the pinned Python and dependency graph."
         }
       ]
     }

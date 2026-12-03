@@ -1087,9 +1087,7 @@
         "sha256": "9f0ec77de15e3b3f53db94d9d258a5b02b36cdf7b765c24b2712f893f70f02df"
       },
       "sources": [
-        ".github/workflows/release.yml",
-        "tools/normalize_release_sdist.py",
-        "tests/test_normalize_release_sdist.py"
+        ".github/workflows/release.yml"
       ]
     },
     {
@@ -1170,7 +1168,6 @@
       "sources": [
         "tools/build_catalog.py",
         "tests/test_build_catalog_components.py",
-        "docs/development-status.md",
         "artifacts/research/2026-12-02/canonical-text-normalization/compare-normalization.py",
         "artifacts/research/2026-12-02/canonical-text-normalization/measure-queue.py"
       ]
@@ -1185,6 +1182,19 @@
         "tools/validate_coverage_bundle.py",
         "tests/test_coverage_bundle.py",
         "docs/coverage.md"
+      ]
+    },
+    {
+      "id": "release-archive-pax-order",
+      "review": {
+        "path": "artifacts/research/2026-12-03/release-archive-pax-order/review.json",
+        "sha256": "a75c84f461c6ff24e640a33e39df9bde501d73278cc080afe8bd507b35f7b8db"
+      },
+      "sources": [
+        "tools/normalize_release_sdist.py",
+        "tests/test_normalize_release_sdist.py",
+        "artifacts/research/2026-12-03/release-archive-pax-order/reproduce.py",
+        "docs/development-status.md"
       ]
     }
   ],
@@ -2517,7 +2527,9 @@
         "sha256": "9f0ec77de15e3b3f53db94d9d258a5b02b36cdf7b765c24b2712f893f70f02df"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_normalize_release_sdist.py",
+        "tools/normalize_release_sdist.py"
       ]
     },
     {
@@ -2561,6 +2573,15 @@
       "review": {
         "path": "artifacts/research/2026-12-02/mandatory-tool-context/review.json",
         "sha256": "7e822df47d4d992895f785df0f3038c71ecfd999267910f46bdbffd682dc18e7"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-02/canonical-text-normalization/review.json",
+        "sha256": "86e2830feb50aa3b12965d02d9a6a6210d26a1c1eba88005e02afd499786a310"
       },
       "superseded_sources": [
         "docs/development-status.md"

@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `88169398e76a804115119609864ba97adcd500ca` as its published code baseline. The current update speeds up canonical catalog validation and stages verified coverage receipts before replacing their output. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/88169398e76a804115119609864ba97adcd500ca) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `04a9dfa975b05756c1b292ea3a7422a1db5fd16f` as its published code baseline. The current update fixes PAX metadata ordering and restages the local release build from the locked environment. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/04a9dfa975b05756c1b292ea3a7422a1db5fd16f) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -57,7 +57,8 @@ This handoff uses `88169398e76a804115119609864ba97adcd500ca` as its published co
 | `12dd8c2a` | Audit maintained examples and defer imports in the wheel builder CLI. | The serial suite passed 3,679 tests with 202 skips. The audit reproduced all counts and diagnostics, and the wheel rebuilt offline. All five hosted coverage reports matched 186 source files. |
 | `fe117754` | Verify pinned mirror identity before inventorying research resources. | The serial suite passed 3,682 tests with 202 skips. All 673 catalog identities matched. Seven stale-source writes were rejected, and five hosted coverage reports matched 186 files. |
 | `636fa36c` | Preserve shared project instructions in the Claude Code guide. | The serial suite passed 3,682 tests with 202 skips. All five source resources were reviewed, the guide uses 466 pinned WordPiece tokens, and five hosted coverage reports matched 186 files. |
-| `88169398` | Shorten the mandatory-tool policy and retain the complete execution reference. | The serial suite passed 3,682 tests with 202 skips. The routine read uses 1,093 pinned WordPiece tokens and preserves the earlier routes. |
+| `88169398` | Shorten the mandatory-tool policy and retain the complete execution reference. | The serial suite passed 3,682 tests with 202 skips. The routine read uses 1,093 pinned WordPiece tokens, and five hosted coverage reports matched 186 files. |
+| `04a9dfa9` | Speed catalog verification and preserve coverage receipts. | The serial suite passed 3,686 tests with 202 skips. All 673 mirror checks matched. The collector retained its prior receipt under a native write limit. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -272,22 +273,22 @@ python3 artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py
 
 ### Whole-repository code and architecture review
 
-The `636fa36c` inventory found 23,334 tracked blobs and 3,755,750 text lines. It found 1,979 recognized source and build files with 532,628 lines. Each review record identifies the exact file revision and ranges read, including runnable examples in Markdown. [Census baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/636fa36cb45e0e2094e7a5fe6c28227de1b71260)
+The `04a9dfa9` inventory found 23,344 tracked blobs and 3,756,485 text lines. It found 1,982 recognized source and build files with 532,888 lines. Each review record identifies the exact file revision and ranges read, including runnable examples in Markdown. [Census baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/04a9dfa975b05756c1b292ea3a7422a1db5fd16f)
 
 The reporting review covers the lock verifier, the publisher cohort reporter, and their tests. The cohort CLI now rejects a negative attempt count and a malformed configuration digest. Its valid default JSON reproduces the recorded cohort report byte for byte. The complete file census was reproduced with an independent implementation. [Lock review](../artifacts/research/2026-12-02/portable-report-lock/review.json) · [Cohort review](../artifacts/research/2026-12-02/publisher-report-review/review.json)
 
-At `636fa36c`, indexed review ranges matched 74 files and 15,978 lines, including 73 complete files. Add exact ranges as each file is read and verified. [Review range method](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+At `04a9dfa9`, indexed review ranges matched 84 files and 17,085 lines, including 81 complete files. Add exact ranges as each file is read and verified. [Review range method](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 Use `--reviewed` to count the union of the recorded ranges whose file hashes match the selected commit. The count verifies the indexed review records against their exact artifact hashes. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision 636fa36cb45e0e2094e7a5fe6c28227de1b71260 --reviewed
+  --revision 04a9dfa975b05756c1b292ea3a7422a1db5fd16f --reviewed
 ```
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision 636fa36cb45e0e2094e7a5fe6c28227de1b71260 --files > source-census.json
+  --revision 04a9dfa975b05756c1b292ea3a7422a1db5fd16f --files > source-census.json
 ```
 
 1. Trace the catalog generator through its command, manifest readers, output writer, detached ZIP consumer, and regeneration tests. Check a fresh generated catalog against the committed bytes. Document which consumers depend on fields, ordering, and normalized file hashes before moving code. [Architecture inventory](repository-architecture-review.md)
@@ -433,6 +434,14 @@ uses the commit timestamp for the source archive and preserves member paths,
 contents and modes. The native controls reproduced both artifacts twice and
 rebuilt an identical wheel from the normalized source archive.
 [Native release build controls](../artifacts/research/2026-12-02/locked-release-build/controls.json) · [PyPA source distribution format](https://packaging.python.org/en/latest/specifications/source-distribution-format/) · [uv build contract](https://docs.astral.sh/uv/concepts/projects/build/)
+
+The normalizer sorts retained POSIX PAX metadata fields before serialization.
+The native control used opposite field orders and a long UTF-8 path. Both
+inputs now produce the same archive, and a second normalization preserves
+its bytes. Two network-disabled builds at `04a9dfa9` reproduced both artifacts
+and rebuilt an identical wheel from the sdist. The candidate kept that
+standard sdist byte-identical. The sdist carried 227 regular files and the
+wheel contained four metadata members. [PAX and build controls](../artifacts/research/2026-12-03/release-archive-pax-order/controls.json) · [Reproducer](../artifacts/research/2026-12-03/release-archive-pax-order/reproduce.py) · [Python PAX format](https://docs.python.org/3.14/library/tarfile.html#supported-tar-formats)
 
 1. Prepare the locked validation environment from a fresh checkout. Use the
    selected commit timestamp and a new output directory when assembling the

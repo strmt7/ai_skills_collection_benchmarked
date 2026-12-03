@@ -14,8 +14,9 @@ ENTRIES = [
 ]
 
 
-def build(path, entries, timestamp, owner):
+def build(path, entries, timestamp, owner, *, extra_fields=()):
     path.parent.mkdir(parents=True, exist_ok=True)
+    extra_fields = dict(extra_fields)
     with tarfile.open(path, "w:gz", format=tarfile.PAX_FORMAT) as archive:
         for name, content, mode in entries:
             member = tarfile.TarInfo(f"{ROOT}/{name}")
@@ -24,15 +25,16 @@ def build(path, entries, timestamp, owner):
             member.mtime = timestamp
             member.uid = owner
             member.uname = f"user-{owner}"
-            member.pax_headers = {"mtime": str(timestamp), "atime": str(timestamp)}
+            member.pax_headers = {"mtime": str(timestamp), "atime": str(timestamp), **extra_fields}
             archive.addfile(member, io.BytesIO(content))
 
 
 def test_normalized_source_archive_reproduces_and_retains_payload(tmp_path):
     first = tmp_path / "first" / f"{ROOT}.tar.gz"
     second = tmp_path / "second" / f"{ROOT}.tar.gz"
-    build(first, ENTRIES, 23.50, 123)
-    build(second, list(reversed(ENTRIES)), 43.25, 321)
+    extra = (("comment", "Fixture comment é"), ("example.note", "Portable value"))
+    build(first, ENTRIES, 23.50, 123, extra_fields=extra)
+    build(second, list(reversed(ENTRIES)), 43.25, 321, extra_fields=reversed(extra))
     epoch = 2819
     result = normalize(first, epoch)
     assert normalize(second, epoch) == result
@@ -43,6 +45,7 @@ def test_normalized_source_archive_reproduces_and_retains_payload(tmp_path):
         for name, content, mode in ENTRIES:
             member = archive.getmember(f"{ROOT}/{name}")
             assert (member.mode, member.mtime, member.uid, member.uname) == (mode, epoch, 0, "")
+            assert member.pax_headers == dict(extra)
             data = archive.extractfile(member)
             assert data is not None
             with data:

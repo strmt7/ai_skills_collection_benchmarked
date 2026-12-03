@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "04a9dfa975b05756c1b292ea3a7422a1db5fd16f",
+  "scope": "Release source archive reproducibility, PAX metadata order, and exact locked build and reconstruction.",
+  "source_sha256": {
+    "tools/normalize_release_sdist.py": "845e492c24825aec319731969e9298b6cb9bcb79712c08ccd1cafb027b5abb84",
+    "tests/test_normalize_release_sdist.py": "41c4da5b8a8720138d3999b7ad7efe9074f80f8c19bbde693ac49074a49ffb74",
+    "artifacts/research/2026-12-03/release-archive-pax-order/reproduce.py": "e4a1bfa217863bf66a50e526395d86b58b77acdd28d7982371427ed9e6f8333f",
+    "docs/development-status.md": "06a5c93e5374f8266d51af4229d35ae861bd0dece57047e8a623671f91dfcff4"
+  },
+  "artifacts": {
+    "controls.json": "259e6cedf8c49bc4e259b2f9970f3009f6fae7115c5c1ed156666d229ad4ba64"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/normalize_release_sdist.py",
+      "first_line": 1,
+      "last_line": 108,
+      "sha256": "845e492c24825aec319731969e9298b6cb9bcb79712c08ccd1cafb027b5abb84"
+    },
+    {
+      "path": "tests/test_normalize_release_sdist.py",
+      "first_line": 1,
+      "last_line": 62,
+      "sha256": "41c4da5b8a8720138d3999b7ad7efe9074f80f8c19bbde693ac49074a49ffb74"
+    },
+    {
+      "path": "artifacts/research/2026-12-03/release-archive-pax-order/reproduce.py",
+      "first_line": 1,
+      "last_line": 76,
+      "sha256": "e4a1bfa217863bf66a50e526395d86b58b77acdd28d7982371427ed9e6f8333f"
+    }
+  ],
+  "observations": [
+    "The former normalizer produced distinct bytes for the same retained PAX fields in different insertion orders.",
+    "The revised normalizer produced identical files, retained values, payload bytes, file modes and the long UTF-8 path, and was idempotent.",
+    "Two network-disabled builds reproduced both artifacts with the locked release commands. Rebuilding the wheel from the normalized source reproduced its bytes. The revised normalizer preserved the standard archive's exact bytes."
+  ]
+}

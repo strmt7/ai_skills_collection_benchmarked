@@ -60,7 +60,9 @@ def normalize(path: Path, epoch: int) -> dict[str, int | str]:
                         converted.uname = converted.gname = ""
                         converted.mtime = epoch
                         converted.pax_headers = {
-                            key: value for key, value in member.pax_headers.items() if key not in VARIABLE_PAX_FIELDS
+                            key: value
+                            for key, value in sorted(member.pax_headers.items())
+                            if key not in VARIABLE_PAX_FIELDS
                         }
                         if member.isdir():
                             output.addfile(converted)
