@@ -509,10 +509,11 @@ def run() -> dict[str, Any]:
     # manifest values; fall back to the latest commit that touched the input
     # artifact set so wall-clock noise cannot leak in.
     failed_artifacts = failed_runtime_artifacts()
-    fallback_epoch = _det.git_latest_commit_epoch_for(ROOT, [item["artifact_path"] for item in failed_artifacts])
     timestamp = _det.resolve_timestamp(
         existing_manifest_value=existing_timestamp,
-        fallback_epoch=fallback_epoch,
+        fallback_epoch=lambda: _det.git_latest_commit_epoch_for(
+            ROOT, [item["artifact_path"] for item in failed_artifacts]
+        ),
     )
     catalog_commit = _det.resolve_catalog_commit(root=ROOT, existing_manifest_value=existing_commit)
     _LOG.info(

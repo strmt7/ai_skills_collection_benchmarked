@@ -1222,6 +1222,11 @@
           "path": "artifacts/research/2026-12-03/readme-entrypoints/review.json",
           "sha256": "cfa94d48fb9713094a8c18a3e6cf5f19c37c337ebbf744d388629f3bc9348171",
           "scope": "Repository introduction, user documentation routes, preserved references and measured prompt cost."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/deterministic-generation-inputs/review.json",
+          "sha256": "8560cb921e9b83b2331a7f62bc92cc300523034d6d080becb2ef917535c0798f",
+          "scope": "Exact generated document line endings, frontmatter parsing and deterministic Git timestamp and commit inputs."
         }
       ]
     },

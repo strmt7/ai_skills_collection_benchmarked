@@ -615,12 +615,14 @@ def _validate_entry(
         report.require(
             scenario_ids == entry.get("benchmark_scenarios"), f"{identity} assignment does not match catalog"
         )
-        report.require(len(scenario_ids) >= MIN_SCENARIOS, f"{entry['id']} has insufficient scenarios")
+        unique_scenarios = dict.fromkeys(scenario_ids)
+        report.require(len(unique_scenarios) == len(scenario_ids), f"{identity} repeats a benchmark scenario")
+        report.require(len(unique_scenarios) >= MIN_SCENARIOS, f"{identity} has insufficient distinct scenarios")
         report.require(
             scenario_ids and scenario_ids[0] == f"skill-proof-{entry['id']}",
             f"{entry['id']} missing source-grounded first scenario",
         )
-        for scenario_id in scenario_ids:
+        for scenario_id in unique_scenarios:
             scenario = scenarios.get(scenario_id)
             report.require(scenario is not None, f"{entry['id']} unknown scenario {scenario_id}")
             if scenario is None:

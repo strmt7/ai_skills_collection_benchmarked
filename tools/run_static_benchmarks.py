@@ -391,8 +391,10 @@ def _check_all(results: dict[str, Any]) -> int:
     committed = load_json(DATA_PATH)
     rendered_results = render_results(results)
     rendered_quality = render_quality_findings(results)
-    committed_results_doc = RESULTS_DOC.read_text(encoding="utf-8")
-    committed_quality_doc = QUALITY_DOC.read_text(encoding="utf-8")
+    with RESULTS_DOC.open(encoding="utf-8", newline="") as stream:
+        committed_results_doc = stream.read()
+    with QUALITY_DOC.open(encoding="utf-8", newline="") as stream:
+        committed_quality_doc = stream.read()
 
     reports = [
         describe_data_drift("data/static_benchmark_results.json", committed, results),

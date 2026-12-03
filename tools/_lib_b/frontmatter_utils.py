@@ -59,7 +59,7 @@ def parse(text: str) -> tuple[dict[str, Any], str]:
         return {}, text
     raw = text[start : closing.start()].removesuffix("\n").removesuffix("\r")
     try:
-        meta = yaml.safe_load(raw) or {}
+        meta = yaml.safe_load(raw)
     except yaml.YAMLError as exc:
         line = None
         col = None
@@ -70,6 +70,8 @@ def parse(text: str) -> tuple[dict[str, Any], str]:
             line = mark.line + 2
             col = mark.column + 1
         raise FrontmatterError(message=str(exc), line=line, column=col) from exc
+    if meta is None:
+        meta = {}
     if not isinstance(meta, dict):
         raise FrontmatterError(
             message=f"frontmatter must be a mapping, got {type(meta).__name__}",

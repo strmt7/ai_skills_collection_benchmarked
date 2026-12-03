@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `293b09a5a5d25e6dfaeaae4dfde72e38daf4b05f` as its published code baseline. The current update bounds native runtime input reads and qualifies the full pinned Windows Python archive on Linux. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/293b09a5a5d25e6dfaeaae4dfde72e38daf4b05f) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `d509a8a11cb26a53ecad39ac4fa7ff9e039b4e5d` as its published code baseline. The current update validates deterministic generation inputs, generated report line endings, and distinct benchmark scenarios. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/d509a8a11cb26a53ecad39ac4fa7ff9e039b4e5d) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -656,6 +656,25 @@ then completed a strict HTTPS reference capture. The published search ZIP
 reproduced twice and verified all 82 files. All four Linux search commands
 loaded from its relocated installation. Use the managed setup command
 with `--offline` where the qualified caches are present. [CocoIndex setup](../toolchains/cocoindex-code/linux.md) · [Crawl4AI setup](../toolchains/crawl4ai/README.md)
+
+### Deterministic generation and benchmark assignments
+
+The shared frontmatter parser rejects scalar and sequence data in a mapping
+block. All 714 existing source and overlay entrypoints parsed identically.
+The static report checker now catches changed line endings and a missing final
+newline. A controlled missing newline previously returned `current` through
+the regular CLI. [Generated output controls](../artifacts/research/2026-12-03/deterministic-generation-inputs/controls.json)
+
+Generation falls back to the Git timestamp only when no explicit or recorded
+timestamp is available. The lookup uses literal paths, so the timestamp for a
+name containing brackets cannot come from a similarly named file. Explicit
+and retained commit pins require a complete digest. The earlier helper accepted
+a trailing newline in an environment pin. [Generation review](../artifacts/research/2026-12-03/deterministic-generation-inputs/review.json) · [Git literal paths](https://git-scm.com/docs/git#Documentation/git.txt---literal-pathspecs)
+
+Scenario coverage counts distinct scenario IDs. All 673 actual catalog entries
+have four distinct scenario assignments. A control gave one entry three
+references to two existing scenarios. The validator now reports the duplicate
+and the unmet minimum of three distinct scenarios. [Catalog contracts](../tests/test_catalog_reference_validation.py)
 
 ### P8, P9, P10, and P11
 

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "source_baseline": "d509a8a11cb26a53ecad39ac4fa7ff9e039b4e5d",
+  "frontmatter_and_report_controls": {
+    "baseline": {
+      "frontmatter_admission": {
+        "[]": {
+          "accepted": true,
+          "empty_mapping": true
+        },
+        "false": {
+          "accepted": true,
+          "empty_mapping": true
+        },
+        "0": {
+          "accepted": true,
+          "empty_mapping": true
+        },
+        "\"\"": {
+          "accepted": true,
+          "empty_mapping": true
+        }
+      },
+      "catalog_and_overlay_entrypoints": 714,
+      "observed_parse_failures": 0,
+      "exact_entrypoint_parse_digest": "9ab8cddadb99144e7663c1aa08fb12c840a62ece051ec3031fa2e0246a604b46",
+      "report_with_omitted_final_newline": {
+        "exit_code": 0,
+        "false_current": true,
+        "explicit_diagnostic": false
+      }
+    },
+    "candidate": {
+      "frontmatter_admission": {
+        "[]": {
+          "accepted": false,
+          "line": 2,
+          "col": 1
+        },
+        "false": {
+          "accepted": false,
+          "line": 2,
+          "col": 1
+        },
+        "0": {
+          "accepted": false,
+          "line": 2,
+          "col": 1
+        },
+        "\"\"": {
+          "accepted": false,
+          "line": 2,
+          "col": 1
+        }
+      },
+      "catalog_and_overlay_entrypoints": 714,
+      "observed_parse_failures": 0,
+      "exact_entrypoint_parse_digest": "9ab8cddadb99144e7663c1aa08fb12c840a62ece051ec3031fa2e0246a604b46",
+      "report_with_omitted_final_newline": {
+        "exit_code": 1,
+        "false_current": false,
+        "explicit_diagnostic": true
+      }
+    }
+  },
+  "former_generation_inputs": {
+    "literal_path": "timestamp[ab].txt",
+    "similarly_named_file": "timestampa.txt",
+    "existing_reported_commit_time": 1760000010,
+    "exact_literal_commit_time": 1760000000,
+    "existing_malformed_environment_pin_accepted": true,
+    "expected_valid_previous_pin": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "distinct_benchmark_assignment_controls": {
+    "baseline": {
+      "covered_catalog_entries": 673,
+      "real_catalog_validation": {
+        "catalog_entries": 673,
+        "error_count": 0,
+        "errors": [],
+        "ok": true,
+        "scenarios": 718,
+        "tracks": 19
+      },
+      "three_references_to_two_existing_scenarios": {
+        "duplicate_reported": false,
+        "distinct_minimum_failure_reported": false,
+        "unknown_scenario_reported": false
+      }
+    },
+    "candidate": {
+      "covered_catalog_entries": 673,
+      "real_catalog_validation": {
+        "catalog_entries": 673,
+        "error_count": 0,
+        "errors": [],
+        "ok": true,
+        "scenarios": 718,
+        "tracks": 19
+      },
+      "three_references_to_two_existing_scenarios": {
+        "duplicate_reported": true,
+        "distinct_minimum_failure_reported": true,
+        "unknown_scenario_reported": false
+      }
+    }
+  },
+  "combined_consumer_tests_passed": 230,
+  "revised_generation_controls": {
+    "literal_file_epoch": 1760000000,
+    "old_multiline_pin_ignored": true,
+    "lazy_git_lookup_when_timestamp_known": true,
+    "focused_consumer_tests_passed": 104
+  },
+  "official_git_literal_path_reference": {
+    "url": "https://git-scm.com/docs/git",
+    "status_code": 200,
+    "provider_version": "0.9.6+catalog.portable1",
+    "native_result_sha256": "96c9bf393e7a039f563202773fac10e6b9d2ff2f64a9c9a771d08a9a55d88c25",
+    "reviewed_markdown_ranges": [
+      [
+        439,
+        442
+      ]
+    ],
+    "observed_on": "2026-12-03"
+  },
+  "official_python_line_break_reference": {
+    "url": "https://docs.python.org/3.14/builtins/stdtypes.html",
+    "status_code": 200,
+    "provider_version": "0.9.6+catalog.portable1",
+    "native_result_sha256": "852bb7fcaf5c74e7542fe941d62a5c3e46e113bebd3d3c55e534baa9de21ab6a",
+    "reviewed_markdown_ranges": [
+      [
+        1550,
+        1550
+      ],
+      [
+        1562,
+        1562
+      ]
+    ],
+    "observed_on": "2026-12-03"
+  },
+  "official_yaml_loader_reference": {
+    "url": "https://pyyaml.org/wiki/PyYAMLDocumentation",
+    "status_code": 200,
+    "provider_version": "0.9.6+catalog.portable1",
+    "native_result_sha256": "88534f94629d2106470e86fad367514819032e44556c7a71a75ad92a75a5e7b5",
+    "reviewed_markdown_ranges": [
+      [
+        885,
+        885
+      ],
+      [
+        887,
+        887
+      ],
+      [
+        1218,
+        1218
+      ]
+    ],
+    "observed_on": "2026-12-03"
+  },
+  "new_model_requests": 0,
+  "new_counted_benchmark_attempts": 0
+}

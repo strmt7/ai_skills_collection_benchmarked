@@ -94,4 +94,6 @@ def describe_text_drift(label: str, current: str, fresh: str) -> DriftReport:
             n=1,
         )
     )
+    if not diff:
+        diff.append("line endings or final newline differ")
     return DriftReport(label=label, entries=diff)

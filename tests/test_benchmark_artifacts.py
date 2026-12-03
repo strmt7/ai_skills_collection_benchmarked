@@ -120,6 +120,25 @@ def test_deleted_skill_and_scenario_use_exact_historical_definitions(tmp_path, m
     assert "source-skill-repository scenarios are provenance checks, not independent benchmarks" in result["errors"]
 
 
+@pytest.mark.parametrize("line_endings", ["missing_final_newline", "crlf"])
+def test_static_benchmark_check_reports_line_ending_drift(tmp_path, monkeypatch, capsys, line_endings):
+    report = run_static_benchmarks.RESULTS_DOC
+    text = report.read_text(encoding="utf-8")
+    assert text.endswith("\n")
+    modified = tmp_path / report.name
+    changed = text.removesuffix("\n") if line_endings == "missing_final_newline" else text.replace("\n", "\r\n")
+    modified.write_bytes(changed.encode("utf-8"))
+    results = load("data/static_benchmark_results.json")
+    monkeypatch.setattr(run_static_benchmarks, "RESULTS_DOC", modified)
+    monkeypatch.setattr(run_static_benchmarks, "run", lambda *, verbose=False: results)
+
+    assert run_static_benchmarks.main(["--check"]) == 1
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert "docs/benchmark-results.md: stale" in captured.err
+    assert "line endings or final newline differ" in captured.err
+
+
 def test_static_benchmark_results_are_real_and_current():
     results = load("data/static_benchmark_results.json")
     catalog = load("data/skills_catalog.json")

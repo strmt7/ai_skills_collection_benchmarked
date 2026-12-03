@@ -21,6 +21,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -45,15 +46,16 @@ def source_date_epoch() -> int | None:
 def resolve_timestamp(
     *,
     existing_manifest_value: str | None = None,
-    fallback_epoch: int | None = None,
+    fallback_epoch: int | Callable[[], int | None] | None = None,
 ) -> str:
     epoch = source_date_epoch()
     if epoch is not None:
         return _iso_z(epoch)
     if existing_manifest_value:
         return existing_manifest_value
-    if fallback_epoch is not None:
-        return _iso_z(fallback_epoch)
+    epoch = fallback_epoch() if callable(fallback_epoch) else fallback_epoch
+    if epoch is not None:
+        return _iso_z(epoch)
     raise RuntimeError(
         "Cannot resolve a deterministic timestamp: set SOURCE_DATE_EPOCH, "
         "pass a pre-existing manifest value, or pass a fallback_epoch."
@@ -66,12 +68,12 @@ def resolve_catalog_commit(
     existing_manifest_value: str | None = None,
 ) -> str:
     pinned = os.environ.get("CATALOG_COMMIT")
-    if pinned and _SHA_RE.match(pinned):
+    if pinned and _SHA_RE.fullmatch(pinned):
         return pinned
-    if existing_manifest_value and _SHA_RE.match(existing_manifest_value):
+    if existing_manifest_value and _SHA_RE.fullmatch(existing_manifest_value):
         return existing_manifest_value
     head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
-    if not _SHA_RE.match(head):
+    if not _SHA_RE.fullmatch(head):
         raise RuntimeError(f"git rev-parse HEAD returned unexpected value: {head!r}")
     return head
 
@@ -84,10 +86,11 @@ def git_latest_commit_epoch_for(root: Path, paths: list[Path]) -> int | None:
     """
     if not paths:
         return None
-    rel = [str(p.resolve().relative_to(root.resolve())) for p in paths]
+    resolved_root = root.resolve()
+    rel = [path.resolve().relative_to(resolved_root).as_posix() for path in paths]
     try:
         out = subprocess.check_output(
-            ["git", "-C", str(root), "log", "-1", "--format=%ct", "--", *rel],
+            ["git", "--literal-pathspecs", "-C", str(root), "log", "-1", "--format=%ct", "--", *rel],
             text=True,
         ).strip()
     except subprocess.CalledProcessError:

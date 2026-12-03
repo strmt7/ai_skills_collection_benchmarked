@@ -120,9 +120,7 @@
       },
       "sources": [
         "docs/benchmark-subject-policy.md",
-        "tools/_lib_b/__init__.py",
-        "tools/_lib_b/frontmatter_utils.py",
-        "tests/test_frontmatter_utils.py"
+        "tools/_lib_b/__init__.py"
       ]
     },
     {
@@ -1118,7 +1116,6 @@
         "sha256": "86e2830feb50aa3b12965d02d9a6a6210d26a1c1eba88005e02afd499786a310"
       },
       "sources": [
-        "tools/build_catalog.py",
         "tests/test_build_catalog_components.py",
         "artifacts/research/2026-12-02/canonical-text-normalization/compare-normalization.py",
         "artifacts/research/2026-12-02/canonical-text-normalization/measure-queue.py"
@@ -1216,9 +1213,7 @@
       "sources": [
         "README.md",
         "docs/README.md",
-        "tools/validate_catalog.py",
-        "tests/test_documentation_contracts.py",
-        "tests/test_catalog_reference_validation.py"
+        "tests/test_documentation_contracts.py"
       ]
     },
     {
@@ -1248,7 +1243,29 @@
         "tools/_native_trial_plan.py",
         "tests/test_native_trial_plan.py",
         "tools/_bootstrap_archive.py",
-        "tests/test_bootstrap_archive.py",
+        "tests/test_bootstrap_archive.py"
+      ]
+    },
+    {
+      "id": "deterministic-generation-inputs",
+      "review": {
+        "path": "artifacts/research/2026-12-03/deterministic-generation-inputs/review.json",
+        "sha256": "8560cb921e9b83b2331a7f62bc92cc300523034d6d080becb2ef917535c0798f"
+      },
+      "sources": [
+        "tools/_lib_b/frontmatter_utils.py",
+        "tools/_lib_c/_diff.py",
+        "tools/run_static_benchmarks.py",
+        "tests/test_frontmatter_utils.py",
+        "tests/test_benchmark_artifacts.py",
+        "tools/_lib_b/determinism.py",
+        "tools/build_catalog.py",
+        "tools/create_independent_runtime_batch.py",
+        "tools/create_repaired_skill_overlays.py",
+        "tools/create_source_proof_batch.py",
+        "tests/test_deterministic_generation_inputs.py",
+        "tools/validate_catalog.py",
+        "tests/test_catalog_reference_validation.py",
         "docs/development-status.md",
         "docs/development-history.md"
       ]
@@ -1283,6 +1300,7 @@
         "toolchains/bootstrap/requirements.txt",
         "tools/_bootstrap_archive.py",
         "tools/_lib_b/__init__.py",
+        "tools/_lib_b/determinism.py",
         "tools/_lib_b/frontmatter_utils.py",
         "tools/_lib_b/io_utils.py",
         "tools/_native_benchmark_runtime.py",
@@ -1310,6 +1328,7 @@
       "superseded_sources": [
         "toolchains/bootstrap/codex.json",
         "tools/_lib_b/__init__.py",
+        "tools/_lib_b/determinism.py",
         "tools/_lib_b/frontmatter_utils.py",
         "tools/_lib_b/io_utils.py",
         "tools/_native_benchmark_runtime.py",
@@ -1551,8 +1570,10 @@
         "tests/test_agent_tool_policy.py",
         "tests/test_coverage_bundle.py",
         "tests/test_documentation_contracts.py",
+        "tests/test_frontmatter_utils.py",
         "tests/test_native_trial_boundary.py",
         "tests/test_qualify_trial_context.py",
+        "tools/_lib_b/frontmatter_utils.py",
         "tools/qualify_native_trial_boundary.py",
         "tools/qualify_trial_context.py",
         "tools/run_agent_trial.py",
@@ -2677,7 +2698,8 @@
         "sha256": "86e2830feb50aa3b12965d02d9a6a6210d26a1c1eba88005e02afd499786a310"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/build_catalog.py"
       ]
     },
     {
@@ -2744,13 +2766,25 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_catalog_reference_validation.py",
+        "tools/validate_catalog.py"
       ]
     },
     {
       "review": {
         "path": "artifacts/research/2026-12-03/local-search-runtime-contracts/review.json",
         "sha256": "809e7a273f3af53550129cbcb94466c7d2fe0e01b3a0b2722ae4d08661a18b49"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/bounded-native-runtime-inputs/review.json",
+        "sha256": "ffb4c5259308381a37d0b273f8ec2db21847913d9d232b33cf25e2d3db97a4f3"
       },
       "superseded_sources": [
         "docs/development-history.md",

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "d509a8a11cb26a53ecad39ac4fa7ff9e039b4e5d",
+  "scope": "Shared deterministic generation metadata, YAML frontmatter admission and exact generated document line endings.",
+  "source_sha256": {
+    "tools/_lib_b/frontmatter_utils.py": "fb146a28f83db4d4a05ea7eb757c5df004a97a91769862c0b96f9995da049c56",
+    "tools/_lib_c/_diff.py": "378c21b6293088a9ed85ebabdc8ec5f08cc155a7ad3a2c7ddcc1a220372f3b29",
+    "tools/run_static_benchmarks.py": "7d24223a7c037de7b5cc4ce9030c25606c3e5691fe0caa375b4b6804436d6781",
+    "tests/test_frontmatter_utils.py": "6451cd38f49747b30b0fc37240f2f63d722cb5ca05f64fca28f52cecb416a2b7",
+    "tests/test_benchmark_artifacts.py": "b8f97dfed3d6c0912d24fa1b298573c310ae54ea6f545fc56f5cde5749e71e18",
+    "tools/_lib_b/determinism.py": "b68e4eda647e9dc55bb65353850df3461a7dc89bd289c92b2810769ef611d2b4",
+    "tools/build_catalog.py": "5350711791971ad959dffd7cf5ccd469623eca089fd4e2c2920af8337aa98b04",
+    "tools/create_independent_runtime_batch.py": "77e7e2b262e4586090b97d69855c4f93fd289a261e20624d246293aa0f4920ae",
+    "tools/create_repaired_skill_overlays.py": "df92fc4fc1b86b261e2cf57a144b9c55844a914960e15d8a1d4ad99e2c8301ad",
+    "tools/create_source_proof_batch.py": "c78aa9dd7cf83415e2fdf4d89c84dcb433dc40ae87d0c9571deb1d57df4688d3",
+    "tests/test_deterministic_generation_inputs.py": "fafc424422963c431f4ff19d9fd891ad62dd288bf73c56f3d3da483206616757",
+    "tools/validate_catalog.py": "c7999ece7ccd59d4fe1e6d0c3dcd214db0443e5c96e0e68d5f22b60658b9582c",
+    "tests/test_catalog_reference_validation.py": "6deb53b7082763c011844950903a637f303120ab0daa7729ee8d178fda3ca6c2",
+    "docs/development-status.md": "d9c8f16b7e2c7007be93656440916a38f1f96dba4963f0f231e3f1c63e302a7d",
+    "docs/development-history.md": "453db075e2dada6f4cf6bcb10117a1ba9c0ee9cb09e7c516d2afd120857e17a5"
+  },
+  "artifacts": {
+    "controls.json": "27a76124486d9ee2720252456973b2753cb92ecf5dbdbc9a95f9c89994c4bcb6"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_lib_b/frontmatter_utils.py",
+      "first_line": 1,
+      "last_line": 81,
+      "sha256": "fb146a28f83db4d4a05ea7eb757c5df004a97a91769862c0b96f9995da049c56"
+    },
+    {
+      "path": "tools/_lib_c/_diff.py",
+      "first_line": 1,
+      "last_line": 99,
+      "sha256": "378c21b6293088a9ed85ebabdc8ec5f08cc155a7ad3a2c7ddcc1a220372f3b29"
+    },
+    {
+      "path": "tools/_lib_b/determinism.py",
+      "first_line": 1,
+      "last_line": 122,
+      "sha256": "b68e4eda647e9dc55bb65353850df3461a7dc89bd289c92b2810769ef611d2b4"
+    },
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 1,
+      "last_line": 703,
+      "sha256": "c7999ece7ccd59d4fe1e6d0c3dcd214db0443e5c96e0e68d5f22b60658b9582c"
+    }
+  ],
+  "observations": [
+    "The shared parser rejects non-mapping frontmatter consistently. All 714 committed mirror and overlay entrypoints parsed identically.",
+    "The check command reports missing terminal newlines and CRLF drift in its generated Markdown.",
+    "Timestamp fallback now selects literal Git paths. A valid retained date avoids the fallback entirely, and project commit pins reject line breaks."
+  ]
+}

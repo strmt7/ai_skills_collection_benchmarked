@@ -2428,7 +2428,7 @@ def main(argv: list[str] | None = None) -> int:
         CREDENTIAL_POLICY_VERSION = args.credential_policy
         BUILD_DATE = resolve_timestamp(
             existing_manifest_value=existing_field(root / "data/source_lock.json", "generated_on"),
-            fallback_epoch=git_latest_commit_epoch_for(root, [root / "tools/build_catalog.py"]),
+            fallback_epoch=lambda: git_latest_commit_epoch_for(root, [root / "tools/build_catalog.py"]),
         )[:10]
         refreshed_repos = set(args.refresh_source)
         retained_root = root if refreshed_repos else None

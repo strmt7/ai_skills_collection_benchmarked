@@ -652,7 +652,7 @@ def run(
     # catalog's own commit time. Avoids wall-clock drift across reruns.
     timestamp = _det.resolve_timestamp(
         existing_manifest_value=_det.existing_field(existing_manifest, "generated_at_utc"),
-        fallback_epoch=_det.git_latest_commit_epoch_for(ROOT, [ROOT / "data" / "skills_catalog.json"]),
+        fallback_epoch=lambda: _det.git_latest_commit_epoch_for(ROOT, [ROOT / "data" / "skills_catalog.json"]),
     )
 
     selected: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]] = []

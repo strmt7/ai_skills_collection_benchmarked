@@ -85,3 +85,24 @@ def test_catalog_readme_checks_the_snapshot_and_two_click_evidence_routes(monkey
         "README missing skill risk link",
         "README missing immutable audit model link",
     ]
+
+
+def test_catalog_requires_distinct_scenarios_even_when_all_references_exist(monkeypatch, capsys):
+    load = validate_catalog.load
+    catalog_path = "data/skills_catalog.json"
+    assignment_path = "data/benchmark_assignments.json"
+    catalog = load(catalog_path)
+    assignments = load(assignment_path)
+    covered = next(row for row in catalog if row["scenario_covered_candidate"])
+    identity = covered["id"]
+    first, second, *_ = covered["benchmark_scenarios"]
+    assigned = next(row for row in assignments if row["skill_id"] == identity)
+    assigned["scenario_ids"] = covered["benchmark_scenarios"] = [first, second, second]
+    overrides = {catalog_path: catalog, assignment_path: assignments}
+    monkeypatch.setattr(validate_catalog, "load", lambda path: overrides[path] if path in overrides else load(path))
+
+    assert validate_catalog.main(["--json"]) == 1
+    errors = json.loads(capsys.readouterr().out)["errors"]
+    assert f"{identity} repeats a benchmark scenario" in errors
+    assert f"{identity} has insufficient distinct scenarios" in errors
+    assert not any("unknown scenario" in error for error in errors)

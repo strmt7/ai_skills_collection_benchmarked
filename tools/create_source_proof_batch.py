@@ -334,7 +334,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     timestamp = _det.resolve_timestamp(
         existing_manifest_value=_det.existing_field(existing_manifest, "generated_at_utc"),
-        fallback_epoch=_det.git_latest_commit_epoch_for(ROOT, [ROOT / "data" / "skills_catalog.json"]),
+        fallback_epoch=lambda: _det.git_latest_commit_epoch_for(ROOT, [ROOT / "data" / "skills_catalog.json"]),
     )
     selected = select_category_spread(catalog, args.limit)
     results: list[dict[str, Any]] = []
