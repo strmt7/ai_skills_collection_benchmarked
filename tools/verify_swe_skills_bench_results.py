@@ -44,6 +44,23 @@ def _sha(value: Any, length: int) -> bool:
 
 
 def parse_frame(value: Any) -> Frame:
+    """Validate the frozen publisher archive inventory.
+
+    Parameters
+    ----------
+    value : Any
+        Decoded source, skill, batch and table manifest.
+
+    Returns
+    -------
+    Frame
+        Verified source revision, ordered batches, skill records and table digests.
+
+    Raises
+    ------
+    ValueError
+        If a required identity, membership limit or record is invalid.
+    """
     if not isinstance(value, dict) or set(value) != {"schema_version", "source_commit", "skills", "batches", "tables"}:
         raise ValueError("Frame must declare the source, skills, batches and publisher tables")
     if type(value["schema_version"]) is not int or value["schema_version"] != 1 or not _sha(value["source_commit"], 40):
@@ -97,7 +114,27 @@ def _score(value: str, *, signed: bool = False) -> int:
 
 
 def replay_table(raw: bytes, name: str, frame: Frame) -> dict[str, Any]:
-    """Verify the full paired frame before calculating descriptive statistics."""
+    """Verify a publisher table and calculate its paired descriptive statistics.
+
+    Parameters
+    ----------
+    raw : bytes
+        Exact archived CSV.
+    name : str
+        Table name declared in the frozen archive inventory.
+    frame : Frame
+        Verified skill, batch and table declarations.
+
+    Returns
+    -------
+    dict
+        Reproduced paired statistics and retained table identity.
+
+    Raises
+    ------
+    ValueError
+        If the digest, paired membership or reported values differ.
+    """
     digest = hashlib.sha256(raw).hexdigest()
     if not 0 < len(raw) <= MAX_BYTES or frame.tables.get(name) != digest:
         raise ValueError("Publisher table exceeds its size bound or differs from the frozen hash")
@@ -165,6 +202,13 @@ def _read(path: Path) -> bytes:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the frozen frame and publisher table directory.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the read-only publisher archive replay.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frame", type=Path, required=True)
     parser.add_argument("--tables-dir", type=Path, required=True)
@@ -172,6 +216,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Reproduce publisher table statistics and emit the replay JSON.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, defaulting to the process argument list.
+
+    Returns
+    -------
+    int
+        Zero for a complete archive replay or two for reported verification errors.
+    """
     args = build_parser().parse_args(argv)
     try:
         raw_frame = _read(args.frame)

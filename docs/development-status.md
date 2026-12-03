@@ -1,15 +1,15 @@
 # Development status and implementation handoff
 
-This handoff uses `64ff3d3cca06992bdd40d374b7fa60f10ab984a0` as its published code baseline. The current update verifies all 29 portable maintained packages, binds coverage to Git objects, and updates the CPU implementation plan. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/64ff3d3cca06992bdd40d374b7fa60f10ab984a0) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `87eef88b752987a5b61797facf583beb3cf84f2a` as its published code baseline. The current update verifies exact public document receipts and preserves archived evaluator output. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/87eef88b752987a5b61797facf583beb3cf84f2a) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
 - The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 182 files. The effective ledger records 32 completed, 281 active, and 360 pending research reviews. Revision has 10 completed, 54 active, 602 pending, and 7 inapplicable entries. Evaluation has 6 active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
-- Baseline and opt-in maintained ZIP export, verification, and relocation paths have native CPU evidence. The 98-file maintained control carried 24 committed package files across three skills. Export shares the committed inventory's normalized digest checks and records raw Git identities and modes. Aggregate distribution licensing and the intended Python distribution contents remain release decisions. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-02/maintained-package-delivery/controls.json)
+- Native CPU controls exported, verified, and extracted all 29 portable maintained packages together in a 268-file ZIP payload. The archive preserves original instructions, notices, and raw Git identities. Aggregate distribution licensing and Python distribution contents still need an owner decision. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
 - Codex 0.173.0 discovered all six expected entries in each of two relocated installations. The empty control returned zero package entries. The Linux crawler admission verified 97 installed distributions, 87 provider source files, and 289 browser files. Six official public pages have native, scope-reviewed captures. [Offline client controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json) · [Linux crawler controls](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json)
 - The Linux crawler installer passed cold setup with networking disabled, reuse, and relocation with a space and a non-ASCII character in the path. Fresh browser download and a public page capture passed separately. Two independent offline source builds reproduced the exact wheel used by that installer. [Linux setup controls](../artifacts/research/2026-12-02/linux-crawler-setup/controls.json) · [Linux build controls](../artifacts/research/2026-12-02/linux-wheel-builder/controls.json)
-- The distribution inventory checked 29 of 31 pinned upstream trees. Two requests returned HTTP 404. Both source-lock notices match the original Git blobs and cover 27 catalog entries. Another 32 mirrored skill packages include conventional notice text files. All 30 maintained overlay notices match their recorded normalized digests. Two of those notices have distinct raw Git digests. [Distribution inventory](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json)
+- The distribution inventory checked 29 of 31 pinned upstream trees. The retained Git mirror reconstructed the video skill's exact original root tree and MIT notice. The music scope retains its recorded package notice and still lacks an exact upstream root tree. Both source-lock notices match the original Git blobs and cover 27 catalog entries. Another 32 mirrored skill packages include conventional notice text files. All 30 maintained overlay notices match their recorded normalized digests. Two of those notices have distinct raw Git digests. [Distribution inventory](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json) · [Source notice recovery](../artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/source-notice-controls.json)
 - Release publishing is manually disabled. The owner separately authorizes any release, tag, or reactivation. P8 retains the scanner, alert, and history hold. [Release workflow](../.github/workflows/release.yml) · [Release criteria](improvement-plan.md#p11--exact-revision-readiness-evaluation-without-releasing)
 
 ## Published development checkpoints
@@ -52,12 +52,13 @@ ordered steps prioritize CPU-ready work, hosted acceptance, the native Windows
 compiler, and independent study admission. Historical counts remain dated.
 [Implementation plan](improvement-plan.md) · [Plan and package controls](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
 
-The maintained Python survey covers 189 tool and grader files and
-1,203 public functions and methods. 355 have docstrings at this
-baseline. The first review documents 14 callable contracts across collection
-policy, capture validation and native source transfer. It also checks the five
-published CLI calls through the complete example and rejects oversized policy
-files at the documented boundary. [Documentation guide](documentation-guide.md) · [Native source transfer](native-source-topology.md) · [Verified controls](../artifacts/research/2026-12-03/source-handoff-contracts/controls.json)
+The published code census counts 1,205 public functions and methods
+across 190 maintained tooling and grader modules. It records
+454 docstrings, including 131 parameter sections and
+118 return or yield sections. The original survey recorded 355
+docstrings across 1,203 public callables. Each contract review verifies the
+affected CLI examples and behavior separately.
+[Callable inventory](../artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/crawl-controls.json) · [Documentation guide](documentation-guide.md) · [Initial contract review](../artifacts/research/2026-12-03/source-handoff-contracts/controls.json)
 
 The documentation inventory contains 157 root guides and 689 generated catalog
 pages under `docs/`. Review authored setup, catalog delivery, evaluation and
@@ -66,6 +67,11 @@ through their producers. Keep source mirrors, license notices and historical
 benchmark evidence fixed. [Architecture work order](../data/development_plan.json)
 
 ## Installation and developer setup review
+
+Public-document receipts verify the observed browser URL when the metadata
+is linked. Direct and redirected official Python documentation captures
+preserved their native results and exact URL evidence.
+[Research policy](agent-tools.md) · [Native capture controls](../artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/crawl-controls.json)
 
 All 29 portable maintained packages exported, verified, and extracted in one
 268-member payload excluding the manifest. The five renamed-source packages
@@ -167,6 +173,12 @@ the original evaluator order and all 36 scheduled slots.
 [Input controls](../artifacts/research/2026-12-03/evidence-cli-contracts/controls.json)
 
 ### Restore the original filesystem contract
+
+The revised verifiers reproduced 3,920 publisher CSV pairs and retained
+the exact output bytes from five archived build controls, four ordered aggregate
+controls, and four pytest controls. The original build verifier and its tests
+retain their historical source digests.
+[Verification controls](../artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/verifier-controls.json)
 
 1. Bind each admitted source snapshot to the original repository, commit, tree, paths, and mode inventory. The full pinned trees contain executables in 11 projects and symlinks in five, with zero Git submodule entries. Metabase has 17,897 tracked leaves and GitLab has 65,786. Both exceed the 16,384-file legacy ceiling. The Metabase control restored its complete source under an explicit version 2 policy. GitLab restored all 65,786 blobs using 65,787 transport parts under an explicit version 3 policy.
 2. The POSIX projection binds Git executable bits and verbatim link targets to the existing v1 byte capture. Nine complete pinned trees have passed Linux handoff controls. The five smaller recent controls used empty baselines to transfer 1,606 blobs, including 17 executables and two symlinks. Verify the topology receipt in the native controller before invoking a task. [Transfer guide](native-source-topology.md) · [Five complete handoffs](../artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/roundtrips.json)

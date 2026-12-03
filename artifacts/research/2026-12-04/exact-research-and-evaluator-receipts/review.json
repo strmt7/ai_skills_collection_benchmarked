@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "87eef88b752987a5b61797facf583beb3cf84f2a",
+  "scope": "Exact browser and provider document identity, bounded evaluator input reads, and preserved native and archived outputs.",
+  "source_sha256": {
+    "artifacts/research/2026-11-13/publisher-build-scorer/reproducers/tests/test_swe_skills_build_result.py.txt": "fab7569cec8ec8cea8795ca35dc76396dc72fa9670f57801a10c7dacaa6afe80",
+    "artifacts/research/2026-11-13/publisher-build-scorer/reproducers/tools/verify_swe_skills_bench_build_result.py.txt": "34807820d4350706cffcf10e03ccf290f5420e634034d2ff1f6b88207754a563",
+    "docs/agent-tool-reference.md": "cb10c9852a39ec6be35cac47c73ced7042ff5b17f2666c04c666b63e7168f96f",
+    "docs/agent-tools.md": "a73d6024f6485795203db1595c9adb448f1a4646737e0a473033bff7cc9a21f6",
+    "docs/benchmark-build-results.md": "57ac02ce2485b52e04df1daf8ffc754aa480fd8878403565da981f5e7d260dc5",
+    "docs/development-history.md": "9e6de336817156e81fc6ce782347b696d73bebd93330570a4cd338311e8126a5",
+    "docs/development-status.md": "1c35d42ca33fb78d3ac655aaa339838c317ec0d51a2c2212baa5a27135a02e8a",
+    "tests/test_agent_tool_policy.py": "f6f5fd702c15ecaefc832da78ba902f9adab1cd4cb929af29b9b061d6874dcc8",
+    "tests/test_crawl4ai_launcher.py": "57201ef4f8c99326e852fd1ab6c41f6bdcbce9e73469fe4d12fbb45c58580c45",
+    "tests/test_publisher_build_contract_artifacts.py": "bf723658c4b8543336972a1aaa515e002bdf2829b8745b194635d4e9601c1607",
+    "tests/test_swe_skills_build_result.py": "a621de9553aa3bc2d2accfade43aa3dd1663dfd996703011bd96968dc73716d4",
+    "tests/test_verify_swe_skills_bench_pytest_result.py": "d83344b5470a3c5ff38a6a8d330ef17c9f29534c09ff95f861501ba60cf72e7f",
+    "tools/crawl4ai_capture.py": "4cd40d3af67289c73ce1875b9b689e240527959c27ab892436c35875bc09a9f9",
+    "tools/validate_agent_tool_policy.py": "a232a98a17a15d5fce8ba97375c0847f55e818faf2bf4ecc7f8dfbbd8694644e",
+    "tools/verify_swe_skills_bench_aggregate.py": "754787b8aa5c23ce479c5a02549fa316402943c9d6b6d6d7c8bd25eadf772758",
+    "tools/verify_swe_skills_bench_build_result.py": "a59b433a9d733411affb5ab21e2972f8b1b1e261dee55c83b0f68862fd9714e1",
+    "tools/verify_swe_skills_bench_pytest_result.py": "3eace0535f39b5550b0412d413663c2c7370839f5818952d9e05d2a1cf069f2e",
+    "tools/verify_swe_skills_bench_results.py": "d29a9372c086f36698eee6e5d58e10805390594531401892f046e676781843a0"
+  },
+  "artifacts": {
+    "crawl-controls.json": "5535dfbda6be8cdf73389de88f0800e76859f048386164c72b6d44f025e82ec7",
+    "verifier-controls.json": "d394a2b282cae9edd5002875f6c1332f98e2a2e5c319380e98d1f3f80f6e6966",
+    "source-notice-controls.json": "c229958d3dd141b6fb31add4c99278e772ab6001ff72351056c5ad8c114c42b4"
+  },
+  "observations": [
+    "A new active receipt can bind independently hashed browser metadata to the exact native Crawl4AI result.",
+    "Official Python documentation controls retained both the rejected redirect and the admitted canonical capture.",
+    "The direct native runtime test reused the verified original provider build.",
+    "The revised build command rejects evidence that exceeds its byte budget during the read.",
+    "The direct pytest verifier requires a native Boolean timeout flag.",
+    "Prior published scores and exact reproducer source bytes remain recoverable.",
+    "The retained video mirror reproduces its original pinned Git tree and notice. The music root remains unresolved."
+  ]
+}

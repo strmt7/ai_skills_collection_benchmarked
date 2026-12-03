@@ -83,7 +83,31 @@ def _verdict(
 
 
 def verify(root: Path, cohort: dict[str, Any], task_id: str, receipt_sha256: str) -> dict[str, Any]:
-    """Verify the controller's sealed stage set after independent native admission."""
+    """Verify an ordered aggregate against independently admitted stages.
+
+    Parameters
+    ----------
+    root : Path
+        Controller-sealed evidence directory for one reconstruction.
+    cohort : dict
+        Frozen publisher revision, configuration and ordered evaluator declarations.
+    task_id : str
+        Exact frozen task identifier.
+    receipt_sha256 : str
+        Receipt digest retained independently by the owning controller.
+
+    Returns
+    -------
+    dict
+        Verified aggregate summary and its task, reconstruction and receipt identities.
+
+    Raises
+    ------
+    ValueError
+        If any evidence identity, stage or original aggregate differs.
+    OSError
+        If a required evidence file cannot be read.
+    """
     task = next((task for task in cohort["tasks"] if task["task_id"] == task_id), None)
     if task is None:
         raise ValueError("Expected a task from the declared publisher cohort")
@@ -175,6 +199,18 @@ def verify(root: Path, cohort: dict[str, Any], task_id: str, receipt_sha256: str
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verify a sealed publisher aggregate and print the result as JSON.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, defaulting to the process argument list.
+
+    Returns
+    -------
+    int
+        Zero for a verified aggregate or one for reported evidence errors.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True, help="Directory sealed by the native controller.")
     parser.add_argument("--task", required=True, help="Exact frozen publisher task ID.")

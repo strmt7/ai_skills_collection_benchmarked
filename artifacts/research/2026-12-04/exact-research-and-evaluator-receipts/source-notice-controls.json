@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "primary_git_reference": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects",
+  "source_notice_review": [
+    {
+      "public_source_repo": "EvoLinkAI/music-generation-skill-for-openclaw",
+      "source_revision": "a37e5b6ef986c952d0d5ba57ddc6e6f0c3abd858",
+      "pinned_tree": "c9fe0016bcb35fe555bd8a968b99090b40ca1e44",
+      "exact_original_tree_recovered": false,
+      "retained_notice_git_blob": "c5694bfef91ec2e6aa266783287e21f2fa2fb6fc",
+      "retained_notice_sha256": "fba33b7688eeaf49d7a1fe6ce21790feb84619c3de05ece090fbbb2ce7775b71"
+    },
+    {
+      "public_source_repo": "EvoLinkAI/video-generation-skill-for-openclaw",
+      "source_revision": "83723cdfa9d43eb8dd79287651f0e3e291802e90",
+      "pinned_tree": "903e74d81b74ad6f47539674759577df6a78cb28",
+      "exact_original_tree_recovered": true,
+      "retained_notice_git_blob": "c5694bfef91ec2e6aa266783287e21f2fa2fb6fc",
+      "retained_notice_sha256": "fba33b7688eeaf49d7a1fe6ce21790feb84619c3de05ece090fbbb2ce7775b71"
+    }
+  ],
+  "public_tree_scope": {
+    "previous_upstream_root_trees_available": 29,
+    "additional_exact_local_root_reconstructions": 1,
+    "exact_tree_identity_still_unavailable": 1
+  },
+  "qualification": "The retained video tree and notice match the pinned tree. Music notice provenance is limited to the retained package."
+}

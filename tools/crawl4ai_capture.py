@@ -23,6 +23,20 @@ CHECK_ROBOTS_TXT = False
 
 
 def admit_sources() -> dict[str, Any]:
+    """Verify the installed crawler source against its admitted build.
+
+    Returns
+    -------
+    dict
+        The source pin and verified runtime file declarations.
+
+    Raises
+    ------
+    ValueError
+        If the provider version differs or a source lies outside its isolated runtime.
+    OSError
+        If an admitted file cannot be read.
+    """
     pin = json.loads((ROOT / "toolchains/crawl4ai/source.json").read_bytes())
     distribution = importlib.metadata.distribution("crawl4ai")
     if distribution.version != pin["version"]:
@@ -36,13 +50,108 @@ def admit_sources() -> dict[str, Any]:
     return pin
 
 
-def validate_url(url: str) -> None:
-    parts = urlsplit(url)
+def _document_url(value: object) -> tuple[str, int, str, str, str] | None:
+    """Identify an HTTPS document independently of default authority spelling.
+
+    Parameters
+    ----------
+    value : object
+        Requested or observed URL value.
+
+    Returns
+    -------
+    tuple or None
+        Host, port, path, query and fragment, or None for an invalid identity.
+    """
+    if not isinstance(value, str):
+        return None
+    try:
+        parts = urlsplit(value)
+        port = parts.port
+    except ValueError:
+        return None
     if parts.scheme != "https" or not parts.hostname or parts.username is not None or parts.password is not None:
+        return None
+    return parts.hostname, 443 if port is None else port, parts.path or "/", parts.query, parts.fragment
+
+
+def validate_url(url: str) -> None:
+    """Require an explicit HTTPS URL for research.
+
+    Parameters
+    ----------
+    url : str
+        Requested source document URL.
+
+    Raises
+    ------
+    ValueError
+        If the URL has an invalid HTTPS identity or embedded credentials.
+    """
+    if _document_url(url) is None:
         raise ValueError("Research requires an explicit HTTPS URL without embedded credentials")
 
 
+def native_url_matches(result: dict[str, Any], requested: object) -> bool:
+    """Check the requested document and any observed provider redirect.
+
+    Parameters
+    ----------
+    result : dict
+        Native Crawl4AI result reporting the original and optional final URL.
+    requested : object
+        Exact URL declared for the capture.
+
+    Returns
+    -------
+    bool
+        Whether the original and final identities describe the requested page.
+    """
+    location = _document_url(requested)
+    return (
+        location is not None
+        and result.get("url") == requested
+        and (result.get("redirected_url") is None or _document_url(result["redirected_url"]) == location)
+    )
+
+
+def browser_url_matches(observations: object, requested: object) -> bool:
+    """Check that the observed browser pages retain the requested document.
+
+    Parameters
+    ----------
+    observations : object
+        Browser evidence records from the capture.
+    requested : object
+        Exact URL declared for the capture.
+
+    Returns
+    -------
+    bool
+        Whether the verified browser observations all agree on the document.
+    """
+    location = _document_url(requested)
+    return (
+        location is not None
+        and isinstance(observations, list)
+        and bool(observations)
+        and all(
+            isinstance(page, dict)
+            and page.get("navigator_webdriver") is True
+            and _document_url(page.get("final_page_url")) == location
+            for page in observations
+        )
+    )
+
+
 def browser_commands() -> list[list[str]]:
+    """List Chromium command arguments in the owned capture process tree.
+
+    Returns
+    -------
+    list of list of str
+        Command argument lists for currently visible browser children.
+    """
     import psutil
 
     commands = []
@@ -56,6 +165,23 @@ def browser_commands() -> list[list[str]]:
 
 
 def browser_evidence(home: Path) -> dict[str, Any]:
+    """Check the live browser arguments and its temporary profile location.
+
+    Parameters
+    ----------
+    home : Path
+        Owned crawler home that contains each observed browser profile.
+
+    Returns
+    -------
+    dict
+        Browser count, profile path digests and the verified flag list.
+
+    Raises
+    ------
+    ValueError
+        If a browser or isolated profile is missing, foreign or uses forbidden flags.
+    """
     commands = browser_commands()
     profiles = []
     for arguments in commands:
@@ -75,6 +201,25 @@ def browser_evidence(home: Path) -> dict[str, Any]:
 
 
 async def capture(url: str, home: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Capture native page JSON and the browser observations from that request.
+
+    Parameters
+    ----------
+    url : str
+        Explicit public HTTPS document URL.
+    home : Path
+        Owned crawler home for checking the live browser profile.
+
+    Returns
+    -------
+    tuple
+        Native result object and browser observations, including final page URLs.
+
+    Raises
+    ------
+    ValueError
+        If a live browser observation violates the strict capture policy.
+    """
     from crawl4ai import AsyncWebCrawler, BrowserConfig, CacheMode, CrawlerRunConfig
 
     browser = BrowserConfig(
@@ -126,6 +271,13 @@ async def capture(url: str, home: Path) -> tuple[dict[str, Any], list[dict[str, 
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the exact URL, output files, and owned crawler home.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for one isolated public capture.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -135,6 +287,25 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Write one immutable native capture and its eligibility metadata.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, defaulting to the process argument list.
+
+    Returns
+    -------
+    int
+        Zero when the exact document qualifies for scope review, otherwise one.
+
+    Raises
+    ------
+    ValueError
+        If the requested URL, output paths or admitted runtime are invalid.
+    OSError
+        If a required input or output cannot be accessed.
+    """
     args = build_parser().parse_args(argv)
     validate_url(args.url)
     if args.output.exists() or args.metadata.exists():
@@ -147,13 +318,14 @@ def main(argv: list[str] | None = None) -> int:
     with args.output.open("xb") as stream:
         stream.write(data)
     markdown = native.get("markdown", {})
-    text = markdown.get("raw_markdown", "") if isinstance(markdown, dict) else markdown or ""
+    extracted = markdown.get("raw_markdown") if isinstance(markdown, dict) else markdown
+    text = extracted if isinstance(extracted, str) else ""
     eligible = (
         native.get("success") is True
         and native.get("status_code") == 200
-        and native.get("url") == args.url
+        and native_url_matches(native, args.url)
         and len(text.strip()) >= 80
-        and bool(observations)
+        and browser_url_matches(observations, args.url)
     )
     metadata = {
         "provider_version": pin["version"],

@@ -17,7 +17,8 @@ def test_published_native_build_controls_keep_the_original_scorer_results():
     for name, digest in review["artifacts"].items():
         assert hashlib.sha256((FOLDER / name).read_bytes()).hexdigest() == digest, name
     for name, digest in review["source_sha256"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
+        archived = FOLDER / "reproducers" / (name + ".txt")
+        assert hashlib.sha256(archived.read_bytes()).hexdigest() == digest, name
     results = {}
     for directory in sorted((FOLDER / "native").iterdir()):
         data = {

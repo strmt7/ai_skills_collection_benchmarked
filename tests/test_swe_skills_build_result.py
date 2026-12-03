@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -181,6 +182,37 @@ def test_cli_valid_failure_is_admitted_and_bad_evidence_is_not(tmp_path: Path, c
     (tmp_path / "stdout").write_bytes(b"changed")
     assert verifier.main([*args, "--json"]) == 1
     assert json.loads(capsys.readouterr().out)["status"] == "unscored"
+
+
+def test_cli_bounds_evidence_during_the_read(tmp_path, monkeypatch, capsys):
+    data = fixture()
+    argv: list[str] = []
+    for name, raw in data.items():
+        path = tmp_path / name
+        path.write_bytes(raw)
+        argv.extend(("--" + name, str(path)))
+    limit = 1024
+    monkeypatch.setattr(verifier, "LIMIT", limit)
+    requests = []
+
+    class GrowingOutput(io.BytesIO):
+        def read(self, size=-1):
+            requests.append(size)
+            return super().read(size)
+
+    ordinary_open = Path.open
+
+    def open_evidence(path, *args, **kwargs):
+        if path == tmp_path / "stdout":
+            return GrowingOutput(b"x" * (limit + 10))
+        return ordinary_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", open_evidence)
+    assert verifier.main([*argv, "--json"]) == 1
+    assert requests == [limit + 1]
+    result = json.loads(capsys.readouterr().out)
+    assert result["status"] == "unscored"
+    assert result["errors"] == ["An input exceeds the admission byte budget"]
 
 
 def test_timeout_cannot_precede_its_declared_deadline():

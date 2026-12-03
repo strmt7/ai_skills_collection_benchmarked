@@ -18,7 +18,8 @@ Use `python` in place of `./dev.ps1 python` in an existing supported environment
 The validator itself requires no container engine or model account. Native
 execution needs a separately qualified controller and runtime.
 
-The five input files contain:
+The verifier bounds reads of the five input files to the documented 16 MiB
+admission budget. The two native output streams share that budget.
 
 | Input | Required evidence |
 |---|---|
@@ -35,7 +36,9 @@ Do not interpret validator exit code 0 as a successful project build.
 The [qualification review](../artifacts/research/2026-11-13/publisher-build-scorer/review.json)
 retains native compilation, syntax failure, declared nonzero exit, diagnostic
 text, timeout and command-mismatch controls against the original publisher
-implementation. Diagnostic text does not replace its exit-code metric.
+implementation. The review's original verifier and tests remain available as
+[byte-preserved reproducers](../artifacts/research/2026-11-13/publisher-build-scorer/reproducers/).
+Diagnostic text does not replace the exit-code metric.
 
 The validator checks evidence consistency. It cannot authenticate the producer
 or prove that an arbitrary caller executed a build. Counted trials also need

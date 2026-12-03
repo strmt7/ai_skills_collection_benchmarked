@@ -140,9 +140,7 @@
         "sha256": "388df47f34c894db266a144440d1ff24c786f4be0af6acdeb137e31f7d798182"
       },
       "sources": [
-        "tests/test_agent_tool_policy.py",
-        "toolchains/bootstrap/requirements.txt",
-        "tools/validate_agent_tool_policy.py"
+        "toolchains/bootstrap/requirements.txt"
       ]
     },
     {
@@ -462,9 +460,7 @@
         "sha256": "9c1214617d96045515507a5cf775316464242d0335f5ba206e9c11d81cb383f9"
       },
       "sources": [
-        ".agents/skills/crawl4ai-research/SKILL.md",
-        "tests/test_crawl4ai_launcher.py",
-        "tools/crawl4ai_capture.py"
+        ".agents/skills/crawl4ai-research/SKILL.md"
       ]
     },
     {
@@ -690,8 +686,7 @@
       },
       "sources": [
         "docs/publisher-aggregate.md",
-        "tests/test_swe_skills_bench_aggregate.py",
-        "tools/verify_swe_skills_bench_aggregate.py"
+        "tests/test_swe_skills_bench_aggregate.py"
       ]
     },
     {
@@ -993,7 +988,6 @@
         "sha256": "7e822df47d4d992895f785df0f3038c71ecfd999267910f46bdbffd682dc18e7"
       },
       "sources": [
-        "docs/agent-tool-reference.md",
         "artifacts/research/2026-12-02/mandatory-tool-context/reproduce.py"
       ]
     },
@@ -1239,7 +1233,6 @@
         "tools/search_semantic_corpus.py",
         "tools/cocoindex_linux_search.py",
         "tools/grade_validator_appcontainer_modern.py",
-        "docs/agent-tools.md",
         "tests/test_setup_cocoindex_linux.py",
         "tests/test_appcontainer_modern_grader.py"
       ]
@@ -1358,9 +1351,34 @@
         "tools/record_coverage_shard.py",
         "tools/validate_coverage_bundle.py",
         "tests/test_coverage_bundle.py",
-        "docs/coverage.md",
+        "docs/coverage.md"
+      ]
+    },
+    {
+      "id": "exact-research-and-evaluator-receipts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
+        "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513"
+      },
+      "sources": [
+        "artifacts/research/2026-11-13/publisher-build-scorer/reproducers/tests/test_swe_skills_build_result.py.txt",
+        "artifacts/research/2026-11-13/publisher-build-scorer/reproducers/tools/verify_swe_skills_bench_build_result.py.txt",
+        "docs/agent-tool-reference.md",
+        "docs/agent-tools.md",
+        "docs/benchmark-build-results.md",
+        "docs/development-history.md",
         "docs/development-status.md",
-        "docs/development-history.md"
+        "tests/test_agent_tool_policy.py",
+        "tests/test_crawl4ai_launcher.py",
+        "tests/test_publisher_build_contract_artifacts.py",
+        "tests/test_swe_skills_build_result.py",
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/crawl4ai_capture.py",
+        "tools/validate_agent_tool_policy.py",
+        "tools/verify_swe_skills_bench_aggregate.py",
+        "tools/verify_swe_skills_bench_build_result.py",
+        "tools/verify_swe_skills_bench_pytest_result.py",
+        "tools/verify_swe_skills_bench_results.py"
       ]
     }
   ],
@@ -1414,7 +1432,8 @@
         "tools/grade_swe_skills_submission.py",
         "tools/grade_validator_appcontainer_modern.py",
         "tools/run_agent_trial.py",
-        "tools/transfer_benchmark_submission.py"
+        "tools/transfer_benchmark_submission.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
       ]
     },
     {
@@ -1447,7 +1466,8 @@
         "tools/grade_validator_appcontainer_modern.py",
         "tools/prepare_native_node_replay.py",
         "tools/run_agent_trial.py",
-        "tools/transfer_benchmark_submission.py"
+        "tools/transfer_benchmark_submission.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
       ]
     },
     {
@@ -1709,9 +1729,11 @@
         "docs/development.md",
         "docs/improvement-plan.md",
         "requirements-dev-lock.txt",
+        "tests/test_agent_tool_policy.py",
         "tests/test_native_qualification_index.py",
         "toolchains/bootstrap/README.md",
         "tools/search_semantic_corpus.py",
+        "tools/validate_agent_tool_policy.py",
         "tools/validate_native_qualification_index.py"
       ]
     },
@@ -1750,6 +1772,7 @@
         "docs/native-benchmark-controller.md",
         "requirements-dev-lock.txt",
         "requirements-reports-lock.txt",
+        "tests/test_agent_tool_policy.py",
         "tests/test_grade_swe_skills_submission.py",
         "tests/test_native_benchmark_runtime.py",
         "tests/test_native_qualification_index.py",
@@ -1762,6 +1785,7 @@
         "tools/grade_swe_skills_submission.py",
         "tools/run_swe_skills_trial.py",
         "tools/search_semantic_corpus.py",
+        "tools/validate_agent_tool_policy.py",
         "tools/validate_native_qualification_index.py"
       ]
     },
@@ -2101,7 +2125,9 @@
       },
       "superseded_sources": [
         "docs/agent-tools.md",
-        "toolchains/crawl4ai/README.md"
+        "tests/test_crawl4ai_launcher.py",
+        "toolchains/crawl4ai/README.md",
+        "tools/crawl4ai_capture.py"
       ]
     },
     {
@@ -2472,7 +2498,10 @@
         "tools/_trial_collection_manifest.py",
         "tools/_trial_collection_policy.py",
         "tools/report_publisher_cohort.py",
-        "tools/transfer_benchmark_submission.py"
+        "tools/transfer_benchmark_submission.py",
+        "tools/verify_swe_skills_bench_aggregate.py",
+        "tools/verify_swe_skills_bench_build_result.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
       ]
     },
     {
@@ -2851,8 +2880,10 @@
         "sha256": "7e822df47d4d992895f785df0f3038c71ecfd999267910f46bdbffd682dc18e7"
       },
       "superseded_sources": [
+        "docs/agent-tool-reference.md",
         "docs/agent-tools.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/validate_agent_tool_policy.py"
       ]
     },
     {
@@ -3109,6 +3140,7 @@
         "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a"
       },
       "superseded_sources": [
+        "docs/agent-tools.md",
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/development.md",
@@ -3150,6 +3182,16 @@
       "review": {
         "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
         "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
+        "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf"
       },
       "superseded_sources": [
         "docs/development-history.md",

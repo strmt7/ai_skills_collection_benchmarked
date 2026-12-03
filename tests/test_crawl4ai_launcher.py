@@ -328,9 +328,19 @@ def test_live_browser_policy_rejects_hidden_automation_sandbox_bypass_and_foreig
     assert settings["fallback_fetch_function"] is None and settings["extraction_strategy"] is None
 
 
-@pytest.mark.parametrize(("http_status", "exit_code"), [(200, 0), (403, 1)])
+@pytest.mark.parametrize(
+    ("http_status", "change", "exit_code"),
+    [
+        (200, None, 0),
+        (403, None, 1),
+        (200, "browser-redirect", 1),
+        (200, "provider-redirect", 1),
+        (200, "authority-equivalent", 0),
+        (200, "invalid-markdown", 1),
+    ],
+)
 def test_public_capture_keeps_native_status_without_automatically_admitting_content(
-    tmp_path, monkeypatch, http_status, exit_code
+    tmp_path, monkeypatch, http_status, change, exit_code
 ):
     url = "https://example.org/public"
     content = {
@@ -340,9 +350,20 @@ def test_public_capture_keeps_native_status_without_automatically_admitting_cont
         "markdown": {"raw_markdown": "Substantive extracted page content. " * 4},
     }
 
+    final = url
+    if change == "browser-redirect":
+        final = "https://example.org/different"
+    elif change == "provider-redirect":
+        content["redirected_url"] = "https://example.org/different"
+    elif change == "authority-equivalent":
+        final = "https://EXAMPLE.org:443/public"
+        content["redirected_url"] = final
+    elif change == "invalid-markdown":
+        content["markdown"] = {"raw_markdown": 42}
+
     async def result(requested_url, provider_home):
         assert requested_url == url and provider_home == tmp_path
-        return content, [{"navigator_webdriver": True}]
+        return content, [{"navigator_webdriver": True, "final_page_url": final}]
 
     monkeypatch.setattr(capture, "capture", result)
     monkeypatch.setattr(capture, "admit_sources", lambda: {"version": "test", "runtime_files": []})
@@ -359,5 +380,5 @@ def test_public_capture_keeps_native_status_without_automatically_admitting_cont
     assert report["status_code"] == http_status
     assert report["native_result_sha256"] == hashlib.sha256(native.read_bytes()).hexdigest()
     assert report["strict_policy"]["robots"] is False
-    assert report["eligible_for_scope_review"] is (http_status == 200)
+    assert report["eligible_for_scope_review"] is (exit_code == 0)
     assert report["scope_reviewed"] is False

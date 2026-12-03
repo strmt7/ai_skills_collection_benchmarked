@@ -426,6 +426,11 @@
           "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
           "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf",
           "scope": "Exact GitLab lockfile and local gemspec identities, with verified counts of runtime dependencies still missing."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
+          "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513",
+          "scope": "Original result bytes reproduced across the four publisher tables and retained native controls."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -1049,6 +1054,11 @@
           "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
           "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf",
           "scope": "Exact portable ZIP provenance and coverage source checks against committed Git objects."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
+          "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513",
+          "scope": "Exact browser destination and digest binding for classified public-page evidence."
         }
       ]
     },
@@ -1352,6 +1362,11 @@
           "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
           "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf",
           "scope": "Source-bound implementation plan inventory, shorter work sequence, and current authored section link audit."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
+          "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513",
+          "scope": "Current callable census and consistent documented input and output contracts for the revised verifiers."
         }
       ]
     },
@@ -1435,6 +1450,11 @@
           "path": "artifacts/research/2026-12-03/release-archive-permissions/review.json",
           "sha256": "997a9e3eeaac7f63e3005adb1c237a9f5eaaab6b9107072e09ab2ab56d8eebe2",
           "scope": "Network-disabled package reproducibility across checkout permission settings and exact archived wheel installation on the supported Python floor and build version."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
+          "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513",
+          "scope": "Exact video root and MIT notice provenance, with the unavailable music tree kept explicit."
         }
       ]
     }

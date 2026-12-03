@@ -23,7 +23,26 @@ LIMIT = 16 * 1024**2
 def verify_result(
     *, inventory: bytes, execution: bytes, publisher: bytes, stdout: bytes, stderr: bytes
 ) -> dict[str, Any]:
-    """Preserve native failure/timeout scores; quarantine inconsistent evidence."""
+    """Verify a publisher build verdict against the recorded native result.
+
+    Parameters
+    ----------
+    inventory : bytes
+        Frozen task ID, command, directory, timeout and expected exit code.
+    execution : bytes
+        Controller record with native status, timing and output digests.
+    publisher : bytes
+        Original publisher verdict JSON for the same execution.
+    stdout : bytes
+        Captured standard-output bytes.
+    stderr : bytes
+        Captured standard-error bytes.
+
+    Returns
+    -------
+    dict
+        Native admission with the preserved publisher score or unscored diagnostics.
+    """
     errors: list[str] = []
 
     def document(raw: bytes, label: str) -> dict[str, Any]:
@@ -178,7 +197,23 @@ def verify_result(
     }
 
 
+def _read(path: Path) -> bytes:
+    """Read one evidence file within its byte budget."""
+    with path.open("rb") as stream:
+        raw = stream.read(LIMIT + 1)
+    if len(raw) > LIMIT:
+        raise ValueError("An input exceeds the admission byte budget")
+    return raw
+
+
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the five native build inputs and output format.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for build admission and its optional JSON output.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("inventory", "execution", "publisher", "stdout", "stderr"):
         parser.add_argument("--" + name, type=Path, required=True)
@@ -187,12 +222,22 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verify recorded build inputs and emit a native admission result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, defaulting to the process argument list.
+
+    Returns
+    -------
+    int
+        Zero for an admitted outcome or one for unscored evidence.
+    """
     args = build_parser().parse_args(argv)
     try:
         paths = {name: getattr(args, name) for name in ("inventory", "execution", "publisher", "stdout", "stderr")}
-        if any(path.stat().st_size > LIMIT for path in paths.values()):
-            raise ValueError("An input exceeds the admission byte budget")
-        result = verify_result(**{name: path.read_bytes() for name, path in paths.items()})
+        result = verify_result(**{name: _read(path) for name, path in paths.items()})
     except (OSError, ValueError) as error:
         result = {"admitted": False, "status": "unscored", "errors": [str(error)]}
     print(

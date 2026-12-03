@@ -227,8 +227,38 @@ def verify_result(
     submission_manifest: bytes | None = None,
     handoff_result: bytes | None = None,
 ) -> dict[str, Any]:
-    """Require a completed, ordinary pass/fail run before admitting the publisher score."""
-    if type(exit_code) is not int or exit_code not in (0, 1) or timed_out:
+    """Admit a publisher score from a complete, ordinary pytest run.
+
+    Parameters
+    ----------
+    inventory : bytes
+        Frozen test identities, runtime settings and any conditional skips.
+    console : bytes
+        Native pytest output with a complete terminal summary.
+    junit : bytes
+        Native JUnit XML with each collected outcome.
+    publisher : bytes
+        Original publisher verdict JSON.
+    exit_code : int
+        Native process status, restricted to zero or one.
+    timed_out : bool
+        Whether the controller ended the run at its deadline.
+    submission_manifest : bytes or None
+        Exact submitted-tree manifest when conditional skips are used.
+    handoff_result : bytes or None
+        Exact reconstruction receipt for that manifest.
+
+    Returns
+    -------
+    dict
+        Verified score, individual outcomes, counts and evidence digests.
+
+    Raises
+    ------
+    ValueError
+        If the completed run, case identities or original verdict disagree.
+    """
+    if type(exit_code) is not int or exit_code not in (0, 1) or timed_out is not False:
         raise ValueError("Native pytest did not exit with an ordinary test verdict")
     profile = _inventory(inventory)
     submission = _submission(profile, submission_manifest, handoff_result)
@@ -297,6 +327,13 @@ def _read(path: Path) -> bytes:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the pytest inputs and optional reconstruction pair.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the native pytest result verifier.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--console", type=Path, required=True)
@@ -310,6 +347,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verify the native pytest evidence and emit its JSON result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, defaulting to the process argument list.
+
+    Returns
+    -------
+    int
+        Zero for a verified result or two when the evidence fails verification.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = verify_result(

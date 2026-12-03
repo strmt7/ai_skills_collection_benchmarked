@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "primary_public_pages": [
+    {
+      "url": "https://www.python.org/dev/peps/pep-0008/",
+      "status": 302,
+      "eligible": false
+    },
+    {
+      "url": "https://peps.python.org/pep-0008/",
+      "status": 200,
+      "eligible": true
+    }
+  ],
+  "rewritten_receipt_passed": true,
+  "baseline_regressions_reproduced": 6,
+  "focused_tests_passed": 89,
+  "maintained_callable_inventory": {
+    "scope": [
+      "tools",
+      "benchmarks/agent-effectiveness/graders"
+    ],
+    "current_main": {
+      "public_callables": 1204,
+      "with_docstrings": 450,
+      "with_parameter_section": 127,
+      "with_return_or_yield_section": 112
+    },
+    "prepared_checkpoint": {
+      "public_callables": 1205,
+      "with_docstrings": 454,
+      "with_parameter_section": 131,
+      "with_return_or_yield_section": 118
+    },
+    "crawler_candidate": {
+      "public_callables": 1207,
+      "with_docstrings": 463,
+      "with_parameter_section": 138,
+      "with_return_or_yield_section": 127
+    }
+  },
+  "qualification": "The page controls passed with an admitted native runner. Fresh setup remains pending."
+}

@@ -108,7 +108,9 @@ For broad navigation, `cocoindex_code` supplies the actual search JSON's absolut
 `path`, `sha256` and isolated `corpus` path. The validator uses the result limit
 recorded in the native request. For web research, `crawl4ai` supplies
 the native result's absolute `path`, `sha256`, `provider_version`, intended `url`
-and `scope_reviewed: true` after reviewing the extracted document. The gate
+and `scope_reviewed: true` after reviewing the extracted document. Include
+`metadata` with its absolute `path` and `sha256` to bind the final browser
+location to the native result. The gate
 rechecks returned source spans, bindings and digests, rejects missing triggered
 evidence, and rejects failed, empty or wrong-URL crawls. These records contain no
 private reasoning. Keep host-specific task receipts in ignored local state.

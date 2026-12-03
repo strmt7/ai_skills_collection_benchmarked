@@ -99,6 +99,19 @@ def test_nonordinary_exit_never_counts(exit_code: int, timed_out: bool) -> None:
         )
 
 
+@pytest.mark.parametrize("timed_out", [0, None])
+def test_completed_pytest_requires_an_explicit_timeout_boolean(timed_out):
+    with pytest.raises(ValueError, match="ordinary test verdict"):
+        verify_result(
+            inventory=_inventory(),
+            console=_console(),
+            junit=_junit(),
+            publisher=_publisher(),
+            exit_code=0,
+            timed_out=timed_out,
+        )
+
+
 @pytest.mark.parametrize(
     "console,match",
     [

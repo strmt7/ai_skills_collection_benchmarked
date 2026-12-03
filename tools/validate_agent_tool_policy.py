@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from crawl4ai_capture import browser_url_matches, native_url_matches
 from search_semantic_corpus import SEARCH_LIMITS, verify_response
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -145,7 +146,20 @@ def validate(root: Path) -> dict[str, Any]:
 
 
 def validate_execution(root: Path, path: Path) -> list[str]:
-    """Recheck linked task evidence; an agent declaration is not independent observation."""
+    """Verify the linked tool results for one classified task.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout named in the execution receipt.
+    path : Path
+        Task receipt with exact content hashes for its required tool results.
+
+    Returns
+    -------
+    list[str]
+        Evidence errors in tool order. An empty list means validation passed.
+    """
     errors: list[str] = []
     try:
         task = json.loads(path.read_text(encoding="utf-8"))
@@ -171,15 +185,18 @@ def validate_execution(root: Path, path: Path) -> list[str]:
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return [f"execution receipt: {exc}"]
 
-    def linked(name: str) -> tuple[dict[str, Any], Any]:
-        record = task[name]
+    def read_evidence(record: dict[str, Any]) -> Any:
         evidence_path = Path(record["path"])
         if not evidence_path.is_absolute():
             raise ValueError("linked execution evidence requires an explicit absolute path")
         raw = evidence_path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != record["sha256"]:
             raise ValueError("linked execution evidence digest mismatch")
-        return record, json.loads(raw)
+        return json.loads(raw)
+
+    def linked(name: str) -> tuple[dict[str, Any], Any]:
+        record = task[name]
+        return record, read_evidence(record)
 
     if scope["broad_navigation"]:
         try:
@@ -228,12 +245,23 @@ def validate_execution(root: Path, path: Path) -> list[str]:
                 or not record["provider_version"].strip()
                 or crawl.get("success") is not True
                 or crawl.get("status_code") != 200
-                or crawl.get("url") != record["url"]
+                or not native_url_matches(crawl, record["url"])
                 or not isinstance(text, str)
                 or len(text.strip()) < 80
                 or record["scope_reviewed"] is not True
             ):
                 raise ValueError("crawl failed, content is insufficient, or intended document scope is unreviewed")
+            if "metadata" in record:
+                metadata = read_evidence(record["metadata"])
+                if (
+                    not isinstance(metadata, dict)
+                    or metadata.get("native_result_sha256") != record["sha256"]
+                    or metadata.get("intended_url") != record["url"]
+                    or metadata.get("provider_version") != record["provider_version"]
+                    or metadata.get("eligible_for_scope_review") is not True
+                    or not browser_url_matches(metadata.get("browser_observations"), record["url"])
+                ):
+                    raise ValueError("capture metadata disagrees with the requested document or result")
         except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append(f"crawl4ai: {exc}")
     return errors

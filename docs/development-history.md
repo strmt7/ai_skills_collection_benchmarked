@@ -71,10 +71,16 @@
 | `233dfc75` | Verify GitLab event routing, restore an installation section URL, and correct a Windows diagnostic assertion. | The serial suite passed 3,744 tests with 203 skips. The pinned evaluator passed 12 event cases, the authored link audit corrected one stale fragment, and the source-lock assertion accepts the native missing-path representation. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/233dfc7548aff0d6a4e364e4610bc2ee26b81cd7) |
 | `9a8727d1` | Normalize release permissions and preserve ledger review bytes on checkout. | The serial suite passed 3,746 tests with 203 skips. Offline builds reproduced both artifacts across two checkout permission settings, and fresh wheel installs passed under CPython 3.11.18 and 3.14.10. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1) |
 | `64ff3d3c` | Verify evidence CLI inputs, maintained package reads, and Black runtime controls. | The serial suite passed 3,775 tests with 203 skips. Five ledger and 32 maintained read-only operations kept identical bytes. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/64ff3d3cca06992bdd40d374b7fa60f10ab984a0) |
+| `87eef88b` | Verify all supported maintained ZIPs and exact committed coverage bytes. | The serial suite passed 3,787 tests with 203 skips. All 29 portable maintained packages preserved their original provenance in the delivery control. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/87eef88b752987a5b61797facf583beb3cf84f2a) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `64ff3d3c` push finished 10 workflows and 57 jobs. The collector
+  passed and all five raw coverage reports matched 187 committed source files.
+  The three existing held gates remain recorded.
+  [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47210568152)
 
 - The `9a8727d1` push finished 31 workflows and 112 jobs. Windows passed
   source qualification and the test suite. All five raw coverage reports matched

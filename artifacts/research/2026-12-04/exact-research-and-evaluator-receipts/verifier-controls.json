@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "publisher_archive_source_revision": "4d3450d9216a590a8726fcb3604b5143daca776b",
+  "publisher_configurations_replayed": 4,
+  "publisher_paired_rows_replayed": 3920,
+  "retained_build_outputs_matched": 5,
+  "retained_aggregate_outputs_matched": 4,
+  "retained_pytest_outputs_matched": 4,
+  "new_counted_attempts": 0,
+  "official_git_tables": [
+    {
+      "name": "claude__Kimi-K2.6_cells.csv",
+      "sha256": "0f3f79c0b5df8d622f3477e6a5a61c1968ad8eed7b12f56ff71f9e5bfde85d16",
+      "git_blob": "a795d1c3822b30c69e055cb83aa1725ce5263931",
+      "bytes": 44324
+    },
+    {
+      "name": "claude__haiku-4-5_cells.csv",
+      "sha256": "645f4375e356361b2a9e6f8b7e3b3514377a2f815278df1317d1851a60ea36cb",
+      "git_blob": "bae4532c0a11d975b254c18a5c42752fcaab1493",
+      "bytes": 44199
+    },
+    {
+      "name": "codex__Kimi-K2.6_cells.csv",
+      "sha256": "7952d88b168c82ce92233e82c5f46ad2c03a459a51b8eab88fd24220a81e216b",
+      "git_blob": "ee3568fdb94a93531cd24b97ef2b11dafa35fd93",
+      "bytes": 44354
+    },
+    {
+      "name": "codex__gpt-5.4-mini_cells.csv",
+      "sha256": "5537589bee18655f4d78a3f4ce574461e98b769ce4275b437502796532d5a348",
+      "git_blob": "e54e17393f01b3ce436c89f97ce1a923cdb7b94d",
+      "bytes": 44224
+    }
+  ],
+  "archived_reproducer_digests": {
+    "artifacts/research/2026-11-13/publisher-build-scorer/reproducers/tools/verify_swe_skills_bench_build_result.py.txt": "34807820d4350706cffcf10e03ccf290f5420e634034d2ff1f6b88207754a563",
+    "artifacts/research/2026-11-13/publisher-build-scorer/reproducers/tests/test_swe_skills_build_result.py.txt": "fab7569cec8ec8cea8795ca35dc76396dc72fa9670f57801a10c7dacaa6afe80"
+  },
+  "baseline_regressions_reproduced": 3,
+  "focused_tests_passed": 108
+}

@@ -309,6 +309,44 @@ def test_both_altered_evidence_digests_are_reported(contract, linked_execution):
     assert all("digest mismatch" in error for error in errors)
 
 
+def test_redirected_crawl_cannot_admit_a_different_document(contract, linked_execution):
+    path, receipt, _ = linked_execution
+    result_path = Path(receipt["crawl4ai"]["path"])
+    raw = json.loads(result_path.read_bytes())
+    raw["redirected_url"] = "https://example.org/different-document"
+    result_path.write_text(json.dumps(raw), encoding="utf-8")
+    receipt["crawl4ai"]["sha256"] = hashlib.sha256(result_path.read_bytes()).hexdigest()
+    path.write_text(json.dumps(receipt), encoding="utf-8")
+    assert policy.validate_execution(contract, path)[0].startswith("crawl4ai:")
+
+
+@pytest.mark.parametrize("change", [None, "browser-redirect", "digest-mismatch"])
+def test_linked_browser_observations_bound_to_the_native_result(contract, linked_execution, change):
+    path, receipt, _ = linked_execution
+    crawl = receipt["crawl4ai"]
+    metadata = contract / "capture-metadata.json"
+    final = "https://example.org/other" if change == "browser-redirect" else crawl["url"]
+    metadata.write_text(
+        json.dumps(
+            {
+                "native_result_sha256": "0" * 64 if change == "digest-mismatch" else crawl["sha256"],
+                "intended_url": crawl["url"],
+                "provider_version": crawl["provider_version"],
+                "eligible_for_scope_review": True,
+                "browser_observations": [{"navigator_webdriver": True, "final_page_url": final}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    crawl["metadata"] = {"path": str(metadata), "sha256": hashlib.sha256(metadata.read_bytes()).hexdigest()}
+    path.write_text(json.dumps(receipt), encoding="utf-8")
+    errors = policy.validate_execution(contract, path)
+    if change is None:
+        assert errors == []
+    else:
+        assert errors[0].startswith("crawl4ai: capture metadata disagrees")
+
+
 def test_successful_crawl_for_wrong_url_is_rejected(contract, linked_execution):
     path, receipt, _ = linked_execution
     receipt["crawl4ai"]["url"] = "https://example.org/wrong-document"
