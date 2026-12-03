@@ -1,8 +1,7 @@
 """Recoverable publication of a fixed set of generated catalog outputs.
 
-Readers can observe intermediate renames; this is not an atomic filesystem
-transaction. Retained originals, a durable journal and a process-owned guard
-allow recovery after an interrupted writer.
+Readers can observe intermediate renames. Retained originals, a flushed
+journal and a process-owned guard allow recovery after a writer exits.
 """
 
 from __future__ import annotations
@@ -20,12 +19,35 @@ from contextlib import contextmanager
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+_JOURNAL_MAX_BYTES = 1024**2
+_POINTER_MAX_BYTES = 64 * 1024
+
 
 def checked_path(root: Path, relative: str) -> Path:
-    parts = PurePosixPath(relative).parts
-    if not parts or PurePosixPath(relative).as_posix() != relative or "\\" in relative or ":" in relative:
+    """Resolve a portable publication path inside the stated workspace.
+
+    Parameters
+    ----------
+    root : Path
+        Directory that contains the publication inputs or outputs.
+    relative : str
+        Canonical relative POSIX path.
+
+    Returns
+    -------
+    Path
+        Path rooted at the supplied directory.
+
+    Raises
+    ------
+    ValueError
+        If the path is noncanonical, linked, or outside the directory.
+    """
+    name = PurePosixPath(relative)
+    parts = name.parts
+    if not parts or name.as_posix() != relative or "\\" in relative or ":" in relative:
         raise ValueError(f"noncanonical publication path: {relative}")
-    if PurePosixPath(relative).is_absolute() or any(part in {".", ".."} for part in parts):
+    if name.is_absolute() or any(part in {".", ".."} for part in parts):
         raise ValueError(f"external publication path: {relative}")
     path = root.joinpath(*parts)
     for item in (path, *path.parents):
@@ -40,30 +62,66 @@ def checked_path(root: Path, relative: str) -> Path:
     return path
 
 
+def _is_link(metadata: os.stat_result) -> bool:
+    return stat.S_ISLNK(metadata.st_mode) or bool(
+        getattr(metadata, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    )
+
+
 def signature(path: Path) -> str | None:
-    if not path.exists():
+    """Fingerprint one generated file or directory and its portable modes.
+
+    Parameters
+    ----------
+    path : Path
+        Publication item whose relative topology, kind, executable status and
+        bytes bind recovery to its original or staged version.
+
+    Returns
+    -------
+    str or None
+        SHA-256 signature for an existing item. None denotes a missing item.
+
+    Raises
+    ------
+    OSError
+        If the item or its descendants cannot be inspected or read.
+    ValueError
+        If any item is linked or has an unsupported filesystem type.
+    """
+    try:
+        root_metadata = path.lstat()
+    except (FileNotFoundError, NotADirectoryError):
         return None
+    if _is_link(root_metadata):
+        raise ValueError(f"linked generated resource: {path}")
     digest = hashlib.sha256()
     items = [path]
-    if path.is_dir():
+    if stat.S_ISDIR(root_metadata.st_mode):
 
         def fail(error: OSError) -> None:
             raise error
 
+        descendants: list[Path] = []
         for directory, directories, files in os.walk(path, onerror=fail, followlinks=False):
-            items.extend(Path(directory) / name for name in sorted(directories + files))
-        items[1:] = sorted(items[1:])
+            parent = Path(directory)
+            descendants.extend(parent / name for name in directories)
+            descendants.extend(parent / name for name in files)
+        descendants.sort()
+        items.extend(descendants)
     for item in items:
-        mode = item.lstat()
-        if item.is_symlink() or getattr(mode, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        metadata = root_metadata if item is path else item.lstat()
+        mode = metadata.st_mode
+        if _is_link(metadata):
             raise ValueError(f"linked generated resource: {item}")
-        if not stat.S_ISREG(mode.st_mode) and not stat.S_ISDIR(mode.st_mode):
+        is_directory = stat.S_ISDIR(mode)
+        if not is_directory and not stat.S_ISREG(mode):
             raise ValueError(f"nonregular generated resource: {item}")
-        kind = "directory" if item.is_dir() else "file"
+        kind = "directory" if is_directory else "file"
         name = item.relative_to(path).as_posix()
-        executable = bool(mode.st_mode & 0o111) if os.name != "nt" else False
+        executable = bool(mode & 0o111) if os.name != "nt" else False
         digest.update(json.dumps([name, kind, executable], separators=(",", ":")).encode())
-        if item.is_file():
+        if not is_directory:
             file_digest = hashlib.sha256()
             size = 0
             with item.open("rb") as stream:
@@ -75,6 +133,29 @@ def signature(path: Path) -> str | None:
 
 
 def prepare(root: Path, outputs: Sequence[str], build: Callable[[Path], None]) -> tuple[Path, dict[str, Any]]:
+    """Build and journal a complete catalog replacement under the writer guard.
+
+    Parameters
+    ----------
+    root : Path
+        Checkout containing the current catalog and its staging directory.
+    outputs : sequence of str
+        Exact ordered portable paths owned by this transaction.
+    build : callable
+        Function that writes replacement outputs below its supplied directory.
+
+    Returns
+    -------
+    tuple of Path and dict
+        Owned transaction directory and the prepared journal for publication.
+
+    Raises
+    ------
+    FileExistsError
+        If another writer owns the guard or publication recovery is pending.
+    ValueError
+        If output scope or staged resources violate the publication contract.
+    """
     root = root.resolve()
     if not outputs or len(set(outputs)) != len(outputs):
         raise ValueError("publication requires unique output paths")
@@ -137,6 +218,20 @@ def _discard_build_in_progress(staging: Path) -> bool:
 
 
 def write_journal(transaction: Path, journal: dict[str, Any]) -> None:
+    """Flush and replace a transaction's journal.
+
+    Parameters
+    ----------
+    transaction : Path
+        Owned staging directory for this transaction.
+    journal : dict
+        State to serialize in the existing journal format.
+
+    Raises
+    ------
+    OSError
+        If the staged write, flush or replacement fails.
+    """
     _replace_text(transaction / "journal-next.json", transaction / "journal.json", json.dumps(journal, indent=2) + "\n")
 
 
@@ -149,6 +244,22 @@ def _replace_text(temporary: Path, target: Path, text: str) -> None:
 
 
 def differences(root: Path, transaction: Path, journal: dict[str, Any]) -> list[str]:
+    """List generated paths that differ from their live versions.
+
+    Parameters
+    ----------
+    root : Path
+        Checkout containing the live output paths.
+    transaction : Path
+        Owned staging directory that contains generated replacements.
+    journal : dict
+        Prepared state declaring ordered output paths.
+
+    Returns
+    -------
+    list of str
+        Changed relative paths in journal order.
+    """
     return [
         item["path"]
         for item in journal["outputs"]
@@ -239,13 +350,17 @@ def _rollback(root: Path, transaction: Path, journal: dict[str, Any]) -> None:
         raise RuntimeError(f"publication rollback failed; preserve {transaction}: {errors}")
 
 
-def _read_recovery_journal(root: Path, transaction: Path, outputs: Sequence[str]) -> dict[str, Any]:
+def _read_journal(transaction: Path) -> Any:
     path = checked_path(transaction, "journal.json")
     with path.open("rb") as stream:
-        contents = stream.read(1024**2 + 1)
-    if len(contents) > 1024**2:
+        contents = stream.read(_JOURNAL_MAX_BYTES + 1)
+    if len(contents) > _JOURNAL_MAX_BYTES:
         raise ValueError("catalog recovery journal exceeds the byte budget")
-    journal = json.loads(contents)
+    return json.loads(contents)
+
+
+def _read_recovery_journal(root: Path, transaction: Path, outputs: Sequence[str]) -> dict[str, Any]:
+    journal = _read_journal(transaction)
     if (
         not isinstance(journal, dict)
         or type(journal.get("schema_version")) is not int
@@ -285,7 +400,30 @@ def _read_recovery_journal(root: Path, transaction: Path, outputs: Sequence[str]
 
 
 def recover(root: Path, outputs: Sequence[str]) -> dict[str, Any]:
-    """Finish a completed transaction or restore an interrupted transaction."""
+    """Verify a completed transaction or restore an interrupted one.
+
+    Parameters
+    ----------
+    root : Path
+        Checkout with the retained writer marker and transaction directory.
+    outputs : sequence of str
+        Exact portable output paths in the original journal order.
+
+    Returns
+    -------
+    dict
+        Transaction status, retained recovery directory if any, and whether an
+        incomplete build slot was removed.
+
+    Raises
+    ------
+    FileExistsError
+        If another writer holds the guard.
+    ValueError
+        If the journal, output scope or physical state differs.
+    RuntimeError
+        If restoring an interrupted transaction fails.
+    """
     root = root.resolve()
     staging = checked_path(root, ".venv/generation-staging")
     if not staging.is_dir():
@@ -295,9 +433,11 @@ def recover(root: Path, outputs: Sequence[str]) -> dict[str, Any]:
         lock = checked_path(staging, "publication.lock")
         if not lock.exists():
             return {"status": "none", "recovery_directory": None, "partial_build_removed": discarded}
-        if lock.stat().st_size > 64 * 1024:
+        with lock.open("rb") as stream:
+            pointer = stream.read(_POINTER_MAX_BYTES + 1)
+        if len(pointer) > _POINTER_MAX_BYTES:
             raise ValueError("catalog publication pointer exceeds the byte budget")
-        transaction = Path(lock.read_text(encoding="utf-8"))
+        transaction = Path(pointer.decode("utf-8"))
         _require_transaction(staging, transaction)
         journal = _read_recovery_journal(root, transaction, outputs)
         if journal["status"] == "published":
@@ -314,7 +454,22 @@ def recover(root: Path, outputs: Sequence[str]) -> dict[str, Any]:
 
 
 def discard_prepared(root: Path, transaction: Path) -> None:
-    """Remove an owned check-only stage after verifying its journal and lock."""
+    """Discard a check-only stage after verifying its journal and lock.
+
+    Parameters
+    ----------
+    root : Path
+        Checkout that owns the transaction.
+    transaction : Path
+        Prepared stage that has never been used for publication.
+
+    Raises
+    ------
+    FileExistsError
+        If a writer holds the guard or if publication recovery is pending.
+    ValueError
+        If the stage cannot be verified as prepared and unused.
+    """
     root = root.resolve()
     staging = checked_path(root, ".venv/generation-staging")
     with _writer_guard(staging):
@@ -322,7 +477,7 @@ def discard_prepared(root: Path, transaction: Path) -> None:
         lock = checked_path(staging, "publication.lock")
         if lock.exists():
             raise FileExistsError("catalog publication recovery is pending")
-        state = json.loads(checked_path(transaction, "journal.json").read_bytes())
+        state = _read_journal(transaction)
         if (
             not isinstance(state, dict)
             or state.get("schema_version") != 2
@@ -335,6 +490,28 @@ def discard_prepared(root: Path, transaction: Path) -> None:
 
 
 def publish(root: Path, transaction: Path, journal: dict[str, Any]) -> None:
+    """Publish prepared catalog outputs with recoverable ordered replacements.
+
+    Parameters
+    ----------
+    root : Path
+        Checkout that contains the current outputs.
+    transaction : Path
+        Prepared staging directory returned by prepare.
+    journal : dict
+        Prepared state returned by prepare. Mutated as publication advances.
+
+    Raises
+    ------
+    FileExistsError
+        If a writer holds the guard or if a prior transaction needs recovery.
+    ValueError
+        If the journal, scope or filesystem bytes changed before replacement.
+    OSError
+        If writing the journal or moving a file fails.
+    RuntimeError
+        If publication fails and rollback cannot restore the original state.
+    """
     root = root.resolve()
     staging = checked_path(root, ".venv/generation-staging")
     _require_transaction(staging, transaction)

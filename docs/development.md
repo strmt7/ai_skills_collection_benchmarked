@@ -248,33 +248,49 @@ update that would rename unrelated skills. Only selected repositories need
 source checkouts; retaining a mirror does not establish upstream freshness or
 runtime readiness for that source. Neither mode fetches upstream repositories.
 
-If catalog generation stops during publication, run the recovery command in the
-same checkout:
+The graph registry attaches an approved npm package pair to an exact repository,
+commit and skill path. The generator verifies the original and replacement
+SHA-256 values after CRLF-to-LF normalization, checks the declared direct
+dependency changes against the verified source manifest, and requires the
+v3 lock's root dependency map to match the replacement manifest. The ordinary
+catalog validator checks both committed mirror files against the registry.
+[Graph registry](../data/dependency_graphs.json) · [npm package-lock format](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/)
+
+Run recovery in the same checkout after an interrupted catalog publication.
+
+```bash
+python tools/build_catalog.py --recover-publication --json
+```
+
+With the Windows bootstrap, run the same command through `dev.ps1`.
 
 ```powershell
 .\dev.ps1 python tools/build_catalog.py --recover-publication --json
 ```
 
-Recovery acquires the writer lock and checks the actual target, backup and
-staged bytes. It restores an interrupted transaction or verifies a completed
-one before clearing its marker. It also removes an incomplete build from the
-owned staging slot. Legacy journals and conflicting files are preserved for
-inspection. The recovery evidence covers writer process termination and
-records each output move and journal boundary. Ordinary readers may briefly
-see a mixture of generations during publication.
-[Process-exit controls](../artifacts/research/2026-12-02/catalog-source-identity/controls.json)
+Recovery acquires the writer guard, compares targets, backups and staged
+outputs, and reports `status` and `recovery_directory`. Status `none` means
+there is no pending publication. Status `rolled_back` means the previous
+version was restored. Status `published` means the installed versions were
+verified. `partial_build_removed` reports cleanup of the reserved incomplete
+build slot. Failed recovery preserves the marker and retained files for
+inspection. Ordinary readers may briefly see mixed generations during
+publication. [Process-exit controls](../artifacts/research/2026-12-02/catalog-source-identity/controls.json)
 
-For a scoped publication, the pointer at
-`.venv/generation-staging/publication.lock` names the transaction directory.
-Read `journal.json` in that directory and pass each `outputs[].path` in journal
-order with `--recover-output`. The command checks the supplied scope against
-the retained journal before restoring its files.
+For scoped recovery, read the staging pointer
+`.venv/generation-staging/publication.lock`. In its retained transaction
+directory, pass every `journal.json` output path in order. Substitute the
+journal's paths for the example below.
 
 ```bash
-python3 tools/build_catalog.py --recover-publication --json \
+python tools/build_catalog.py --recover-publication --json \
   --recover-output data/skills_catalog.json \
   --recover-output artifacts/research/example/publication.json
 ```
+
+Recovery accepts a version-2 journal up to 1 MiB and a staging pointer up to
+64 KiB. When a journal fails validation, retain its directory and inspect it
+before attempting recovery again.
 
 When a source spans multiple release pins, give each ref its own checkout
 directory and declare the exact skill paths assigned to it. Preserve existing

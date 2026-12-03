@@ -1,14 +1,8 @@
-"""Deterministic, atomic I/O helpers for Batch B generators.
+"""Deterministic serialization and atomic replacement for generated files.
 
-The goals are:
-- byte-identical output on re-runs (sorted keys, LF-only, trailing newline)
-- crash-safe writes (write to temp file + os.replace)
-- no absolute paths leaking into generated content
-
-References:
-- https://reproducible-builds.org/docs/stable-outputs/
-- https://python-atomicwrites.readthedocs.io/
-- https://docs.python.org/3/library/os.html#os.replace
+Writes stage UTF-8 bytes beside the target, flush the temporary file and
+replace the destination in one operation. File synchronization is best effort.
+Callers that coordinate several related outputs manage their own publication.
 """
 
 from __future__ import annotations
@@ -53,28 +47,115 @@ def _atomic_write_bytes(path: Path, data: bytes) -> None:
 
 
 def dumps_deterministic(data: Any) -> str:
-    """Canonical JSON: UTF-8, indent=2, sort_keys, trailing newline, LF only."""
+    """Serialize a value as deterministic JSON.
+
+    Parameters
+    ----------
+    data : object
+        Value accepted by json.dumps.
+
+    Returns
+    -------
+    str
+        JSON with two-space indentation, sorted keys, visible Unicode text
+        and a final line feed.
+
+    Raises
+    ------
+    TypeError
+        If the input contains an unsupported value or incompatible key types.
+    ValueError
+        If the input contains a circular reference.
+    """
     return json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 
 def write_json(path: Path, data: Any) -> None:
-    """Write JSON deterministically and atomically."""
+    """Atomically replace a generated JSON file.
+
+    Parameters
+    ----------
+    path : Path
+        Destination path. Missing parent directories are created.
+    data : object
+        Value accepted by dumps_deterministic and encoded as UTF-8.
+
+    Raises
+    ------
+    OSError
+        If staging or replacing the destination fails.
+    TypeError
+        If data cannot be serialized as deterministic JSON.
+    ValueError
+        If data is circular or cannot be encoded as UTF-8.
+    """
     _atomic_write_bytes(path, dumps_deterministic(data).encode("utf-8"))
 
 
 def write_text(path: Path, text: str) -> None:
-    """Write text atomically, normalizing to LF line endings."""
+    """Atomically replace a generated UTF-8 text file.
+
+    Parameters
+    ----------
+    path : Path
+        Destination path. Missing parent directories are created.
+    text : str
+        File contents. CRLF and bare CR become LF.
+
+    Raises
+    ------
+    OSError
+        If staging or replacing the destination fails.
+    UnicodeEncodeError
+        If text cannot be encoded as UTF-8.
+    """
     normalized = text.replace("\r\n", "\n").replace("\r", "\n")
     _atomic_write_bytes(path, normalized.encode("utf-8"))
 
 
 def read_json(path: Path) -> Any:
+    """Load a UTF-8 JSON file.
+
+    Parameters
+    ----------
+    path : Path
+        Existing JSON file.
+
+    Returns
+    -------
+    object
+        The decoded Python value.
+
+    Raises
+    ------
+    OSError
+        If the file cannot be read.
+    UnicodeDecodeError
+        If the file is not valid UTF-8.
+    json.JSONDecodeError
+        If the file is not valid JSON.
+    """
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def as_relative_posix(path: Path, root: Path) -> str:
-    """Return *path* as a relative, forward-slash POSIX string under *root*.
+    """Resolve an emitted path relative to its collection root.
 
-    Used to keep emitted paths host- and installation-agnostic.
+    Parameters
+    ----------
+    path : Path
+        File or directory name to resolve.
+    root : Path
+        Containing directory used to remove the host-specific prefix.
+
+    Returns
+    -------
+    str
+        Resolved relative path using forward slashes.
+
+    Raises
+    ------
+    ValueError
+        If the resolved path is outside the root.
     """
     return path.resolve().relative_to(root.resolve()).as_posix()

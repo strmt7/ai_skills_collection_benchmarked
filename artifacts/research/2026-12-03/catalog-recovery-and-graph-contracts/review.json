@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92",
+  "scope": "Catalog recovery at filesystem boundaries, deterministic output I/O, and verified registered package pair reads.",
+  "source_sha256": {
+    "tools/_catalog_publication.py": "78db7666cb2b862a8f161ff757bf5a3b8e17a2206fbd78b743b4df0bf9f1fa0c",
+    "tools/_lib_b/io_utils.py": "055f0e6b12fc9b633720af536d7c853a3b9293ca3ea3d2c169a5031a8f6d5825",
+    "tests/test_catalog_publication.py": "752e61ebe65d29404997626e814c04560943542e0eae3ab717398995b2e263cc",
+    "docs/development.md": "900fbb1b8ff74ced46caab626564200964ead3220bd555c06e2bc84c191a114b",
+    "tools/_lib_b/dependency_graphs.py": "580198c60ac74afc1dec7db3a97703c6f4b092f808ca230104ac8fcb51c91d72",
+    "tests/test_dependency_graph_refresh.py": "21a78393eab2655cc470dbe02c507e1274da9dbadbb4038f6826ac912f9a3591",
+    "docs/development-status.md": "42ebd9227488af100d60ea7e9d8473818faddfb7caa79895d6ba32fcf3cc0d99",
+    "docs/development-history.md": "ee29642fb8d660f77c30da39afb98f8cd89f4671158ab0162a043954b01f59b4"
+  },
+  "artifacts": {
+    "controls.json": "4c918b42080a703f92aecc9a010860c05bfa2f0de22766298e9d33a3f9f7be9c"
+  },
+  "observations": [
+    "All 20 process-exit cuts recovered with the same exact results before and after the change.",
+    "The revised implementation preserved the full mirror fingerprint and used a single metadata lookup per item.",
+    "The documented scoped restore and its idempotent retry passed using the normal catalog CLI.",
+    "Prepared cleanup enforces the same on-open journal byte limit as recovery.",
+    "The registered pair produced identical replacement bytes while removing the duplicate source manifest read."
+  ]
+}

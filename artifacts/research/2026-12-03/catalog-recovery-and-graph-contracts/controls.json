@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "source_baseline": "e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92",
+  "process_exit_replay": {
+    "source_revision": "05f82408ad5b5cbb1a184eea3702dca04f31f997",
+    "matching_signatures": {
+      "included/skills": "62b495977b5e2c4d9774872fd7a5d699d8d6d97e081f6d8cf556fba9c0cf7810",
+      "data/skills_catalog.json": "f158a6d0b3a3d49c785281f956f82ede79fddbdb268f003a219b7870be5a5945"
+    },
+    "verified_process_exit_cases": 20,
+    "identical_process_exit_results_sha256": "9644f492522c085233989488f8e3e4a7a9f420d9425ac37ceabff3aae403df68",
+    "local_signature_wall_seconds": {
+      "original": 1.448876,
+      "revised": 1.377311
+    }
+  },
+  "exact_fingerprint_comparison": {
+    "signature_implementation_comparison": {
+      "original": {
+        "source_sha256": "e6cdd657a3e77c2246db90ec9ee7368feb787210631ce1a433e978c33209aaac",
+        "metadata_method_calls": {
+          "stat": 79030,
+          "lstat": 39514
+        },
+        "signature": "62b495977b5e2c4d9774872fd7a5d699d8d6d97e081f6d8cf556fba9c0cf7810"
+      },
+      "revised": {
+        "source_sha256": "78db7666cb2b862a8f161ff757bf5a3b8e17a2206fbd78b743b4df0bf9f1fa0c",
+        "metadata_method_calls": {
+          "lstat": 19757,
+          "stat": 19757
+        },
+        "signature": "62b495977b5e2c4d9774872fd7a5d699d8d6d97e081f6d8cf556fba9c0cf7810"
+      }
+    },
+    "generated_io_ast_equal_ignoring_docstrings": true,
+    "reparse_directory_model_rejected_before_traversal": true
+  },
+  "documented_recovery_commands": {
+    "original": {
+      "dangling_link_signature": null,
+      "overlimit_prepared_stage_retained": false
+    },
+    "revised": {
+      "dangling_link_signature": "rejected",
+      "overlimit_prepared_stage_retained": true,
+      "exact_limit_prepared_stage_discarded": true
+    },
+    "normal_cli": {
+      "unscoped_no_pending_publication": true,
+      "scoped_restore_and_idempotent_retry": true
+    }
+  },
+  "registered_package_graph_check": {
+    "source_revision": "05f82408ad5b5cbb1a184eea3702dca04f31f997",
+    "source_inputs": {
+      "source_repo": "Varnan-Tech/opendirectory",
+      "source_commit": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+      "files": {
+        "package-lock.json": {
+          "github_blob_sha": "c77391a0fca4b589a17e260b58ba6bc6a627a5b8",
+          "source_sha256": "e0bcd3bc94635b667f848b3d3b903ebb69773e2393debe5c1634e9824e936ce0",
+          "bytes": 79780,
+          "request_status": 200
+        },
+        "package.json": {
+          "github_blob_sha": "b361bcf0d163d81a790c8b42904c3291b814711c",
+          "source_sha256": "a6935eccb39313f74cb9aa20679f6ed8c634fe0e7c23a9be7b0121fead76a92c",
+          "bytes": 718,
+          "request_status": 200
+        }
+      }
+    },
+    "replacement_files": {
+      "package-lock.json": {
+        "sha256": "68ee0b3318f231e03b1b105b93e758bfcced4afdd9cbec7cd0fb1e82dbaa442f",
+        "bytes": 63018
+      },
+      "package.json": {
+        "sha256": "f2d207d6dab53be002f7e12e58b4ac65a9d21945a07812adc25a547af4de32d7",
+        "bytes": 718
+      }
+    },
+    "implementation_comparison": {
+      "original": {
+        "source_sha256": "52c76882d32a5607e7cc6b5b3de9dcd6428d0dc5d57ddbedfc2b1034315aa591",
+        "original_manifest_reads": {
+          "read_bytes": 1,
+          "read_text": 1
+        },
+        "mirror_pair_verified": true
+      },
+      "revised": {
+        "source_sha256": "580198c60ac74afc1dec7db3a97703c6f4b092f808ca230104ac8fcb51c91d72",
+        "original_manifest_reads": {
+          "read_bytes": 1
+        },
+        "mirror_pair_verified": true
+      }
+    },
+    "registry_sha256": "bc00ea187f638c59bd9101e67c530a56d6c3646729dc2ef348c7277440494e55"
+  },
+  "primary_references": [
+    {
+      "url": "https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.lstat",
+      "status_code": 200,
+      "native_sha256": "d4e048bc06caa49fdbb0e482871e02bbfbb0ccb6844be12938b2b55a6fbc9964",
+      "reviewed_lines": [
+        1040,
+        1042
+      ],
+      "observation": "Path.lstat returns the link metadata when the named path is a symlink."
+    },
+    {
+      "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "status_code": 200,
+      "native_sha256": "2d051c1745af53cdf53942f2de5ae01f338a9a968b2aec5534df4e3869a6dfba",
+      "reviewed_lines": [
+        255,
+        293,
+        299
+      ],
+      "observations": [
+        "The lock describes the exact generated install tree.",
+        "Version 3 is the npm v9 and later format. The packages object typically uses an empty string key for the root project."
+      ]
+    }
+  ],
+  "counted_model_attempts": 0
+}

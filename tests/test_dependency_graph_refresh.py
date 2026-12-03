@@ -6,6 +6,7 @@ import copy
 import hashlib
 import json
 import subprocess
+from pathlib import Path
 
 import _catalog_publication as publication
 import build_catalog as catalog
@@ -114,6 +115,32 @@ def test_stage_publish_replay_and_plain_hashing(fixture):
             source, file_modes=entry["file_modes"], replacements=replacements
         )
     assert refresh.prepare(root, sources, "fixture", "artifacts/refresh.json")[2] == 0
+
+
+def test_replacements_parse_the_source_declaration_they_verified(fixture, monkeypatch):
+    root, _, _, source, _, graph = fixture
+    original = source / "package.json"
+    read_bytes, read_text = Path.read_bytes, Path.read_text
+    verified_reads = 0
+
+    def count_bytes(path):
+        nonlocal verified_reads
+        if path == original:
+            verified_reads += 1
+        return read_bytes(path)
+
+    def prevent_reopened_text(path, *args, **kwargs):
+        assert path != original, "source declaration must be parsed from the verified bytes"
+        return read_text(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_bytes", count_bytes)
+    monkeypatch.setattr(Path, "read_text", prevent_reopened_text)
+    result = dependency_graphs.replacements(source, graph, root=root)
+
+    assert verified_reads == 1
+    assert {name: hashlib.sha256(data).hexdigest() for name, data in result.items()} == {
+        name: row["replacement_sha256"] for name, row in graph["files"].items()
+    }
 
 
 @pytest.mark.parametrize("tamper", ["mirror", "source", "graph", "declaration", "pair", "identity", "receipt", "lock"])

@@ -5,7 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+import stat
 from pathlib import Path
+from types import SimpleNamespace
 
 import _catalog_publication as publication
 import build_catalog as catalog
@@ -150,6 +152,46 @@ def test_check_detects_all_different_outputs_without_replacing_them(transaction)
     root, staged, journal, original = transaction
     assert publication.differences(root, staged, journal) == [item["path"] for item in journal["outputs"]]
     assert_originals(root, original)
+
+
+def test_discard_prepared_enforces_journal_byte_budget(transaction):
+    root, staged, _, original = transaction
+    journal = staged / "journal.json"
+    raw = journal.read_bytes()
+    limit = 1024**2
+    padded = raw + b" " * (limit + 1 - len(raw))
+    journal.write_bytes(padded)
+
+    with pytest.raises(ValueError, match="journal exceeds the byte budget"):
+        publication.discard_prepared(root, staged)
+
+    assert journal.read_bytes() == padded
+    assert_originals(root, original)
+    journal.write_bytes(padded[:-1])
+    publication.discard_prepared(root, staged)
+    assert not staged.exists()
+    assert_originals(root, original)
+
+
+def test_signature_rejects_dangling_links_instead_of_reporting_missing(tmp_path):
+    missing = tmp_path / "missing"
+    assert publication.signature(missing) is None
+    dangling = tmp_path / "dangling"
+    try:
+        dangling.symlink_to(missing)
+    except (NotImplementedError, OSError):
+        pytest.skip("symlinks are unavailable on this host")
+    with pytest.raises(ValueError, match="linked generated resource"):
+        publication.signature(dangling)
+
+
+def test_signature_rejects_root_reparse_directory_before_traversal(tmp_path, monkeypatch):
+    metadata = SimpleNamespace(st_mode=stat.S_IFDIR, st_file_attributes=stat.FILE_ATTRIBUTE_REPARSE_POINT)
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "lstat", lambda _path: metadata)
+        patch.setattr(publication.os, "walk", lambda *_args, **_kwargs: pytest.fail("linked root was traversed"))
+        with pytest.raises(ValueError, match="linked generated resource"):
+            publication.signature(tmp_path)
 
 
 @pytest.mark.parametrize(

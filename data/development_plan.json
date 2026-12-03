@@ -994,6 +994,11 @@
           "path": "artifacts/research/2026-12-03/reporting-and-cli-contracts/review.json",
           "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a",
           "scope": "Documented local coverage measurement, exact hosted collector replay and duplicate lane validation."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/review.json",
+          "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133",
+          "scope": "Exact revised catalog recovery commands, process-exit replay and registered package-pair validation."
         }
       ]
     },
@@ -1272,6 +1277,11 @@
           "path": "artifacts/research/2026-12-03/reporting-and-cli-contracts/review.json",
           "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a",
           "scope": "Offline archived report replay, bounded bytecode publication, callable contracts and documented CLI audit."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/review.json",
+          "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133",
+          "scope": "Catalog recovery, generated file I/O and package graph callable contracts and contributor usage."
         }
       ]
     },

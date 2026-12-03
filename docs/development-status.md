@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `05f82408ad5b5cbb1a184eea3702dca04f31f997` as its published code baseline. The current update standardizes reporting contracts and verifies the coverage and replay guides. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/05f82408ad5b5cbb1a184eea3702dca04f31f997) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92` as its published code baseline. The current update verifies catalog recovery and registered package graph contracts. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -90,6 +90,23 @@ The archived SimPO reproducer shows help once its pinned NumPy dependency is
 installed. Its original bytes remain bound to the archived evidence. The
 comparison reproduced all five synthetic cases with the pinned public input.
 [Comparison guide](research-skillsbench-simpo.md#separate-snapshot-comparison-control)
+
+## Catalog recovery and package graphs
+
+Catalog recovery now uses the same 1 MiB journal limit when reading a
+pending transaction and when discarding a check-only stage. A journal one
+byte over the limit preserves its stage for inspection. The normal unscoped
+and scoped recovery commands passed, including an idempotent retry after
+restoring the original output. The original and revised implementations
+produced identical results at all 20 recorded writer interruption points.
+[Recovery guide](development.md#catalog-rebuild-requires-upstream-checkouts) · [Catalog controls](../artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/controls.json)
+
+The file fingerprint still matches the complete committed skills mirror.
+Metadata calls through `Path.stat` dropped from 79,030 to 19,757 in that
+control, and a dangling symlink is rejected. The registered npm comparison
+now parses the already verified manifest bytes. Both implementations returned
+the same two exact replacement files and verified the committed mirror pair.
+[Graph registry](../data/dependency_graphs.json)
 
 ## Publisher cohort follow-through
 

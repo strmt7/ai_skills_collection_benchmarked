@@ -863,12 +863,10 @@
         "sha256": "131d5385f503203692b562391e7b6072e472249220847b681bc2a98b94627c0c"
       },
       "sources": [
-        "tools/_catalog_publication.py",
         "tools/validate_source_lock.py",
         "tools/_lib_b/source_lock.py",
         "tools/_lib_b/source_identity.py",
         "tests/test_validate_source_lock.py",
-        "tests/test_catalog_publication.py",
         "artifacts/research/2026-12-02/catalog-source-identity/reproduce.py"
       ]
     },
@@ -1134,7 +1132,6 @@
       },
       "sources": [
         "tools/manage_improvement_ledger.py",
-        "tools/_lib_b/io_utils.py",
         "tests/test_improvement_ledger.py"
       ]
     },
@@ -1270,8 +1267,7 @@
         "tools/package_skills.py",
         "tools/verify_dev_lock.py",
         "tests/test_package_skills.py",
-        "docs/installation.md",
-        "docs/development.md"
+        "docs/installation.md"
       ]
     },
     {
@@ -1289,7 +1285,22 @@
         "tests/test_summarize_agent_trials.py",
         "docs/agent-trial-protocol.md",
         "docs/coverage.md",
-        "docs/research-skillsbench-simpo.md",
+        "docs/research-skillsbench-simpo.md"
+      ]
+    },
+    {
+      "id": "catalog-recovery-and-graph-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/review.json",
+        "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133"
+      },
+      "sources": [
+        "tools/_catalog_publication.py",
+        "tools/_lib_b/io_utils.py",
+        "tests/test_catalog_publication.py",
+        "docs/development.md",
+        "tools/_lib_b/dependency_graphs.py",
+        "tests/test_dependency_graph_refresh.py",
         "docs/development-status.md",
         "docs/development-history.md"
       ]
@@ -1880,7 +1891,8 @@
       },
       "superseded_sources": [
         "docs/benchmark-execution-plan.md",
-        "included/improved/skills/eval-harness-integrity/SKILL.md"
+        "included/improved/skills/eval-harness-integrity/SKILL.md",
+        "tools/_lib_b/io_utils.py"
       ]
     },
     {
@@ -2064,6 +2076,7 @@
       "superseded_sources": [
         "docs/development.md",
         "tests/test_catalog_publication.py",
+        "tools/_catalog_publication.py",
         "tools/build_catalog.py"
       ]
     },
@@ -2097,6 +2110,7 @@
         "docs/agent-tools.md",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
+        "tools/_catalog_publication.py",
         "tools/_linux_provider_process.py",
         "tools/cocoindex_runtime.py",
         "tools/prepare_crawl4ai_source.py",
@@ -2256,6 +2270,7 @@
         "tests/test_catalog_data.py",
         "tests/test_catalog_publication.py",
         "tests/test_validate_source_lock.py",
+        "tools/_catalog_publication.py",
         "tools/_lib_b/source_lock.py",
         "tools/build_catalog.py",
         "tools/validate_catalog.py",
@@ -2381,6 +2396,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "tools/_catalog_publication.py",
         "tools/_trial_collection_manifest.py",
         "tools/_trial_collection_policy.py",
         "tools/report_publisher_cohort.py",
@@ -2596,6 +2612,8 @@
         "docs/development-status.md",
         "docs/development.md",
         "docs/repository-architecture-review.md",
+        "tests/test_catalog_publication.py",
+        "tools/_catalog_publication.py",
         "tools/build_catalog.py"
       ]
     },
@@ -2804,6 +2822,7 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "tests/test_summarize_agent_trials.py",
+        "tools/_lib_b/io_utils.py",
         "tools/summarize_agent_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
@@ -2815,7 +2834,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/_lib_b/io_utils.py"
       ]
     },
     {
@@ -2934,6 +2954,17 @@
       "review": {
         "path": "artifacts/research/2026-12-03/installation-contracts/review.json",
         "sha256": "67e4987a287efc62ac27e72826e33120b10950af818a93a1b111a8a7f12d4977"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/development.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/reporting-and-cli-contracts/review.json",
+        "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a"
       },
       "superseded_sources": [
         "docs/development-history.md",
