@@ -396,6 +396,11 @@
           "path": "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/review.json",
           "sha256": "55b89e16c5e82082066f4fda28ad73edca051b924bc5d752fa0dd99a642bf25c",
           "scope": "Five complete v1 publisher source handoffs covering 1,606 blobs, plus a repeatable local pydicom build and synthetic DICOM round trip."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/native-image-layer-identities/review.json",
+          "sha256": "3c49a953541bd7a6e9777e8f24dfe395b4e58b9135c9cd13f8c117df0de07822",
+          "scope": "Ordered uncompressed layer validation, exact pinned Go archive and SDK verification, and measured local engine capacity."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."

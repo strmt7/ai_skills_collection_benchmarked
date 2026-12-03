@@ -1,16 +1,6 @@
 {
   "components": [
     {
-      "id": "native-project-resources",
-      "review": {
-        "path": "artifacts/research/2026-11-24/go-native-controls/review.json",
-        "sha256": "0e43dd1b61f03561c079786ab0e6e859bb84142040cc5e4ea4120668b1fefe28"
-      },
-      "sources": [
-        "tools/_native_grader_go.py"
-      ]
-    },
-    {
       "id": "windows-error-boundary",
       "review": {
         "path": "artifacts/research/2026-11-13/current-development-qualification/review.json",
@@ -706,19 +696,6 @@
       ]
     },
     {
-      "id": "native-oci-archive-recovery",
-      "review": {
-        "path": "artifacts/research/2026-12-01/native-oci-archive-recovery/review.json",
-        "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf"
-      },
-      "sources": [
-        "docs/native-image-archives.md",
-        "tests/test_native_image_archive.py",
-        "tools/_native_image_archive.py",
-        "tools/_native_oci_image_archive.py"
-      ]
-    },
-    {
       "id": "dependency-lock-alignment",
       "review": {
         "path": "artifacts/research/2026-12-01/dependency-lock-alignment/review.json",
@@ -1265,7 +1242,24 @@
         "tools/create_source_proof_batch.py",
         "tests/test_deterministic_generation_inputs.py",
         "tools/validate_catalog.py",
-        "tests/test_catalog_reference_validation.py",
+        "tests/test_catalog_reference_validation.py"
+      ]
+    },
+    {
+      "id": "native-image-layer-identities",
+      "review": {
+        "path": "artifacts/research/2026-12-03/native-image-layer-identities/review.json",
+        "sha256": "3c49a953541bd7a6e9777e8f24dfe395b4e58b9135c9cd13f8c117df0de07822"
+      },
+      "sources": [
+        "tools/_native_image_archive.py",
+        "tools/_native_oci_image_archive.py",
+        "tools/prepare_native_node_replay.py",
+        "tools/_native_grader_go.py",
+        "tools/_native_replay_assets.py",
+        "tests/test_native_image_archive.py",
+        "tests/test_prepare_native_node_replay.py",
+        "docs/native-image-archives.md",
         "docs/development-status.md",
         "docs/development-history.md"
       ]
@@ -1326,6 +1320,7 @@
         "sha256": "19147ccc73bd844a679c776f294532526d9983c32175897a1bf6339e51f2afdf"
       },
       "superseded_sources": [
+        "tests/test_prepare_native_node_replay.py",
         "toolchains/bootstrap/codex.json",
         "tools/_lib_b/__init__.py",
         "tools/_lib_b/determinism.py",
@@ -1345,6 +1340,7 @@
         "tools/check_native_trial_readiness.py",
         "tools/grade_swe_skills_submission.py",
         "tools/grade_validator_appcontainer_modern.py",
+        "tools/prepare_native_node_replay.py",
         "tools/run_agent_trial.py"
       ]
     },
@@ -2464,6 +2460,10 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "docs/native-image-archives.md",
+        "tests/test_native_image_archive.py",
+        "tools/_native_image_archive.py",
+        "tools/_native_oci_image_archive.py",
         "tools/grade_swe_skills_submission.py"
       ]
     },
@@ -2785,6 +2785,16 @@
       "review": {
         "path": "artifacts/research/2026-12-03/bounded-native-runtime-inputs/review.json",
         "sha256": "ffb4c5259308381a37d0b273f8ec2db21847913d9d232b33cf25e2d3db97a4f3"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/deterministic-generation-inputs/review.json",
+        "sha256": "8560cb921e9b83b2331a7f62bc92cc300523034d6d080becb2ef917535c0798f"
       },
       "superseded_sources": [
         "docs/development-history.md",

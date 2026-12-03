@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "5da9fc7309abe24a03a9e5219c34693d50e20c86",
+  "scope": "Native archive admission, ordered filesystem validation and measured engine capacity for publisher image restoration.",
+  "source_sha256": {
+    "tools/_native_image_archive.py": "9c59d6eee98a8b70ae2c263bdaf0a0df6876f6fbda76722b792a0ef3da537ea4",
+    "tools/_native_oci_image_archive.py": "b4b9018fd67c3b6c4cabd4fc23029011a2bf9cb8ec0eb62758c4afeee9379fa8",
+    "tools/prepare_native_node_replay.py": "775e59d581e1593df17b4b885d2e5c5b9d276d795552d8338271ac4b3ac906ad",
+    "tools/_native_grader_go.py": "9a8d7824749361201629a762ab61a6f5e648b758cc5d3ae1e95e9f9ca96d1e83",
+    "tools/_native_replay_assets.py": "99f46f32d63b4e02f8572266a15492efc02a6bc7372de55665cfd01af633f8c3",
+    "tests/test_native_image_archive.py": "ebb26918989a52b33438deed213cdfcb002d8d924391dc739b25e81041d06142",
+    "tests/test_prepare_native_node_replay.py": "998ac72c35eb33ee1bfa55053a15468e0d7e943a6d5a41e31fff08b324debe03",
+    "docs/native-image-archives.md": "99358ea5d4a0cc0e298ef52ddab5d3d147b79347e8b49e4ca75956dfabdd78fe",
+    "docs/development-status.md": "2cfa4294161ca0a88e078e2136c1978976353ad498a733c83e0e4b43164aa850",
+    "docs/development-history.md": "fa862e85e08fb160ecd348eab9686d51803b30033be2d828cf3be09e7a36d504"
+  },
+  "artifacts": {
+    "controls.json": "15160dad4a0444f4c6d5a2a08fb7c96905661ff726cf77ca6969fbafe2989ebb"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_native_image_archive.py",
+      "first_line": 1,
+      "last_line": 107,
+      "sha256": "9c59d6eee98a8b70ae2c263bdaf0a0df6876f6fbda76722b792a0ef3da537ea4"
+    },
+    {
+      "path": "tools/_native_oci_image_archive.py",
+      "first_line": 1,
+      "last_line": 204,
+      "sha256": "b4b9018fd67c3b6c4cabd4fc23029011a2bf9cb8ec0eb62758c4afeee9379fa8"
+    },
+    {
+      "path": "tools/prepare_native_node_replay.py",
+      "first_line": 1,
+      "last_line": 316,
+      "sha256": "775e59d581e1593df17b4b885d2e5c5b9d276d795552d8338271ac4b3ac906ad"
+    },
+    {
+      "path": "tools/_native_grader_go.py",
+      "first_line": 1,
+      "last_line": 175,
+      "sha256": "9a8d7824749361201629a762ab61a6f5e648b758cc5d3ae1e95e9f9ca96d1e83"
+    },
+    {
+      "path": "tools/_native_replay_assets.py",
+      "first_line": 1,
+      "last_line": 217,
+      "sha256": "99f46f32d63b4e02f8572266a15492efc02a6bc7372de55665cfd01af633f8c3"
+    }
+  ],
+  "observations": [
+    "The former legacy archive verifier checked the layer filenames and config identity without checking the order claimed by rootfs.diff_ids. The revised shared verifier checks the uncompressed layer identities in that order.",
+    "Plain and gzip-compressed synthetic archives with correct identities pass. Reversing the declared identity order now fails for both archive fixtures.",
+    "Both versions verified the exact 700,743,742-byte OCI Go image and its 14 layers, containing 1,734,397,952 bytes of expanded tar data.",
+    "The SDK files in the exact publisher archive reproduced the historical Go executable digest. The recovered Go 1.22.5 and gofmt passed a network-disabled standalone control.",
+    "The offline replay receipt validates the pinned archive through one digest pass and then inspects its layers. The former path read the same archive twice to hash it."
+  ]
+}

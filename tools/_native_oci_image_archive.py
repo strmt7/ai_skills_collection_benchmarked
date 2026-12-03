@@ -65,12 +65,12 @@ def read_blob(source: IO[bytes], size: int, expected: str, remaining: int) -> tu
             while block := layer.read(1024**2):
                 expanded_size += len(block)
                 if expanded_size > remaining:
-                    raise ValueError("OCI image exceeds its expanded byte budget")
+                    raise ValueError("Image archive exceeds its expanded byte budget")
                 expanded.update(block)
         digest, diff_id, data = stored.digest.hexdigest(), expanded.hexdigest(), None
     else:
         if size > remaining:
-            raise ValueError("OCI image exceeds its expanded byte budget")
+            raise ValueError("Image archive exceeds its expanded byte budget")
         expanded_size = size
         data = source.read() if size <= MAX_METADATA_BYTES else None
         stored_digest = hashlib.sha256(data or b"")
@@ -80,7 +80,7 @@ def read_blob(source: IO[bytes], size: int, expected: str, remaining: int) -> tu
         digest = stored_digest.hexdigest()
         diff_id = digest
     if "sha256:" + digest != expected:
-        raise ValueError("OCI image blob differs from its content address")
+        raise ValueError("Image archive blob differs from its content address")
     return Blob(size, expanded_size, "sha256:" + diff_id, compressed), data
 
 

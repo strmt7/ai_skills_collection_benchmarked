@@ -25,6 +25,11 @@ def test_offline_check_binds_every_artifact_without_engine_or_network_use(
     )
     monkeypatch.setattr(builder, "implementation", lambda root: {})
     assert builder.check(tmp_path, output)["passed"]
+    original = packet.read_bytes()
+    packet.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+    with pytest.raises(ValueError, match="archive differs from its declared digest"):
+        builder.check(tmp_path, output)
+    packet.write_bytes(original)
     (output / "unexpected").write_bytes(b"unrecorded")
     with pytest.raises(ValueError, match="unexpected files"):
         builder.check(tmp_path, output)

@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "source_baseline": "5da9fc7309abe24a03a9e5219c34693d50e20c86",
+  "legacy_ordered_layer_identities": {
+    "baseline": {
+      "plain-declared_order": {
+        "accepted": true,
+        "archive_sha256": "71d1db0d2d2f4b2e6d6d14f90b36c3393143e4666d007142fde6c1c182bed138",
+        "image_id": "sha256:19d60e31a7985b468add6bbc3e525d38d4022868feba361156cae18c3e846189"
+      },
+      "plain-reversed_diff_ids": {
+        "accepted": true,
+        "archive_sha256": "49454fecb08e2e88c69f44ad5edacbb4d76c2c9b24aa8d529bd812148fa23363",
+        "image_id": "sha256:386ea9e0e422491fc426c0dd9d139c0145b6059fab382080e0b0a963762db567"
+      },
+      "gzip-declared_order": {
+        "accepted": true,
+        "archive_sha256": "21e754aa860c4dfe52796ff706c2272ca7fc9995d8bf9883bcea911937530ee9",
+        "image_id": "sha256:19d60e31a7985b468add6bbc3e525d38d4022868feba361156cae18c3e846189"
+      },
+      "gzip-reversed_diff_ids": {
+        "accepted": true,
+        "archive_sha256": "5dea0a29c8acf69d54b54c27728eac7fe5426a5ecf31363ef1d4c7ab1db0dd41",
+        "image_id": "sha256:386ea9e0e422491fc426c0dd9d139c0145b6059fab382080e0b0a963762db567"
+      }
+    },
+    "candidate": {
+      "plain-declared_order": {
+        "accepted": true,
+        "archive_sha256": "71d1db0d2d2f4b2e6d6d14f90b36c3393143e4666d007142fde6c1c182bed138",
+        "image_id": "sha256:19d60e31a7985b468add6bbc3e525d38d4022868feba361156cae18c3e846189"
+      },
+      "plain-reversed_diff_ids": {
+        "accepted": false,
+        "archive_sha256": "49454fecb08e2e88c69f44ad5edacbb4d76c2c9b24aa8d529bd812148fa23363",
+        "image_id": "sha256:386ea9e0e422491fc426c0dd9d139c0145b6059fab382080e0b0a963762db567",
+        "error": "Local image layer contents differ from the image filesystem identity"
+      },
+      "gzip-declared_order": {
+        "accepted": true,
+        "archive_sha256": "21e754aa860c4dfe52796ff706c2272ca7fc9995d8bf9883bcea911937530ee9",
+        "image_id": "sha256:19d60e31a7985b468add6bbc3e525d38d4022868feba361156cae18c3e846189"
+      },
+      "gzip-reversed_diff_ids": {
+        "accepted": false,
+        "archive_sha256": "5dea0a29c8acf69d54b54c27728eac7fe5426a5ecf31363ef1d4c7ab1db0dd41",
+        "image_id": "sha256:386ea9e0e422491fc426c0dd9d139c0145b6059fab382080e0b0a963762db567",
+        "error": "Local image layer contents differ from the image filesystem identity"
+      }
+    }
+  },
+  "actual_pinned_go_archive": {
+    "baseline": {
+      "archive_sha256": "0c1f8c71888afc601e3ccd658ab70d996b465e15f85218c698bfe7d2cdbe881a",
+      "archive_bytes": 700743742,
+      "image_id": "sha256:9e6d75597264b9d21febb072e7e03926de50d65dc68051939860873b3f2cbfb8",
+      "layers_verified": 14,
+      "expanded_layer_tar_bytes": 1734397952,
+      "verified_seconds": 7.904129,
+      "accepted": true,
+      "engine_load_performed": false,
+      "model_requests": 0
+    },
+    "candidate": {
+      "archive_sha256": "0c1f8c71888afc601e3ccd658ab70d996b465e15f85218c698bfe7d2cdbe881a",
+      "archive_bytes": 700743742,
+      "image_id": "sha256:9e6d75597264b9d21febb072e7e03926de50d65dc68051939860873b3f2cbfb8",
+      "layers_verified": 14,
+      "expanded_layer_tar_bytes": 1734397952,
+      "verified_seconds": 7.74382,
+      "accepted": true,
+      "engine_load_performed": false,
+      "model_requests": 0
+    }
+  },
+  "reviewed_oci_configuration_specification": {
+    "specification": "Open Container Initiative Image Format Specification v1.1.1",
+    "commit": "147f9c13cedb47a0c4d9a11a222961073d585877",
+    "annotated_tag_object": "de7a13cc5ce022e0486d22211e80eb36f9d4a218",
+    "url": "https://github.com/opencontainers/image-spec/blob/147f9c13cedb47a0c4d9a11a222961073d585877/config.md",
+    "reviewed_line_ranges": [
+      [
+        26,
+        31
+      ],
+      [
+        220,
+        223
+      ]
+    ],
+    "observed_on": "2026-12-03"
+  },
+  "offline_replay_archive_check": {
+    "baseline": {
+      "archive_bytes": 700743742,
+      "archive_sha256": "0c1f8c71888afc601e3ccd658ab70d996b465e15f85218c698bfe7d2cdbe881a",
+      "image_id": "sha256:9e6d75597264b9d21febb072e7e03926de50d65dc68051939860873b3f2cbfb8",
+      "image_digest_passes": 2,
+      "image_digest_bytes": 1401487484,
+      "wall_seconds": 8.545921,
+      "engine_started": false,
+      "model_invocations": 0,
+      "validation_passed": true
+    },
+    "candidate": {
+      "archive_bytes": 700743742,
+      "archive_sha256": "0c1f8c71888afc601e3ccd658ab70d996b465e15f85218c698bfe7d2cdbe881a",
+      "image_id": "sha256:9e6d75597264b9d21febb072e7e03926de50d65dc68051939860873b3f2cbfb8",
+      "image_digest_passes": 1,
+      "image_digest_bytes": 700743742,
+      "wall_seconds": 7.730809,
+      "engine_started": false,
+      "model_invocations": 0,
+      "validation_passed": true
+    }
+  },
+  "publisher_go_sdk": {
+    "extraction": {
+      "publisher_image_id": "sha256:9e6d75597264b9d21febb072e7e03926de50d65dc68051939860873b3f2cbfb8",
+      "whole_archive_sha256": "0c1f8c71888afc601e3ccd658ab70d996b465e15f85218c698bfe7d2cdbe881a",
+      "stored_sdk_layer_digest": "sha256:d5a352bac41b85a2605738b8afa7f8a8a1eab92d394d44554321f56c5a3943c6",
+      "sdk_files": 12895,
+      "sdk_bytes": 222276202,
+      "binary_sha256": "4565f55b45b9c06b8f0b12c26d48edf0e0e62906991b3ee0e5a75fc81d0c116d",
+      "gofmt_sha256": "c44c2d06ed2ff6e0cc0246009c53d10f8f17795833b17b95627cd20363834396",
+      "sdk_inventory_sha256": "6f065949d553af3c9c8ad2e434e02f6aa1388ea6b8af9b84615a78feb9228cf4",
+      "sdk_version_file": "go1.22.5",
+      "later_layers_change_the_sdk": false,
+      "engine_load_performed": false
+    },
+    "native_control": {
+      "actual_publisher_sdk_version": "go version go1.22.5 linux/amd64",
+      "verified_go_and_gofmt_digests": true,
+      "compiled_and_passed_isolated_sdk_control": true,
+      "gofmt_identity_control": true,
+      "network_disabled": true,
+      "engine_load_performed": false,
+      "counted_model_attempts": 0
+    }
+  },
+  "engine_storage_probe": {
+    "engine_root_capacity_bytes": 33770192896,
+    "engine_root_free_user_bytes": 487784448,
+    "storage_driver": "vfs",
+    "temporary_image_tar_bytes": 675840,
+    "prior_engine_images_unchanged": true,
+    "owned_probe_image_and_container_removed": true,
+    "publisher_image_loaded": false
+  },
+  "cross_python_archive_controls": {
+    "311": {
+      "verified_archive": {
+        "archive_sha256": "0c1f8c71888afc601e3ccd658ab70d996b465e15f85218c698bfe7d2cdbe881a",
+        "archive_bytes": 700743742,
+        "image_id": "sha256:9e6d75597264b9d21febb072e7e03926de50d65dc68051939860873b3f2cbfb8",
+        "layers_verified": 14,
+        "expanded_layer_tar_bytes": 1734397952,
+        "verified_seconds": 7.870127,
+        "accepted": true,
+        "engine_load_performed": false,
+        "model_requests": 0
+      },
+      "passed_ordered_positive_cases": 2,
+      "rejected_reordered_diff_id_cases": 2
+    },
+    "314": {
+      "verified_archive": {
+        "archive_sha256": "0c1f8c71888afc601e3ccd658ab70d996b465e15f85218c698bfe7d2cdbe881a",
+        "archive_bytes": 700743742,
+        "image_id": "sha256:9e6d75597264b9d21febb072e7e03926de50d65dc68051939860873b3f2cbfb8",
+        "layers_verified": 14,
+        "expanded_layer_tar_bytes": 1734397952,
+        "verified_seconds": 8.130565,
+        "accepted": true,
+        "engine_load_performed": false,
+        "model_requests": 0
+      },
+      "passed_ordered_positive_cases": 2,
+      "rejected_reordered_diff_id_cases": 2
+    }
+  },
+  "official_docker_storage_reference": {
+    "url": "https://docs.docker.com/engine/storage/drivers/vfs-driver/",
+    "status_code": 200,
+    "provider_version": "0.9.6+catalog.portable1",
+    "native_result_sha256": "c3a5c326af68ebbde63c4ea0946a33a7f87ab32a129394067399f19a33b2f879",
+    "reviewed_markdown_ranges": [
+      [
+        220,
+        220
+      ],
+      [
+        269,
+        269
+      ]
+    ],
+    "observed_on": "2026-12-03"
+  },
+  "new_model_requests": 0,
+  "new_counted_benchmark_attempts": 0
+}

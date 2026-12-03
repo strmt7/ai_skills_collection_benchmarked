@@ -230,6 +230,8 @@ def assemble(root: Path, runtime: Path, output: Path) -> dict[str, Any]:
         for path in sorted(output.rglob("*"))
         if path.is_file()
     }
+    if artifacts["image.tar"]["sha256"] != archive_hash:
+        raise ValueError("Assembled image changed after validation")
     result = {
         "schema_version": 1,
         "passed": True,
@@ -257,20 +259,24 @@ def check(root: Path, output: Path) -> dict[str, Any]:
     result = strict_json((output / "result.json").read_text(encoding="utf-8"))
     if result["passed"] is not True or result["source_sha256"] != implementation(root):
         raise ValueError("Replay receipt is incomplete or its implementation changed")
-    observed = {}
-    for path in sorted(output.rglob("*")):
-        ordinary(path)
-        if path.is_file() and path != output / "result.json":
-            observed[path.relative_to(output).as_posix()] = {"bytes": path.stat().st_size, "sha256": file_sha256(path)}
-    if observed != result["artifacts"]:
-        raise ValueError("Replay artifacts changed or unexpected files appeared")
+    packet = output / "image.tar"
     runtime = strict_json((output / "runtime.json").read_text(encoding="utf-8"))
     if (
         runtime["image_reference"] != result["image_id"]
         or Path(runtime["image_archive"]).resolve() != output.resolve() / "image.tar"
     ):
         raise ValueError("Generated runtime points at a different image")
-    validate_image_archive(output / "image.tar", runtime["image_archive_sha256"], result["image_id"])
+    archive_hash = runtime["image_archive_sha256"]
+    observed = {}
+    for path in sorted(output.rglob("*")):
+        ordinary(path)
+        if path.is_file() and path != output / "result.json":
+            # The image validator below hashes the packet before examining its layers.
+            digest = archive_hash if path == packet else file_sha256(path)
+            observed[path.relative_to(output).as_posix()] = {"bytes": path.stat().st_size, "sha256": digest}
+    if observed != result["artifacts"]:
+        raise ValueError("Replay artifacts changed or unexpected files appeared")
+    validate_image_archive(packet, archive_hash, result["image_id"])
     return {
         "passed": True,
         "scope": "offline artifact integrity only; engine and runtime probes are not repeated",

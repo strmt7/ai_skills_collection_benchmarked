@@ -14,25 +14,27 @@ from _native_trial_plan import ROOT, execution_sources
 from grade_swe_skills_submission import source_hashes
 
 
-def archive_fixture(path: Path, change: str = "") -> tuple[str, str]:
+def archive_fixture(path: Path, change: str = "", *, compressed: bool = True) -> tuple[str, str]:
     content = b"fixture application data\n"
     uncompressed = io.BytesIO()
     with tarfile.open(fileobj=uncompressed, mode="w") as inner:
         member = tarfile.TarInfo("app.txt")
         member.size = len(content)
         inner.addfile(member, io.BytesIO(content))
-    layer = gzip.compress(uncompressed.getvalue(), mtime=0)
+    layer_bytes = uncompressed.getvalue()
+    layer = gzip.compress(layer_bytes, mtime=0) if compressed else layer_bytes
+    diff_id = "0" * 64 if change == "diff-id" else hashlib.sha256(layer_bytes).hexdigest()
     digest = hashlib.sha256(layer).hexdigest()
     config = json.dumps(
         {
             "os": "windows" if change == "platform" else "linux",
             "architecture": "amd64",
-            "rootfs": {"type": "layers", "diff_ids": ["sha256:" + hashlib.sha256(uncompressed.getvalue()).hexdigest()]},
+            "rootfs": {"type": "layers", "diff_ids": ["sha256:" + diff_id]},
         }
     ).encode()
     identity = "sha256:" + hashlib.sha256(config).hexdigest()
     config_name = identity
-    layer_name = digest + ".tar.gz"
+    layer_name = digest + (".tar.gz" if compressed else ".tar")
     manifest = [{"Config": config_name, "RepoTags": [], "Layers": [layer_name]}]
     if change == "tag":
         manifest[0]["RepoTags"] = ["owner/existing:latest"]
@@ -54,10 +56,19 @@ def archive_fixture(path: Path, change: str = "") -> tuple[str, str]:
     return hashlib.sha256(path.read_bytes()).hexdigest(), identity
 
 
-def test_admits_one_untagged_content_addressed_linux_image(tmp_path: Path) -> None:
+@pytest.mark.parametrize("compressed", [False, True])
+def test_admits_one_untagged_content_addressed_linux_image(tmp_path: Path, compressed: bool) -> None:
     path = tmp_path / "image.tar"
-    digest, identity = archive_fixture(path)
+    digest, identity = archive_fixture(path, compressed=compressed)
     validate_image_archive(path, digest, identity)
+
+
+@pytest.mark.parametrize("compressed", [False, True])
+def test_legacy_layer_contents_must_match_the_frozen_root_filesystem(tmp_path: Path, compressed: bool) -> None:
+    path = tmp_path / "different-filesystem.tar"
+    digest, identity = archive_fixture(path, "diff-id", compressed=compressed)
+    with pytest.raises(ValueError, match="differ from the image filesystem identity"):
+        validate_image_archive(path, digest, identity)
 
 
 @pytest.mark.parametrize("change", ["platform", "tag", "multiple", "layer", "traversal", "extra", "duplicate"])

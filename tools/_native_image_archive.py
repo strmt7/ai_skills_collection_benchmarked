@@ -4,30 +4,23 @@ from __future__ import annotations
 
 import gzip
 import hashlib
+import os
 import re
 import tarfile
 import zlib
 from pathlib import Path
-from typing import IO
 
-from _native_oci_image_archive import has_oci_layout, validate_oci_image_archive
+from _native_oci_image_archive import MAX_IMAGE_BYTES, has_oci_layout, read_blob, validate_oci_image_archive
 from _trial_transcript import strict_json
-
-
-def _digest_stream(stream: IO[bytes]) -> str:
-    digest = hashlib.sha256()
-    while block := stream.read(1024**2):
-        digest.update(block)
-    return digest.hexdigest()
 
 
 def validate_image_archive(path: Path, expected_sha256: str, image_id: str) -> None:
     """Admit one Linux AMD64 image without changing any existing engine tags."""
     if not re.fullmatch(r"[a-f0-9]{64}", expected_sha256) or not re.fullmatch(r"sha256:[a-f0-9]{64}", image_id):
         raise ValueError("Malformed local image digest")
-    if not 0 < path.stat().st_size <= 2 * 1024**3:
-        raise ValueError("Local image archive exceeds its byte budget")
     with path.open("rb") as stream:
+        if not 0 < os.fstat(stream.fileno()).st_size <= 2 * 1024**3:
+            raise ValueError("Local image archive exceeds its byte budget")
         if hashlib.file_digest(stream, "sha256").hexdigest() != expected_sha256:
             raise ValueError("Local image archive differs from its declared digest")
         stream.seek(0)
@@ -55,16 +48,16 @@ def _validate_flat_image_archive(archive: tarfile.TarFile, image_id: str) -> Non
             raise ValueError("Unexpected local image archive resource")
         members[member.name] = member
 
-    def read_json(name: str) -> object:
+    def read_metadata(name: str) -> bytes:
         if name not in members or members[name].size > 1024**2:
             raise ValueError("Missing or oversized image metadata")
         source = archive.extractfile(members[name])
         if source is None:
             raise ValueError("Missing image metadata bytes")
         with source:
-            return strict_json(source.read().decode("utf-8"))
+            return source.read()
 
-    manifest = read_json("manifest.json")
+    manifest = strict_json(read_metadata("manifest.json").decode("utf-8"))
     if not isinstance(manifest, list) or len(manifest) != 1 or not isinstance(manifest[0], dict):
         raise ValueError("Expected exactly one local image")
     item = manifest[0]
@@ -80,14 +73,10 @@ def _validate_flat_image_archive(archive: tarfile.TarFile, image_id: str) -> Non
         or set(members) != {"manifest.json", config_name, *layers}
     ):
         raise ValueError("Image resources differ from the manifest")
-    config = read_json(config_name)
-    source = archive.extractfile(members[config_name])
-    if source is None:
-        raise ValueError("Missing image configuration")
-    with source:
-        digest = _digest_stream(source)
-    if "sha256:" + digest != image_id:
+    config_raw = read_metadata(config_name)
+    if "sha256:" + hashlib.sha256(config_raw).hexdigest() != image_id:
         raise ValueError("Local image configuration differs from the declared identity")
+    config = strict_json(config_raw.decode("utf-8"))
     if not isinstance(config, dict) or config.get("os") != "linux" or config.get("architecture") != "amd64":
         raise ValueError("Local image platform is incompatible")
     rootfs = config.get("rootfs")
@@ -102,12 +91,17 @@ def _validate_flat_image_archive(archive: tarfile.TarFile, image_id: str) -> Non
         )
     ):
         raise ValueError("Local image filesystem metadata is inconsistent")
-    for name in layers:
+    remaining = MAX_IMAGE_BYTES
+    for name, expected_diff_id in zip(layers, rootfs["diff_ids"], strict=True):
         if not re.fullmatch(r"[a-f0-9]{64}\.tar(?:\.gz)?", name):
             raise ValueError("Expected content-addressed image layers")
-        source = archive.extractfile(members[name])
+        member = members[name]
+        source = archive.extractfile(member)
         if source is None:
             raise ValueError("Missing image layer bytes")
+        expected_digest = "sha256:" + name.split(".", 1)[0]
         with source:
-            if _digest_stream(source) != name.split(".", 1)[0]:
-                raise ValueError("Local image layer differs from its content address")
+            layer, _ = read_blob(source, member.size, expected_digest, remaining)
+        if layer.diff_id != expected_diff_id:
+            raise ValueError("Local image layer contents differ from the image filesystem identity")
+        remaining -= layer.expanded_size

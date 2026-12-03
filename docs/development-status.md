@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `d509a8a11cb26a53ecad39ac4fa7ff9e039b4e5d` as its published code baseline. The current update validates deterministic generation inputs, generated report line endings, and distinct benchmark scenarios. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/d509a8a11cb26a53ecad39ac4fa7ff9e039b4e5d) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `5da9fc7309abe24a03a9e5219c34693d50e20c86` as its published code baseline. The current update verifies ordered native image layer identities and qualifies the pinned publisher Go SDK on CPU. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/5da9fc7309abe24a03a9e5219c34693d50e20c86) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -675,6 +675,39 @@ Scenario coverage counts distinct scenario IDs. All 673 actual catalog entries
 have four distinct scenario assignments. A control gave one entry three
 references to two existing scenarios. The validator now reports the duplicate
 and the unmet minimum of three distinct scenarios. [Catalog contracts](../tests/test_catalog_reference_validation.py)
+
+### Pending LLVM Windows qualification
+
+The runtime checkpoint passed the five Offline validation lanes, coverage
+collection, and Automatic Windows setup. Native fuzzing stopped before
+downloading LLVM because its pin was 23.1.6 and the latest stable release was
+23.1.7. Qualify the exact 275,136,225-byte Windows AMD64 archive and record
+the verified compiler, runtime and native results. Retain the 23.1.6 results
+as historical evidence and confirm a successful run at the updated pin.
+[Hosted failure](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47108701458/job/144261306317) · [Official LLVM 23.1.7 release](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.7) · [Native qualification guide](research-native-testing-contracts.md)
+
+### Native image identity and publisher Go archive
+
+The legacy verifier now checks each uncompressed filesystem layer against its
+declared identity and order. The plain and gzip fixtures accepted correct
+declarations. Both rejected reversed identities. The old and revised
+verifiers accepted the exact 700,743,742-byte OCI archive. The same controls
+passed with the revised verifier on Linux Python 3.11.18 and 3.14.10.
+[Archive controls](../artifacts/research/2026-12-03/native-image-layer-identities/controls.json) · [OCI layer identity](https://github.com/opencontainers/image-spec/blob/147f9c13cedb47a0c4d9a11a222961073d585877/config.md#layer-diffid)
+
+The offline replay receipt verifies the archive digest once, then checks the
+contained layers. The control removed one 700,743,742-byte digest pass and
+kept the same accepted image. A separate control rejects a change to the final
+byte. [Replay receipt check](../tests/test_prepare_native_node_replay.py)
+
+The exact publisher SDK contains 12,895 files. Its Go 1.22.5 executable matched
+the historical digest. Go compiled and passed an isolated standard-library
+test, and the recovered formatter produced the expected bytes. Networking
+was disabled. The VFS engine had 487,784,448 available bytes in the probe. The
+complete restore still needs space for 1,734,397,952 bytes of expanded layers
+and storage-driver copies. Use the same image identity, verify the restored
+filesystem and retain separate receipts for dependency setup and the original
+evaluator. [Restoration steps](native-image-archives.md) · [Historical Go controls](../artifacts/research/2026-11-30/go-monads-publisher-components/observations.json)
 
 ### P8, P9, P10, and P11
 
