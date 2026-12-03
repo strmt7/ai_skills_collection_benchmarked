@@ -20,7 +20,7 @@ from typing import Any, BinaryIO
 import _agent_tool_runtime as owned
 import cocoindex_tool as provider
 import crawl4ai_tool as crawler
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,12 +63,33 @@ def exclusive(path: Path, timeout: float = 600) -> Iterator[BinaryIO]:
 
 
 def identity(root: Path, name: str = "cocoindex") -> str:
+    """Bind the Windows automatic launcher to its complete declared inputs.
+
+    Parameters
+    ----------
+    root : Path
+        Checkout with the provider and implementation source inputs.
+    name : str
+        Provider selected by the launcher, either cocoindex or crawl4ai.
+
+    Returns
+    -------
+    str
+        SHA-256 binding the provider pins, launcher code and shared path guard
+        to the selected base Python location and version.
+
+    Raises
+    ------
+    OSError
+        If a declared source input or the base interpreter path is unavailable.
+    """
     tool = provider if name == "cocoindex" else crawler
     names = [
         "tools/" + name
         for name in [
             "_provider_launch.py",
             "_agent_tool_runtime.py",
+            "_bootstrap_paths.py",
             "_windows_owned_python.py",
             *(
                 [

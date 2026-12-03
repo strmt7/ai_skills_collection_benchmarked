@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92` as its published code baseline. The current update verifies catalog recovery and registered package graph contracts. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `39e40816b70b9ab1ceaec699e966d40ddc6a6222` as its published code baseline. The current update verifies checkout paths, source-lock reports and native provider input boundaries. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/39e40816b70b9ab1ceaec699e966d40ddc6a6222) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -107,6 +107,36 @@ control, and a dangling symlink is rejected. The registered npm comparison
 now parses the already verified manifest bytes. Both implementations returned
 the same two exact replacement files and verified the committed mirror pair.
 [Graph registry](../data/dependency_graphs.json)
+
+## Source-lock validation
+
+The source-lock validator now reports missing, malformed, invalid UTF-8 and
+directory inputs through the same JSON result shape. It verifies portable
+skill paths within the declared checkout before hashing. Offline validation
+retained identical JSON for all 673 committed mirrors. The strict live
+example passed on a linked Git worktree and reported a dirty checkout as
+an error. [Source-lock guide](development.md#catalog-rebuild-requires-upstream-checkouts) · [Native controls](../artifacts/research/2026-12-03/source-lock-cli-contracts/controls.json)
+
+A signature check across 19 reviewed Python modules found 83 new
+documented argument lists in signature order and no mismatches in those
+lists. The documentation guide also calls out archived reproducer hashes
+and dependencies needed before command parsing.
+[Documentation guide](documentation-guide.md#verify-instructions-before-publication)
+
+Provider admission now binds the shared path guard independently of catalog
+journal code. Fourteen path cases kept their previous results. The Linux
+provider identities respond to guard changes, and both Windows launchers
+declare the guard as an input. Both detached package variants include it and
+load from a relocated installation. Historical and current fixture support
+imports passed on Linux.
+[Mandatory agent tools](agent-tools.md)
+
+The reporting checkpoint built the source archive and wheel twice offline.
+Both runs matched byte for byte, and a wheel rebuilt from the source archive
+matched both. A fresh install with all six pinned runtime dependencies passed.
+The wheel contains four metadata members. The distribution contents remain
+an owner decision.
+[Release build and install evidence](../artifacts/research/2026-12-03/source-lock-cli-contracts/controls.json)
 
 ## Publisher cohort follow-through
 

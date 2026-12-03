@@ -212,21 +212,32 @@ python3 tools/build_catalog.py --source-root /path/to/ai_skill_sources
 
 ## Catalog rebuild (requires upstream checkouts)
 
-A full rebuild needs clean upstream repositories at the intended commits. The
-generator looks in `--source-root`, then `AI_SKILL_SOURCE_ROOT`, then
-`.venv/source-checkouts` inside this checkout. Use the directory names from the
-source declarations in `tools/build_catalog.py`. The source-lock validator runs
-offline unless you pass a root or set the variable. Each declared source
-directory must be the root reported by Git. A linked worktree qualifies when
-Git reports that directory as its own root. When a catalog is present, each
-locked skill must have a unique catalog entry and a valid mirror.
+Validate the lock and committed mirrors without upstream checkouts by
+leaving `AI_SKILL_SOURCE_ROOT` unset.
+
+```bash
+python tools/validate_source_lock.py --json
+```
+
+A full rebuild needs clean upstream checkouts at the intended commits. Use
+the declared directory names. The generator tries `--source-root`, then
+`AI_SKILL_SOURCE_ROOT`, then `.venv/source-checkouts`. Git must report each
+declared checkout or linked worktree as its own root.
 [Git worktree root](https://github.com/git/git/blob/2fc11e33820f1032ad6f253f386717746a8dce97/Documentation/git-rev-parse.adoc#L284)
 
 ```bash
-export AI_SKILL_SOURCE_ROOT=$HOME/ai-skill-sources   # any directory you choose
-python3 tools/build_catalog.py
-python3 tools/validate_source_lock.py --source-root "$AI_SKILL_SOURCE_ROOT" --strict
+export AI_SKILL_SOURCE_ROOT="$HOME/ai-skill-sources"
+python tools/build_catalog.py
+python tools/validate_source_lock.py --source-root "$AI_SKILL_SOURCE_ROOT" --strict --json
 ```
+
+The live check adds the pinned commit, tree, origin and upstream skill
+hashes. Each Git call has a 60-second timeout. `--strict` also rejects dirty
+checkouts and undeclared directories.
+Skill paths must be relative to their collection or upstream root and may
+not traverse links. The validator returns `0` for success and `1` for
+input or validation errors. The JSON report includes the mode, number of
+checked sources and skills, and every reported error.
 
 To update an already cataloged source without re-resolving unrelated repositories,
 first verify its stable upstream release, update its declaration in

@@ -16,7 +16,7 @@ from typing import Any, cast
 
 import _bootstrap_doctor as doctor
 import verify_crawl4ai_wheel as wheel
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 from prepare_crawl4ai_source import ROOT, digest
 
 

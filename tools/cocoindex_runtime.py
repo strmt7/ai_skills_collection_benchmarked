@@ -17,7 +17,7 @@ from typing import Any
 
 import prepare_semantic_corpus as corpus
 import verify_cocoindex_wheel as wheel
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 from prepare_cocoindex_source import INPUTS, ROOT
 from prepare_crawl4ai_source import digest, files, runtime_sources
 

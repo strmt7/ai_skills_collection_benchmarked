@@ -22,6 +22,18 @@ WINDOWS_DEVICE = re.compile(r"(?:aux|con|nul|prn|com[1-9]|lpt[1-9])(?:\..*)?", r
 
 
 def metadata_errors(lock: dict[str, Any]) -> list[str]:
+    """Collect version and envelope errors for a parsed source lock.
+
+    Parameters
+    ----------
+    lock : dict
+        Parsed source lock object.
+
+    Returns
+    -------
+    list of str
+        Envelope errors in check order. An empty list means the envelope passed.
+    """
     errors = []
     version = lock.get("lock_version")
     if type(version) is not int or version not in (LEGACY_VERSION, LOCK_VERSION):
@@ -42,6 +54,18 @@ def metadata_errors(lock: dict[str, Any]) -> list[str]:
 
 
 def is_checkout_name(value: object) -> TypeGuard[str]:
+    """Check whether a value names one portable staged checkout directory.
+
+    Parameters
+    ----------
+    value : object
+        Unvalidated local_dir field from the source lock.
+
+    Returns
+    -------
+    bool
+        True for a supported single-component directory name.
+    """
     return (
         isinstance(value, str)
         and CHECKOUT_NAME.fullmatch(value) is not None
@@ -51,10 +75,34 @@ def is_checkout_name(value: object) -> TypeGuard[str]:
 
 
 def canonical_origin(repo: str) -> str:
+    """Render a repository name as a canonical GitHub HTTPS origin.
+
+    Parameters
+    ----------
+    repo : str
+        GitHub owner and repository name without a URL prefix.
+
+    Returns
+    -------
+    str
+        HTTPS origin with the .git suffix.
+    """
     return f"{GITHUB_HTTPS}{repo}.git"
 
 
 def normalize_origin(value: object) -> str | None:
+    """Normalize a supported public GitHub origin spelling.
+
+    Parameters
+    ----------
+    value : object
+        Raw origin from Git configuration or a legacy lock.
+
+    Returns
+    -------
+    str or None
+        Canonical HTTPS GitHub origin, or None for an unsupported value.
+    """
     match = GITHUB_ORIGIN.fullmatch(value) if isinstance(value, str) else None
     if match is None:
         return None
@@ -65,6 +113,23 @@ def normalize_origin(value: object) -> str | None:
 
 
 def portable_lock(lock: object) -> dict[str, Any]:
+    """Convert a supported source lock into an independent portable copy.
+
+    Parameters
+    ----------
+    lock : object
+        Version 1 or 2 source lock parsed from JSON.
+
+    Returns
+    -------
+    dict
+        Version 2 lock with local context removed and legacy origins normalized.
+
+    Raises
+    ------
+    ValueError
+        If the envelope or a required legacy origin is invalid.
+    """
     if not isinstance(lock, dict):
         raise ValueError("source lock must be an object")
     errors = metadata_errors(lock)
@@ -82,11 +147,43 @@ def portable_lock(lock: object) -> dict[str, Any]:
 
 
 def require_checkout_root(checkout: Path, git_root: str) -> None:
+    """Verify that a staged checkout is the worktree root reported by Git.
+
+    Parameters
+    ----------
+    checkout : Path
+        Declared staged directory.
+    git_root : str
+        Output of Git's top-level path query.
+
+    Raises
+    ------
+    ValueError
+        If the two resolved paths differ.
+    """
     if Path(git_root).resolve() != checkout.resolve():
         raise ValueError(f"source checkout root differs from staged directory: {checkout}")
 
 
 def resolve_source_root(explicit: str | None) -> Path | None:
+    """Resolve the selected source checkout root.
+
+    Parameters
+    ----------
+    explicit : str or None
+        User-supplied path. None defers to the AI_SKILL_SOURCE_ROOT variable.
+
+    Returns
+    -------
+    Path or None
+        Absolute path with a user-home prefix expanded, or None for offline
+        validation when no root is configured.
+
+    Raises
+    ------
+    ValueError
+        If an explicit root is empty.
+    """
     if explicit == "":
         raise ValueError("--source-root must name a directory")
     value = explicit if explicit is not None else os.environ.get(ENV_SOURCE_ROOT)

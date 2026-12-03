@@ -18,7 +18,7 @@ import tarfile
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = "toolchains/crawl4ai"

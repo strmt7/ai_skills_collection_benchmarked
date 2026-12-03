@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 from prepare_crawl4ai_source import INPUTS, ROOT, digest, files, runtime_sources
 
 

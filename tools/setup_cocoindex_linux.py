@@ -24,7 +24,7 @@ import _linux_provider_process as process
 import cocoindex_runtime
 import prepare_cocoindex_source as source
 import verify_cocoindex_linux as linux
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 from _provider_launch import admit_owner, write_json
 from prepare_semantic_corpus import fingerprint
 
@@ -63,7 +63,7 @@ IDENTITY_FILES = [
             "_linux_provider_process",
             "_agent_tool_runtime",
             "_provider_launch",
-            "_catalog_publication",
+            "_bootstrap_paths",
             "cocoindex_runtime",
             "prepare_cocoindex_source",
             "prepare_crawl4ai_source",

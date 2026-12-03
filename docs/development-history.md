@@ -66,10 +66,16 @@
 | `1320f8d2` | Standardize callable contracts and verify the source handoff guide. | The serial suite passed 3,723 tests with 203 skips. The documented CLI sequence passed and projection now rejects oversized policy files. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1320f8d208fdfa10c7d5f7c877e6ca9ebdf0512a) |
 | `05f82408` | Verify installation and locked contributor setup and consolidate package selection. | The serial suite passed 3,725 tests with 203 skips. The documented Linux package sequence passed and both archive variants retained exact bytes. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/05f82408ad5b5cbb1a184eea3702dca04f31f997) |
 | `e8e693bf` | Verify reporting, coverage and Python command examples. | The serial suite passed 3,729 tests with 203 skips. The replay preserved all six fresh report files and the bytecode writer now checks the archive budget before publication. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92) |
+| `39e40816` | Verify catalog recovery and hash-bound npm package graph processing. | The serial suite passed 3,733 tests with 203 skips. The full mirror fingerprint and both replacement package files stayed identical. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/39e40816b70b9ab1ceaec699e966d40ddc6a6222) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `e8e693bf` push completed 10 workflows and 57 jobs. All five Offline
+  lanes and the coverage collector passed. The downloaded reports matched 186
+  exact source files. 7 workflows passed, with 3 held gates.
+  [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47162725354) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47162725354/job/144474668352)
 
 - The `05f82408` push completed 10 workflows and 57 jobs. All five Offline
   lanes and the coverage collector passed. The downloaded reports matched 186

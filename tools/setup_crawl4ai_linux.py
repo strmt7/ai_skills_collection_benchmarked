@@ -17,7 +17,7 @@ from typing import Any
 import _agent_tool_runtime as owned
 import crawl4ai_tool
 import verify_crawl4ai_wheel as wheel
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 from _linux_provider_process import MEMORY_LIMIT, run
 from _provider_launch import admit_owner, write_json
 from setup_cocoindex_linux import NETWORK_SETTINGS, setup_lock
@@ -50,7 +50,7 @@ INPUTS = [
             "_agent_tool_runtime",
             "_linux_provider_process",
             "_provider_launch",
-            "_catalog_publication",
+            "_bootstrap_paths",
             "_bootstrap_doctor",
             "setup_cocoindex_linux",
         )

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "39e40816b70b9ab1ceaec699e966d40ddc6a6222",
+  "scope": "Portable checkout paths, source lock CLI failures, native provider identity and detached package and fixture compatibility.",
+  "source_sha256": {
+    "tools/validate_source_lock.py": "8a13d5c750f180834e614591e6f734e77ddcdaec91d75604ab4be3e58375e7f4",
+    "tools/_lib_b/source_lock.py": "fd9d68471f50b8bdc48cad1f0ba9074f1452f5e1eed982cd5541aecb307b58ca",
+    "tests/test_validate_source_lock.py": "376e0c4ec48092616f4878fc143e9b8d5ce60037a53e30e6fa568b7b6893ee62",
+    "docs/development.md": "6fa428e80bd325acdb821a3f38addd35be15dd3564a64bd9083107114a818021",
+    "docs/documentation-guide.md": "6364f3ede2fe16ff6527683a4d1271f0c5a3498a2fada5bc1b834a2fc1c94c9c",
+    "tools/_bootstrap_paths.py": "235646671b09db5f9f82cdc57c319bea9d7d4f7f5e91472666a6b33e391fcb1e",
+    "tools/_catalog_publication.py": "bd03b0fbdd76b95bfc9b734e4ad2749cc871de292236ced92f3e03ee8b1a41fc",
+    "tools/_agent_tool_runtime.py": "a0d42d8b5a1861b5adfa29e07b3d2ae324f7b9a478aa0c62c00ffbaa8b048ea3",
+    "tools/_provider_launch.py": "ea96113ba8aac7153d50b6b3d33669b44d09a89b8a5eceee4ed4070688877690",
+    "tools/setup_cocoindex_linux.py": "9e64a4f2bffd17209e14097a596a2ed1e1c4556da56422e5d6e8cc00ed5802a1",
+    "tools/setup_crawl4ai_linux.py": "a7f4c480a15e33bed34c27adf1898f0667cb6737a61ee15f5ea3fca681535149",
+    "tools/cocoindex_runtime.py": "e8ad24a5838d321b2d137391d31ad6b7c29c67f66d5591d49856aa67ec300966",
+    "tools/crawl4ai_runtime.py": "03bb14dbdd1abda32186805efd152d389fac7f17b09de3a9f69cae187b719ffc",
+    "tools/cocoindex_tool.py": "71f123636504baf3dc6425ee8df567be3485e28b67e338ff29217d9004edb1f5",
+    "tools/crawl4ai_tool.py": "56540faab76b62415f08ab982e55cbbf5781965cc20a2bb8b3521df2c59102f2",
+    "tools/prepare_cocoindex_source.py": "400c89f32a8905791ddcd3407a3387473a1dcae7b95f53a689979cc18b905fb1",
+    "tools/prepare_crawl4ai_source.py": "145ddc89f2234a66e486f9a57b72cf38538b49b52e520fb20c4c389b32c255a4",
+    "tools/verify_crawl4ai_wheel.py": "67484bdaca0d221b52c8f8abf0b10b94b4ed6e3233a8846536cfe34eb9fe7e62",
+    "tools/search_semantic_corpus.py": "49e20af294e2770c5f11ada15c391afdea4ee67f1d2e492ea2f09f62f18016ee",
+    "tools/cocoindex_linux_search.py": "6e8f967bb4cb8bde2f591e7aacd90a5c6aea968739cb6e8be24ee5d4cd7ea58a",
+    "tools/package_skills.py": "a659bc82e341c7d609b7c2b9f9558146a7ae9e8b44f4c5a72279a130f65aa53c",
+    "tools/grade_validator_appcontainer_modern.py": "7bc40d1bd5e1854c3d5ecf1fbc01b373971380220518586ba3c9a675c02979fe",
+    "docs/agent-tools.md": "0d8132c8131533bcd9df7c608e2d00b2308d34fea7bed610f2d687a3a53d5cae",
+    "tests/test_setup_cocoindex_linux.py": "12078348c4aa87d08e85256f547325ee0720258f25e3e1d61bf407d7b546c861",
+    "tests/test_appcontainer_modern_grader.py": "c1958704a67ab56a389146a641f2bd104e2cd983612a8545ad1ffa77ad984562",
+    "docs/development-status.md": "99a80015156840acbfeb222717c6ad502c109c231172288932905fb5eb20d592",
+    "docs/development-history.md": "f0012a23172d947bb7a320f7d27362b8960ba659ff0bce741d69914bd0c4cffd"
+  },
+  "artifacts": {
+    "controls.json": "ade7a593887d48548cc132f33ab14b513a7dcd51d7bcedc6e6b0269ed2e60326"
+  },
+  "observations": [
+    "Valid offline reports kept identical bytes across all 673 committed mirrors.",
+    "The documented strict mode accepted a clean linked worktree and identified a dirty worktree.",
+    "Noncanonical source and mirror paths are rejected before hashing.",
+    "Four invalid JSON input types return structured failure reports.",
+    "The reviewed parameter lists match the corresponding signatures.",
+    "The shared path guard keeps provider admission independent of catalog journal code.",
+    "Both detached provider packages and historical and current fixture support import with their own staged files."
+  ]
+}

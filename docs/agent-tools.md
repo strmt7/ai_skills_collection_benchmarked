@@ -45,6 +45,10 @@ broad navigation nor web-page research, record that scope rather than claim use.
 
 ## Source-bound execution
 
+Provider admission binds the shared checkout path guard directly. Catalog
+journal changes can be validated independently. Changes to the path guard
+still require profile admission against the updated implementation.
+
 For broad navigation, look up the current source with the admitted CocoIndex
 provider. Start with up to five candidates, verify the live source spans and
 retain the actual search JSON. Refresh the corpus after edits before the next

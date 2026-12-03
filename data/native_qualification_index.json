@@ -19,7 +19,6 @@
         "sha256": "15d0e9a8c2d3e2d9b40a9f6da74f65eba42744801527a71277a720d2234deb8c"
       },
       "sources": [
-        "tools/cocoindex_tool.py",
         ".agents/skills/cocoindex-code-search/SKILL.md"
       ]
     },
@@ -561,8 +560,7 @@
         "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab"
       },
       "sources": [
-        "docs/development-handoff.md",
-        "tools/setup_cocoindex_linux.py"
+        "docs/development-handoff.md"
       ]
     },
     {
@@ -593,17 +591,6 @@
       },
       "sources": [
         ".github/workflows/appcontainer-controls.yml"
-      ]
-    },
-    {
-      "id": "modern-confined-validator-staging",
-      "review": {
-        "path": "artifacts/research/2026-12-01/modern-grader-hosted-repair/review.json",
-        "sha256": "3a1fdc325c8bcc60380b2dd9f38ad4c1aa3855e01bfb95bb4ffaba136e32cd54"
-      },
-      "sources": [
-        "tests/test_appcontainer_modern_grader.py",
-        "tools/grade_validator_appcontainer_modern.py"
       ]
     },
     {
@@ -863,10 +850,7 @@
         "sha256": "131d5385f503203692b562391e7b6072e472249220847b681bc2a98b94627c0c"
       },
       "sources": [
-        "tools/validate_source_lock.py",
-        "tools/_lib_b/source_lock.py",
         "tools/_lib_b/source_identity.py",
-        "tests/test_validate_source_lock.py",
         "artifacts/research/2026-12-02/catalog-source-identity/reproduce.py"
       ]
     },
@@ -939,8 +923,6 @@
         "sha256": "86549e46aeb66da816698432d794a4acfc6d872a63a458c9e9bcc44f43e198fc"
       },
       "sources": [
-        "tools/verify_crawl4ai_wheel.py",
-        "tools/crawl4ai_runtime.py",
         "tests/test_crawl4ai_source.py",
         "tests/test_crawl4ai_runtime.py",
         "artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py",
@@ -964,7 +946,6 @@
         "sha256": "d7d72eca35f17abb4b835f662e49c52f1842254b8edbe9370473bad5b3c8e2ad"
       },
       "sources": [
-        "tools/setup_crawl4ai_linux.py",
         "tests/test_crawl4ai_linux_setup.py",
         "artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py"
       ]
@@ -987,17 +968,6 @@
       },
       "sources": [
         ".github/workflows/release.yml"
-      ]
-    },
-    {
-      "id": "uv-01312-cocoindex",
-      "review": {
-        "path": "artifacts/research/2026-12-02/uv-01312-cocoindex/review.json",
-        "sha256": "381ab9a3bdf504d1d0129d78e1935f3e281682cdca655166d8ff7a6e3b7a448e"
-      },
-      "sources": [
-        "tools/cocoindex_linux_search.py",
-        "tests/test_setup_cocoindex_linux.py"
       ]
     },
     {
@@ -1051,7 +1021,6 @@
         "sha256": "7e822df47d4d992895f785df0f3038c71ecfd999267910f46bdbffd682dc18e7"
       },
       "sources": [
-        "docs/agent-tools.md",
         "docs/agent-tool-reference.md",
         "artifacts/research/2026-12-02/mandatory-tool-context/reproduce.py"
       ]
@@ -1154,10 +1123,7 @@
         "sha256": "809e7a273f3af53550129cbcb94466c7d2fe0e01b3a0b2722ae4d08661a18b49"
       },
       "sources": [
-        "tools/cocoindex_runtime.py",
-        "tools/prepare_crawl4ai_source.py",
         "tools/prepare_semantic_corpus.py",
-        "tools/search_semantic_corpus.py",
         "tests/test_cocoindex_provider.py",
         "tests/test_semantic_corpus.py",
         "tests/test_semantic_search.py",
@@ -1253,7 +1219,6 @@
         "tools/transfer_benchmark_topology.py",
         "tests/test_transfer_benchmark_topology.py",
         "CONTRIBUTING.md",
-        "docs/documentation-guide.md",
         "docs/native-source-topology.md"
       ]
     },
@@ -1264,7 +1229,6 @@
         "sha256": "67e4987a287efc62ac27e72826e33120b10950af818a93a1b111a8a7f12d4977"
       },
       "sources": [
-        "tools/package_skills.py",
         "tools/verify_dev_lock.py",
         "tests/test_package_skills.py",
         "docs/installation.md"
@@ -1295,12 +1259,44 @@
         "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133"
       },
       "sources": [
-        "tools/_catalog_publication.py",
         "tools/_lib_b/io_utils.py",
         "tests/test_catalog_publication.py",
-        "docs/development.md",
         "tools/_lib_b/dependency_graphs.py",
-        "tests/test_dependency_graph_refresh.py",
+        "tests/test_dependency_graph_refresh.py"
+      ]
+    },
+    {
+      "id": "source-lock-cli-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-03/source-lock-cli-contracts/review.json",
+        "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a"
+      },
+      "sources": [
+        "tools/validate_source_lock.py",
+        "tools/_lib_b/source_lock.py",
+        "tests/test_validate_source_lock.py",
+        "docs/development.md",
+        "docs/documentation-guide.md",
+        "tools/_bootstrap_paths.py",
+        "tools/_catalog_publication.py",
+        "tools/_agent_tool_runtime.py",
+        "tools/_provider_launch.py",
+        "tools/setup_cocoindex_linux.py",
+        "tools/setup_crawl4ai_linux.py",
+        "tools/cocoindex_runtime.py",
+        "tools/crawl4ai_runtime.py",
+        "tools/cocoindex_tool.py",
+        "tools/crawl4ai_tool.py",
+        "tools/prepare_cocoindex_source.py",
+        "tools/prepare_crawl4ai_source.py",
+        "tools/verify_crawl4ai_wheel.py",
+        "tools/search_semantic_corpus.py",
+        "tools/cocoindex_linux_search.py",
+        "tools/package_skills.py",
+        "tools/grade_validator_appcontainer_modern.py",
+        "docs/agent-tools.md",
+        "tests/test_setup_cocoindex_linux.py",
+        "tests/test_appcontainer_modern_grader.py",
         "docs/development-status.md",
         "docs/development-history.md"
       ]
@@ -1427,6 +1423,7 @@
         "tests/test_semantic_search.py",
         "toolchains/cocoindex-code/README.md",
         "tools/cocoindex_runtime.py",
+        "tools/cocoindex_tool.py",
         "tools/search_semantic_corpus.py"
       ]
     },
@@ -2110,12 +2107,16 @@
         "docs/agent-tools.md",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
+        "tools/_agent_tool_runtime.py",
         "tools/_catalog_publication.py",
         "tools/_linux_provider_process.py",
+        "tools/_provider_launch.py",
         "tools/cocoindex_runtime.py",
+        "tools/prepare_cocoindex_source.py",
         "tools/prepare_crawl4ai_source.py",
         "tools/prepare_semantic_corpus.py",
-        "tools/search_semantic_corpus.py"
+        "tools/search_semantic_corpus.py",
+        "tools/setup_cocoindex_linux.py"
       ]
     },
     {
@@ -2138,7 +2139,8 @@
         "tools/_linux_provider_process.py",
         "tools/cocoindex_linux_search.py",
         "tools/cocoindex_runtime.py",
-        "tools/search_semantic_corpus.py"
+        "tools/search_semantic_corpus.py",
+        "tools/setup_cocoindex_linux.py"
       ]
     },
     {
@@ -2155,7 +2157,8 @@
         "tools/cocoindex_linux_search.py",
         "tools/cocoindex_runtime.py",
         "tools/prepare_semantic_corpus.py",
-        "tools/search_semantic_corpus.py"
+        "tools/search_semantic_corpus.py",
+        "tools/setup_cocoindex_linux.py"
       ]
     },
     {
@@ -2199,7 +2202,8 @@
         "tests/test_package_skills.py",
         "tools/_linux_provider_process.py",
         "tools/cocoindex_linux_search.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/setup_cocoindex_linux.py"
       ]
     },
     {
@@ -2237,7 +2241,8 @@
         "tools/_linux_provider_process.py",
         "tools/cocoindex_linux_search.py",
         "tools/cocoindex_runtime.py",
-        "tools/search_semantic_corpus.py"
+        "tools/search_semantic_corpus.py",
+        "tools/setup_cocoindex_linux.py"
       ]
     },
     {
@@ -2309,7 +2314,8 @@
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
         "tools/cocoindex_linux_search.py",
-        "tools/search_semantic_corpus.py"
+        "tools/search_semantic_corpus.py",
+        "tools/setup_cocoindex_linux.py"
       ]
     },
     {
@@ -2613,8 +2619,11 @@
         "docs/development.md",
         "docs/repository-architecture-review.md",
         "tests/test_catalog_publication.py",
+        "tests/test_validate_source_lock.py",
         "tools/_catalog_publication.py",
-        "tools/build_catalog.py"
+        "tools/_lib_b/source_lock.py",
+        "tools/build_catalog.py",
+        "tools/validate_source_lock.py"
       ]
     },
     {
@@ -2672,7 +2681,9 @@
       },
       "superseded_sources": [
         "docs/agent-tools.md",
-        "tools/prepare_crawl4ai_source.py"
+        "tools/crawl4ai_runtime.py",
+        "tools/prepare_crawl4ai_source.py",
+        "tools/verify_crawl4ai_wheel.py"
       ]
     },
     {
@@ -2694,7 +2705,8 @@
         "docs/agent-tools.md",
         "docs/development-status.md",
         "docs/installation.md",
-        "toolchains/crawl4ai/README.md"
+        "toolchains/crawl4ai/README.md",
+        "tools/setup_crawl4ai_linux.py"
       ]
     },
     {
@@ -2724,7 +2736,10 @@
         "sha256": "381ab9a3bdf504d1d0129d78e1935f3e281682cdca655166d8ff7a6e3b7a448e"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_setup_cocoindex_linux.py",
+        "tools/cocoindex_linux_search.py",
+        "tools/setup_cocoindex_linux.py"
       ]
     },
     {
@@ -2763,6 +2778,7 @@
         "sha256": "7e822df47d4d992895f785df0f3038c71ecfd999267910f46bdbffd682dc18e7"
       },
       "superseded_sources": [
+        "docs/agent-tools.md",
         "docs/development-status.md"
       ]
     },
@@ -2857,7 +2873,10 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/cocoindex_runtime.py",
+        "tools/prepare_crawl4ai_source.py",
+        "tools/search_semantic_corpus.py"
       ]
     },
     {
@@ -2935,7 +2954,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/documentation-guide.md"
       ]
     },
     {
@@ -2958,7 +2978,8 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/development.md"
+        "docs/development.md",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -2969,6 +2990,29 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/modern-grader-hosted-repair/review.json",
+        "sha256": "3a1fdc325c8bcc60380b2dd9f38ad4c1aa3855e01bfb95bb4ffaba136e32cd54"
+      },
+      "superseded_sources": [
+        "tests/test_appcontainer_modern_grader.py",
+        "tools/_lib_b/source_lock.py",
+        "tools/grade_validator_appcontainer_modern.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/review.json",
+        "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/development.md",
+        "tools/_catalog_publication.py"
       ]
     }
   ],

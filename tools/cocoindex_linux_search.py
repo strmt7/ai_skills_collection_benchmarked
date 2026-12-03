@@ -21,7 +21,7 @@ import _linux_provider_process as process
 import cocoindex_runtime
 import prepare_semantic_corpus as corpus
 import setup_cocoindex_linux as provider
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 from _provider_launch import write_json
 
 DAEMON = """

@@ -22,9 +22,11 @@ from _windows_submission_reader import read_submission
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKER = ROOT / "tools/appcontainer_validator_worker_modern.py"
+BOOTSTRAP_PATHS = "tools/_bootstrap_paths.py"
 SUPPORT_FILES = (
     "tools/_source_history.py",
     "tools/_catalog_publication.py",
+    BOOTSTRAP_PATHS,
     "tools/build_catalog.py",
     "tools/update_readme_badges.py",
     "tools/_source_admission.py",
@@ -57,7 +59,31 @@ EVALUATOR_FILES = (
 
 
 def collect_support(fixture: Path, revision: str, candidate: Path) -> None:
-    """Copy helper code from the trusted fixture, never from the submission."""
+    """Copy helper code from an exact trusted fixture commit.
+
+    Parameters
+    ----------
+    fixture : Path
+        Verified Git checkout containing the trusted fixture revision.
+    revision : str
+        Exact lowercase 40-character fixture commit.
+    candidate : Path
+        Existing candidate staging directory receiving the fixture helpers.
+
+    Raises
+    ------
+    ValueError
+        If the fixture, commit, file type or destination is invalid.
+    OSError
+        If helper copying fails.
+    subprocess.SubprocessError
+        If reading the fixture with Git fails.
+
+    Notes
+    -----
+    Older fixture commits carry the path guard inside their catalog module.
+    Current fixtures supply the guard as a separate trusted support file.
+    """
     fixture, candidate = checked_path(fixture), checked_path(candidate)
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("An exact lowercase 40-character fixture commit is required")
@@ -65,7 +91,19 @@ def collect_support(fixture: Path, revision: str, candidate: Path) -> None:
     root = subprocess.run([*git, "rev-parse", "--show-toplevel"], capture_output=True, check=True, timeout=10)
     if Path(root.stdout.decode("utf-8").strip()).resolve() != fixture.resolve():
         raise ValueError("Fixture must identify its exact Git root")
+    entry = subprocess.run(
+        [*git, "ls-tree", "--full-tree", revision, "--", BOOTSTRAP_PATHS],
+        capture_output=True,
+        check=True,
+        timeout=15,
+    )
+    if entry.stdout:
+        mode, kind, _ = entry.stdout.split(b"\t", 1)[0].split()
+        if mode not in {b"100644", b"100755"} or kind != b"blob":
+            raise ValueError("trusted bootstrap path helper must be a regular file")
     for name in SUPPORT_FILES:
+        if name == BOOTSTRAP_PATHS and not entry.stdout:
+            continue  # Older fixture commits contain the path guard in their catalog module.
         result = subprocess.run([*git, "show", f"{revision}:{name}"], capture_output=True, check=True, timeout=15)
         target = checked_path(candidate / name)
         if target.exists():

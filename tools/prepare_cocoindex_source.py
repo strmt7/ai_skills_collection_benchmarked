@@ -8,7 +8,7 @@ import tarfile
 from pathlib import Path
 from typing import Any
 
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 from prepare_crawl4ai_source import archive_files, digest, files, replace_once
 from prepare_semantic_corpus import checked_output
 

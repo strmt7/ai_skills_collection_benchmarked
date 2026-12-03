@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _agent_tool_runtime as owned
 import prepare_cocoindex_source as source
 import verify_cocoindex_wheel as wheel
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = "toolchains/cocoindex-code"

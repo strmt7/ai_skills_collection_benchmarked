@@ -18,7 +18,7 @@ from typing import Any
 
 import prepare_semantic_corpus as corpus
 import yaml
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 from prepare_crawl4ai_source import digest_file, runtime_sources
 
 ROOT = Path(__file__).resolve().parents[1]

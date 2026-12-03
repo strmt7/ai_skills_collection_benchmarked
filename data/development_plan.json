@@ -999,6 +999,11 @@
           "path": "artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/review.json",
           "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133",
           "scope": "Exact revised catalog recovery commands, process-exit replay and registered package-pair validation."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/source-lock-cli-contracts/review.json",
+          "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a",
+          "scope": "Stable offline source-lock reports, strict linked checkout validation and structured CLI errors."
         }
       ]
     },
@@ -1282,6 +1287,11 @@
           "path": "artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/review.json",
           "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133",
           "scope": "Catalog recovery, generated file I/O and package graph callable contracts and contributor usage."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/source-lock-cli-contracts/review.json",
+          "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a",
+          "scope": "Source-lock callable contracts, verified developer commands and exact signature inventory."
         }
       ]
     },

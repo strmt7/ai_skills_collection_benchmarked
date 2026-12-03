@@ -31,6 +31,16 @@ def test_git_source_read_enables_long_paths(monkeypatch: pytest.MonkeyPatch, tmp
     assert commands[0][:3] == ["git", "-c", "core.longpaths=true"]
 
 
+def test_git_source_read_has_a_bounded_timeout(monkeypatch, tmp_path):
+    def expire(command, *, timeout, **_kwargs):
+        assert timeout == 60
+        raise subprocess.TimeoutExpired(command, timeout)
+
+    monkeypatch.setattr(validate_source_lock.subprocess, "run", expire)
+    with pytest.raises(RuntimeError, match="timed out.*after 60s"):
+        validate_source_lock.run_git(tmp_path, "status", "--short")
+
+
 def test_git_source_read_rejects_success_with_diagnostics(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setattr(
         validate_source_lock.subprocess,
@@ -117,6 +127,24 @@ def test_explicit_source_root_is_used_even_if_missing(monkeypatch, tmp_path):
     missing = tmp_path / "missing-checkouts"
     result = validate_source_lock.resolve_source_root(str(missing))
     assert result == missing.resolve()
+
+
+@pytest.mark.parametrize("contents", [None, b"{", b"\xff", "directory"])
+def test_json_mode_reports_unreadable_or_invalid_locks(monkeypatch, tmp_path, capsys, contents):
+    monkeypatch.delenv("AI_SKILL_SOURCE_ROOT", raising=False)
+    path = tmp_path / "source_lock.json"
+    if contents == "directory":
+        path.mkdir()
+    elif contents is not None:
+        path.write_bytes(contents)
+
+    assert validate_source_lock.main(["--lock", str(path), "--json"]) == 1
+    captured = capsys.readouterr()
+    report = json.loads(captured.out)
+    assert report["mode"] == "offline" and report["ok"] is False
+    assert report["checked_mirror_skills"] == 0
+    assert len(report["errors"]) == 1 and str(path) in report["errors"][0]
+    assert captured.err == ""
 
 
 def test_unsupported_version_is_reported(tmp_path):
@@ -312,6 +340,13 @@ def test_live_validation_requires_the_declared_git_root(monkeypatch, tmp_path, c
     assert linked["origin_url"] == origin and linked["commit_sha"] == source["commit_sha"]
     assert linked["skills"][0]["source_path"] == skill["source_path"]
 
+    skill["source_path"] = "../unlisted/SKILL.md"
+    lock_path.write_text(json.dumps(lock), encoding="utf-8")
+    assert validate_source_lock.main([*command, "--source-root", str(linked_sources)]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result["checked_sources"] == 1 and result["checked_source_skills"] == 0
+    assert len(result["errors"]) == 1 and "invalid upstream skill path" in result["errors"][0]
+
 
 @pytest.mark.parametrize(
     ("fault", "message"),
@@ -321,6 +356,8 @@ def test_live_validation_requires_the_declared_git_root(monkeypatch, tmp_path, c
         ("wrong-envelope", "catalog must be an array of skill entries"),
         ("wrong-id", "catalog entries must have a text skill id"),
         ("missing-path", "catalog entry must declare a mirror path"),
+        ("absolute-path", "invalid mirror path"),
+        ("parent-path", "invalid mirror path"),
     ],
 )
 def test_source_lock_reports_catalog_identity_errors(monkeypatch, tmp_path, capsys, fault, message):
@@ -334,6 +371,8 @@ def test_source_lock_reports_catalog_identity_errors(monkeypatch, tmp_path, caps
         "wrong-envelope": {"skills": [catalog]},
         "wrong-id": [{**catalog, "id": 8}],
         "missing-path": [{"id": skill["id"]}],
+        "absolute-path": [{**catalog, "mirrored_path": str(tmp_path.parent / "unlisted")}],
+        "parent-path": [{**catalog, "mirrored_path": "../unlisted"}],
     }
     lock["sources"] = [{**source, "skill_count": 1, "skills": [skill]}]
     data = tmp_path / "data"

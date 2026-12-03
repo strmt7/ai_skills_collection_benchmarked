@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "source_baseline": "39e40816b70b9ab1ceaec699e966d40ddc6a6222",
+  "offline_control": {
+    "source_revision": "39e40816b70b9ab1ceaec699e966d40ddc6a6222",
+    "exact_match": true,
+    "output_sha256": "227de46eda80702a97289f33f2209df7747a1e7ff8eb0b787ab28eb446464ce5",
+    "result": {
+      "checked_mirror_skills": 673,
+      "checked_source_skills": 0,
+      "checked_sources": 0,
+      "errors": [],
+      "mode": "offline",
+      "ok": true,
+      "source_root": null
+    }
+  },
+  "documented_cli_controls": {
+    "normal_offline_real_mirror_checks": 673,
+    "actual_linked_worktree_strict_source_checks": 1,
+    "strict_dirty_worktree_rejected": true,
+    "noncanonical_mirror_and_source_path_rejected": true,
+    "invalid_inputs_with_json_exit_one": 4,
+    "invalid_directory_input_returned_schema": true
+  },
+  "scoped_signature_audit": {
+    "baseline": "461a81f52eaa2841dde1ca9a86391190e0a45ac0",
+    "files": {
+      "tools/_agent_tool_runtime.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 7,
+          "documented": 0
+        },
+        "revised": {
+          "parameters_sections": 5,
+          "matching_parameters_sections": 5,
+          "public": 7,
+          "documented": 5
+        },
+        "mismatches": []
+      },
+      "tools/_bootstrap_paths.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 0,
+          "documented": 0
+        },
+        "revised": {
+          "parameters_sections": 1,
+          "matching_parameters_sections": 1,
+          "public": 1,
+          "documented": 1
+        },
+        "mismatches": []
+      },
+      "tools/_catalog_publication.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 8,
+          "documented": 2
+        },
+        "revised": {
+          "parameters_sections": 7,
+          "matching_parameters_sections": 7,
+          "public": 7,
+          "documented": 7
+        },
+        "mismatches": []
+      },
+      "tools/_lib_b/dependency_graphs.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 4,
+          "documented": 1
+        },
+        "revised": {
+          "parameters_sections": 4,
+          "matching_parameters_sections": 4,
+          "public": 4,
+          "documented": 4
+        },
+        "mismatches": []
+      },
+      "tools/_lib_b/io_utils.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 5,
+          "documented": 4
+        },
+        "revised": {
+          "parameters_sections": 5,
+          "matching_parameters_sections": 5,
+          "public": 5,
+          "documented": 5
+        },
+        "mismatches": []
+      },
+      "tools/_lib_b/source_lock.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 7,
+          "documented": 0
+        },
+        "revised": {
+          "parameters_sections": 7,
+          "matching_parameters_sections": 7,
+          "public": 7,
+          "documented": 7
+        },
+        "mismatches": []
+      },
+      "tools/_provider_launch.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 7,
+          "documented": 0
+        },
+        "revised": {
+          "parameters_sections": 1,
+          "matching_parameters_sections": 1,
+          "public": 7,
+          "documented": 1
+        },
+        "mismatches": []
+      },
+      "tools/_trial_collection_manifest.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 1,
+          "documented": 0
+        },
+        "revised": {
+          "parameters_sections": 1,
+          "matching_parameters_sections": 1,
+          "public": 1,
+          "documented": 1
+        },
+        "mismatches": []
+      },
+      "tools/_trial_collection_policy.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 4,
+          "documented": 3
+        },
+        "revised": {
+          "parameters_sections": 3,
+          "matching_parameters_sections": 3,
+          "public": 4,
+          "documented": 4
+        },
+        "mismatches": []
+      },
+      "tools/grade_validator_appcontainer_modern.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 8,
+          "documented": 2
+        },
+        "revised": {
+          "parameters_sections": 1,
+          "matching_parameters_sections": 1,
+          "public": 8,
+          "documented": 2
+        },
+        "mismatches": []
+      },
+      "tools/package_skills.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 12,
+          "documented": 2
+        },
+        "revised": {
+          "parameters_sections": 8,
+          "matching_parameters_sections": 8,
+          "public": 12,
+          "documented": 9
+        },
+        "mismatches": []
+      },
+      "tools/record_coverage_shard.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 4,
+          "documented": 4
+        },
+        "revised": {
+          "parameters_sections": 3,
+          "matching_parameters_sections": 3,
+          "public": 4,
+          "documented": 4
+        },
+        "mismatches": []
+      },
+      "tools/summarize_agent_trials.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 14,
+          "documented": 6
+        },
+        "revised": {
+          "parameters_sections": 13,
+          "matching_parameters_sections": 13,
+          "public": 14,
+          "documented": 14
+        },
+        "mismatches": []
+      },
+      "tools/summarize_multi_task_trials.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 3,
+          "documented": 1
+        },
+        "revised": {
+          "parameters_sections": 2,
+          "matching_parameters_sections": 2,
+          "public": 3,
+          "documented": 3
+        },
+        "mismatches": []
+      },
+      "tools/transfer_benchmark_submission.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 6,
+          "documented": 2
+        },
+        "revised": {
+          "parameters_sections": 4,
+          "matching_parameters_sections": 4,
+          "public": 6,
+          "documented": 6
+        },
+        "mismatches": []
+      },
+      "tools/transfer_benchmark_topology.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 3,
+          "documented": 2
+        },
+        "revised": {
+          "parameters_sections": 3,
+          "matching_parameters_sections": 3,
+          "public": 3,
+          "documented": 3
+        },
+        "mismatches": []
+      },
+      "tools/validate_coverage_bundle.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 10,
+          "documented": 10
+        },
+        "revised": {
+          "parameters_sections": 6,
+          "matching_parameters_sections": 6,
+          "public": 10,
+          "documented": 10
+        },
+        "mismatches": []
+      },
+      "tools/validate_source_lock.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 9,
+          "documented": 1
+        },
+        "revised": {
+          "parameters_sections": 6,
+          "matching_parameters_sections": 6,
+          "public": 9,
+          "documented": 6
+        },
+        "mismatches": []
+      },
+      "tools/verify_dev_lock.py": {
+        "baseline": {
+          "parameters_sections": 0,
+          "matching_parameters_sections": 0,
+          "public": 4,
+          "documented": 0
+        },
+        "revised": {
+          "parameters_sections": 3,
+          "matching_parameters_sections": 3,
+          "public": 4,
+          "documented": 4
+        },
+        "mismatches": []
+      }
+    }
+  },
+  "primary_references": [
+    {
+      "url": "https://git-scm.com/docs/git-rev-parse",
+      "status_code": 200,
+      "native_sha256": "13d7b4be034b6fe2d237ff361361d73286cf737e09cc08201b4e68c10bebcdc0",
+      "reviewed_lines": [
+        316,
+        427,
+        429
+      ],
+      "observation": "Git reports the worktree root via rev-parse --show-toplevel. Without an override it uses an absolute path."
+    }
+  ],
+  "recorded_release_replay": {
+    "collection_revision": "e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92",
+    "python": "3.14.10",
+    "uv": "0.13.9",
+    "observed_source_files": 228,
+    "wheel_metadata_members": 4,
+    "source_sha256": "2e800faaf4439f5b5404ef22d1421bb2757b4de8c9a856268b4a6b2940c5888f",
+    "wheel_sha256": "1e74eb128f6be480cb0af7184dc3822ae70998e02f48c36236955cc1b1e36211",
+    "identical_offline_builds": 2,
+    "identical_wheel_from_source": true,
+    "network_enabled_during_build": false
+  },
+  "recorded_wheel_installation": {
+    "project": "ai-skills-collection-benchmarked",
+    "version": "0.2.0",
+    "python": "3.14.10",
+    "isolated_installation_passed": true,
+    "network_isolated": true,
+    "uv_pip_check_passed": true,
+    "collection_revision": "e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92",
+    "wheel_sha256": "1e74eb128f6be480cb0af7184dc3822ae70998e02f48c36236955cc1b1e36211",
+    "runtime_dependencies": {
+      "attrs": "26.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "pyyaml": "6.0.4",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1"
+    },
+    "runtime_lock_sha256": "5525e23dd55bc3120956df1b8d7df310b2acbe3c89b73cd82ceb2e32463f1ea5"
+  },
+  "provider_path_identity": {
+    "canonical_path_cases_matched": 14,
+    "runtime_import_does_not_load_catalog": true,
+    "linux_identity_controls": {
+      "cocoindex_linux": {
+        "catalog_only_edit_preserved_identity": true,
+        "shared_guard_edit_changed_identity": true
+      },
+      "crawl4ai_linux": {
+        "catalog_only_edit_preserved_identity": true,
+        "shared_guard_edit_changed_identity": true
+      }
+    },
+    "windows_launcher_declares_shared_guard_for_both_providers": true,
+    "guard_source_sha256": "235646671b09db5f9f82cdc57c319bea9d7d4f7f5e91472666a6b33e391fcb1e"
+  },
+  "provider_detached_packages": {
+    "collection_baseline": "e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92",
+    "test_fixture_commit": "49bd6be65f0b7cefbc186dd6f5609e5670aadf4b",
+    "test_fixture_tree": "1503d838c78cafe4edf678a7ccf70c86ffaa3632",
+    "package_catalog_id": "anthropics-skills-skills-docx-skill-md",
+    "normal_entrypoint_reports": {
+      "portable_windows": {
+        "archive_sha256": "1c1cfe1a695a7a29211eb1cdfc8e7ea8ef17d7ff6f3c60e650b308e5de43f64b",
+        "guard_sha256": "235646671b09db5f9f82cdc57c319bea9d7d4f7f5e91472666a6b33e391fcb1e",
+        "bytes": 1129560,
+        "verified_and_relocated": true,
+        "isolated_source_imports_passed": true
+      },
+      "linux_cocoindex": {
+        "archive_sha256": "6a0227e6ad5f6a17278a94b7b5731e04a41f084c9dbf2f05ef57ddcb96d5d0ef",
+        "guard_sha256": "235646671b09db5f9f82cdc57c319bea9d7d4f7f5e91472666a6b33e391fcb1e",
+        "bytes": 1146056,
+        "verified_and_relocated": true,
+        "isolated_source_imports_passed": true
+      }
+    },
+    "real_repository_git_ref_changed": false
+  },
+  "counted_model_attempts": 0
+}

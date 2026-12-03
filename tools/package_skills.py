@@ -84,6 +84,7 @@ RUNTIME_PATHS = (
             "_bootstrap_archive",
             "_bootstrap_doctor",
             "_bootstrap_launch",
+            "_bootstrap_paths",
             "_catalog_publication",
             "_provider_launch",
             "_windows_owned_python",

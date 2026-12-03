@@ -36,7 +36,11 @@ runtime behavior at the point where a caller observes it. [PEP 257](https://peps
    development history. Preserve benchmark inputs, historic outcomes,
    licenses and evidence hashes. Regenerate catalog pages through their
    generator. [Development status](development-status.md) · [Development history](development-history.md)
-4. Label planned checks, component qualification and counted model results
+4. Check whether a cited script is part of a recorded qualification. Verify
+   the recorded file hashes before changing archived reproducers. Document the
+   environment that actually ran the example, including dependencies needed
+   before command parsing. [Example qualification](../artifacts/research/2026-11-02/simpo-postrun-comparison/qualification.json)
+5. Label planned checks, component qualification and counted model results
    by their actual scope. Report what the evidence measures. [Improvement plan](improvement-plan.md)
 
 ## Reviewed public documentation patterns

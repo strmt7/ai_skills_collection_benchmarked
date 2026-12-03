@@ -1,26 +1,17 @@
 #!/usr/bin/env python3
-"""Validate ``data/source_lock.json`` and optionally cross-check it against local checkouts.
+"""Verify the collection's source lock and mirrored skills.
 
-The tool operates in two layered modes:
-
-* **offline structural validation** (default, runnable with no arguments)
-  Validates that the lock file itself is well-formed: supported version, expected
-  hash algorithm, each source's skill_count matches its skills array, no duplicate
-  skill IDs across sources, required fields present, and that the listed mirror
-  paths resolve to real ``SKILL.md`` files whose hashes match the lock.
-* **live checkout validation** (opt in via ``--source-root`` or the
-  ``AI_SKILL_SOURCE_ROOT`` env variable) Also verifies that each source_lock
-  repository is checked out at the pinned commit/tree SHAs and that the upstream
-  source tree hashes match.
-
-``--strict`` upgrades dirty worktrees and unexpected staged dirs to failures in
-live mode.
+Use --source-root or AI_SKILL_SOURCE_ROOT to also check staged upstream
+repositories against the recorded commit, tree, origin and skill hashes.
+Use --strict with staged repositories to require clean checkouts and known
+directory names.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import stat
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -31,11 +22,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build_catalog  # noqa: E402  (sys.path must be extended first)
+from _bootstrap_paths import checked_path  # noqa: E402
 from _lib_b import dependency_graphs  # noqa: E402
 from _lib_b import source_lock as lock_format  # noqa: E402
+from _lib_b.io_utils import read_json  # noqa: E402
 from _lib_b.source_lock import resolve_source_root  # noqa: E402
 
 DEFAULT_LOCK = ROOT / "data" / "source_lock.json"
+_GIT_TIMEOUT_SECONDS = 60
 
 
 @dataclass
@@ -53,22 +47,66 @@ class Report:
 
 
 def load_json(path: Path) -> Any:
-    if not path.is_file():
-        raise SystemExit(f"lock file not found: {path}")
+    """Read a validation input and attach its path to decoding errors.
+
+    Parameters
+    ----------
+    path : Path
+        Lock or catalog JSON to load.
+
+    Returns
+    -------
+    object
+        Successfully decoded Python value.
+
+    Raises
+    ------
+    OSError
+        If opening or reading the input fails.
+    ValueError
+        If the input is not a regular file or decoding fails.
+    """
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise ValueError(f"{path}: JSON input must be a regular file")
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        raise SystemExit(f"{path}: invalid JSON — {exc}") from None
+        return read_json(path)
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ValueError(f"{path}: invalid JSON input: {error}") from None
 
 
 def run_git(path: Path, *args: str) -> str:
+    """Read Git output for an upstream checkout.
+
+    Parameters
+    ----------
+    path : Path
+        Staged checkout where Git runs with long path support.
+    *args : str
+        Git command and options as separate arguments.
+
+    Returns
+    -------
+    str
+        Standard output without surrounding whitespace.
+
+    Raises
+    ------
+    OSError
+        If the Git executable cannot run.
+    RuntimeError
+        If Git exceeds the command time limit, fails, or writes diagnostics
+        to standard error.
+    """
     try:
         result = subprocess.run(
             ["git", "-c", "core.longpaths=true", "-C", str(path), *args],
             text=True,
             capture_output=True,
             check=True,
+            timeout=_GIT_TIMEOUT_SECONDS,
         )
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"git {' '.join(args)} timed out in {path} after {_GIT_TIMEOUT_SECONDS}s") from None
     except subprocess.CalledProcessError as exc:
         stderr = (exc.stderr or "").strip()
         raise RuntimeError(f"git {' '.join(args)} failed in {path}: {stderr}") from None
@@ -78,6 +116,15 @@ def run_git(path: Path, *args: str) -> str:
 
 
 def validate_sources_structure(lock: dict[str, Any], report: Report) -> None:
+    """Record incompatible source rows and duplicate lock identities.
+
+    Parameters
+    ----------
+    lock : dict
+        Parsed source lock.
+    report : Report
+        Report that receives structural errors in lock order.
+    """
     sources = lock.get("sources")
     if not isinstance(sources, list):
         return
@@ -131,16 +178,27 @@ def validate_sources_structure(lock: dict[str, Any], report: Report) -> None:
 
 
 def validate_mirrors(lock: dict[str, Any], report: Report) -> None:
-    """Compare lock hashes against the local mirrored skill trees.
+    """Verify local mirror hashes for every locked skill with a catalog.
 
-    The catalog supplies one mirror path for every locked skill. Both offline
-    and live modes verify the identity and hashes when the catalog is available.
-    A standalone lock can still be checked structurally.
+    Parameters
+    ----------
+    lock : dict
+        Source lock whose structure has already passed validation.
+    report : Report
+        Report that receives mirror counts and validation errors.
+
+    Notes
+    -----
+    A standalone lock can be checked structurally without a local catalog.
     """
-    catalog_path = ROOT / "data" / "skills_catalog.json"
-    if not catalog_path.is_file():
-        return  # catalog optional for offline lock structural check
-    entries = load_json(catalog_path)
+    try:
+        catalog_path = checked_path(ROOT, "data/skills_catalog.json")
+        if not catalog_path.exists():
+            return
+        entries = load_json(catalog_path)
+    except (OSError, ValueError) as error:
+        report.fail(str(error))
+        return
     if not isinstance(entries, list):
         report.fail("catalog must be an array of skill entries")
         return
@@ -166,25 +224,29 @@ def validate_mirrors(lock: dict[str, Any], report: Report) -> None:
             if not isinstance(mirror_path, str) or not mirror_path:
                 report.fail(f"{sid}: catalog entry must declare a mirror path")
                 continue
-            mirror = ROOT / mirror_path
+            try:
+                skill_md = checked_path(ROOT, f"{mirror_path}/SKILL.md")
+                mirror = skill_md.parent
+            except (OSError, ValueError) as error:
+                report.fail(f"{sid}: invalid mirror path: {error}")
+                continue
             if not mirror.is_dir():
                 report.fail(f"{sid}: mirrored path missing: {mirror}")
                 continue
-            skill_md = mirror / "SKILL.md"
             if not skill_md.is_file():
                 report.fail(f"{sid}: mirror SKILL.md missing at {skill_md}")
                 continue
             policy = skill.get("credential_policy_version", 1)
             if entry.get("credential_policy_version", 1) != policy:
                 report.fail(f"{sid}: catalog and source lock credential policies differ")
-            actual_file = build_catalog.sha256_file(skill_md, credential_policy=policy)
-            if actual_file != skill["skill_file_sha256"]:
-                report.fail(
-                    f"{sid}: mirror SKILL.md hash mismatch (expected {skill['skill_file_sha256']}, got {actual_file})"
-                )
-            if skill.get("file_modes") != entry.get("file_modes"):
-                report.fail(f"{sid}: catalog and source lock file modes differ")
             try:
+                actual_file = build_catalog.sha256_file(skill_md, credential_policy=policy)
+                if actual_file != skill["skill_file_sha256"]:
+                    report.fail(
+                        f"{sid}: mirror SKILL.md hash mismatch (expected {skill['skill_file_sha256']}, got {actual_file})"
+                    )
+                if skill.get("file_modes") != entry.get("file_modes"):
+                    report.fail(f"{sid}: catalog and source lock file modes differ")
                 actual_tree = build_catalog.sha256_tree(
                     mirror, file_modes=skill.get("file_modes"), credential_policy=policy
                 )
@@ -205,6 +267,19 @@ def validate_live_checkouts(
     strict: bool,
     report: Report,
 ) -> None:
+    """Check staged upstream identities and skill hashes.
+
+    Parameters
+    ----------
+    lock : dict
+        Source lock whose structure has already passed validation.
+    source_root : Path
+        Directory containing the staged upstream Git roots.
+    strict : bool
+        Require clean checkouts and reject unknown staged directories.
+    report : Report
+        Report that receives live repository and skill counts and errors.
+    """
     if not source_root.is_dir():
         report.fail(f"--source-root does not exist: {source_root}")
         return
@@ -213,7 +288,11 @@ def validate_live_checkouts(
     allowed_unused = set(lock.get("unused_staged_source_dirs", []))
 
     if strict:
-        staged_dirs = {path.name for path in source_root.iterdir() if path.is_dir()}
+        try:
+            staged_dirs = {path.name for path in source_root.iterdir() if path.is_dir()}
+        except OSError as error:
+            report.fail(f"unable to list staged source directories: {error}")
+            return
         unexpected = staged_dirs - declared_dirs - allowed_unused
         if unexpected:
             report.fail(f"unexpected source directories: {sorted(unexpected)}")
@@ -245,15 +324,19 @@ def validate_live_checkouts(
 
         report.checked_sources += 1
         for skill in source["skills"]:
-            skill_file = repo_dir / skill["source_path"]
-            skill_dir = skill_file.parent
+            try:
+                skill_file = checked_path(repo_dir, skill["source_path"])
+            except (OSError, ValueError) as error:
+                report.fail(f"{skill['id']}: invalid upstream skill path: {error}")
+                continue
             if not skill_file.is_file():
                 report.fail(f"{skill['id']}: missing SKILL.md at source path {skill['source_path']}")
                 continue
+            skill_dir = skill_file.parent
             policy = skill.get("credential_policy_version", 1)
-            if build_catalog.sha256_file(skill_file, credential_policy=policy) != skill["skill_file_sha256"]:
-                report.fail(f"{skill['id']}: upstream SKILL.md hash mismatch")
             try:
+                if build_catalog.sha256_file(skill_file, credential_policy=policy) != skill["skill_file_sha256"]:
+                    report.fail(f"{skill['id']}: upstream SKILL.md hash mismatch")
                 if (
                     build_catalog.sha256_tree(
                         skill_dir,
@@ -309,15 +392,34 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
-    lock = load_json(Path(args.lock))
-    report = Report()
+    """Run source-lock validation and print one result.
 
-    if not isinstance(lock, dict):
-        report.fail("source lock must be an object")
+    Parameters
+    ----------
+    argv : list of str or None
+        Command arguments excluding the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero when the requested validation passes. One for reported input or
+        validation errors. The parser handles invalid command-line syntax.
+    """
+    args = build_parser().parse_args(argv)
+    report = Report()
+    lock = None
+
+    try:
+        lock = load_json(Path(args.lock))
+    except (OSError, ValueError) as error:
+        report.fail(str(error))
     else:
-        report.errors.extend(lock_format.metadata_errors(lock))
-        validate_sources_structure(lock, report)
+        if not isinstance(lock, dict):
+            report.fail("source lock must be an object")
+        else:
+            report.errors.extend(lock_format.metadata_errors(lock))
+            validate_sources_structure(lock, report)
 
     source_root = None
     try:
@@ -326,7 +428,7 @@ def main(argv: list[str] | None = None) -> int:
         report.fail(str(error))
     mode = "live" if source_root else "offline"
 
-    if report.ok():
+    if isinstance(lock, dict) and report.ok():
         for source in lock["sources"]:
             try:
                 build_catalog.validate_preserved_notice(ROOT, source.get("preserved_notice"), source["commit_sha"])

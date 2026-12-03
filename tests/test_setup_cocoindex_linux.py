@@ -11,8 +11,28 @@ import _linux_provider_process as process
 import cocoindex_linux_search as search
 import pytest
 import setup_cocoindex_linux as provider
+import setup_crawl4ai_linux as crawler
 
 pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="Linux provider setup and process ownership")
+
+
+@pytest.mark.parametrize("inputs", [provider.IDENTITY_FILES, crawler.INPUTS], ids=["cocoindex", "crawl4ai"])
+def test_profile_identity_binds_path_guard_independently_of_catalog_journal(tmp_path, inputs):
+    for name in inputs:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("pinned input\n", encoding="utf-8")
+    publication = tmp_path / "tools/_catalog_publication.py"
+    paths = tmp_path / "tools/_bootstrap_paths.py"
+    publication.write_text("prior journal implementation\n", encoding="utf-8")
+    initial = provider.owned.input_identity(tmp_path, inputs)
+
+    publication.write_text("updated journal implementation\n", encoding="utf-8")
+    assert provider.owned.input_identity(tmp_path, inputs) == initial
+
+    assert paths.is_file()
+    paths.write_text("updated shared path guard\n", encoding="utf-8")
+    assert provider.owned.input_identity(tmp_path, inputs) != initial
 
 
 def test_native_daemon_keeps_primary_startup_error(tmp_path, monkeypatch):

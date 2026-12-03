@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-from _catalog_publication import checked_path
+from _bootstrap_paths import checked_path
 from _windows_owned_python import run_python
 
 EXECUTE = "import subprocess,sys; raise SystemExit(subprocess.call(sys.argv[1:],stdin=subprocess.DEVNULL))"
@@ -27,15 +27,72 @@ runpy.run_path(str(script),run_name='__main__')
 
 
 def script_command(root: Path, interpreter: Path, name: str, *arguments: str | Path) -> list[str | Path]:
+    """Build an isolated command for a checkout tool script.
+
+    Parameters
+    ----------
+    root : Path
+        Checkout containing the tools directory.
+    interpreter : Path
+        Qualified Python executable for the command.
+    name : str
+        Script name relative to the tools directory.
+    *arguments : str or Path
+        Values forwarded to the script's command arguments.
+
+    Returns
+    -------
+    list of str or Path
+        Interpreter and command arguments, ready for subprocess execution.
+    """
     return [interpreter, "-I", "-B", "-c", SCRIPT, root / "tools" / name, *arguments]
 
 
 def input_identity(root: Path, names: list[str]) -> str:
+    """Fingerprint declared inputs independently of checkout line endings.
+
+    Parameters
+    ----------
+    root : Path
+        Checkout containing the declared inputs.
+    names : list of str
+        Repository-relative paths whose bytes determine the identity.
+
+    Returns
+    -------
+    str
+        SHA-256 of the sorted path-to-digest map after CRLF-to-LF normalization.
+
+    Raises
+    ------
+    OSError
+        If any declared input cannot be read.
+    """
     records = {name: hashlib.sha256((root / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for name in names}
     return hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()
 
 
 def home_path(root: Path, target: Path) -> Path:
+    """Validate a dedicated checkout-owned provider directory.
+
+    Parameters
+    ----------
+    root : Path
+        Checkout containing the isolated provider cache.
+    target : Path
+        Selected cache path. Relative paths resolve from the current directory.
+
+    Returns
+    -------
+    Path
+        Checked absolute path below the checkout's .venv directory.
+
+    Raises
+    ------
+    ValueError
+        If the path selects the shared .venv itself, crosses a link, or leaves
+        the isolated checkout directory.
+    """
     target = target.absolute()
     if target == root / ".venv" or not target.is_relative_to(root / ".venv"):
         raise ValueError("Provider home must be a dedicated directory under this checkout's .venv")
@@ -43,6 +100,18 @@ def home_path(root: Path, target: Path) -> Path:
 
 
 def require_interpreter(expected: tuple[int, int, int] = (3, 13, 17)) -> None:
+    """Require the selected native CPython version on Windows x64.
+
+    Parameters
+    ----------
+    expected : tuple of int
+        Required major, minor and micro version.
+
+    Raises
+    ------
+    ValueError
+        If the current platform, architecture, implementation or version differs.
+    """
     if (
         sys.platform != "win32"
         or platform.machine().upper() not in {"AMD64", "X86_64"}
@@ -54,6 +123,28 @@ def require_interpreter(expected: tuple[int, int, int] = (3, 13, 17)) -> None:
 
 
 def profile_environment(home: Path, extra_paths: dict[str, str]) -> dict[str, str]:
+    """Build an isolated child environment for the Windows provider.
+
+    Parameters
+    ----------
+    home : Path
+        Checked provider directory that owns the child paths.
+    extra_paths : dict of str to str
+        Additional child environment variables mapped to relative directories.
+
+    Returns
+    -------
+    dict of str to str
+        Allowed platform variables and checkout-owned profile, cache and
+        temporary paths, with explicit provider settings.
+
+    Raises
+    ------
+    OSError
+        If an owned child directory cannot be created.
+    ValueError
+        If a declared child path is invalid.
+    """
     allowed = {"SYSTEMROOT", "WINDIR", "COMSPEC", "PATH", "PATHEXT"}
     child = {key: value for key, value in os.environ.items() if key.upper() in allowed}
     paths = {
