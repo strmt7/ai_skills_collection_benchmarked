@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "source_baseline": "c8b3235a743fe5c58fa3cae2c374f5d11b7cb1ea",
+  "refresh_attempts": {
+    "former": {
+      "unmodified": {
+        "accepted": true,
+        "catalog_tree_identity_changed": false,
+        "errors": []
+      },
+      "crlf": {
+        "accepted": true,
+        "catalog_tree_identity_changed": false,
+        "errors": []
+      },
+      "changed_helper": {
+        "accepted": true,
+        "catalog_tree_identity_changed": true,
+        "errors": []
+      },
+      "added_helper": {
+        "accepted": true,
+        "catalog_tree_identity_changed": true,
+        "errors": []
+      },
+      "removed_helper": {
+        "accepted": true,
+        "catalog_tree_identity_changed": true,
+        "errors": []
+      }
+    },
+    "revised": {
+      "unmodified": {
+        "accepted": true,
+        "catalog_tree_identity_changed": false,
+        "errors": []
+      },
+      "crlf": {
+        "accepted": true,
+        "catalog_tree_identity_changed": false,
+        "errors": []
+      },
+      "changed_helper": {
+        "accepted": false,
+        "catalog_tree_identity_changed": true,
+        "errors": [
+          "fixture: mirrored package differs from the catalog source signature"
+        ]
+      },
+      "added_helper": {
+        "accepted": false,
+        "catalog_tree_identity_changed": true,
+        "errors": [
+          "fixture: mirrored package differs from the catalog source signature"
+        ]
+      },
+      "removed_helper": {
+        "accepted": false,
+        "catalog_tree_identity_changed": true,
+        "errors": [
+          "fixture: mirrored package differs from the catalog source signature"
+        ]
+      }
+    }
+  },
+  "validation_cli": {
+    "ledger_check_output_sha256": "6a77df697bfabc56c0aee01c9e63c5a695af839937dd60e2a56381b018482490",
+    "same_cli_result": true,
+    "samples_seconds": {
+      "baseline": [
+        2.005253,
+        2.002836,
+        1.960702,
+        2.048456
+      ],
+      "revised": [
+        2.271869,
+        2.25005,
+        2.276008,
+        2.178716
+      ]
+    },
+    "median_seconds": {
+      "baseline": 2.004045,
+      "revised": 2.26096
+    }
+  },
+  "synchronization": {
+    "skills": 673,
+    "preserved_sync_bytes_sha256": "fef9302ad61d9255c44a86faf401cd2ab40cb31b1077344e5a68b2fac9971069",
+    "measurements": {
+      "baseline": {
+        "median_synchronization_seconds": 0.025163,
+        "peak_python_bytes": 2797520
+      },
+      "with-tree-validation": {
+        "median_synchronization_seconds": 0.024798,
+        "peak_python_bytes": 2797520
+      },
+      "candidate": {
+        "median_synchronization_seconds": 0.013032,
+        "peak_python_bytes": 1477016
+      }
+    },
+    "removed_and_restored_control": true
+  },
+  "ledger_inventory_census": {
+    "changed_helper_and_updated_resource_hash_accepted": true,
+    "catalog_tree_identity_changed": true,
+    "inventoried_skills_per_policy": {
+      "catalog-canonical-v1": 201
+    }
+  },
+  "official_object_copy_reference": {
+    "url": "https://docs.python.org/3.14/library/copy.html",
+    "status_code": 200,
+    "provider_version": "0.9.6+catalog.portable1",
+    "native_result_sha256": "ccb0a457ba1eef80de54d77876c3be188f0b82537a079e7706dc9ec23c0320b7",
+    "reviewed_markdown_ranges": [
+      [
+        53,
+        61
+      ]
+    ],
+    "observed_on": "2026-12-03"
+  },
+  "new_model_requests": 0,
+  "new_counted_benchmark_attempts": 0
+}

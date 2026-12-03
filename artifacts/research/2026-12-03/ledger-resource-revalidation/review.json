@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "c8b3235a743fe5c58fa3cae2c374f5d11b7cb1ea",
+  "scope": "Ledger source inventory validation, source signatures, resource review diagnostics and synchronization.",
+  "source_sha256": {
+    "tools/manage_improvement_ledger.py": "a0613b1adc88f85f3789f630dbe434bab58e77a010fa1ce053eb261edc2e8744",
+    "tools/_lib_b/io_utils.py": "370b18a72210d03170b8a5c6eff086ff0b039b0382220a25a12be2758c1f335c",
+    "tests/test_improvement_ledger.py": "ecf15f991458dfbf1db68f929458c27ac17966bd0a159a9aaa06d16cd618e23d",
+    "docs/development-status.md": "e045e3666edc432da301406906402db5a4114c20ad854bdb075fc04414f1310b",
+    "docs/development-history.md": "9f0ba0df4efa7f4061cde471df5115d1ac4dd6798f088536fa71314835714139"
+  },
+  "artifacts": {
+    "controls.json": "2a4a607dd2d7002319d10167fab77dab6953aa60a0b2947f7769b4991e59222d"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/manage_improvement_ledger.py",
+      "first_line": 1,
+      "last_line": 581,
+      "sha256": "a0613b1adc88f85f3789f630dbe434bab58e77a010fa1ce053eb261edc2e8744"
+    },
+    {
+      "path": "tools/_lib_b/io_utils.py",
+      "first_line": 1,
+      "last_line": 80,
+      "sha256": "370b18a72210d03170b8a5c6eff086ff0b039b0382220a25a12be2758c1f335c"
+    }
+  ],
+  "observations": [
+    "Refreshing individual ledger hashes allowed a changed, added or removed file to pass existing canonical inventory checks. Revalidation now checks the same tree and entrypoint signatures used to create an inventory.",
+    "Per-file mismatch diagnostics and normalized CRLF handling remain available. Existing active and retired phase records remain independent after synchronization.",
+    "The existing validation CLI output and the deterministic synchronization result matched byte for byte for the existing 673 skills."
+  ]
+}

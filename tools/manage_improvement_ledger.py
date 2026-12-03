@@ -15,7 +15,7 @@ from typing import Any
 
 from _catalog_publication import _writer_guard
 from _lib_b.io_utils import dumps_deterministic, read_json, write_json
-from build_catalog import sha256_file, skill_tree_hashes
+from build_catalog import skill_tree_hashes
 
 ROOT = Path(__file__).resolve().parents[1]
 PHASES = ("research", "revision", "evaluation")
@@ -155,12 +155,15 @@ def synchronize(catalog: list[dict[str, Any]], previous: dict[str, Any]) -> dict
     ids = [entry["id"] for entry in catalog]
     if len(ids) != len(set(ids)):
         raise ValueError("catalog has duplicate skill IDs")
-    result = copy.deepcopy(previous)
-    result.setdefault("ledger_version", 1)
-    old = result.get("skills", {})
-    retired = result.setdefault("retired_skills", {})
+    old, retired = previous.get("skills", {}), previous.get("retired_skills", {})
     if not isinstance(old, dict) or not isinstance(retired, dict):
         raise ValueError("skills and retired_skills must be ID-indexed objects")
+    result = copy.deepcopy(
+        {name: value for name, value in previous.items() if name not in {"skills", "retired_skills"}}
+    )
+    result.setdefault("ledger_version", 1)
+    retired = copy.deepcopy(retired)
+    result["retired_skills"] = retired
     if not isinstance(result.get("superseded_reviews", []), list):
         raise ValueError("superseded_reviews must be a list")
     skills = {}
@@ -181,12 +184,12 @@ def synchronize(catalog: list[dict[str, Any]], previous: dict[str, Any]) -> dict
             mirrored_path=entry["mirrored_path"],
         )
         skills[skill_id] = state
-    retired.update({key: value for key, value in old.items() if key not in skills})
+    retired.update({key: copy.deepcopy(value) for key, value in old.items() if key not in skills})
     result["skills"] = skills
     return result
 
 
-def validate(ledger: dict[str, Any], root: Path) -> list[str]:
+def validate(ledger: dict[str, Any], root: Path, *, file_modes: dict[str, dict[str, str]] | None = None) -> list[str]:
     errors = []
     if not isinstance(ledger, dict):
         return ["ledger root must be an object"]
@@ -195,6 +198,7 @@ def validate(ledger: dict[str, Any], root: Path) -> list[str]:
     skills = ledger.get("skills", {})
     if not isinstance(skills, dict):
         return [*errors, "skills must be an ID-indexed object"]
+    modes = file_modes or {}
     for skill_id, state in skills.items():
         if not isinstance(state, dict):
             errors.append(f"{skill_id}: review state must be an object")
@@ -225,7 +229,7 @@ def validate(ledger: dict[str, Any], root: Path) -> list[str]:
         research = state.get("research", {})
         if isinstance(research, dict):
             if "resources" in research:
-                errors.extend(validate_resources(skill_id, state, root))
+                errors.extend(validate_resources(skill_id, state, root, file_modes=modes.get(skill_id)))
             elif research.get("status") == "complete":
                 errors.append(f"{skill_id}/research: completed research requires a resource inventory")
     gate_ids = set()
@@ -249,7 +253,9 @@ def is_mirrored_resource(path: Path, mirror: Path) -> bool:
     return not {".git", "__pycache__"}.intersection(path.relative_to(mirror).parts)
 
 
-def validate_resources(skill_id: str, state: dict[str, Any], root: Path) -> list[str]:
+def validate_resources(
+    skill_id: str, state: dict[str, Any], root: Path, *, file_modes: dict[str, str] | None = None
+) -> list[str]:
     """Check optional resource-level progress without treating inventory as review."""
     errors = []
     hash_policy = state["research"].get("resource_hash_policy", "raw")
@@ -261,12 +267,22 @@ def validate_resources(skill_id: str, state: dict[str, Any], root: Path) -> list
     mirror = root / str(state.get("mirrored_path", ""))
     if not mirror.is_dir() or not mirror.resolve().is_relative_to(root.resolve()):
         return [f"{skill_id}: resource mirror missing or external"]
-    files = {
-        file.relative_to(mirror).as_posix(): file
-        for file in mirror.rglob("*")
-        if is_mirrored_resource(file, mirror) and file.is_file()
-    }
-    if set(resources) != set(files):
+    raw_files: dict[str, Path] = {}
+    canonical_hashes: dict[str, str] = {}
+    if hash_policy == "catalog-canonical-v1":
+        try:
+            tree_sha256, canonical_hashes = resource_tree_hashes(skill_id, mirror, root, file_modes=file_modes)
+            if not matches_catalog_signature(state, tree_sha256, canonical_hashes):
+                errors.append(f"{skill_id}: mirrored package differs from the catalog source signature")
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            return [str(error)]
+    else:
+        raw_files = {
+            file.relative_to(mirror).as_posix(): file
+            for file in mirror.rglob("*")
+            if is_mirrored_resource(file, mirror) and file.is_file()
+        }
+    if resources.keys() != (raw_files.keys() | canonical_hashes.keys()):
         errors.append(f"{skill_id}: resource inventory differs from complete mirrored package")
     for name, record in resources.items():
         relative = PurePosixPath(name)
@@ -287,16 +303,14 @@ def validate_resources(skill_id: str, state: dict[str, Any], root: Path) -> list
         ):
             errors.append(f"{skill_id}/{name}: invalid resource status")
             continue
-        file = files.get(name)
+        file = raw_files.get(name)
         if file is not None:
             if file.is_symlink() or not file.resolve().is_relative_to(mirror.resolve()):
                 errors.append(f"{skill_id}/{name}: linked or external resource")
-            elif (
-                sha256_file(file)
-                if hash_policy == "catalog-canonical-v1"
-                else hashlib.sha256(file.read_bytes()).hexdigest()
-            ) != record.get("sha256"):
+            elif hashlib.sha256(file.read_bytes()).hexdigest() != record.get("sha256"):
                 errors.append(f"{skill_id}/{name}: resource hash mismatch")
+        if name in canonical_hashes and canonical_hashes[name] != record.get("sha256"):
+            errors.append(f"{skill_id}/{name}: resource hash mismatch")
         if record["status"] == "reviewed" and (
             not isinstance(record.get("review_scope"), str) or not record["review_scope"].strip()
         ):
@@ -304,6 +318,39 @@ def validate_resources(skill_id: str, state: dict[str, Any], root: Path) -> list
         if state["research"].get("status") == "complete" and record["status"] != "reviewed":
             errors.append(f"{skill_id}/{name}: completed research retains pending resources")
     return errors
+
+
+def resource_tree_hashes(
+    skill_id: str, mirror: Path, root: Path, *, file_modes: dict[str, str] | None = None
+) -> tuple[str, dict[str, str]]:
+    """Hash the complete resource tree using the catalog package boundary."""
+    resolved_mirror = mirror.resolve()
+    if not mirror.is_dir() or not resolved_mirror.is_relative_to(root.resolve()):
+        raise ValueError("Resource mirror missing or external")
+    resource_paths = set()
+    for file in sorted(mirror.rglob("*")):
+        if not is_mirrored_resource(file, mirror):
+            continue
+        if file.is_symlink():
+            raise ValueError("Linked resource cannot be inventoried")
+        if not file.is_file():
+            continue
+        if not file.resolve().is_relative_to(resolved_mirror):
+            raise ValueError("External resource cannot be inventoried")
+        resource_paths.add(file.relative_to(mirror).as_posix())
+    if not resource_paths:
+        raise ValueError("Resource mirror contains no files")
+    tree_sha256, file_hashes = skill_tree_hashes(mirror, file_modes=file_modes)
+    if resource_paths != file_hashes.keys():
+        raise ValueError(f"{skill_id}: resource inventory differs from the catalog package boundary")
+    return tree_sha256, file_hashes
+
+
+def matches_catalog_signature(state: dict[str, Any], tree_sha256: str, file_hashes: dict[str, str]) -> bool:
+    signature = state["source_signature"]
+    return (
+        tree_sha256 == signature["skill_dir_sha256"] and file_hashes.get("SKILL.md") == signature["skill_file_sha256"]
+    )
 
 
 def inventory_category(
@@ -341,29 +388,8 @@ def inventory_skills(
         if research["status"] in {"complete", "not_applicable"}:
             raise ValueError("A finished research record requires individual review before inventory")
         mirror = root / state["mirrored_path"]
-        if not mirror.is_dir() or not mirror.resolve().is_relative_to(root.resolve()):
-            raise ValueError("Resource mirror missing or external")
-        resource_paths = set()
-        for file in sorted(mirror.rglob("*")):
-            if not is_mirrored_resource(file, mirror):
-                continue
-            if file.is_symlink():
-                raise ValueError("Linked resource cannot be inventoried")
-            if not file.is_file():
-                continue
-            if not file.resolve().is_relative_to(mirror.resolve()):
-                raise ValueError("External resource cannot be inventoried")
-            resource_paths.add(file.relative_to(mirror).as_posix())
-        if not resource_paths:
-            raise ValueError("Resource mirror contains no files")
-        tree_sha256, file_hashes = skill_tree_hashes(mirror, file_modes=modes.get(skill_id))
-        if resource_paths != file_hashes.keys():
-            raise ValueError(f"{skill_id}: resource inventory differs from the catalog package boundary")
-        signature = state["source_signature"]
-        if (
-            tree_sha256 != signature["skill_dir_sha256"]
-            or file_hashes.get("SKILL.md") != signature["skill_file_sha256"]
-        ):
+        tree_sha256, file_hashes = resource_tree_hashes(skill_id, mirror, root, file_modes=modes.get(skill_id))
+        if not matches_catalog_signature(state, tree_sha256, file_hashes):
             raise ValueError(f"{skill_id}: mirrored package differs from the catalog source signature")
         research["resource_hash_policy"] = "catalog-canonical-v1"
         research["resources"] = {name: {"sha256": digest, "status": "pending"} for name, digest in file_hashes.items()}
@@ -481,19 +507,19 @@ def run(args: argparse.Namespace, directory: Path) -> int:
     reviews = read_reviews(directory)
     previous = apply_reviews(base, reviews)
     catalog = read_json(args.catalog)
+    file_modes = {entry["id"]: entry["file_modes"] for entry in catalog if "file_modes" in entry}
     updated = synchronize(catalog, previous)
-    errors = validate(updated, ROOT)
+    errors = validate(updated, ROOT, file_modes=file_modes)
     added = 0
     inventory = args.inventory_category is not None or args.inventory_skill is not None
     if inventory and not errors:
         if updated != previous:
             raise ValueError("Ledger is stale; synchronize it before inventory")
-        file_modes = {entry["id"]: entry["file_modes"] for entry in catalog if "file_modes" in entry}
         if args.inventory_category is not None:
             updated, added = inventory_category(updated, ROOT, args.inventory_category, file_modes=file_modes)
         else:
             updated, added = inventory_skills(updated, ROOT, args.inventory_skill, file_modes=file_modes)
-        errors = validate(updated, ROOT)
+        errors = validate(updated, ROOT, file_modes=file_modes)
     read_only = is_read_only(args)
     if read_only and updated != previous:
         errors.append("ledger coverage is stale; synchronize before recording new research")

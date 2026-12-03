@@ -159,6 +159,32 @@ def resource_ledger(tmp_path):
     return data, mirror
 
 
+@pytest.mark.parametrize("change", ["replace", "add", "remove"])
+def test_canonical_revalidation_binds_package_to_catalog_source(tmp_path, change):
+    mirror = tmp_path / entry()["mirrored_path"]
+    mirror.mkdir(parents=True)
+    (mirror / "SKILL.md").write_bytes(b"Pinned skill instructions\n")
+    helper = mirror / "helper.py"
+    helper.write_bytes(b"result = 2 + 2\n")
+    data = ledger.synchronize([pinned_entry(tmp_path)], {})
+    data, added = ledger.inventory_skills(data, tmp_path, ["one"])
+    assert added == 1 and not ledger.validate(data, tmp_path)
+
+    resources = data["skills"]["one"]["research"]["resources"]
+    if change == "replace":
+        helper.write_bytes(b"result = 3 + 3\n")
+        resources["helper.py"]["sha256"] = sha256_file(helper)
+    elif change == "add":
+        extra = mirror / "extra.txt"
+        extra.write_bytes(b"new fixture resource\n")
+        resources[extra.name] = {"sha256": sha256_file(extra), "status": "pending"}
+    else:
+        helper.unlink()
+        del resources["helper.py"]
+
+    assert ledger.validate(data, tmp_path) == ["one: mirrored package differs from the catalog source signature"]
+
+
 def test_resource_inventory_is_pending_and_covers_helpers(tmp_path):
     data, mirror = resource_ledger(tmp_path)
     assert not ledger.validate(data, tmp_path)
@@ -178,11 +204,17 @@ def test_explicit_canonical_resource_hashes_survive_git_line_endings(tmp_path):
     from build_catalog import sha256_file
 
     data, mirror = resource_ledger(tmp_path)
-    research = data["skills"]["one"]["research"]
+    (mirror / "helper.py").write_bytes(b"first = 1\r\nsecond = 2\r\n")
+    state = data["skills"]["one"]
+    pinned = pinned_entry(tmp_path)
+    for key in ("skill_dir_sha256", "skill_file_sha256"):
+        state["source_signature"][key] = pinned[key]
+    research = state["research"]
     research["resource_hash_policy"] = "catalog-canonical-v1"
     for name, record in research["resources"].items():
-        record["captured_raw_sha256"] = record["sha256"]
-        record["sha256"] = sha256_file(mirror / name)
+        file = mirror / name
+        record["captured_raw_sha256"] = hashlib.sha256(file.read_bytes()).hexdigest()
+        record["sha256"] = sha256_file(file)
     for file in mirror.iterdir():
         file.write_bytes(file.read_bytes().replace(b"\r\n", b"\n"))
     assert not ledger.validate(data, tmp_path)

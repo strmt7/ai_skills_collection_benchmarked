@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `a1da445a900f1ed8d25486dd1f81fdd9ff7e5147` as its published code baseline. The current update binds verified trial results to report digests and prepares reports and charts before publication. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/a1da445a900f1ed8d25486dd1f81fdd9ff7e5147) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `c8b3235a743fe5c58fa3cae2c374f5d11b7cb1ea` as its published code baseline. The current update binds canonical research inventories to their catalog source signatures and reduces copying during ledger synchronization. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/c8b3235a743fe5c58fa3cae2c374f5d11b7cb1ea) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -226,22 +226,22 @@ python3 artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py
 
 ### Whole-repository code and architecture review
 
-The `04a9dfa9` inventory found 23,344 tracked blobs and 3,756,485 text lines. It found 1,982 recognized source and build files with 532,888 lines. Each review record identifies the exact file revision and ranges read, including runnable examples in Markdown. [Census baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/04a9dfa975b05756c1b292ea3a7422a1db5fd16f)
+The `a1da445a` inventory found 23,361 tracked blobs and 3,758,215 text lines. It found 1,984 recognized source and build files with 533,131 lines. Each review record identifies the exact file revision and ranges read, including runnable examples in Markdown. [Census baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/a1da445a900f1ed8d25486dd1f81fdd9ff7e5147)
 
 The reporting review covers the lock verifier, the publisher cohort reporter, and their tests. The cohort CLI now rejects a negative attempt count and a malformed configuration digest. Its valid default JSON reproduces the recorded cohort report byte for byte. The complete file census was reproduced with an independent implementation. [Lock review](../artifacts/research/2026-12-02/portable-report-lock/review.json) · [Cohort review](../artifacts/research/2026-12-02/publisher-report-review/review.json)
 
-At `04a9dfa9`, indexed review ranges matched 84 files and 17,085 lines, including 81 complete files. Add exact ranges as each file is read and verified. [Review range method](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+At `a1da445a`, indexed review ranges matched 100 files and 18,949 lines, including 97 complete files. Add exact ranges as each file is read and verified. [Review range method](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 Use `--reviewed` to count the union of the recorded ranges whose file hashes match the selected commit. The count verifies the indexed review records against their exact artifact hashes. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision 04a9dfa975b05756c1b292ea3a7422a1db5fd16f --reviewed
+  --revision a1da445a900f1ed8d25486dd1f81fdd9ff7e5147 --reviewed
 ```
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \
-  --revision 04a9dfa975b05756c1b292ea3a7422a1db5fd16f --files > source-census.json
+  --revision a1da445a900f1ed8d25486dd1f81fdd9ff7e5147 --files > source-census.json
 ```
 
 1. Trace the catalog generator through its command, manifest readers, output writer, detached ZIP consumer, and regeneration tests. Check a fresh generated catalog against the committed bytes. Document which consumers depend on fields, ordering, and normalized file hashes before moving code. [Architecture inventory](repository-architecture-review.md)
@@ -569,6 +569,28 @@ matched their prior bytes. [Report controls](../artifacts/research/2026-12-03/ma
 2. Verify new reports from completed declared attempts. Keep unscored attempts
    visible and use the protocol and grading manifest for each denominator.
    [Trial protocol](agent-trial-protocol.md)
+
+### Research inventory revalidation and ledger synchronization
+
+A canonical research inventory now verifies the mirrored package's complete tree
+and `SKILL.md` identities against the catalog, using the same normalized bytes
+and declared file modes as initial inventory. The control changed, added, or
+removed a helper and refreshed the individual resource hashes. The earlier
+checker accepted those records. The current checker rejects all three and
+still reports the individual mismatch when a recorded file digest differs.
+An unchanged package and a real CRLF checkout passed. [Ledger controls](../artifacts/research/2026-12-03/ledger-resource-revalidation/controls.json)
+
+The 673-skill ledger command produced identical output. Isolated synchronization
+fell from about 25 to 13 milliseconds and from 2.8 to 1.5 MB of peak Python
+allocations. The full validation command took about a quarter second longer
+locally with the added source verification. Active and retired records remain
+independent and the retire-and-restore control retained the original record.
+[Source review](../artifacts/research/2026-12-03/ledger-resource-revalidation/review.json) · [Python copy behavior](https://docs.python.org/3.14/library/copy.html)
+
+```bash
+python tools/manage_improvement_ledger.py --check --json
+python -m pytest -n 0 tests/test_improvement_ledger.py
+```
 
 ### P8, P9, P10, and P11
 

@@ -586,6 +586,11 @@
           "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
           "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897",
           "scope": "Exact published MCP package export, extraction and offline SDK and client discovery controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/ledger-resource-revalidation/review.json",
+          "sha256": "d8dc387e3f9fffe8a23025bab1d199076a36d0a298d94b6e11fc618b1a8e8f77",
+          "scope": "Canonical resource inventory revalidation and deterministic research-ledger synchronization."
         }
       ]
     },
