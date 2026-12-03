@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "461a81f52eaa2841dde1ca9a86391190e0a45ac0",
+  "scope": "Callable documentation convention, exact handoff CLI example and explicit policy file bound.",
+  "source_sha256": {
+    "tools/_trial_collection_policy.py": "1f28c2a94c4b6bb644e7d2254e248808c5bc27734c22d6bb9bae3252156e5f26",
+    "tools/_trial_collection_manifest.py": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2",
+    "tools/transfer_benchmark_submission.py": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381",
+    "tools/transfer_benchmark_topology.py": "9a89aa28c17e9ea54bb99743964c9d6be56a0f91382b6e6856a550368f6b746d",
+    "tests/test_transfer_benchmark_topology.py": "b923faf04dcc249862cd3df71be1d144418a823c473ca95f57261695260c3101",
+    "CONTRIBUTING.md": "cf87ddf563e42befb680f54c6c0f8fcb8a856df26aa8da4d0e23465bc0eb23a7",
+    "docs/documentation-guide.md": "67cb74d445e6ebb93af26e85b2c781ca3a80f4258a26bb3fe39c615d38bd5a77",
+    "docs/native-source-topology.md": "e71dbca2ae6d2307ea61a380e93159eaf027cfa16c2dd21c18df4bf09b45d997",
+    "docs/development-status.md": "954cadad6177dcebfd43fd639c1dc1411143da2adb211767f528647152a07b00",
+    "docs/development-history.md": "f0a93b7553e2d4db3acf9f9ac4f3f3ecafc57ee3ad0aa84698cba2f767dca508"
+  },
+  "artifacts": {
+    "controls.json": "2f6b450fe199a83d5823e31551c83abf04dd9083690102b14a176b09c17e0aa8"
+  },
+  "observations": [
+    "Public capture policy, validation, archive and topology contracts use a consistent ordered docstring format.",
+    "All five documented CLI invocations ran normally on a controlled fixture with verified executable and symlink results.",
+    "An exact 16 MiB policy was accepted. A policy one byte over the bound now returns a failure before creating output."
+  ]
+}

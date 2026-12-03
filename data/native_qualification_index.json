@@ -736,8 +736,7 @@
         "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2"
       },
       "sources": [
-        "AGENTS.md",
-        "CONTRIBUTING.md"
+        "AGENTS.md"
       ]
     },
     {
@@ -755,16 +754,6 @@
         ".github/workflows/playwright-executor.yml",
         ".github/workflows/slides-navigation.yml",
         ".github/workflows/yarn-cache-install.yml"
-      ]
-    },
-    {
-      "id": "native-large-files",
-      "review": {
-        "path": "artifacts/research/2026-12-02/native-large-files/review.json",
-        "sha256": "411e1895c732be424877dcf00507b6089fc5315333be1569670e87b3fec78353"
-      },
-      "sources": [
-        "tests/test_transfer_benchmark_topology.py"
       ]
     },
     {
@@ -1261,16 +1250,6 @@
       ]
     },
     {
-      "id": "large-source-collection-policy",
-      "review": {
-        "path": "artifacts/research/2026-12-03/large-source-collection-policy/review.json",
-        "sha256": "830d60b430fc6b6a39e8586ee9d4b538f775b16d52afe8f1a4a467d27941aac4"
-      },
-      "sources": [
-        "tools/transfer_benchmark_topology.py"
-      ]
-    },
-    {
       "id": "show-hn-readiness",
       "review": {
         "path": "artifacts/research/2026-12-03/show-hn-readiness/review.json",
@@ -1289,14 +1268,28 @@
         "sha256": "b97887bcce831a03655f2bc1597a9075b675a78f85954a36cf62de55a9222925"
       },
       "sources": [
-        "tools/_trial_collection_policy.py",
-        "tools/_trial_collection_manifest.py",
         "tests/test_trial_collection.py",
-        "docs/native-source-topology.md",
-        "docs/development-status.md",
-        "docs/development-history.md",
         "artifacts/research/2026-12-03/gitlab-source-handoff/reproduce.py",
         "artifacts/research/2026-12-03/gitlab-source-handoff/README.md"
+      ]
+    },
+    {
+      "id": "source-handoff-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-03/source-handoff-contracts/review.json",
+        "sha256": "0028d35d4f4f6e21376aa4a7ffb43afb777579feabae23f83f97a4f49c16f752"
+      },
+      "sources": [
+        "tools/_trial_collection_policy.py",
+        "tools/_trial_collection_manifest.py",
+        "tools/transfer_benchmark_submission.py",
+        "tools/transfer_benchmark_topology.py",
+        "tests/test_transfer_benchmark_topology.py",
+        "CONTRIBUTING.md",
+        "docs/documentation-guide.md",
+        "docs/native-source-topology.md",
+        "docs/development-status.md",
+        "docs/development-history.md"
       ]
     }
   ],
@@ -1348,7 +1341,8 @@
         "tools/check_native_trial_readiness.py",
         "tools/grade_swe_skills_submission.py",
         "tools/grade_validator_appcontainer_modern.py",
-        "tools/run_agent_trial.py"
+        "tools/run_agent_trial.py",
+        "tools/transfer_benchmark_submission.py"
       ]
     },
     {
@@ -1380,7 +1374,8 @@
         "tools/grade_swe_skills_submission.py",
         "tools/grade_validator_appcontainer_modern.py",
         "tools/prepare_native_node_replay.py",
-        "tools/run_agent_trial.py"
+        "tools/run_agent_trial.py",
+        "tools/transfer_benchmark_submission.py"
       ]
     },
     {
@@ -2384,7 +2379,8 @@
         "docs/development-status.md",
         "tools/_trial_collection_manifest.py",
         "tools/_trial_collection_policy.py",
-        "tools/report_publisher_cohort.py"
+        "tools/report_publisher_cohort.py",
+        "tools/transfer_benchmark_submission.py"
       ]
     },
     {
@@ -2393,6 +2389,7 @@
         "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2"
       },
       "superseded_sources": [
+        "CONTRIBUTING.md",
         "data/improved_skills_manifest.json",
         "docs/coverage.md",
         "docs/development-status.md",
@@ -2413,6 +2410,7 @@
         "tests/test_transfer_benchmark_topology.py",
         "tools/_trial_collection_manifest.py",
         "tools/_trial_collection_policy.py",
+        "tools/transfer_benchmark_submission.py",
         "tools/transfer_benchmark_topology.py"
       ]
     },
@@ -2434,8 +2432,11 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/native-source-topology.md",
+        "tests/test_transfer_benchmark_topology.py",
         "tools/_trial_collection_manifest.py",
-        "tools/_trial_collection_policy.py"
+        "tools/_trial_collection_policy.py",
+        "tools/transfer_benchmark_submission.py",
+        "tools/transfer_benchmark_topology.py"
       ]
     },
     {
@@ -2869,7 +2870,8 @@
         "docs/native-source-topology.md",
         "tests/test_trial_collection.py",
         "tools/_trial_collection_manifest.py",
-        "tools/_trial_collection_policy.py"
+        "tools/_trial_collection_policy.py",
+        "tools/transfer_benchmark_topology.py"
       ]
     },
     {
@@ -2880,6 +2882,19 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/gitlab-source-handoff/review.json",
+        "sha256": "b97887bcce831a03655f2bc1597a9075b675a78f85954a36cf62de55a9222925"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/native-source-topology.md",
+        "tools/_trial_collection_manifest.py",
+        "tools/_trial_collection_policy.py"
       ]
     }
   ],

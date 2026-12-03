@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "source_baseline": "461a81f52eaa2841dde1ca9a86391190e0a45ac0",
+  "maintenance_inventory": {
+    "source_revision": "461a81f52eaa2841dde1ca9a86391190e0a45ac0",
+    "tracked_code_files": 189,
+    "maintained_callable_inventory": {
+      "public_callables": 1203,
+      "with_docstrings": 355,
+      "with_parameter_section": 0,
+      "with_return_or_yield_section": 0
+    },
+    "tracked_markdown_under_docs": 846,
+    "generated_catalog_pages": 689,
+    "root_docs_pages": 157,
+    "scoped_contract_updates": {
+      "tools/_trial_collection_manifest.py": {
+        "before": {
+          "public_callables": 1,
+          "with_docstrings": 0,
+          "with_parameter_section": 0,
+          "with_return_or_yield_section": 0
+        },
+        "after": {
+          "public_callables": 1,
+          "with_docstrings": 1,
+          "with_parameter_section": 1,
+          "with_return_or_yield_section": 1
+        },
+        "updated_callables": [
+          "validate_manifest"
+        ],
+        "candidate_sha256": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2"
+      },
+      "tools/_trial_collection_policy.py": {
+        "before": {
+          "public_callables": 4,
+          "with_docstrings": 3,
+          "with_parameter_section": 0,
+          "with_return_or_yield_section": 0
+        },
+        "after": {
+          "public_callables": 4,
+          "with_docstrings": 4,
+          "with_parameter_section": 3,
+          "with_return_or_yield_section": 4
+        },
+        "updated_callables": [
+          "default_collection_policy",
+          "collection_policy",
+          "excluded_directory",
+          "scope_allows"
+        ],
+        "candidate_sha256": "1f28c2a94c4b6bb644e7d2254e248808c5bc27734c22d6bb9bae3252156e5f26"
+      },
+      "tools/transfer_benchmark_submission.py": {
+        "before": {
+          "public_callables": 6,
+          "with_docstrings": 2,
+          "with_parameter_section": 0,
+          "with_return_or_yield_section": 0
+        },
+        "after": {
+          "public_callables": 6,
+          "with_docstrings": 6,
+          "with_parameter_section": 4,
+          "with_return_or_yield_section": 5
+        },
+        "updated_callables": [
+          "Handoff.max_archive_bytes",
+          "plan_handoff",
+          "seal",
+          "restore",
+          "build_parser",
+          "main"
+        ],
+        "candidate_sha256": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381"
+      },
+      "tools/transfer_benchmark_topology.py": {
+        "before": {
+          "public_callables": 3,
+          "with_docstrings": 2,
+          "with_parameter_section": 0,
+          "with_return_or_yield_section": 0
+        },
+        "after": {
+          "public_callables": 3,
+          "with_docstrings": 3,
+          "with_parameter_section": 3,
+          "with_return_or_yield_section": 3
+        },
+        "updated_callables": [
+          "project",
+          "materialize",
+          "main"
+        ],
+        "candidate_sha256": "9a89aa28c17e9ea54bb99743964c9d6be56a0f91382b6e6856a550368f6b746d"
+      }
+    }
+  },
+  "official_documentation_references": [
+    {
+      "url": "https://peps.python.org/pep-0257/",
+      "status_code": 200,
+      "sha256": "aae4a69f53c74c686fe365cc13b48c12d7f647410aabb8984602b640190ac80a",
+      "reviewed_lines": [
+        {
+          "line": 78,
+          "text": "* There’s no blank line either before or after the docstring."
+        },
+        {
+          "line": 100,
+          "text": "Multi-line docstrings consist of a summary line just like a one-line docstring, followed by a blank line, followed by a more elaborate description. The summary line may be used by automatic indexing tools; it is important that it fits on one line and is s"
+        },
+        {
+          "line": 101,
+          "text": "Insert a blank line after all docstrings (one-line or multi-line) that document a class – generally speaking, the class’s methods are separated from each other by a single blank line, and the docstring needs to be offset from the first method by a blank l"
+        },
+        {
+          "line": 103,
+          "text": "The docstring for a module should generally list the classes, exceptions and functions (and any other objects) that are exported by the module, with a one-line summary of each. (These summaries generally give less detail than the summary line in the objec"
+        },
+        {
+          "line": 104,
+          "text": "The docstring for a function or method should summarize its behavior and document its arguments, return value(s), side effects, exceptions raised, and restrictions on when it can be called (all if applicable). Optional arguments should be indicated. It sh"
+        },
+        {
+          "line": 125,
+          "text": "Docstring processing tools will strip a uniform amount of indentation from the second and further lines of the docstring, equal to the minimum indentation of all non-blank lines after the first line. Any indentation in the first line of the docstring (i.e"
+        },
+        {
+          "line": 146,
+          "text": "# Strip off trailing and leading blank lines:"
+        }
+      ]
+    },
+    {
+      "url": "https://numpydoc.readthedocs.io/en/latest/format.html",
+      "status_code": 200,
+      "sha256": "d64fbdfda99cdd3c778e356e720c40db151dc59c55193ec9e42cb44a27642bb3",
+      "reviewed_lines": [
+        {
+          "line": 141,
+          "text": "A few sentences giving an extended description. This section should be used to clarify _functionality_ , not to discuss implementation detail or background theory, which should rather be explored in the [Notes](https://numpydoc.readthedocs.io/en/latest/fo"
+        },
+        {
+          "line": 142,
+          "text": "### 4. Parameters[#](https://numpydoc.readthedocs.io/en/latest/format.html#parameters \"Link to this heading\")"
+        },
+        {
+          "line": 146,
+          "text": "Parameters"
+        },
+        {
+          "line": 156,
+          "text": "For the parameter types, be as precise as possible. Below are a few examples of parameters and their types."
+        },
+        {
+          "line": 159,
+          "text": "Parameters"
+        },
+        {
+          "line": 177,
+          "text": "Optional keyword parameters have default values, which are displayed as part of the function signature. They can also be detailed in the description:"
+        },
+        {
+          "line": 202,
+          "text": "When two or more input parameters have exactly the same type, shape and description, they can be combined:"
+        },
+        {
+          "line": 221,
+          "text": "### 5. Returns[#](https://numpydoc.readthedocs.io/en/latest/format.html#returns \"Link to this heading\")"
+        },
+        {
+          "line": 222,
+          "text": "Explanation of the returned values and their types. Similar to the [Parameters](https://numpydoc.readthedocs.io/en/latest/format.html#params) section, except the name of each return value is optional. The type of each return value is always required:"
+        },
+        {
+          "line": 225,
+          "text": "Returns"
+        },
+        {
+          "line": 232,
+          "text": "If both the name and type are specified, the [Returns](https://numpydoc.readthedocs.io/en/latest/format.html#returns) section takes the same form as the [Parameters](https://numpydoc.readthedocs.io/en/latest/format.html#params) section:"
+        },
+        {
+          "line": 235,
+          "text": "Returns"
+        },
+        {
+          "line": 245,
+          "text": "Explanation of the yielded values and their types. This is relevant to generators only. Similar to the [Returns](https://numpydoc.readthedocs.io/en/latest/format.html#returns) section in that the name of each value is optional, but the type of each value "
+        },
+        {
+          "line": 255,
+          "text": "If both the name and type are specified, the [Yields](https://numpydoc.readthedocs.io/en/latest/format.html#yields) section takes the same form as the [Returns](https://numpydoc.readthedocs.io/en/latest/format.html#returns) section:"
+        },
+        {
+          "line": 269,
+          "text": "Explanation of parameters passed to a generator’s `.send()` method, formatted as for [Parameters](https://numpydoc.readthedocs.io/en/latest/format.html#params), above. Since, like for [Yields](https://numpydoc.readthedocs.io/en/latest/format.html#yields) "
+        },
+        {
+          "line": 270,
+          "text": "### 8. Other Parameters[#](https://numpydoc.readthedocs.io/en/latest/format.html#other-parameters \"Link to this heading\")"
+        },
+        {
+          "line": 271,
+          "text": "An optional section used to describe infrequently used parameters. It should only be used if a function has a large number of keyword parameters, to prevent cluttering the [Parameters](https://numpydoc.readthedocs.io/en/latest/format.html#params) section."
+        },
+        {
+          "line": 272,
+          "text": "### 9. Raises[#](https://numpydoc.readthedocs.io/en/latest/format.html#raises \"Link to this heading\")"
+        }
+      ]
+    }
+  ],
+  "documented_cli_example": {
+    "documented_cli_invocations_passed": 5,
+    "verified_unchanged_files": 1,
+    "verified_removed_files": 1,
+    "verified_executables": 1,
+    "verified_symlinks": 1,
+    "capture_sha256": "d0f22ed0cb1b829c253bba6b275711bfbdf93f42cdd085ec8347636b17caab86",
+    "topology_sha256": "bd5040df34906cc0e4ced0be6aca94b74281550239850159385f107ab7313e4a",
+    "archive_sha256": "8352da205153c8a21d34ea19d6888db61f52fa233742dc73651a691349a1b537",
+    "invalid_archive_exit": 2,
+    "invalid_topology_exit": 2,
+    "invalid_inputs_left_no_output": true,
+    "command_sha256": "059db863dfdfa8aaa547370a515aa990f2a55d29472d43a29d55db0a8217f7b5"
+  },
+  "explicit_policy_file_limit": {
+    "policy_limit_bytes": 16777216,
+    "exact_limit_accepted": true,
+    "previous_oversized_accepted": true,
+    "oversized_accepted_after_change": false,
+    "rejection": {
+      "error": "Collection policy exceeds its manifest size limit",
+      "status": "topology_unverified"
+    }
+  },
+  "updated_callable_contracts": 14,
+  "counted_model_attempts": 0
+}

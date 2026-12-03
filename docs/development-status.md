@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `2698c6c85033e9524d763972542c9499d1bf8347` as its published code baseline. The current update qualifies the full pinned GitLab source handoff, speeds up capture validation and records offline Black and Ruby component controls. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/2698c6c85033e9524d763972542c9499d1bf8347) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `461a81f52eaa2841dde1ca9a86391190e0a45ac0` as its published code baseline. The current update standardizes the first group of callable contracts and verifies the complete native source handoff guide. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/461a81f52eaa2841dde1ca9a86391190e0a45ac0) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -38,6 +38,21 @@ The hosted record links exact workflow runs, job outcomes, and coverage receipts
 | P11 Release-readiness audit | Pending | Exact final evidence across requirements, native confirmation, distribution, protections, held gates, and owner decision. |
 
 The effective ledger and the work order distinguish research, implementation, and model evaluation. Each review remains bound to its source signature. Use the executable queue when adding evidence or selecting the next reviewed package. [Skill improvement method](skill-improvement-method.md) · [Work order](../data/development_plan.json)
+
+## Callable and documentation review
+
+The maintained Python survey covers 189 tool and grader files and
+1,203 public functions and methods. 355 have docstrings at this
+baseline. The first review documents 14 callable contracts across collection
+policy, capture validation and native source transfer. It also checks the five
+published CLI calls through the complete example and rejects oversized policy
+files at the documented boundary. [Documentation guide](documentation-guide.md) · [Native source transfer](native-source-topology.md) · [Verified controls](../artifacts/research/2026-12-03/source-handoff-contracts/controls.json)
+
+The documentation inventory contains 157 root guides and 689 generated catalog
+pages under `docs/`. Review authored setup, catalog delivery, evaluation and
+contributor guides against their current entry points. Update generated pages
+through their producers. Keep source mirrors, license notices and historical
+benchmark evidence fixed. [Architecture work order](../data/development_plan.json)
 
 ## Publisher cohort follow-through
 

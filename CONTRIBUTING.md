@@ -104,8 +104,10 @@ it does not need the GitHub CLI.
   annotations and APIs compatible with that support range. The formatter's
   older syntax target remains fixed while independent trials are frozen;
   do not rewrite experimental inputs during a matched comparison block.
-* All scripts use a testable `main(argv: list[str] | None = None) -> int`
+* Keep CLI entrypoints testable with a `main(argv: list[str] | None = None) -> int`
   signature so they can be exercised from pytest without a subprocess.
+* Describe public function inputs, outputs, errors and observable side effects
+  using the sections in the [documentation guide](docs/documentation-guide.md#document-callable-contracts).
 
 ## Confined evaluator controls
 

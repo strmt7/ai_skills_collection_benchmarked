@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 import pytest
+import transfer_benchmark_topology as topology
 from _trial_collection_policy import default_collection_policy
 from transfer_benchmark_submission import plan_handoff, restore, seal
 from transfer_benchmark_topology import CHUNK_DIRECTORY, materialize, project
@@ -200,4 +201,24 @@ def test_chunk_metadata_must_match_all_parts_and_the_whole_file(tmp_path: Path, 
     forged = json.dumps(topology).encode()
     with pytest.raises(ValueError, match=error):
         materialize(projection / "tree", capture, forged, hashlib.sha256(forged).hexdigest(), output)
+    assert not output.exists()
+
+
+def test_project_cli_rejects_an_oversized_policy_even_with_valid_json(tmp_path, monkeypatch, capsys):
+    root = tmp_path / "source"
+    root.mkdir()
+    output = tmp_path / "projected"
+    policy = tmp_path / "policy.json"
+    raw_policy = json.dumps(default_collection_policy()).encode("utf-8")
+    bound = len(raw_policy)
+    policy.write_bytes(raw_policy + b" ")
+    monkeypatch.setattr(topology, "MAX_MANIFEST_BYTES", bound)
+
+    status = topology.main(["project", "--source", str(root), "--policy", str(policy), "--output", str(output)])
+
+    assert status == 2
+    assert json.loads(capsys.readouterr().out) == {
+        "status": "topology_unverified",
+        "error": "Collection policy exceeds its manifest size limit",
+    }
     assert not output.exists()

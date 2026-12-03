@@ -26,6 +26,27 @@ FIELDS = {
 
 
 def validate_manifest(record: Any, declared: dict[str, Any]) -> dict[str, Any]:
+    """Validate the namespace and identities in a completed capture.
+
+    Parameters
+    ----------
+    record : object
+        Decoded byte-capture manifest with policy, completion state, paths,
+        sizes, exclusions and SHA-256 file identities.
+    declared : dict
+        Independently supplied collection policy expected in the manifest.
+
+    Returns
+    -------
+    dict
+        The validated manifest object with its original values and order.
+
+    Raises
+    ------
+    ValueError
+        If the record disagrees with the declared policy, completion contract,
+        portable namespace, resource limits or reported counts and identities.
+    """
     policy = collection_policy(declared)
     if (
         not isinstance(record, dict)

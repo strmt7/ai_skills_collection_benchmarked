@@ -19,6 +19,13 @@ ROOT_EXCLUSIONS = {".trial-profile": "agent_runtime_profile", ".git": "repositor
 
 
 def default_collection_policy() -> dict[str, Any]:
+    """Return a fresh unversioned policy for a small local capture.
+
+    Returns
+    -------
+    dict
+        All resource limits and a fresh list of admitted cache exclusions.
+    """
     return {
         "max_files": 2048,
         "max_directories": 2048,
@@ -32,7 +39,26 @@ def default_collection_policy() -> dict[str, Any]:
 
 
 def collection_policy(value: Any) -> dict[str, Any]:
-    """Validate explicit limits; booleans, absent limits and unknown exclusions fail."""
+    """Validate and copy an explicit capture policy.
+
+    Parameters
+    ----------
+    value : object
+        Complete policy with resource limits, cache exclusions and an optional
+        integer policy version. Booleans are invalid as limits or versions.
+
+    Returns
+    -------
+    dict
+        Validated limits, the declared version when present and a fresh list
+        of admitted cache exclusions in their declared order.
+
+    Raises
+    ------
+    ValueError
+        If a field is missing or unknown, an exclusion is unsupported or
+        repeated, or a limit falls outside the declared version's bounds.
+    """
     fields = set(BOUNDS) | {"excluded_directory_names"}
     if not isinstance(value, dict) or set(value) not in (fields, fields | {"policy_version"}):
         raise ValueError("collection policy must declare every resource limit and cache exclusion")
@@ -59,7 +85,22 @@ def collection_policy(value: Any) -> dict[str, Any]:
 
 
 def excluded_directory(relative: str, policy: dict[str, Any]) -> str | None:
-    """Exclude only declared cache directories and the two fixed runtime roots."""
+    """Find the exclusion reason for a relative directory.
+
+    Parameters
+    ----------
+    relative : str
+        Relative POSIX directory path. Fixed runtime exclusions apply only to
+        a path directly under the workspace root.
+    policy : dict
+        Validated collection policy specifying the admitted cache exclusions.
+
+    Returns
+    -------
+    str or None
+        Reason for the fixed runtime root or declared cache exclusion, when
+        one applies. Path matching uses case folding.
+    """
     parts = relative.split("/")
     if len(parts) == 1 and parts[0].casefold() in ROOT_EXCLUSIONS:
         return ROOT_EXCLUSIONS[parts[0].casefold()]
@@ -69,7 +110,20 @@ def excluded_directory(relative: str, policy: dict[str, Any]) -> str | None:
 
 
 def scope_allows(relative: str, scopes: list[str]) -> bool:
-    """Match an exact file or a directory boundary, never a similarly named prefix."""
+    """Check a path against the exact files and directory scopes.
+
+    Parameters
+    ----------
+    relative : str
+        Workspace-relative path to check.
+    scopes : list[str]
+        File paths or directory prefixes with their trailing slash.
+
+    Returns
+    -------
+    bool
+        Whether a case-folded file or directory match exists.
+    """
     name = relative.casefold()
     return any(
         name.startswith(scope.casefold()) if scope.endswith("/") else name == scope.casefold() for scope in scopes

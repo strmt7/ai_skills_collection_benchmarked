@@ -168,7 +168,36 @@ def _write_part(tree: Path, name: str, raw: bytes) -> dict[str, str | int]:
 def project(
     root: Path, output: Path, declared_policy: dict[str, Any], *, max_native_file_bytes: int | None = None
 ) -> dict[str, Any]:
-    """Project a closed, controller-owned tree into ordinary byte payloads."""
+    """Project a closed POSIX tree into ordinary transport files.
+
+    Parameters
+    ----------
+    root : Path
+        Controller-owned native tree with its subject processes stopped.
+    output : Path
+        Fresh directory disjoint from the source. It receives the transport
+        `tree/`, `capture.json` and `topology.json`.
+    declared_policy : dict
+        Complete policy that bounds the transport part size, counts, paths,
+        byte budget and projection time.
+    max_native_file_bytes : int or None
+        Optional upper bound for a logical regular file before splitting. It
+        must fit between the per-part and total byte bounds. Supplying it opts
+        into topology version 2 and reserves `.native-source-chunks`.
+
+    Returns
+    -------
+    dict
+        `topology_projected` status, `capture_sha256` and `topology_sha256`.
+
+    Raises
+    ------
+    OSError
+        If the source cannot be read or the output cannot be written.
+    ValueError
+        If the source is unsupported, changes during capture or exceeds the
+        policy. An incomplete output created by this call is removed.
+    """
     _require_posix()
     _disjoint(root, output)
     policy = collection_policy(declared_policy)
@@ -331,7 +360,37 @@ def _join_file(tree: Path, name: str, destination: Path, identity: LargeFile, ma
 
 
 def materialize(tree: Path, capture: bytes, metadata: bytes, digest: str, output: Path) -> dict[str, Any]:
-    """Verify a byte handoff and reconstruct its declared native file kinds."""
+    """Restore ordinary files, executability and links on POSIX.
+
+    Parameters
+    ----------
+    tree : Path
+        Closed ordinary-byte tree restored from the handoff.
+    capture : bytes
+        UTF-8 submission capture bytes expected by the topology sidecar.
+    metadata : bytes
+        UTF-8 topology sidecar bytes produced by projection.
+    digest : str
+        Independently retained lowercase SHA-256 for the topology sidecar.
+    output : Path
+        Fresh native output directory disjoint from the transport tree.
+
+    Returns
+    -------
+    dict
+        `topology_materialized` status, `capture_sha256`, `topology_sha256`,
+        and `files`, `executables` and `symlinks` counts.
+
+    Raises
+    ------
+    OSError
+        If the transport tree cannot be read or the native output cannot be
+        written.
+    ValueError
+        If the capture, sidecar, namespace or payload identities disagree,
+        or a link target is unsupported. An incomplete output created by this
+        call is removed.
+    """
     _require_posix()
     _disjoint(tree, output)
     if not 0 < len(metadata) <= MAX_MANIFEST_BYTES or _sha(metadata) != digest:
@@ -391,13 +450,29 @@ def materialize(tree: Path, capture: bytes, metadata: bytes, digest: str, output
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run one native topology command and print its JSON result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero for a completed command or two for a reported validation or I/O
+        failure. Argument parsing uses argparse's usual exit behavior.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="operation", required=True)
-    prepare = commands.add_parser("project")
+    prepare = commands.add_parser("project", help="Project a closed POSIX tree into the byte handoff.")
     prepare.add_argument("--source", type=Path, required=True)
     prepare.add_argument("--policy", type=Path)
-    prepare.add_argument("--max-native-file-bytes", type=int, help="Opt in to chunking within the v1 transport limits.")
-    replay = commands.add_parser("materialize")
+    prepare.add_argument(
+        "--max-native-file-bytes", type=int, help="Bound a native file before splitting it into transport parts."
+    )
+    replay = commands.add_parser("materialize", help="Restore native file kinds from a verified byte tree.")
     replay.add_argument("--tree", type=Path, required=True)
     replay.add_argument("--capture", type=Path, required=True)
     replay.add_argument("--topology", type=Path, required=True)
@@ -407,9 +482,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.operation == "project":
-            policy = (
-                strict_json(_read_manifest(args.policy).decode("utf-8")) if args.policy else default_collection_policy()
-            )
+            policy = default_collection_policy()
+            if args.policy:
+                raw_policy = _read_manifest(args.policy)
+                if len(raw_policy) > MAX_MANIFEST_BYTES:
+                    raise ValueError("Collection policy exceeds its manifest size limit")
+                policy = strict_json(raw_policy.decode("utf-8"))
             result = project(args.source, args.output, policy, max_native_file_bytes=args.max_native_file_bytes)
         else:
             result = materialize(

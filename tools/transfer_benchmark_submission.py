@@ -25,12 +25,25 @@ MAX_MANIFEST_BYTES = 16 * 1024**2
 
 @dataclass(frozen=True, slots=True)
 class Handoff:
+    """Validated captures and their exact byte-tree delta.
+
+    Attributes
+    ----------
+    baseline : dict
+        Completed capture used to identify unchanged baseline files.
+    submission : dict
+        Completed capture expected in the restored byte tree.
+    delta : dict
+        Manifest identities, changed file identities and deleted paths.
+    """
+
     baseline: dict[str, Any]
     submission: dict[str, Any]
     delta: dict[str, Any]
 
     @property
     def max_archive_bytes(self) -> int:
+        """Return the byte bound derived from the submission's frozen policy."""
         policy = self.submission["policy"]
         return policy["max_total_bytes"] + policy["max_files"] * 4096 + 2 * MAX_MANIFEST_BYTES
 
@@ -40,6 +53,26 @@ def _sha(data: bytes) -> str:
 
 
 def plan_handoff(baseline: bytes, submission: bytes) -> Handoff:
+    """Plan the byte changes between two completed captures.
+
+    Parameters
+    ----------
+    baseline : bytes
+        UTF-8 bytes of the complete baseline capture, up to 16 MiB.
+    submission : bytes
+        UTF-8 bytes of the complete submission capture under the same policy and size bound.
+
+    Returns
+    -------
+    Handoff
+        Validated captures and a delta tied to the SHA-256 of both byte inputs.
+
+    Raises
+    ------
+    ValueError
+        If either capture is invalid, exceeds the manifest bound or uses a
+        different policy.
+    """
     if any(not 0 < len(raw) <= MAX_MANIFEST_BYTES for raw in (baseline, submission)):
         raise ValueError("Capture manifest is empty or exceeds its size bound")
     original = strict_json(baseline.decode("utf-8"))
@@ -131,7 +164,30 @@ def _archive_digest(stream: BinaryIO, maximum: int) -> str:
 
 
 def seal(handoff: Handoff, submission_tree: Path, bundle: Path) -> dict[str, Any]:
-    """Verify the entire capture and export only changed file bytes."""
+    """Verify the submission and archive its changed bytes.
+
+    Parameters
+    ----------
+    handoff : Handoff
+        Plan binding the complete captures and declared delta.
+    submission_tree : Path
+        Closed ordinary-byte tree matching the submission capture.
+    bundle : Path
+        New archive path outside the submission tree.
+
+    Returns
+    -------
+    dict
+        `handoff_sealed` status, `archive_sha256` and the capture delta.
+
+    Raises
+    ------
+    OSError
+        If the file cannot be created or the input and output cannot be read
+        or written. An incomplete archive created by this call is removed.
+    ValueError
+        If the input namespace, bytes or limits differ from the plan.
+    """
     _disjoint(submission_tree, bundle)
     _inventory(submission_tree, handoff.submission)
     writes = handoff.delta["writes"]
@@ -175,7 +231,37 @@ def _member(archive: tarfile.TarFile, name: str, size: int) -> bytes:
 
 
 def restore(handoff: Handoff, baseline_tree: Path, bundle: Path, digest: str, output: Path) -> dict[str, Any]:
-    """Rebuild a fresh grader tree from the admitted baseline and exact delta."""
+    """Restore the submission byte tree from the baseline and archive.
+
+    Parameters
+    ----------
+    handoff : Handoff
+        Plan binding the complete captures and declared delta.
+    baseline_tree : Path
+        Closed ordinary-byte tree for the baseline capture.
+    bundle : Path
+        Sealed archive produced from the same plan.
+    digest : str
+        Independently retained lowercase archive SHA-256.
+    output : Path
+        Fresh output directory disjoint from the baseline and archive.
+
+    Returns
+    -------
+    dict
+        `grader_tree_rebuilt` status, `archive_sha256`, file, directory and
+        byte counts and the capture delta.
+
+    Raises
+    ------
+    OSError
+        If the directories or archive cannot be read or written.
+    ValueError
+        If a path, archive member or captured byte identity differs from the
+        plan. An incomplete output tree created by this call is removed.
+    tarfile.TarError
+        If the archive cannot be read as a tar stream.
+    """
     if re.fullmatch(r"[0-9a-f]{64}", digest) is None:
         raise ValueError("Expected the controller's lowercase archive SHA-256")
     _disjoint(baseline_tree, output)
@@ -227,6 +313,13 @@ def _read_manifest(path: Path) -> bytes:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the handoff CLI with both captures as shared arguments.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for sealing or restoring one complete byte-tree delta.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline-manifest", required=True, type=Path)
     parser.add_argument("--submission-manifest", required=True, type=Path)
@@ -243,6 +336,20 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run one byte handoff command and print its JSON result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero for a completed command or two for a reported validation or I/O
+        failure. Argument parsing uses argparse's usual exit behavior.
+    """
     args = build_parser().parse_args(argv)
     try:
         handoff = plan_handoff(_read_manifest(args.baseline_manifest), _read_manifest(args.submission_manifest))

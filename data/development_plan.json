@@ -1133,7 +1133,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Retain exact archive and stable Linux client replay. Verify Windows client discovery and independent activation, resolve any missing operational routes, and continue the source-bound line and functional review.",
+      "next_action": "Retain exact archive and stable Linux client replay. Verify Windows client discovery and independent activation, resolve any missing operational routes, and continue the source-bound line and functional review. Apply the callable contract format across maintained packages. Review authored documentation against supported entry points and regenerate catalog pages through their producers.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1252,6 +1252,11 @@
           "path": "artifacts/research/2026-12-03/deterministic-generation-inputs/review.json",
           "sha256": "8560cb921e9b83b2331a7f62bc92cc300523034d6d080becb2ef917535c0798f",
           "scope": "Exact generated document line endings, frontmatter parsing and deterministic Git timestamp and commit inputs."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/source-handoff-contracts/review.json",
+          "sha256": "0028d35d4f4f6e21376aa4a7ffb43afb777579feabae23f83f97a4f49c16f752",
+          "scope": "Preparatory callable and documentation baseline, complete native CLI example and policy size boundary."
         }
       ]
     },
