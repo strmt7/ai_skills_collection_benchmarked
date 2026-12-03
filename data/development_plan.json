@@ -934,6 +934,11 @@
           "path": "artifacts/research/2026-12-02/provider-import-architecture/review.json",
           "sha256": "7306161e5c31f9564920010a25bc935792bef4cb0546ebd75d9e665a9234f5c7",
           "scope": "Tool import inventory, reproducible argument handling, measured wheel-builder startup improvement, and exact offline wheel reconstruction."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/bounded-qualification-reader/review.json",
+          "sha256": "2ed821fd8d15c205bf5dfbefe18143363ec436da12fdf793966882f412e058ba",
+          "scope": "Exact review-byte verification and bounded qualification document and artifact reads on Python 3.11, 3.12 and 3.14."
         }
       ]
     },

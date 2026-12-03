@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from validate_native_qualification_index import INDEX, ROOT, validate
+from validate_native_qualification_index import DOCUMENT_BYTE_LIMIT, INDEX, ROOT, validate
 
 
 def test_recorded_review_ranges_merge_only_matching_source_bytes() -> None:
@@ -69,6 +69,46 @@ def test_explicit_fresh_source_proof_preserves_historical_review_bytes(qualified
     before = (qualified_history / "old/review.json").read_bytes()
     assert validate(qualified_history)["ok"]
     assert (qualified_history / "old/review.json").read_bytes() == before
+
+
+def test_qualification_review_is_opened_once_for_hashing_and_parsing(
+    qualified_history: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    review = qualified_history / "current/review.json"
+    open_file = Path.open
+    review_reads = 0
+
+    def observe_open(path: Path, *args: Any, **kwargs: Any) -> Any:
+        nonlocal review_reads
+        if path == review:
+            review_reads += 1
+        return open_file(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", observe_open)
+    assert validate(qualified_history)["ok"]
+    assert review_reads == 1
+
+
+def test_over_budget_qualification_is_rejected_without_reading_contents(
+    qualified_history: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    index = qualified_history / INDEX
+    with index.open("r+b") as stream:
+        stream.truncate(DOCUMENT_BYTE_LIMIT + 1)
+    open_file = Path.open
+
+    def reject_read(*args: object, **kwargs: object) -> bytes:
+        raise AssertionError("the oversized qualification contents were read")
+
+    def observe_open(path: Path, *args: Any, **kwargs: Any) -> Any:
+        stream: Any = open_file(path, *args, **kwargs)
+        if path == index:
+            stream.read = reject_read
+        return stream
+
+    monkeypatch.setattr(Path, "open", observe_open)
+    result = validate(qualified_history)
+    assert result["errors"] == ["Qualification document exceeds its byte budget"]
 
 
 @pytest.mark.parametrize(

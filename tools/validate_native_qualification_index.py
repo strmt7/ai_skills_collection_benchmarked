@@ -5,25 +5,34 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any
 
 from _catalog_publication import checked_path
+from _lib_b.hashing import sha256_file
 from _trial_protocol import relative_path
 from _trial_transcript import strict_json
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = "data/native_qualification_index.json"
+DOCUMENT_BYTE_LIMIT = 16 * 1024**2
 
 
 def validate(root: Path = ROOT) -> dict[str, Any]:
     errors: list[str] = []
 
-    def read(path: Path) -> dict[str, Any]:
-        raw = path.read_bytes()
-        if len(raw) > 16 * 1024**2:
-            raise ValueError("Qualification document exceeds its byte budget")
+    def read(path: Path, expected_digest: str | None = None) -> dict[str, Any]:
+        with path.open("rb") as stream:
+            size = os.fstat(stream.fileno()).st_size
+            if size > DOCUMENT_BYTE_LIMIT:
+                raise ValueError("Qualification document exceeds its byte budget")
+            raw = stream.read(size + 1)
+        if len(raw) != size:
+            raise ValueError("Qualification document size changed while reading: " + str(path.relative_to(root)))
+        if expected_digest is not None and hashlib.sha256(raw).hexdigest() != expected_digest:
+            raise ValueError("Qualification bytes differ: " + str(path.relative_to(root)))
         value = strict_json(raw.decode("utf-8"))
         if not isinstance(value, dict):
             raise ValueError("Qualification document must be an object")
@@ -35,15 +44,15 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
 
     def check_digest(path: Path, digest: Any) -> None:
         require_digest(path.name, digest)
-        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        if sha256_file(path) != digest:
             errors.append("Qualification bytes differ: " + str(path.relative_to(root)))
 
     def review(reference: Any) -> tuple[Path, dict[str, Any]]:
         if not isinstance(reference, dict) or set(reference) != {"path", "sha256"}:
             raise ValueError("A review requires its exact path and digest")
         path = checked_path(root, reference["path"])
-        check_digest(path, reference["sha256"])
-        value = read(path)
+        require_digest(path.name, reference["sha256"])
+        value = read(path, reference["sha256"])
         if not isinstance(value.get("artifacts"), dict) or not isinstance(value.get("source_sha256"), dict):
             raise ValueError("A review requires artifact and source inventories")
         for name, digest in value["source_sha256"].items():

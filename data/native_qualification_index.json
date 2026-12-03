@@ -169,8 +169,7 @@
       "sources": [
         "tests/test_agent_tool_policy.py",
         "toolchains/bootstrap/requirements.txt",
-        "tools/validate_agent_tool_policy.py",
-        "tools/validate_native_qualification_index.py"
+        "tools/validate_agent_tool_policy.py"
       ]
     },
     {
@@ -906,8 +905,7 @@
         "sha256": "16a100499849714b683a480287b95c7b6ca4ccb71176a36a295f9966c5da905b"
       },
       "sources": [
-        "artifacts/research/2026-12-02/publisher-report-review/census.py",
-        "tests/test_native_qualification_index.py"
+        "artifacts/research/2026-12-02/publisher-report-review/census.py"
       ]
     },
     {
@@ -1198,8 +1196,21 @@
         "benchmarks/dependency-regressions/mcp_builder_current_sdk.py",
         "included/improved/skills/mcp-builder-current/scripts/typescript/package-lock.json",
         "included/improved/skills/mcp-builder-current/scripts/typescript/package.json",
-        "docs/development-status.md",
         "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "id": "bounded-qualification-reader",
+      "review": {
+        "path": "artifacts/research/2026-12-03/bounded-qualification-reader/review.json",
+        "sha256": "2ed821fd8d15c205bf5dfbefe18143363ec436da12fdf793966882f412e058ba"
+      },
+      "sources": [
+        "tools/validate_native_qualification_index.py",
+        "tests/test_native_qualification_index.py",
+        "tools/_lib_b/hashing.py",
+        "artifacts/research/2026-12-03/bounded-qualification-reader/reproduce.py",
+        "docs/development-status.md"
       ]
     }
   ],
@@ -1532,7 +1543,8 @@
         "requirements-dev-lock.txt",
         "tests/test_native_qualification_index.py",
         "toolchains/bootstrap/README.md",
-        "tools/search_semantic_corpus.py"
+        "tools/search_semantic_corpus.py",
+        "tools/validate_native_qualification_index.py"
       ]
     },
     {
@@ -1577,7 +1589,8 @@
         "tools/_subject_toolchains.py",
         "tools/grade_swe_skills_submission.py",
         "tools/run_swe_skills_trial.py",
-        "tools/search_semantic_corpus.py"
+        "tools/search_semantic_corpus.py",
+        "tools/validate_native_qualification_index.py"
       ]
     },
     {
@@ -2410,6 +2423,7 @@
         "docs/development.md",
         "tests/test_build_catalog_components.py",
         "tests/test_catalog_publication.py",
+        "tests/test_native_qualification_index.py",
         "tools/build_catalog.py"
       ]
     },
@@ -2600,6 +2614,15 @@
       "review": {
         "path": "artifacts/research/2026-12-03/release-archive-pax-order/review.json",
         "sha256": "a75c84f461c6ff24e640a33e39df9bde501d73278cc080afe8bd507b35f7b8db"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/review.json",
+        "sha256": "6be0c779dbf8d959ac5dfd590a372e0aa924ff7708eacdb555d0c377ab919c66"
       },
       "superseded_sources": [
         "docs/development-status.md"

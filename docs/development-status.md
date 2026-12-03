@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `caae7352c1f980b38d45d4196d3369cbfb3beca1` as its published code baseline. The current update qualifies two official MCP SDKs from a relocated maintained package. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/caae7352c1f980b38d45d4196d3369cbfb3beca1) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `eaea06624452a7384761a9c9b46d806dcbc38bf6` as its published code baseline. The current update bounds qualification file reads and verifies the exact bytes used to parse each review. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/eaea06624452a7384761a9c9b46d806dcbc38bf6) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -60,10 +60,13 @@ This handoff uses `caae7352c1f980b38d45d4196d3369cbfb3beca1` as its published co
 | `88169398` | Shorten the mandatory-tool policy and retain the complete execution reference. | The serial suite passed 3,682 tests with 202 skips. The routine read uses 1,093 pinned WordPiece tokens, and five hosted coverage reports matched 186 files. |
 | `04a9dfa9` | Speed catalog verification and preserve coverage receipts. | The serial suite passed 3,686 tests with 202 skips. All 673 mirror checks matched. The collector retained its prior receipt under a native write limit. |
 | `caae7352` | Canonicalize retained PAX fields in source archives. | The serial suite passed 3,686 tests with 202 skips. Reversing retained PAX field order produced identical archive bytes. |
+| `eaea0662` | Qualify both MCP SDKs from the maintained package. | The serial suite passed 3,686 tests with 202 skips. Two ZIP exports matched byte for byte, and both SDKs passed both protocol modes after extraction. |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `caae7352` push completed 10 workflows and 57 jobs. All five Offline lanes and the coverage collector passed. The downloaded reports matched 186 exact source files. Seven workflows passed, and the three held gates retained their outcomes. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47070720862) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47070720862/job/144144032101)
 
 - The `b3d3f9d1` Windows Offline lane stopped at native source qualification. The Git checkout replay reproduced the hash mismatch by converting 334 lines in the normalized Cosmos mirror to CRLF. A scoped LF attribute preserved the exact existing blob under all three Git line-ending settings in the replay. The Windows hosted lane remains the platform confirmation. [Windows failure](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/46898967878/job/143522966708) · [Checkout control](../artifacts/research/2026-12-02/maintained-package-delivery/controls.json)
 
@@ -481,6 +484,21 @@ wheel contained four metadata members. [PAX and build controls](../artifacts/res
    that includes maintained code or upstream skill files, record the applicable
    terms and notices for that exact payload and verify their presence after
    installation. [Distribution inventory](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json) · [PEP 639](https://peps.python.org/pep-0639/)
+
+### Qualification evidence reads
+
+The qualification validator checks a document's size on the open file before
+reading it. It hashes and parses the same review bytes. Artifact and source
+checks stream file chunks. Across Python 3.11, 3.12 and 3.14, the 64 MiB retained
+artifact checked with under 266 KiB of peak Python allocations. All three
+runtimes rejected an oversized document before reading the contents. [Native controls](../artifacts/research/2026-12-03/bounded-qualification-reader/controls.json) · [Reproducer](../artifacts/research/2026-12-03/bounded-qualification-reader/reproduce.py) · [Python binary I/O](https://docs.python.org/3.14/library/io.html#io.BufferedIOBase.read)
+
+Run `python tools/validate_native_qualification_index.py --check --json` from the
+checkout to verify current source bindings and retained evidence. For an
+allocation comparison, run the reproducer with `PYTHONPATH=tools`, the specific
+validator implementation, and an existing scratch directory. Keep historical
+reviews at their recorded bytes when refreshing current source bindings.
+[Qualification index](../data/native_qualification_index.json)
 
 ### Committed overlay admission and code inventory
 

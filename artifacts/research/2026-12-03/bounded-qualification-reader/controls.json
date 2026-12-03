@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "source_baseline": "eaea06624452a7384761a9c9b46d806dcbc38bf6",
+  "measurement": "tracemalloc peak Python allocations on the same local Linux sparse-file fixture",
+  "official_standard_library_documentation": [
+    {
+      "url": "https://docs.python.org/3.14/library/io.html",
+      "http_status": 200,
+      "native_sha256": "b53f05dc4f5c136b4c0afeee5c372bd9ca7030796cd7a130e588959ddf8de699",
+      "reviewed_extracted_lines": [
+        [
+          298,
+          299
+        ]
+      ],
+      "scope": "A positive binary read size caps the number of bytes returned by the stream."
+    },
+    {
+      "url": "https://docs.python.org/3.14/library/hashlib.html",
+      "http_status": 200,
+      "native_sha256": "be70d3e08e3052a4500d25833ebd702f3ca73199de0e9712a33052e4fe72095c",
+      "reviewed_extracted_lines": [
+        [
+          170,
+          172
+        ]
+      ],
+      "scope": "Updating SHA-256 with several blocks represents the same bytes as hashing their concatenation."
+    },
+    {
+      "url": "https://docs.python.org/3.14/library/os.html",
+      "http_status": 200,
+      "native_sha256": "09d6213839a60c158ec2012eb74f39ac2305ab3ac3ecc10b472f4aadb0290d19",
+      "reviewed_extracted_lines": [
+        [
+          617,
+          620
+        ]
+      ],
+      "scope": "fstat reports status from the open file descriptor."
+    }
+  ],
+  "python_versions": {
+    "3.11.18": {
+      "former_reader": {
+        "validated_artifact_bytes": 67108864,
+        "artifact_validation_peak_python_bytes": 67119692,
+        "review_read_opens": 2,
+        "changed_review_rejected": true,
+        "oversized_document_bytes": 67108864,
+        "oversized_document_peak_python_bytes": 67114609,
+        "document_budget_bytes": 16777216,
+        "original_index_sha256": "496230e65d92f1c309363fab00a34d175cf6a4ce793d64963b328f2c067a434b"
+      },
+      "revised_reader": {
+        "validated_artifact_bytes": 67108864,
+        "artifact_validation_peak_python_bytes": 142024,
+        "review_read_opens": 1,
+        "changed_review_rejected": true,
+        "oversized_document_bytes": 67108864,
+        "oversized_document_peak_python_bytes": 6259,
+        "document_budget_bytes": 16777216,
+        "original_index_sha256": "496230e65d92f1c309363fab00a34d175cf6a4ce793d64963b328f2c067a434b"
+      }
+    },
+    "3.12.14": {
+      "former_reader": {
+        "validated_artifact_bytes": 67108864,
+        "artifact_validation_peak_python_bytes": 67122058,
+        "review_read_opens": 2,
+        "changed_review_rejected": true,
+        "oversized_document_bytes": 67108864,
+        "oversized_document_peak_python_bytes": 67114633,
+        "document_budget_bytes": 16777216,
+        "original_index_sha256": "496230e65d92f1c309363fab00a34d175cf6a4ce793d64963b328f2c067a434b"
+      },
+      "revised_reader": {
+        "validated_artifact_bytes": 67108864,
+        "artifact_validation_peak_python_bytes": 144400,
+        "review_read_opens": 1,
+        "changed_review_rejected": true,
+        "oversized_document_bytes": 67108864,
+        "oversized_document_peak_python_bytes": 6355,
+        "document_budget_bytes": 16777216,
+        "original_index_sha256": "496230e65d92f1c309363fab00a34d175cf6a4ce793d64963b328f2c067a434b"
+      }
+    },
+    "3.14.10": {
+      "former_reader": {
+        "validated_artifact_bytes": 67108864,
+        "artifact_validation_peak_python_bytes": 67117503,
+        "review_read_opens": 2,
+        "changed_review_rejected": true,
+        "oversized_document_bytes": 67108864,
+        "oversized_document_peak_python_bytes": 67112559,
+        "document_budget_bytes": 16777216,
+        "original_index_sha256": "496230e65d92f1c309363fab00a34d175cf6a4ce793d64963b328f2c067a434b"
+      },
+      "revised_reader": {
+        "validated_artifact_bytes": 67108864,
+        "artifact_validation_peak_python_bytes": 271239,
+        "review_read_opens": 1,
+        "changed_review_rejected": true,
+        "oversized_document_bytes": 67108864,
+        "oversized_document_peak_python_bytes": 134778,
+        "document_budget_bytes": 16777216,
+        "original_index_sha256": "496230e65d92f1c309363fab00a34d175cf6a4ce793d64963b328f2c067a434b"
+      }
+    }
+  },
+  "reproducer_sha256": "f14a93abc9444fe3c7d1134796f0ff7e9b30326a1eb0d432cf8d1be1de47ea49",
+  "validator_baseline_sha256": "e235ca458739a22571cfb4a3d771631800597e25a8e80eb3f4d575d7c10b7c05",
+  "validator_candidate_sha256": "51be4a4157cd4644ce32f161b1e12c849107f4be73832317ee2f281ca8250a51"
+}

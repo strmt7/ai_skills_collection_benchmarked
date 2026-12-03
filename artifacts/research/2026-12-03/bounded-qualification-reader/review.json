@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "eaea06624452a7384761a9c9b46d806dcbc38bf6",
+  "scope": "Qualification document byte budget, one-buffer review verification and parsing, and streamed artifact/source SHA-256.",
+  "source_sha256": {
+    "tools/validate_native_qualification_index.py": "51be4a4157cd4644ce32f161b1e12c849107f4be73832317ee2f281ca8250a51",
+    "tests/test_native_qualification_index.py": "9df10f2cb560926782d909ff720be010692456668f5e0a971df0842503f9f7f4",
+    "tools/_lib_b/hashing.py": "7a19e225c3df4a18bd1b6447a7b13783f2169b9d9628fb6d85cda04429ce0c35",
+    "artifacts/research/2026-12-03/bounded-qualification-reader/reproduce.py": "f14a93abc9444fe3c7d1134796f0ff7e9b30326a1eb0d432cf8d1be1de47ea49",
+    "docs/development-status.md": "3db2cb82fc140e33113c47dd472beb63e69773f54aa874e503f43590969f3c8f"
+  },
+  "artifacts": {
+    "controls.json": "332bfb673c8351dfc5f3b5d6f1926fe34fe8cdc2e994c4c1fb06f53aeb8cb48a"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/validate_native_qualification_index.py",
+      "first_line": 1,
+      "last_line": 134,
+      "sha256": "51be4a4157cd4644ce32f161b1e12c849107f4be73832317ee2f281ca8250a51"
+    },
+    {
+      "path": "tests/test_native_qualification_index.py",
+      "first_line": 1,
+      "last_line": 234,
+      "sha256": "9df10f2cb560926782d909ff720be010692456668f5e0a971df0842503f9f7f4"
+    },
+    {
+      "path": "tools/_lib_b/hashing.py",
+      "first_line": 1,
+      "last_line": 43,
+      "sha256": "7a19e225c3df4a18bd1b6447a7b13783f2169b9d9628fb6d85cda04429ce0c35"
+    },
+    {
+      "path": "artifacts/research/2026-12-03/bounded-qualification-reader/reproduce.py",
+      "first_line": 1,
+      "last_line": 113,
+      "sha256": "f14a93abc9444fe3c7d1134796f0ff7e9b30326a1eb0d432cf8d1be1de47ea49"
+    }
+  ],
+  "observations": [
+    "Both versions verified the same 64 MiB retained artifact, honored the same 16 MiB qualification-document budget, and rejected the same altered review.",
+    "The revised source and artifact hashes use the existing streaming helper. Peak Python allocations stayed below 272,000 bytes for the 64 MiB artifact on the three measured runtimes.",
+    "The revised reader inspects the open descriptor size before reading a document. It checks the digest and parses the same bytes from one read, and rejects a size change observed during the read."
+  ]
+}
