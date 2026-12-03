@@ -155,6 +155,10 @@ def configurations(home: Path) -> dict[str, dict[str, Any]]:
             "exclude_patterns": [".cocoindex_code/**"],
             "include_patterns": ["**/*"],
             "max_file_size": corpus.MAX_FILE_BYTES,
+            "language_overrides": [
+                {"ext": "cts", "lang": "typescript"},
+                {"ext": "mts", "lang": "typescript"},
+            ],
         },
     }
 
@@ -170,6 +174,13 @@ def configure(home: Path, base: Path, *, check: bool) -> None:
             retained_model = observed["embedding"]["model"]
             check_model_directory(Path(retained_model))
             value["embedding"]["model"] = retained_model
+        if (
+            check
+            and name == "tree/.cocoindex_code/settings.yml"
+            and isinstance(observed, dict)
+            and "language_overrides" not in observed
+        ):
+            value.pop("language_overrides")
         if observed != value:
             raise ValueError("Corpus configuration differs from its isolated local-only contract: " + name)
 

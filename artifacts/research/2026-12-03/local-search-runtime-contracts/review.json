@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "43b00e257bcd9abca117777de79eb14339c5ed4b",
+  "scope": "Isolated local search indexing, source-bound coordinates, and bounded admission of corpus files and pinned model weights.",
+  "source_sha256": {
+    "tools/cocoindex_runtime.py": "b3e0a32cb065b365dbcb4bf5c90fcd4875a56c20fd0c41d943bb4385d479d9ae",
+    "tools/prepare_crawl4ai_source.py": "f1f6112c67405e6bad1688c900af9b59565bc91cf16d69db9185e9bb2b684e16",
+    "tools/prepare_semantic_corpus.py": "1ca9a702063f8a0a3cb0c8e31cd2e292e193cde51527480f4da335afc0701351",
+    "tools/search_semantic_corpus.py": "06d73ef765845aac01ece8806a171a71e45fbe6b0664769738c4ab4e0f96fb7b",
+    "tests/test_cocoindex_provider.py": "6a099642383f2206c074e89df7bcaaf34df2df44732d9c0a1dc9ad8be3db15a8",
+    "tests/test_semantic_corpus.py": "3f5632ed138b8c728e6c61d1a53384aeb7003321d2e4112c5f0101877ab95525",
+    "tests/test_semantic_search.py": "8a1515037728dca57f4b8a3378ae38c94a71c0c596e72ba3fd8f15ff9ab5f40a",
+    "docs/semantic-navigation.md": "12f19772f7b98923dd15f1afb672432fd0c97be5b62ea6dacf25177f5415777f",
+    "docs/development-status.md": "b0754553d88b112632fc5b5344bb41fc461bc84fe3ba67b2793e6c0fbbd27dde",
+    "docs/development-history.md": "e70353621246895a9bfef38fc54a37e74b6f82b1c4b1482bcf29864c23e3c470"
+  },
+  "artifacts": {
+    "controls.json": "0ed75f1624af21d7523d729b38e395489d3a834c760697341632e9f433def1ce"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/cocoindex_runtime.py",
+      "first_line": 1,
+      "last_line": 347,
+      "sha256": "b3e0a32cb065b365dbcb4bf5c90fcd4875a56c20fd0c41d943bb4385d479d9ae"
+    },
+    {
+      "path": "tools/prepare_crawl4ai_source.py",
+      "first_line": 1,
+      "last_line": 239,
+      "sha256": "f1f6112c67405e6bad1688c900af9b59565bc91cf16d69db9185e9bb2b684e16"
+    },
+    {
+      "path": "tools/prepare_semantic_corpus.py",
+      "first_line": 1,
+      "last_line": 241,
+      "sha256": "1ca9a702063f8a0a3cb0c8e31cd2e292e193cde51527480f4da335afc0701351"
+    },
+    {
+      "path": "tools/search_semantic_corpus.py",
+      "first_line": 1,
+      "last_line": 241,
+      "sha256": "06d73ef765845aac01ece8806a171a71e45fbe6b0664769738c4ab4e0f96fb7b"
+    }
+  ],
+  "observations": [
+    "The pinned provider parsed all eight chunks in three .mts files using TypeScript. A .cts fixture and the previous index settings also remained searchable.",
+    "Native verification accepted ASCII, Unicode line separator and CRLF fixtures with the same physical line coordinates.",
+    "Bounded source and model reads preserved the existing digests and limits. A single tagged Git inventory returned the same paths in the full-checkout and deletion controls."
+  ]
+}

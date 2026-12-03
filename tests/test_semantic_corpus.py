@@ -49,10 +49,21 @@ def test_git_inventory_diagnostic_cannot_become_a_partial_corpus(repository, mon
     assert not output.exists()
 
 
-def test_tracked_deletion_is_excluded_but_remaining_sources_are_preserved(repository):
+def test_tracked_deletion_is_excluded_but_remaining_sources_are_preserved(repository, monkeypatch):
     root, output = repository
     subprocess.run(["git", "-C", str(root), "add", "skills"], check=True)
     (root / "skills/example/reference.md").unlink()
+    call_git = corpus.subprocess.run
+    commands = []
+
+    def observe_git(command, **kwargs):
+        commands.append(command)
+        return call_git(command, **kwargs)
+
+    monkeypatch.setattr(corpus.subprocess, "run", observe_git)
+    files = corpus.git_files(root)
+    assert "skills/example/SKILL.md" in files and "skills/example/reference.md" not in files
+    assert len(commands) == 1
     result = corpus.prepare(root, output, ["skills"], check=False)
     assert result["ok"] and result["selected_files"] == result["text_files"] == 2
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))

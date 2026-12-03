@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `6687fb6235b64579677ff1f1da7d57368884033a` as its published code baseline. The current update shortens the repository entry page and preserves evidence routes through the user guide. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/6687fb6235b64579677ff1f1da7d57368884033a) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `43b00e257bcd9abca117777de79eb14339c5ed4b` as its published code baseline. The current update improves local TypeScript search, physical source coordinates, and memory use during corpus and model verification. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/43b00e257bcd9abca117777de79eb14339c5ed4b) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -618,6 +618,20 @@ inventory, and historical adapter smoke manifest. The same check follows the
 main routes and verifies the evidence links remain reachable. Use the root
 README for the first read and the user guide when you need the replay, method,
 or provenance references. [User guide](README.md) · [Documentation contracts](../tests/test_documentation_contracts.py) · [GitHub README guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
+
+### Source-verified local search and CPU memory use
+
+The pinned native provider used TypeScript for all eight chunks across three
+`.mts` files. A separate `.cts` fixture also used TypeScript. Existing indexes
+remained queryable. Verification matched source lines in ASCII, CRLF and a file
+with a Unicode line separator inside a physical line. [Runtime controls](../artifacts/research/2026-12-03/local-search-runtime-contracts/controls.json) · [Navigation guide](semantic-navigation.md)
+
+Streaming the pinned model verification reduced peak Python allocations from
+about 90 MB to under 283 KB. The pinned model's 11 files kept the same size and
+digest identities. Bounded reads of 24 small source files reduced allocations
+from 4.2 MB to 1.1 MB and produced the same corpus manifest. A single tagged
+Git inventory returned the same selected paths and deletion results in the
+full checkout and the controlled fixture. [Python file hashing](https://docs.python.org/3.14/library/hashlib.html#hashlib.file_digest) · [Git inventory](https://git-scm.com/docs/git-ls-files)
 
 ### P8, P9, P10, and P11
 

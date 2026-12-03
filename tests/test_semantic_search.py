@@ -68,6 +68,20 @@ def test_exact_source_and_one_based_coordinates(bound):
     assert search.verify_response(response, base, manifest, [], 3)
 
 
+def test_unicode_separator_stays_inside_the_provider_line_span(bound):
+    root, base, _, response = bound
+    text = "precise\u2028evidence"
+    (root / "skills/source.md").write_bytes(f"first\r\n{text}\r\nlast\r\n".encode())
+    revised = base.with_name("unicode-index")
+    corpus.prepare(root, revised, ["skills"], check=False)
+    manifest = json.loads((revised / "manifest.json").read_bytes())
+    hit = response["results"][0]
+    hit["content"] = text
+    assert search.verify_response(response, revised, manifest, [], 3)
+    hit.update(start_line=3, end_line=3, content="last")
+    assert search.verify_response(response, revised, manifest, [], 3)
+
+
 @pytest.mark.parametrize(
     "change",
     [

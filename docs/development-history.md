@@ -55,10 +55,16 @@
 | `a1da445a` | Shorten the development handoff and publish the exact MCP and build receipts. | The serial suite passed 3,688 tests with 202 skips. The current read saved 6,645 pinned WordPiece tokens and preserved all 37 headings and 294 existing link occurrences. |
 | `c8b3235a` | Bind trial reports to the parsed result snapshot and prepare charts before publishing. | The serial suite passed 3,690 tests with 202 skips. Nine archived records reproduced all six output files. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/c8b3235a743fe5c58fa3cae2c374f5d11b7cb1ea) |
 | `6687fb62` | Verify canonical research inventories against their complete pinned packages and reduce ledger copying. | The serial suite passed 3,693 tests with 202 skips. The full ledger output reproduced for all 673 skills. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/6687fb6235b64579677ff1f1da7d57368884033a) |
+| `43b00e25` | Shorten the README and validate snapshot counts and evidence routes. | The serial suite passed 3,695 tests with 202 skips. The two pages use 308 fewer pinned WordPiece tokens and all 29 destinations remain reachable. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/43b00e257bcd9abca117777de79eb14339c5ed4b) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `6687fb62` push completed 10 workflows and 57 jobs. All five Offline
+  lanes and the coverage collector passed. The downloaded reports matched 186
+  exact source files. 7 workflows passed, with 3 held gates.
+  [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47094318063) · [Coverage job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47094318063/job/144224437984)
 
 - The `c8b3235a` push completed 10 workflows and 57 jobs. All five Offline
   lanes and the coverage collector passed. The downloaded reports matched 186

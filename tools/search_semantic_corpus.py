@@ -19,7 +19,7 @@ from typing import Any
 import prepare_semantic_corpus as corpus
 import yaml
 from _catalog_publication import checked_path
-from prepare_crawl4ai_source import runtime_sources
+from prepare_crawl4ai_source import digest_file, runtime_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 SEARCH_LIMITS = range(1, 21)
@@ -36,7 +36,8 @@ print(json.dumps({'response':msgspec.to_builtins(response),
 
 
 def _verify_source_span(hit: dict[str, Any], raw: bytes) -> None:
-    lines = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n").splitlines()
+    text = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    lines = text.removesuffix("\n").split("\n") if text else []
     start, end = hit["start_line"], hit["end_line"]
     if any(type(value) is not int for value in (start, end)) or not 1 <= start <= end <= len(lines):
         raise ValueError("invalid one-based source coordinates")
@@ -110,7 +111,7 @@ def local_environment(root: Path, base: Path, python: Path, providers: Path, pro
     if {p.relative_to(model).as_posix() for p in model.rglob("*") if p.is_file()} != set(expected):
         raise ValueError("local model inventory differs from the pinned proof")
     for name, digest in expected.items():
-        if hashlib.sha256(corpus.regular_file(model, name).read_bytes()).hexdigest() != digest:
+        if digest_file(corpus.regular_file(model, name)) != digest:
             raise ValueError("local model differs from the pinned proof")
     env = {key: value for key, value in os.environ.items() if not key.upper().startswith(("COCOINDEX_", "PYTHON"))}
     env.update(

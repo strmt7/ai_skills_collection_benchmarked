@@ -28,6 +28,12 @@ def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def digest_file(path: Path) -> str:
+    """Hash the exact file bytes without holding the whole payload in memory."""
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def runtime_sources(pin: dict[str, Any]) -> dict[str, str]:
     entries = pin["runtime_files"]
     sources = {entry["path"]: entry["sha256"] for entry in entries}
@@ -51,7 +57,7 @@ def files(directory: Path) -> dict[str, str]:
             if name in names:
                 if not stat.S_ISREG(info.st_mode):
                     raise ValueError("source stage contains a special file")
-                result[path.relative_to(directory).as_posix()] = digest(path.read_bytes())
+                result[path.relative_to(directory).as_posix()] = digest_file(path)
     return result
 
 

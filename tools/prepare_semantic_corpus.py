@@ -54,18 +54,38 @@ def fingerprint(path: Path) -> tuple[str, int]:
 
 
 def git_files(root: Path) -> list[str]:
-    def listing(*args: str) -> set[str]:
-        result = subprocess.run(
-            ["git", "-c", "core.longpaths=true", "-C", str(root), "ls-files", "-z", *args],
-            capture_output=True,
-            timeout=60,
-            check=True,
-        )
-        if result.stderr.strip():
-            raise ValueError("incomplete Git file inventory: diagnostics reported; corpus preparation refused")
-        return {canonical_name(name.decode("utf-8")) for name in result.stdout.split(b"\0") if name}
-
-    return sorted(listing("--cached", "--others", "--exclude-standard") - listing("--deleted"))
+    result = subprocess.run(
+        [
+            "git",
+            "-c",
+            "core.longpaths=true",
+            "-C",
+            str(root),
+            "ls-files",
+            "-z",
+            "-t",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+            "--deleted",
+        ],
+        capture_output=True,
+        timeout=60,
+        check=True,
+    )
+    if result.stderr.strip():
+        raise ValueError("incomplete Git file inventory: diagnostics reported; corpus preparation refused")
+    if result.stdout and not result.stdout.endswith(b"\0"):
+        raise ValueError("incomplete Git file inventory: unterminated tagged record")
+    present: set[str] = set()
+    deleted: set[str] = set()
+    for record in result.stdout.split(b"\0")[:-1]:
+        tag, separator, raw_name = record.partition(b" ")
+        if not separator or tag not in {b"H", b"S", b"M", b"R", b"?"}:
+            raise ValueError("incomplete Git file inventory: unexpected tagged record")
+        name = canonical_name(raw_name.decode("utf-8"))
+        (deleted if tag == b"R" else present).add(name)
+    return sorted(present - deleted)
 
 
 def inventory(root: Path, prefixes: list[str]) -> dict[str, Any]:
@@ -85,8 +105,8 @@ def inventory(root: Path, prefixes: list[str]) -> dict[str, Any]:
             reason = "larger_than_4_mib"
         else:
             with path.open("rb") as stream:
-                data = stream.read(MAX_FILE_BYTES + 1)
-            if hashlib.sha256(data).hexdigest() != digest:
+                data = stream.read(size + 1)
+            if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError(f"input changed while reading: {name}")
             if b"\0" in data:
                 reason = "contains_nul"
@@ -167,8 +187,8 @@ def prepare(root: Path, output: Path, prefixes: list[str], *, check: bool) -> di
             if record["excluded_reason"] is not None:
                 continue
             with regular_file(root, name).open("rb") as stream:
-                data = stream.read(MAX_FILE_BYTES + 1)
-            if hashlib.sha256(data).hexdigest() != record["sha256"]:
+                data = stream.read(record["bytes"] + 1)
+            if len(data) != record["bytes"] or hashlib.sha256(data).hexdigest() != record["sha256"]:
                 raise ValueError(f"input changed before copying: {name}")
             target = tree / name
             target.parent.mkdir(parents=True, exist_ok=True)

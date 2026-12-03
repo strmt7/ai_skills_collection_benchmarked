@@ -30,8 +30,6 @@
       },
       "sources": [
         "tools/cocoindex_tool.py",
-        "tools/cocoindex_runtime.py",
-        "tests/test_cocoindex_provider.py",
         ".agents/skills/cocoindex-code-search/SKILL.md"
       ]
     },
@@ -608,9 +606,7 @@
         "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab"
       },
       "sources": [
-        "tests/test_semantic_search.py",
-        "tools/_linux_provider_process.py",
-        "tools/search_semantic_corpus.py"
+        "tools/_linux_provider_process.py"
       ]
     },
     {
@@ -1008,7 +1004,6 @@
         "sha256": "86549e46aeb66da816698432d794a4acfc6d872a63a458c9e9bcc44f43e198fc"
       },
       "sources": [
-        "tools/prepare_crawl4ai_source.py",
         "tools/verify_crawl4ai_wheel.py",
         "tools/crawl4ai_runtime.py",
         "tests/test_crawl4ai_source.py",
@@ -1234,7 +1229,24 @@
         "docs/README.md",
         "tools/validate_catalog.py",
         "tests/test_documentation_contracts.py",
-        "tests/test_catalog_reference_validation.py",
+        "tests/test_catalog_reference_validation.py"
+      ]
+    },
+    {
+      "id": "local-search-runtime-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-03/local-search-runtime-contracts/review.json",
+        "sha256": "809e7a273f3af53550129cbcb94466c7d2fe0e01b3a0b2722ae4d08661a18b49"
+      },
+      "sources": [
+        "tools/cocoindex_runtime.py",
+        "tools/prepare_crawl4ai_source.py",
+        "tools/prepare_semantic_corpus.py",
+        "tools/search_semantic_corpus.py",
+        "tests/test_cocoindex_provider.py",
+        "tests/test_semantic_corpus.py",
+        "tests/test_semantic_search.py",
+        "docs/semantic-navigation.md",
         "docs/development-status.md",
         "docs/development-history.md"
       ]
@@ -1346,8 +1358,10 @@
       },
       "superseded_sources": [
         "docs/installation.md",
+        "tests/test_cocoindex_provider.py",
         "tests/test_semantic_search.py",
         "toolchains/cocoindex-code/README.md",
+        "tools/cocoindex_runtime.py",
         "tools/search_semantic_corpus.py"
       ]
     },
@@ -1902,6 +1916,7 @@
         "tests/test_crawl4ai_source.py",
         "toolchains/crawl4ai/README.md",
         "tools/crawl4ai_capture.py",
+        "tools/prepare_crawl4ai_source.py",
         "tools/verify_crawl4ai_wheel.py"
       ]
     },
@@ -2021,6 +2036,9 @@
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
         "tools/_linux_provider_process.py",
+        "tools/cocoindex_runtime.py",
+        "tools/prepare_crawl4ai_source.py",
+        "tools/prepare_semantic_corpus.py",
         "tools/search_semantic_corpus.py"
       ]
     },
@@ -2042,7 +2060,9 @@
       "superseded_sources": [
         ".github/workflows/cocoindex-provider.yml",
         "tools/_linux_provider_process.py",
-        "tools/cocoindex_linux_search.py"
+        "tools/cocoindex_linux_search.py",
+        "tools/cocoindex_runtime.py",
+        "tools/search_semantic_corpus.py"
       ]
     },
     {
@@ -2052,10 +2072,14 @@
       },
       "superseded_sources": [
         "docs/agent-tools.md",
+        "tests/test_semantic_search.py",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
         "tools/_linux_provider_process.py",
-        "tools/cocoindex_linux_search.py"
+        "tools/cocoindex_linux_search.py",
+        "tools/cocoindex_runtime.py",
+        "tools/prepare_semantic_corpus.py",
+        "tools/search_semantic_corpus.py"
       ]
     },
     {
@@ -2133,7 +2157,9 @@
       "superseded_sources": [
         ".github/workflows/cocoindex-provider.yml",
         "tools/_linux_provider_process.py",
-        "tools/cocoindex_linux_search.py"
+        "tools/cocoindex_linux_search.py",
+        "tools/cocoindex_runtime.py",
+        "tools/search_semantic_corpus.py"
       ]
     },
     {
@@ -2200,9 +2226,11 @@
         "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab"
       },
       "superseded_sources": [
+        "tests/test_semantic_search.py",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
-        "tools/cocoindex_linux_search.py"
+        "tools/cocoindex_linux_search.py",
+        "tools/search_semantic_corpus.py"
       ]
     },
     {
@@ -2540,7 +2568,8 @@
         "sha256": "86549e46aeb66da816698432d794a4acfc6d872a63a458c9e9bcc44f43e198fc"
       },
       "superseded_sources": [
-        "docs/agent-tools.md"
+        "docs/agent-tools.md",
+        "tools/prepare_crawl4ai_source.py"
       ]
     },
     {
@@ -2693,6 +2722,16 @@
       "review": {
         "path": "artifacts/research/2026-12-03/ledger-resource-revalidation/review.json",
         "sha256": "d8dc387e3f9fffe8a23025bab1d199076a36d0a298d94b6e11fc618b1a8e8f77"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/readme-entrypoints/review.json",
+        "sha256": "cfa94d48fb9713094a8c18a3e6cf5f19c37c337ebbf744d388629f3bc9348171"
       },
       "superseded_sources": [
         "docs/development-history.md",

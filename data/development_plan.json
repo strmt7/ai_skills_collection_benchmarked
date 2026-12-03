@@ -954,6 +954,11 @@
           "path": "artifacts/research/2026-12-03/bounded-qualification-reader/review.json",
           "sha256": "2ed821fd8d15c205bf5dfbefe18143363ec436da12fdf793966882f412e058ba",
           "scope": "Exact review-byte verification and bounded qualification document and artifact reads on Python 3.11, 3.12 and 3.14."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/local-search-runtime-contracts/review.json",
+          "sha256": "809e7a273f3af53550129cbcb94466c7d2fe0e01b3a0b2722ae4d08661a18b49",
+          "scope": "Correct language and physical line selection, bounded CPU model admission and byte-identical corpus inventory."
         }
       ]
     },

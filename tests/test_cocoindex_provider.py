@@ -15,6 +15,7 @@ import cocoindex_runtime as runtime
 import cocoindex_tool as launcher
 import prepare_cocoindex_source as source
 import pytest
+import search_semantic_corpus as search
 import verify_cocoindex_wheel as wheel
 
 
@@ -228,10 +229,42 @@ def test_model_hash_records_reject_duplicate_paths(local_model):
         runtime.check_model(home)
 
 
-def test_provider_recovery_keeps_an_existing_pinned_model_binding_without_rewriting_it(local_model):
+def test_model_checks_do_not_read_weights_as_one_bytes_object(local_model, monkeypatch):
+    root, home, _ = local_model
+    base = root / ".venv/corpus"
+    runtime.configure(home, base, check=False)
+    python = home / "runtime/bin/python"
+    python.parent.mkdir(parents=True)
+    python.write_bytes(b"fixture executable path")
+    packages = home / "runtime/lib/site-packages"
+    packages.mkdir(parents=True)
+    weights = home / "model/model.safetensors"
+    read_bytes = Path.read_bytes
+
+    def read_small_file(path: Path) -> bytes:
+        assert path != weights
+        return read_bytes(path)
+
+    monkeypatch.setattr(Path, "read_bytes", read_small_file)
+    assert runtime.check_model(home)["model_files_admitted"] == 2
+    environment = search.local_environment(root, base, python, packages, root / "toolchains/cocoindex-code/model.json")
+    assert environment["HF_HUB_OFFLINE"] == environment["TRANSFORMERS_OFFLINE"] == "1"
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_provider_recovery_keeps_an_existing_pinned_model_binding_without_rewriting_it(local_model, legacy):
     root, original, _ = local_model
     base = root / ".venv/corpus"
     runtime.configure(original, base, check=False)
+    settings = base / "tree/.cocoindex_code/settings.yml"
+    value = json.loads(settings.read_bytes())
+    assert value["language_overrides"] == [
+        {"ext": "cts", "lang": "typescript"},
+        {"ext": "mts", "lang": "typescript"},
+    ]
+    if legacy:
+        del value["language_overrides"]
+        settings.write_text(json.dumps(value), encoding="utf-8")
     before = {path.relative_to(base).as_posix(): path.read_bytes() for path in base.rglob("*") if path.is_file()}
     runtime.configure(root / ".venv/replacement-provider", base, check=True)
     assert {

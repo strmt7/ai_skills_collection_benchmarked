@@ -1,18 +1,40 @@
 # Source-verified CocoIndex navigation
 
 Use semantic search to locate candidates, then inspect exact source and nearby
-tests. The development corpus selects `included/skills`, `included/improved`
-and `tools`; it excludes owner repositories and sealed benchmark holdouts.
-Test navigation remains a separate step because `tests` is outside this corpus.
+tests. Select the files you need before building a search corpus.
 
-The current qualified provider is CocoIndex 1.0.25 / CocoIndex Code 0.2.42 on
-Python 3.14.8, with a hash-bound local CPU model, offline inference and usage
-tracking disabled. Complete selected-resource coverage is recorded separately
-from retrieval behavior. It does not establish model or skill effectiveness.
+## Managed Linux CPU search
+
+The managed Linux x86_64 profile uses CocoIndex Code `0.2.44+catalog.local1`
+with CPython 3.13.18 and a pinned local model. Follow the [Linux setup
+instructions](../toolchains/cocoindex-code/linux.md), then index the files you
+need and retain the search receipt.
+
+```sh
+python3 tools/cocoindex_linux_search.py index --corpus .venv/semantic/task-a \
+  --prefix tools/search_semantic_corpus.py --prefix docs/agent-tools.md
+python3 tools/cocoindex_linux_search.py search --corpus .venv/semantic/task-a \
+  --query 'How are returned source spans verified?' --limit 5 \
+  --summary --output .venv/research/task-a-search.json
+```
+
+New corpora parse `.mts` and `.cts` as TypeScript. Existing indexes remain
+queryable. Search verifies hits against exact physical lines in the selected
+source, including CRLF files and files with Unicode separators inside a line.
+[Linux indexing controls](../artifacts/research/2026-12-03/local-search-runtime-contracts/controls.json)
+
+## Retained Windows client evidence
+
+The 7 October Windows qualification used CocoIndex 1.0.25 and CocoIndex Code
+0.2.42 on Python 3.14.8, with a hash-bound local CPU model, offline inference
+and usage tracking disabled. Its selected-resource and retrieval receipts
+support source navigation. Use the independent benchmark results for claims
+about skill effectiveness. [Benchmark results](benchmark-results.md)
+The retained corpus selected `included/skills`, `included/improved`, and
+`tools`. Test navigation used a separate lookup.
 
 Use [search_semantic_corpus.py](../tools/search_semantic_corpus.py) with the
-explicit local provider and a fresh prepared corpus. For the qualified local
-7 October development environment:
+explicit local provider and a fresh prepared corpus for this retained setup.
 
 ```powershell
 & .venv/environments/latest-tools/Scripts/python.exe tools/search_semantic_corpus.py `

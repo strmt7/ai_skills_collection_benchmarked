@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "source_baseline": "43b00e257bcd9abca117777de79eb14339c5ed4b",
+  "typescript_modules": {
+    "baseline": {
+      "file_count": 3,
+      "languages": {
+        "text": 8
+      },
+      "matches": [
+        {
+          "path": "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+          "start_line": 12,
+          "end_line": 34
+        },
+        {
+          "path": "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+          "start_line": 42,
+          "end_line": 56
+        },
+        {
+          "path": "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+          "start_line": 1,
+          "end_line": 10
+        },
+        {
+          "path": "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+          "start_line": 36,
+          "end_line": 44
+        },
+        {
+          "path": "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+          "start_line": 56,
+          "end_line": 72
+        }
+      ],
+      "source_sha256": {
+        "benchmarks/component-controls/backend/adapters/source-prefix.mts": "a9193bd8b17eb5b6984af737ff1faea3f37167f3d47a9885be3beb2afc7e9d2a",
+        "benchmarks/component-controls/backend/adapters/source-suffix.mts": "cc87b6fa58f4cf7c3aeab0bc90be4d910e12dd9b4835ba66027135ebfebda047",
+        "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts": "a3c48e5cbda3f9ca0295557674998d575fa570c9c8503b0ce9f535e5331497af"
+      },
+      "overrides": []
+    },
+    "candidate": {
+      "file_count": 3,
+      "languages": {
+        "typescript": 8
+      },
+      "matches": [
+        {
+          "path": "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+          "start_line": 9,
+          "end_line": 34
+        },
+        {
+          "path": "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+          "start_line": 48,
+          "end_line": 58
+        },
+        {
+          "path": "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+          "start_line": 1,
+          "end_line": 10
+        },
+        {
+          "path": "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+          "start_line": 36,
+          "end_line": 48
+        },
+        {
+          "path": "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
+          "start_line": 57,
+          "end_line": 72
+        }
+      ],
+      "source_sha256": {
+        "benchmarks/component-controls/backend/adapters/source-prefix.mts": "a9193bd8b17eb5b6984af737ff1faea3f37167f3d47a9885be3beb2afc7e9d2a",
+        "benchmarks/component-controls/backend/adapters/source-suffix.mts": "cc87b6fa58f4cf7c3aeab0bc90be4d910e12dd9b4835ba66027135ebfebda047",
+        "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts": "a3c48e5cbda3f9ca0295557674998d575fa570c9c8503b0ce9f535e5331497af"
+      },
+      "overrides": [
+        {
+          "ext": "cts",
+          "lang": "typescript"
+        },
+        {
+          "ext": "mts",
+          "lang": "typescript"
+        }
+      ]
+    }
+  },
+  "commonjs_typescript": {
+    "baseline": {
+      "native_language": "text",
+      "source_bound_hits": 1
+    },
+    "candidate": {
+      "native_language": "typescript",
+      "source_bound_hits": 1
+    },
+    "fixture_sha256": "0603cdca2cb05d986ff8d4fdb6d3164298c21ad0401ebdb53c393d7a23f93e98"
+  },
+  "physical_lines": {
+    "ascii": {
+      "former_passed": true,
+      "revised_passed": true,
+      "start_line": 1,
+      "end_line": 8,
+      "retained_unicode_line_separator": false
+    },
+    "unicode": {
+      "former_passed": false,
+      "revised_passed": true,
+      "start_line": 1,
+      "end_line": 8,
+      "retained_unicode_line_separator": true
+    },
+    "crlf": {
+      "former_passed": true,
+      "revised_passed": true,
+      "start_line": 1,
+      "end_line": 8,
+      "retained_unicode_line_separator": false
+    }
+  },
+  "pinned_model_verification": {
+    "baseline": {
+      "model_files": 11,
+      "model_revision": "d8c86521100d3556476a063fc2342036d45c106f",
+      "model_weights_bytes": 90272656,
+      "inventory_peak_python_bytes": 90289019,
+      "search_environment_peak_python_bytes": 90291990,
+      "offline_settings_verified": true
+    },
+    "candidate": {
+      "model_files": 11,
+      "model_revision": "d8c86521100d3556476a063fc2342036d45c106f",
+      "model_weights_bytes": 90272656,
+      "inventory_peak_python_bytes": 279377,
+      "search_environment_peak_python_bytes": 282411,
+      "offline_settings_verified": true
+    }
+  },
+  "bounded_corpus_reads": {
+    "baseline": {
+      "selected_small_files": 24,
+      "small_preparation_peak_python_bytes": 4218896,
+      "same_limit_acceptances": [
+        4194304,
+        4194305
+      ],
+      "small_manifest_sha256": "eb33438d7ea08b94c946868877a68010dc5e3210161d3d24124ef5ef4423dc21"
+    },
+    "candidate": {
+      "selected_small_files": 24,
+      "small_preparation_peak_python_bytes": 1073257,
+      "same_limit_acceptances": [
+        4194304,
+        4194305
+      ],
+      "small_manifest_sha256": "eb33438d7ea08b94c946868877a68010dc5e3210161d3d24124ef5ef4423dc21"
+    }
+  },
+  "git_inventory": {
+    "checkout_paths": 23364,
+    "identical_lists": true,
+    "median_seconds": {
+      "baseline": 0.210613,
+      "candidate": 0.210172
+    },
+    "trials_seconds": {
+      "baseline": [
+        0.243723,
+        0.203652,
+        0.215086,
+        0.258114,
+        0.192519,
+        0.215022,
+        0.206204,
+        0.203641
+      ],
+      "candidate": [
+        0.218096,
+        0.212338,
+        0.220369,
+        0.22987,
+        0.193284,
+        0.20293,
+        0.195711,
+        0.208006
+      ]
+    }
+  },
+  "git_inventory_fixtures": {
+    "whole_checkout": {
+      "total_files": 23361,
+      "tags": {
+        "?": 5,
+        "H": 23356
+      }
+    },
+    "fixture": {
+      "total_files": 3,
+      "tags": {
+        "?": 1,
+        "H": 3,
+        "R": 1
+      }
+    },
+    "byte_safe_single_inventory_equivalent": true
+  },
+  "native_provider_sources": {
+    "publisher_release": "https://github.com/cocoindex-io/cocoindex-code/releases/tag/v0.2.44",
+    "publisher_source_archive": "https://files.pythonhosted.org/packages/d7/45/8a8122a7ebef124c810bcbab9a6cc69601c6db387c0abee4cf260c22c7aa/cocoindex_code-0.2.44.tar.gz",
+    "publisher_source_sha256": "1e82bdb96e7f5d7571fe3fcbbcff21746e4636f02dd4967f2d82f5e389956688",
+    "installed_provider": "0.2.44+catalog.local1",
+    "audited_files_match_upstream_and_installed": true,
+    "files": {
+      "src/cocoindex_code/settings.py": {
+        "sha256": "6879ff28ae546227156a616de244196d4ee224b6cf4876ce39f3f6cb5ba134d2",
+        "reviewed_lines": [
+          [
+            145,
+            160
+          ],
+          [
+            622,
+            641
+          ]
+        ]
+      },
+      "src/cocoindex_code/indexer.py": {
+        "sha256": "ad29011af29ffb7e78fa26aa4fff2c4a079fdc156e7c43fbc1dca47b11389a04",
+        "reviewed_lines": [
+          [
+            39,
+            60
+          ],
+          [
+            126,
+            132
+          ]
+        ]
+      }
+    }
+  },
+  "detached_module_projection": {
+    "collection_revision": "6687fb6235b64579677ff1f1da7d57368884033a",
+    "published_linux_cocoindex_zip_sha256": "a675c175b33a170f02158b46917b1d0085aad943194e7b1f7e4470787eff1e75",
+    "verified_cli_help_commands": [
+      "cocoindex_linux_search.py",
+      "search_semantic_corpus.py",
+      "prepare_semantic_corpus.py",
+      "setup_cocoindex_linux.py"
+    ],
+    "prospective_module_paths": [
+      "tools/cocoindex_runtime.py",
+      "tools/prepare_crawl4ai_source.py",
+      "tools/prepare_semantic_corpus.py",
+      "tools/search_semantic_corpus.py"
+    ],
+    "projected_modules_imported_from_detached_path": true,
+    "direct_package_relative_hash_verified": true,
+    "detached_projection_contains_no_extra_runtime_modules": true,
+    "provider_requests": 0
+  },
+  "official_references": {
+    "git": {
+      "url": "https://git-scm.com/docs/git-ls-files",
+      "status_code": 200,
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "a0420fc1dda75c335504aca03a4d3b686a0f16028ab96eae5fe600fc7d339bc6",
+      "reviewed_markdown_ranges": [
+        [
+          259,
+          282
+        ]
+      ],
+      "observed_on": "2026-12-03"
+    },
+    "hashlib": {
+      "url": "https://docs.python.org/3.14/library/hashlib.html",
+      "http_status": 200,
+      "native_sha256": "be70d3e08e3052a4500d25833ebd702f3ca73199de0e9712a33052e4fe72095c",
+      "reviewed_extracted_lines": [
+        [
+          213,
+          220
+        ]
+      ],
+      "scope": "Python file_digest consumes a binary file object and returns the hash without requiring a caller-allocated full file buffer."
+    },
+    "stdtypes": {
+      "url": "https://docs.python.org/3.14/builtins/stdtypes.html",
+      "status_code": 200,
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "852bb7fcaf5c74e7542fe941d62a5c3e46e113bebd3d3c55e534baa9de21ab6a",
+      "reviewed_markdown_ranges": [
+        [
+          1550,
+          1550
+        ],
+        [
+          1562,
+          1562
+        ]
+      ],
+      "observed_on": "2026-12-03"
+    }
+  },
+  "new_model_requests": 0,
+  "new_counted_benchmark_attempts": 0
+}
