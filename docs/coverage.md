@@ -25,11 +25,11 @@ outcome. [Trial protocol](agent-trial-protocol.md) · [Missing-data sensitivity 
 
 ## Verify the hosted measurement
 
-The producer snapshots the tracked Python tooling before and after pytest.
-A passing measurement includes `coverage.xml` and a receipt identifying the
-commit, matrix lane, report SHA-256 and measured source SHA-256 values. The
-collector checks each of the five expected lanes against the checkout and
-verifies report location, source identity, measured lines and declared totals.
+The producer checks raw Python source bytes against the committed Git blobs
+before and after pytest. A passing measurement writes `coverage.xml` and a
+receipt with the commit, matrix lane, report SHA-256 and source SHA-256 values.
+The collector checks committed source bytes independently and verifies each
+lane's report location, source identity, measured lines and declared totals.
 It stages the bundle receipt before replacing the output. It emits upload
 paths after validation and successful receipt handling.
 [Collector controls](../artifacts/research/2026-12-02/coverage-receipt-replacement/controls.json) · [Hosted evidence](development-history.md#integration-evidence)

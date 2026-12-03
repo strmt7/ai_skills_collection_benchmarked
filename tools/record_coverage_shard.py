@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import subprocess
@@ -16,6 +15,7 @@ from validate_coverage_bundle import (
     LANE_PATTERN,
     ROOT,
     SHARD_RECEIPT,
+    committed_tool_sources,
     git_output,
     inspect_report,
     shard_receipt,
@@ -48,15 +48,7 @@ def snapshot_sources(root: Path) -> tuple[str, dict[str, str]]:
     revision = source_revision(root)
     if git_output(root, "diff", "--no-ext-diff", "--name-only", revision, "--", "tools/"):
         raise ValueError("coverage measurement requires an unchanged tools checkout")
-    files = git_output(root, "ls-tree", "-rz", "--name-only", revision, "--", "tools/")
-    sources = {
-        name: hashlib.sha256((root / name).read_bytes()).hexdigest()
-        for name in files.decode("utf-8").split("\0")
-        if name.endswith(".py")
-    }
-    if not sources:
-        raise ValueError("no tracked Python tooling sources to measure")
-    return revision, sources
+    return revision, committed_tool_sources(root, revision)
 
 
 def measure(root: Path, directory: Path, lane: str, pytest_args: Sequence[str]) -> int:
@@ -120,7 +112,13 @@ def measure(root: Path, directory: Path, lane: str, pytest_args: Sequence[str]) 
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Define the coverage producer interface."""
+    """Declare the checkout, lane, and pytest options for one producer.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for one coverage measurement command.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--directory", type=Path, required=True)

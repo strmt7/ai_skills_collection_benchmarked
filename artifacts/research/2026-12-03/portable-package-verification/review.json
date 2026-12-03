@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+  "scope": "Portable ZIP and coverage verification, implementation plan inventory, and scoped GitLab dependency checks.",
+  "source_sha256": {
+    "tools/package_skills.py": "5188ba7783a2bd83a4502a162fcb9773e2f4d5e5bbd700c9fc292d0d890760c9",
+    "tests/test_package_skills.py": "1a9b4273b454693cdb893963b772c9b546f843e8e381f464383cc929789f6f0a",
+    "docs/installation.md": "92f34fbebb4bc9bfd4a541789549c282930b6e696cfdf0692a98d53f5d6c136d",
+    "docs/improvement-plan.md": "e06a50a0bc243033cf00297e1c792b09fb16d6eae0837d6b19ef26f31e872e64",
+    "tools/record_coverage_shard.py": "cc82d7463cd205fe7ef059483792b323ea9f527fd428d0f19b756b902edb96e0",
+    "tools/validate_coverage_bundle.py": "ef53fd2f8be08398c61c350bd4a411b8993b4f2c047c21c934b1a42cd60193f1",
+    "tests/test_coverage_bundle.py": "b25a85194633ef72079988353b587f2d9cd76487c68ced44be6593ea0173c8a8",
+    "docs/coverage.md": "1ff186246cd8a27f41d3f0a9558eda2d7d3cc432855ecd23bd8f5df420e94ecb",
+    "docs/development-status.md": "f996fb1ef4fa68a84f3853ee5084f9267ee41291823f15c08f85fd665bbfb3da",
+    "docs/development-history.md": "f7132c3b409be0af1e43dbe888fbf682a0310314156708426b6a70b8c219eb05"
+  },
+  "artifacts": {
+    "controls.json": "30ab280068e7f5daf809f2413ec2a4618d2ca27a4188c2817337769b8bbc548e",
+    "gitlab-lock-controls.json": "f31e086cb1b1f13eedd142947e2e437975554a6e5ded4c6aa0986e47632d72dc",
+    "coverage-source-controls.json": "60db63c8b5cb61a7c3ce4d9a6d671eedc777371acd45d6b54540a56edcf0202b"
+  },
+  "observations": [
+    "The baseline accepted non-integer member sizes and rejected valid maintained URLs after the upstream repository rename.",
+    "Current exports validate the upstream repository against the pinned lock. Historical exports retain their recorded source links.",
+    "Two valid sample ZIPs remained byte-identical across the change.",
+    "All 29 portable maintained skills exported, verified and extracted with original provenance bytes intact.",
+    "The two checkout-only native validation repairs retain their documented installation route.",
+    "The authored heading audit found zero missing local fragments.",
+    "Pinned Bundler classified 746 lock records and 1,313 declared dependency edges without installing dependencies.",
+    "The coverage commands reject alternate raw checkout bytes even when Git line-ending filters hide the difference."
+  ]
+}

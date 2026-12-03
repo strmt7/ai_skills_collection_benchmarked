@@ -317,6 +317,56 @@ def test_verify_rejects_inconsistent_delivery_metadata(
         package_skills.verify(changed)
 
 
+@pytest.mark.parametrize(
+    ("defect", "error"),
+    [
+        ("missing-manifest", "Package manifest is missing"),
+        ("skill-record", "A packaged skill must be a JSON object"),
+        ("source-notice", "inconsistent source or entrypoint"),
+        ("file-record", "Package file metadata must be a JSON object"),
+        ("noninteger-size", "Package file metadata differs"),
+        ("boolean-size", "Package file metadata differs"),
+    ],
+)
+def test_malformed_manifest_fails_verification_and_extraction(
+    published_source: Path, tmp_path: Path, defect: str, error: str
+) -> None:
+    clean, changed = tmp_path / "clean.zip", tmp_path / "changed.zip"
+    package_skills.export(published_source, ["example-skill"], clean)
+    with zipfile.ZipFile(clean) as original, zipfile.ZipFile(changed, "x") as replacement:
+        manifest = json.loads(original.read(package_skills.MANIFEST))
+        for item in original.infolist():
+            if item.filename != package_skills.MANIFEST:
+                replacement.writestr(item, original.read(item))
+
+        filename = "docs/agent-tools.md"
+        if defect == "skill-record":
+            manifest["skills"][0] = None
+        elif defect == "source-notice":
+            manifest["skills"][0]["source_notice"] = []
+        elif defect == "file-record":
+            manifest["files"][filename] = None
+        elif defect == "noninteger-size":
+            row = manifest["files"][filename]
+            row["bytes"] = float(row["bytes"])
+        elif defect == "boolean-size":
+            manifest["files"]["empty.txt"] = {
+                "mode": "100644",
+                "bytes": False,
+                "sha256": hashlib.sha256(b"").hexdigest(),
+            }
+            package_skills.put(replacement, "empty.txt", b"", "100644")
+        if defect != "missing-manifest":
+            package_skills.put(replacement, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
+
+    with pytest.raises(ValueError, match=error):
+        package_skills.verify(changed)
+    destination = tmp_path / "installation"
+    with pytest.raises(ValueError, match=error):
+        package_skills.extract(changed, destination)
+    assert not destination.exists() and not list(tmp_path.glob(".skill-install-*"))
+
+
 def test_failed_export_leaves_existing_user_files_untouched(published_source: Path, tmp_path: Path) -> None:
     missing = tmp_path / "missing.zip"
     with pytest.raises(ValueError, match="catalog entry"):
@@ -432,11 +482,13 @@ def _commit_fixture_paths(root: Path, paths: list[str], executable: str | None =
         )
 
 
-def _maintained_fixture(root: Path, historical: bool = False) -> dict[str, Any]:
+def _maintained_fixture(root: Path, historical: bool = False, upstream: str | None = None) -> dict[str, Any]:
     git = package_skills.git_bytes
     digest = package_skills.build_catalog.sha256_normalized_bytes
     current_source = git(root, "show", f"HEAD:{ENTRY['mirrored_path']}/SKILL.md")
-    current_entry = dict(ENTRY, skill_file_sha256=digest(current_source))
+    current_repo = upstream if upstream and not historical else ENTRY["source_repo"]
+    current_url = f"https://github.com/{current_repo}/blob/{ENTRY['commit_sha']}/{ENTRY['source_path']}"
+    current_entry = dict(ENTRY, skill_file_sha256=digest(current_source), immutable_source_url=current_url)
     original = current_source.replace(b"\n", b"\r\n")
     source = current_entry
     payloads = {
@@ -453,7 +505,7 @@ def _maintained_fixture(root: Path, historical: bool = False) -> dict[str, Any]:
     if historical:
         original += b"Historical version.\r\n"
         revision = "d" * 40
-        url = f"https://github.com/{ENTRY['source_repo']}/blob/{revision}/{ENTRY['source_path']}"
+        url = f"https://github.com/{upstream or ENTRY['source_repo']}/blob/{revision}/{ENTRY['source_path']}"
         source = dict(current_entry, commit_sha=revision, immutable_source_url=url, skill_file_sha256=digest(original))
         snapshot = "artifacts/source-history/fixture/original-SKILL.md"
         payloads[snapshot] = original
@@ -476,6 +528,7 @@ def _maintained_fixture(root: Path, historical: bool = False) -> dict[str, Any]:
     payloads[ORIGINAL] = original
     lock = json.loads(git(root, "show", "HEAD:data/source_lock.json"))
     lock["sources"][0]["skills"] = [current_entry]
+    lock["sources"][0]["origin_url"] = f"https://github.com/{current_repo}.git"
     payloads["data/source_lock.json"] = package_skills.json_bytes(lock)
     declared = {
         name.removeprefix(OVERLAY + "/"): digest(data)
@@ -504,11 +557,13 @@ def _maintained_fixture(root: Path, historical: bool = False) -> dict[str, Any]:
     return item
 
 
-@pytest.mark.parametrize("historical", [False, True])
+@pytest.mark.parametrize(
+    ("historical", "upstream"), [(False, None), (True, None), (False, "example/renamed"), (True, "archive/example")]
+)
 def test_maintained_export_preserves_original_source_and_relational_routes(
-    published_source: Path, tmp_path: Path, historical: bool
+    published_source: Path, tmp_path: Path, historical: bool, upstream: str | None
 ) -> None:
-    item = _maintained_fixture(published_source, historical)
+    item = _maintained_fixture(published_source, historical, upstream)
     original = (published_source / ORIGINAL).read_bytes()
     (published_source / ORIGINAL).write_bytes(b"private working copy\n")
     (published_source / OVERLAY / "untracked.txt").write_bytes(b"local scratch\n")
@@ -530,6 +585,8 @@ def test_maintained_export_preserves_original_source_and_relational_routes(
     assert manifest["schema_version"] == 2 and manifest["variant"] == "maintained"
     assert skill["commit_sha"] == item["source_commit"]
     assert skill["immutable_source_url"] == item["source_url"]
+    assert skill["source_repo"] == ENTRY["source_repo"]
+    assert skill.get("upstream_repo") == upstream
     assert skill["performance_status"] == "unbenchmarked"
     assert (destination / skill["source_entrypoint"]).read_bytes() == original
     assert (destination / skill["source_notice"]).read_bytes() == b"Fixture license notice\n"
@@ -545,6 +602,21 @@ def test_maintained_export_preserves_original_source_and_relational_routes(
     if os.name != "nt":
         assert stat.S_IMODE((destination / OVERLAY_SCRIPT).stat().st_mode) == 0o755
     assert not (destination / OVERLAY / "untracked.txt").exists()
+
+
+def test_maintained_export_binds_the_renamed_repository_to_the_committed_lock(
+    published_source: Path, tmp_path: Path
+) -> None:
+    _maintained_fixture(published_source, upstream="example/renamed")
+    path = published_source / "data/source_lock.json"
+    lock = json.loads(path.read_bytes())
+    lock["sources"][0]["origin_url"] = "https://github.com/example/unrelated.git"
+    path.write_bytes(package_skills.json_bytes(lock))
+    _commit_fixture_paths(published_source, ["data/source_lock.json"])
+    output = tmp_path / "wrong-origin.zip"
+    with pytest.raises(ValueError, match="source URL differs from its pinned repository or file"):
+        package_skills.export(published_source, [ENTRY["id"]], output, maintained=True)
+    assert not output.exists() and not list(tmp_path.glob(".skill-package-*"))
 
 
 def test_maintained_export_requires_exact_committed_overlay(published_source: Path, tmp_path: Path) -> None:
@@ -565,7 +637,7 @@ def test_maintained_export_requires_exact_committed_overlay(published_source: Pa
     assert not output.exists() and not list(tmp_path.glob(".skill-package-*"))
 
 
-@pytest.mark.parametrize("defect", ["missing-original", "missing-blob"])
+@pytest.mark.parametrize("defect", ["missing-original", "missing-blob", "wrong-upstream"])
 def test_verify_rejects_an_incomplete_maintained_package(published_source: Path, tmp_path: Path, defect: str) -> None:
     _maintained_fixture(published_source)
     original, changed = tmp_path / "maintained.zip", tmp_path / "changed.zip"
@@ -574,13 +646,15 @@ def test_verify_rejects_an_incomplete_maintained_package(published_source: Path,
         manifest = json.loads(clean.read(package_skills.MANIFEST))
         if defect == "missing-original":
             del manifest["files"][ORIGINAL]
-        else:
+        elif defect == "missing-blob":
             del manifest["files"][OVERLAY_SCRIPT]["git_blob"]
+        else:
+            manifest["skills"][0]["upstream_repo"] = "example/unrelated"
         for item in clean.infolist():
             if item.filename in manifest["files"]:
                 altered.writestr(item, clean.read(item))
         package_skills.put(altered, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
-    error = "maintained routes" if defect == "missing-original" else "Git blob identity is missing"
+    error = "Git blob identity is missing" if defect == "missing-blob" else "maintained routes"
     with pytest.raises(ValueError, match=error):
         package_skills.extract(changed, tmp_path / "partial")
     assert not (tmp_path / "partial").exists()

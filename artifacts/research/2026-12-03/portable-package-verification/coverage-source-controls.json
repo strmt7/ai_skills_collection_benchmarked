@@ -1,0 +1,24 @@
+{
+  "measurement_parent_revision": "9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1",
+  "staged_collection_tree": "031acb5055edec0d52eb93858b90bdbf4b294202",
+  "staged_commit": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+  "real_serial_report_sha256": "8ec58e1112bb7e3e5bf5eb997b5208fef381b48e6746c780ddbfa176044a9594",
+  "committed_python_tool_sources": 189,
+  "measured_sources_matched": 187,
+  "git_object_formats_checked": {
+    "sha1": 40,
+    "sha256": 64
+  },
+  "candidate_source_sha256": {
+    "tools/record_coverage_shard.py": "cc82d7463cd205fe7ef059483792b323ea9f527fd428d0f19b756b902edb96e0",
+    "tools/validate_coverage_bundle.py": "ef53fd2f8be08398c61c350bd4a411b8993b4f2c047c21c934b1a42cd60193f1"
+  },
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "baseline_failing_regressions": 2,
+  "candidate_focused_tests": 51,
+  "type_targets_checked": [
+    "linux-3.11",
+    "win32-3.14"
+  ]
+}

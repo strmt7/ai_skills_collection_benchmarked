@@ -21,6 +21,7 @@ from typing import Any
 import build_catalog
 import yaml
 from _lib_b.frontmatter_utils import parse
+from _lib_b.source_lock import GITHUB_HTTPS, canonical_origin, normalize_origin
 from _overlay_inventory import MANIFEST_PATH as OVERLAY_MANIFEST
 from _overlay_inventory import committed_overlay, verified_overlay_files
 from _source_admission import require_admitted_source
@@ -193,16 +194,52 @@ research, use an admitted Crawl4AI provider.
 
 
 def json_bytes(value: Any) -> bytes:
+    """Serialize a package report as deterministic UTF-8 JSON.
+
+    Parameters
+    ----------
+    value : Any
+        JSON-serializable value.
+
+    Returns
+    -------
+    bytes
+        Key-sorted JSON with a final newline.
+    """
     return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
 
 
 def git_blob_header(size: int) -> bytes:
+    """Render the Git header for a regular file payload.
+
+    Parameters
+    ----------
+    size : int
+        Length of the raw Git blob in bytes.
+
+    Returns
+    -------
+    bytes
+        ASCII object type and size terminated by a null byte.
+    """
     return f"blob {size}\0".encode("ascii")
 
 
 def _blob_batches(
     expected: dict[str, tuple[str, str, int]],
 ) -> Iterator[list[tuple[str, tuple[str, str, int]]]]:
+    """Group ordered Git object declarations by their payload size.
+
+    Parameters
+    ----------
+    expected : dict
+        File paths mapped to Git mode, blob SHA-1 and size.
+
+    Yields
+    ------
+    list
+        Ordered groups within the byte target. A larger blob forms its own group.
+    """
     batch: list[tuple[str, tuple[str, str, int]]] = []
     total = 0
     for name, metadata in expected.items():
@@ -359,6 +396,19 @@ def selected_rows(root: Path, revision: str, identifiers: list[str]) -> list[tup
 
 
 def put(archive: zipfile.ZipFile, name: str, data: bytes, mode: str) -> None:
+    """Write a compressed member with a fixed timestamp and portable mode.
+
+    Parameters
+    ----------
+    archive : zipfile.ZipFile
+        Open writable package ZIP.
+    name : str
+        Validated package-relative member path.
+    data : bytes
+        Original member payload.
+    mode : str
+        Git mode string for a regular or executable file.
+    """
     item = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
     item.create_system = 3
     item.external_attr = int(mode, 8) << 16
@@ -406,7 +456,29 @@ def portable_inventory(names: Iterable[str]) -> set[str]:
 
 
 def _rebase_agent_ready(raw: bytes, entry: dict[str, Any], installed: str, installed_source: str) -> bytes:
-    """Keep archived instructions and adapt the canonical generated routes to the ZIP layout."""
+    """Adjust verified generated routes to the portable ZIP layout.
+
+    Parameters
+    ----------
+    raw : bytes
+        Archived agent-ready entrypoint.
+    entry : dict
+        Catalog record for its original layout.
+    installed : str
+        Entrypoint's package-relative path.
+    installed_source : str
+        Source mirror's package-relative entrypoint path.
+
+    Returns
+    -------
+    bytes
+        Archived instructions with routes recalculated for the installation.
+
+    Raises
+    ------
+    ValueError
+        If the archived header or required route markers are inconsistent.
+    """
     checkout_parent = PurePosixPath(entry["agent_ready_path"]).parent
     installed_parent = PurePosixPath(installed).parent
     original_source = posixpath.relpath(PurePosixPath(entry["mirrored_path"]) / "SKILL.md", checkout_parent)
@@ -469,6 +541,18 @@ def _rebase_agent_ready(raw: bytes, entry: dict[str, Any], installed: str, insta
 
 
 def _source_details(entry: dict[str, Any]) -> dict[str, Any]:
+    """Select the catalog identity fields recorded in a portable package.
+
+    Parameters
+    ----------
+    entry : dict
+        Catalog row for the selected source version.
+
+    Returns
+    -------
+    dict
+        Skill ID, repository, revision, source paths and source hashes.
+    """
     return {
         key: entry[key]
         for key in (
@@ -484,19 +568,73 @@ def _source_details(entry: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _source_upstream(skill: dict[str, Any]) -> str | None:
+    """Read the GitHub repository from an exact, commit-pinned source URL.
+
+    Parameters
+    ----------
+    skill : dict
+        Source metadata containing the URL, commit and repository-relative path.
+
+    Returns
+    -------
+    str or None
+        Canonical owner and repository from the URL, or None if inconsistent.
+    """
+    url, commit, path = (skill.get(key) for key in ("immutable_source_url", "commit_sha", "source_path"))
+    if (
+        not isinstance(url, str)
+        or not url.startswith(GITHUB_HTTPS)
+        or not isinstance(commit, str)
+        or re.fullmatch(r"[0-9a-f]{40}", commit) is None
+        or not isinstance(path, str)
+        or not path
+    ):
+        return None
+    repository, marker, selector = url.removeprefix(GITHUB_HTTPS).partition("/blob/")
+    if (
+        not marker
+        or selector != f"{commit}/{path}"
+        or normalize_origin(GITHUB_HTTPS + repository) != canonical_origin(repository)
+    ):
+        return None
+    return repository
+
+
 def _select_maintained(
     root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]]
 ) -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
+    """Bind each maintained package to its recorded source and ZIP routes.
+
+    Parameters
+    ----------
+    root : Path
+        Collection Git checkout.
+    revision : str
+        Commit carrying the overlay manifest and source history.
+    rows : list
+        Selected catalog entries paired with their committed source locks.
+
+    Returns
+    -------
+    dict
+        Skill IDs mapped to the overlay declaration and ZIP manifest row.
+
+    Raises
+    ------
+    ValueError
+        If the source, layout, provenance or license differs from its declaration.
+    """
     manifest = strict_json(git_bytes(root, "show", f"{revision}:{OVERLAY_MANIFEST}").decode("utf-8"))
-    selected = [(entry, committed_overlay(manifest, entry["id"])) for entry, _ in rows]
+    selected = [(entry, locked, committed_overlay(manifest, entry["id"])) for entry, locked in rows]
     history = {}
-    if any(entry["commit_sha"] != item["source_commit"] for entry, item in selected):
+    if any(entry["commit_sha"] != item["source_commit"] for entry, _, item in selected):
         source_history = strict_json(git_bytes(root, "show", f"{revision}:{HISTORY_PATH}").decode("utf-8"))
         history = {
             (row["entry"]["id"], row["entry"]["commit_sha"]): row["entry"] for row in version_records(source_history)
         }
     details = {}
-    for entry, item in selected:
+    for entry, locked, item in selected:
         identity = entry["id"]
         commit = item["source_commit"]
         source = entry if commit == entry["commit_sha"] else history.get((identity, commit))
@@ -509,9 +647,10 @@ def _select_maintained(
         alias = overlay.name
         files = item["package_file_sha256"]
         license_name = item.get("license")
+        if overlay.parent.as_posix() != MAINTAINED_ROOT:
+            raise ValueError(f"{identity}: maintained ZIP export requires an overlay under {MAINTAINED_ROOT}")
         if (
-            overlay.parent.as_posix() != MAINTAINED_ROOT
-            or build_catalog.agent_ready_name(alias) != alias
+            build_catalog.agent_ready_name(alias) != alias
             or alias in TOOL_SKILLS
             or not original.parent.is_relative_to(overlay / "provenance")
             or files[original.relative_to(overlay).as_posix()] != source["skill_file_sha256"]
@@ -527,9 +666,17 @@ def _select_maintained(
             raise ValueError(
                 f"{identity}: maintained entrypoint, provenance or license differs from the recorded package"
             )
+        upstream = _source_upstream(source)
+        repository = source["source_repo"]
+        origin = locked.get("origin_url", canonical_origin(repository))
+        if upstream is None or (source is entry and canonical_origin(upstream) != normalize_origin(origin)):
+            raise ValueError(f"{identity}: maintained source URL differs from its pinned repository or file")
+        provenance = _source_details(source)
+        if upstream != repository:
+            provenance["upstream_repo"] = upstream
         details[identity] = (
             item,
-            _source_details(source)
+            provenance
             | {
                 "entrypoint": f".agents/skills/{alias}/SKILL.md",
                 "maintained_entrypoint": f"{overlay}/SKILL.md",
@@ -543,6 +690,25 @@ def _select_maintained(
 
 
 def _maintained_wrapper(data: bytes, details: dict[str, Any]) -> bytes:
+    """Build the installed agent entrypoint for a maintained package.
+
+    Parameters
+    ----------
+    data : bytes
+        Original maintained instructions with their frontmatter.
+    details : dict
+        Verified routes and provenance for the selected package.
+
+    Returns
+    -------
+    bytes
+        UTF-8 wrapper pointing to the retained instructions and agent policy.
+
+    Raises
+    ------
+    ValueError
+        If the entrypoint's frontmatter differs from its manifest.
+    """
     metadata, _ = parse(data.decode("utf-8"))
     installed = PurePosixPath(details["entrypoint"]).parent
     description = metadata.get("description")
@@ -738,29 +904,74 @@ def assemble(
 
 
 def _verify_maintained_routes(skill: dict[str, Any], alias: str, inventory: set[str]) -> str:
+    """Validate a maintained entrypoint, notice and source identity.
+
+    Parameters
+    ----------
+    skill : dict
+        Selected package skill metadata.
+    alias : str
+        Verified installed skill directory name.
+    inventory : set[str]
+        Canonical ZIP member paths.
+
+    Returns
+    -------
+    str
+        Maintained skill directory within the archive.
+
+    Raises
+    ------
+    ValueError
+        If any required route or recorded source identity is inconsistent.
+    """
     root = PurePosixPath(MAINTAINED_ROOT, alias)
-    original = PurePosixPath(relative_path(skill["source_entrypoint"]))
+    original = PurePosixPath(relative_path(skill.get("source_entrypoint")))
     maintained_entrypoint = f"{root}/SKILL.md"
     notice = f"{root}/LICENSE"
-    commit = skill["commit_sha"]
-    expected_url = f"https://github.com/{skill['source_repo']}/blob/{commit}/{skill['source_path']}"
+    repository = skill.get("source_repo")
+    upstream = _source_upstream(skill)
     if (
-        skill["maintained_entrypoint"] != maintained_entrypoint
-        or skill["source_notice"] != notice
+        skill.get("maintained_entrypoint") != maintained_entrypoint
+        or skill.get("source_notice") != notice
         or not original.parent.is_relative_to(root / "provenance")
         or {maintained_entrypoint, notice, original.as_posix()} - inventory
         or not isinstance(skill.get("license"), str)
         or not skill["license"].strip()
         or skill.get("performance_status") != "unbenchmarked"
-        or not isinstance(commit, str)
-        or re.fullmatch(r"[0-9a-f]{40}", commit) is None
-        or skill["immutable_source_url"] != expected_url
+        or not isinstance(repository, str)
+        or not repository
+        or upstream is None
+        or skill.get("upstream_repo", repository) != upstream
     ):
         raise ValueError(f"{skill['id']}: packaged maintained routes or source identity differ")
     return root.as_posix()
 
 
 def _verify_package(path: Path, destination: Path | None = None) -> dict[str, Any]:
+    """Validate an archive and optionally write verified members to staging.
+
+    Parameters
+    ----------
+    path : Path
+        ZIP supplying the manifest and member bytes.
+    destination : Path or None
+        Private staging directory. None reads the archive without writing.
+
+    Returns
+    -------
+    dict
+        Collection identity, counts, archive SHA-256 and active package flags.
+
+    Raises
+    ------
+    ValueError
+        If metadata, names, sizes or content disagree with the package contract.
+    OSError
+        If the archive cannot be read or verified bytes cannot be staged.
+    zipfile.BadZipFile
+        If the input cannot be parsed as a ZIP.
+    """
     with path.open("rb") as raw, zipfile.ZipFile(raw) as archive:
         entries = archive.infolist()
         if len(entries) > MAX_FILES + 1 or sum(item.file_size for item in entries) > MAX_BYTES:
@@ -771,6 +982,8 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
         ):
             raise ValueError("Package members must be regular files with portable modes")
         inventory = portable_inventory(item.filename for item in entries)
+        if MANIFEST not in inventory:
+            raise ValueError("Package manifest is missing")
         manifest_bytes = archive.read(MANIFEST)
         manifest = strict_json(manifest_bytes.decode("utf-8"))
         if not isinstance(manifest, dict):
@@ -805,8 +1018,11 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
         discovery = {f".agents/skills/{name}/SKILL.md" for name in TOOL_SKILLS}
         maintained_roots = set()
         for skill in skills:
-            identifier = skill["id"]
-            entry = PurePosixPath(relative_path(skill["entrypoint"]))
+            if not isinstance(skill, dict):
+                raise ValueError("A packaged skill must be a JSON object")
+            identifier = skill.get("id")
+            entry = PurePosixPath(relative_path(skill.get("entrypoint")))
+            notice = skill.get("source_notice")
             if (
                 not isinstance(identifier, str)
                 or not identifier
@@ -817,14 +1033,14 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
                 or entry.as_posix() in discovery
                 or len(entry.parent.name) > 64
                 or build_catalog.agent_ready_name(entry.parent.name) != entry.parent.name
-                or ("source_notice" in skill and skill["source_notice"] not in inventory)
+                or ("source_notice" in skill and (not isinstance(notice, str) or notice not in inventory))
             ):
                 raise ValueError("A packaged skill has an inconsistent source or entrypoint")
             if maintained:
                 maintained_roots.add(_verify_maintained_routes(skill, entry.parent.name, inventory))
             else:
                 mirror = f"sources/{entry.parent.name}/SKILL.md"
-                if mirror not in inventory or skill["source_entrypoint"] != mirror:
+                if mirror not in inventory or skill.get("source_entrypoint") != mirror:
                     raise ValueError("A packaged skill has an inconsistent source or entrypoint")
             identities.add(identifier)
             discovery.add(entry.as_posix())
@@ -838,7 +1054,16 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
         for name, row in files.items():
             member = archive.getinfo(name)
             mode = member.external_attr >> 16
-            if row["mode"] not in GIT_MODES or mode != int(row["mode"], 8) or member.file_size != row["bytes"]:
+            if not isinstance(row, dict):
+                raise ValueError(f"Package file metadata must be a JSON object: {name}")
+            recorded_mode, recorded_size = row.get("mode"), row.get("bytes")
+            if (
+                not isinstance(recorded_mode, str)
+                or recorded_mode not in GIT_MODES
+                or mode != int(recorded_mode, 8)
+                or type(recorded_size) is not int
+                or member.file_size != recorded_size
+            ):
                 raise ValueError(f"Package file metadata differs: {name}")
             blob = row.get("git_blob")
             if (name in runtime or name.startswith(committed_paths)) and not isinstance(blob, str):
@@ -855,7 +1080,7 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
                         sha1.update(block)
                     if copy is not None:
                         copy.write(block)
-            if sha256.hexdigest() != row["sha256"]:
+            if sha256.hexdigest() != row.get("sha256"):
                 raise ValueError(f"Package file digest differs: {name}")
             if sha1 is not None and sha1.hexdigest() != blob:
                 raise ValueError(f"Package Git blob checksum differs: {name}")
@@ -1012,7 +1237,13 @@ def export(
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Build the package CLI with export, verify and extract operations."""
+    """Declare the package export, verification and extraction operations.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser with the three package operations and their required arguments.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     operation = parser.add_subparsers(dest="operation", required=True)
     builder = operation.add_parser("export", help="Export selected published skills into a new ZIP")

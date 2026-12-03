@@ -50,6 +50,16 @@ def bundle(tmp_path):
     return root, directory
 
 
+@pytest.fixture
+def controlled_cli_bundle(bundle, monkeypatch):
+    """Supply an exact fixture binding without a second real Git repository."""
+    root, _ = bundle
+    sources = {"tools/example.py": hashlib.sha256((root / "tools/example.py").read_bytes()).hexdigest()}
+    monkeypatch.setattr(coverage, "source_revision", lambda _root: REVISION)
+    monkeypatch.setattr(coverage, "committed_tool_sources", lambda _root, _revision: sources)
+    return bundle
+
+
 def test_reports_are_bound_to_actual_tool_sources(bundle):
     """Record the actual bytes of each source referenced by a valid report."""
     root, directory = bundle
@@ -161,11 +171,10 @@ def test_report_paths_cannot_inject_upload_list_or_github_outputs(tmp_path, unsa
         coverage._report_document(tmp_path / unsafe, tmp_path)
 
 
-def test_unsafe_report_path_does_not_publish_upload_outputs(bundle, monkeypatch):
+def test_unsafe_report_path_does_not_publish_upload_outputs(controlled_cli_bundle):
     """A filename that would change Codecov's file list must fail the upload gate."""
-    root, directory = bundle
+    root, directory = controlled_cli_bundle
     (directory / LINUX).rename(directory / "coverage-linux,extra")
-    monkeypatch.setattr(coverage, "source_revision", lambda _root: REVISION)
     output, github = root / "receipt.json", root / "github-output.txt"
     assert (
         coverage.main(
@@ -222,10 +231,9 @@ def test_matrix_report_count_is_required(bundle):
     assert coverage.validate_bundle(root, directory, 3, REVISION)[1]
 
 
-def test_receipt_check_detects_source_change_and_emits_only_valid_report_paths(bundle, monkeypatch):
+def test_receipt_check_detects_source_change_and_emits_only_valid_report_paths(controlled_cli_bundle):
     """Detect changed source bytes when rechecking a previously saved receipt."""
-    root, directory = bundle
-    monkeypatch.setattr(coverage, "source_revision", lambda _root: REVISION)
+    root, directory = controlled_cli_bundle
     output = root / "receipt.json"
     github = root / "github-output.txt"
     args = ["--root", str(root), "--directory", str(directory), "--expected-reports", "2", "--output", str(output)]
@@ -237,9 +245,8 @@ def test_receipt_check_detects_source_change_and_emits_only_valid_report_paths(b
     assert json.loads(output.read_text(encoding="utf-8"))["source_revision"] == REVISION
 
 
-def test_failed_receipt_replacement_preserves_existing_bundle(bundle, monkeypatch):
-    root, directory = bundle
-    monkeypatch.setattr(coverage, "source_revision", lambda _root: REVISION)
+def test_failed_receipt_replacement_preserves_existing_bundle(controlled_cli_bundle, monkeypatch):
+    root, directory = controlled_cli_bundle
     output = root / "receipt.json"
     github = root / "github-output.txt"
     args = ["--root", str(root), "--directory", str(directory), "--expected-reports", "2", "--output", str(output)]
@@ -431,6 +438,57 @@ def test_producer_stops_before_pytest_when_tracked_source_changed(committed_tool
     assert producer.main(["--root", str(root), "--directory", str(target), "--lane", LINUX]) == 1
     assert not target.exists()
     assert "unchanged tools checkout" in capsys.readouterr().err
+
+
+@pytest.fixture
+def checkout_with_filtered_source_bytes(committed_tool_checkout):
+    """Use a checkout whose Git filter hides a different raw source payload."""
+    root = committed_tool_checkout
+    source = root / "tools/example.py"
+    normalized = source.read_bytes()
+    assert b"\r\n" not in normalized
+    source.write_bytes(normalized.replace(b"\n", b"\r\n"))
+    assert not coverage.git_output(root, "diff", "--name-only", "HEAD", "--", "tools/")
+    return root
+
+
+def test_producer_rejects_raw_source_bytes_hidden_by_git_filters(checkout_with_filtered_source_bytes):
+    with pytest.raises(ValueError, match="source bytes differ from the committed Git blob"):
+        producer.snapshot_sources(checkout_with_filtered_source_bytes)
+
+
+def test_collector_rejects_raw_source_bytes_hidden_by_git_filters(
+    checkout_with_filtered_source_bytes, tmp_path, capsys
+):
+    root = checkout_with_filtered_source_bytes
+    directory = tmp_path / "reports"
+    report = directory / LINUX / "coverage.xml"
+    report.parent.mkdir(parents=True)
+    report.write_text(XML, encoding="utf-8")
+    measured = coverage.inspect_report(root, report, directory)
+    revision = coverage.source_revision(root)
+    report.with_name(coverage.SHARD_RECEIPT).write_text(
+        json.dumps(coverage.shard_receipt(revision, LINUX, measured)), encoding="utf-8"
+    )
+    receipt = tmp_path / "bundle.json"
+    assert (
+        coverage.main(
+            [
+                "--root",
+                str(root),
+                "--directory",
+                str(directory),
+                "--expected-reports",
+                "1",
+                "--output",
+                str(receipt),
+            ]
+        )
+        == 1
+    )
+    result = json.loads(capsys.readouterr().out)
+    assert "source bytes differ from the committed Git blob" in result["errors"][0]
+    assert not receipt.exists()
 
 
 def test_coverage_upload_keeps_oidc_out_of_test_jobs_and_requires_the_full_matrix():

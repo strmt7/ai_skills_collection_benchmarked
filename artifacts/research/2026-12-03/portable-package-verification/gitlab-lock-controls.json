@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "gitlab_source_revision": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+  "exact_source_blob_identities": {
+    "Gemfile": {
+      "sha256": "82936740df77f06fc0727c86b41564405be222132a47856355b8657d8256a712",
+      "git_blob": "3173b12f17329d8bcb3e902be88132137f365a3a",
+      "bytes": 51226
+    },
+    "Gemfile.lock": {
+      "sha256": "cd09f53d7952498cc91f6747674218d6c49276db432087bf7a5300432395a1be",
+      "git_blob": "e061b89124a9d711132cb2c036c931f5b51f3669",
+      "bytes": 69061
+    }
+  },
+  "publisher_reference": {
+    "transport": "Bundler official gem source package",
+    "repository_url": "https://rubygems.org/gems/bundler/versions/2.7.1",
+    "gem_sha256": "0ad5a002a879776b2a98be652f557ac8731be3353612d63fa4ef1b2706dc1e0b",
+    "manual_member": "lib/bundler/man/bundle-check.1.ronn",
+    "manual_sha256": "f59c4ae8a6b57c4b461520ddd69b5b4c1fdb9ee491b8193440862139068ba703",
+    "excerpt": "`check` searches the local machine for each of the gems requested in the Gemfile. If all gems are found, Bundler prints a success message and exits with a status of 0.",
+    "matched_installed_manual": true
+  },
+  "ruby_runtime_sha256": "c4e8244058d6b68a750cffe9b1ea1edd36d568824e9060814f73bd31207e0fd8",
+  "native_lock_analysis": {
+    "ruby": "3.3.10",
+    "bundler": "2.7.1",
+    "gemfile_evaluated": false,
+    "local_platform": "x86_64-linux",
+    "declared_platforms": [
+      "ruby"
+    ],
+    "declared_source_types": {
+      "Path": 27,
+      "Rubygems": 1
+    },
+    "declared_path_sources": [
+      "gems/action_dispatch-draw_all",
+      "gems/activerecord-gitlab",
+      "gems/bundler-checksum",
+      "gems/csv_builder",
+      "gems/error_tracking_open_api",
+      "gems/gitlab-active-context",
+      "gems/gitlab-backup-cli",
+      "gems/gitlab-grape-openapi",
+      "gems/gitlab-housekeeper",
+      "gems/gitlab-http",
+      "gems/gitlab-rspec",
+      "gems/gitlab-rspec_flaky",
+      "gems/gitlab-safe_request_store",
+      "gems/gitlab-schema-validation",
+      "gems/gitlab-utils",
+      "gems/ipynbdiff",
+      "gems/mail-smtp_pool",
+      "vendor/gems/devise-pbkdf2-encryptable",
+      "vendor/gems/diff_match_patch",
+      "vendor/gems/gitlab-duo-workflow-service-client",
+      "vendor/gems/gitlab-topology-service-client",
+      "vendor/gems/microsoft_graph_mailer",
+      "vendor/gems/omniauth-gitlab",
+      "vendor/gems/omniauth-salesforce",
+      "vendor/gems/omniauth_crowd",
+      "vendor/gems/sidekiq",
+      "vendor/gems/sidekiq-reliable-fetch"
+    ],
+    "locked_records": 746,
+    "unique_gem_names": 746,
+    "root_dependency_declarations": 374,
+    "dependency_edges": 1313,
+    "missing_root_requirements": [],
+    "missing_edge_requirements": [],
+    "bundler_runtime_edges": [
+      [
+        "bundler-checksum",
+        "bundler",
+        ">= 0"
+      ],
+      [
+        "license_finder",
+        "bundler",
+        ">= 0"
+      ],
+      [
+        "rails",
+        "bundler",
+        ">= 1.15.0"
+      ],
+      [
+        "solargraph",
+        "bundler",
+        "~> 2.0"
+      ]
+    ],
+    "installed_exact_rubygems": [
+      [
+        "base64",
+        "0.2.0"
+      ],
+      [
+        "forwardable",
+        "1.3.3"
+      ],
+      [
+        "matrix",
+        "0.4.2"
+      ],
+      [
+        "net-pop",
+        "0.1.2"
+      ],
+      [
+        "net-protocol",
+        "0.2.2"
+      ],
+      [
+        "observer",
+        "0.1.2"
+      ],
+      [
+        "prettyprint",
+        "0.2.0"
+      ],
+      [
+        "rexml",
+        "3.4.4"
+      ],
+      [
+        "ruby2_keywords",
+        "0.0.5"
+      ],
+      [
+        "tsort",
+        "0.2.0"
+      ]
+    ],
+    "rubygems_records_without_exact_installed_gem": 709,
+    "locked_records_by_source": {
+      "Path": 27,
+      "Rubygems": 719
+    },
+    "locked_records_by_platform": {
+      "ruby": 746
+    }
+  },
+  "local_path_source_provenance": {
+    "source_tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+    "source_files_verified": 65786,
+    "locked_local_paths_verified": 27,
+    "tracked_path_gemspecs": 27,
+    "executable_gemspecs": 1,
+    "local_spec_identity": [
+      {
+        "path": "gems/action_dispatch-draw_all",
+        "tree": "5101b7cb40a58adb5248c9e6b2ea019926ef28b9",
+        "gemspecs": [
+          {
+            "path": "gems/action_dispatch-draw_all/action_dispatch-draw_all.gemspec",
+            "sha": "95eaa7851e9056a69fceac4d09dc5040e20eee8c",
+            "size": 1047,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/activerecord-gitlab",
+        "tree": "7fbaa56d7b2ea3acb561a2d98e73ef0b555b39c0",
+        "gemspecs": [
+          {
+            "path": "gems/activerecord-gitlab/activerecord-gitlab.gemspec",
+            "sha": "267938d0de3324eb1d95c6eefc2b24f254e1c88c",
+            "size": 1054,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/bundler-checksum",
+        "tree": "981914bc863b361097f0200fcaf98b7c61240963",
+        "gemspecs": [
+          {
+            "path": "gems/bundler-checksum/bundler-checksum.gemspec",
+            "sha": "3d646ca7edd03f3fcd3bf8a7390bd8b9c0b275f4",
+            "size": 764,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/csv_builder",
+        "tree": "560c672ad4530dcfa2edc3605ed4805472ac80a4",
+        "gemspecs": [
+          {
+            "path": "gems/csv_builder/csv_builder.gemspec",
+            "sha": "956fe2d610823962e568595be7f75373fa3d3e40",
+            "size": 953,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/error_tracking_open_api",
+        "tree": "a8659eacbc31d721c3a1755cdb00e517914e8876",
+        "gemspecs": [
+          {
+            "path": "gems/error_tracking_open_api/error_tracking_open_api.gemspec",
+            "sha": "405b5ae94c0f5b78b2a5c9bdee3b218154a7d854",
+            "size": 1012,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/gitlab-active-context",
+        "tree": "4cb5b9180125a7c13c9e82cd96fdbff949fc848d",
+        "gemspecs": [
+          {
+            "path": "gems/gitlab-active-context/gitlab-active-context.gemspec",
+            "sha": "f37a299993795a9506773ae417d1e9824ad95721",
+            "size": 1353,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/gitlab-backup-cli",
+        "tree": "877dc05f9191b15bd69c20fa8f51a79d911d9247",
+        "gemspecs": [
+          {
+            "path": "gems/gitlab-backup-cli/gitlab-backup-cli.gemspec",
+            "sha": "7b0586c8a26f42aaa2643344cad3d8b9978849a5",
+            "size": 2335,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/gitlab-grape-openapi",
+        "tree": "b3f12ac04f5cfdf20246f6d69a3ceb2ffee17a2f",
+        "gemspecs": [
+          {
+            "path": "gems/gitlab-grape-openapi/gitlab-grape-openapi.gemspec",
+            "sha": "e360fa2b0c8e1071a644d7d5d6ae421ce0268330",
+            "size": 1011,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/gitlab-housekeeper",
+        "tree": "f6d75b37f3228a77e8b4a1d09179ccc39e7d3307",
+        "gemspecs": [
+          {
+            "path": "gems/gitlab-housekeeper/gitlab-housekeeper.gemspec",
+            "sha": "706a0dd14b371bc9c4f67f797e6eaa5cff0c3399",
+            "size": 1120,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/gitlab-http",
+        "tree": "16f075c3743559e0c825bb230791c9f4b608da4f",
+        "gemspecs": [
+          {
+            "path": "gems/gitlab-http/gitlab-http.gemspec",
+            "sha": "8ab069da885e76d1d71e71078b6af92b5e521532",
+            "size": 1271,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/gitlab-rspec",
+        "tree": "be06fc9cddc4bababdb2ccbfca8d9b9bcb96e32a",
+        "gemspecs": [
+          {
+            "path": "gems/gitlab-rspec/gitlab-rspec.gemspec",
+            "sha": "5c9c5a0281baa7b7ba52d620a60d3d277fb88028",
+            "size": 1226,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/gitlab-rspec_flaky",
+        "tree": "40f712cb0f6eb76a09825a6b9fb84edc9803d3a0",
+        "gemspecs": [
+          {
+            "path": "gems/gitlab-rspec_flaky/gitlab-rspec_flaky.gemspec",
+            "sha": "753dd2666044e7895fdddc8fbbe70c2f3808c8f0",
+            "size": 1211,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/gitlab-safe_request_store",
+        "tree": "2e0cacc0b263e7de5e452607b9612d46c5368ee1",
+        "gemspecs": [
+          {
+            "path": "gems/gitlab-safe_request_store/gitlab-safe_request_store.gemspec",
+            "sha": "b3ced3929c8770461059b4e64b03ae8d6156d966",
+            "size": 1099,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/gitlab-schema-validation",
+        "tree": "81f53c03b95feb4e1b04aec8c8f3ad3c31dda680",
+        "gemspecs": [
+          {
+            "path": "gems/gitlab-schema-validation/gitlab-schema-validation.gemspec",
+            "sha": "ab57f38888b821530ef6f746e6a713c77b34c625",
+            "size": 1281,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/gitlab-utils",
+        "tree": "6da855622e2fdad4022b993e0317b100e606edde",
+        "gemspecs": [
+          {
+            "path": "gems/gitlab-utils/gitlab-utils.gemspec",
+            "sha": "8af01abdedc760005b57ab8c923781bc5c633161",
+            "size": 1624,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/ipynbdiff",
+        "tree": "6f8c23d04bf6b3f2e8d73289a37800a4e8027df1",
+        "gemspecs": [
+          {
+            "path": "gems/ipynbdiff/ipynbdiff.gemspec",
+            "sha": "151b1e3b5ebc35ac0b267a9a15cc1f84839c0e1d",
+            "size": 1380,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "gems/mail-smtp_pool",
+        "tree": "2354255a6a5988828e14f676da9625b9ee61f9b7",
+        "gemspecs": [
+          {
+            "path": "gems/mail-smtp_pool/mail-smtp_pool.gemspec",
+            "sha": "ea8606020b0a7d4f2c6b80a5f3aa68efe34fc02c",
+            "size": 947,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "vendor/gems/devise-pbkdf2-encryptable",
+        "tree": "a88406fe0d95c15d261563747da1f052f8141fa0",
+        "gemspecs": [
+          {
+            "path": "vendor/gems/devise-pbkdf2-encryptable/devise-pbkdf2-encryptable.gemspec",
+            "sha": "7573356e7c79194dc603e5ce76c5f7cf664ba871",
+            "size": 954,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "vendor/gems/diff_match_patch",
+        "tree": "c58031013f1a8e53d94a49af7a72d8e32d6c4be0",
+        "gemspecs": [
+          {
+            "path": "vendor/gems/diff_match_patch/diff_match_patch.gemspec",
+            "sha": "1d86d31485722c16d31f37f2091b8376b4a54650",
+            "size": 565,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "vendor/gems/gitlab-duo-workflow-service-client",
+        "tree": "f630adcf77981c5237b1dc9838e606755a6f7315",
+        "gemspecs": [
+          {
+            "path": "vendor/gems/gitlab-duo-workflow-service-client/gitlab-duo-workflow-service-client.gemspec",
+            "sha": "3233f2ff89525738f9b226622c6aa5748313ebc5",
+            "size": 935,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "vendor/gems/gitlab-topology-service-client",
+        "tree": "652724372ccdfe6ff436c3c6255b39cebdf2e49e",
+        "gemspecs": [
+          {
+            "path": "vendor/gems/gitlab-topology-service-client/gitlab-topology-service-client.gemspec",
+            "sha": "4074beb3a3f3d32161a15b27aabd49b3dd94f70a",
+            "size": 948,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "vendor/gems/microsoft_graph_mailer",
+        "tree": "83167b1f9a3423d5e138b7d08ee6ec7d3ffa091d",
+        "gemspecs": [
+          {
+            "path": "vendor/gems/microsoft_graph_mailer/microsoft_graph_mailer.gemspec",
+            "sha": "af9fb5987ca8372ef409e65c52d7849726f76dbe",
+            "size": 1158,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "vendor/gems/omniauth-gitlab",
+        "tree": "ea96a1d5e7123d765151a4e99b06888950838b35",
+        "gemspecs": [
+          {
+            "path": "vendor/gems/omniauth-gitlab/omniauth-gitlab.gemspec",
+            "sha": "82f7c55ee027821e7a0f349fc771240c9a4a0226",
+            "size": 1015,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "vendor/gems/omniauth-salesforce",
+        "tree": "eea1f31ec3534030ff4a98d33c3ceaf5d52ff912",
+        "gemspecs": [
+          {
+            "path": "vendor/gems/omniauth-salesforce/omniauth-salesforce.gemspec",
+            "sha": "c3564906281843bdd510c27ce9d964f5c5b5d6dd",
+            "size": 955,
+            "mode": "100755"
+          }
+        ]
+      },
+      {
+        "path": "vendor/gems/omniauth_crowd",
+        "tree": "ec83761a9c7dcac814e42e478812b75f172a63ab",
+        "gemspecs": [
+          {
+            "path": "vendor/gems/omniauth_crowd/omniauth_crowd.gemspec",
+            "sha": "dcbf403419feb19586c96a157508e40e4a8c29ff",
+            "size": 1344,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "vendor/gems/sidekiq",
+        "tree": "583611d0682f9a68671d4122fcc1b8d5a506bc8a",
+        "gemspecs": [
+          {
+            "path": "vendor/gems/sidekiq/sidekiq.gemspec",
+            "sha": "8dfbfa51411b6e0c3a4ef43bd03b3fee1820dae3",
+            "size": 4782,
+            "mode": "100644"
+          }
+        ]
+      },
+      {
+        "path": "vendor/gems/sidekiq-reliable-fetch",
+        "tree": "f71604f3e23d6db9d183efe1061707daa2930c45",
+        "gemspecs": [
+          {
+            "path": "vendor/gems/sidekiq-reliable-fetch/gitlab-sidekiq-fetcher.gemspec",
+            "sha": "ed6608bb9e9ead3628dcac989a37a528ad4e5e52",
+            "size": 664,
+            "mode": "100644"
+          }
+        ]
+      }
+    ]
+  },
+  "lock_contains_package_checksums_section": false,
+  "control_execution": {
+    "repeat_exact_native_json_sha256": "527f8f56c072f6c970e779c61533dd2d9711993a8fde70477e0b0a6153d03241",
+    "read_only_input_mount": true,
+    "network_disabled": true,
+    "dependency_installation_started": false,
+    "original_evaluator_executed": false,
+    "publisher_equivalence_admitted": false,
+    "counted_cohort_attempts": 0
+  }
+}

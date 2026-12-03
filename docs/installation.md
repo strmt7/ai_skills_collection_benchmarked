@@ -29,9 +29,11 @@ cd ai_skills_collection_benchmarked
 Use the exact catalog ID listed on the skill page. The exporter reads the
 catalog, selected inputs and tool support files from the checkout's committed
 `HEAD`. Repeat `--skill` for each ID. For maintained instructions, add
-`--maintained` to `export` and select IDs with committed maintained packages.
-The maintained variant includes its resources, original source, notice and
-recorded provenance. Its manifest labels the maintained instructions as unbenchmarked.
+`--maintained` to `export` and select IDs with committed packages under
+`included/improved/skills/`. This variant includes package resources, the
+original source, its notice, and recorded provenance. The manifest labels
+the maintained instructions as unbenchmarked. Use an intact repository
+checkout for the [native testing repairs](research-native-testing-contracts.md).
 
 ### Windows x64
 
@@ -71,7 +73,9 @@ python3 tools/package_skills.py extract "$work/ai-skills-package.zip" \
 skill and file counts, and the archive `sha256`. Retain the SHA-256 from
 the original export and compare it with the `verify` report for any copy.
 The ZIP also contains a manifest with the recorded source identities and
-file digests. A verification failure reports the error and returns status `1`.
+file digests. Verification checks the manifest, exact member sizes and
+digests before installing. A verification failure reports the error and
+returns status `1`.
 
 `extract` verifies the archive and installs it at a fresh destination below
 an existing parent. POSIX extraction preserves executable permissions from
@@ -83,7 +87,9 @@ provider caches there.
 
 Codex 0.173.0 discovered both package variants and their required tool skills
 after Linux x86_64 extraction. Use the manifest's collection revision to
-resolve citations outside an installation. [Client discovery controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json)
+resolve citations outside an installation. When GitHub renamed an upstream
+repository, the manifest keeps the catalog's `source_repo` and records the
+GitHub name separately in `upstream_repo`. [Client discovery controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json)
 
 ## Set up the providers for actual work
 

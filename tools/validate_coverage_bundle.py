@@ -79,6 +79,61 @@ def source_revision(root: Path) -> str:
     return revision
 
 
+def committed_tool_sources(root: Path, revision: str) -> dict[str, str]:
+    """Verify checked-out Python tooling against its committed Git object IDs.
+
+    Parameters
+    ----------
+    root : Path
+        Collection Git checkout containing the source files.
+    revision : str
+        Full commit ID whose Python tooling files are measured.
+
+    Returns
+    -------
+    dict[str, str]
+        Repository-relative Python tooling paths and their raw SHA-256 digests.
+
+    Raises
+    ------
+    ValueError
+        If a file is linked, differs from the commit or the input set is empty.
+    OSError
+        If a checked-out Python source file cannot be read.
+    subprocess.SubprocessError
+        If Git cannot list the requested commit.
+    """
+    algorithm = "sha1" if len(revision) == 40 else "sha256"
+    files = git_output(root, "ls-tree", "-rz", revision, "--", "tools/")
+    digests: dict[str, str] = {}
+    scope = root.resolve() / "tools"
+    for entry in files.decode("utf-8").split("\0"):
+        if not entry:
+            continue
+        metadata, name = entry.split("\t", 1)
+        if not name.endswith(".py"):
+            continue
+        mode, kind, oid = metadata.split()
+        source = root / name
+        if (
+            kind != "blob"
+            or mode not in {"100644", "100755"}
+            or source.is_symlink()
+            or not source.resolve().is_relative_to(scope)
+        ):
+            raise ValueError(f"coverage source must be a regular committed file: {name}")
+        raw = source.read_bytes()
+        header = f"blob {len(raw)}\0".encode("ascii")
+        blob = hashlib.new(algorithm, header, usedforsecurity=False)
+        blob.update(raw)
+        if blob.hexdigest() != oid:
+            raise ValueError(f"coverage source bytes differ from the committed Git blob: {name}")
+        digests[name] = hashlib.sha256(raw).hexdigest()
+    if not digests:
+        raise ValueError("no tracked Python tooling sources to measure")
+    return digests
+
+
 class CoverageElement(Protocol):
     """The element operations needed to inspect a Cobertura report."""
 
@@ -333,7 +388,13 @@ def validate_bundle(
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Define the coverage bundle validation interface."""
+    """Declare coverage report, matrix and output options.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the bundle verification and publication command.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--directory", type=Path, required=True)
@@ -373,9 +434,16 @@ def main(argv: list[str] | None = None) -> int:
     report: dict[str, Any] = {"reports": []}
     try:
         revision = source_revision(args.root)
+        sources = committed_tool_sources(args.root, revision)
         report, errors = validate_bundle(
             args.root, args.directory, args.expected_reports, revision, expected_lanes=args.expected_lanes
         )
+        if not errors and any(
+            sources.get(name) != digest
+            for shard in report["reports"]
+            for name, digest in shard["source_sha256"].items()
+        ):
+            errors.append("Coverage reports reference sources outside the verified commit or sources changed")
         if not errors:
             if args.check:
                 if json.loads(args.output.read_text(encoding="utf-8")) != report:

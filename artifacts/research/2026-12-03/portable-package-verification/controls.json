@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "collection_source_revision": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+  "portable_archive_evidence": {
+    "schema_version": 1,
+    "collection_source_revision": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+    "candidate_source_sha256": "5188ba7783a2bd83a4502a162fcb9773e2f4d5e5bbd700c9fc292d0d890760c9",
+    "selected_skill_ids": [
+      "anthropics-skills-skills-mcp-builder-skill-md",
+      "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md"
+    ],
+    "real_package_reports": {
+      "baseline": {
+        "collection_commit": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+        "skills": 2,
+        "files": 90,
+        "sha256": "ad740f06e96f8083d3d927c4d8198e3767e687ef4a392605fd6b54d8b0c14981",
+        "archive_bytes": 1055733,
+        "verified_and_extracted": true
+      },
+      "maintained": {
+        "collection_commit": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+        "skills": 2,
+        "files": 89,
+        "sha256": "4a6b735d3cbf0b0303c5de42c2c11ea65928b1e9279d4dd93b21f96abd9fa83c",
+        "variant": "maintained",
+        "archive_bytes": 1017330,
+        "verified_and_extracted": true
+      },
+      "renamed": {
+        "collection_commit": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+        "skills": 5,
+        "files": 94,
+        "sha256": "4a9aa3ca045ad43a26526858a9b015cb47efe093b9e9c040c729b950009e136b",
+        "variant": "maintained",
+        "archive_bytes": 1002612,
+        "verified_and_extracted": true,
+        "source_inputs_preserved": 5
+      },
+      "all-portable-maintained": {
+        "collection_commit": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+        "skills": 29,
+        "files": 268,
+        "sha256": "efe144c0fba4a56bcd0da9eea841f7d14e298b74564ec01d7817302036c93bf6",
+        "variant": "maintained",
+        "archive_bytes": 1397980,
+        "verified_and_extracted": true,
+        "source_inputs_preserved": 29
+      }
+    },
+    "byte_identical_package_variants": 2,
+    "renamed_source_skill_ids": [
+      "affaan-m-everything-claude-code-agents-skills-bun-runtime-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md"
+    ],
+    "checkout_only_skill_ids": [
+      "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+      "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+    ],
+    "baseline_renamed_source_error": "Package error: affaan-m-everything-claude-code-agents-skills-bun-runtime-skill-md: packaged maintained routes or source identity differ",
+    "primary_reference": {
+      "url": "https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipInfo.file_size",
+      "status_code": 200,
+      "native_result_sha256": "7fba26ebda8573046d0a7ebcc4b7467c4dd6b9dec42999ba012455ade0fa1caa",
+      "observed_statement": "Size of the uncompressed file.",
+      "matches": 5
+    },
+    "callable_parameter_contracts": {
+      "json_bytes": [
+        "value"
+      ],
+      "git_blob_header": [
+        "size"
+      ],
+      "_blob_batches": [
+        "expected"
+      ],
+      "snapshot": [
+        "root",
+        "revision",
+        "*paths"
+      ],
+      "selected_rows": [
+        "root",
+        "revision",
+        "identifiers"
+      ],
+      "put": [
+        "archive",
+        "name",
+        "data",
+        "mode"
+      ],
+      "portable_inventory": [
+        "names"
+      ],
+      "_rebase_agent_ready": [
+        "raw",
+        "entry",
+        "installed",
+        "installed_source"
+      ],
+      "_source_details": [
+        "entry"
+      ],
+      "_source_upstream": [
+        "skill"
+      ],
+      "_select_maintained": [
+        "root",
+        "revision",
+        "rows"
+      ],
+      "_maintained_wrapper": [
+        "data",
+        "details"
+      ],
+      "assemble": [
+        "root",
+        "revision",
+        "identifiers",
+        "output",
+        "linux_cocoindex",
+        "maintained"
+      ],
+      "_verify_maintained_routes": [
+        "skill",
+        "alias",
+        "inventory"
+      ],
+      "_verify_package": [
+        "path",
+        "destination"
+      ],
+      "verify": [
+        "path"
+      ],
+      "extract": [
+        "package",
+        "destination"
+      ],
+      "export": [
+        "root",
+        "identifiers",
+        "output",
+        "linux_cocoindex",
+        "maintained"
+      ],
+      "build_parser": [],
+      "main": [
+        "argv"
+      ]
+    },
+    "upstream_repository_redirect": {
+      "observed_date": "2026-12-03",
+      "legacy_url": "https://api.github.com/repos/affaan-m/everything-claude-code",
+      "legacy_response": "Moved Permanently",
+      "legacy_reference": "https://api.github.com/repositories/1136590548",
+      "upstream_url": "https://api.github.com/repos/affaan-m/ECC",
+      "upstream_id": 1136590548,
+      "upstream_full_name": "affaan-m/ECC"
+    },
+    "baseline_failing_regressions": 10,
+    "candidate_focused_tests": 38,
+    "type_targets_checked": [
+      "linux-3.11",
+      "win32-3.14"
+    ]
+  },
+  "implementation_plan_evidence": {
+    "schema_version": 1,
+    "collection_source_revision": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+    "source_sha256": {
+      "data/skills_catalog.json": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+      "data/source_lock.json": "1b3a8c2615f839fbc8d1af9fbc115e6bdd15c050d90c2ceec3111c76efaf74e1",
+      "data/improved_skills_manifest.json": "7502bc50a7478f8fb5af8cd2b8b608334d1fd3c09bd288db3b9a4ceb7d14c66f",
+      "included/repaired/skills/manifest.json": "338c39e14d6a901aa2734752ecda78a28692993daa74924848de045ccee15c8f",
+      "data/benchmark_scenarios.json": "65189485147d0c24e66d2aad3f3dba948624650dc6b041bb8421aed7b6ecb5d3",
+      "data/benchmark_tracks.json": "80250820122d30df7df9a97852bfad97c81818d5c94b63a149c5975188a5937d",
+      "data/external_benchmark_methods.json": "16576a7d28ee6c9d2bfe730a7c514a3a19b67578548c4773ed1582f450404326",
+      "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+      "data/development_plan.json": "95fdb61e9aee31e26005eca7577864f72b146f27801d96ca892d1a47dd50a91f",
+      "data/native_qualification_index.json": "72ab69cda942fdb0813eea40fafa4ed833673bb4163c694f782ba1d68e788e0c",
+      "docs/improvement-plan.md": "0cc152f68209cdca5e62ff53ca0917b6e8ece9212427f6182c4af4e2c923cac4"
+    },
+    "metrics": {
+      "catalog_entries": 673,
+      "categories": 15,
+      "contributing_repositories": 30,
+      "selected_entries": 80,
+      "source_lock_entries": 31,
+      "maintained_records": 31,
+      "declared_maintained_files": 182,
+      "archived_repair_records": 34,
+      "scenario_templates": 718,
+      "dataset_tracks": 19,
+      "registered_benchmark_methods": 18,
+      "current_qualification_components": 102,
+      "historical_qualification_reviews": 141
+    },
+    "preparation_confirmed": {
+      "cohort_planned_tasks": 12,
+      "cohort_planned_slots": 36,
+      "cohort_model_invocations": 0,
+      "cohort_execution_admitted": false,
+      "release_hold": true,
+      "publication_branch": "main"
+    },
+    "candidate_plan_sha256": "e06a50a0bc243033cf00297e1c792b09fb16d6eae0837d6b19ef26f31e872e64",
+    "wordpiece_measurement": {
+      "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+      "baseline_plan_tokens": 12576,
+      "candidate_plan_tokens": 12517,
+      "baseline_sequence_tokens": 359,
+      "candidate_sequence_tokens": 245
+    }
+  },
+  "authored_section_link_audit": {
+    "source_revision": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+    "uses_published_git_bytes": false,
+    "root_guides_checked": 162,
+    "overlay_applied": true,
+    "parser": "4.2.0",
+    "counts": {
+      "section_fragments_checked": 50
+    },
+    "missing": [],
+    "compatibility_anchor_verified": true
+  }
+}

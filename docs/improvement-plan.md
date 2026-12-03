@@ -5,18 +5,19 @@ advantage over the same agent without skills or over the pinned community
 Karpathy-derived baseline. It is not ready for a commercial release. Do not
 create a release or tag; the owner will decide publication separately.
 
-This is the controlling implementation plan for the existing active goal,
-refreshed on **17 November 2026**. The [active work order](../data/development_plan.json)
-retains requirements R1–R12, packages P0–P11, dependencies and scope holds.
-The [dated assessment](../artifacts/research/2026-11-17/repository-state/audit.json)
-records the evidence and limitations. Previous observations remain historical;
-the previous edition is recoverable at
-[commit 8be77acf](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/8be77acf11261b918f6380426dc8cdece82c1b9e/docs/improvement-plan.md).
-This plan authorizes neither a second goal nor another development agent.
+Use this plan for dependencies and exit criteria. The
+[active work order](../data/development_plan.json) tracks R1–R12 and P0–P11.
+The [current handoff](development-status.md) tracks runnable work and owner
+holds. [Development history](development-history.md) links exact-revision
+results and the [17 November assessment](../artifacts/research/2026-11-17/repository-state/audit.json)
+preserves its original findings. Development uses one worker on `main`.
 
 ## Current repository overview
 
 ### Product, evidence and architecture
+
+Inventory refreshed on **3 December 2026** from published
+[`64ff3d3c`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/64ff3d3cca06992bdd40d374b7fa60f10ab984a0).
 
 The useful product is a searchable collection of task-focused skill packages,
 with source provenance, explicit maintained overlays and evidence about their
@@ -26,11 +27,11 @@ and evaluates artifacts. These functions must remain distinguishable to users.
 
 | Area | Present state | What remains to establish |
 | --- | --- | --- |
-| Catalog | 673 skills, 15 categories, 30 contributing repositories; 80 selected entries | Complete source, resource, currentness and supported-scope dispositions for every entry |
-| Locked sources | Original mirrors and deterministic catalog generation | Review all upstream changes; inclusion does not certify quality or safety |
-| Maintained candidates | 28 records in the maintained-overlay manifest | Whole-skill readiness and independent model benefit; an overlay record is not a measured improvement |
+| Catalog | 673 skills, 15 categories, 30 contributing repositories, 80 selected entries | Complete source, resource, currentness and supported-scope dispositions for every entry |
+| Locked sources | 31 locked sources with original mirrors and deterministic generation | Review all upstream changes; inclusion does not certify quality or safety |
+| Maintained candidates | 31 records and 182 declared files in the maintained-overlay manifest | Whole-skill readiness and independent model benefit; an overlay record is not a measured improvement |
 | Packaging repairs | 34 repair-manifest records plus two separate native-testing experiments | Keep packaging repair, functional correctness and model efficacy separate |
-| Scenario definitions | 718 templates | Independent executable tasks, original evaluators and actual runs |
+| Scenario definitions | 718 templates across 19 dataset tracks | Independent executable tasks, original evaluators and actual runs |
 | Benchmark discovery | 18 registry methods at declared-source-probe stage | Qualified adapters and suite executions; historical smoke results are not suite scores |
 | Model evidence | The independent packaging comparison scored all three arms at 0/11. An earlier comparison reached a ceiling with nine passes on one task. | Discriminating, paired development results and untouched confirmation |
 | New development experiment | Frozen 12-task frame, 36 prospective condition attempts, zero counted attempts | Complete runtime graphs, model transport, isolation, admission and prospective analysis |
@@ -44,15 +45,9 @@ reports the current stage counts by category. A source refresh can reopen a revi
 while preserving its earlier evidence. Completed research requires an inventory
 and a scoped review for every package resource.
 
-The tracked inventory on published head
-[8be77acf](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/8be77acf11261b918f6380426dc8cdece82c1b9e)
-contains 22,693 files: 18,916 under included/, 2,255 under artifacts/, 835 under
-docs/, 191 under benchmarks/, 160 under tools/ and 197 under tests/. There are
-146 top-level documentation files and 46 workflow definitions. The explicitly
-counted maintained Python scopes—tools/, tests/ and the agent-effectiveness
-graders—contain 357 modules and 71,957 lines in the observed working snapshot.
-Other mirrored and overlay programs are outside that module count. File size
-and counts are review inputs; they do not demonstrate defects or duplication.
+The [17 November inventory](../artifacts/research/2026-11-17/repository-state/audit.json)
+records 22,693 tracked files and 357 maintained Python modules across tooling,
+tests, and graders. Mirrored programs are outside that module count.
 
 | Boundary | Responsibilities and invariants |
 | --- | --- |
@@ -76,6 +71,15 @@ resolve licensing of maintained code and aggregate distribution explicitly.
 Do not infer permission to relicense upstream material.
 
 ### Exact-revision quality observations
+
+Use the [checkpoint table](development-history.md#published-development-checkpoints)
+for exact local results and the [integration evidence](development-history.md#integration-evidence)
+for hosted acceptance. The dated results below describe their named commits.
+
+The launcher stream repair, app-local LLVM deployment, and setup-go pin passed
+20 local gates at [b20d0e1c](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b20d0e1c6a1195a1784ca21290fbf141bec078c1).
+Seventeen of its 19 completed runs passed. CodeQL and Secret scan failed under
+the existing hold. Codecov reported 70.19% on that commit.
 
 At [626519bb](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/626519bbf141883689a9cc2c5115c04e5ac8bd8c),
 all 32 triggered workflow runs completed. Twenty-nine passed. The code-scanning
@@ -237,28 +241,22 @@ Do not wait on a supposed publisher job without an actual job identity.
 
 ### Immediate work sequence
 
-1. The launcher stream repair, app-local LLVM deployment and setup-go pin
-   passed 20 local gates and were published in
-   [b20d0e1c](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b20d0e1c6a1195a1784ca21290fbf141bec078c1).
-   All 19 observed runs on this revision finished, including two later
-   scheduled runs. Seventeen passed. CodeQL and Secret scan failed under the
-   current hold. Codecov processed this revision at 70.19%.
-2. Keep coverage explicit in full measured runs and use focused tests during
-   development. Bind context qualification to its runtime dependencies. Retain
-   the current native replay and prior independent verification-skill controls
-   under their exact source identities.
-3. Preserve the smaller model's failed live probe and its four passing scripted
-   controls. The pinned Codex CLI prepares matched GPT-6.2 Sol max inputs with
-   isolated local context. Qualify that target using the approved signed-in
-   route and confirm the native model and effort before freezing the comparison.
-   Resolve runtime and collection defects independently of task scores.
-4. Continue the original twelve runtime graphs and the separately scoped
-   SkillsBench v1.1 build-recovery study. The two selected public task IDs are
-   `fix-build-agentops` and `fix-build-google-auto`. Their publisher bytes and
-   task and scorer admission remain part of P2. Keep this frame outside
-   untouched confirmation.
-5. Execute each P4 study when its own P1/P2 evidence passes. Let independent
-   development evidence guide general revisions and a frozen confirmation study.
+1. Advance CPU-ready P2, P3, and P7 work. Exercise original evaluators with
+   verified public source and pinned runtime graphs. Qualify public commands
+   for installation, ordinary behavior, and failure handling.
+2. Freeze each P9 checkpoint with its Git modes. Run focused controls and the
+   serial CPU suite, then publish through an expected-head update. Match
+   available hosted coverage to the exact tooling blobs and retain failures.
+3. Qualify the latest Windows LLVM archive, matching DLL, and MSVC and SDK
+   prerequisites before advancing the compiler pin. Use the
+   [native testing guide](research-native-testing-contracts.md).
+4. Keep the original 12 tasks, 36 slots, and separate SkillsBench build-recovery
+   frame. Complete P1 signed-in calibration and each P2 admission before P4.
+   Retain both baselines and account for failed and missing attempts. Reserve
+   the frozen confirmation frame. [Execution handoff](development-status.md)
+5. Resolve distribution contents and licensing with the owner. Reconcile held
+   P8 and remaining P10 and P11 evidence under existing authorization. The
+   owner retains the release decision.
 
 ## P1 — qualify one complete model-execution route
 

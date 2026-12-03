@@ -421,6 +421,11 @@
           "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
           "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
           "scope": "Exact cohort report identity and count validation with unchanged frozen outputs."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
+          "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf",
+          "scope": "Exact GitLab lockfile and local gemspec identities, with verified counts of runtime dependencies still missing."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -1039,6 +1044,11 @@
           "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
           "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
           "scope": "Shared qualification review reads, stable catalog diagnostics, and canonical maintained package inputs."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
+          "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf",
+          "scope": "Exact portable ZIP provenance and coverage source checks against committed Git objects."
         }
       ]
     },
@@ -1337,6 +1347,11 @@
           "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
           "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
           "scope": "Consistent callable contracts for ledger, cohort, qualification, catalog and maintained package functions."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
+          "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf",
+          "scope": "Source-bound implementation plan inventory, shorter work sequence, and current authored section link audit."
         }
       ]
     },

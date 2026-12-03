@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1` as its published code baseline. The current update verifies ledger, cohort, catalog and maintained package inputs and shared qualification reviews. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `64ff3d3cca06992bdd40d374b7fa60f10ab984a0` as its published code baseline. The current update verifies all 29 portable maintained packages, binds coverage to Git objects, and updates the CPU implementation plan. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/64ff3d3cca06992bdd40d374b7fa60f10ab984a0) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,12 @@ This handoff uses `9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The coverage producer and collector compare raw Python files to the
+committed Git blobs. Two controls caught a checkout where line-ending filters
+made different bytes appear clean. The staged CPU report's 187 measured files
+matched the exact tree, and the source checks passed in both Git object formats.
+[Coverage guide](coverage.md) · [Coverage controls](../artifacts/research/2026-12-03/portable-package-verification/coverage-source-controls.json)
 
 The hosted record links exact workflow runs, job outcomes, and coverage receipts. [Hosted validation evidence](development-history.md#integration-evidence)
 
@@ -41,6 +47,11 @@ The effective ledger and the work order distinguish research, implementation, an
 
 ## Callable and documentation review
 
+The current plan derives its inventory from the exact published inputs. The
+ordered steps prioritize CPU-ready work, hosted acceptance, the native Windows
+compiler, and independent study admission. Historical counts remain dated.
+[Implementation plan](improvement-plan.md) · [Plan and package controls](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
+
 The maintained Python survey covers 189 tool and grader files and
 1,203 public functions and methods. 355 have docstrings at this
 baseline. The first review documents 14 callable contracts across collection
@@ -55,6 +66,13 @@ through their producers. Keep source mirrors, license notices and historical
 benchmark evidence fixed. [Architecture work order](../data/development_plan.json)
 
 ## Installation and developer setup review
+
+All 29 portable maintained packages exported, verified, and extracted in one
+268-member payload excluding the manifest. The five renamed-source packages
+retain the catalog's repository identity and the exact pinned upstream URL.
+The other two maintained records are native testing repairs documented for
+use from a clone. Both ordinary sample archives stayed byte-identical.
+[Installation](installation.md) · [Package controls](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
 
 The rewritten Linux installation commands exported, verified and extracted a
 real catalog package. The package refactor produced byte-identical baseline
@@ -190,7 +208,7 @@ uv pip sync --offline --require-hashes --no-index --find-links /verified/wheels 
 | Bats shell testing | Unit test | Carry the qualified Linux source snapshot through the native handoff. Qualify any future corrected publisher protocol separately. |
 | TanStack Query patterns | Unit test | Resolve the exact Node image, preserve links and workspace identity, and qualify the full original test graph. |
 | GraphQL schema design | Unit test | Use the verified Apollo source handoff. Reconcile the original publisher runtime with the retained dependency and compile controls, then replay the original score. |
-| GitLab CI patterns | Unit test | Carry forward the full-tree handoff and recovered Ruby control. Resolve the Bundler version and gem graph, then run the original evaluator. |
+| GitLab CI patterns | Unit test | Carry forward the full-tree handoff and recovered Ruby control. Use the verified Bundler 2.7.1 lock analysis. Qualify the missing exact gems and run the original evaluator. |
 | Mypy type checking | Unit test | Reuse the verified interpreter and Pytest controls. Freeze the selected Mypy graph and complete execution admission before counted attempts. |
 
 The source mode inventory describes the files at each pinned project tree. A mode count is an input to native qualification. Required execution semantics depend on the task's actual commands. [Mode inventory](../artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json) · [Recorded cohort](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
@@ -894,8 +912,12 @@ The recovered publisher tool layers ran Ruby 3.2.3 syntax and YAML probes
 and reported Bundler 2.4.20. The GitLab checkout declares Ruby 3.3.10 and its
 lockfile names Bundler 2.7.1. The declared versions also passed a separate
 offline control using verified Ruby source, Debian libyaml headers and the
-Bundler gem. Resolve the locked gem graph and qualify the verifier's two Ruby
-syntax checks and Bundler command against the chosen environment. [Ruby component evidence](../artifacts/research/2026-12-03/gitlab-source-handoff/controls.json)
+Bundler gem. Bundler parsed the exact lock offline. The 746 declared specs
+cover 374 top-level requirements and 1,313 dependency edges. All 27 local
+source trees have their recorded gemspecs. The recovered Ruby environment had
+exact versions for 10 of 719 RubyGems records. Restore the remaining graph
+before running the original verifier. Counted cohort attempts remain zero.
+[Ruby component evidence](../artifacts/research/2026-12-03/gitlab-source-handoff/controls.json) · [Lockfile controls](../artifacts/research/2026-12-03/portable-package-verification/gitlab-lock-controls.json)
 
 The pinned Black checkout built an offline formatter wheel that accepted
 formatted input and detected drift. The recovered publisher Python 3.12.3
