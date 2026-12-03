@@ -959,6 +959,11 @@
           "path": "artifacts/research/2026-12-03/local-search-runtime-contracts/review.json",
           "sha256": "809e7a273f3af53550129cbcb94466c7d2fe0e01b3a0b2722ae4d08661a18b49",
           "scope": "Correct language and physical line selection, bounded CPU model admission and byte-identical corpus inventory."
+        },
+        {
+          "path": "artifacts/research/2026-12-03/bounded-native-runtime-inputs/review.json",
+          "sha256": "ffb4c5259308381a37d0b273f8ec2db21847913d9d232b33cf25e2d3db97a4f3",
+          "scope": "Bounded native runtime admission and full byte-for-byte reconstruction of the pinned Windows Python archive."
         }
       ]
     },

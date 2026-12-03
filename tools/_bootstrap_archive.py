@@ -6,10 +6,11 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import re
 import tarfile
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import IO, Any
 
 
 def ordinary(path: Path) -> None:
@@ -24,12 +25,28 @@ def ordinary(path: Path) -> None:
 
 def snapshot(archive: Path, pin: dict[str, Any]) -> bytes:
     ordinary(archive)
-    if not 0 < pin["archive_bytes"] <= 80_000_000 or archive.stat().st_size != pin["archive_bytes"]:
+    size = pin["archive_bytes"]
+    if not 0 < size <= 80_000_000:
         raise ValueError("Archive size is outside its pinned bounds")
-    raw = archive.read_bytes()
-    if len(raw) != pin["archive_bytes"] or hashlib.sha256(raw).hexdigest() != pin["archive_sha256"]:
+    with archive.open("rb") as source:
+        if os.fstat(source.fileno()).st_size != size:
+            raise ValueError("Archive size is outside its pinned bounds")
+        raw = source.read(size + 1)
+    if len(raw) != size or hashlib.sha256(raw).hexdigest() != pin["archive_sha256"]:
         raise ValueError("Archive size or SHA256 changed")
     return raw
+
+
+def member_identity(source: IO[bytes], writer: IO[bytes] | None = None) -> dict[str, Any]:
+    """Hash the member stream and optionally copy it to a new regular file."""
+    digest = hashlib.sha256()
+    size = 0
+    while block := source.read(1024**2):
+        digest.update(block)
+        size += len(block)
+        if writer is not None:
+            writer.write(block)
+    return {"bytes": size, "sha256": digest.hexdigest()}
 
 
 def inspect(raw: bytes, pin: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -65,11 +82,10 @@ def inspect(raw: bytes, pin: dict[str, Any]) -> dict[str, dict[str, Any]]:
             if source is None:
                 raise ValueError("An admitted regular member has no file contents")
             with source:
-                content = source.read(member.size + 1)
-            digest = hashlib.sha256(content).hexdigest()
-            if len(content) != member.size or digest != expected["sha256"]:
+                identity = member_identity(source)
+            if identity["bytes"] != member.size or identity["sha256"] != expected["sha256"]:
                 raise ValueError("Archive member content changed")
-            observed[member.name] = {"bytes": len(content), "sha256": digest}
+            observed[member.name] = identity
     if observed != pin["archive_files"]:
         raise ValueError("The complete archive inventory differs from its source pin")
     if any(
@@ -92,12 +108,9 @@ def extract(archive: Path, pin: dict[str, Any], output: Path) -> int:
             source = stream.extractfile(member)
             if source is None:
                 raise ValueError("An admitted regular member has no file contents")
-            with source:
-                content = source.read(member.size + 1)
-            if len(content) != member.size or hashlib.sha256(content).hexdigest() != observed[member.name]["sha256"]:
-                raise ValueError("Archive changed between admission and extraction")
-            with target.open("xb") as writer:
-                writer.write(content)
+            with source, target.open("xb") as writer:
+                if member_identity(source, writer) != observed[member.name]:
+                    raise ValueError("Archive changed between admission and extraction")
     return len(observed)
 
 

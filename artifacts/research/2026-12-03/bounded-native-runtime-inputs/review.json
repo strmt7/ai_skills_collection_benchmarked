@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-03",
+  "collection_source_revision": "293b09a5a5d25e6dfaeaae4dfde72e38daf4b05f",
+  "scope": "Bounded offline CLI and bootstrap runtime input preparation and exact Python publisher archive reconstruction.",
+  "source_sha256": {
+    "tools/_native_trial_plan.py": "048aa3df71f48e38ea402fbda3038f332964d9d7c6db6fa0e0ce5be783010dce",
+    "tests/test_native_trial_plan.py": "eadb246d3ad72b8fc66c1a2e81566ff928f23fa7ddadf087eb4f3c5e1b017912",
+    "tools/_bootstrap_archive.py": "3aa5f381f82eb006f3dba5e2f8bdf89a0f97425c5d8145d5b67de10e2b585814",
+    "tests/test_bootstrap_archive.py": "f02343f5755d41cc731639db7a5441f72f4373faa64ea6350ee11edf8f35d317",
+    "docs/development-status.md": "081681cdbd843ea128b1c46c513cff949088e3ecd8df2ff49bdff1543cf37120",
+    "docs/development-history.md": "300afffc46396ae49095c74f56553d3d631a6b6fb2973be512c2adbb3d5e9563"
+  },
+  "artifacts": {
+    "controls.json": "27ffe679c7d8097ac7eb3283025d12ff2aa09c877d07b588ca17ef5979d3873d"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_native_trial_plan.py",
+      "first_line": 1,
+      "last_line": 299,
+      "sha256": "048aa3df71f48e38ea402fbda3038f332964d9d7c6db6fa0e0ce5be783010dce"
+    },
+    {
+      "path": "tools/_bootstrap_archive.py",
+      "first_line": 1,
+      "last_line": 140,
+      "sha256": "3aa5f381f82eb006f3dba5e2f8bdf89a0f97425c5d8145d5b67de10e2b585814"
+    }
+  ],
+  "observations": [
+    "Streaming executable fingerprints removed the full executable allocation while retaining exact digest verification and changed-final-byte rejection.",
+    "Native plan JSON is read from the same size-checked stream and detects length changes before decoding.",
+    "The bootstrap retains one verified archive snapshot and streams each admitted member. All 3313 exact Windows Python publisher files reconstructed identically on Linux."
+  ]
+}

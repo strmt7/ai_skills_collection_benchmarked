@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `43b00e257bcd9abca117777de79eb14339c5ed4b` as its published code baseline. The current update improves local TypeScript search, physical source coordinates, and memory use during corpus and model verification. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/43b00e257bcd9abca117777de79eb14339c5ed4b) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `293b09a5a5d25e6dfaeaae4dfde72e38daf4b05f` as its published code baseline. The current update bounds native runtime input reads and qualifies the full pinned Windows Python archive on Linux. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/293b09a5a5d25e6dfaeaae4dfde72e38daf4b05f) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -70,7 +70,7 @@ uv pip sync --offline --require-hashes --no-index --find-links /verified/wheels 
 
 ### Complete the runtime and evaluator evidence
 
-1. Use the exact cached publisher Python image for eligible CPU work. Check native tool and dependency identities under the original setup commands. The retained Go OCI archive has 1,734,397,952 bytes of expanded layer tar data. Restore it on an isolated engine with additional importer working space, then verify the expected image ID and ordered layer identities before building.
+1. Use the exact cached publisher Python image for eligible CPU work. Check native tool and dependency identities under the original setup commands. The retained Go OCI archive has 1,734,397,952 bytes of expanded layer tar data. The current VFS engine had 487,784,448 available bytes in an isolated storage probe. Restore the archive on an isolated engine with room for its expanded layers and storage-driver copies, then verify the expected image ID and ordered layer identities before building.
 2. Resolve the two publisher Node image references through an authorized source. Retain original manifest and configuration digests, dependency lock bytes, and actual native versions. The qualified modern Node replay has its own identity and evidence.
 3. Qualify each ordered stage on the same restored submission tree. Retain raw build exit and timeout evidence, complete pytest console and JUnit, the original evaluator outputs, and independent replay receipts. Integrate the controller's receipt assembly and run the standalone aggregate verifier on each full two-stage task. Four native CPU controls already match the original publisher's order, pass counts, failure and timeout handling, and three-decimal rounding. [Aggregate verification](publisher-aggregate.md)
 4. The pinned Bats tree restored on Linux with all 376 tracked blob identities, 32 executables, and 10 symlinks verified. Bats 1.13.0 passed a one-case smoke test through its upstream CLI. The original publisher verifier remains blocked. Its purity test rejects the required function name's substring and its dynamic test reads an array after mutating it in a subshell. Preserve the frozen task, verifier, and slots. If a publisher-corrected verifier becomes available, qualify it under a separately frozen prospective protocol. [Native source restoration](../artifacts/research/2026-12-01/publisher-aggregate/bats-source-restoration.json)
@@ -632,6 +632,30 @@ digest identities. Bounded reads of 24 small source files reduced allocations
 from 4.2 MB to 1.1 MB and produced the same corpus manifest. A single tagged
 Git inventory returned the same selected paths and deletion results in the
 full checkout and the controlled fixture. [Python file hashing](https://docs.python.org/3.14/library/hashlib.html#hashlib.file_digest) · [Git inventory](https://git-scm.com/docs/git-ls-files)
+
+### Bounded native runtime input reads
+
+The native controller reads plan JSON from one size-checked stream and verifies
+subject executable hashes without loading whole binaries into Python memory.
+For a synthetic file sized to the current Windows Codex pin, peak Python
+allocations fell from 416.7 MB to 274 KB. The verifier still rejected a change
+to the final byte. [Runtime input controls](../artifacts/research/2026-12-03/bounded-native-runtime-inputs/controls.json)
+
+The bootstrap keeps one verified archive snapshot and streams each admitted
+member. A 64 MiB member produced identical output and reduced peak Python
+allocations from 202 MB to 4.4 MB. Both implementations reconstructed all
+3,313 files in the exact pinned Windows Python 3.13.18 archive on Linux, with
+62,630,534 output bytes and every file digest verified. The revised extractor
+also matched the complete inventory on Linux Python 3.11.18 and 3.14.10. The existing Windows setup workflow checks
+platform execution. [Archive verification](../artifacts/research/2026-12-03/bounded-native-runtime-inputs/review.json) · [Windows setup](../.github/workflows/bootstrap.yml)
+
+The preceding search checkpoint changed the source binding for the managed
+Linux profiles. CocoIndex and Crawl4AI rebuilt from their verified caches. The CocoIndex runtime verified
+74 distributions. Crawl4AI verified 97 distributions and 289 browser files,
+then completed a strict HTTPS reference capture. The published search ZIP
+reproduced twice and verified all 82 files. All four Linux search commands
+loaded from its relocated installation. Use the managed setup command
+with `--offline` where the qualified caches are present. [CocoIndex setup](../toolchains/cocoindex-code/linux.md) · [Crawl4AI setup](../toolchains/crawl4ai/README.md)
 
 ### P8, P9, P10, and P11
 

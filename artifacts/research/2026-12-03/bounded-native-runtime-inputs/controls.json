@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "source_baseline": "293b09a5a5d25e6dfaeaae4dfde72e38daf4b05f",
+  "synthetic_executable_admission": {
+    "baseline": {
+      "pin_version_for_size": "0.172.0",
+      "synthetic_executable_bytes": 416707888,
+      "synthetic_executable_sha256": "9ee853aa68c449e5d5380bb0ae20e10372132016cd5686af0b530c8b631eff04",
+      "peak_python_bytes": 416718504,
+      "seconds": 1.441991,
+      "last_byte_change_rejected": true,
+      "executables_launched": 0,
+      "model_requests": 0
+    },
+    "candidate": {
+      "pin_version_for_size": "0.172.0",
+      "synthetic_executable_bytes": 416707888,
+      "synthetic_executable_sha256": "9ee853aa68c449e5d5380bb0ae20e10372132016cd5686af0b530c8b631eff04",
+      "peak_python_bytes": 273519,
+      "seconds": 0.272399,
+      "last_byte_change_rejected": true,
+      "executables_launched": 0,
+      "model_requests": 0
+    }
+  },
+  "maximum_member_replay": {
+    "baseline": {
+      "source_archive_bytes": 65337,
+      "uncompressed_member_bytes": 67108864,
+      "extracted_member_sha256": "3b6a07d0d404fab4e23b6d34bc6696a6a312dd92821332385e5af7c01c421351",
+      "admitted_files": 1,
+      "peak_python_bytes": 201514183,
+      "seconds": 0.901174,
+      "rejected_before_output": {
+        "archive_sha256": "Archive size or SHA256 changed",
+        "member_sha256": "Archive member content changed"
+      },
+      "programs_executed": 0
+    },
+    "candidate": {
+      "source_archive_bytes": 65337,
+      "uncompressed_member_bytes": 67108864,
+      "extracted_member_sha256": "3b6a07d0d404fab4e23b6d34bc6696a6a312dd92821332385e5af7c01c421351",
+      "admitted_files": 1,
+      "peak_python_bytes": 4386463,
+      "seconds": 0.590657,
+      "rejected_before_output": {
+        "archive_sha256": "Archive size or SHA256 changed",
+        "member_sha256": "Archive member content changed"
+      },
+      "programs_executed": 0
+    }
+  },
+  "publisher_archive": {
+    "status": 200,
+    "bytes": 22023022,
+    "sha256": "7369f7a35f261222a6ac8b3a87c1c88eeebee8af945d85346202591a64038dd3",
+    "member_count": 3313,
+    "verified": true,
+    "publisher_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.13.18%2B20261026-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
+  },
+  "publisher_extraction": {
+    "baseline": {
+      "publisher_archive_sha256": "7369f7a35f261222a6ac8b3a87c1c88eeebee8af945d85346202591a64038dd3",
+      "manifest_sha256": "e2674b5c52bd7f2cdf00cda5951f6b0c63c7c1fdac6bd905c1a96398449ca418",
+      "archive_bytes": 22023022,
+      "extracted_files": 3313,
+      "extracted_bytes": 62630534,
+      "peak_python_bytes": 47861127,
+      "extraction_seconds": 3.140153,
+      "executables_launched": 0
+    },
+    "candidate": {
+      "publisher_archive_sha256": "7369f7a35f261222a6ac8b3a87c1c88eeebee8af945d85346202591a64038dd3",
+      "manifest_sha256": "e2674b5c52bd7f2cdf00cda5951f6b0c63c7c1fdac6bd905c1a96398449ca418",
+      "archive_bytes": 22023022,
+      "extracted_files": 3313,
+      "extracted_bytes": 62630534,
+      "peak_python_bytes": 29638388,
+      "extraction_seconds": 3.423636,
+      "executables_launched": 0
+    }
+  },
+  "cross_python_archive_reconstruction": [
+    {
+      "qualified_linux_python": "3.11.18",
+      "source_archive_sha256": "7369f7a35f261222a6ac8b3a87c1c88eeebee8af945d85346202591a64038dd3",
+      "extracted_files": 3313,
+      "inventory_sha256": "e2674b5c52bd7f2cdf00cda5951f6b0c63c7c1fdac6bd905c1a96398449ca418",
+      "executables_launched": 0
+    },
+    {
+      "qualified_linux_python": "3.14.10",
+      "source_archive_sha256": "7369f7a35f261222a6ac8b3a87c1c88eeebee8af945d85346202591a64038dd3",
+      "extracted_files": 3313,
+      "inventory_sha256": "e2674b5c52bd7f2cdf00cda5951f6b0c63c7c1fdac6bd905c1a96398449ca418",
+      "executables_launched": 0
+    }
+  ],
+  "official_stream_digest_reference": {
+    "url": "https://docs.python.org/3.14/library/hashlib.html",
+    "http_status": 200,
+    "native_sha256": "be70d3e08e3052a4500d25833ebd702f3ca73199de0e9712a33052e4fe72095c",
+    "reviewed_extracted_lines": [
+      [
+        213,
+        220
+      ]
+    ],
+    "scope": "Python file_digest consumes a binary file object and returns the hash without requiring a caller-allocated full file buffer."
+  },
+  "official_archive_member_reference": {
+    "url": "https://docs.python.org/3.14/library/tarfile.html",
+    "status_code": 200,
+    "provider_version": "0.9.6+catalog.portable1",
+    "native_result_sha256": "a0f1b0e92d6d15877bf39bfa385d521dca44fc63839a4a7f4382e152c9b2ab00",
+    "reviewed_markdown_ranges": [
+      [
+        346,
+        346
+      ],
+      [
+        348,
+        348
+      ]
+    ],
+    "observed_on": "2026-12-03"
+  },
+  "published_search_package_replay": {
+    "collection_revision": "293b09a5a5d25e6dfaeaae4dfde72e38daf4b05f",
+    "archive_sha256": "64f1f19e8037ddb0a9b8d9b2c06ac2e66228dc7372c6b28eebcd90fe0cc64102",
+    "archive_files": 82,
+    "identical_exports": 2,
+    "committed_modules_matched": 4,
+    "detached_cli_help_commands": [
+      "cocoindex_linux_search.py",
+      "search_semantic_corpus.py",
+      "prepare_semantic_corpus.py",
+      "setup_cocoindex_linux.py"
+    ],
+    "verified_relative_model_pin_hash": true,
+    "provider_requests": 0
+  },
+  "new_model_requests": 0,
+  "new_counted_benchmark_attempts": 0
+}

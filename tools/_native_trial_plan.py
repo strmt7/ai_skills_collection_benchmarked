@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -80,14 +82,21 @@ def subject_runtime(entry: Any) -> dict[str, Any]:
         raise ValueError("Subject CLI package is missing declared files")
     for name, identity in pin["files"].items():
         path = checked_path(package / name)
-        if not path.is_relative_to(package) or path.stat().st_size != identity["bytes"]:
+        if not path.is_relative_to(package):
             raise ValueError("Subject CLI payload differs from the admitted package")
-        if sha256(path.read_bytes()) != identity["sha256"]:
-            raise ValueError("Subject CLI payload differs from the admitted package")
+        with path.open("rb") as stream:
+            if (
+                os.fstat(stream.fileno()).st_size != identity["bytes"]
+                or hashlib.file_digest(stream, "sha256").hexdigest() != identity["sha256"]
+            ):
+                raise ValueError("Subject CLI payload differs from the admitted package")
     for name, identity in pin["resources"].items():
         asset({"path": str(package / name), "sha256": identity["sha256"]})
-    if not isinstance(runtime["python_sha256"], str) or sha256(python.read_bytes()) != runtime["python_sha256"]:
+    if not isinstance(runtime["python_sha256"], str):
         raise ValueError("Subject Python differs from its frozen runtime identity")
+    with python.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != runtime["python_sha256"]:
+            raise ValueError("Subject Python differs from its frozen runtime identity")
     dependencies = {}
     if "dependencies" in runtime:
         entry = runtime["dependencies"]
@@ -162,9 +171,13 @@ def archive_sources(output: Path, expected: dict[str, str]) -> None:
 def load_plan(path: Path) -> dict[str, Any]:
     """Admit all declared bytes before a subject process or grader container starts."""
     path = checked_path(path)
-    if path.stat().st_size > 16 * 1024**2:
-        raise ValueError("Native attempt plan exceeds the input budget")
-    raw = path.read_bytes()
+    with path.open("rb") as stream:
+        size = os.fstat(stream.fileno()).st_size
+        if size > 16 * 1024**2:
+            raise ValueError("Native attempt plan exceeds the input budget")
+        raw = stream.read(size + 1)
+    if len(raw) != size:
+        raise ValueError("Native attempt plan changed size while reading")
     plan = strict_json(raw.decode("utf-8"))
     fields = {
         "schema_version",

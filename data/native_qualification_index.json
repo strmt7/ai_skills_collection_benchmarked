@@ -77,17 +77,6 @@
       ]
     },
     {
-      "id": "native-subject-toolchains",
-      "review": {
-        "path": "artifacts/research/2026-11-24/go-native-controls/review.json",
-        "sha256": "0e43dd1b61f03561c079786ab0e6e859bb84142040cc5e4ea4120668b1fefe28"
-      },
-      "sources": [
-        "tools/_native_trial_plan.py",
-        "tests/test_native_trial_plan.py"
-      ]
-    },
-    {
       "id": "bootstrap-command-resources",
       "review": {
         "path": "artifacts/research/2026-11-14/bootstrap-command-resources/review.json",
@@ -1246,7 +1235,20 @@
         "tests/test_cocoindex_provider.py",
         "tests/test_semantic_corpus.py",
         "tests/test_semantic_search.py",
-        "docs/semantic-navigation.md",
+        "docs/semantic-navigation.md"
+      ]
+    },
+    {
+      "id": "bounded-native-runtime-inputs",
+      "review": {
+        "path": "artifacts/research/2026-12-03/bounded-native-runtime-inputs/review.json",
+        "sha256": "ffb4c5259308381a37d0b273f8ec2db21847913d9d232b33cf25e2d3db97a4f3"
+      },
+      "sources": [
+        "tools/_native_trial_plan.py",
+        "tests/test_native_trial_plan.py",
+        "tools/_bootstrap_archive.py",
+        "tests/test_bootstrap_archive.py",
         "docs/development-status.md",
         "docs/development-history.md"
       ]
@@ -1279,6 +1281,7 @@
         "toolchains/bootstrap/bootstrap.ps1",
         "toolchains/bootstrap/codex.json",
         "toolchains/bootstrap/requirements.txt",
+        "tools/_bootstrap_archive.py",
         "tools/_lib_b/__init__.py",
         "tools/_lib_b/frontmatter_utils.py",
         "tools/_lib_b/io_utils.py",
@@ -1605,8 +1608,10 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_plan.py",
         "tests/test_native_trial_runner.py",
         "tests/test_subject_toolchains.py",
+        "tools/_native_trial_plan.py",
         "tools/_subject_toolchains.py",
         "tools/run_swe_skills_trial.py"
       ]
@@ -1624,9 +1629,11 @@
         "tests/test_grade_swe_skills_submission.py",
         "tests/test_native_benchmark_runtime.py",
         "tests/test_native_qualification_index.py",
+        "tests/test_native_trial_plan.py",
         "tests/test_native_trial_runner.py",
         "tests/test_subject_toolchains.py",
         "tools/_native_benchmark_runtime.py",
+        "tools/_native_trial_plan.py",
         "tools/_subject_toolchains.py",
         "tools/grade_swe_skills_submission.py",
         "tools/run_swe_skills_trial.py",
@@ -1653,10 +1660,12 @@
         "docs/benchmark-execution-plan.md",
         "docs/native-benchmark-controller.md",
         "tests/test_grade_swe_skills_submission.py",
+        "tests/test_native_trial_plan.py",
         "tests/test_native_trial_runner.py",
         "tests/test_subject_toolchains.py",
         "tests/test_trial_context.py",
         "tools/_native_benchmark_runtime.py",
+        "tools/_native_trial_plan.py",
         "tools/_subject_toolchains.py",
         "tools/_trial_context.py",
         "tools/grade_swe_skills_submission.py",
@@ -2732,6 +2741,16 @@
       "review": {
         "path": "artifacts/research/2026-12-03/readme-entrypoints/review.json",
         "sha256": "cfa94d48fb9713094a8c18a3e6cf5f19c37c337ebbf744d388629f3bc9348171"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/local-search-runtime-contracts/review.json",
+        "sha256": "809e7a273f3af53550129cbcb94466c7d2fe0e01b3a0b2722ae4d08661a18b49"
       },
       "superseded_sources": [
         "docs/development-history.md",

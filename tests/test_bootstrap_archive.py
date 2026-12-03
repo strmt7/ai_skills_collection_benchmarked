@@ -44,6 +44,24 @@ def test_complete_archive_is_extracted_without_modifying_source(tmp_path):
     assert (output / "hello.txt").read_bytes() == b"hello" and source.read_bytes() == before
 
 
+def test_member_admission_and_extraction_use_bounded_reads(tmp_path, monkeypatch):
+    payload = b"payload!" * (256 * 1024 + 1)
+    source, pin = fixture(tmp_path, [("python/payload.bin", payload, tarfile.REGTYPE)])
+    original_read = tarfile.ExFileObject.read
+    requests = []
+
+    def read_member(stream, size=-1):
+        requests.append(size)
+        assert 0 < size <= 1024**2
+        return original_read(stream, size)
+
+    monkeypatch.setattr(tarfile.ExFileObject, "read", read_member)
+    output = tmp_path / "payload"
+    assert archive.extract(source, pin, output) == 1
+    assert len(requests) >= 6
+    assert (output / "payload.bin").read_bytes() == payload
+
+
 @pytest.mark.parametrize(
     "name",
     [

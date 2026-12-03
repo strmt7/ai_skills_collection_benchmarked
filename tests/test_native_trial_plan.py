@@ -67,6 +67,36 @@ def load(frozen):
     return plans.load_plan(path)
 
 
+@pytest.mark.parametrize("observed_size_delta", [-1, 1])
+def test_frozen_plan_rejects_a_changed_open_size(frozen, monkeypatch, observed_size_delta):
+    path, plan, _ = frozen
+    path.write_text(json.dumps(plan), encoding="utf-8")
+    original_open = Path.open
+
+    class PlanStream:
+        def __enter__(self):
+            self.stream = original_open(path, "rb")
+            return self
+
+        def __exit__(self, *exc):
+            self.stream.close()
+
+        def fileno(self):
+            return self.stream.fileno()
+
+        def read(self, size):
+            assert size == path.stat().st_size + 1
+            contents = self.stream.read(size)
+            return contents[:-1] if observed_size_delta < 0 else contents + b" "
+
+    def open_path(candidate, *args, **kwargs):
+        return PlanStream() if candidate == path else original_open(candidate, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", open_path)
+    with pytest.raises(ValueError, match="changed size while reading"):
+        plans.load_plan(path)
+
+
 def test_schema_three_admits_explicit_storage_and_write_budgets(frozen):
     limits = {"min_free_bytes": 1024**3, "max_workspace_bytes": 1024**2, "max_workspace_entries": 100}
     frozen[1].update(schema_version=3, write_io_limit_bytes=65536, storage_limits=limits)
@@ -310,6 +340,13 @@ def test_subject_runtime_checks_complete_cli_payload_and_python(
     elif mutation == "python":
         python.write_bytes(b"different interpreter fixture")
     if mutation is None:
+        original_read = Path.read_bytes
+
+        def read_bytes(path):
+            assert path not in {executable, python}, "Native executables must be fingerprinted as streams"
+            return original_read(path)
+
+        monkeypatch.setattr(Path, "read_bytes", read_bytes)
         admitted = plans.subject_runtime(runtime)
         assert admitted["cli"] == executable and admitted["python"] == python
         if with_catalog:
