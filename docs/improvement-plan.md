@@ -233,7 +233,9 @@ for cohesive qualified batches.
 | P11: readiness audit | Pending | P3, P6, P7, P8, P9, P10 | Exact-revision requirement audit and candid readiness report; no release |
 
 Print the current prerequisites for the release-readiness audit. The report
-validates the work order and shows the release hold and next action.
+validates the work order and shows the release hold and next action. When using
+`--plan` to read another work order, use unique JSON field names. The report
+rejects duplicate fields before resolving prerequisite state.
 
 ```bash
 python tools/report_development_plan.py --task P11

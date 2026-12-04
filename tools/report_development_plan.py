@@ -8,6 +8,8 @@ from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 from typing import Any
 
+from _trial_transcript import strict_json
+
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "data/development_plan.json"
 STATES = {"complete", "active", "pending", "held"}
@@ -133,7 +135,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="Emit a JSON report")
     args = parser.parse_args(argv)
     try:
-        report = summarize(json.loads(args.plan.read_bytes()), args.task)
+        report = summarize(strict_json(args.plan.read_bytes()), args.task)
     except (OSError, ValueError) as error:
         print(json.dumps({"errors": [str(error)]}) if args.json else str(error))
         return 1

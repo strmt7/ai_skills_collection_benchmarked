@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import stat
 import subprocess
 import zipfile
@@ -35,17 +36,17 @@ ENTRY: dict[str, Any] = {
     "benchmark_scenarios": ["fixture"],
     "benchmark_status": "artifact_gated",
 }
+ISOLATED_GIT_CONFIG = {"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
 
 
-@pytest.fixture
-def published_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    root = tmp_path / "collection"
+@pytest.fixture(scope="module")
+def published_source_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Build the committed package fixture once per pytest worker."""
+    temporary = tmp_path_factory.mktemp("package-source-template")
+    root = temporary / "collection"
     root.mkdir()
-    for name in list(os.environ):
-        if name.startswith("GIT_"):
-            monkeypatch.delenv(name)
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    environment = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
+    environment.update(ISOLATED_GIT_CONFIG)
 
     def git(*arguments: str) -> None:
         subprocess.run(
@@ -64,6 +65,7 @@ def published_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
             check=True,
             capture_output=True,
             timeout=20,
+            env=environment,
         )
 
     def place(name: str, data: bytes) -> None:
@@ -73,7 +75,7 @@ def published_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
     git("init", "-q", "--initial-branch=main")
     git("config", "--local", "core.autocrlf", "true")
-    git("config", "--local", "core.hooksPath", str(tmp_path / "no-hooks"))
+    git("config", "--local", "core.hooksPath", str(temporary / "no-hooks"))
     for name in (*package_skills.RUNTIME_PATHS, *package_skills.LINUX_COCOINDEX_PATHS):
         place(name, b"locked fixture\n")
     place(
@@ -113,6 +115,34 @@ def published_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (root / ENTRY["agent_ready_path"]).write_bytes(b"private wrapper draft\n")
     (root / ENTRY["mirrored_path"] / "untracked.txt").write_text("local scratch", encoding="utf-8")
     return root
+
+
+@pytest.fixture
+def published_source(published_source_template: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Give each package test an isolated copy of the committed fixture."""
+    for name in list(os.environ):
+        if name.startswith("GIT_"):
+            monkeypatch.delenv(name)
+    for name, value in ISOLATED_GIT_CONFIG.items():
+        monkeypatch.setenv(name, value)
+    root = tmp_path / "collection"
+    shutil.copytree(published_source_template, root)
+    return root
+
+
+def test_published_package_fixture_copies_worktree_and_git_objects(
+    published_source_template: Path, published_source: Path
+) -> None:
+    relative = ENTRY["mirrored_path"] + "/SKILL.md"
+    template_head = package_skills.git_bytes(published_source_template, "rev-parse", "HEAD").rstrip()
+    copied_head = package_skills.git_bytes(published_source, "rev-parse", "HEAD").rstrip()
+    assert template_head == copied_head
+    assert (published_source_template / relative).read_bytes() == (published_source / relative).read_bytes()
+    (published_source / relative).write_bytes(b"new local draft\n")
+    assert (published_source_template / relative).read_bytes() == b"private draft\n"
+    object_file = Path(".git/objects") / template_head[:2].decode() / template_head[2:].decode()
+    assert (published_source_template / object_file).read_bytes() == (published_source / object_file).read_bytes()
+    assert not (published_source_template / object_file).samefile(published_source / object_file)
 
 
 @pytest.mark.parametrize(

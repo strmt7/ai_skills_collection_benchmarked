@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "7b6589c02010f0c4d8f178b71f4c6336fd96a7a7",
+  "scope": "Reuse the committed package test fixture and reject ambiguous release work-order fields before resolving prerequisite state.",
+  "official_primary_sources": [
+    {
+      "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+      "sha256": "316b31d11b62da4f8a3e4d2a00ed85e04b48d5407180fe791980f28eeb847b37",
+      "http_status": 200,
+      "reviewed_statements": [
+        "fixture scopes",
+        "module",
+        "cached"
+      ]
+    },
+    {
+      "url": "https://docs.python.org/3/library/shutil.html",
+      "sha256": "21950ed4be184c53755f44e3ab4a863375d4f73ac43bf33b61875d7bebc743d2",
+      "http_status": 200,
+      "reviewed_statements": [
+        "copytree",
+        "copy2",
+        "destination"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.python.org/3/library/shutil.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "original": {
+    "passed": 53,
+    "git_calls": 725,
+    "baseline_fixture_commits": 40
+  },
+  "revised": {
+    "passed": 54,
+    "git_calls": 493,
+    "baseline_fixture_commits": 1
+  },
+  "work_order_input_control": {
+    "execution_policy": {
+      "ok": true,
+      "sources": [
+        {
+          "source": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "http_status": 200,
+          "exact_execution_policy_passed": true
+        },
+        {
+          "source": "https://docs.python.org/3/library/json.html",
+          "http_status": 200,
+          "exact_execution_policy_passed": true
+        }
+      ]
+    },
+    "primary_sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+        "sha256": "b9fb0a46962ef748effda376cdadc864cfc671f60902e3e8e1e28cad2fe3627f",
+        "http_status": 200,
+        "reviewed_statements": [
+          "SHOULD be unique",
+          "duplicate",
+          "Infinity"
+        ]
+      },
+      {
+        "url": "https://docs.python.org/3/library/json.html",
+        "sha256": "693f4632632619a6af79a46c55c1ccac50e25d73e5f91579837445f00f9f176b",
+        "http_status": 200,
+        "reviewed_statements": [
+          "object_pairs_hook",
+          "parse_constant",
+          "UTF-16"
+        ]
+      }
+    ],
+    "command_parity": {
+      "published_revision": "2afa26791d1312606c2ad240b1a3f2cca504b027",
+      "published_work_order_sha256": "bdbab8b07dac2395739b65589f1511eb5cb46fd58887f73f8e3d1f7d32aa5699",
+      "byte_identical_command_cases": 6,
+      "preserved_binary_input_encodings": [
+        "utf-8-sig",
+        "utf-16",
+        "utf-32"
+      ],
+      "invalid_source_cases": [
+        "duplicate_root_field",
+        "duplicate_task_field",
+        "nonstandard_number_literal"
+      ]
+    }
+  },
+  "observed_prior_windows_fixture_timeouts": {
+    "revision": "c3abfef8bcb4a92bc930eb97418205e6fabe162c",
+    "run": 47356013742,
+    "job": 145120609684,
+    "source": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47356013742/job/145120609684",
+    "git_fixture_timeouts": 3,
+    "git_timeout_seconds": 20
+  },
+  "published_handoff_token_measurement": {
+    "base": "c666e250c8e90d363e52a9c5ab104cf67db3c814",
+    "candidate_tree": "b6f098979aa66aaa3905fb6069e027365e682216",
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "previous_default_tokens": 11655,
+    "candidate_default_tokens": 9160,
+    "exact_moved_section_sha256": "cbe4ba0e6d2d88e976d2fee4e04c60a4b058ebb0ce4f740f7cb0cbf19a4bf1b1",
+    "exact_moved_links": 36
+  },
+  "previous_testeval_coverage": {
+    "revision": "c666e250c8e90d363e52a9c5ab104cf67db3c814",
+    "source_files": 189,
+    "verified_shards": 5,
+    "collector": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47396097600/job/145269721061"
+  },
+  "mode": "Serial Linux package suite with a Git command counter. Each case retains its own worktree and Git objects."
+}

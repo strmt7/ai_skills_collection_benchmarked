@@ -708,6 +708,7 @@
       "superseded_sources": [
         "docs/recognized-skill-benchmarks.md",
         "tests/test_collect_testeval_reply.py",
+        "tools/_trial_transcript.py",
         "tools/collect_testeval_reply.py"
       ]
     },
@@ -730,6 +731,7 @@
       "superseded_sources": [
         "docs/recognized-skill-benchmarks.md",
         "tests/test_collect_testeval_reply.py",
+        "tools/_trial_transcript.py",
         "tools/collect_testeval_reply.py"
       ]
     },
@@ -1117,6 +1119,7 @@
         "docs/development-status.md",
         "tests/test_report_publisher_cohort.py",
         "tools/_trial_collection_policy.py",
+        "tools/_trial_transcript.py",
         "tools/report_publisher_cohort.py"
       ]
     },
@@ -1152,6 +1155,7 @@
         "tools/_catalog_publication.py",
         "tools/_trial_collection_manifest.py",
         "tools/_trial_collection_policy.py",
+        "tools/_trial_transcript.py",
         "tools/report_publisher_cohort.py",
         "tools/transfer_benchmark_submission.py",
         "tools/verify_swe_skills_bench_aggregate.py",
@@ -1187,6 +1191,7 @@
         "tests/test_transfer_benchmark_topology.py",
         "tools/_trial_collection_manifest.py",
         "tools/_trial_collection_policy.py",
+        "tools/_trial_transcript.py",
         "tools/transfer_benchmark_submission.py",
         "tools/transfer_benchmark_topology.py"
       ]
@@ -1216,6 +1221,7 @@
         "tests/test_transfer_benchmark_topology.py",
         "tools/_trial_collection_manifest.py",
         "tools/_trial_collection_policy.py",
+        "tools/_trial_transcript.py",
         "tools/transfer_benchmark_submission.py",
         "tools/transfer_benchmark_topology.py"
       ]
@@ -1922,6 +1928,7 @@
         "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18"
       },
       "superseded_sources": [
+        "docs/coverage.md",
         "docs/development-history.md",
         "docs/development-implementation-guide.md",
         "docs/development-status.md",
@@ -2052,7 +2059,10 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "tests/test_development_plan_report.py",
+        "tools/report_development_plan.py"
       ]
     },
     {
@@ -2146,7 +2156,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_package_skills.py"
       ]
     },
     {
@@ -2321,6 +2332,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/testeval-collector-incomplete-results/review.json",
         "sha256": "5af966e7c6a493dfa47eabc0c9907c5b469b6c70a13fffadb7ab3cb92c0b8148"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/strategic-compact-handoff-and-tokens/review.json",
+        "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec"
       },
       "superseded_sources": [
         "docs/development-history.md",

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "7b6589c02010f0c4d8f178b71f4c6336fd96a7a7",
+  "scope": "Reuse the committed package test fixture and reject ambiguous release work-order fields before resolving prerequisite state.",
+  "source_sha256": {
+    "docs/coverage.md": "c857c54fe2b924c6e8a210a7887c2cf5d1103a967a3d7ee6f4f2288188a99a0a",
+    "docs/development-history.md": "611e9de913f5b4104bfab153de80288e0cd666136b852c96ac366a8cf3501f65",
+    "docs/development-status.md": "b7d16fbc0ecbedfd6c772f382a5b662c64781021bfa9724a2a48ec3a9cd9a3e5",
+    "docs/improvement-plan.md": "9999cc18592fe0d56cbc1a9ca39967cce17588269bd0e4cfa0f134b6401990b7",
+    "tests/test_development_plan_report.py": "5bf873ae8732094c60820187c36bfab83d19abc8545ec0a8c959bddf38d6b355",
+    "tests/test_package_skills.py": "9bc84bbb4e8288f4f990b77599a2c1694cec255901b39be47d3d7c70fda2c614",
+    "tools/_trial_transcript.py": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f",
+    "tools/report_development_plan.py": "5c2e3cf2b8821b5f4387337561ef6b5ca80232bf286127e7868e160a00a260c7"
+  },
+  "artifacts": {
+    "controls.json": "ce30d41d9472c4fabe0d64ede37b717bb1070eafef9e7fd0b8171cd617b4a86b"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 6,
+      "last_line": 6,
+      "sha256": "9bc84bbb4e8288f4f990b77599a2c1694cec255901b39be47d3d7c70fda2c614"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 39,
+      "last_line": 39,
+      "sha256": "9bc84bbb4e8288f4f990b77599a2c1694cec255901b39be47d3d7c70fda2c614"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 42,
+      "last_line": 46,
+      "sha256": "9bc84bbb4e8288f4f990b77599a2c1694cec255901b39be47d3d7c70fda2c614"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 48,
+      "last_line": 49,
+      "sha256": "9bc84bbb4e8288f4f990b77599a2c1694cec255901b39be47d3d7c70fda2c614"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 68,
+      "last_line": 68,
+      "sha256": "9bc84bbb4e8288f4f990b77599a2c1694cec255901b39be47d3d7c70fda2c614"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 78,
+      "last_line": 78,
+      "sha256": "9bc84bbb4e8288f4f990b77599a2c1694cec255901b39be47d3d7c70fda2c614"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 118,
+      "last_line": 145,
+      "sha256": "9bc84bbb4e8288f4f990b77599a2c1694cec255901b39be47d3d7c70fda2c614"
+    },
+    {
+      "path": "tools/report_development_plan.py",
+      "first_line": 10,
+      "last_line": 11,
+      "sha256": "5c2e3cf2b8821b5f4387337561ef6b5ca80232bf286127e7868e160a00a260c7"
+    },
+    {
+      "path": "tools/report_development_plan.py",
+      "first_line": 138,
+      "last_line": 138,
+      "sha256": "5c2e3cf2b8821b5f4387337561ef6b5ca80232bf286127e7868e160a00a260c7"
+    },
+    {
+      "path": "tools/_trial_transcript.py",
+      "first_line": 9,
+      "last_line": 28,
+      "sha256": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f"
+    },
+    {
+      "path": "tools/_trial_transcript.py",
+      "first_line": 47,
+      "last_line": 66,
+      "sha256": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "first_line": 94,
+      "last_line": 122,
+      "sha256": "5bf873ae8732094c60820187c36bfab83d19abc8545ec0a8c959bddf38d6b355"
+    }
+  ]
+}

@@ -6,7 +6,26 @@ import json
 from typing import Any
 
 
-def strict_json(text: str) -> Any:
+def strict_json(text: str | bytes | bytearray) -> Any:
+    """Decode JSON with unique object keys and standard number literals.
+
+    Parameters
+    ----------
+    text : str, bytes, or bytearray
+        JSON text or encoded input accepted by the standard library decoder.
+
+    Returns
+    -------
+    Any
+        Decoded JSON value.
+
+    Raises
+    ------
+    ValueError
+        If the input contains invalid syntax, duplicate keys, nonstandard
+        number literals, or nesting beyond the parser limit.
+    """
+
     def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
         result: dict[str, Any] = {}
         for key, value in pairs:
@@ -25,6 +44,26 @@ def strict_json(text: str) -> Any:
 
 
 def parse_events(raw: bytes, *, allow_truncated_final: bool = False) -> list[dict[str, Any]]:
+    """Parse validated native client events in emitted order.
+
+    Parameters
+    ----------
+    raw : bytes
+        UTF-8 JSON Lines transcript from the native client.
+    allow_truncated_final : bool
+        Accept a final incomplete JSON line without a line terminator.
+
+    Returns
+    -------
+    list of dict
+        Parsed events with valid completion, item and token usage records.
+
+    Raises
+    ------
+    ValueError
+        If an event is malformed or the transcript contains multiple turns
+        marked complete.
+    """
     lines = raw.splitlines(keepends=True)
     events: list[dict[str, Any]] = []
     for index, line in enumerate(lines):

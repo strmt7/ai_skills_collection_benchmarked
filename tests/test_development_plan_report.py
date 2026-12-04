@@ -91,3 +91,32 @@ def test_json_cli_selects_or_reports_missing_task(
     assert json.loads(capsys.readouterr().out)["tasks"][0]["id"] == "P2"
     assert main([*args, "P9"]) == 1
     assert json.loads(capsys.readouterr().out) == {"errors": ["Unknown development task: P9"]}
+
+
+@pytest.mark.parametrize(
+    ("anchor", "replacement", "error"),
+    [
+        ('"release_hold": true', '"release_hold": true, "release_hold": false', "duplicate JSON key"),
+        ('"status": "held"', '"status": "pending", "status": "held"', "duplicate JSON key"),
+        ('"release_hold": true', '"release_hold": true, "observation": Infinity', "non-finite JSON number"),
+    ],
+)
+def test_work_order_cli_rejects_ambiguous_raw_json(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], plan: dict[str, Any], anchor: str, replacement: str, error: str
+) -> None:
+    path = tmp_path / "plan.json"
+    source = json.dumps(plan)
+    assert source.count(anchor) == 1
+    path.write_text(source.replace(anchor, replacement), encoding="utf-8")
+    assert main(["--plan", str(path), "--json", "--task", "P2"]) == 1
+    assert json.loads(capsys.readouterr().out) == {"errors": [error]}
+
+
+@pytest.mark.parametrize("encoding", ["utf-8-sig", "utf-16", "utf-32"])
+def test_work_order_cli_accepts_encoded_json_inputs(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], plan: dict[str, Any], encoding: str
+) -> None:
+    path = tmp_path / "plan.json"
+    path.write_bytes(json.dumps(plan).encode(encoding))
+    assert main(["--plan", str(path), "--json", "--task", "P2"]) == 0
+    assert json.loads(capsys.readouterr().out) == summarize(plan, "P2")

@@ -71,3 +71,8 @@ If pytest fails, the producer returns its exit status and leaves the available
 local artifacts for diagnosis. Use a focused test path or node ID with
 `python -m pytest -q -n 0` when checking a change without producing coverage.
 [Locked setup](development.md#set-up-validation-from-a-fresh-clone) · [Documentation research](documentation-guide.md)
+
+The packaging tests create the committed sample once per pytest worker. Each
+case receives its own copy of the worktree and Git objects. This preserves the
+checks that export reads committed bytes when the local draft differs.
+[Packaging tests](../tests/test_package_skills.py)

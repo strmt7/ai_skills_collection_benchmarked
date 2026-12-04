@@ -465,7 +465,6 @@
       },
       "sources": [
         "tests/test_stage_ollama_model.py",
-        "tools/_trial_transcript.py",
         "tools/inspect_testeval_reply.py",
         "tools/stage_ollama_model.py"
       ]
@@ -1265,7 +1264,6 @@
       },
       "sources": [
         "docs/benchmarks.md",
-        "docs/coverage.md",
         "tests/test_coverage_bundle.py",
         "tests/test_create_source_proof_batch.py",
         "tests/test_repair_cleanup.py",
@@ -1424,18 +1422,6 @@
       ]
     },
     {
-      "id": "work-order-report",
-      "review": {
-        "path": "artifacts/research/2026-12-04/work-order-report/review.json",
-        "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e"
-      },
-      "sources": [
-        "docs/improvement-plan.md",
-        "tests/test_development_plan_report.py",
-        "tools/report_development_plan.py"
-      ]
-    },
-    {
       "id": "azure-pipelines-guide",
       "review": {
         "path": "artifacts/research/2026-12-04/azure-pipelines-guide/review.json",
@@ -1515,7 +1501,6 @@
         "sha256": "3fbdf1221cff7a0b23af5aefcc4c245ee2f2af1f9b0e57c23eb70935c3617554"
       },
       "sources": [
-        "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
     },
@@ -1689,14 +1674,29 @@
       },
       "sources": [
         "data/improved_skills_manifest.json",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/repository-architecture-review.md",
         "included/improved/skills/strategic-compact-resume/SKILL.md",
         "included/improved/skills/strategic-compact-resume/references/checkpoint.md",
         "included/improved/skills/strategic-compact-resume/references/token-accounting.md"
       ]
+    },
+    {
+      "id": "release-validation-inputs",
+      "review": {
+        "path": "artifacts/research/2026-12-04/release-validation-inputs/review.json",
+        "sha256": "4a5951645906e7d8f1dc33512aba2ddc2dd979261ae160f3043146e91960e3ad"
+      },
+      "sources": [
+        "docs/coverage.md",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "tests/test_development_plan_report.py",
+        "tests/test_package_skills.py",
+        "tools/_trial_transcript.py",
+        "tools/report_development_plan.py"
+      ]
     }
   ],
-  "history_sha256": "31dc7fc16c5b67e03c4f1357d15a5caced66c3d2f88d0ee263eb8fd1fd614902"
+  "history_sha256": "14b071608b072d80fa06d6b74b210f5ace42a28fabc3adc2d6a7e45fc10a3a35"
 }

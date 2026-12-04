@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `c666e250c8e90d363e52a9c5ab104cf67db3c814` as its published code baseline. The current update shortens the maintained compaction guide and documents the source-review and readiness routes. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/c666e250c8e90d363e52a9c5ab104cf67db3c814) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `7b6589c02010f0c4d8f178b71f4c6336fd96a7a7` as its published code baseline. The current update reduces repeated Git package fixture setup and checks raw work-order fields. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/7b6589c02010f0c4d8f178b71f4c6336fd96a7a7) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `c666e250c8e90d363e52a9c5ab104cf67db3c814` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The packaging suite created the baseline Git fixture once compared with 40 times before the change. The serial Linux suite made 493 Git calls compared with 725 and passed the isolated copy regression. The work-order report rejects duplicate JSON fields and retains six existing command behaviors. [Validation controls](../artifacts/research/2026-12-04/release-validation-inputs/controls.json) · [Coverage guide](coverage.md#run-tests-with-coverage) · [Work order](improvement-plan.md)
 
 The detailed component controls are available alongside the published checkpoints. The work order below describes the current prerequisites and open implementation steps. [Component qualification evidence](development-history.md#component-qualification-evidence)
 

@@ -1214,6 +1214,11 @@
           "path": "artifacts/research/2026-12-04/dependency-lock-inputs/review.json",
           "sha256": "7aa357f5e25e4295af8311fbc45ad87f33c1ea6f00874a15afb388d8a8a281f7",
           "scope": "Seeded dependency-lock verification, stable report projections, and shared uv version input."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/release-validation-inputs/review.json",
+          "sha256": "4a5951645906e7d8f1dc33512aba2ddc2dd979261ae160f3043146e91960e3ad",
+          "scope": "Reuse the committed package test fixture and reject ambiguous release work-order fields before resolving prerequisite state."
         }
       ]
     },
