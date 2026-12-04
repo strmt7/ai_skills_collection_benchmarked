@@ -185,15 +185,33 @@ def covered_lines(ranges: list[tuple[str, int, int]], digest: str, line_count: i
     ValueError
         If a matching range lies outside the current file.
     """
+    return line_count - sum(last - first + 1 for first, last in _unreviewed_ranges(ranges, digest, line_count))
+
+
+def _unreviewed_ranges(ranges: list[tuple[str, int, int]], digest: str, line_count: int) -> Iterator[tuple[int, int]]:
+    """Yield the gaps between matching inclusive review ranges."""
     matched = sorted((first, last) for identity, first, last in ranges if identity == digest)
-    total = end = 0
+    end = 0
     for first, last in matched:
         if type(first) is not int or type(last) is not int or not 1 <= first <= last <= line_count:
             raise ValueError("Review range exceeds the exact source line count")
-        if last > end:
-            total += last - max(first - 1, end)
-            end = last
-    return total
+        if first > end + 1:
+            yield end + 1, first - 1
+        end = max(end, last)
+    if end < line_count:
+        yield end + 1, line_count
+
+
+def _resolve_commit(root: Path, revision: str) -> str:
+    """Resolve an expression to one committed Git identity."""
+    return _git(root, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode("ascii").strip()
+
+
+def _is_source(path: PurePosixPath, mode: str) -> bool:
+    """Identify source and build configuration among regular Git paths."""
+    return mode != "120000" and (
+        path.suffix.lower() in SOURCE_SUFFIXES or path.name.lower() in SOURCE_NAMES or bool(int(mode, 8) & 0o111)
+    )
 
 
 def _tracked_objects(root: Path, commit: str, *prefixes: str) -> list[tuple[str, str, str, str]]:
@@ -254,7 +272,7 @@ def census(
     subprocess.SubprocessError
         If Git cannot read the selected commit and its objects.
     """
-    commit = _git(root, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode("ascii").strip()
+    commit = _resolve_commit(root, revision)
     objects = _tracked_objects(root, commit)
     by_directory: dict[str, Counter[str]] = defaultdict(Counter)
     contents: dict[str, tuple[int, int | None, str]] = {}
@@ -281,11 +299,7 @@ def census(
                     hashlib.sha256(data).hexdigest() if oid in reviewed_blobs else "",
                 )
             size, lines, digest = contents[oid]
-            source = mode != "120000" and (
-                path.suffix.lower() in SOURCE_SUFFIXES
-                or path.name.lower() in SOURCE_NAMES
-                or bool(int(mode, 8) & 0o111)
-            )
+            source = _is_source(path, mode)
             tally["tracked_blobs"] += 1
             if lines is not None:
                 tally["text_files"] += 1
@@ -333,6 +347,84 @@ def census(
     return report
 
 
+def review_gaps(
+    revision: str, scope: str, *, root: Path = ROOT, limit: int = 12, after: str | None = None
+) -> dict[str, Any]:
+    """List the uncovered line intervals of committed source in one path.
+
+    Parameters
+    ----------
+    revision : str
+        Git revision from which to read source and review evidence.
+    scope : str
+        Literal, portable repository-relative file or directory path.
+    root : Path
+        Git checkout containing the selected revision.
+    limit : int
+        Maximum number of files returned, from 1 to 100.
+    after : str or None
+        Last returned path from a previous page at the same commit and scope.
+
+    Returns
+    -------
+    dict
+        Baseline revision, queried path, and files with exact hashes and
+        inclusive, one-based gaps. A next cursor identifies additional files.
+
+    Raises
+    ------
+    ValueError
+        If a path, limit, exact object, or matching review range is invalid.
+    subprocess.SubprocessError
+        If Git cannot read the requested revision or its objects.
+    """
+    scope = relative_path(scope)
+    if after is not None:
+        after = relative_path(after)
+        if after != scope and not after.startswith(scope + "/"):
+            raise ValueError("Review gap cursor is outside the selected path")
+    if type(limit) is not int or not 1 <= limit <= 100:
+        raise ValueError("Review gap limit must be from 1 to 100")
+    commit = _resolve_commit(root, revision)
+    objects = _tracked_objects(root, commit, f":(top,literal){scope}")
+    if not objects:
+        raise ValueError(f"Review gap path is absent at {commit}: {scope}")
+    ranges = review_ranges(root, commit)
+    files: list[dict[str, Any]] = []
+    next_after = None
+    with subprocess.Popen(
+        ["git", "-C", str(root), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    ) as worker:
+        for name, mode, kind, oid in sorted(objects):
+            if (after is not None and name <= after) or kind != "blob" or not _is_source(PurePosixPath(name), mode):
+                continue
+            data = _read_blob(worker, name, oid)
+            lines = _text_lines(data)
+            if not lines:
+                continue
+            digest = hashlib.sha256(data).hexdigest()
+            gaps = list(_unreviewed_ranges(ranges.get(name, []), digest, lines))
+            if not gaps:
+                continue
+            if len(files) == limit:
+                next_after = files[-1]["path"]
+                break
+            files.append(
+                {
+                    "path": name,
+                    "git_blob": oid,
+                    "sha256": digest,
+                    "lines": lines,
+                    "unreviewed_ranges": [list(gap) for gap in gaps],
+                }
+            )
+        assert worker.stdin is not None
+        worker.stdin.close()
+        if worker.wait(timeout=10):
+            raise ValueError("Git did not complete the exact review gap inventory")
+    return {"schema_version": 1, "baseline_revision": commit, "scope": scope, "files": files, "next_after": next_after}
+
+
 def _public_callables(module: ast.Module) -> Iterator[tuple[str, CallableNode]]:
     function_types = (ast.FunctionDef, ast.AsyncFunctionDef)
     for node in module.body:
@@ -368,7 +460,7 @@ def callable_census(revision: str, *, root: Path = ROOT, summary: bool = False) 
     subprocess.SubprocessError
         If Git cannot read the requested revision or its objects.
     """
-    commit = _git(root, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode("ascii").strip()
+    commit = _resolve_commit(root, revision)
     counts = dict.fromkeys(
         ("public_callables", "with_docstrings", "with_parameter_section", "with_return_or_yield_section"), 0
     )
@@ -448,12 +540,23 @@ def main(argv: list[str] | None = None) -> int:
     report_type.add_argument(
         "--callable-contracts", action="store_true", help="Count Python callable documentation sections"
     )
+    report_type.add_argument("--review-gaps", metavar="PATH", help="List uncovered source intervals at a literal path")
+    parser.add_argument("--limit", type=int, help="Maximum files per review gap page (default 12)")
+    parser.add_argument("--after", metavar="PATH", help="Resume a review gap page after this file")
     args = parser.parse_args(argv)
+    if args.review_gaps is not None and (args.files or args.summary):
+        parser.error("--review-gaps has its own page format")
+    if args.review_gaps is None and (args.limit is not None or args.after is not None):
+        parser.error("--limit and --after require --review-gaps")
     if args.callable_contracts and args.files:
         parser.error("--files requires the source file inventory")
     try:
         if args.callable_contracts:
             result = callable_census(args.revision, summary=args.summary)
+        elif args.review_gaps is not None:
+            result = review_gaps(
+                args.revision, args.review_gaps, limit=12 if args.limit is None else args.limit, after=args.after
+            )
         else:
             result = census(
                 args.revision, include_files=args.files, include_reviews=args.reviewed, summary=args.summary

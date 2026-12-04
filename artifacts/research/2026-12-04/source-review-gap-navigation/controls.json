@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "998f71d8a622ef8d9b43f816d409ded317a9f543",
+  "scope": "Query a bounded page of source lines without review evidence matching the exact committed file bytes.",
+  "prior_revision_command_controls": {
+    "revision": "7cc59fbeb9a931c48efe37d53e1de42a0434b140",
+    "previous_reports_identical": 6,
+    "source_files_checked": 6,
+    "exact_file_reports_verified": 6,
+    "first_page": {
+      "schema_version": 1,
+      "baseline_revision": "7cc59fbeb9a931c48efe37d53e1de42a0434b140",
+      "scope": "tools",
+      "files": [
+        {
+          "path": "tools/_agent_tool_runtime.py",
+          "git_blob": "2158704525c4762929b180b6f8e57400e2fda329",
+          "sha256": "a0d42d8b5a1861b5adfa29e07b3d2ae324f7b9a478aa0c62c00ffbaa8b048ea3",
+          "lines": 239,
+          "unreviewed_ranges": [
+            [
+              1,
+              239
+            ]
+          ]
+        },
+        {
+          "path": "tools/_bootstrap_doctor.py",
+          "git_blob": "0e7beeef2f1a0ccc0868a95ee806859953f116f1",
+          "sha256": "ec124d1120318030c20435c7ac9d7c8edde399d3ba5749c6234bca30d91f5c95",
+          "lines": 109,
+          "unreviewed_ranges": [
+            [
+              1,
+              109
+            ]
+          ]
+        },
+        {
+          "path": "tools/_bootstrap_launch.py",
+          "git_blob": "dcf22325f47fb0dfa1ef9d7b432ac7d800d61405",
+          "sha256": "cd6a906429d4efb062efc856be1f84f94a447ab6064ea97cafad43b41daf23c5",
+          "lines": 53,
+          "unreviewed_ranges": [
+            [
+              1,
+              53
+            ]
+          ]
+        }
+      ],
+      "next_after": "tools/_bootstrap_launch.py"
+    },
+    "second_page": {
+      "schema_version": 1,
+      "baseline_revision": "7cc59fbeb9a931c48efe37d53e1de42a0434b140",
+      "scope": "tools",
+      "files": [
+        {
+          "path": "tools/_bootstrap_paths.py",
+          "git_blob": "5f5f158ffba45ca0c31cc957b0fe82ff73f8ff55",
+          "sha256": "235646671b09db5f9f82cdc57c319bea9d7d4f7f5e91472666a6b33e391fcb1e",
+          "lines": 45,
+          "unreviewed_ranges": [
+            [
+              1,
+              45
+            ]
+          ]
+        },
+        {
+          "path": "tools/_bounded_process.py",
+          "git_blob": "57dfd23205e05efcc760583487fad4d0e2481438",
+          "sha256": "cf35f5787c4907144b472e5514a598ce7a7ed8f36e967d7c2e6c072f243ffd2a",
+          "lines": 138,
+          "unreviewed_ranges": [
+            [
+              1,
+              138
+            ]
+          ]
+        },
+        {
+          "path": "tools/_bounded_worker_leader.py",
+          "git_blob": "7e4b09f407636bd119247556ccd4a699f9fa9d63",
+          "sha256": "0128eafbf1d2879879decacff1ffdbe75ec053e8a8c0c29ee81a26f4e7d42734",
+          "lines": 57,
+          "unreviewed_ranges": [
+            [
+              1,
+              57
+            ]
+          ]
+        }
+      ],
+      "next_after": "tools/_bounded_worker_leader.py"
+    },
+    "current_summary": {
+      "schema_version": 1,
+      "baseline_revision": "7cc59fbeb9a931c48efe37d53e1de42a0434b140",
+      "scope": "Tracked Git objects and text line counts. File review requires separate dispositions.",
+      "totals": {
+        "tracked_blobs": 23550,
+        "text_files": 23102,
+        "text_lines": 3798503,
+        "source_files": 2014,
+        "source_lines": 547518
+      },
+      "reviews": {
+        "matching_files": 109,
+        "matching_lines": 13852,
+        "fully_reviewed_files": 79
+      }
+    },
+    "current_callable_summary": {
+      "schema_version": 1,
+      "baseline_revision": "7cc59fbeb9a931c48efe37d53e1de42a0434b140",
+      "scope": [
+        "tools",
+        "benchmarks/agent-effectiveness/graders"
+      ],
+      "tracked_python_files": 192,
+      "callable_contract_counts": {
+        "public_callables": 1217,
+        "with_docstrings": 582,
+        "with_parameter_section": 271,
+        "with_return_or_yield_section": 291
+      },
+      "entrypoint_modules": 124,
+      "main_or_parser_contracts": 227,
+      "missing_entrypoints": 143
+    }
+  },
+  "pinned_wordpiece_counts": {
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "truncation": false,
+    "padding": false,
+    "samples": {
+      "first_page": {
+        "tokens": 494,
+        "utf8_bytes": 1097
+      },
+      "second_page": {
+        "tokens": 501,
+        "utf8_bytes": 1101
+      },
+      "current_summary": {
+        "tokens": 158,
+        "utf8_bytes": 452
+      }
+    }
+  },
+  "official_primary_sources": [
+    {
+      "url": "https://git-scm.com/docs/git-ls-tree",
+      "sha256": "1387de8ffeae8c75fd09ad80cfe33cbfd1b3902b78ebafb055eb18c1da9df863",
+      "http_status": 200,
+      "reviewed_statements": [
+        "--full-tree",
+        "-z",
+        "patterns to match"
+      ]
+    },
+    {
+      "url": "https://git-scm.com/docs/git-cat-file",
+      "sha256": "f675197002043c9d12c306a20d2a5d2595b1cdbffbea9c8b4ab69f41202be63f",
+      "http_status": 200,
+      "reviewed_statements": [
+        "--batch",
+        "objecttype",
+        "objectsize",
+        "linefeed"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://git-scm.com/docs/git-ls-tree",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://git-scm.com/docs/git-cat-file",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "focused_tests_passed": 33
+}

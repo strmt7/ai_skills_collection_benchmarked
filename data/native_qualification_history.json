@@ -2205,7 +2205,9 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/documentation-guide.md",
-        "tools/audit_skill_quality.py"
+        "tests/test_code_review_coverage.py",
+        "tools/audit_skill_quality.py",
+        "tools/report_code_review_coverage.py"
       ]
     },
     {
@@ -2281,6 +2283,17 @@
       "review": {
         "path": "artifacts/research/2026-12-04/markdown-link-report-freshness/review.json",
         "sha256": "75f244aa03dc390787764ac969e6108f76cb82cf24b105e5f35d9d6ec87799d0"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/documentation-guide.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/mcp-streamable-http-loopback/review.json",
+        "sha256": "a92c26c99ed2b0ff7e86331818ebad5b1a9c3ffc7614bccc393878af33a68a67"
       },
       "superseded_sources": [
         "docs/development-history.md",

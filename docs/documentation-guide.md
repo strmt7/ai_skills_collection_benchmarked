@@ -45,6 +45,24 @@ headings in tooling and benchmark graders. The second command also lists
 `main` and `build_parser` functions with missing applicable sections. Use the
 list to choose code to read and test. [Python AST reference](https://docs.python.org/3/library/ast.html)
 
+## Find unreviewed source ranges
+
+Choose an exact commit and a repository-relative source path. Start with a
+small directory or a single file. The report lists each committed Git blob and
+SHA-256 and shows which inclusive line ranges still lack matching review evidence.
+
+```sh
+revision=$(git rev-parse HEAD)
+python tools/report_code_review_coverage.py --revision "$revision" --review-gaps tools --limit 3
+```
+
+If `next_after` contains a path, pass it with `--after` and use the same
+revision and scope. Empty file lists mean this page has no uncovered source
+lines. The command uses the source and build configuration scope of the
+inventory. The separate `--reviewed --summary` report counts all matching
+review receipts, including prose that those receipts cover.
+[Git tree format](https://git-scm.com/docs/git-ls-tree) · [Review method](skill-improvement-method.md)
+
 ## Verify instructions before publication
 
 1. Read the implementation and its normal callers. Confirm option names,

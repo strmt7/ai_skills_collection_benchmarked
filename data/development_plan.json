@@ -1358,7 +1358,7 @@
         "R8",
         "R12"
       ],
-      "next_action": "Retain exact archive and stable Linux client replay. Verify Windows client discovery and independent activation, resolve any missing operational routes, and continue the source-bound line and functional review. Apply the callable contract format across maintained packages. Review authored documentation against supported entry points and regenerate catalog pages through their producers.",
+      "next_action": "Retain exact archive and stable Linux client replay. Verify Windows client discovery and independent activation, resolve any missing operational routes, and continue the source-bound line and functional review. Apply the callable contract format across maintained packages. Review authored documentation against supported entry points and regenerate catalog pages through their producers. Use the bounded review gap report to choose and record the next exact source ranges.",
       "deliverables": [
         "Clear catalog/overlay/runtime/evaluator/report boundaries",
         "Maintained public qualification commands",
@@ -1632,6 +1632,11 @@
           "path": "artifacts/research/2026-12-04/markdown-link-report-freshness/review.json",
           "sha256": "75f244aa03dc390787764ac969e6108f76cb82cf24b105e5f35d9d6ec87799d0",
           "scope": "Check exact Markdown report bytes and recognize the ordinary external URI schemes without case sensitivity."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/source-review-gap-navigation/review.json",
+          "sha256": "cc69eb3ded22c8b02c896becac2039c1c0a39081134b50a2f9513d41a8ddafe1",
+          "scope": "Query a bounded page of source lines without review evidence matching the exact committed file bytes."
         }
       ]
     },

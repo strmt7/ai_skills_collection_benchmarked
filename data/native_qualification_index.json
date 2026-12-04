@@ -1582,10 +1582,8 @@
         "sha256": "717b524a917d1eb70078757b27cf2f5c68f66fed47bf9ae4ee7d9c36bbd7c0e2"
       },
       "sources": [
-        "tests/test_code_review_coverage.py",
         "tools/audit_trial_partitions.py",
         "tools/check_benchmark_artifact.py",
-        "tools/report_code_review_coverage.py",
         "tools/verify_skillsbench_pytest_reports.py"
       ]
     },
@@ -1655,7 +1653,6 @@
         "sha256": "75f244aa03dc390787764ac969e6108f76cb82cf24b105e5f35d9d6ec87799d0"
       },
       "sources": [
-        "docs/documentation-guide.md",
         "tests/test_benchmark_artifacts.py",
         "tools/report_local_markdown_link_failures.py"
       ]
@@ -1669,13 +1666,25 @@
       "sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/anthropics-skills-skills-mcp-builder-skill-md.json",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "included/improved/skills/mcp-builder-current/NOTICE.md",
         "included/improved/skills/mcp-builder-current/references/python-contracts.md",
         "included/improved/skills/mcp-builder-current/scripts/qualify_http.py"
       ]
+    },
+    {
+      "id": "source-review-gap-navigation",
+      "review": {
+        "path": "artifacts/research/2026-12-04/source-review-gap-navigation/review.json",
+        "sha256": "cc69eb3ded22c8b02c896becac2039c1c0a39081134b50a2f9513d41a8ddafe1"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/documentation-guide.md",
+        "tests/test_code_review_coverage.py",
+        "tools/report_code_review_coverage.py"
+      ]
     }
   ],
-  "history_sha256": "53e29fe57a2e10ddc22d50954a9cfe42a63231bcd486de520b1fbcb34d04fd08"
+  "history_sha256": "728cf9b9c2db4ae1c95eb42482b76eacfe3cb2dff48c81016fff6babaf986f3b"
 }

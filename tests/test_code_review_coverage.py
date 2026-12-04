@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -173,3 +174,87 @@ class Api:
         assert key not in result
     else:
         assert result[key] == ["tools/commands.py:main"]
+
+
+def test_review_gaps_page_uses_literal_committed_sources_and_matching_ranges(tmp_path: Path) -> None:
+    scope = "tools[portable]"
+    first, complete, last = (f"{scope}/{name}.py" for name in ("a", "b", "c"))
+    blob = b"first\nsecond\nthird\nfourth\nfifth\nsixth"
+    digest = hashlib.sha256(blob).hexdigest()
+    review_path = "artifacts/review.json"
+    review = json.dumps(
+        {
+            "code_read_ranges": [
+                {"path": first, "sha256": digest, "first_line": 3, "last_line": 4},
+                {"path": first, "sha256": digest, "first_line": 2, "last_line": 3},
+                {"path": first, "sha256": "0" * 64, "first_line": 1, "last_line": 6},
+                {"path": complete, "sha256": digest, "first_line": 1, "last_line": 6},
+            ]
+        }
+    ).encode()
+    index = json.dumps(
+        {
+            "schema_version": 2,
+            "components": [{"review": {"path": review_path, "sha256": hashlib.sha256(review).hexdigest()}}],
+            "historical_reviews": [],
+        }
+    ).encode()
+    for name, data in {
+        first: blob,
+        complete: blob,
+        last: blob,
+        f"{scope}/empty.py": b"",
+        f"{scope}/binary.py": b"\x00",
+        f"{scope}/notes.md": b"read me\n",
+        "toolsp/unrelated.py": blob,
+        review_path: review,
+        INDEX: index,
+    }.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+    def git(*args: str) -> bytes:
+        return subprocess.check_output(
+            [
+                "git",
+                "-C",
+                str(tmp_path),
+                "-c",
+                "core.autocrlf=false",
+                "-c",
+                "user.name=Review Fixture",
+                "-c",
+                "user.email=review-fixture@example.invalid",
+                "-c",
+                "commit.gpgsign=false",
+                *args,
+            ],
+            timeout=30,
+        )
+
+    git("init", "-q", "--initial-branch", "main")
+    git("add", ".")
+    git("commit", "-qm", "Review fixture")
+    commit = git("rev-parse", "HEAD").decode().strip()
+    oid = git("rev-parse", f"{commit}:{first}").decode().strip()
+    (tmp_path / first).write_bytes(b"workspace edits cannot change the report\n")
+
+    page = report.review_gaps(commit, scope, root=tmp_path, limit=1)
+    assert page == {
+        "schema_version": 1,
+        "baseline_revision": commit,
+        "scope": scope,
+        "files": [
+            {"path": first, "git_blob": oid, "sha256": digest, "lines": 6, "unreviewed_ranges": [[1, 1], [5, 6]]}
+        ],
+        "next_after": first,
+    }
+    next_page = report.review_gaps(commit, scope, root=tmp_path, limit=1, after=page["next_after"])
+    assert next_page["next_after"] is None
+    assert [(row["path"], row["unreviewed_ranges"]) for row in next_page["files"]] == [(last, [[1, 6]])]
+    assert report.review_gaps(commit, complete, root=tmp_path)["files"] == []
+    with pytest.raises(ValueError, match="cursor is outside"):
+        report.review_gaps(commit, scope, root=tmp_path, after="toolsp/unrelated.py")
+    with pytest.raises(ValueError, match="path is absent"):
+        report.review_gaps(commit, f"{scope}/missing.py", root=tmp_path)

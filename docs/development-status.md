@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `468bb7c85310283ef4be8b560966d1c89fb40e30` as its published code baseline. The current update verifies the Python MCP package over loopback HTTP. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/468bb7c85310283ef4be8b560966d1c89fb40e30) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `998f71d8a622ef8d9b43f816d409ded317a9f543` as its published code baseline. The current update adds a bounded queue for uncovered source ranges. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/998f71d8a622ef8d9b43f816d409ded317a9f543) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `468bb7c85310283ef4be8b560966d1c89fb40e30` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The exact source inventory at `7cc59fbe` classified 2,014 source and build files. Review receipts matched 13,852 lines across 109 files, including 79 complete files. The Python census found 143 command entry points with missing applicable documentation sections. The directory report identifies the next committed line ranges to review. [Range report](documentation-guide.md#find-unreviewed-source-ranges) · [Controls](../artifacts/research/2026-12-04/source-review-gap-navigation/controls.json)
 
 Python MCP 2.3.0 established and closed a loopback Streamable HTTP session under the `2025-11-25` handshake. The portable fixture discovered a tool, verified a typed result and preserved the error for invalid arguments. [MCP loopback controls](../artifacts/research/2026-12-04/mcp-streamable-http-loopback/controls.json) · [Python transports](../included/improved/skills/mcp-builder-current/references/python-contracts.md)
 
