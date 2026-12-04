@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "483dcb9efff236f19d18a24c91fa56d39e0b0a82",
+  "scope": "Qualify a compact changelog skill with bounded local Git evidence, exact commit links and retained source attribution.",
+  "official_primary_sources": [
+    {
+      "url": "https://git-scm.com/docs/git-log",
+      "native_sha256": "b3194e7cc61b83648d79229aa2c61a6ae1784240a9bce04d41c81e5ffb2913ac",
+      "http_status": 200,
+      "reviewed_statements": [
+        "--topo-order",
+        "--max-count",
+        "%H",
+        "%aI"
+      ]
+    },
+    {
+      "url": "https://keepachangelog.com/en/1.1.0/",
+      "native_sha256": "368354a24cae9d2c6f08ca7acf4f34ac94aa76c4d55373e5f4d5a96f9d4e97cc",
+      "http_status": 200,
+      "reviewed_statements": [
+        "Changelogs are _for humans_",
+        "Types of changes",
+        "Deprecated"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "verified_matches": 12,
+    "scoped_sources": 3,
+    "source_manifest_sha256": "b72703e73f75dfec1744fc5b37781e7de7218ebc2cbb67c9225bf1f072973e94",
+    "official_primary_sources": [
+      {
+        "url": "https://git-scm.com/docs/git-log",
+        "native_sha256": "b3194e7cc61b83648d79229aa2c61a6ae1784240a9bce04d41c81e5ffb2913ac",
+        "http_status": 200,
+        "reviewed_statements": [
+          "--topo-order",
+          "--max-count",
+          "%H",
+          "%aI"
+        ]
+      },
+      {
+        "url": "https://keepachangelog.com/en/1.1.0/",
+        "native_sha256": "368354a24cae9d2c6f08ca7acf4f34ac94aa76c4d55373e5f4d5a96f9d4e97cc",
+        "http_status": 200,
+        "reviewed_statements": [
+          "Changelogs are _for humans_",
+          "Types of changes",
+          "Deprecated"
+        ]
+      }
+    ]
+  },
+  "upstream_file_identities": {
+    "commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "files": {
+      "SKILL.md": {
+        "git_blob": "cd5c1cd2825da88b0d370d33a329b0d74f727855",
+        "bytes": 1827,
+        "sha256": "c2c5da0e585855d44f831859a163ef1fa931df56ec3fb9d6d86ff6929f0a4e9a"
+      },
+      "LICENSE": {
+        "git_blob": "79656060de00aa4659ad2c276d5be8830664d544",
+        "bytes": 1140,
+        "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+      }
+    }
+  },
+  "scripted_git_collection": {
+    "base_revision": "7b6589c02010f0c4d8f178b71f4c6336fd96a7a7",
+    "head_revision": "af0d1ce62d91a5e12ffeeab390e884f7a4ef139a",
+    "native_commits": 4,
+    "exact_git_dates_authors_and_subjects": true,
+    "identity_preserving_commit_links": true,
+    "bounded_history_with_limit": true,
+    "unsupported_remote_kept_full_ids": true,
+    "full_report_sha256": "2726889c28ba0a0207a143b6ef8cfa219f1ce6d8b16d4b6c5a436633aed14d6d",
+    "original_wordpiece_tokens": 474,
+    "maintained_default_tokens": 251,
+    "maintained_optional_reference_tokens": 511,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "original_microsoft_source_and_license_exact": true,
+    "model_invocations": 0
+  },
+  "draft_package_and_ledger": {
+    "skill_id": "microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md",
+    "draft_package_valid": true,
+    "exact_source_review_overlay_verified": true,
+    "file_hashes": {
+      "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "NOTICE.md": "e96241edd80446cb7e972911f8ea9b259a50e7d7afd5de72cbbadb59dfdb2416",
+      "SKILL.md": "f5e56852c87683afa3b62873c4546a5f134c74e31b290d638dfd21473c1806f7",
+      "provenance/original-SKILL.md": "c2c5da0e585855d44f831859a163ef1fa931df56ec3fb9d6d86ff6929f0a4e9a",
+      "references/collection.md": "348d5ee2fdffb814d7dbcb537b007e9d99c235c425932b26e203fc46ebc07d25",
+      "scripts/collect_changelog.py": "1b9cd3336e0f9422f7507bf6b066ade93dd69bbf5a6836e35d9a89bd2e9c6b46"
+    },
+    "maintained_overlays": 35,
+    "maintained_files": 230,
+    "before": {
+      "research": "pending",
+      "revision": "pending",
+      "evaluation": "pending"
+    },
+    "after": {
+      "research": "complete",
+      "revision": "in_progress",
+      "evaluation": "pending"
+    }
+  },
+  "previous_readiness_summary": {
+    "revision": "483dcb9efff236f19d18a24c91fa56d39e0b0a82",
+    "recorded_input": "artifacts/research/2026-11-25/official-signed-metadata/observations.json",
+    "recorded_input_sha256": "5dcd93c03e10800199f679dbc1a321d3d095c956f22f6ac8629b9c3330300ba6",
+    "execution_sources": 54,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "scripted_cases": {
+      "eligible_metadata": {
+        "exit_code": 0,
+        "default_bytes": 6690,
+        "summary_bytes": 228,
+        "default_wordpiece_tokens": 3852,
+        "summary_wordpiece_tokens": 84
+      },
+      "ineligible_metadata": {
+        "exit_code": 1,
+        "default_bytes": 6737,
+        "summary_bytes": 275,
+        "default_wordpiece_tokens": 3868,
+        "summary_wordpiece_tokens": 100
+      },
+      "incomplete_check": {
+        "exit_code": 2,
+        "default_bytes": 6757,
+        "summary_bytes": 295,
+        "default_wordpiece_tokens": 3877,
+        "summary_wordpiece_tokens": 109
+      }
+    },
+    "model_invocations": 0,
+    "live_metadata_requests": 0,
+    "native_result_sha256": "098ae8c70eb12777dc7739ee1d64378fa0af8423a09f02f09982ddc2b282a8f5",
+    "ok": true
+  },
+  "earlier_status_hosted_coverage": {
+    "revision": "fa44c448506aa18c5c37cefef1ae45d5b5fd40b9",
+    "verified_shards": 5,
+    "source_files": 189,
+    "coverage_job": 145412303156,
+    "verified_json_sha256": "b6776940d84d2f7c9d755fa610bc8fbc3ec8c9c05c48decd8165d8b5ad7e7405"
+  },
+  "current_package_inventory": {
+    "overlays": 35,
+    "files": 230
+  }
+}

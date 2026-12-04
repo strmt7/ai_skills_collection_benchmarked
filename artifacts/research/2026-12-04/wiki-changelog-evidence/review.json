@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "483dcb9efff236f19d18a24c91fa56d39e0b0a82",
+  "scope": "Qualify a compact changelog skill with bounded local Git evidence, exact commit links and retained source attribution.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "d2181d82c1d2031d97127be597c8c6de06e04d02dc35a55874dd92feeceba45b",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md.json": "af87582f84d2afbd5f02a45340357706a5e95df4b5a2caa8a5ddbd2a530edac0",
+    "docs/development-history.md": "f37844819e4fbf76454a8054b7a3d6824e605857c6cc80ac0cea1ab1ab4c892e",
+    "docs/development-status.md": "3c17912a8b4429b4681f6bc2eae209854d1ec1602a831620a98df2c50e9ff3f1",
+    "included/improved/skills/wiki-changelog-evidence/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/wiki-changelog-evidence/NOTICE.md": "e96241edd80446cb7e972911f8ea9b259a50e7d7afd5de72cbbadb59dfdb2416",
+    "included/improved/skills/wiki-changelog-evidence/SKILL.md": "f5e56852c87683afa3b62873c4546a5f134c74e31b290d638dfd21473c1806f7",
+    "included/improved/skills/wiki-changelog-evidence/provenance/original-SKILL.md": "c2c5da0e585855d44f831859a163ef1fa931df56ec3fb9d6d86ff6929f0a4e9a",
+    "included/improved/skills/wiki-changelog-evidence/references/collection.md": "348d5ee2fdffb814d7dbcb537b007e9d99c235c425932b26e203fc46ebc07d25",
+    "included/improved/skills/wiki-changelog-evidence/scripts/collect_changelog.py": "1b9cd3336e0f9422f7507bf6b066ade93dd69bbf5a6836e35d9a89bd2e9c6b46",
+    "tests/test_wiki_changelog_evidence.py": "aba5ebbdcd40bc9c5261da062aa50aa77c8337d2c2a98df3f7d970a54789029e"
+  },
+  "artifacts": {
+    "controls.json": "21ec62413a7527c6d6b5e0aad5fc5fecac65e52ee8f0b1f6e67303e7088403c0"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/wiki-changelog-evidence/scripts/collect_changelog.py",
+      "first_line": 1,
+      "last_line": 224,
+      "sha256": "1b9cd3336e0f9422f7507bf6b066ade93dd69bbf5a6836e35d9a89bd2e9c6b46"
+    },
+    {
+      "path": "tests/test_wiki_changelog_evidence.py",
+      "first_line": 1,
+      "last_line": 126,
+      "sha256": "aba5ebbdcd40bc9c5261da062aa50aa77c8337d2c2a98df3f7d970a54789029e"
+    }
+  ]
+}

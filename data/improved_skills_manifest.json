@@ -735,6 +735,27 @@
       "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
       "source_file_sha256": "62f14490deb8e0713eca06ab576f6fe45d081f1cbb9452a45389a9540f39ab69",
       "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/deep-wiki/skills/wiki-llms-txt/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "license_source_sha": "79656060de00aa4659ad2c276d5be8830664d544",
+      "original_path": "included/improved/skills/wiki-changelog-evidence/provenance/original-SKILL.md",
+      "overlay_path": "included/improved/skills/wiki-changelog-evidence",
+      "overlay_sha256": "f5e56852c87683afa3b62873c4546a5f134c74e31b290d638dfd21473c1806f7",
+      "package_file_sha256": {
+        "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "NOTICE.md": "e96241edd80446cb7e972911f8ea9b259a50e7d7afd5de72cbbadb59dfdb2416",
+        "SKILL.md": "f5e56852c87683afa3b62873c4546a5f134c74e31b290d638dfd21473c1806f7",
+        "provenance/original-SKILL.md": "c2c5da0e585855d44f831859a163ef1fa931df56ec3fb9d6d86ff6929f0a4e9a",
+        "references/collection.md": "348d5ee2fdffb814d7dbcb537b007e9d99c235c425932b26e203fc46ebc07d25",
+        "scripts/collect_changelog.py": "1b9cd3336e0f9422f7507bf6b066ade93dd69bbf5a6836e35d9a89bd2e9c6b46"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md",
+      "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "source_file_sha256": "c2c5da0e585855d44f831859a163ef1fa931df56ec3fb9d6d86ff6929f0a4e9a",
+      "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/deep-wiki/skills/wiki-changelog/SKILL.md"
     }
   ]
 }

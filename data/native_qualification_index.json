@@ -1670,7 +1670,6 @@
         "sha256": "0bc998d46c0008c2d737eb331f7f83a5974265c40394b2dec2e297a91fa2d2e7"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md.json",
         "included/improved/skills/wiki-llms-index/LICENSE",
         "included/improved/skills/wiki-llms-index/NOTICE.md",
@@ -1774,13 +1773,31 @@
         "sha256": "1bf4b00b91a69adf3e6cd672e87864c2ca76ca2941d5d98f5ef7284ebda42ec7"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/native-benchmark-controller.md",
         "tests/test_native_readiness_command.py",
         "tools/check_native_trial_readiness.py"
       ]
+    },
+    {
+      "id": "wiki-changelog-evidence",
+      "review": {
+        "path": "artifacts/research/2026-12-04/wiki-changelog-evidence/review.json",
+        "sha256": "5a18feebfa490bd1a2685a8ace44adc1bc3063da6fc4204b2703467ea0bccf44"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md.json",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "included/improved/skills/wiki-changelog-evidence/LICENSE",
+        "included/improved/skills/wiki-changelog-evidence/NOTICE.md",
+        "included/improved/skills/wiki-changelog-evidence/SKILL.md",
+        "included/improved/skills/wiki-changelog-evidence/provenance/original-SKILL.md",
+        "included/improved/skills/wiki-changelog-evidence/references/collection.md",
+        "included/improved/skills/wiki-changelog-evidence/scripts/collect_changelog.py",
+        "tests/test_wiki_changelog_evidence.py"
+      ]
     }
   ],
-  "history_sha256": "b674b9761b3e9f56b35eeb20c07e45226dec34c8bdf9d5cefecc03f2acfe166c"
+  "history_sha256": "efac63694975c337b61823b5d7912d26dbdacc99de8b8fbbaa93a0a8f8f99cab"
 }

@@ -1,0 +1,42 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-04/wiki-changelog-evidence/controls.json",
+          "scope": "Qualify a compact changelog skill with bounded local Git evidence, exact commit links and retained source attribution.",
+          "sha256": "21ec62413a7527c6d6b5e0aad5fc5fecac65e52ee8f0b1f6e67303e7088403c0"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Complete pinned changelog entrypoint read. Verify finite revision ranges, original commit facts and immutable links.",
+          "sha256": "c2c5da0e585855d44f831859a163ef1fa931df56ec3fb9d6d86ff6929f0a4e9a",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-04/wiki-changelog-evidence/controls.json",
+          "scope": "Qualify a compact changelog skill with bounded local Git evidence, exact commit links and retained source attribution.",
+          "sha256": "21ec62413a7527c6d6b5e0aad5fc5fecac65e52ee8f0b1f6e67303e7088403c0"
+        }
+      ],
+      "open_work": [
+        "Verify independent changelog behavior on an untouched evaluation before marking the revision complete."
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "cc936d2ec8acbe81e7c4a774bacbc6e68920c63885d760b0245005c3951f9c62",
+    "skill_file_sha256": "c2c5da0e585855d44f831859a163ef1fa931df56ec3fb9d6d86ff6929f0a4e9a"
+  }
+}

@@ -741,6 +741,11 @@
           "path": "artifacts/research/2026-12-04/llms-txt-documentation-index/review.json",
           "sha256": "0bc998d46c0008c2d737eb331f7f83a5974265c40394b2dec2e297a91fa2d2e7",
           "scope": "Qualify an offline llms.txt formatter and a smaller portable documentation navigation entrypoint."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/wiki-changelog-evidence/review.json",
+          "sha256": "5a18feebfa490bd1a2685a8ace44adc1bc3063da6fc4204b2703467ea0bccf44",
+          "scope": "Qualify a compact changelog skill with bounded local Git evidence, exact commit links and retained source attribution."
         }
       ]
     },
