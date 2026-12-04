@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "dcef75f0027bc019ee557e2afee508e6c01989d0",
+  "scope": "Detect ordinary changes to an open ZIP during verification and staged extraction.",
+  "source_sha256": {
+    "docs/development-history.md": "1d4062b45feb095f6744dd11b6c084d33205017fc1c2315b90427e37aa02e083",
+    "docs/development-status.md": "75ebfe01594eae464ee25467ae306129ba45c51b26e6b331d3d1f301df7a6d45",
+    "docs/installation.md": "256d4ba1e58e63fa79f4fdf62c04ac8711eeea43f1e5b33c70d02e5f226fed97",
+    "tests/test_package_skills.py": "42b67b4d1716ab7982b6bdef5f79e50bd71e17103fcb027c4d13a2d29c54d1f5",
+    "tools/package_skills.py": "d0c7b6623bef24fc6c709030d708ba5f12546c92024bba4fe0eb86b3708ec93d"
+  },
+  "artifacts": {
+    "controls.json": "219e4d0897585079a0eaa09dcdf23454fe91e6e9d9a55ab04dbf443081e5de63"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 10,
+      "last_line": 10,
+      "sha256": "42b67b4d1716ab7982b6bdef5f79e50bd71e17103fcb027c4d13a2d29c54d1f5"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 459,
+      "last_line": 483,
+      "sha256": "42b67b4d1716ab7982b6bdef5f79e50bd71e17103fcb027c4d13a2d29c54d1f5"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 18,
+      "last_line": 19,
+      "sha256": "d0c7b6623bef24fc6c709030d708ba5f12546c92024bba4fe0eb86b3708ec93d"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 988,
+      "last_line": 1014,
+      "sha256": "d0c7b6623bef24fc6c709030d708ba5f12546c92024bba4fe0eb86b3708ec93d"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1039,
+      "last_line": 1039,
+      "sha256": "d0c7b6623bef24fc6c709030d708ba5f12546c92024bba4fe0eb86b3708ec93d"
+    }
+  ]
+}

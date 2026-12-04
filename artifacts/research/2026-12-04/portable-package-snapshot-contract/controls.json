@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "dcef75f0027bc019ee557e2afee508e6c01989d0",
+  "scope": "Detect ordinary changes to an open ZIP during verification and staged extraction.",
+  "official_primary_sources": [
+    {
+      "source": "zipfile",
+      "url": "https://docs.python.org/3/library/zipfile.html",
+      "sha256": "a64885341784822dcc6141e4f30d075966673b95d10a3ebca292ddb76d11c635",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "file-like object",
+        "seekable"
+      ]
+    },
+    {
+      "source": "hashlib",
+      "url": "https://docs.python.org/3/library/hashlib.html",
+      "sha256": "526766229aa2dad351ea1ac6d51311d06d068a0b97254084f13a9e16bd7dd9fe",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "file_digest",
+        "file descriptor",
+        "fileno()"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/zipfile.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.python.org/3/library/hashlib.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "previous_behavior_verified": {
+    "archive_verification_accepted_append": true,
+    "archive_extraction_accepted_append": true
+  },
+  "corrected_behavior_verified": {
+    "changed_archive_rejected": true,
+    "staged_extraction_removed": true
+  },
+  "focused_tests_passed": 58,
+  "published_archive_reverified": {
+    "collection_commit": "dadcfd69f5b2179422e54b9b57df76ad54d17e75",
+    "skills": 1,
+    "files": 94,
+    "sha256": "7446d8009ce5fce923b561120aba2d92a0df8f0eb4585a6cc8a016cde62812f5",
+    "variant": "maintained"
+  },
+  "portable_filename_checkpoint_archive": {
+    "collection_commit": "dcef75f0027bc019ee557e2afee508e6c01989d0",
+    "variant": "maintained",
+    "zip_sha256": "b60a795f46fb480d7934ad473e4622d15fd35dcc3ec315861e1615091693cc91",
+    "manifest_files": 94,
+    "maintained_files_with_exact_mode_and_identity": 26,
+    "matching_provenance_files": 7,
+    "local_agent_entrypoint_present": true,
+    "local_provider_reference_links": 19,
+    "external_provider_sources": 15,
+    "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "unicode_installation": true
+  },
+  "callable_contract_census": {
+    "tracked_python_files": 192,
+    "public_callables": 1216,
+    "with_docstrings": 543,
+    "with_parameter_section": 230,
+    "with_return_or_yield_section": 237,
+    "entrypoints_missing_applicable_sections": 168
+  }
+}

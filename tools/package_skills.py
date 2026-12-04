@@ -15,7 +15,8 @@ import time
 import unicodedata
 import zipfile
 from collections.abc import Iterable, Iterator
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
+from io import BufferedReader
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -984,6 +985,33 @@ def _verify_maintained_routes(skill: dict[str, Any], alias: str, inventory: set[
     return root.as_posix()
 
 
+@contextmanager
+def _open_package_for_verification(path: Path) -> Iterator[BufferedReader]:
+    """Use one file handle for ZIP reads and check its metadata afterward.
+
+    Parameters
+    ----------
+    path : Path
+        Archive to open for binary reading.
+
+    Yields
+    ------
+    io.BufferedReader
+        Open archive handle used for member reads and the raw SHA-256.
+
+    Raises
+    ------
+    ValueError
+        If the open archive changes size or modification time during reading.
+    """
+    with path.open("rb") as raw:
+        before = os.fstat(raw.fileno())
+        yield raw
+        after = os.fstat(raw.fileno())
+        if (after.st_size, after.st_mtime_ns) != (before.st_size, before.st_mtime_ns):
+            raise ValueError("Package changed during verification")
+
+
 def _verify_package(path: Path, destination: Path | None = None) -> dict[str, Any]:
     """Validate an archive and optionally write verified members to staging.
 
@@ -1008,7 +1036,7 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
     zipfile.BadZipFile
         If the input cannot be parsed as a ZIP.
     """
-    with path.open("rb") as raw, zipfile.ZipFile(raw) as archive:
+    with _open_package_for_verification(path) as raw, zipfile.ZipFile(raw) as archive:
         entries = archive.infolist()
         if len(entries) > MAX_FILES + 1 or sum(item.file_size for item in entries) > MAX_BYTES:
             raise ValueError("Package exceeds its resource budget")

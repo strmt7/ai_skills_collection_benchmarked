@@ -1528,10 +1528,10 @@
       ]
     },
     {
-      "id": "portable-package-name-contract",
+      "id": "portable-package-snapshot-contract",
       "review": {
-        "path": "artifacts/research/2026-12-04/portable-package-name-contract/review.json",
-        "sha256": "ceecde0104f2accc166aaf9b60134229334a8d8d4b806e0ea2895be7c694b3e9"
+        "path": "artifacts/research/2026-12-04/portable-package-snapshot-contract/review.json",
+        "sha256": "f31083c0fffd18b3b8a6e19c741a8b192c2125b64972c750bac1846dba40a924"
       },
       "sources": [
         "docs/development-history.md",
@@ -1542,5 +1542,5 @@
       ]
     }
   ],
-  "history_sha256": "27fd2cc2f47f179e7e5908ef32410d8588039ff880b1dbf21e7a1541402a84f9"
+  "history_sha256": "0512867c7a7aff368dba8680ca8f5c2bb476963d8a7d33428feed0b380458e00"
 }

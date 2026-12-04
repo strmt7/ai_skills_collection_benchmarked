@@ -7,6 +7,7 @@ import stat
 import subprocess
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
+from io import BufferedReader
 from pathlib import Path
 from threading import Barrier
 from typing import Any
@@ -453,6 +454,31 @@ def test_failed_export_leaves_existing_user_files_untouched(published_source: Pa
     with pytest.raises(ValueError, match="new .zip"):
         package_skills.export(published_source, ["example-skill"], existing)
     assert existing.read_bytes() == b"user content"
+
+
+@pytest.mark.parametrize("extract", [False, True])
+def test_archive_writes_during_verification_invalidate_the_result(
+    published_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, extract: bool
+) -> None:
+    package = tmp_path / "portable.zip"
+    destination = tmp_path / "installed"
+    package_skills.export(published_source, [ENTRY["id"]], package)
+    original_size = package.stat().st_size
+    file_digest = package_skills.hashlib.file_digest
+
+    def digest_after_append(stream: BufferedReader, algorithm: str) -> Any:
+        with package.open("ab") as pending:
+            pending.write(b"A concurrently appended trailer")
+        return file_digest(stream, algorithm)
+
+    monkeypatch.setattr(package_skills.hashlib, "file_digest", digest_after_append)
+    with pytest.raises(ValueError, match="Package changed during verification"):
+        if extract:
+            package_skills.extract(package, destination)
+        else:
+            package_skills.verify(package)
+    assert package.stat().st_size > original_size
+    assert not destination.exists() and not list(tmp_path.glob(".skill-install-*"))
 
 
 def test_extract_does_not_replace_an_existing_installation(published_source: Path, tmp_path: Path) -> None:

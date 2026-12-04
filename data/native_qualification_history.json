@@ -2083,6 +2083,19 @@
         "docs/development-history.md",
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/portable-package-name-contract/review.json",
+        "sha256": "ceecde0104f2accc166aaf9b60134229334a8d8d4b806e0ea2895be7c694b3e9"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ]
 }

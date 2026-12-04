@@ -78,7 +78,8 @@ digests before installing. Path comparisons treat case differences and
 equivalent Unicode spellings as the same path. ZIP entries keep their original
 spelling. The 512 MiB uncompressed package limit includes
 the manifest. The CLI reports verification errors, including ZIP versions
-or features the current Python cannot read, and returns status `1`.
+or features the current Python cannot read, and returns status `1`. A change
+to the archive size or modification time during reading stops verification.
 
 Create the parent directory before exporting a new ZIP or extracting an
 installation. `extract` verifies the archive before moving the complete files

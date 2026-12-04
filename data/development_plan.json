@@ -1567,6 +1567,11 @@
           "path": "artifacts/research/2026-12-04/portable-package-name-contract/review.json",
           "sha256": "ceecde0104f2accc166aaf9b60134229334a8d8d4b806e0ea2895be7c694b3e9",
           "scope": "Canonical caseless member and directory comparisons for portable ZIPs, with committed path and authored document audits."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/portable-package-snapshot-contract/review.json",
+          "sha256": "f31083c0fffd18b3b8a6e19c741a8b192c2125b64972c750bac1846dba40a924",
+          "scope": "Detect ordinary changes to an open ZIP during verification and staged extraction."
         }
       ]
     },

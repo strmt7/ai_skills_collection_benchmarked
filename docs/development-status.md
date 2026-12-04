@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `dadcfd69f5b2179422e54b9b57df76ad54d17e75` as its published code baseline. The current update verifies portable archive names and release guide links. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/dadcfd69f5b2179422e54b9b57df76ad54d17e75) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `dcef75f0027bc019ee557e2afee508e6c01989d0` as its published code baseline. The current update checks for archive changes during verification and extraction. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/dcef75f0027bc019ee557e2afee508e6c01989d0) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,10 @@ This handoff uses `dadcfd69f5b2179422e54b9b57df76ad54d17e75` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+Archive verification reads the ZIP and its digest from one file handle and checks the size and modification time afterward. Both direct verification and extraction rejected a file edited during the digest step in the native regression. [Archive verification controls](../artifacts/research/2026-12-04/portable-package-snapshot-contract/controls.json)
+
+The current baseline census covers 192 tracked Python files. Of 1,216 public callables, 543 have docstrings, 230 have a parameter section, and 237 have a return or yield section. 168 entry points are missing a section that applies to their interface. [Callable contract census](../artifacts/research/2026-12-04/portable-package-snapshot-contract/controls.json)
 
 The portable archive uses canonical caseless identities for files and directories. The authored documentation audit resolved 65 section links across 162 guides. The latest Azure ZIP carried 26 maintained files and a local provider index through detached extraction and offline client discovery. [Portability controls](../artifacts/research/2026-12-04/portable-package-name-contract/controls.json)
 
