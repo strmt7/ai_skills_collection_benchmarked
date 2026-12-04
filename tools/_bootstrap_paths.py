@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import stat
 from pathlib import Path, PurePosixPath
 
@@ -43,3 +44,34 @@ def checked_path(root: Path, relative: str) -> Path:
     if not path.resolve().is_relative_to(root.resolve()):
         raise ValueError(f"publication path escapes root: {relative}")
     return path
+
+
+def publish_fresh_directory(staged: Path, destination: Path) -> None:
+    """Install an owned, verified directory at a new path.
+
+    Parameters
+    ----------
+    staged : Path
+        Complete private directory on the destination's filesystem.
+    destination : Path
+        New path beneath an existing parent directory.
+
+    Raises
+    ------
+    OSError
+        If the destination already exists or the directory cannot be moved.
+    """
+    # Windows rename rejects an existing path. On POSIX, reserve the name
+    # exclusively and replace only that empty reservation.
+    if os.name == "nt":
+        staged.rename(destination)
+        return
+    destination.mkdir(mode=0o700)
+    try:
+        staged.replace(destination)
+    except BaseException as error:
+        try:
+            destination.rmdir()
+        except OSError as cleanup_error:
+            error.add_note(f"Cleanup of the installation reservation at {destination} failed ({cleanup_error})")
+        raise

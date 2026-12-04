@@ -22,6 +22,7 @@ from typing import Any
 
 import build_catalog
 import yaml
+from _bootstrap_paths import publish_fresh_directory
 from _lib_b.frontmatter_utils import parse
 from _lib_b.source_lock import GITHUB_HTTPS, canonical_origin, normalize_origin
 from _overlay_inventory import MANIFEST_PATH as OVERLAY_MANIFEST
@@ -1299,20 +1300,7 @@ def extract(package: Path, destination: Path) -> dict[str, Any]:
         staging = Path(scratch) / "package"
         staging.mkdir(mode=0o700)
         report = _verify_package(package, staging)
-        # Windows rename refuses an existing destination. On POSIX, reserve
-        # the name exclusively and then replace only our empty directory.
-        if os.name == "nt":
-            staging.rename(destination)
-        else:
-            destination.mkdir(mode=0o700)
-            try:
-                staging.replace(destination)
-            except BaseException as error:
-                try:
-                    destination.rmdir()
-                except OSError as cleanup_error:
-                    error.add_note(f"Cleanup of the installation reservation at {destination} failed ({cleanup_error})")
-                raise
+        publish_fresh_directory(staging, destination)
     return report
 
 

@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `81f8e375027a1b3aaafe653729eb3394591fcaee` as its published code baseline. The current update documents TestEval preparation, inspection and replay. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/81f8e375027a1b3aaafe653729eb3394591fcaee) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `27a919b9f79bc769229dc309e572f297c8d308fb` as its published code baseline. The current update verifies semantic corpora before installing them. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/27a919b9f79bc769229dc309e572f297c8d308fb) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `81f8e375027a1b3aaafe653729eb3394591fcaee` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+A source change during corpus preparation leaves the destination available for a retry. The native control reused the same destination and preserved the original manifest and source bytes for a stable input. Package extraction and corpus preparation share the same directory installation step. [Corpus controls](../artifacts/research/2026-12-04/semantic-corpus-staging/controls.json) · [Linux index guide](../toolchains/cocoindex-code/linux.md#index-and-search)
 
 The catalog writer now validates the stored prepared journal before creating the recovery marker. Five invalid cases retained the old outputs and their staged files. An unchanged transaction kept its normal journal and backups. [Catalog journal controls](../artifacts/research/2026-12-04/catalog-prepared-journal-check/controls.json) · [Recovery guide](development.md#catalog-rebuild-requires-upstream-checkouts)
 

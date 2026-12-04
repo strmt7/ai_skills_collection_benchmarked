@@ -597,8 +597,7 @@
         "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126"
       },
       "sources": [
-        "docs/skill-limitations.md",
-        "toolchains/cocoindex-code/linux.md"
+        "docs/skill-limitations.md"
       ]
     },
     {
@@ -950,9 +949,7 @@
         "sha256": "809e7a273f3af53550129cbcb94466c7d2fe0e01b3a0b2722ae4d08661a18b49"
       },
       "sources": [
-        "tools/prepare_semantic_corpus.py",
         "tests/test_cocoindex_provider.py",
-        "tests/test_semantic_corpus.py",
         "tests/test_semantic_search.py",
         "docs/semantic-navigation.md"
       ]
@@ -1071,7 +1068,6 @@
       },
       "sources": [
         "tools/_lib_b/source_lock.py",
-        "tools/_bootstrap_paths.py",
         "tools/_agent_tool_runtime.py",
         "tools/_provider_launch.py",
         "tools/setup_cocoindex_linux.py",
@@ -1670,7 +1666,6 @@
       "sources": [
         "docs/coverage.md",
         "tests/test_coverage_bundle.py",
-        "tools/package_skills.py",
         "tools/validate_coverage_bundle.py"
       ]
     },
@@ -1735,14 +1730,28 @@
         "sha256": "d47b9c27f2b99d9ac3f926c01ff4b76dd2a84234762430e99720fb27f860e59a"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/recognized-skill-benchmarks.md",
         "tools/grade_testeval_submission.py",
         "tools/inspect_testeval_reply.py",
         "tools/prepare_testeval_inputs.py"
       ]
+    },
+    {
+      "id": "semantic-corpus-staging",
+      "review": {
+        "path": "artifacts/research/2026-12-04/semantic-corpus-staging/review.json",
+        "sha256": "5201458b773956022e140743a9466d21a3f1376aa63bb5efc984c122144ca305"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_semantic_corpus.py",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/_bootstrap_paths.py",
+        "tools/package_skills.py",
+        "tools/prepare_semantic_corpus.py"
+      ]
     }
   ],
-  "history_sha256": "c892807196976f780d05a70ec7b05aba1451cbf2a20f209f1ec621715802f503"
+  "history_sha256": "39a64ba3f6fbd220f4f948d6ac078e15a3d8bc7c2494351f2d4b6d3fc5f50211"
 }

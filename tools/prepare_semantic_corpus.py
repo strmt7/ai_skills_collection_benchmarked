@@ -4,13 +4,17 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
 import os
 import stat
 import subprocess
 from pathlib import Path, PurePosixPath
+from tempfile import TemporaryDirectory
 from typing import Any
+
+from _bootstrap_paths import publish_fresh_directory
 
 MAX_FILE_BYTES = 4 * 1024 * 1024
 
@@ -170,6 +174,31 @@ def corpus_errors(output: Path, expected: dict[str, Any]) -> list[str]:
 
 
 def prepare(root: Path, output: Path, prefixes: list[str], *, check: bool) -> dict[str, Any]:
+    """Stage a verified corpus or check the binding of an existing corpus.
+
+    Parameters
+    ----------
+    root : Path
+        Git checkout containing the selected sources.
+    output : Path
+        Corpus location under the checkout's ignored controller state.
+    prefixes : list[str]
+        Explicit relative source paths or directory prefixes.
+    check : bool
+        Compare the complete inventory and copied bytes without writes.
+
+    Returns
+    -------
+    dict[str, Any]
+        Validation result, selected and text counts, and exclusions.
+
+    Raises
+    ------
+    ValueError
+        If the scope or source identity changes or the corpus cannot be bound.
+    OSError
+        If inputs or output cannot be accessed or the destination already exists.
+    """
     root = root.resolve(strict=True)
     output = checked_output(root, output)
     expected = inventory(root, prefixes)
@@ -179,25 +208,31 @@ def prepare(root: Path, output: Path, prefixes: list[str], *, check: bool) -> di
         recorded = json.loads(manifest_path.read_text(encoding="utf-8"))
         if recorded != expected:
             errors.append("source inventory or binding changed; prepare a new corpus")
+        errors.extend(corpus_errors(output, expected))
     else:
-        output.mkdir(parents=True, exist_ok=False)
-        tree = output / "tree"
-        tree.mkdir()
-        for name, record in expected["files"].items():
-            if record["excluded_reason"] is not None:
-                continue
-            with regular_file(root, name).open("rb") as stream:
-                data = stream.read(record["bytes"] + 1)
-            if len(data) != record["bytes"] or hashlib.sha256(data).hexdigest() != record["sha256"]:
-                raise ValueError(f"input changed before copying: {name}")
-            target = tree / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
-        if inventory(root, prefixes) != expected:
-            raise ValueError("source inventory changed during preparation")
-    errors.extend(corpus_errors(output, expected))
-    if not check and not errors:
-        (output / "manifest.json").write_text(json.dumps(expected, indent=2) + "\n", encoding="utf-8")
+        if output.exists():
+            raise FileExistsError(errno.EEXIST, os.strerror(errno.EEXIST), os.fspath(output))
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(prefix=".corpus-build-", dir=output.parent) as temporary:
+            staged = Path(temporary) / "corpus"
+            tree = staged / "tree"
+            tree.mkdir(parents=True)
+            for name, record in expected["files"].items():
+                if record["excluded_reason"] is not None:
+                    continue
+                with regular_file(root, name).open("rb") as stream:
+                    data = stream.read(record["bytes"] + 1)
+                if len(data) != record["bytes"] or hashlib.sha256(data).hexdigest() != record["sha256"]:
+                    raise ValueError(f"input changed before copying: {name}")
+                target = tree / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+            if inventory(root, prefixes) != expected:
+                raise ValueError("source inventory changed during preparation")
+            errors.extend(corpus_errors(staged, expected))
+            if not errors:
+                (staged / "manifest.json").write_text(json.dumps(expected, indent=2) + "\n", encoding="utf-8")
+                publish_fresh_directory(staged, output)
     return {
         "ok": not errors,
         "errors": errors,
@@ -210,6 +245,13 @@ def prepare(root: Path, output: Path, prefixes: list[str], *, check: bool) -> di
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Define the corpus source, destination and verification arguments.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the explicit source selection and command mode.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--output", type=Path, required=True)
@@ -224,6 +266,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Report the result of corpus preparation or read-only verification.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Arguments to parse. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero for a verified corpus or one after reporting a failure.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = prepare(args.root, args.output, args.prefix, check=args.check)

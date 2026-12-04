@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "27a919b9f79bc769229dc309e572f297c8d308fb",
+  "scope": "Verify semantic corpora before installing them and share the portable directory publication primitive with skill packages.",
+  "source_sha256": {
+    "docs/development-history.md": "28ae57a787a2813031047a5c7d8ef9a2814c1e0a1b659751f914ea805e785780",
+    "docs/development-status.md": "c53cca95b9b438f9bd13e7d1011c73885580bdfdfd94fd8bb03956f2d875806b",
+    "tests/test_semantic_corpus.py": "81507132191774a01734cd0bb4500a9e082420e449a18a29eb60dd62915d1fcd",
+    "toolchains/cocoindex-code/linux.md": "837f9f4525fe3ff28be48df5486bbe283104eb70a20ed810b11c4939c1c0c5e9",
+    "tools/_bootstrap_paths.py": "3999921ffe205f5dbd6013df3d67cbc57360e0b6614a9a14b2b4e8b61676f794",
+    "tools/package_skills.py": "6bcacdfe7fd07e5f18974496e923c592ee0d18d559bf66b29e478978075e8071",
+    "tools/prepare_semantic_corpus.py": "a4a6a7ef2dfa935922acd13373ba0aca5dbb020e6b36eb2794b025c7a2b05248"
+  },
+  "artifacts": {
+    "controls.json": "f4820257cf6538a191cd89352109e7c85e639e49038e0b1a8e27e4b54449dc3f"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/_bootstrap_paths.py",
+      "first_line": 1,
+      "last_line": 77,
+      "sha256": "3999921ffe205f5dbd6013df3d67cbc57360e0b6614a9a14b2b4e8b61676f794"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 25,
+      "last_line": 25,
+      "sha256": "6bcacdfe7fd07e5f18974496e923c592ee0d18d559bf66b29e478978075e8071"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1303,
+      "last_line": 1303,
+      "sha256": "6bcacdfe7fd07e5f18974496e923c592ee0d18d559bf66b29e478978075e8071"
+    },
+    {
+      "path": "tools/prepare_semantic_corpus.py",
+      "first_line": 1,
+      "last_line": 295,
+      "sha256": "a4a6a7ef2dfa935922acd13373ba0aca5dbb020e6b36eb2794b025c7a2b05248"
+    },
+    {
+      "path": "tests/test_semantic_corpus.py",
+      "first_line": 6,
+      "last_line": 6,
+      "sha256": "81507132191774a01734cd0bb4500a9e082420e449a18a29eb60dd62915d1fcd"
+    },
+    {
+      "path": "tests/test_semantic_corpus.py",
+      "first_line": 182,
+      "last_line": 219,
+      "sha256": "81507132191774a01734cd0bb4500a9e082420e449a18a29eb60dd62915d1fcd"
+    }
+  ]
+}

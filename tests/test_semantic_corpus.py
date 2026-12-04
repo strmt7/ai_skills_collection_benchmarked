@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -178,7 +179,44 @@ def test_rejects_source_changed_during_preparation(repository, monkeypatch):
     monkeypatch.setattr(corpus, "inventory", changing_inventory)
     with pytest.raises(ValueError, match="changed during"):
         corpus.prepare(root, output, ["skills"], check=False)
-    assert not (output / "manifest.json").exists()
+    assert not output.exists()
+    result = corpus.prepare(root, output, ["skills"], check=False)
+    assert result["ok"] and (output / "tree/skills/new.md").read_text() == "new input"
+    assert corpus.prepare(root, output, ["skills"], check=True)["ok"]
+
+
+def test_failed_install_keeps_corpus_destination_available(repository, monkeypatch):
+    root, output = repository
+    method = "rename" if os.name == "nt" else "replace"
+    original = getattr(Path, method)
+
+    def fail(source, target):
+        if target == output:
+            raise PermissionError("fixture corpus install failed")
+        return original(source, target)
+
+    monkeypatch.setattr(Path, method, fail)
+    with pytest.raises(PermissionError, match="fixture corpus install failed"):
+        corpus.prepare(root, output, ["skills"], check=False)
+    assert not output.exists()
+    assert not list(output.parent.glob(".corpus-build-*"))
+
+
+def test_concurrent_corpus_destination_is_preserved(repository, monkeypatch):
+    root, output = repository
+    original = corpus.corpus_errors
+
+    def competing_install(stage, expected):
+        result = original(stage, expected)
+        output.mkdir()
+        (output / "other.txt").write_text("keep the other corpus", encoding="utf-8")
+        return result
+
+    monkeypatch.setattr(corpus, "corpus_errors", competing_install)
+    with pytest.raises(OSError):
+        corpus.prepare(root, output, ["skills"], check=False)
+    assert {file.name for file in output.iterdir()} == {"other.txt"}
+    assert (output / "other.txt").read_text(encoding="utf-8") == "keep the other corpus"
 
 
 def test_cli_failures_are_json_envelopes(repository, capsys):

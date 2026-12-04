@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "27a919b9f79bc769229dc309e572f297c8d308fb",
+  "scope": "Verify semantic corpora before installing them and share the portable directory publication primitive with skill packages.",
+  "official_primary_sources": [
+    {
+      "url": "https://docs.python.org/3/library/os.html",
+      "sha256": "55bd7152636fed2570fc7e9b4987e22e9e71b83a6348ecab14180f8c4844e87e",
+      "http_status": 200,
+      "reviewed_statements": [
+        "os.replace",
+        "atomic",
+        "filesystem"
+      ]
+    },
+    {
+      "url": "https://docs.python.org/3/library/tempfile.html",
+      "sha256": "a9998d286dd2ad41fdeee4f5db42a9a668b3ecc1a9932a35088ad45f4ecad9a9",
+      "http_status": 200,
+      "reviewed_statements": [
+        "TemporaryDirectory",
+        "cleanup",
+        "dir"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/os.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.python.org/3/library/tempfile.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "native_corpus_retry": {
+    "failed_copy_left_destination_free": true,
+    "same_destination_retried": true,
+    "indexable_files": 2,
+    "excluded_files": 1,
+    "unicode_and_crlf_preserved": true,
+    "successful_manifest_and_files_match_baseline": true
+  },
+  "managed_offline_draft_replay": {
+    "fresh_cocoindex_installed": true,
+    "native_search_hits": 12,
+    "crawler": {
+      "offline_fresh_crawler_installed": true,
+      "native_browser_launched": true,
+      "owned_active_profile": true
+    },
+    "package": {
+      "identical_export_verify_extract_reports": true,
+      "unicode_install_path": true,
+      "package_files": 73,
+      "committed_input_revision": "7b6589c02010f0c4d8f178b71f4c6336fd96a7a7",
+      "shipped_corpus_path_helper": true
+    }
+  },
+  "previous_published_testeval_replay": {
+    "revision": "27a919b9f79bc769229dc309e572f297c8d308fb",
+    "proof_sha256": "91690076b6a1e0b629de7bed448e42cc7d7629f6ef5f5277ef3bb430c5e84375",
+    "ok": true,
+    "public_tasks": 12,
+    "control_runs": 36,
+    "model_attempts": 0
+  },
+  "focused_tests_passed": 84
+}

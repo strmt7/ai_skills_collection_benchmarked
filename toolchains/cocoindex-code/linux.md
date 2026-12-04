@@ -43,8 +43,9 @@ python3 tools/cocoindex_linux_search.py search --corpus .venv/semantic/task-a \
 Each command checks the provider offline, starts a private daemon, and closes
 its listener when the operation completes. The complete report names the corpus
 and diagnostic directory. Search verifies hits against exact source bytes. Supply a
-new receipt path when using `--output`. Changed source requires a new corpus to
-preserve the earlier binding.
+new receipt path when using `--output`. Source changes after a successful index
+require a new corpus to preserve the earlier binding. Failed corpus preparation
+leaves the destination available for a retry.
 
 `--summary` prints the verified source locations and the native receipt path.
 Read the selected lines from the current checkout. The complete native receipt

@@ -1146,6 +1146,7 @@
         "tests/test_improved_skills.py",
         "tests/test_package_skills.py",
         "tests/test_setup_cocoindex_linux.py",
+        "toolchains/cocoindex-code/linux.md",
         "tools/cocoindex_linux_search.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -1671,8 +1672,10 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
+        "tests/test_semantic_corpus.py",
         "tools/cocoindex_runtime.py",
         "tools/prepare_crawl4ai_source.py",
+        "tools/prepare_semantic_corpus.py",
         "tools/search_semantic_corpus.py"
       ]
     },
@@ -1846,6 +1849,7 @@
         "docs/documentation-guide.md",
         "tests/test_setup_cocoindex_linux.py",
         "tests/test_validate_source_lock.py",
+        "tools/_bootstrap_paths.py",
         "tools/_catalog_publication.py",
         "tools/package_skills.py",
         "tools/validate_source_lock.py"
@@ -2383,7 +2387,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -2421,6 +2426,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/catalog-prepared-journal-check/review.json",
         "sha256": "2edead9e5448052296034c76ab217b5e1d9d49d5d52fd1faf9a6c59034ba2c94"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/testeval-cli-callable-contracts/review.json",
+        "sha256": "d47b9c27f2b99d9ac3f926c01ff4b76dd2a84234762430e99720fb27f860e59a"
       },
       "superseded_sources": [
         "docs/development-history.md",
