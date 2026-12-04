@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "dcdc37fc3d1e1cfbf573c918f93fd3121150e150",
+  "scope": "Qualify an offline llms.txt formatter and a smaller portable documentation navigation entrypoint.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "cb4f3402efd092438275a3cf06f13f647f45863b915d369eabebb64c64971cea",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md.json": "40fac7d268502d0077d0134056250ca2e28bb596b87d48f51a9332119fe7c7f0",
+    "docs/development-history.md": "3b404e48a72554fca4bf633daf6b7e9f711269eb3c45fdba4948ff1a60a9d8eb",
+    "docs/development-status.md": "78628c4f94da1506e1eda53e3a661ce57165fb1557661a07055cde9639f7ab1f",
+    "included/improved/skills/wiki-llms-index/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/wiki-llms-index/NOTICE.md": "049f79062703f448f139c7926c6f2541e1eace683e8969213771dd0109ef26df",
+    "included/improved/skills/wiki-llms-index/SKILL.md": "4e91da4e38fa5e53a81a15c520db7e1f07a2eff35aa244c6e579fe4bf2780c74",
+    "included/improved/skills/wiki-llms-index/provenance/original-SKILL.md": "62f14490deb8e0713eca06ab576f6fe45d081f1cbb9452a45389a9540f39ab69",
+    "included/improved/skills/wiki-llms-index/references/manifest.md": "4152c00f5901ee51284c44e8bf803d7ba4153d2956c0f4bf012d31cbf6718312",
+    "included/improved/skills/wiki-llms-index/scripts/render_llms_txt.py": "7f63de95dccf06b95043401112d8cc211826b81f850199a6be2cdc6228d8f932",
+    "tests/test_llms_txt_formatter.py": "6056841a313180c6fce09a12fe5bf71c0595c9b5d3f33fbfe7b3ca2f717e3609"
+  },
+  "artifacts": {
+    "controls.json": "f632611a20ba34d4ff151cd8ca3f19c453c9c6a2d1b7457dbba526f160579197"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/wiki-llms-index/scripts/render_llms_txt.py",
+      "first_line": 1,
+      "last_line": 188,
+      "sha256": "7f63de95dccf06b95043401112d8cc211826b81f850199a6be2cdc6228d8f932"
+    },
+    {
+      "path": "tests/test_llms_txt_formatter.py",
+      "first_line": 1,
+      "last_line": 108,
+      "sha256": "6056841a313180c6fce09a12fe5bf71c0595c9b5d3f33fbfe7b3ca2f717e3609"
+    }
+  ]
+}

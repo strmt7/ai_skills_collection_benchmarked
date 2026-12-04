@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "dcdc37fc3d1e1cfbf573c918f93fd3121150e150",
+  "scope": "Qualify an offline llms.txt formatter and a smaller portable documentation navigation entrypoint.",
+  "official_primary_sources": [
+    {
+      "url": "https://llmstxt.org/",
+      "sha256": "78e9848550b0d03184e44305243b695f0fd18c6763bb58267e7988ce3a360baf",
+      "http_status": 200,
+      "reviewed_statements": [
+        "H1",
+        "Optional",
+        "Markdown"
+      ]
+    },
+    {
+      "url": "https://commonmark.org/help/",
+      "sha256": "fd4692c806a0e8f46332ca2ee2dcf7a3e3ac4b01de1e3af84cbeb19749e428e0",
+      "http_status": 200,
+      "reviewed_statements": [
+        "link",
+        "heading",
+        "blockquote"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://llmstxt.org/",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://commonmark.org/help/",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "upstream_file_identities": {
+    "LICENSE": {
+      "blob": "79656060de00aa4659ad2c276d5be8830664d544",
+      "size": 1140,
+      "mode": "100644",
+      "ref": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "path": "LICENSE",
+      "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+    },
+    "SKILL.md": {
+      "blob": "f9eaf717a42a1206bdde938219f1d8cfbb1c64c4",
+      "size": 5167,
+      "mode": "100644",
+      "ref": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "path": ".github/plugins/deep-wiki/skills/wiki-llms-txt/SKILL.md",
+      "sha256": "62f14490deb8e0713eca06ab576f6fe45d081f1cbb9452a45389a9540f39ab69"
+    }
+  },
+  "native_formatter": {
+    "minimal_title_only": true,
+    "deterministic_index_bytes": 274,
+    "expanded_bytes": 353,
+    "index_sha256": "7ebeec2adc99214432f03749a0235c9a5875525b705198eef836adde735dc11f",
+    "expanded_sha256": "b8cc946def0b59623150aae733f17b9380a8d225caee6350408b7e4eb67caa71",
+    "parsed_link_count": 2,
+    "kept_literal_markdown_destination": true,
+    "kept_plain_heading_detail": true,
+    "kept_unicode_line_separator": true,
+    "kept_diagram_and_source_comment": true,
+    "input_errors": [
+      "url:does not exist",
+      "url:HTTP or HTTPS",
+      "source:relative to the manifest",
+      "label:one nonempty line",
+      "duplicate manifest field"
+    ],
+    "pandoc": "pandoc 3.1.11.1",
+    "model_invocations": 0
+  },
+  "draft_package_measurement": {
+    "overlay_packages": 34,
+    "overlay_files": 223,
+    "skill_id": "microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md",
+    "skill_files": 6,
+    "maintained_manifest_verified": true,
+    "ledger_verified": true,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "original_default_tokens": 1537,
+    "maintained_default_tokens": 265,
+    "maintained_reference_tokens": 372,
+    "repository_routes_verified": 3,
+    "repository_index_sha256": "5805e95b9c180d6f1931392f0cfd10848f9fabaec0a21ef4f15d0d7646b3bb25"
+  },
+  "draft_ledger": {
+    "skills": 673,
+    "legacy_base_unchanged": true,
+    "exact_source_review_overlay_verified": true,
+    "category": "Cloud, Azure & Microsoft SDKs",
+    "before": {
+      "evaluation": {
+        "pending": 178
+      },
+      "research": {
+        "complete": 1,
+        "in_progress": 9,
+        "pending": 168
+      },
+      "revision": {
+        "in_progress": 10,
+        "pending": 168
+      },
+      "skills": 178
+    },
+    "after": {
+      "evaluation": {
+        "pending": 178
+      },
+      "research": {
+        "complete": 2,
+        "in_progress": 9,
+        "pending": 167
+      },
+      "revision": {
+        "in_progress": 11,
+        "pending": 167
+      },
+      "skills": 178
+    }
+  },
+  "previous_package_coverage": {
+    "revision": "f6e4d16a55bce8bb97511fefcc901c144fe7192c",
+    "source_files": 189,
+    "verified_shards": 5,
+    "collector": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47402166487/job/145292814282"
+  },
+  "current_package_inventory": {
+    "overlays": 34,
+    "files": 224
+  }
+}

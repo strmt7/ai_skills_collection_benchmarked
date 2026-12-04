@@ -1661,7 +1661,6 @@
         "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "docs/repository-architecture-review.md",
         "included/improved/skills/strategic-compact-resume/SKILL.md",
         "included/improved/skills/strategic-compact-resume/references/checkpoint.md",
@@ -1690,13 +1689,31 @@
       },
       "sources": [
         "docs/coverage.md",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_coverage_bundle.py",
         "tools/package_skills.py",
         "tools/validate_coverage_bundle.py"
       ]
+    },
+    {
+      "id": "llms-txt-documentation-index",
+      "review": {
+        "path": "artifacts/research/2026-12-04/llms-txt-documentation-index/review.json",
+        "sha256": "0bc998d46c0008c2d737eb331f7f83a5974265c40394b2dec2e297a91fa2d2e7"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md.json",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "included/improved/skills/wiki-llms-index/LICENSE",
+        "included/improved/skills/wiki-llms-index/NOTICE.md",
+        "included/improved/skills/wiki-llms-index/SKILL.md",
+        "included/improved/skills/wiki-llms-index/provenance/original-SKILL.md",
+        "included/improved/skills/wiki-llms-index/references/manifest.md",
+        "included/improved/skills/wiki-llms-index/scripts/render_llms_txt.py",
+        "tests/test_llms_txt_formatter.py"
+      ]
     }
   ],
-  "history_sha256": "8ec75591a47648d7ab4f266bd1b43664d3c75dc01df30042eca76da5e6c006df"
+  "history_sha256": "05d228d36b7317032fdcc0ba280ca77a2713b5d77e05ecf0bd247d405c285d40"
 }

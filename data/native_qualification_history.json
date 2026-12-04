@@ -2347,6 +2347,7 @@
         "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-history.md",
         "docs/development-status.md"
       ]
@@ -2358,6 +2359,16 @@
       },
       "superseded_sources": [
         "docs/coverage.md",
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/archived-coverage-replay/review.json",
+        "sha256": "4e768b96f0bbdcd25fdb0420cb35debbc2c07460f7b137e90170010b37f2ee28"
+      },
+      "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md"
       ]

@@ -714,6 +714,27 @@
       "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
       "source_file_sha256": "247b0e81a1e3815fc80fbbc2551a243d4042223d3ce46a84b3c548dff34ba8f4",
       "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/loki-config-generator/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "license_source_sha": "79656060de00aa4659ad2c276d5be8830664d544",
+      "original_path": "included/improved/skills/wiki-llms-index/provenance/original-SKILL.md",
+      "overlay_path": "included/improved/skills/wiki-llms-index",
+      "overlay_sha256": "4e91da4e38fa5e53a81a15c520db7e1f07a2eff35aa244c6e579fe4bf2780c74",
+      "package_file_sha256": {
+        "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "NOTICE.md": "049f79062703f448f139c7926c6f2541e1eace683e8969213771dd0109ef26df",
+        "SKILL.md": "4e91da4e38fa5e53a81a15c520db7e1f07a2eff35aa244c6e579fe4bf2780c74",
+        "provenance/original-SKILL.md": "62f14490deb8e0713eca06ab576f6fe45d081f1cbb9452a45389a9540f39ab69",
+        "references/manifest.md": "4152c00f5901ee51284c44e8bf803d7ba4153d2956c0f4bf012d31cbf6718312",
+        "scripts/render_llms_txt.py": "7f63de95dccf06b95043401112d8cc211826b81f850199a6be2cdc6228d8f932"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md",
+      "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "source_file_sha256": "62f14490deb8e0713eca06ab576f6fe45d081f1cbb9452a45389a9540f39ab69",
+      "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/deep-wiki/skills/wiki-llms-txt/SKILL.md"
     }
   ]
 }

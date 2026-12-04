@@ -1,0 +1,42 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-04/llms-txt-documentation-index/controls.json",
+          "scope": "Qualify an offline llms.txt formatter and a smaller portable documentation navigation entrypoint.",
+          "sha256": "f632611a20ba34d4ff151cd8ca3f19c453c9c6a2d1b7457dbba526f160579197"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Complete pinned entrypoint read. Verify required headings and optional overview, relative documentation routes, preserved source content and portable use.",
+          "sha256": "62f14490deb8e0713eca06ab576f6fe45d081f1cbb9452a45389a9540f39ab69",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-04/llms-txt-documentation-index/controls.json",
+          "scope": "Qualify an offline llms.txt formatter and a smaller portable documentation navigation entrypoint.",
+          "sha256": "f632611a20ba34d4ff151cd8ca3f19c453c9c6a2d1b7457dbba526f160579197"
+        }
+      ],
+      "open_work": [
+        "Qualify publication consumers against each deployment base and complete independent model evaluation."
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "136ef3a4a06d920a09aabcbc66ddb2f03e94eaa021e0b25bbd8dacc29c2cbdb0",
+    "skill_file_sha256": "62f14490deb8e0713eca06ab576f6fe45d081f1cbb9452a45389a9540f39ab69"
+  }
+}
