@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `af0d1ce62d91a5e12ffeeab390e884f7a4ef139a` as its published code baseline. The current update verifies full Linux provider phase logs. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/af0d1ce62d91a5e12ffeeab390e884f7a4ef139a) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `f917904a76846428cce17eb5150046ebffc55f4c` as its published code baseline. The current update verifies the retained catalog journal before publication. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/f917904a76846428cce17eb5150046ebffc55f4c) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `af0d1ce62d91a5e12ffeeab390e884f7a4ef139a` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The catalog writer now validates the stored prepared journal before creating the recovery marker. Five invalid cases retained the old outputs and their staged files. An unchanged transaction kept its normal journal and backups. [Catalog journal controls](../artifacts/research/2026-12-04/catalog-prepared-journal-check/controls.json) · [Recovery guide](development.md#catalog-rebuild-requires-upstream-checkouts)
 
 A short Linux provider log write now aborts the phase and waits for its worker to exit. Normal exit status and log bytes matched the native control. Both managed tools rebuilt offline and the browser launched. [Linux log controls](../artifacts/research/2026-12-04/linux-provider-log-contracts/controls.json) · [Managed tool guide](agent-tools.md#source-bound-execution)
 

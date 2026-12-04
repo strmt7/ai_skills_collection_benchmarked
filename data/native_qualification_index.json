@@ -1062,7 +1062,6 @@
         "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133"
       },
       "sources": [
-        "tests/test_catalog_publication.py",
         "tools/_lib_b/dependency_graphs.py",
         "tests/test_dependency_graph_refresh.py"
       ]
@@ -1540,7 +1539,6 @@
       },
       "sources": [
         "tests/test_audit_skill_quality_publication.py",
-        "tools/_catalog_publication.py",
         "tools/audit_skill_quality.py"
       ]
     },
@@ -1705,7 +1703,6 @@
         "sha256": "ce924fa477c58ac4c82aeb5dcd683a9f53b56881deabc0a8f4757f2fb004c9c3"
       },
       "sources": [
-        "docs/development.md",
         "tests/test_bootstrap_runtime.py",
         "tools/_bootstrap_doctor.py",
         "tools/_bootstrap_launch.py"
@@ -1719,12 +1716,24 @@
       },
       "sources": [
         "docs/agent-tools.md",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_setup_cocoindex_linux.py",
         "tools/_linux_provider_process.py"
       ]
+    },
+    {
+      "id": "catalog-prepared-journal-check",
+      "review": {
+        "path": "artifacts/research/2026-12-04/catalog-prepared-journal-check/review.json",
+        "sha256": "2edead9e5448052296034c76ab217b5e1d9d49d5d52fd1faf9a6c59034ba2c94"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/development.md",
+        "tests/test_catalog_publication.py",
+        "tools/_catalog_publication.py"
+      ]
     }
   ],
-  "history_sha256": "2d49677a1f24880b1d0730424a9394b1872d5de3462344e56c384dc79a17f81d"
+  "history_sha256": "4a9cb7f4e6eda6f318c4f4ff5d0c9f9bc60382dd7a40d6d66989eed5b2d55fe5"
 }

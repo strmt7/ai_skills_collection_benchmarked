@@ -1826,6 +1826,7 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/development.md",
+        "tests/test_catalog_publication.py",
         "tools/_catalog_publication.py",
         "tools/_lib_b/io_utils.py"
       ]
@@ -2242,7 +2243,8 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/development.md"
+        "docs/development.md",
+        "tools/_catalog_publication.py"
       ]
     },
     {
@@ -2394,6 +2396,17 @@
       "review": {
         "path": "artifacts/research/2026-12-04/bootstrap-readiness-contracts/review.json",
         "sha256": "ce924fa477c58ac4c82aeb5dcd683a9f53b56881deabc0a8f4757f2fb004c9c3"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/development.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/linux-provider-log-contracts/review.json",
+        "sha256": "5183eba0c3e730d05f5a96c7502c388071d30a7f2e7c7cfa162a10c09d7f8145"
       },
       "superseded_sources": [
         "docs/development-history.md",

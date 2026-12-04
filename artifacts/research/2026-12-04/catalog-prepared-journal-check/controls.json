@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "f917904a76846428cce17eb5150046ebffc55f4c",
+  "scope": "Verify the retained prepared catalog journal before beginning any publication operations.",
+  "official_primary_sources": [
+    {
+      "url": "https://docs.python.org/3/library/os.html",
+      "sha256": "55bd7152636fed2570fc7e9b4987e22e9e71b83a6348ecab14180f8c4844e87e",
+      "http_status": 200,
+      "reviewed_statements": [
+        "os.replace",
+        "atomic",
+        "filesystem"
+      ]
+    },
+    {
+      "url": "https://docs.python.org/3/library/json.html",
+      "sha256": "693f4632632619a6af79a46c55c1ccac50e25d73e5f91579837445f00f9f176b",
+      "http_status": 200,
+      "reviewed_statements": [
+        "json.loads",
+        "bytes"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/os.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.python.org/3/library/json.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "native_prepared_journal_cases": {
+    "rejected_before_publication": {
+      "persisted": "ValueError",
+      "caller": "ValueError",
+      "missing": "FileNotFoundError",
+      "oversized": "ValueError",
+      "wrong-version-type": "ValueError"
+    },
+    "unchanged_transaction_published": true,
+    "previous_outputs_preserved": true,
+    "changed_stages_retained": true
+  },
+  "focused_tests_passed": 61,
+  "previous_published_log_regression": {
+    "revision": "f917904a76846428cce17eb5150046ebffc55f4c",
+    "regression_passed": true,
+    "native_controls_passed": 4,
+    "log_sha256": "ddbcf3aa8c0c7078de04886d9a66669b75047afa3e3b773324d88105539eca9e"
+  },
+  "earlier_bootstrap_hosted_controls": {
+    "verified_coverage": {
+      "revision": "af0d1ce62d91a5e12ffeeab390e884f7a4ef139a",
+      "source_files": 189,
+      "verified_shards": 5,
+      "reports": [
+        {
+          "lane": "coverage-ubuntu-latest-3.11.18",
+          "report_sha256": "8d59afb12ccd2c469526f37ea5bf1ccf4a636767755cf9817674b0bcaae0cc19",
+          "native_metrics": {
+            "version": "7.18.0",
+            "timestamp": "1796415505266",
+            "lines-valid": "25723",
+            "lines-covered": "18967",
+            "line-rate": "0.7374",
+            "branches-valid": "9320",
+            "branches-covered": "6387",
+            "branch-rate": "0.6853",
+            "complexity": "0"
+          }
+        },
+        {
+          "lane": "coverage-ubuntu-latest-3.12.16",
+          "report_sha256": "3337618f4504959666b3a67fa99c83fa844bee779b0cd2a371d51dabac2ac6d0",
+          "native_metrics": {
+            "version": "7.18.0",
+            "timestamp": "1796414988290",
+            "lines-valid": "25723",
+            "lines-covered": "18966",
+            "line-rate": "0.7373",
+            "branches-valid": "9320",
+            "branches-covered": "6386",
+            "branch-rate": "0.6852",
+            "complexity": "0"
+          }
+        },
+        {
+          "lane": "coverage-ubuntu-latest-3.13.18",
+          "report_sha256": "ae81f602619c50adcfdf9820458b6f33ca078e198710d8fc8dbdc133ec776f42",
+          "native_metrics": {
+            "version": "7.18.0",
+            "timestamp": "1796415844905",
+            "lines-valid": "25723",
+            "lines-covered": "18965",
+            "line-rate": "0.7373",
+            "branches-valid": "9320",
+            "branches-covered": "6385",
+            "branch-rate": "0.6851",
+            "complexity": "0"
+          }
+        },
+        {
+          "lane": "coverage-ubuntu-latest-3.14.10",
+          "report_sha256": "1c0ab73e601d1017dfc84a10640f97b4e2b6c9d5f6e32333f88497b70a390f2f",
+          "native_metrics": {
+            "version": "7.18.0",
+            "timestamp": "1796415025624",
+            "lines-valid": "25723",
+            "lines-covered": "18987",
+            "line-rate": "0.7381",
+            "branches-valid": "9320",
+            "branches-covered": "6390",
+            "branch-rate": "0.6856",
+            "complexity": "0"
+          }
+        },
+        {
+          "lane": "coverage-windows-latest-3.14.10",
+          "report_sha256": "e8c7ae88f141d5d19fd240d4ed3b1052185f24189e1d11df1396d7b19068182e",
+          "native_metrics": {
+            "version": "7.18.0",
+            "timestamp": "1796415972658",
+            "lines-valid": "25723",
+            "lines-covered": "19158",
+            "line-rate": "0.7448",
+            "branches-valid": "9320",
+            "branches-covered": "6445",
+            "branch-rate": "0.6915",
+            "complexity": "0"
+          }
+        }
+      ]
+    },
+    "collector": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47412881268/job/145340810763",
+    "held_native_archive_acquisition": {
+      "id": 145320804557,
+      "name": "native-controls",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Capture latest stable identity and download the pinned official archive"
+      ],
+      "workflow": "Native fuzzing contracts"
+    }
+  }
+}

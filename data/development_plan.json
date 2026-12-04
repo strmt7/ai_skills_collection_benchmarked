@@ -1672,6 +1672,11 @@
           "path": "artifacts/research/2026-12-04/source-review-gap-navigation/review.json",
           "sha256": "cc69eb3ded22c8b02c896becac2039c1c0a39081134b50a2f9513d41a8ddafe1",
           "scope": "Query a bounded page of source lines without review evidence matching the exact committed file bytes."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/catalog-prepared-journal-check/review.json",
+          "sha256": "2edead9e5448052296034c76ab217b5e1d9d49d5d52fd1faf9a6c59034ba2c94",
+          "scope": "Verify the retained prepared catalog journal before beginning any publication operations."
         }
       ]
     },

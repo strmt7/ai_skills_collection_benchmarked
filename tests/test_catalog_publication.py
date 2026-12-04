@@ -138,6 +138,41 @@ def test_modifications_before_publication_are_rejected(transaction, location):
     assert not (root / "docs/generated.md").exists()
 
 
+@pytest.mark.parametrize("change", ["persisted", "caller", "missing", "oversized", "wrong-version-type"])
+def test_publish_requires_the_recoverable_prepared_journal(transaction, change: str) -> None:
+    root, staged, journal, original = transaction
+    path = staged / "journal.json"
+    before = path.read_bytes()
+    error: type[Exception] = ValueError
+    diagnostic = "prepared catalog publication journal changed"
+    if change == "persisted":
+        edited = json.loads(before)
+        edited["outputs"][0]["original"] = None
+        path.write_text(json.dumps(edited), encoding="utf-8")
+    elif change == "caller":
+        journal["operations"] = [{"path": "data/catalog.json", "backed_up": False, "installed": False}]
+        diagnostic = "journal is not a prepared transaction"
+    elif change == "missing":
+        path.unlink()
+        error, diagnostic = FileNotFoundError, "journal.json"
+    elif change == "oversized":
+        limit = 1024**2
+        path.write_bytes(before + b" " * (limit + 1 - len(before)))
+        diagnostic = "journal exceeds the byte budget"
+    else:
+        edited = json.loads(before)
+        edited["schema_version"] = 2.0
+        path.write_text(json.dumps(edited), encoding="utf-8")
+        diagnostic = "recovery requires a version-2 journal"
+    retained = path.read_bytes() if path.exists() else None
+    with pytest.raises(error, match=diagnostic):
+        publication.publish(root, staged, journal)
+    assert_originals(root, original)
+    assert not (root / ".venv/generation-staging/publication.lock").exists()
+    assert (path.read_bytes() if path.exists() else None) == retained
+    assert (staged / "generated/data/catalog.json").read_text(encoding="utf-8") == "new metadata"
+
+
 def test_existing_publisher_lock_is_respected(transaction):
     root, staged, journal, original = transaction
     lock = root / ".venv/generation-staging/publication.lock"

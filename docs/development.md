@@ -302,6 +302,10 @@ build slot. Failed recovery preserves the marker and retained files for
 inspection. Ordinary readers may briefly see mixed generations during
 publication. [Process-exit controls](../artifacts/research/2026-12-02/catalog-source-identity/controls.json)
 
+Publication checks the retained prepared journal under the writer guard before
+creating the recovery marker or moving catalog outputs. Keep the staged files
+for inspection if the journal is missing, changed, or unreadable.
+
 For scoped recovery, read the staging pointer
 `.venv/generation-staging/publication.lock`. In its retained transaction
 directory, pass every `journal.json` output path in order. Substitute the

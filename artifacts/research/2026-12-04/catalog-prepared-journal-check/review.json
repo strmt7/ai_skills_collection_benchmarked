@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "f917904a76846428cce17eb5150046ebffc55f4c",
+  "scope": "Verify the retained prepared catalog journal before beginning any publication operations.",
+  "source_sha256": {
+    "docs/development-history.md": "5830f1b37abc93bc031da63547f11aea2e995f4b4de355fe1c7e6d391fb93b14",
+    "docs/development-status.md": "ee9c647f609f3f940377a34b93d1167b7cb8169ba9087200a30e2435b6964ee5",
+    "docs/development.md": "ce67f691c7c7e67106822044d7ceb988515de7edafb8486d2ae256d98a212cca",
+    "tests/test_catalog_publication.py": "ce13b8d9fdbe93e34007dbd0068d7211d375db2063481cac06c6e87f35c73c1e",
+    "tools/_catalog_publication.py": "feec38f004048b745d6c99b97069a8fa0d7ee94a2589ac72caf194761d5384fa"
+  },
+  "artifacts": {
+    "controls.json": "56d67701231730f88031434fb992782bffd86274d6a5966d832db5ddd25044ae"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 1,
+      "last_line": 547,
+      "sha256": "feec38f004048b745d6c99b97069a8fa0d7ee94a2589ac72caf194761d5384fa"
+    },
+    {
+      "path": "tests/test_catalog_publication.py",
+      "first_line": 139,
+      "last_line": 173,
+      "sha256": "ce13b8d9fdbe93e34007dbd0068d7211d375db2063481cac06c6e87f35c73c1e"
+    }
+  ]
+}

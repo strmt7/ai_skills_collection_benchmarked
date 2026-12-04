@@ -477,7 +477,8 @@ def publish(root: Path, transaction: Path, journal: dict[str, Any]) -> None:
     transaction : Path
         Prepared staging directory returned by prepare.
     journal : dict
-        Prepared state returned by prepare. Mutated as publication advances.
+        Prepared state returned by prepare. Publication checks it against the
+        retained journal, then updates it as operations advance.
 
     Raises
     ------
@@ -493,13 +494,22 @@ def publish(root: Path, transaction: Path, journal: dict[str, Any]) -> None:
     root = root.resolve()
     staging = checked_path(root, ".venv/generation-staging")
     _require_transaction(staging, transaction)
-    if journal.get("root") != str(root) or journal.get("status") != "prepared" or journal.get("schema_version") != 2:
+    if (
+        journal.get("root") != str(root)
+        or journal.get("status") != "prepared"
+        or journal.get("schema_version") != 2
+        or journal.get("operations") != []
+    ):
         raise ValueError("journal is not a prepared transaction for this root")
     with _writer_guard(staging):
         lock = checked_path(staging, "publication.lock")
         if lock.exists():
             raise FileExistsError("catalog publication recovery is pending")
-        for item in journal["outputs"]:
+        records = journal["outputs"]
+        persisted = _read_recovery_journal(root, transaction, [item["path"] for item in records])
+        if persisted != journal:
+            raise ValueError("prepared catalog publication journal changed after generation")
+        for item in records:
             target, replacement, backup = _locations(root, transaction, item["path"])
             if signature(target) != item["original"]:
                 raise ValueError(f"publication target changed during generation: {item['path']}")
@@ -509,7 +519,7 @@ def publish(root: Path, transaction: Path, journal: dict[str, Any]) -> None:
         try:
             journal["status"] = "publishing"
             write_journal(transaction, journal)
-            for item in journal["outputs"]:
+            for item in records:
                 relative = item["path"]
                 target, replacement, backup = _locations(root, transaction, relative)
                 if signature(target) != item["original"]:
