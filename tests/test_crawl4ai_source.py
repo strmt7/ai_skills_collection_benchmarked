@@ -9,7 +9,26 @@ from typing import Any
 import prepare_crawl4ai_source as source
 import pytest
 import verify_crawl4ai_wheel as wheel
+import yaml
 from check_crawl4ai_contracts import error_chain
+
+
+def test_hosted_provider_artifact_contains_only_public_control_summary():
+    workflow = Path(__file__).resolve().parents[1] / ".github/workflows/crawl4ai-provider.yml"
+    steps = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]["native-controls"]["steps"]
+    uploads = [step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@")]
+    assert len(uploads) == 1
+    assert uploads[0]["if"] == "always()"
+    assert uploads[0]["with"] == {
+        "name": "crawl4ai-native-build-controls",
+        "path": "${{ runner.temp }}/crawl4ai-public-controls.json",
+        "if-no-files-found": "error",
+    }
+    summary = next(step for step in steps if step.get("name") == "Write the public control summary")
+    assert summary["if"] == "always()"
+    assert "Get-Content" not in summary["run"]
+    assert ".venv" not in summary["run"]
+    assert "crawl4ai-public-controls.json" in summary["run"]
 
 
 def archive(entries):

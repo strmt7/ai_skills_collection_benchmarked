@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "1338100b209d8424b62542b44d7ec8266f1fd0d9",
+  "scope": "Exact setup-uv v10.4.2 references in 27 active workflow definitions and a bounded public crawler control receipt.",
+  "source_sha256": {
+    ".github/workflows/anndata-general-io.yml": "2b0fbf6365f796b9f75374b4e48db3c7cf5fc6bef37f65e067f28831f9350d38",
+    ".github/workflows/anndata-io-controls.yml": "8c80773211910317cc538e5a6c08c0644eb0e128211ebc249c93902d52f4fc3b",
+    ".github/workflows/census-ml-streaming.yml": "566cb0cc80610b93eb06e2470565fc24becd5d54a11e4b6a101afe667506d0cc",
+    ".github/workflows/census-summary-mean-controls.yml": "9490b249b358044ad8678fbc9cf33c81fa3d5cf17245683df8d3251b20285c96",
+    ".github/workflows/cocoindex-provider.yml": "340d4297afa665d1aea8908dcb1593ad173132ab08944906138c97df65c001a9",
+    ".github/workflows/crawl4ai-provider.yml": "6d6c00798c385407118bf8c6be3e18b4e7ca4e531eec440b5e394894cdd1e4a2",
+    ".github/workflows/dataframe-controls.yml": "b214e2244eb0708f7d619980dfe4d5129ef5aebfa4dd67d8d324f29547128d6c",
+    ".github/workflows/design-search.yml": "e8bba5227164c8cf6da34a4d71cd90d0df490d98adeb5783b055d1ca0eb4de63",
+    ".github/workflows/docs-js-inventory.yml": "450ef3ffb265c5510ea1d51839f8bde76b78d6ef8d06f425b32f8a5b5b093be4",
+    ".github/workflows/docs-python-inventory.yml": "2a3d299f4983b9caaee4c0481fbec4ea89754370d258b50f60038a3eed778ec7",
+    ".github/workflows/flowio-controls.yml": "9bff9e889aeb849f3bc58afcb13ffd1b38ec2fb2ec44bff1e98b4e122c20d25c",
+    ".github/workflows/makefile-c.yml": "77a5ff6e8b0a8237e82d8555f69f1a215f2ac35b15f116d18b17c0e9fd47f44f",
+    ".github/workflows/mcp-python-sdk.yml": "760ec9b9fd4132315479cc3df498e0e5165a45c164078dbbcb9389b7781cdc48",
+    ".github/workflows/mypy.yml": "590d83be81e014aa2d5ea34c87c4a7e673aeea7d6ef4e06180e24c60c495cbf3",
+    ".github/workflows/npm-cache-install.yml": "5741f92909fa51c5c447418b8bd24297df07865f86501236d5b9106b3b40eff7",
+    ".github/workflows/offline-validation.yml": "291bf244f6591ac2b10d0e970c5e7f9a6a134794b83d11f170db308ef851ea51",
+    ".github/workflows/pnpm-cache-install.yml": "512a7595c408cf1c33add0147fecd7b5cba72a55726aa0e1a4a72565468e2fcf",
+    ".github/workflows/pytest-pdb-task.yml": "86e1904a5458df87170ceba49605f7813c6b4839d8f1f420193d168fa9f6ce4f",
+    ".github/workflows/ruff.yml": "e011b59bbc416fcdd07cdb129bc58a8d321a624bedbf7a81e824901adbf14bff",
+    ".github/workflows/scanpy-clustering-controls.yml": "33de352141f7331a14a7870d884ea27863a50f800b2872de089fdadb41b737e5",
+    ".github/workflows/scvi-input-controls.yml": "41feba48b17ac5ef65ce479e3fc73c20218aabf0f378a64625befd34f1a4f967",
+    ".github/workflows/simpo-postrun.yml": "65e44f40b6457130360ed1395beb8b263375dfe09b3c6660b966f5da1da21e55",
+    ".github/workflows/simpo-verifier-task.yml": "254a03551e96c21b2749517ab4b1bc059ee90fc3ce80926a6997b4e62820a584",
+    ".github/workflows/soma-anndata-ingestion.yml": "655a2d8f7ee8089dbd5a0437c844b811c9eee67414618a4a8ca3b47556726ef0",
+    ".github/workflows/workflow-call-inputs.yml": "de550fecd7111314d0a179f26bc6eabd2f9e5be809532c1d2a1f88c84264ad4c",
+    ".github/workflows/yarn-cache-install.yml": "c5675296eba7f46e884079e16584cad3624bf2f0f1399cb10486abb5328dd4f1",
+    ".github/workflows/zarr-python-basics.yml": "7c9d2130f916c4689ba2f879f8fa9cef86844a8ff002ee436689586033141dae",
+    "tests/test_crawl4ai_source.py": "7ee9484f6e969e7693656d0729cf28a07cba541cfbee2089999f27b66ad0d704"
+  },
+  "artifacts": {
+    "controls.json": "d9c4361dcc33405aa40e1fbf52015c72c1a8c1ffe9e67e8a286e3d5ed42b6a33"
+  },
+  "observations": [
+    "The official release tag points to the directly verified commit.",
+    "Both official action bundles passed cached controls under Node 24 with the project version file.",
+    "The candidate honors the disabled mirror setting when selecting a version manifest.",
+    "The manually disabled Release definition retains its separately held pin.",
+    "The hosted crawler artifact contains its designated public summary with control outcomes and counts."
+  ]
+}

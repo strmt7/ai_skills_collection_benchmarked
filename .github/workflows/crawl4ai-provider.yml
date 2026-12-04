@@ -60,7 +60,7 @@ jobs:
       TOKENIZERS_PARALLELISM: "false"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version-file: ${{ github.workspace }}/toolchains/bootstrap/uv.toml
       - name: Install the exact managed Python build
@@ -96,6 +96,7 @@ jobs:
           Set-Content -LiteralPath (Join-Path $canary "preserve") -Value "unrelated profile cache"
 
       - name: Admit source archive and prepare independent adaptations
+        id: source
         shell: pwsh
         run: |
           $pin = Get-Content -Raw -LiteralPath toolchains/crawl4ai/source.json | ConvertFrom-Json
@@ -107,6 +108,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Source adaptation B failed" }
 
       - name: Build twice using the complete hashed build graph
+        id: wheel
         shell: pwsh
         run: |
           python -m venv .venv/crawl4ai-build
@@ -128,6 +130,7 @@ jobs:
           if ((Get-Content -Raw -LiteralPath (Join-Path $env:HOME ".crawl4ai/cache/preserve")).Trim() -ne "unrelated profile cache") { throw "Upstream setup modified the private profile canary" }
 
       - name: Run identical evaluator against original and repaired packages
+        id: contracts
         shell: pwsh
         run: |
           foreach ($candidate in @("original", "repaired")) {
@@ -149,12 +152,19 @@ jobs:
             & $nativePython -I -B tools/check_crawl4ai_contracts.py --fixture-root ".venv/crawl4ai-fixture-$candidate" --output ".venv/crawl4ai-controls-$candidate.json"
             $status = $LASTEXITCODE
             $receipt = Get-Content -Raw -LiteralPath ".venv/crawl4ai-controls-$candidate.json" | ConvertFrom-Json
-            if (@($receipt.checks).Count -ne 20) { throw "Incomplete native control execution" }
+            $checkCount = @($receipt.checks).Count
+            if ($checkCount -ne 20) { throw "Incomplete native control execution" }
             if ($candidate -eq "repaired" -and ($status -ne 0 -or $receipt.passed -ne $true)) { throw "Repaired native controls failed" }
             if ($candidate -eq "original" -and $status -notin @(0, 1)) { throw "Original native control process failed" }
+            $passed = ($receipt.passed -eq $true).ToString().ToLowerInvariant()
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8 -Value @(
+              "${candidate}_checked=$checkCount"
+              "${candidate}_passed=$passed"
+            )
           }
 
       - name: Qualify the public setup and verification launcher on a fresh profile
+        id: launcher
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path .venv/crawl4ai-ci -Force | Out-Null
@@ -166,20 +176,41 @@ jobs:
           $check = Get-Content .venv/crawl4ai-ci/check.json -Raw | ConvertFrom-Json
           if (-not $setup.ok -or -not $check.ok -or $check.home -ne $setup.home -or $check.automatic_setup.newly_installed) { throw "Admitted crawler was not reused" }
           $browser = Get-Content (Join-Path $setup.home 'browser-controls.json') -Raw | ConvertFrom-Json
-          if (-not $browser.passed -or @($browser.checks).Count -ne 10) { throw "Actual native browser controls failed" }
+          $browserCount = @($browser.checks).Count
+          if (-not $browser.passed -or $browserCount -ne 10) { throw "Actual native browser controls failed" }
+          Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8 -Value "browser_checked=$browserCount"
+
+      - name: Write the public control summary
+        if: always()
+        shell: pwsh
+        env:
+          SOURCE_OUTCOME: ${{ steps.source.outcome }}
+          WHEEL_OUTCOME: ${{ steps.wheel.outcome }}
+          CONTRACT_OUTCOME: ${{ steps.contracts.outcome }}
+          LAUNCHER_OUTCOME: ${{ steps.launcher.outcome }}
+          ORIGINAL_CHECKED: ${{ steps.contracts.outputs.original_checked }}
+          ORIGINAL_PASSED: ${{ steps.contracts.outputs.original_passed }}
+          REPAIRED_CHECKED: ${{ steps.contracts.outputs.repaired_checked }}
+          REPAIRED_PASSED: ${{ steps.contracts.outputs.repaired_passed }}
+          BROWSER_CHECKED: ${{ steps.launcher.outputs.browser_checked }}
+        run: |
+          $summary = [ordered]@{
+            schema_version = 1
+            source_outcome = $env:SOURCE_OUTCOME
+            wheel_outcome = $env:WHEEL_OUTCOME
+            contract_outcome = $env:CONTRACT_OUTCOME
+            launcher_outcome = $env:LAUNCHER_OUTCOME
+            original_checks = if ($env:ORIGINAL_CHECKED) { [int]$env:ORIGINAL_CHECKED } else { $null }
+            original_passed = if ($env:ORIGINAL_PASSED) { $env:ORIGINAL_PASSED -eq 'true' } else { $null }
+            repaired_checks = if ($env:REPAIRED_CHECKED) { [int]$env:REPAIRED_CHECKED } else { $null }
+            repaired_passed = if ($env:REPAIRED_PASSED) { $env:REPAIRED_PASSED -eq 'true' } else { $null }
+            browser_checks = if ($env:BROWSER_CHECKED) { [int]$env:BROWSER_CHECKED } else { $null }
+          }
+          $summary | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath (Join-Path $env:RUNNER_TEMP 'crawl4ai-public-controls.json')
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: crawl4ai-native-build-controls
-          path: |
-            .venv/crawl4ai-*.json
-            .venv/crawl4ai-ci/*.json
-            .venv/agent-tools/automatic-crawl4ai/profile-*/installation.json
-            .venv/agent-tools/automatic-crawl4ai/profile-*/controls.json
-            .venv/agent-tools/automatic-crawl4ai/profile-*/browser-controls.json
-            .venv/agent-tools/automatic-crawl4ai/profile-*/upstream-response.json
-            .venv/agent-tools/automatic-crawl4ai/profile-*/admission/source-admission.json
-            .venv/agent-tools/automatic-crawl4ai/profile-*/logs/**/process.json
-          include-hidden-files: true
+          path: ${{ runner.temp }}/crawl4ai-public-controls.json
           if-no-files-found: error

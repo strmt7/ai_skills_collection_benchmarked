@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_revision": "87eef88b752987a5b61797facf583beb3cf84f2a",
+  "official_release": "https://github.com/astral-sh/setup-uv/releases/tag/v10.4.2",
+  "previous_action_commit": "2a39bcff78b189a5800d31cfcf0205c7a3e8381e",
+  "qualified_action_commit": "36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+  "workflow_count": 27,
+  "action_references_updated": 31,
+  "runtime_major_version": "Node 24",
+  "configured_uv_version": "0.13.9",
+  "offline_cached_replays": 4,
+  "offline_manifest_source_controls": 2,
+  "mirror_disabled_route": "GitHub manifest",
+  "workflow_edits": "31 action references and one public crawler control summary",
+  "disabled_release_definition": ".github/workflows/release.yml",
+  "disabled_release_action_pin_pending": true,
+  "crawler_artifact": "Stage outcomes, numeric control counts and pass flags"
+}
