@@ -1,13 +1,13 @@
 # Development status and implementation handoff
 
-This handoff uses `27f183109e2a86aac2b16ec0c3b85341a1b129cc` as its published code baseline. The current update links the qualification history by digest and validates recorded Markdown report inputs. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/27f183109e2a86aac2b16ec0c3b85341a1b129cc) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `bed8be41e325f46829e69496dc9730bd53721404` as its published code baseline. The current update improves package diagnostics and verifies the locked Python artifacts offline. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/bed8be41e325f46829e69496dc9730bd53721404) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
 - The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 182 files. The effective ledger records 32 completed, 281 active, and 360 pending research reviews. Revision has 10 completed, 54 active, 602 pending, and 7 inapplicable entries. Evaluation has 6 active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - Native CPU controls exported, verified, and extracted all 29 portable maintained packages together in a 268-file ZIP payload. The archive preserves original instructions, notices, and raw Git identities. Aggregate distribution licensing and Python distribution contents still need an owner decision. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
-- Codex 0.173.0 discovered all six expected entries in each of two relocated installations. The empty control returned zero package entries. The Linux crawler admission verified 97 installed distributions, 87 provider source files, and 289 browser files. Six official public pages have native, scope-reviewed captures. [Offline client controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json) · [Linux crawler controls](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json)
+- Codex 0.174.0 discovered all six expected entries in each of two isolated installations. The empty control returned zero package entries. The Linux crawler admission verified 97 installed distributions, 87 provider source files, and 289 browser files. Six official public pages have native, scope-reviewed captures. [Offline client controls](../artifacts/research/2026-12-04/evidence-index-and-link-report/controls.json) · [Linux crawler controls](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json)
 - The Linux crawler installer passed cold setup with networking disabled, reuse, and relocation with a space and a non-ASCII character in the path. Fresh browser download and a public page capture passed separately. Two independent offline source builds reproduced the exact wheel used by that installer. [Linux setup controls](../artifacts/research/2026-12-02/linux-crawler-setup/controls.json) · [Linux build controls](../artifacts/research/2026-12-02/linux-wheel-builder/controls.json)
 - The distribution inventory checked 29 of 31 pinned upstream trees. The retained Git mirror reconstructed the video skill's exact original root tree and MIT notice. The music scope retains its recorded package notice and still lacks an exact upstream root tree. Both source-lock notices match the original Git blobs and cover 27 catalog entries. Another 32 mirrored skill packages include conventional notice text files. All 30 maintained overlay notices match their recorded normalized digests. Two of those notices have distinct raw Git digests. [Distribution inventory](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json) · [Source notice recovery](../artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/source-notice-controls.json)
 - Release publishing is manually disabled. The owner separately authorizes any release, tag, or reactivation. P8 retains the scanner, alert, and history hold. [Release workflow](../.github/workflows/release.yml) · [Release criteria](improvement-plan.md#p11--exact-revision-readiness-evaluation-without-releasing)
@@ -17,6 +17,15 @@ This handoff uses `27f183109e2a86aac2b16ec0c3b85341a1b129cc` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The package commands report the requested parent when staging cannot begin.
+The source normalizer verifies the complete gzip stream before replacement.
+The previous and revised commands produced identical bytes for a 29-skill
+maintained ZIP and a retained source archive. At the published baseline,
+two separate offline builds reproduced both Python artifacts. Rebuilding
+from the sdist reproduced the wheel. The wheel passed locked installations
+on CPython 3.11.18 and 3.14.10.
+[Packaging and build controls](../artifacts/research/2026-12-04/package-diagnostics-and-build/controls.json)
 
 The current qualification index links its retained history by SHA-256. The
 earlier inventory replay checked 1,146 evidence files and reproduced the same

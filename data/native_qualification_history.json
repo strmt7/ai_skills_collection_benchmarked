@@ -1827,7 +1827,9 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/improvement-plan.md"
+        "docs/improvement-plan.md",
+        "tests/test_normalize_release_sdist.py",
+        "tools/normalize_release_sdist.py"
       ]
     },
     {
@@ -1888,8 +1890,11 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
+        "docs/development-implementation-guide.md",
         "docs/development-status.md",
-        "docs/installation.md"
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -1900,6 +1905,17 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/evidence-index-and-link-report/review.json",
+        "sha256": "ea2249a1470663736f31b577c4b22126ca487693f6ab2e9957b5f894b5a6a30b"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/installation.md"
       ]
     }
   ]

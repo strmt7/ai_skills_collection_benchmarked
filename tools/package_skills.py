@@ -1143,6 +1143,35 @@ def verify(path: Path) -> dict[str, Any]:
     return _verify_package(path)
 
 
+def _stage_beside(destination: Path, prefix: str) -> tempfile.TemporaryDirectory[str]:
+    """Allocate temporary staging on the destination's filesystem.
+
+    Parameters
+    ----------
+    destination : Path
+        Requested final path beneath an existing directory.
+    prefix : str
+        Prefix for the temporary directory name.
+
+    Returns
+    -------
+    tempfile.TemporaryDirectory[str]
+        Owned staging directory. Enter its context to ensure removal.
+
+    Raises
+    ------
+    OSError
+        If staging cannot be created. A missing or invalid parent is reported
+        using the requested parent path.
+    """
+    try:
+        return tempfile.TemporaryDirectory(prefix=prefix, dir=destination.parent)
+    except (FileNotFoundError, NotADirectoryError) as error:
+        raise type(error)(
+            error.errno, "Package output requires an existing parent directory", destination.parent
+        ) from error
+
+
 def extract(package: Path, destination: Path) -> dict[str, Any]:
     """Verify and install a skill ZIP into a fresh directory.
 
@@ -1176,7 +1205,7 @@ def extract(package: Path, destination: Path) -> dict[str, Any]:
     """
     if destination.exists() or destination.is_symlink():
         raise ValueError("Choose a new installation directory")
-    with tempfile.TemporaryDirectory(prefix=".skill-install-", dir=destination.parent) as scratch:
+    with _stage_beside(destination, ".skill-install-") as scratch:
         staging = Path(scratch) / "package"
         staging.mkdir(mode=0o700)
         report = _verify_package(package, staging)
@@ -1235,7 +1264,7 @@ def export(
     revision = git_bytes(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
     if re.fullmatch(r"[0-9a-f]{40}", revision) is None:
         raise ValueError("An immutable collection revision is required")
-    with tempfile.TemporaryDirectory(prefix=".skill-package-", dir=output.parent) as scratch:
+    with _stage_beside(output, ".skill-package-") as scratch:
         package = Path(scratch) / "package.zip"
         assemble(root, revision, identifiers, package, linux_cocoindex=linux_cocoindex, maintained=maintained)
         report = verify(package)
@@ -1262,7 +1291,7 @@ def build_parser() -> argparse.ArgumentParser:
     builder.add_argument(
         "--skill", required=True, action="append", help="Exact catalog skill ID. Repeat to select more."
     )
-    builder.add_argument("--output", type=Path, required=True)
+    builder.add_argument("--output", type=Path, required=True, help="New ZIP path beneath an existing directory")
     builder.add_argument(
         "--maintained", action="store_true", help="Export maintained instructions and their provenance"
     )
@@ -1273,7 +1302,9 @@ def build_parser() -> argparse.ArgumentParser:
     verifier.add_argument("package", type=Path)
     extractor = operation.add_parser("extract", help="Verify a skill ZIP and install it into a new directory")
     extractor.add_argument("package", type=Path)
-    extractor.add_argument("--destination", type=Path, required=True)
+    extractor.add_argument(
+        "--destination", type=Path, required=True, help="New installation path beneath an existing directory"
+    )
     return parser
 
 

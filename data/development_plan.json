@@ -1089,6 +1089,11 @@
           "path": "artifacts/research/2026-12-04/evidence-index-and-link-report/review.json",
           "sha256": "ea2249a1470663736f31b577c4b22126ca487693f6ab2e9957b5f894b5a6a30b",
           "scope": "Digest-linked qualification history and byte-exact benchmark evidence reporting."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
+          "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993",
+          "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."
         }
       ]
     },
@@ -1412,6 +1417,11 @@
           "path": "artifacts/research/2026-12-04/evidence-index-and-link-report/review.json",
           "sha256": "ea2249a1470663736f31b577c4b22126ca487693f6ab2e9957b5f894b5a6a30b",
           "scope": "Digest-linked qualification history and byte-exact benchmark evidence reporting."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
+          "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993",
+          "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."
         }
       ]
     },
@@ -1500,6 +1510,11 @@
           "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
           "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513",
           "scope": "Exact video root and MIT notice provenance, with the unavailable music tree kept explicit."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
+          "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993",
+          "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."
         }
       ]
     }

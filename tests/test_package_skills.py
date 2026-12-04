@@ -303,6 +303,39 @@ def test_package_cli_reports_unsupported_zip_version(
     assert not destination.exists() and not list(tmp_path.glob(".skill-install-*"))
 
 
+@pytest.mark.parametrize("operation", ["export", "extract"])
+@pytest.mark.parametrize("parent_is_file", [False, True])
+def test_package_cli_reports_the_requested_output_parent(
+    published_source: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    operation: str,
+    parent_is_file: bool,
+) -> None:
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    parent = tmp_path / "requested-parent"
+    if parent_is_file:
+        parent.write_bytes(b"Existing file\n")
+    args = (
+        [operation, "--skill", "unused", "--output", str(parent / "export.zip")]
+        if operation == "export"
+        else [operation, str(tmp_path / "existing.zip"), "--destination", str(parent / "install")]
+    )
+
+    assert package_skills.main(args) == 1
+
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert "Package output requires an existing parent directory" in output.err
+    assert str(parent) in output.err
+    assert ".skill-" not in output.err
+    if parent_is_file:
+        assert parent.read_bytes() == b"Existing file\n"
+    else:
+        assert not parent.exists()
+
+
 def test_assembly_and_verification_use_the_same_manifest_byte_budget(
     published_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

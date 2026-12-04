@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "collection_source_revision": "bed8be41e325f46829e69496dc9730bd53721404",
+  "baseline_regressions": {
+    "failures": 8,
+    "passes": 1,
+    "cases": 9
+  },
+  "candidate_packaging_tests_passed": 53,
+  "scope_reviewed_python_documentation": [
+    {
+      "url": "https://docs.python.org/3.14/library/gzip.html",
+      "http_status": 200,
+      "live_capture_policy_passed": true
+    },
+    {
+      "url": "https://docs.python.org/3.14/library/tarfile.html",
+      "http_status": 200,
+      "live_capture_policy_passed": true
+    }
+  ],
+  "valid_input_byte_comparison": {
+    "collection_revision": "bed8be41e325f46829e69496dc9730bd53721404",
+    "python": "3.14.10",
+    "source_input_revision": "e8e693bfb3e937f945a6e2a4ebb6ebbe199e3e92",
+    "source_date_epoch": 1796318804,
+    "source_input_sha256": "2e800faaf4439f5b5404ef22d1421bb2757b4de8c9a856268b4a6b2940c5888f",
+    "source_normalized_sha256": "b4a649e56634096554b1b89c0b36168d967b7acc81723b09593e29688fc6ed8b",
+    "source_uncompressed_tar_matches_retained_input": false,
+    "source_files": 228,
+    "source_expected_modes_and_original_payload_hashes_verified": true,
+    "source_member_modes_normalized": 229,
+    "maintained_package_sha256": "2a09b30440ca04ebe9b4218269dedc1ebb8ce886bd8c5ea097778792e8a600c0",
+    "maintained_skills": 29,
+    "installed_entries_including_manifest": 269,
+    "installed_payloads_match_archive": true,
+    "identical_outputs_and_reports": true,
+    "relocated_output_path_included_unicode_and_spaces": true,
+    "network_enabled_during_replay": false
+  },
+  "locked_build": {
+    "collection_revision": "bed8be41e325f46829e69496dc9730bd53721404",
+    "source_date_epoch": 1796366197,
+    "source_sha256": "5647d6e36f4db3331d4123bea57abd8a196255f9704661bc1976eafafd77e376",
+    "wheel_sha256": "dfe1413f0c4376538b45155e4b65399f96ec46c4b80026d78aeee8a83953fc77",
+    "development_lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+    "sdist_members": 231,
+    "sdist_regular_files": 228,
+    "sdist_files_with_exact_git_contents_and_executable_status": 221,
+    "sdist_top_level_inventory": {
+      "PKG-INFO": 1,
+      "README.md": 1,
+      "ai_skills_collection_benchmarked.egg-info": 5,
+      "pyproject.toml": 1,
+      "setup.cfg": 1,
+      "tests": 219
+    },
+    "sdist_generated_files": [
+      "PKG-INFO",
+      "ai_skills_collection_benchmarked.egg-info/PKG-INFO",
+      "ai_skills_collection_benchmarked.egg-info/SOURCES.txt",
+      "ai_skills_collection_benchmarked.egg-info/dependency_links.txt",
+      "ai_skills_collection_benchmarked.egg-info/requires.txt",
+      "ai_skills_collection_benchmarked.egg-info/top_level.txt",
+      "setup.cfg"
+    ],
+    "wheel_metadata_members": 4,
+    "wheel_record_hashes_verified": 3,
+    "wheel_importable_modules": 0,
+    "python": "3.14.10",
+    "uv": "0.13.9",
+    "build_umask": "022",
+    "identical_offline_builds": 2,
+    "identical_wheel_from_source": true,
+    "isolated_checkout_writes": true,
+    "network_enabled_during_build": false
+  },
+  "locked_wheel_installation": {
+    "wheel_sha256": "dfe1413f0c4376538b45155e4b65399f96ec46c4b80026d78aeee8a83953fc77",
+    "installations": {
+      "3.11.18": {
+        "runtime_dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.26.0",
+          "jsonschema-specifications": "2025.9.1",
+          "pyyaml": "6.0.4",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing-extensions": "4.16.0"
+        },
+        "runtime_lock_sha256": "417dfc9e901d0398912a096b659506f6bb332ffbb3d789707ac0cea3ac2721cc",
+        "offline_install_and_dependency_check_passed": true
+      },
+      "3.14.10": {
+        "runtime_dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.26.0",
+          "jsonschema-specifications": "2025.9.1",
+          "pyyaml": "6.0.4",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1"
+        },
+        "runtime_lock_sha256": "5525e23dd55bc3120956df1b8d7df310b2acbe3c89b73cd82ceb2e32463f1ea5",
+        "offline_install_and_dependency_check_passed": true
+      }
+    }
+  },
+  "hosted_coverage": {
+    "revision": "bed8be41e325f46829e69496dc9730bd53721404",
+    "terminal_push_workflows": 10,
+    "terminal_jobs": 57,
+    "offline_run_id": 47282751966,
+    "collector_job_id": 144876894941,
+    "validation_jobs_passed": 5,
+    "raw_artifacts_verified": 5,
+    "exact_python_sources": 187
+  }
+}

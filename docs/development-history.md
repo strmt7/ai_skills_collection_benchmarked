@@ -76,10 +76,16 @@
 | `e378f586` | Qualify setup-uv v10.4.2 in the 27 active workflow definitions. | The serial suite passed 3,799 tests with 203 skips. The offline action controls reproduced the active project version and verified the mirror setting. PowerShell reproduced the allowlisted public crawler summary for complete and partial runs. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e378f5860dfad2f6c5ffe9c9f6c3739fd759aa05) |
 | `0bd59657` | Reuse verified coverage source data and refine package and repair contracts. | The serial suite passed 3,813 tests with 203 skips. Archived coverage and repair results matched, and the detailed handoff remains available. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/0bd596572511eb19336eddcd3f7a22bc9f9d5a59) |
 | `27f18310` | Verify report types, share paired projections, and stage chart output. | The serial suite passed 3,818 tests with 203 skips. The original historical report and nine charts reproduced their exact bytes. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/27f183109e2a86aac2b16ec0c3b85341a1b129cc) |
+| `bed8be41` | Separate retained qualification history and verify the link report and Codex discovery. | The serial suite passed 3,825 tests with 203 skips and six subtests. The active index used 20,588 pinned WordPiece tokens. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/bed8be41e325f46829e69496dc9730bd53721404) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `bed8be41` push completed 10 workflows and 57 jobs. All five Offline
+  validation lanes and the coverage collector passed. The five downloaded raw
+  reports matched all 187 measured Python files at that exact revision.
+  [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47282751966) · [Coverage collector](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47282751966/job/144876894941)
 
 - The `e378f586` push completed 32 workflows. Five Offline validation lanes and the collector verified 187 committed Python source files. The successful Windows crawler job published its single public summary with 20 original, 20 repaired, and 10 browser checks.
   [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47237951921) · [Native crawler validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47237951619)

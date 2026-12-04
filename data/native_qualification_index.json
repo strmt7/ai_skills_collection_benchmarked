@@ -1205,17 +1205,6 @@
       ]
     },
     {
-      "id": "release-archive-permissions",
-      "review": {
-        "path": "artifacts/research/2026-12-03/release-archive-permissions/review.json",
-        "sha256": "997a9e3eeaac7f63e3005adb1c237a9f5eaaab6b9107072e09ab2ab56d8eebe2"
-      },
-      "sources": [
-        "tools/normalize_release_sdist.py",
-        "tests/test_normalize_release_sdist.py"
-      ]
-    },
-    {
       "id": "ledger-review-byte-transport",
       "review": {
         "path": "artifacts/research/2026-12-03/ledger-review-byte-transport/review.json",
@@ -1345,15 +1334,12 @@
       "sources": [
         "docs/benchmarks.md",
         "docs/coverage.md",
-        "docs/development-implementation-guide.md",
         "docs/skill-improvement-method.md",
         "tests/test_coverage_bundle.py",
         "tests/test_create_source_proof_batch.py",
-        "tests/test_package_skills.py",
         "tests/test_repair_cleanup.py",
         "tools/create_repaired_skill_overlays.py",
         "tools/create_source_proof_batch.py",
-        "tools/package_skills.py",
         "tools/validate_coverage_bundle.py"
       ]
     },
@@ -1384,10 +1370,7 @@
       },
       "sources": [
         "docs/development-handoff.md",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/improvement-plan.md",
-        "docs/installation.md",
         "docs/repository-architecture-review.md",
         "tests/test_benchmark_artifacts.py",
         "tests/test_native_qualification_index.py",
@@ -1402,7 +1385,24 @@
         "tools/verify_dependency_lock.py",
         "tools/verify_dev_lock.py"
       ]
+    },
+    {
+      "id": "package-diagnostics-and-build",
+      "review": {
+        "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
+        "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-implementation-guide.md",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "tests/test_normalize_release_sdist.py",
+        "tests/test_package_skills.py",
+        "tools/normalize_release_sdist.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "94bbb861d6947a81b64c5bdf196cf0e3e308f4d304b05e336ef74ab7ab506663"
+  "history_sha256": "88f4ff074c9ea79d807f1e7a8a8e78e08763b280d0f68f016779a6d4e6567cf7"
 }

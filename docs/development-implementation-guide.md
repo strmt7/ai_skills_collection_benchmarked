@@ -312,6 +312,13 @@ python3 artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py l
 
 ### Locked release build and source archive
 
+At `bed8be41`, two offline builds reproduced the sdist and wheel, and
+the wheel rebuilt byte for byte from the sdist. All 221 shipped Git files
+matched their original contents and executable status. The wheel contains
+four metadata members. Its locked installations passed under CPython
+3.11.18 and 3.14.10. These checks cover the present artifact declarations.
+[Exact build and installation controls](../artifacts/research/2026-12-04/package-diagnostics-and-build/controls.json)
+
 The local release replay uses CPython 3.14.10, pinned uv and the locked
 development environment. Set build umask 022 before offline assembly.
 The source normalizer applies the commit timestamp, orders POSIX PAX metadata,
@@ -348,8 +355,10 @@ also produced identical bytes on Python 3.11, 3.12 and 3.14.
    executable status with Git. Check canonical modes. Rebuild the wheel
    from the sdist and install it against the pinned runtime graph. The wheel
    carries project metadata. Use the checkout for the development lock,
-   catalog, skills and tools.
-   [Setuptools file selection](https://setuptools.pypa.io/en/latest/userguide/miscellaneous.html)
+   catalog, skills and tools. The normalizer reads through the gzip trailer
+   before replacing the input. Retrieve a complete copy if it reports an
+   incomplete or corrupt transfer.
+   [Setuptools file selection](https://setuptools.pypa.io/en/latest/userguide/miscellaneous.html) · [Python gzip errors](https://docs.python.org/3.14/library/gzip.html#gzip.BadGzipFile)
 3. Confirm each artifact's intended contents. For a distribution that includes
    maintained code or upstream skill files, record the applicable terms and
    notices for the exact payload and verify their presence after installation.

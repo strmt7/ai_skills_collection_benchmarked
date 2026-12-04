@@ -78,9 +78,10 @@ digests before installing. The 512 MiB uncompressed package limit includes
 the manifest. The CLI reports verification errors, including ZIP versions
 or features the current Python cannot read, and returns status `1`.
 
-`extract` verifies the archive and installs it at a fresh destination below
-an existing parent. POSIX extraction preserves executable permissions from
-the package. Open that directory as the agent workspace if the client
+Create the parent directory before exporting a new ZIP or extracting an
+installation. `extract` verifies the archive before moving the complete files
+into the new destination. POSIX extraction preserves executable permissions.
+Open that directory as the agent workspace if the client
 loads `.agents/skills`, or provide the extracted `SKILL.md` path. The
 included `README.md` has setup and search instructions. To move the
 installation, extract the verified ZIP at the new location and prepare

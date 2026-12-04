@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import io
 import tarfile
+from pathlib import Path
 
 import pytest
-from normalize_release_sdist import normalize
+from normalize_release_sdist import main, normalize
 
 ROOT = "sample-1.0"
 ENTRIES = [
@@ -65,6 +66,46 @@ def test_rejected_source_archive_preserves_existing_bytes(tmp_path):
         normalize(path, 2819)
     assert path.read_bytes() == original
     assert list(tmp_path.iterdir()) == [path]
+
+
+@pytest.mark.parametrize("problem", ["missing_body", "missing_trailer", "wrong_checksum", "invalid_deflate"])
+def test_incomplete_or_corrupt_source_archive_reports_failure_and_preserves_input(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], problem: str
+) -> None:
+    path = tmp_path / f"{ROOT}.tar.gz"
+    build(path, ENTRIES, 23, 123)
+    complete = path.read_bytes()
+    if problem == "missing_body":
+        invalid = complete[:12]
+    elif problem == "missing_trailer":
+        invalid = complete[:-8]
+    elif problem == "wrong_checksum":
+        invalid = complete[:-8] + bytes([complete[-8] ^ 1]) + complete[-7:]
+    else:
+        # A gzip member without an optional header followed by an invalid
+        # DEFLATE block. The encoder-independent bytes exercise zlib.error.
+        invalid = b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\xff\x07" + b"\x00" * 8
+    path.write_bytes(invalid)
+
+    with pytest.raises(SystemExit) as failure:
+        main([str(path), "--source-date-epoch", "2819"])
+
+    assert failure.value.code == 1
+    output = capsys.readouterr()
+    assert output.out == "" and output.err
+    assert path.read_bytes() == invalid
+    assert list(tmp_path.iterdir()) == [path]
+
+
+def test_source_archive_timestamp_requires_a_real_integer(tmp_path: Path) -> None:
+    path = tmp_path / f"{ROOT}.tar.gz"
+    build(path, ENTRIES, 23, 123)
+    previous = path.read_bytes()
+
+    with pytest.raises(ValueError, match="valid source timestamp"):
+        normalize(path, True)
+
+    assert path.read_bytes() == previous
 
 
 def test_normalized_source_archive_removes_umask_variation(tmp_path):

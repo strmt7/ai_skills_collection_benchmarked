@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "bed8be41e325f46829e69496dc9730bd53721404",
+  "scope": "Package output diagnostics, complete gzip reads, and reproducible offline Python distribution artifacts.",
+  "source_sha256": {
+    "docs/development-history.md": "08d406911ed126d508f18c7948337f74044a8d650a50c5b6406b4f3aca0682d0",
+    "docs/development-implementation-guide.md": "ce1ed6b61193363d4905173a318659112e2f58234e7a967d9a84e5173febd642",
+    "docs/development-status.md": "a6a0feb37420e5f9d397fd0e29aadf079e2f9c0653af104a04174f461ef53406",
+    "docs/installation.md": "b83944f3ad3a0ade548da3d1ee2895bd3d281cdd905428a89fbf5691b834fbcd",
+    "tests/test_normalize_release_sdist.py": "56206edf9cb4a9baac2bf5be4ec57676dbd196a765ce4b57ec05e84f3a3ffc72",
+    "tests/test_package_skills.py": "17620565d6a015bd5ca7a4295cb12e03d6c35053aad20551e8c53a735439a5a0",
+    "tools/normalize_release_sdist.py": "81d43068841b5100406842fb079d61e3d62a629c2ee623769e5b1b91ff1e747d",
+    "tools/package_skills.py": "035c6bf14f7ce93d382702e9427217a3d4eb68d6e5a25c6009337af93f028cf0"
+  },
+  "artifacts": {
+    "controls.json": "e88467caf418f8d853087e2b6b7d94a638b971181ec52afd7395d205eebb5dcf"
+  },
+  "observations": [
+    "The export and extraction commands identify the expected existing parent when staging cannot begin.",
+    "The source normalizer preserves the original when reading or validating the gzip stream fails.",
+    "The baseline and revised tools produce byte-identical valid output for all 29 portable maintained packages and a retained sdist.",
+    "The published baseline has two byte-identical offline builds and an identical wheel rebuilt from the sdist.",
+    "Offline installs of the verified metadata-only wheel satisfy the exact admitted runtime dependency graphs.",
+    "All five hosted validation lanes and the coverage collector passed. The downloaded reports matched 187 committed Python files."
+  ]
+}

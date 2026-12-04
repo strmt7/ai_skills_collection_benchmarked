@@ -11,6 +11,7 @@ import os
 import stat
 import tarfile
 import tempfile
+import zlib
 from pathlib import Path, PurePosixPath
 
 from _bootstrap_archive import ordinary
@@ -42,13 +43,17 @@ def normalize(path: Path, epoch: int) -> dict[str, int | str]:
         If the archive cannot be read, written, or replaced.
     tarfile.TarError
         If the input cannot be parsed as a tar archive.
+    EOFError
+        If the compressed input ends before the complete gzip stream.
+    zlib.error
+        If the compressed data is invalid.
 
     Notes
     -----
     Directories and executable files use mode 0755. Other files use 0644.
     Payloads, executable status, and the archive file's mode are preserved.
     """
-    if path.suffixes[-2:] != [".tar", ".gz"] or not 0 <= epoch <= 0xFFFFFFFF:
+    if path.suffixes[-2:] != [".tar", ".gz"] or type(epoch) is not int or not 0 <= epoch <= 0xFFFFFFFF:
         raise ValueError("Choose a .tar.gz source distribution and a valid source timestamp")
     path = path.absolute()
     ordinary(path)
@@ -58,7 +63,7 @@ def normalize(path: Path, epoch: int) -> dict[str, int | str]:
     root = path.name.removesuffix(".tar.gz")
     temporary = None
     try:
-        with tarfile.open(path, "r:gz") as archive:
+        with gzip.open(path, "rb") as source, tarfile.open(fileobj=source, mode="r:") as archive:
             members = sorted(archive.getmembers(), key=lambda member: member.name)
             seen = set()
             for member in members:
@@ -102,6 +107,9 @@ def normalize(path: Path, epoch: int) -> dict[str, int | str]:
                                 raise ValueError(f"Missing source distribution contents for {member.name!r}")
                             with content:
                                 output.addfile(converted, content)
+            # Tar end markers can precede the gzip trailer. Read through the
+            # trailer before replacing the input so truncated transfers fail.
+            source.seek(0, os.SEEK_END)
         with temporary.open("rb") as result:
             digest = hashlib.file_digest(result, "sha256").hexdigest()
         present = path.stat()
@@ -145,7 +153,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         result = normalize(args.archive, args.source_date_epoch)
-    except (OSError, ValueError, tarfile.TarError) as error:
+    except (OSError, ValueError, EOFError, tarfile.TarError, zlib.error) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(result, indent=2))
     return 0
