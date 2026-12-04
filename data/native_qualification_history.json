@@ -1781,7 +1781,9 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "tests/test_coverage_bundle.py",
+        "tests/test_summarize_agent_trials.py",
         "tools/record_coverage_shard.py",
+        "tools/summarize_agent_trials.py",
         "tools/summarize_multi_task_trials.py",
         "tools/validate_coverage_bundle.py"
       ]
@@ -1928,6 +1930,7 @@
         "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f"
       },
       "superseded_sources": [
+        "docs/agent-trial-protocol.md",
         "docs/development-history.md",
         "docs/development-status.md"
       ]
@@ -2195,6 +2198,16 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "tools/audit_skill_quality.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/skill-audit-report-publication/review.json",
+        "sha256": "2df6e3930cd2976c8204283d072695d69081b0ee9cb374266d97f08ca169f0c1"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
       ]
     }
   ]

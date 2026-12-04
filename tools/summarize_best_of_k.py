@@ -20,7 +20,29 @@ from summarize_multi_task_trials import run_plan
 
 
 def subset_success(n: int, successes: int, k: int, *, rule: str = "any") -> Fraction:
-    """Exact fraction of k-subsets with at least one pass or all passes."""
+    """Compute the fraction of equally likely subsets that meet a pass rule.
+
+    Parameters
+    ----------
+    n : int
+        Number of recorded attempts.
+    successes : int
+        Number of recorded passes, from zero through n.
+    k : int
+        Number of attempts per subset, from one through n.
+    rule : str, optional
+        Use any for at least one pass or all for every attempt to pass.
+
+    Returns
+    -------
+    fractions.Fraction
+        The exact fraction of eligible subsets that meet the rule.
+
+    Raises
+    ------
+    ValueError
+        If counts or the pass rule are invalid.
+    """
     if any(type(value) is not int for value in (n, successes, k)) or not 1 <= k <= n or not 0 <= successes <= n:
         raise ValueError("Require integer counts with 0 <= successes <= n and 1 <= k <= n")
     if rule not in {"any", "all"}:
@@ -32,7 +54,31 @@ def subset_success(n: int, successes: int, k: int, *, rule: str = "any") -> Frac
 
 
 def analyze(report: dict[str, Any], k: int, baseline: str, *, rule: str = "any") -> dict[str, Any]:
-    """Summarize a verified multi-task report without discarding missing outcomes."""
+    """Summarize uniformly sampled subsets from verified attempts.
+
+    Parameters
+    ----------
+    report : dict
+        Verified multi-task report with scheduled attempt status counts.
+    k : int
+        Number of attempts per subset, from 1 through 1,000.
+    baseline : str
+        Condition identifier used for the reported comparisons.
+    rule : str, optional
+        Use any for at least one pass or all for every attempt to pass.
+
+    Returns
+    -------
+    dict
+        Per-task estimates, condition summaries and bounds that retain unscored attempts.
+
+    Raises
+    ------
+    ValueError
+        If the counts, condition, task identities or subset arguments are invalid.
+    KeyError or TypeError
+        If the supplied report is missing expected fields or has invalid field types.
+    """
     if rule not in {"any", "all"}:
         raise ValueError("Rule must be 'any' or 'all'")
     if type(k) is not int or not 1 <= k <= 1000:
@@ -150,6 +196,13 @@ def analyze(report: dict[str, Any], k: int, baseline: str, *, rule: str = "any")
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the command parser for summarizing recorded attempt subsets.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the verified trial plan, subset size, baseline and pass rule.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True, help="Verified multi-task trial plan")
     parser.add_argument("--k", type=int, required=True, help="Number of attempts per sampled subset")
@@ -159,6 +212,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verify the trial plan and print the attempt subset summary.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for a verified summary, or one for a JSON error on standard output.
+
+    Raises
+    ------
+    SystemExit
+        If argparse prints help or rejects the command arguments.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = analyze(run_plan(args.plan), args.k, args.baseline, rule=args.rule)

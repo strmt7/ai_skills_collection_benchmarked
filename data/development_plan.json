@@ -1607,6 +1607,11 @@
           "path": "artifacts/research/2026-12-04/skill-audit-report-publication/review.json",
           "sha256": "2df6e3930cd2976c8204283d072695d69081b0ee9cb374266d97f08ca169f0c1",
           "scope": "Publish the generated skill audit JSON and Markdown through the existing recoverable transaction."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/paired-reporting-contracts/review.json",
+          "sha256": "05013c0e8b446dc06f5876dae6529df118b74acdad9fce9e94fed0560c7d6c5d",
+          "scope": "Document paired reporting commands and preserve reports when a directory blocks a generated output."
         }
       ]
     },

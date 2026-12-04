@@ -94,10 +94,13 @@
 | `f7695b95` | Preserve explicit Loki retention and verify the maintained storage profiles. | The serial suite passed 3,882 tests with 203 skips and 6 subtests. Official Loki 3.7.11 accepted 15 configurations. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/f7695b950d6dece4f0f5e068d8dc133f7d6d75f5) |
 | `1410f25a` | Stream Flink result files and reject nonfinite TF-IDF JSON decimals. | The serial suite passed 3,886 tests with 203 skips and 6 subtests. The streaming comparison lowered peak process memory on the recorded fixture. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1410f25a154cf72bca9f09d5eb75032ab15586ad) |
 | `c3abfef8` | Document audit commands and expose the callable census. | The serial suite passed 3,888 tests with 203 skips and 6 subtests. The compact census reproduced the earlier count and review list. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/c3abfef8bcb4a92bc930eb97418205e6fabe162c) |
+| `ec8a724b` | Publish the skill audit artifacts through shared catalog recovery. | The serial suite passed 3,893 tests with 203 skips and 6 subtests. Both audit artifacts matched the committed bytes after regeneration. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/ec8a724b597695ae9b3a97a9c36aa684a1a78864) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+The first Windows run at `c3abfef8` reported six Java compiler timeouts and three Git fixture timeouts. A targeted retry on the same commit passed 3,992 tests and produced its coverage shard. The collector verified all five shards against 189 source files. [Initial Windows job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47356013742/job/145120609684) · [Retry](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47356013742/job/145138116604)
 
 - The `7b01a77a` push completed 34 workflows and 116 jobs. Windows
   setup, CocoIndex, Crawl4AI, and the Linux coverage lanes passed. In

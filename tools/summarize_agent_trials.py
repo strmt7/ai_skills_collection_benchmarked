@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
 import math
@@ -1181,8 +1182,8 @@ def publish_report(report: dict[str, Any], output: Path, *, include_plots: bool)
 
     Notes
     -----
-    Each replacement occurs after all requested files have been rendered.
-    Each file is replaced separately.
+    The destination paths are checked after all requested files are rendered.
+    Each file is then replaced separately.
     """
     staging_parent = output if output.is_dir() else output.parent
     staging_parent.mkdir(parents=True, exist_ok=True)
@@ -1193,12 +1194,23 @@ def publish_report(report: dict[str, Any], output: Path, *, include_plots: bool)
         if include_plots:
             plots(report, staging)
         output.mkdir(parents=True, exist_ok=True)
-        for path in sorted(staging.iterdir()):
+        files = sorted(staging.iterdir())
+        for path in files:
+            destination = output / path.name
+            if not destination.is_symlink() and destination.is_dir():
+                raise IsADirectoryError(errno.EISDIR, os.strerror(errno.EISDIR), os.fspath(destination))
+        for path in files:
             path.replace(output / path.name)
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Build the CLI for offline report replay and verification."""
+    """Build the command parser for offline report replay and verification.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for trial inputs, report destination, check mode, charts and bytecode transports.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--protocol", type=Path, required=True)
     parser.add_argument("--trials", type=Path, required=True)

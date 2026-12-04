@@ -230,10 +230,12 @@ python tools/summarize_agent_trials.py \
 | Render | Write `summary.json` and `README.md`. Add `--plots` to stage the quality and token charts in SVG and PNG formats. |
 | Render with `--package-bytecode` | Stage a `bytecode-evidence.zip` for declared grader cache bytes. Each transport allows up to 16 MiB of captured bytes and is published after all members are written. |
 
-Use a fresh output directory to render independently. The CLI prints validity
-and completed attempts as JSON and returns `1` for reported validation or output
-errors. Replay is offline and retains the declared case manifest, partition,
-order and conditions. Development and holdout reports remain distinct.
+Use a fresh output directory to render independently. The CLI checks the
+report destinations after rendering. If a directory occupies a generated file
+path, it returns `1` before replacing any existing report files. The command
+prints the result as JSON and returns `1` for validation or output errors.
+Replay is offline and retains the declared case manifest, partition, order and
+conditions. Development and holdout reports remain distinct.
 
 For new attempts, commit the protocol and adjacent grading manifest before
 execution and retain independent grading evidence. The runner requires

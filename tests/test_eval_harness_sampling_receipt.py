@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTROL = ROOT / "artifacts/research/2026-11-03/eval-harness-sampling-v1/check_metrics.py"
-RESULT = ROOT / "artifacts/research/2026-11-09/eval-harness-sampling-v2/result.json"
+RESULT = ROOT / "artifacts/research/2026-12-04/paired-reporting-contracts/sampling-result.json"
 
 
 def test_sampling_control_checks_current_and_changed_evidence(tmp_path: Path) -> None:

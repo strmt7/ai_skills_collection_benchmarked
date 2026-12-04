@@ -14,6 +14,23 @@ from fractions import Fraction
 
 
 def probability(value: str) -> Decimal:
+    """Parse a command-line probability without decimal rounding.
+
+    Parameters
+    ----------
+    value : str
+        Decimal text representing a probability from zero through one.
+
+    Returns
+    -------
+    decimal.Decimal
+        An exact finite decimal with supported precision and exponent.
+
+    Raises
+    ------
+    argparse.ArgumentTypeError
+        If the input is invalid, outside the interval or exceeds the supported precision.
+    """
     try:
         result = Decimal(value)
     except InvalidOperation as exc:
@@ -27,7 +44,27 @@ def probability(value: str) -> Decimal:
 
 
 def critical_tail(discordant: int, alpha: Fraction, alternative: str = "two-sided") -> int:
-    """Largest loss count rejected in the candidate-favoring tail."""
+    """Find the largest loss count rejected in the candidate-favoring tail.
+
+    Parameters
+    ----------
+    discordant : int
+        Nonnegative count of discordant task pairs.
+    alpha : fractions.Fraction
+        Per-comparison significance threshold strictly between zero and one.
+    alternative : str, optional
+        Either greater for the candidate-favoring tail or two-sided.
+
+    Returns
+    -------
+    int
+        The last rejected loss count, or minus one when the tail has no rejection.
+
+    Raises
+    ------
+    ValueError
+        If the alternative is unsupported.
+    """
     if alternative not in {"greater", "two-sided"}:
         raise ValueError("Unsupported alternative")
     total = 1 << discordant
@@ -46,6 +83,22 @@ def critical_tail(discordant: int, alpha: Fraction, alternative: str = "two-side
 
 
 def binomial_probability(n: int, k: int, p: float) -> float:
+    """Compute the probability of one binomial outcome.
+
+    Parameters
+    ----------
+    n : int
+        Nonnegative number of independent trials.
+    k : int
+        Number of successes, from zero through n.
+    p : float
+        Per-trial success probability from zero through one.
+
+    Returns
+    -------
+    float
+        The probability of exactly k successes, evaluated in floating point.
+    """
     if p == 0:
         return float(k == 0)
     if p == 1:
@@ -58,7 +111,31 @@ def binomial_probability(n: int, k: int, p: float) -> float:
 def power(
     tasks: int, candidate_only: Decimal, baseline_only: Decimal, alpha: Fraction, alternative: str = "two-sided"
 ) -> float:
-    """Enumerate discordance and conditional rejection probabilities."""
+    """Estimate prospective rejection probability for an exact paired binary test.
+
+    Parameters
+    ----------
+    tasks : int
+        Number of independent scored task pairs.
+    candidate_only : decimal.Decimal
+        Assumed probability that only the candidate passes.
+    baseline_only : decimal.Decimal
+        Assumed probability that only the baseline passes.
+    alpha : fractions.Fraction
+        Per-comparison significance threshold after any family adjustment.
+    alternative : str, optional
+        Either greater for the candidate-favoring tail or two-sided.
+
+    Returns
+    -------
+    float
+        Probability of rejection under the supplied assumptions, constrained to zero through one.
+
+    Raises
+    ------
+    ValueError
+        If the alternative is unsupported.
+    """
     if alternative not in {"greater", "two-sided"}:
         raise ValueError("Unsupported alternative")
     candidate = Fraction(candidate_only)
@@ -83,6 +160,13 @@ def power(
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the command parser for prospective paired power.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for task count, discordant probabilities, family size, alpha and alternative.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tasks", type=int, required=True, help="Independent scored task pairs (1 to 1000)")
     parser.add_argument("--candidate-only", type=probability, required=True, help="P(candidate passes, baseline fails)")
@@ -94,6 +178,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Print a prospective paired power calculation as JSON.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero after printing the probability and its assumptions to standard output.
+
+    Raises
+    ------
+    SystemExit
+        If argparse prints help or rejects the command arguments.
+    """
     parser = build_parser()
     args = parser.parse_args(argv)
     if not 1 <= args.tasks <= 1000:

@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `c3abfef8bcb4a92bc930eb97418205e6fabe162c` as its published code baseline. The current update stages the two skill audit reports together and uses catalog recovery on interrupted publication. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/c3abfef8bcb4a92bc930eb97418205e6fabe162c) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `ec8a724b597695ae9b3a97a9c36aa684a1a78864` as its published code baseline. The current update documents paired benchmark reporting and checks destination conflicts before replacing report files. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/ec8a724b597695ae9b3a97a9c36aa684a1a78864) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -20,7 +20,7 @@ The checkpoint record lists each commit and its verification results. [Developme
 
 Archive verification reads the ZIP and its digest from one file handle and checks the size and modification time afterward. Both direct verification and extraction rejected a file edited during the digest step in the native regression. [Archive verification controls](../artifacts/research/2026-12-04/portable-package-snapshot-contract/controls.json)
 
-The current baseline census covers 192 tracked Python files. Of 1,216 public callables, 543 have docstrings, 230 have a parameter section, and 237 have a return or yield section. 168 entry points are missing a section that applies to their interface. [Callable contract census](../artifacts/research/2026-12-04/portable-package-snapshot-contract/controls.json)
+The archive verification checkpoint census covered 192 tracked Python files. Of 1,216 public callables, 543 have docstrings, 230 have a parameter section, and 237 have a return or yield section. 168 entry points are missing a section that applies to their interface. [Callable contract census](../artifacts/research/2026-12-04/portable-package-snapshot-contract/controls.json)
 
 The portable archive uses canonical caseless identities for files and directories. The authored documentation audit resolved 65 section links across 162 guides. The latest Azure ZIP carried 26 maintained files and a local provider index through detached extraction and offline client discovery. [Portability controls](../artifacts/research/2026-12-04/portable-package-name-contract/controls.json)
 
@@ -167,9 +167,11 @@ The effective ledger and the work order distinguish research, implementation, an
 
 ## Callable and documentation review
 
+At `ec8a724b`, 574 of 1,217 public callables had docstrings across 192 tracked Python files. 150 command entry points were missing applicable sections. The current batch documents 17 callables across four reporting tools. All 14 compared CLI outcomes matched at the same inputs. A directory blocking `summary.json` now preserves the previous report, and the archive replay produced identical JSON and Markdown. [Reporting controls](../artifacts/research/2026-12-04/paired-reporting-contracts/controls.json) · [Sampling receipt](../artifacts/research/2026-12-04/paired-reporting-contracts/sampling-result.json) · [Report replay](agent-trial-protocol.md#replay-the-archived-report)
+
 Run the documentation census with `python tools/report_code_review_coverage.py --callable-contracts --summary`. At `cabe8d97`, the summary used 165 pinned WordPiece tokens and the detailed entry point list used 3,126. The command reproduced the earlier inventory and list for that revision. The audit and verification tools now describe 11 more callable contracts. Their command outputs and filtered quality audit matched the previous implementation. [Callable documentation controls](../artifacts/research/2026-12-04/auditable-callable-documentation/controls.json)
 
-The published CLI checkpoint documents 560 of 1,216 public callables across 192 tracked Python files. 160 entry points are missing applicable parameter or output sections. [Current callable totals](../artifacts/research/2026-12-04/portable-package-revision-contract/controls.json)
+The published CLI checkpoint documents 560 of 1,216 public callables across 192 tracked Python files. 160 entry points are missing applicable parameter or output sections. [Earlier callable totals](../artifacts/research/2026-12-04/portable-package-revision-contract/controls.json)
 
 The current review documents 17 callables across the standalone review, README badge, upstream comparison and inventory verification tools. The bundled review script matches its maintained copy. Help and invalid-argument bytes and exit status match the prior versions across all five scripts. New upstream comparisons record the revised implementation checksum. Continue with the remaining public command contracts in the exact-revision inventory. [Offline CLI controls](../artifacts/research/2026-12-04/offline-cli-docstring-contracts/controls.json)
 

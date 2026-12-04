@@ -34,7 +34,23 @@ PLAN_FIELDS = {
 
 
 def parse_plan(data: Any) -> dict[str, Any]:
-    """Validate a separately recorded analysis choice without asserting when it was made."""
+    """Validate recorded choices for a paired task analysis.
+
+    Parameters
+    ----------
+    data : Any
+        Decoded JSON object with the trial plan digest, partition and analysis choices.
+
+    Returns
+    -------
+    dict
+        The original validated analysis plan.
+
+    Raises
+    ------
+    ValueError
+        If the schema, digest or analysis choices are invalid.
+    """
     if not isinstance(data, dict) or set(data) != PLAN_FIELDS:
         raise ValueError("Analysis plan fields differ from the required schema")
     if type(data["schema_version"]) is not int or data["schema_version"] != 1:
@@ -61,7 +77,27 @@ def parse_plan(data: Any) -> dict[str, Any]:
 
 
 def exact_p_value(candidate_only: int, baseline_only: int, alternative: str) -> Fraction:
-    """Compute the exact conditional binomial tail under equal discordant probabilities."""
+    """Compute the exact conditional tail under equal discordant probabilities.
+
+    Parameters
+    ----------
+    candidate_only : int
+        Number of tasks passed only by the candidate.
+    baseline_only : int
+        Number of tasks passed only by the baseline.
+    alternative : str
+        Either greater for the candidate-favoring tail or two-sided.
+
+    Returns
+    -------
+    fractions.Fraction
+        The exact p-value, including one when there are no discordant outcomes.
+
+    Raises
+    ------
+    ValueError
+        If counts are invalid, total discordance exceeds 1,000 or the alternative is unsupported.
+    """
     if any(type(x) is not int or x < 0 for x in (candidate_only, baseline_only)):
         raise ValueError("Discordant counts must be nonnegative integers")
     n = candidate_only + baseline_only
@@ -113,7 +149,31 @@ def _binomial_upper(successes: int, n: int, tail: Fraction) -> Fraction:
 def paired_difference_interval(
     wins: int, losses: int, n: int, family_alpha: Fraction, family_size: int
 ) -> tuple[Fraction, Fraction]:
-    """Return a conservative familywise interval for P(candidate only) - P(baseline only)."""
+    """Compute a conservative familywise paired difference interval.
+
+    Parameters
+    ----------
+    wins : int
+        Number of candidate-only passes.
+    losses : int
+        Number of baseline-only passes.
+    n : int
+        Number of scored pairs, from 1 through 1,000.
+    family_alpha : fractions.Fraction
+        Family error probability strictly between zero and one.
+    family_size : int
+        Number of prespecified comparisons, from 1 through 1,000.
+
+    Returns
+    -------
+    tuple of fractions.Fraction
+        Lower and upper bounds for the difference between the two discordant probabilities.
+
+    Raises
+    ------
+    ValueError
+        If the counts, family size or family error probability are invalid.
+    """
     if (
         any(type(value) is not int for value in (wins, losses, n, family_size))
         or not 1 <= n <= 1000
@@ -136,7 +196,27 @@ def paired_difference_interval(
 
 
 def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
-    """Analyze an already verified multi-task report according to the recorded plan."""
+    """Apply a recorded analysis plan to independently verified task results.
+
+    Parameters
+    ----------
+    report : dict
+        Verified multi-task report with one scored comparison for each selected task.
+    plan : dict
+        Analysis choices bound to the same trial plan digest and partition.
+
+    Returns
+    -------
+    dict
+        The paired counts, effect, uncertainty, test result and interpretation limits.
+
+    Raises
+    ------
+    ValueError
+        If the plan and report disagree or the selected task outcomes cannot be paired.
+    KeyError or TypeError
+        If the supplied report is missing expected fields or has invalid field types.
+    """
     plan = parse_plan(plan)
     if report["plan_sha256"] != plan["trial_plan_sha256"] or report["partition"] != plan["partition"]:
         raise ValueError("Analysis plan does not bind the verified trial plan and partition")
@@ -243,6 +323,13 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the command parser for paired task analysis.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the multi-task trial plan and the recorded analysis plan.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True, help="Multi-task trial plan")
     parser.add_argument("--analysis-plan", type=Path, required=True, help="Recorded statistical analysis choices")
@@ -250,6 +337,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verify the trial plan and print a paired analysis result.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for verified analysis, or one for a JSON error on standard output.
+
+    Raises
+    ------
+    SystemExit
+        If argparse prints help or rejects the command arguments.
+    """
     args = build_parser().parse_args(argv)
     try:
         raw = args.analysis_plan.read_bytes()

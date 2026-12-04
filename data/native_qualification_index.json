@@ -1084,8 +1084,6 @@
         "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a"
       },
       "sources": [
-        "tools/summarize_agent_trials.py",
-        "tests/test_summarize_agent_trials.py",
         "docs/research-skillsbench-simpo.md"
       ]
     },
@@ -1303,7 +1301,6 @@
         "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f"
       },
       "sources": [
-        "docs/agent-trial-protocol.md",
         "tests/test_deterministic_writes.py",
         "tests/test_render_multi_task_chart.py",
         "tests/test_render_token_chart.py",
@@ -1619,14 +1616,31 @@
         "sha256": "2df6e3930cd2976c8204283d072695d69081b0ee9cb374266d97f08ca169f0c1"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/development.md",
         "tests/test_audit_skill_quality_publication.py",
         "tools/_catalog_publication.py",
         "tools/audit_skill_quality.py"
       ]
+    },
+    {
+      "id": "paired-reporting-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/paired-reporting-contracts/review.json",
+        "sha256": "05013c0e8b446dc06f5876dae6529df118b74acdad9fce9e94fed0560c7d6c5d"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/research-eval-harness-sampling.md",
+        "tests/test_eval_harness_sampling_receipt.py",
+        "tests/test_summarize_agent_trials.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/plan_paired_task_power.py",
+        "tools/summarize_agent_trials.py",
+        "tools/summarize_best_of_k.py"
+      ]
     }
   ],
-  "history_sha256": "8345cb7d12b39c55d598bba2b65d14bb797f8904c97af26ad6edc62ac09cb80d"
+  "history_sha256": "e2fa93afabab1dfd75240fa6c0538d34695895f37674f441fac9324897a34481"
 }

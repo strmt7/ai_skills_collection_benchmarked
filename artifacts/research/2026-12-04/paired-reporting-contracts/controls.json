@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "ec8a724b597695ae9b3a97a9c36aa684a1a78864",
+  "scope": "Document paired reporting commands and preserve reports when a directory blocks a generated output.",
+  "official_primary_sources": [
+    {
+      "source": "argparse",
+      "url": "https://docs.python.org/3/library/argparse.html",
+      "sha256": "c9caf52b2ee148a6a8ab5687318cf96907c1ce3ad311d861e2ec5905b1703a67",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "parse_args",
+        "ArgumentParser",
+        "sys.argv"
+      ]
+    },
+    {
+      "source": "numpydoc",
+      "url": "https://numpydoc.readthedocs.io/en/latest/format.html",
+      "sha256": "1774fa369072e0612f5f7b9e42209e9448b0f81db177df08716e18ffe19c4ede",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Parameters",
+        "Returns",
+        "Yields"
+      ]
+    },
+    {
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "sha256": "b9f55f0c0696d88167087128f2412bb56168d289f6680618794ddbc674fef5db",
+      "http_status": 200,
+      "reviewed_statements": [
+        "Path.replace",
+        "Path.is_dir",
+        "Path.is_symlink"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "documentation": {
+      "ok": true,
+      "sources": [
+        {
+          "source": "https://docs.python.org/3/library/argparse.html",
+          "http_status": 200,
+          "exact_execution_policy_passed": true
+        },
+        {
+          "source": "https://numpydoc.readthedocs.io/en/latest/format.html",
+          "http_status": 200,
+          "exact_execution_policy_passed": true
+        }
+      ]
+    },
+    "report_destination": {
+      "ok": true,
+      "sources": [
+        {
+          "source": "https://docs.python.org/3/library/pathlib.html",
+          "http_status": 200,
+          "exact_execution_policy_passed": true
+        }
+      ]
+    }
+  },
+  "documented_callables": 17,
+  "command_parity": {
+    "identical_command_cases": 14,
+    "commands": {
+      "analyze_paired_task_outcomes": [
+        {
+          "status": 0,
+          "stdout_sha256": "1385339dc7c839c2b6211ff730733fc967c80ea9b7e44910ba53704d17bd911e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "f6b442501f00f8181dd6d6057998e1893c01d447210f2fdb285c6eebfeb02f59"
+        },
+        {
+          "status": 1,
+          "stdout_sha256": "b34bea0d62b24f8ef404d7f41c19114cb37b0be75e74f6b3affaf1464b272173",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "plan_paired_task_power": [
+        {
+          "status": 0,
+          "stdout_sha256": "4134260fee630c9e0cdcc24bf24e3b21d3349949d23bf8e9a2edb1ca7ae87707",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "b21db65f670c326bbb02c69e68e017544b918ccf2d52b26a641b40b66ab93185"
+        },
+        {
+          "status": 0,
+          "stdout_sha256": "248cca6ab71a7d1ba9f12fb8d0474ba4187a35a75ed551972392f236397eaa4b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stdout_sha256": "3f70f39a6be475081a4560006ca759bcf2d565d50731d317b9ab2ff8a724877d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "a951d9d7620019be89fc5fc82b80933ff613f8382bdb39abbbe9966b04635322"
+        }
+      ],
+      "summarize_best_of_k": [
+        {
+          "status": 0,
+          "stdout_sha256": "62edb704eac6a024cfd64b27294d12b740079870937246be3d03fa47d5faafb3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "4d801bd1c7d173fc79765829e8a2c2d998ad75e7d5f410512d24a657c1e6588b"
+        },
+        {
+          "status": 1,
+          "stdout_sha256": "2ccffbeeabf7413e859a571e8dfaf4e2151a4d9307b0eb3d947b247d9bd7b903",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "summarize_agent_trials": [
+        {
+          "status": 0,
+          "stdout_sha256": "4d6a60958836ad6516b7756da00509a8863f31d5b7aaaa93ce33b134268eca86",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "97e8d6e50df0517737cc5bf8586ea5759f09e85259bf0b928b64b61bd3b8eebd"
+        },
+        {
+          "status": 1,
+          "stdout_sha256": "db8572604e41d862eaab969dbf64dab40ffe3a34ceea37b9a85a8568c2e0c92a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  },
+  "baseline_callable_census": {
+    "schema_version": 1,
+    "baseline_revision": "ec8a724b597695ae9b3a97a9c36aa684a1a78864",
+    "scope": [
+      "tools",
+      "benchmarks/agent-effectiveness/graders"
+    ],
+    "tracked_python_files": 192,
+    "callable_contract_counts": {
+      "public_callables": 1217,
+      "with_docstrings": 574,
+      "with_parameter_section": 258,
+      "with_return_or_yield_section": 274
+    },
+    "entrypoint_modules": 124,
+    "main_or_parser_contracts": 227,
+    "missing_entrypoints": 150
+  },
+  "directory_conflict": {
+    "original": {
+      "error_type": "IsADirectoryError",
+      "operator_notes_preserved": true,
+      "markdown_preserved": false
+    },
+    "prechecked": {
+      "error_type": "IsADirectoryError",
+      "operator_notes_preserved": true,
+      "markdown_preserved": true
+    }
+  },
+  "archived_report_replay": {
+    "identical_results": true,
+    "exact_files": {
+      "summary.json": "6b7eb92c679409eb116fb31ee50da299cc9c9b4f90558ade82f15114014be701",
+      "README.md": "8dfd5464e1c7456a9c36c1032db6e5619324726a32d42d213f97517e4286d49d"
+    },
+    "valid": true,
+    "completed_attempts": 9,
+    "quality_superiority_established": false
+  },
+  "sampling_receipt": {
+    "path": "artifacts/research/2026-12-04/paired-reporting-contracts/sampling-result.json",
+    "sha256": "99ee4db4d79a3b2269f5f769462c647203140857fc022467431ddc490c32cb60",
+    "subsets_checked": 480,
+    "historical_results_match": true
+  },
+  "focused_contract_tests_passed": 190,
+  "focused_destination_tests_passed": 83
+}

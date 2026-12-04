@@ -609,6 +609,25 @@ def test_report_check_detects_changed_publication(matched, tmp_path):
     assert summary.main([*argv, "--check"]) == 1
 
 
+def test_destination_directory_preserves_published_report(matched, tmp_path, capsys):
+    path, trials = matched
+    output = tmp_path / "report"
+    output.mkdir()
+    previous = output / "README.md"
+    previous.write_bytes(b"previous report\n")
+    conflict = output / "summary.json"
+    conflict.mkdir()
+    content = conflict / "operator-notes.txt"
+    content.write_bytes(b"operator notes\n")
+
+    argv = ["--protocol", str(path), "--trials", str(trials), "--output-dir", str(output)]
+    assert summary.main(argv) == 1
+    assert json.loads(capsys.readouterr().out)["valid"] is False
+    assert previous.read_bytes() == b"previous report\n"
+    assert content.read_bytes() == b"operator notes\n"
+    assert {file.name for file in output.iterdir()} == {"README.md", "summary.json"}
+
+
 def test_failed_plot_preparation_preserves_the_existing_report(matched, tmp_path, monkeypatch):
     path, trials = matched
     output = tmp_path / "report"

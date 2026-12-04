@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "ec8a724b597695ae9b3a97a9c36aa684a1a78864",
+  "scope": "Document paired reporting commands and preserve reports when a directory blocks a generated output.",
+  "source_sha256": {
+    "docs/agent-trial-protocol.md": "3fc9853d12328e185827d4ec30eeb9170be950a48335d78f7238cbf27ab95a07",
+    "docs/development-history.md": "0b7bd9a2d6e3d1bc683311ea03ef170ce77ba8727af0fd9e9f8b3c8a0d2bdc79",
+    "docs/development-status.md": "bfa87e13f8f5e785bd0c736dfe283a5918d320bf8d080221f60ed1ae23f91fd9",
+    "docs/research-eval-harness-sampling.md": "4cdd49377e7032ef9fc06185b2c9b456d0fc3df64ee9394bce0a0d282ed9a8df",
+    "tests/test_eval_harness_sampling_receipt.py": "790cf39b033c952e22cdb5630830ff16e558fac4881f1f27121abc5d325a82f5",
+    "tests/test_summarize_agent_trials.py": "5b458ac339557734083684d8b082f4f76b9d7f93211f52c1f8f071d8e4bec24d",
+    "tools/analyze_paired_task_outcomes.py": "f31d69c1bd9b05523f140cca70885ce3afbaa70e7ad59f2dfe433df35e22760d",
+    "tools/plan_paired_task_power.py": "0c0d1b894eff9799b3e86e18586dea94b3d1d7c53613c5bc05932e5333317f2d",
+    "tools/summarize_agent_trials.py": "8d3f347b74ca7db8c9e87443c23710075528a24ba1650339464b0e72fc9665a6",
+    "tools/summarize_best_of_k.py": "76c80e3499df21137f1bb524355047bd81849632bbaec534c8c02c98032389cf"
+  },
+  "artifacts": {
+    "controls.json": "8e784b666737c243fb57860b43456f1627a06016d03296d4fb7810f41b5d3458",
+    "sampling-result.json": "99ee4db4d79a3b2269f5f769462c647203140857fc022467431ddc490c32cb60"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "first_line": 37,
+      "last_line": 53,
+      "sha256": "f31d69c1bd9b05523f140cca70885ce3afbaa70e7ad59f2dfe433df35e22760d"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "first_line": 80,
+      "last_line": 100,
+      "sha256": "f31d69c1bd9b05523f140cca70885ce3afbaa70e7ad59f2dfe433df35e22760d"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "first_line": 152,
+      "last_line": 176,
+      "sha256": "f31d69c1bd9b05523f140cca70885ce3afbaa70e7ad59f2dfe433df35e22760d"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "first_line": 199,
+      "last_line": 219,
+      "sha256": "f31d69c1bd9b05523f140cca70885ce3afbaa70e7ad59f2dfe433df35e22760d"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "first_line": 326,
+      "last_line": 332,
+      "sha256": "f31d69c1bd9b05523f140cca70885ce3afbaa70e7ad59f2dfe433df35e22760d"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "first_line": 340,
+      "last_line": 356,
+      "sha256": "f31d69c1bd9b05523f140cca70885ce3afbaa70e7ad59f2dfe433df35e22760d"
+    },
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "first_line": 17,
+      "last_line": 33,
+      "sha256": "0c0d1b894eff9799b3e86e18586dea94b3d1d7c53613c5bc05932e5333317f2d"
+    },
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "first_line": 47,
+      "last_line": 67,
+      "sha256": "0c0d1b894eff9799b3e86e18586dea94b3d1d7c53613c5bc05932e5333317f2d"
+    },
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "first_line": 86,
+      "last_line": 101,
+      "sha256": "0c0d1b894eff9799b3e86e18586dea94b3d1d7c53613c5bc05932e5333317f2d"
+    },
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "first_line": 114,
+      "last_line": 138,
+      "sha256": "0c0d1b894eff9799b3e86e18586dea94b3d1d7c53613c5bc05932e5333317f2d"
+    },
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "first_line": 163,
+      "last_line": 169,
+      "sha256": "0c0d1b894eff9799b3e86e18586dea94b3d1d7c53613c5bc05932e5333317f2d"
+    },
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "first_line": 181,
+      "last_line": 197,
+      "sha256": "0c0d1b894eff9799b3e86e18586dea94b3d1d7c53613c5bc05932e5333317f2d"
+    },
+    {
+      "path": "tools/summarize_best_of_k.py",
+      "first_line": 23,
+      "last_line": 45,
+      "sha256": "76c80e3499df21137f1bb524355047bd81849632bbaec534c8c02c98032389cf"
+    },
+    {
+      "path": "tools/summarize_best_of_k.py",
+      "first_line": 57,
+      "last_line": 81,
+      "sha256": "76c80e3499df21137f1bb524355047bd81849632bbaec534c8c02c98032389cf"
+    },
+    {
+      "path": "tools/summarize_best_of_k.py",
+      "first_line": 199,
+      "last_line": 205,
+      "sha256": "76c80e3499df21137f1bb524355047bd81849632bbaec534c8c02c98032389cf"
+    },
+    {
+      "path": "tools/summarize_best_of_k.py",
+      "first_line": 215,
+      "last_line": 231,
+      "sha256": "76c80e3499df21137f1bb524355047bd81849632bbaec534c8c02c98032389cf"
+    },
+    {
+      "path": "tools/summarize_agent_trials.py",
+      "first_line": 7,
+      "last_line": 7,
+      "sha256": "8d3f347b74ca7db8c9e87443c23710075528a24ba1650339464b0e72fc9665a6"
+    },
+    {
+      "path": "tools/summarize_agent_trials.py",
+      "first_line": 1185,
+      "last_line": 1186,
+      "sha256": "8d3f347b74ca7db8c9e87443c23710075528a24ba1650339464b0e72fc9665a6"
+    },
+    {
+      "path": "tools/summarize_agent_trials.py",
+      "first_line": 1197,
+      "last_line": 1202,
+      "sha256": "8d3f347b74ca7db8c9e87443c23710075528a24ba1650339464b0e72fc9665a6"
+    },
+    {
+      "path": "tools/summarize_agent_trials.py",
+      "first_line": 1207,
+      "last_line": 1213,
+      "sha256": "8d3f347b74ca7db8c9e87443c23710075528a24ba1650339464b0e72fc9665a6"
+    },
+    {
+      "path": "tests/test_summarize_agent_trials.py",
+      "first_line": 612,
+      "last_line": 630,
+      "sha256": "5b458ac339557734083684d8b082f4f76b9d7f93211f52c1f8f071d8e4bec24d"
+    },
+    {
+      "path": "tests/test_eval_harness_sampling_receipt.py",
+      "first_line": 12,
+      "last_line": 12,
+      "sha256": "790cf39b033c952e22cdb5630830ff16e558fac4881f1f27121abc5d325a82f5"
+    }
+  ]
+}
