@@ -81,6 +81,25 @@ def test_current_work_order_reconciles_every_requirement() -> None:
     assert all(actual[item["id"]] == item["status"] for item in audit["depends_on"])
 
 
+def test_blocking_paths_keep_one_shortest_route_and_skip_completed_tasks(plan: dict[str, Any]) -> None:
+    p0, p1, p2 = plan["tasks"]
+    p1["depends_on"] = [p0["id"]]
+    p2["status"] = "active"
+    p3 = {**p2, "id": "P3", "depends_on": ["P2", "P1", "P0"]}
+    p4 = {**p2, "id": "P4", "depends_on": ["P2", "P3"]}
+    plan["tasks"].extend([p3, p4])
+    assert summarize(plan, "P4", blocking=True)["blocking_paths"] == [
+        {"path": ["P4", "P2"], "status": "active"},
+        {"path": ["P4", "P3"], "status": "active"},
+        {"path": ["P4", "P2", "P1"], "status": "held"},
+    ]
+    assert summarize(plan, "P3", blocking=True)["blocking_paths"][1] == {"path": ["P3", "P1"], "status": "held"}
+    assert summarize(plan, "P0", blocking=True)["blocking_paths"] == []
+    assert "blocking_paths" not in summarize(plan, "P4")
+    with pytest.raises(ValueError, match="Select one task"):
+        summarize(plan, blocking=True)
+
+
 def test_json_cli_selects_or_reports_missing_task(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], plan: dict[str, Any]
 ) -> None:

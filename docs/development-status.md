@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `483dcb9efff236f19d18a24c91fa56d39e0b0a82` as its published code baseline. The current update qualifies a compact Git changelog evidence skill. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/483dcb9efff236f19d18a24c91fa56d39e0b0a82) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `da6884c98893ed5b050a27194403268a9f0d03c0` as its published code baseline. The work-order report now displays nested prerequisite paths. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/da6884c98893ed5b050a27194403268a9f0d03c0) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `483dcb9efff236f19d18a24c91fa56d39e0b0a82` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The release audit reached 10 incomplete prerequisites in the published work order. The work-order report retains one shortest route per prerequisite and preserves the six existing command outcomes. [Work-order controls](../artifacts/research/2026-12-04/development-work-order-paths/controls.json) · [Release audit](improvement-plan.md#p11--exact-revision-readiness-evaluation-without-releasing)
 
 The maintained changelog entrypoint uses 251 pinned WordPiece tokens compared with 474 for the vendor entrypoint. Its portable collector reproduced four exact commits and retained immutable links. The native fixture also checked the requested range, an empty range, shallow history and bounded output. [Collector controls](../artifacts/research/2026-12-04/wiki-changelog-evidence/controls.json) · [Portable skill](../included/improved/skills/wiki-changelog-evidence/SKILL.md)
 

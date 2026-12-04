@@ -2384,7 +2384,10 @@
       "superseded_sources": [
         "docs/coverage.md",
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "tests/test_development_plan_report.py",
+        "tools/report_development_plan.py"
       ]
     },
     {
@@ -2495,6 +2498,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/native-readiness-summary/review.json",
         "sha256": "1bf4b00b91a69adf3e6cd672e87864c2ca76ca2941d5d98f5ef7284ebda42ec7"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/wiki-changelog-evidence/review.json",
+        "sha256": "5a18feebfa490bd1a2685a8ace44adc1bc3063da6fc4204b2703467ea0bccf44"
       },
       "superseded_sources": [
         "docs/development-history.md",

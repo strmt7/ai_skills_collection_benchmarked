@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "da6884c98893ed5b050a27194403268a9f0d03c0",
+  "scope": "Show one shortest route to each incomplete prerequisite of the selected work package.",
+  "source_sha256": {
+    "docs/development-history.md": "9dda19de1de7ffc44b0afd069ef3a61e7b2639216b2942b7891b630bcccdb231",
+    "docs/development-status.md": "8ed807fcc0f6af623fac217a22d51135c403699f75dd08015d0526d2c9a906aa",
+    "docs/improvement-plan.md": "8bc3347d58d58d988fc7bef3a4949a329376a1cdb1200a32e0de66835b22cff3",
+    "tests/test_development_plan_report.py": "07fed753309b669702f9f29618fc0d24483c64c673fed3a04d44a940c5ca38f1",
+    "tools/report_development_plan.py": "a157593c222e03da08bbb9f3369f34bc03969eea01be44d01d8b0ed706889d12"
+  },
+  "artifacts": {
+    "controls.json": "74a24a12901260cd7b313e73b091f05a5d77cb4c964a75226a7de39ad8a4e507"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/report_development_plan.py",
+      "first_line": 1,
+      "last_line": 210,
+      "sha256": "a157593c222e03da08bbb9f3369f34bc03969eea01be44d01d8b0ed706889d12"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "first_line": 84,
+      "last_line": 102,
+      "sha256": "07fed753309b669702f9f29618fc0d24483c64c673fed3a04d44a940c5ca38f1"
+    }
+  ]
+}

@@ -241,6 +241,10 @@ rejects duplicate fields before resolving prerequisite state.
 python tools/report_development_plan.py --task P11
 ```
 
+Add `--blocking` to show one shortest path from the selected task to each
+incomplete prerequisite. Start with the prerequisite at the end of a path.
+Packages marked `held` still require an owner decision.
+
 A task changes state only when its acceptance evidence exists and is inspected.
 A partial success advances the recorded substep, not the whole package. Missing
 access, incompatible environments and interrupted commands remain explicit;

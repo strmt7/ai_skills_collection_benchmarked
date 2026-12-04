@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections import deque
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 from typing import Any
@@ -15,8 +16,8 @@ PLAN = ROOT / "data/development_plan.json"
 STATES = {"complete", "active", "pending", "held"}
 
 
-def summarize(plan: object, task_id: str | None = None) -> dict[str, Any]:
-    """Validate the work-order coverage and describe its direct dependencies.
+def summarize(plan: object, task_id: str | None = None, *, blocking: bool = False) -> dict[str, Any]:
+    """Validate the work order and describe its prerequisites.
 
     Parameters
     ----------
@@ -24,6 +25,10 @@ def summarize(plan: object, task_id: str | None = None) -> dict[str, Any]:
         Decoded version 1 work order with requirement descriptions and tasks.
     task_id : str or None
         Optional exact task identifier. None selects all tasks in plan order.
+    blocking : bool, default=False
+        Include one shortest path to each incomplete prerequisite of the
+        selected task. Equal-length paths follow the work order's dependency
+        order.
 
     Returns
     -------
@@ -34,7 +39,8 @@ def summarize(plan: object, task_id: str | None = None) -> dict[str, Any]:
     Raises
     ------
     ValueError
-        If the work order is invalid or the selected task is absent.
+        If the work order is invalid, the selected task is absent, or
+        blocking paths were requested without selecting a task.
     """
     if not isinstance(plan, dict) or type(plan.get("schema_version")) is not int or plan["schema_version"] != 1:
         raise ValueError("Expected a version 1 development work order")
@@ -95,9 +101,8 @@ def summarize(plan: object, task_id: str | None = None) -> dict[str, Any]:
             raise ValueError(f"Completed task {name} still has open prerequisites")
     if task_id is not None and task_id not in by_id:
         raise ValueError(f"Unknown development task: {task_id}")
-
     selected = by_id if task_id is None else {task_id: by_id[task_id]}
-    return {
+    result = {
         "schema_version": 1,
         "objective_status": objective,
         "release_hold": release_hold,
@@ -113,6 +118,46 @@ def summarize(plan: object, task_id: str | None = None) -> dict[str, Any]:
             for name, task in selected.items()
         ],
     }
+    if blocking:
+        if task_id is None:
+            raise ValueError("Select one task to show its blocking paths")
+        result["blocking_paths"] = _blocking_paths(graph, by_id, task_id)
+    return result
+
+
+def _blocking_paths(
+    graph: dict[str, list[str]], by_id: dict[str, dict[str, Any]], task_id: str
+) -> list[dict[str, Any]]:
+    """Find one shortest route to each incomplete prerequisite.
+
+    Parameters
+    ----------
+    graph : dict of str to list of str
+        Validated task dependencies in work-order order.
+    by_id : dict
+        Validated task records keyed by identifier.
+    task_id : str
+        Task at the start of each route.
+
+    Returns
+    -------
+    list of dict
+        Ordered routes and the status of each route's final task.
+    """
+    pending: deque[tuple[str, ...]] = deque([(task_id,)])
+    visited = {task_id}
+    result = []
+    while pending:
+        path = pending.popleft()
+        for dependency in graph[path[-1]]:
+            status = by_id[dependency]["status"]
+            if status == "complete" or dependency in visited:
+                continue
+            visited.add(dependency)
+            route = (*path, dependency)
+            pending.append(route)
+            result.append({"path": list(route), "status": status})
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -132,10 +177,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, default=PLAN, help="Development work-order JSON")
     parser.add_argument("--task", help="Limit output to one task identifier")
+    parser.add_argument("--blocking", action="store_true", help="Show shortest incomplete paths for the selected task")
     parser.add_argument("--json", action="store_true", help="Emit a JSON report")
     args = parser.parse_args(argv)
     try:
-        report = summarize(strict_json(args.plan.read_bytes()), args.task)
+        report = summarize(strict_json(args.plan.read_bytes()), args.task, blocking=args.blocking)
     except (OSError, ValueError) as error:
         print(json.dumps({"errors": [str(error)]}) if args.json else str(error))
         return 1
@@ -150,6 +196,13 @@ def main(argv: list[str] | None = None) -> int:
                 print("  Open prerequisites " + ", ".join(f"{ref['id']} ({ref['status']})" for ref in pending))
             if task["next_action"]:
                 print(f"  {task['next_action']}")
+        if args.blocking:
+            if paths := report["blocking_paths"]:
+                print("Incomplete prerequisite paths")
+                for row in paths:
+                    print(f"  {' -> '.join(row['path'])} ({row['status']})")
+            else:
+                print("All prerequisites complete.")
     return 0
 
 

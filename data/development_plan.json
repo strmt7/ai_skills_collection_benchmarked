@@ -1712,6 +1712,11 @@
           "path": "artifacts/research/2026-12-04/native-readiness-summary/review.json",
           "sha256": "1bf4b00b91a69adf3e6cd672e87864c2ca76ca2941d5d98f5ef7284ebda42ec7",
           "scope": "Offer compact readiness console output while preserving the original decisions, exit statuses and complete evidence."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/development-work-order-paths/review.json",
+          "sha256": "fc862bc27fbb6e7144c16ba326b208962326f9ed68cdc01c07256b39d6f3a1c0",
+          "scope": "Show one shortest route to each incomplete prerequisite of the selected work package."
         }
       ]
     },

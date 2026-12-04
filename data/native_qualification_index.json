@@ -1644,11 +1644,8 @@
         "sha256": "4a5951645906e7d8f1dc33512aba2ddc2dd979261ae160f3043146e91960e3ad"
       },
       "sources": [
-        "docs/improvement-plan.md",
-        "tests/test_development_plan_report.py",
         "tests/test_package_skills.py",
-        "tools/_trial_transcript.py",
-        "tools/report_development_plan.py"
+        "tools/_trial_transcript.py"
       ]
     },
     {
@@ -1787,8 +1784,6 @@
       "sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md.json",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "included/improved/skills/wiki-changelog-evidence/LICENSE",
         "included/improved/skills/wiki-changelog-evidence/NOTICE.md",
         "included/improved/skills/wiki-changelog-evidence/SKILL.md",
@@ -1797,7 +1792,21 @@
         "included/improved/skills/wiki-changelog-evidence/scripts/collect_changelog.py",
         "tests/test_wiki_changelog_evidence.py"
       ]
+    },
+    {
+      "id": "development-work-order-paths",
+      "review": {
+        "path": "artifacts/research/2026-12-04/development-work-order-paths/review.json",
+        "sha256": "fc862bc27fbb6e7144c16ba326b208962326f9ed68cdc01c07256b39d6f3a1c0"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "tests/test_development_plan_report.py",
+        "tools/report_development_plan.py"
+      ]
     }
   ],
-  "history_sha256": "efac63694975c337b61823b5d7912d26dbdacc99de8b8fbbaa93a0a8f8f99cab"
+  "history_sha256": "2cb4ebe7db0879925cf97addb44d177e082e9eec591125424cbd20cae6855522"
 }

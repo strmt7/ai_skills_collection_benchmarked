@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "da6884c98893ed5b050a27194403268a9f0d03c0",
+  "scope": "Show one shortest route to each incomplete prerequisite of the selected work package.",
+  "execution_policy": {
+    "ok": true,
+    "verified_matches": 12,
+    "scoped_sources": 2,
+    "source_manifest_sha256": "7d37f39c8a5772d941e945dd4361d86122900388ea80ca6e0e3d661b8d98b029"
+  },
+  "native_prerequisite_paths": {
+    "existing_native_outcomes_preserved": 6,
+    "release_path_count": 10,
+    "held_scanner_task_retained": true,
+    "exact_shortest_nested_paths": true,
+    "selected_release_task": "P11",
+    "paths": [
+      {
+        "path": [
+          "P11",
+          "P3"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P6"
+        ],
+        "status": "pending"
+      },
+      {
+        "path": [
+          "P11",
+          "P7"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P8"
+        ],
+        "status": "held"
+      },
+      {
+        "path": [
+          "P11",
+          "P9"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P10"
+        ],
+        "status": "pending"
+      },
+      {
+        "path": [
+          "P11",
+          "P6",
+          "P5"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P6",
+          "P5",
+          "P4"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P6",
+          "P5",
+          "P4",
+          "P1"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P6",
+          "P5",
+          "P4",
+          "P2"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "focused_tests_passed": 17,
+  "previous_published_changelog_package": {
+    "collection_commit": "da6884c98893ed5b050a27194403268a9f0d03c0",
+    "skills": 1,
+    "files": 74,
+    "sha256": "183bb92f516146507d6ae7e80feab33b3cbe65a4c3580564c9bf04b850c75e8a",
+    "variant": "maintained",
+    "verified_maintained_files": 6,
+    "installed_collector_replayed": true,
+    "activation_wrapper_link_resolved": true,
+    "entrypoint_link_resolved": true,
+    "raw_original_and_license_preserved": true
+  },
+  "earlier_readiness_hosted_coverage": {
+    "revision": "483dcb9efff236f19d18a24c91fa56d39e0b0a82",
+    "workflow_runs": 10,
+    "verified_shards": 5,
+    "source_files": 189,
+    "coverage_job": 145425906055,
+    "verified_json_sha256": "e2ad62a785d704fd88127a78e356c7928b4c2ce81b529f2c17db23b481cd0648"
+  }
+}
