@@ -1934,8 +1934,10 @@
         "docs/development-status.md",
         "docs/installation.md",
         "docs/skill-improvement-method.md",
+        "tests/test_coverage_bundle.py",
         "tests/test_package_skills.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_coverage_bundle.py"
       ]
     },
     {
@@ -2157,7 +2159,8 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "tests/test_package_skills.py"
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -2344,6 +2347,17 @@
         "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec"
       },
       "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/release-validation-inputs/review.json",
+        "sha256": "4a5951645906e7d8f1dc33512aba2ddc2dd979261ae160f3043146e91960e3ad"
+      },
+      "superseded_sources": [
+        "docs/coverage.md",
         "docs/development-history.md",
         "docs/development-status.md"
       ]

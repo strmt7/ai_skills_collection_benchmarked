@@ -271,7 +271,7 @@ def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str,
     Yields
     ------
     tuple
-        Repository-relative path, Git mode, blob SHA-1 and verified raw bytes
+        Repository-relative path, Git mode, blob identity and verified raw bytes
         for each selected member.
 
     Raises
@@ -324,7 +324,8 @@ def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str,
             if raw[position:start] != header or raw[stop : stop + 1] != b"\n":
                 raise ValueError(f"Git blob stream differs from its tree record: {name}")
             data = bytes(view[start:stop])
-            digest = hashlib.sha1(git_blob_header(size), usedforsecurity=False)
+            algorithm = "sha1" if len(oid) == 40 else "sha256"
+            digest = hashlib.new(algorithm, git_blob_header(size), usedforsecurity=False)
             digest.update(data)
             if digest.hexdigest() != oid:
                 raise ValueError(f"Git blob checksum differs from its tree record: {name}")

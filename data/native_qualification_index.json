@@ -1264,12 +1264,10 @@
       },
       "sources": [
         "docs/benchmarks.md",
-        "tests/test_coverage_bundle.py",
         "tests/test_create_source_proof_batch.py",
         "tests/test_repair_cleanup.py",
         "tools/create_repaired_skill_overlays.py",
-        "tools/create_source_proof_batch.py",
-        "tools/validate_coverage_bundle.py"
+        "tools/create_source_proof_batch.py"
       ]
     },
     {
@@ -1495,16 +1493,6 @@
       ]
     },
     {
-      "id": "portable-package-revision-contract",
-      "review": {
-        "path": "artifacts/research/2026-12-04/portable-package-revision-contract/review.json",
-        "sha256": "3fbdf1221cff7a0b23af5aefcc4c245ee2f2af1f9b0e57c23eb70935c3617554"
-      },
-      "sources": [
-        "tools/package_skills.py"
-      ]
-    },
-    {
       "id": "authoring-skill-progressive-disclosure",
       "review": {
         "path": "artifacts/research/2026-12-04/authoring-skill-progressive-disclosure/review.json",
@@ -1687,16 +1675,28 @@
         "sha256": "4a5951645906e7d8f1dc33512aba2ddc2dd979261ae160f3043146e91960e3ad"
       },
       "sources": [
-        "docs/coverage.md",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/improvement-plan.md",
         "tests/test_development_plan_report.py",
         "tests/test_package_skills.py",
         "tools/_trial_transcript.py",
         "tools/report_development_plan.py"
       ]
+    },
+    {
+      "id": "archived-coverage-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-04/archived-coverage-replay/review.json",
+        "sha256": "4e768b96f0bbdcd25fdb0420cb35debbc2c07460f7b137e90170010b37f2ee28"
+      },
+      "sources": [
+        "docs/coverage.md",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_coverage_bundle.py",
+        "tools/package_skills.py",
+        "tools/validate_coverage_bundle.py"
+      ]
     }
   ],
-  "history_sha256": "14b071608b072d80fa06d6b74b210f5ace42a28fabc3adc2d6a7e45fc10a3a35"
+  "history_sha256": "8ec75591a47648d7ab4f266bd1b43664d3c75dc01df30042eca76da5e6c006df"
 }

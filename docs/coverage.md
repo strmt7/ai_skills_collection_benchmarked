@@ -66,7 +66,13 @@ python tools/validate_coverage_bundle.py --directory .venv/reports \
 ```
 
 Use a dedicated parent directory if it already contains other coverage lanes.
-Add `--check` to verify a previously written bundle.
+Add `--check` to verify a previously written bundle. To replay archived reports
+while staying on the current checkout, pass `--revision` with the commit recorded
+in their producer receipts. The collector reads the source bytes from that Git
+commit. Use the checked-out revision for `--github-output`.
+
+For a partial archived run, declare the exact available lanes and keep the
+failed job receipts. Complete hosted coverage requires every configured lane.
 If pytest fails, the producer returns its exit status and leaves the available
 local artifacts for diagnosis. Use a focused test path or node ID with
 `python -m pytest -q -n 0` when checking a change without producing coverage.

@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `7b6589c02010f0c4d8f178b71f4c6336fd96a7a7` as its published code baseline. The current update reduces repeated Git package fixture setup and checks raw work-order fields. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/7b6589c02010f0c4d8f178b71f4c6336fd96a7a7) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `f6e4d16a55bce8bb97511fefcc901c144fe7192c` as its published code baseline. The current update verifies historical coverage from the current checkout. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/f6e4d16a55bce8bb97511fefcc901c144fe7192c) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `7b6589c02010f0c4d8f178b71f4c6336fd96a7a7` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The archived coverage command reproduced the four available Linux reports against 189 source files. It rejected a five-report request and left the checkout on `main`. The same command verified historical source in test repositories using both Git object formats. Two offline builds of the published baseline matched byte for byte. The rebuilt wheel matched and installed with its locked runtime graphs on Python 3.11 and 3.14. [Archive and build controls](../artifacts/research/2026-12-04/archived-coverage-replay/controls.json) · [Coverage guide](coverage.md#run-tests-with-coverage)
 
 The packaging suite created the baseline Git fixture once compared with 40 times before the change. The serial Linux suite made 493 Git calls compared with 725 and passed the isolated copy regression. The work-order report rejects duplicate JSON fields and retains six existing command behaviors. [Validation controls](../artifacts/research/2026-12-04/release-validation-inputs/controls.json) · [Coverage guide](coverage.md#run-tests-with-coverage) · [Work order](improvement-plan.md)
 

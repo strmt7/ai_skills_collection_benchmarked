@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "f6e4d16a55bce8bb97511fefcc901c144fe7192c",
+  "scope": "Verify archived coverage reports from exact Git blobs while keeping the current checkout available for development.",
+  "official_primary_sources": [
+    {
+      "url": "https://coverage.readthedocs.io/en/latest/config.html",
+      "sha256": "281b4c67aa73b157be754055876ebe42eea6c0541e6ae6783285b2db2ee35fe5",
+      "http_status": 200,
+      "reviewed_statements": [
+        "relative_files",
+        "report",
+        "source"
+      ]
+    },
+    {
+      "url": "https://coverage.readthedocs.io/en/latest/commands/cmd_xml.html",
+      "sha256": "dc733e8e1a6dd00682b790063c97ceafe0a5d81e86a437c60ee849fc4d431869",
+      "http_status": 200,
+      "reviewed_statements": [
+        "Cobertura",
+        "filename",
+        "coverage.xml"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://coverage.readthedocs.io/en/latest/config.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://coverage.readthedocs.io/en/latest/commands/cmd_xml.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "hosted_archived_replay": {
+    "source_revision": "2afa26791d1312606c2ad240b1a3f2cca504b027",
+    "checkout_revision": "468bb7c85310283ef4be8b560966d1c89fb40e30",
+    "verified_shards": 4,
+    "expected_shards": 5,
+    "source_files": 189,
+    "checked_active_main_unchanged": true,
+    "five_shard_request_rejected": true,
+    "archive_report_sha256": "5761673d9a01a089780d687a33ffd9544fbbd900cd99a1652eb578ed627cf919",
+    "live_mode_rejected_worktree_source_drift": true,
+    "abbreviated_revision_replay_passed": true
+  },
+  "focused_tests_passed": 107,
+  "verified_git_object_formats": [
+    "sha1",
+    "sha256"
+  ],
+  "previous_compaction_coverage": {
+    "revision": "7b6589c02010f0c4d8f178b71f4c6336fd96a7a7",
+    "source_files": 189,
+    "verified_shards": 5,
+    "collector": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47398953457/job/145281704967"
+  },
+  "published_baseline_distribution_replay": {
+    "revision": "f6e4d16a55bce8bb97511fefcc901c144fe7192c",
+    "build_python": "3.14.10",
+    "uv": "0.13.12",
+    "source_sha256": "ac76bd6a596f721fbc5335df48a5cf50d012eaa14ea819c9ccf2e773cd63ec19",
+    "wheel_sha256": "951b4b535c52a94623f03732a1001186542a7b3a7bf4ba9d6f04a38e21a27090",
+    "exact_committed_source_members": 225,
+    "generated_source_members": 7,
+    "source_file_modes": {
+      "0o644": 232
+    },
+    "wheel_metadata_members": 4,
+    "offline_reproduced": true,
+    "wheel_matches_sdist_rebuild": true,
+    "offline_runtime_dependency_counts": {
+      "3.11.18": 7,
+      "3.14.10": 6
+    },
+    "locked_build_distributions": 29
+  }
+}

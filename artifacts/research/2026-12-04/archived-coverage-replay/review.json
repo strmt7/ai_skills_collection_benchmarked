@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "f6e4d16a55bce8bb97511fefcc901c144fe7192c",
+  "scope": "Verify archived coverage reports from exact Git blobs while keeping the current checkout available for development.",
+  "source_sha256": {
+    "docs/coverage.md": "c41f3bc1b506fc907dbc067f4d987eed3694f04ca46a5297088c736989bd8c5c",
+    "docs/development-history.md": "ccb09004da220765b463ec078bfd1f90a49aac6d913ba73c0aff0a436f248f24",
+    "docs/development-status.md": "9d5599b521d0bfa8b588ece56eb21cc7af9d99c0ffe22eadd9f14de65f610e76",
+    "tests/test_coverage_bundle.py": "f1d085819b29756e17bcc085899c1a4a89fe978af91164f9ac8c4e28a6175186",
+    "tools/package_skills.py": "d0febda73291fe2ab2c20cd114edb2154c894696dd8cda7ef19df1feb179df7e",
+    "tools/validate_coverage_bundle.py": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+  },
+  "artifacts": {
+    "controls.json": "21b490c27c4b7b5f991db6299def46368f3ec0daf92e4c3b10034677a1bbedee"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 76,
+      "last_line": 83,
+      "sha256": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+    },
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 85,
+      "last_line": 85,
+      "sha256": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+    },
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 121,
+      "last_line": 122,
+      "sha256": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+    },
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 131,
+      "last_line": 141,
+      "sha256": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+    },
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 144,
+      "last_line": 144,
+      "sha256": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+    },
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 156,
+      "last_line": 166,
+      "sha256": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+    },
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 234,
+      "last_line": 234,
+      "sha256": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+    },
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 448,
+      "last_line": 448,
+      "sha256": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+    },
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 476,
+      "last_line": 477,
+      "sha256": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+    },
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 485,
+      "last_line": 492,
+      "sha256": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+    },
+    {
+      "path": "tools/validate_coverage_bundle.py",
+      "first_line": 494,
+      "last_line": 494,
+      "sha256": "cb7789ad367bf2972304141a63dbd0bca4db74483455100030514ee9e7e4ba71"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 274,
+      "last_line": 274,
+      "sha256": "d0febda73291fe2ab2c20cd114edb2154c894696dd8cda7ef19df1feb179df7e"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 327,
+      "last_line": 328,
+      "sha256": "d0febda73291fe2ab2c20cd114edb2154c894696dd8cda7ef19df1feb179df7e"
+    },
+    {
+      "path": "tests/test_coverage_bundle.py",
+      "first_line": 349,
+      "last_line": 349,
+      "sha256": "f1d085819b29756e17bcc085899c1a4a89fe978af91164f9ac8c4e28a6175186"
+    },
+    {
+      "path": "tests/test_coverage_bundle.py",
+      "first_line": 378,
+      "last_line": 381,
+      "sha256": "f1d085819b29756e17bcc085899c1a4a89fe978af91164f9ac8c4e28a6175186"
+    },
+    {
+      "path": "tests/test_coverage_bundle.py",
+      "first_line": 596,
+      "last_line": 653,
+      "sha256": "f1d085819b29756e17bcc085899c1a4a89fe978af91164f9ac8c4e28a6175186"
+    }
+  ]
+}

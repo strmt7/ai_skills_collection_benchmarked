@@ -346,7 +346,7 @@ def test_coverage_is_sealed_only_for_the_original_successful_run(bundle, monkeyp
 
 
 @pytest.fixture
-def committed_tool_checkout(tmp_path):
+def committed_tool_checkout(tmp_path, request):
     """Use a fresh Git fixture to exercise the producer's actual source discovery."""
     git = shutil.which("git")
     if git is None:
@@ -375,7 +375,10 @@ def committed_tool_checkout(tmp_path):
         "-c",
         "user.email=coverage-test@example.invalid",
     ]
-    for args in (["init", "--initial-branch=main"], ["add", "."], ["commit", "--no-verify", "-qm", "Fixture input"]):
+    initialize = ["init", "--initial-branch=main"]
+    if format_name := getattr(request, "param", None):
+        initialize.append("--object-format=" + format_name)
+    for args in (initialize, ["add", "."], ["commit", "--no-verify", "-qm", "Fixture input"]):
         subprocess.run([*git_cmd, *args], env=git_env, check=True, capture_output=True, timeout=30)
     return root
 
@@ -590,3 +593,61 @@ def test_coverage_parser_lock_matches_installed_test_dependency():
     installed_version = version("defusedxml")
     assert installed_version in parser.specifier
     assert installed_version in locked.specifier
+
+
+@pytest.mark.parametrize("committed_tool_checkout", ["sha1", "sha256"], indirect=True)
+def test_collector_replays_prior_commit_directly_from_git(committed_tool_checkout, tmp_path, capsys):
+    root = committed_tool_checkout
+    revision = coverage.source_revision(root)
+    directory = tmp_path / "archive"
+    report = directory / LINUX / "coverage.xml"
+    report.parent.mkdir(parents=True)
+    report.write_text(XML, encoding="utf-8")
+    measured = coverage.inspect_report(root, report, directory)
+    report.with_name(coverage.SHARD_RECEIPT).write_text(
+        json.dumps(coverage.shard_receipt(revision, LINUX, measured)), encoding="utf-8"
+    )
+    output = tmp_path / "bundle.json"
+    commands = [
+        "--root",
+        str(root),
+        "--directory",
+        str(directory),
+        "--expected-reports",
+        "1",
+        "--expected-lanes",
+        LINUX,
+        "--output",
+        str(output),
+    ]
+    assert coverage.main(commands) == 0
+    original = output.read_bytes()
+    capsys.readouterr()
+    (root / "tools/example.py").unlink()
+    coverage.git_output(
+        root,
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "user.name=Coverage Test Fixture",
+        "-c",
+        "user.email=coverage-test@example.invalid",
+        "commit",
+        "--no-verify",
+        "-qam",
+        "Remove example",
+    )
+    current = coverage.source_revision(root)
+    assert current != revision and coverage.git_output(root, "branch", "--show-current").strip() == b"main"
+    assert coverage.main(commands) == 1
+    assert "absent from the verified commit" in json.loads(capsys.readouterr().out)["errors"][0]
+    assert coverage.main([*commands, "--revision", revision[:12], "--check"]) == 0
+    assert json.loads(capsys.readouterr().out)["source_revision"] == revision
+    assert coverage.main([*commands, "--revision", revision]) == 0
+    assert output.read_bytes() == original
+    capsys.readouterr()
+    github = tmp_path / "github-output.txt"
+    assert coverage.main([*commands, "--revision", revision, "--github-output", str(github)]) == 1
+    assert not github.exists() and output.read_bytes() == original
+    assert json.loads(capsys.readouterr().out)["errors"] == ["Use a checked-out revision with --github-output"]
+    assert coverage.source_revision(root) == current

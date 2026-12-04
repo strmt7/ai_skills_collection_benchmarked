@@ -1219,6 +1219,11 @@
           "path": "artifacts/research/2026-12-04/release-validation-inputs/review.json",
           "sha256": "4a5951645906e7d8f1dc33512aba2ddc2dd979261ae160f3043146e91960e3ad",
           "scope": "Reuse the committed package test fixture and reject ambiguous release work-order fields before resolving prerequisite state."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/archived-coverage-replay/review.json",
+          "sha256": "4e768b96f0bbdcd25fdb0420cb35debbc2c07460f7b137e90170010b37f2ee28",
+          "scope": "Verify archived coverage reports from exact Git blobs while keeping the current checkout available for development."
         }
       ]
     },

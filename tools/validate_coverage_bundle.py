@@ -73,10 +73,16 @@ def source_revision(root: Path) -> str:
     subprocess.SubprocessError
         If the Git query fails.
     """
-    revision = git_output(root, "rev-parse", "--verify", "HEAD^{commit}").decode("ascii").strip()
-    if not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", revision):
+    return _resolve_revision(root, "HEAD")
+
+
+def _resolve_revision(root: Path, expression: str) -> str:
+    """Resolve one Git expression to its exact committed identity."""
+    revision = git_output(root, "rev-parse", "--verify", "--end-of-options", expression + "^{commit}")
+    commit = revision.decode("ascii").strip()
+    if not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", commit):
         raise ValueError("coverage checkout revision is not a Git object ID")
-    return revision
+    return commit
 
 
 def committed_tool_sources(root: Path, revision: str) -> dict[str, str]:
@@ -112,12 +118,9 @@ class _Source(NamedTuple):
     lines: int
 
 
-def _verified_tool_sources(root: Path, revision: str) -> Iterator[tuple[str, Path, bytes]]:
-    """Yield each checked-out Python file after comparing its raw Git object ID."""
-    algorithm = "sha1" if len(revision) == 40 else "sha256"
+def _tracked_tool_objects(root: Path, revision: str) -> Iterator[tuple[str, str]]:
+    """List the committed path and blob ID of each regular Python tool."""
     files = git_output(root, "ls-tree", "-rz", revision, "--", "tools/")
-    found = False
-    scope = root.resolve() / "tools"
     for entry in files.decode("utf-8").split("\0"):
         if not entry:
             continue
@@ -125,14 +128,20 @@ def _verified_tool_sources(root: Path, revision: str) -> Iterator[tuple[str, Pat
         if not name.endswith(".py"):
             continue
         mode, kind, oid = metadata.split()
+        if kind != "blob" or mode not in {"100644", "100755"}:
+            raise ValueError(f"coverage source must be a regular committed file: {name}")
+        yield name, oid
+
+
+def _verified_tool_sources(root: Path, revision: str) -> Iterator[tuple[str, Path, bytes]]:
+    """Yield each checked-out Python file after comparing its raw Git object ID."""
+    algorithm = "sha1" if len(revision) == 40 else "sha256"
+    found = False
+    scope = root.resolve() / "tools"
+    for name, oid in _tracked_tool_objects(root, revision):
         source = root / name
         resolved = source.resolve()
-        if (
-            kind != "blob"
-            or mode not in {"100644", "100755"}
-            or source.is_symlink()
-            or not resolved.is_relative_to(scope)
-        ):
+        if source.is_symlink() or not resolved.is_relative_to(scope):
             raise ValueError(f"coverage source must be a regular committed file: {name}")
         raw = source.read_bytes()
         header = f"blob {len(raw)}\0".encode("ascii")
@@ -144,6 +153,17 @@ def _verified_tool_sources(root: Path, revision: str) -> Iterator[tuple[str, Pat
         yield name, resolved, raw
     if not found:
         raise ValueError("no tracked Python tooling sources to measure")
+
+
+def _archived_tool_sources(root: Path, revision: str) -> Iterator[tuple[str, Path, bytes]]:
+    """Read exact archived source bytes in bounded Git blob batches."""
+    from package_skills import snapshot as git_snapshot
+
+    names = tuple(name for name, _ in _tracked_tool_objects(root, revision))
+    if not names:
+        raise ValueError("no tracked Python tooling sources to measure")
+    for name, _, _, raw in git_snapshot(root, revision, *names):
+        yield name, root / name, raw
 
 
 class CoverageElement(Protocol):
@@ -211,7 +231,7 @@ def _observed_sources(
         raise ValueError("coverage classes missing")
     sources: dict[str, str] = {}
     resolved_sources: set[Path] = set()
-    source_scope = (root / "tools").resolve()
+    source_scope = (root / "tools").resolve() if snapshot is None else root / "tools"
     total = covered = 0
     for item in classes:
         name = item.attrib["filename"]
@@ -425,6 +445,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument("--revision", help="Verify archived reports with source bytes from this Git revision")
     parser.add_argument("--expected-reports", type=int, required=True)
     parser.add_argument("--expected-lanes", nargs="+", default=())
     parser.add_argument("--output", type=Path, required=True)
@@ -452,7 +473,8 @@ def main(argv: list[str] | None = None) -> int:
     Notes
     -----
     Check mode compares the existing receipt. Write mode publishes a receipt
-    after validation. If requested, either mode appends verified upload paths
+    after validation. An explicit revision reads source from committed Git
+    blobs for archived reports. If requested, either mode appends verified upload paths
     to the GitHub output file after its receipt operation succeeds.
     """
     args = build_parser().parse_args(argv)
@@ -460,10 +482,16 @@ def main(argv: list[str] | None = None) -> int:
     errors: list[str] = []
     report: dict[str, Any] = {"reports": []}
     try:
-        revision = source_revision(args.root)
+        if args.revision is None:
+            revision = source_revision(args.root)
+            sources = _verified_tool_sources(args.root, revision)
+        else:
+            if args.github_output is not None:
+                raise ValueError("Use a checked-out revision with --github-output")
+            revision = _resolve_revision(args.root, args.revision)
+            sources = _archived_tool_sources(args.root, revision)
         snapshot = {
-            name: _Source(path, hashlib.sha256(raw).hexdigest(), len(raw.splitlines()))
-            for name, path, raw in _verified_tool_sources(args.root, revision)
+            name: _Source(path, hashlib.sha256(raw).hexdigest(), len(raw.splitlines())) for name, path, raw in sources
         }
         report, errors = validate_bundle(
             args.root,
