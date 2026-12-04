@@ -1263,6 +1263,7 @@
       "superseded_sources": [
         "artifacts/research/2026-12-02/publisher-report-review/census.py",
         "docs/development-status.md",
+        "tests/test_dependency_lock.py",
         "tests/test_report_publisher_cohort.py",
         "tools/report_publisher_cohort.py"
       ]
@@ -1865,6 +1866,7 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
+        "docs/development.md",
         "docs/skill-improvement-method.md",
         "tests/test_improvement_ledger.py",
         "tests/test_native_qualification_index.py",
@@ -1935,7 +1937,11 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/installation.md"
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "docs/repository-architecture-review.md",
+        "tools/verify_dependency_lock.py",
+        "tools/verify_dev_lock.py"
       ]
     },
     {
@@ -1999,6 +2005,17 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/uv-shared-pin/review.json",
+        "sha256": "e7a0e8321f77cb5543f7df9c82645013841d5dc6737dba661176f99586273200"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tools/verify_dev_lock.py"
       ]
     }
   ]

@@ -68,8 +68,9 @@ uv pip check
 With the declared packages already cached, add `--offline` to the sync and
 install commands for a disconnected replay. To refresh lock evidence, run
 `python tools/verify_dev_lock.py --json` with connectivity to the declared
-package source. That verifier resolves the seeded pins again and checks their
-hashes. The offline unit controls use synthetic wheels and require the pinned
+package source. That verifier reads the same uv version file as the workflow
+installers, resolves the seeded pins again, and checks their hashes. The
+offline unit controls use synthetic wheels and require the pinned
 uv for the Ruff and main validation jobs. Binary availability is checked for
 each supported runtime. The weekly and manual latest-compatible matrix has
 its own dependency resolution and evidence.
@@ -109,7 +110,9 @@ uv pip compile pyproject.toml --extra reports --universal --python-version 3.11.
 ```
 
 Keep shared pins aligned in the development, reporting and bootstrap locks.
-Verify the reporting layer in isolated supported environments. Run
+Verify the reporting layer in isolated supported environments. The seeded
+pip-tools check verifies that the project metadata and lock still match their
+original bytes after resolution. Run
 `uv pip check` and exercise a schema validation and a rendered report. Verify
 the combined installation through `./dev.ps1`. Preserve the report lock's
 recorded line endings when replacing the generated dependencies.

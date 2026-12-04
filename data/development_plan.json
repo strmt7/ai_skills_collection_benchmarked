@@ -844,7 +844,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Confirm the ordinary bootstrap, provider, and coverage jobs at the published uv 0.13.12 revision. Repeat managed crawler setup on a fresh supported Linux machine with its browser prerequisites, and complete the native LLVM 23.1.7 Windows controls.",
+      "next_action": "Confirm the ordinary bootstrap, provider, and coverage jobs at the published uv 0.13.12 revision. Repeat managed crawler setup on a fresh supported Linux machine with its browser prerequisites.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -1154,6 +1154,11 @@
           "path": "artifacts/research/2026-12-04/uv-shared-pin/review.json",
           "sha256": "e7a0e8321f77cb5543f7df9c82645013841d5dc6737dba661176f99586273200",
           "scope": "Shared uv 0.13.12 bootstrap pin, native Windows qualification, and offline Linux lock, CocoIndex, and Crawl4AI qualification."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/dependency-lock-inputs/review.json",
+          "sha256": "7aa357f5e25e4295af8311fbc45ad87f33c1ea6f00874a15afb388d8a8a281f7",
+          "scope": "Seeded dependency-lock verification, stable report projections, and shared uv version input."
         }
       ]
     },
@@ -1282,6 +1287,11 @@
           "path": "artifacts/research/2026-12-04/windows-package-diagnostic/review.json",
           "sha256": "a92e5f4c9ccc437acb64f1edfc64c2125e6a1ae0a6800b1d873ffe6cf9306548",
           "scope": "Portable staging diagnostics and the four independently verified Linux reports from the incomplete hosted run."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/work-order-report/review.json",
+          "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e",
+          "scope": "Read-only development work-order report, prerequisite topology, and focused release-readiness context."
         }
       ]
     },
@@ -1522,6 +1532,11 @@
           "path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json",
           "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a",
           "scope": "Complete Makefile publication and retry after interrupted output."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/work-order-report/review.json",
+          "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e",
+          "scope": "Read-only development work-order report, prerequisite topology, and focused release-readiness context."
         }
       ]
     },
@@ -1630,6 +1645,11 @@
           "path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json",
           "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693",
           "scope": "Exact publisher task metadata and frozen report validation."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/work-order-report/review.json",
+          "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e",
+          "scope": "Read-only development work-order report, prerequisite topology, and focused release-readiness context."
         }
       ]
     }

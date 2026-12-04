@@ -18,12 +18,38 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def requirement_lines(text: str) -> list[str]:
-    """Exclude generator metadata and resolver provenance, never requirements or hashes."""
+    """Normalize the lines that contribute to a requirement lock.
+
+    Parameters
+    ----------
+    text : str
+        Decoded requirements file text.
+
+    Returns
+    -------
+    list[str]
+        Nonempty requirement and option lines in file order with surrounding
+        whitespace removed. Comment lines are omitted.
+    """
     return [line.strip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
 
 
 def active_report_lines(text: str, environment: Mapping[str, str] | None = None) -> list[str]:
-    """Project a universal report lock onto the interpreter used by pip-tools."""
+    """Select the universal report requirements active for one interpreter.
+
+    Parameters
+    ----------
+    text : str
+        Decoded universal report lock, including any continuation lines.
+    environment : Mapping[str, str] or None
+        Overrides for marker values. None uses the current interpreter.
+
+    Returns
+    -------
+    list[str]
+        Active requirements with canonical package names and their hash lines,
+        in lock order. Requirement markers have already been evaluated.
+    """
     result = []
     active = True
     for line in requirement_lines(text):
@@ -42,9 +68,38 @@ def active_report_lines(text: str, environment: Mapping[str, str] | None = None)
 
 
 def verify(project: Path, lock: Path, extras: tuple[str, ...] = ("test", "lint", "security")) -> dict:
+    """Resolve selected project extras again and compare with the seeded lock.
+
+    Parameters
+    ----------
+    project : Path
+        Project metadata file to pass to pip-tools.
+    lock : Path
+        Existing requirements file used to seed package versions.
+    extras : tuple[str, ...]
+        Project optional dependency groups. The reports group by itself uses
+        the active requirements and hash lines for the running interpreter.
+
+    Returns
+    -------
+    dict
+        A validity flag and ordered errors. A failed resolver also includes
+        its bounded standard-error diagnostic.
+
+    Raises
+    ------
+    OSError
+        If an input or temporary resolver file cannot be accessed.
+    ValueError
+        If a lock cannot be decoded or a report requirement cannot be parsed.
+    subprocess.TimeoutExpired
+        If the resolver exceeds its execution limit.
+    """
     # Seed the resolver with the actual lock. Resolving an empty output instead
     # silently upgrades dependencies and confuses new releases with stale inputs.
     original = lock.read_bytes()
+    project_path = project.resolve(strict=True)
+    project_bytes = project_path.read_bytes()
     reports = extras == ("reports",)
     read_lines = active_report_lines if reports else requirement_lines
     expected = read_lines(original.decode("utf-8"))
@@ -70,7 +125,7 @@ def verify(project: Path, lock: Path, extras: tuple[str, ...] = ("test", "lint",
                 "--no-emit-trusted-host",
                 *(f"--extra={extra}" for extra in extras),
                 f"--output-file={candidate}",
-                str(project.resolve()),
+                str(project_path),
             ],
             capture_output=True,
             text=True,
@@ -80,9 +135,11 @@ def verify(project: Path, lock: Path, extras: tuple[str, ...] = ("test", "lint",
         )
         if result.returncode:
             return {"valid": False, "errors": ["dependency resolver failed"], "diagnostic": result.stderr[-4000:]}
+        same = expected == read_lines(candidate.read_text(encoding="utf-8"))
         if lock.read_bytes() != original:
             return {"valid": False, "errors": ["lock changed during verification"]}
-        same = expected == read_lines(candidate.read_text(encoding="utf-8"))
+        if project.resolve() != project_path or project_path.read_bytes() != project_bytes:
+            return {"valid": False, "errors": ["project changed during verification"]}
         return {"valid": same, "errors": [] if same else ["lock differs from seeded project resolution"]}
 
 

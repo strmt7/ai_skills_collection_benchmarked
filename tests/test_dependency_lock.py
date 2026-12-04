@@ -39,12 +39,14 @@ def test_resolver_is_seeded_and_original_is_never_rewritten(tmp_path, monkeypatc
 
 
 def test_resolver_failure_fails_closed(tmp_path, monkeypatch):
+    project = tmp_path / "pyproject.toml"
+    project.write_text("[project]\n", encoding="utf-8")
     lock = tmp_path / "requirements-lock.txt"
     lock.write_text("foo==1\n", encoding="utf-8")
     monkeypatch.setattr(
         lockcheck.subprocess, "run", lambda command, **kwargs: subprocess.CompletedProcess(command, 1, "", "failed")
     )
-    result = lockcheck.verify(tmp_path / "pyproject.toml", lock)
+    result = lockcheck.verify(project, lock)
     assert not result["valid"]
     assert result["diagnostic"] == "failed"
 
@@ -65,6 +67,24 @@ def test_report_lock_checks_report_extra_without_development_dependencies(tmp_pa
     monkeypatch.setattr(lockcheck.subprocess, "run", run)
     assert lockcheck.verify(project, lock, ("reports",))["valid"]
     assert lock.read_bytes() == original
+
+
+def test_report_lock_rejects_project_changes_during_resolution(tmp_path, monkeypatch):
+    project = tmp_path / "pyproject.toml"
+    project.write_text("[project]\n", encoding="utf-8")
+    lock = tmp_path / "reports.txt"
+    lock.write_bytes(b"pillow==13.0.0\n")
+
+    def run(command, **kwargs):
+        assert Path(command[-1]) == project.resolve()
+        project.write_text('[project]\nname = "changed"\n', encoding="utf-8")
+        return subprocess.CompletedProcess(command, 0, "", "")
+
+    monkeypatch.setattr(lockcheck.subprocess, "run", run)
+    assert lockcheck.verify(project, lock, ("reports",)) == {
+        "valid": False,
+        "errors": ["project changed during verification"],
+    }
 
 
 def test_report_extra_cli_reaches_seeded_verifier(tmp_path, monkeypatch, capsys):

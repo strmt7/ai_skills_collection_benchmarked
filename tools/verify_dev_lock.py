@@ -14,7 +14,9 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-UV_VERSION: str = json.loads((ROOT / "toolchains/bootstrap/manifest.json").read_bytes())["uv"]["version"]
+UV_VERSION: str = tomllib.loads((ROOT / "toolchains/bootstrap/uv.toml").read_text(encoding="utf-8"))[
+    "required-version"
+].removeprefix("==")
 MINIMUM_PYTHON = "3.11.18"
 
 

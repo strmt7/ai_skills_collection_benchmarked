@@ -232,6 +232,13 @@ for cohesive qualified batches.
 | P10: final refactor | Pending | P3, P5, P6, P7, P8 | Coherent final structure, migrations, archived evidence and short end-user README |
 | P11: readiness audit | Pending | P3, P6, P7, P8, P9, P10 | Exact-revision requirement audit and candid readiness report; no release |
 
+Print the current prerequisites for the release-readiness audit. The report
+validates the work order and shows the release hold and next action.
+
+```bash
+python tools/report_development_plan.py --task P11
+```
+
 A task changes state only when its acceptance evidence exists and is inspected.
 A partial success advances the recorded substep, not the whole package. Missing
 access, incompatible environments and interrupted commands remain explicit;
@@ -247,9 +254,10 @@ Do not wait on a supposed publisher job without an actual job identity.
 2. Freeze each P9 checkpoint with its Git modes. Run focused controls and the
    serial CPU suite, then publish through an expected-head update. Match
    available hosted coverage to the exact tooling blobs and retain failures.
-3. Qualify the latest Windows LLVM archive, matching DLL, and MSVC and SDK
-   prerequisites before advancing the compiler pin. Use the
-   [native testing guide](research-native-testing-contracts.md).
+3. Verify regular bootstrap and native provider jobs at each adopted
+   toolchain revision. Reproduce managed setup and recovery on supported hosts.
+   The Windows LLVM native-fuzzing qualification follows the held cybersecurity
+   scope. [Delivery steps](development-implementation-guide.md#p7-dependency-and-workflow-maintenance)
 4. Keep the original 12 tasks, 36 slots, and separate SkillsBench build-recovery
    frame. Complete P1 signed-in calibration and each P2 admission before P4.
    Retain both baselines and account for failed and missing attempts. Reserve

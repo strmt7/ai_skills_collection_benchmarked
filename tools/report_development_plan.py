@@ -1,0 +1,155 @@
+"""Summarize the development work order and its open prerequisites."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from graphlib import CycleError, TopologicalSorter
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAN = ROOT / "data/development_plan.json"
+STATES = {"complete", "active", "pending", "held"}
+
+
+def summarize(plan: object, task_id: str | None = None) -> dict[str, Any]:
+    """Validate the work-order coverage and describe its direct dependencies.
+
+    Parameters
+    ----------
+    plan : object
+        Decoded version 1 work order with requirement descriptions and tasks.
+    task_id : str or None
+        Optional exact task identifier. None selects all tasks in plan order.
+
+    Returns
+    -------
+    dict
+        Schema version, overall state, release hold, and selected tasks with
+        their direct prerequisites and requirement identifiers.
+
+    Raises
+    ------
+    ValueError
+        If the work order is invalid or the selected task is absent.
+    """
+    if not isinstance(plan, dict) or type(plan.get("schema_version")) is not int or plan["schema_version"] != 1:
+        raise ValueError("Expected a version 1 development work order")
+    requirements, tasks = plan.get("requirements"), plan.get("tasks")
+    if (
+        not isinstance(requirements, dict)
+        or not requirements
+        or any(not isinstance(item, str) or not item.strip() for pair in requirements.items() for item in pair)
+    ):
+        raise ValueError("Expected requirement identifiers and descriptions")
+    if not isinstance(tasks, list) or not tasks:
+        raise ValueError("Expected a nonempty development task list")
+    objective = plan.get("objective_status")
+    if not isinstance(objective, str) or not objective.strip():
+        raise ValueError("Expected an overall objective status")
+    release_hold = plan.get("release_hold")
+    if not isinstance(release_hold, bool):
+        raise ValueError("Expected a boolean release hold")
+
+    by_id: dict[str, dict[str, Any]] = {}
+    assigned: set[str] = set()
+    for task in tasks:
+        if not isinstance(task, dict):
+            raise ValueError("Expected a development task object")
+        name, title, status = (task.get(field) for field in ("id", "title", "status"))
+        if not isinstance(name, str) or not name.strip() or name in by_id:
+            raise ValueError(f"Invalid or duplicate task identifier: {name!r}")
+        if not isinstance(title, str) or not title.strip() or not isinstance(status, str) or status not in STATES:
+            raise ValueError(f"Invalid title or status for {name}")
+        if not isinstance(task.get("next_action", ""), str):
+            raise ValueError(f"Invalid next action for {name}")
+        for field in ("depends_on", "requirements"):
+            refs = task.get(field)
+            if not isinstance(refs, list) or any(not isinstance(ref, str) or not ref.strip() for ref in refs):
+                raise ValueError(f"Expected a list of identifiers for {name} {field}")
+            if len(set(refs)) != len(refs):
+                raise ValueError(f"Duplicate identifiers for {name} {field}")
+        unknown = set(task["requirements"]) - requirements.keys()
+        if unknown:
+            raise ValueError(f"Unknown requirements for {name}: {', '.join(sorted(unknown))}")
+        assigned.update(task["requirements"])
+        by_id[name] = task
+
+    graph = {name: task["depends_on"] for name, task in by_id.items()}
+    for name, dependencies in graph.items():
+        unknown = set(dependencies) - by_id.keys()
+        if unknown:
+            raise ValueError(f"Unknown prerequisites for {name}: {', '.join(sorted(unknown))}")
+    try:
+        tuple(TopologicalSorter(graph).static_order())
+    except CycleError as error:
+        raise ValueError("Development task prerequisites contain a cycle") from error
+    unassigned = requirements.keys() - assigned
+    if unassigned:
+        raise ValueError(f"Unassigned requirements: {', '.join(sorted(unassigned))}")
+    for name, task in by_id.items():
+        if task["status"] == "complete" and any(by_id[ref]["status"] != "complete" for ref in graph[name]):
+            raise ValueError(f"Completed task {name} still has open prerequisites")
+    if task_id is not None and task_id not in by_id:
+        raise ValueError(f"Unknown development task: {task_id}")
+
+    selected = by_id if task_id is None else {task_id: by_id[task_id]}
+    return {
+        "schema_version": 1,
+        "objective_status": objective,
+        "release_hold": release_hold,
+        "tasks": [
+            {
+                "id": name,
+                "title": task["title"],
+                "status": task["status"],
+                "depends_on": [{"id": ref, "status": by_id[ref]["status"]} for ref in graph[name]],
+                "requirements": task["requirements"],
+                "next_action": task.get("next_action", ""),
+            }
+            for name, task in selected.items()
+        ],
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Print the validated work order or one task and its prerequisites.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero for a valid work order and one for invalid or unreadable input.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, default=PLAN, help="Development work-order JSON")
+    parser.add_argument("--task", help="Limit output to one task identifier")
+    parser.add_argument("--json", action="store_true", help="Emit a JSON report")
+    args = parser.parse_args(argv)
+    try:
+        report = summarize(json.loads(args.plan.read_bytes()), args.task)
+    except (OSError, ValueError) as error:
+        print(json.dumps({"errors": [str(error)]}) if args.json else str(error))
+        return 1
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False))
+    else:
+        if report["release_hold"]:
+            print("Release publication is held.")
+        for task in report["tasks"]:
+            print(f"{task['id']}  {task['status']}  {task['title']}")
+            if pending := [ref for ref in task["depends_on"] if ref["status"] != "complete"]:
+                print("  Open prerequisites " + ", ".join(f"{ref['id']} ({ref['status']})" for ref in pending))
+            if task["next_action"]:
+                print(f"  {task['next_action']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

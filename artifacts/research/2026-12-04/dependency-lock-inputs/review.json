@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "7b01a77ab12977252061395a6f048eadd1e2de3d",
+  "scope": "Seeded dependency-lock verification, stable report projections, and shared uv version input.",
+  "source_sha256": {
+    "docs/development.md": "1c273b571f6515fe84853d7947617038729d9c934550b197e1400e6480420d34",
+    "docs/repository-architecture-review.md": "2ec878ad511e4b15bb9f79ae59242988cf624dbc3c409c08f71ad125aac05f4a",
+    "tests/test_dependency_lock.py": "04d32fe88cc8fdc91325983004640725bbf75e7a36de8a54454e5c925d4a46e9",
+    "tools/verify_dependency_lock.py": "72e7a0074203b66dd87d9d7cac993be4b4dc6da34f7008a0009ba8d741f9f18d",
+    "tools/verify_dev_lock.py": "a7d8dc814bcca5d6bbc9906543f591d4e2df0df8b900ac07a2d11e574d7c73b6"
+  },
+  "artifacts": {
+    "controls.json": "8c666e74824c346a783b45cc7dbcfb89562de513cd778a8c076002f9f251aefd"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tests/test_dependency_lock.py",
+      "first_line": 1,
+      "last_line": 151,
+      "sha256": "f61ebfb51cb93ef4192dab3e27dea9c1b8df1b2b9e737b18300c6fd4a2cf37c9"
+    },
+    {
+      "path": "tools/verify_dependency_lock.py",
+      "first_line": 1,
+      "last_line": 130,
+      "sha256": "87da566bd6dd55413c9e7a056a13ed70abb0645a7b1862b3b93d740308ac1c73"
+    },
+    {
+      "path": "tools/verify_dev_lock.py",
+      "first_line": 1,
+      "last_line": 228,
+      "sha256": "76b3d9ac7163a41a44c0e32a2ea4ec30ea2382d1a4befdb093a782947f139988"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_dependency_lock.py",
+      "first_line": 1,
+      "last_line": 171,
+      "sha256": "04d32fe88cc8fdc91325983004640725bbf75e7a36de8a54454e5c925d4a46e9"
+    },
+    {
+      "path": "tools/verify_dependency_lock.py",
+      "first_line": 1,
+      "last_line": 187,
+      "sha256": "72e7a0074203b66dd87d9d7cac993be4b4dc6da34f7008a0009ba8d741f9f18d"
+    },
+    {
+      "path": "tools/verify_dev_lock.py",
+      "first_line": 1,
+      "last_line": 230,
+      "sha256": "a7d8dc814bcca5d6bbc9906543f591d4e2df0df8b900ac07a2d11e574d7c73b6"
+    }
+  ]
+}

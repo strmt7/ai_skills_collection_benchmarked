@@ -707,16 +707,6 @@
       ]
     },
     {
-      "id": "publisher-report-review",
-      "review": {
-        "path": "artifacts/research/2026-12-02/publisher-report-review/review.json",
-        "sha256": "2ce74cc46b61a8e3f519c924a31a362c7f456fdb87bf963b45c81f2af7b19547"
-      },
-      "sources": [
-        "tests/test_dependency_lock.py"
-      ]
-    },
-    {
       "id": "native-receipt-write-review",
       "review": {
         "path": "artifacts/research/2026-12-02/native-receipt-write-review/review.json",
@@ -1216,7 +1206,6 @@
       "sources": [
         "tools/validate_catalog.py",
         "tests/test_catalog_reference_validation.py",
-        "docs/development.md",
         "tools/_overlay_inventory.py",
         "tools/validate_improved_skills.py",
         "tests/test_improved_skills.py"
@@ -1347,8 +1336,6 @@
       },
       "sources": [
         "docs/development-handoff.md",
-        "docs/improvement-plan.md",
-        "docs/repository-architecture-review.md",
         "tests/test_benchmark_artifacts.py",
         "tests/test_native_qualification_index.py",
         "tools/archive_catalog_source.py",
@@ -1358,9 +1345,7 @@
         "tools/run_static_benchmarks.py",
         "tools/validate_agent_tool_policy.py",
         "tools/validate_native_qualification_index.py",
-        "tools/validate_source_lock.py",
-        "tools/verify_dependency_lock.py",
-        "tools/verify_dev_lock.py"
+        "tools/validate_source_lock.py"
       ]
     },
     {
@@ -1483,14 +1468,40 @@
         "sha256": "e7a0e8321f77cb5543f7df9c82645013841d5dc6737dba661176f99586273200"
       },
       "sources": [
-        "docs/development-history.md",
         "docs/development-implementation-guide.md",
-        "docs/development-status.md",
         "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/uv.toml",
         "toolchains/crawl4ai/README.md"
       ]
+    },
+    {
+      "id": "dependency-lock-inputs",
+      "review": {
+        "path": "artifacts/research/2026-12-04/dependency-lock-inputs/review.json",
+        "sha256": "7aa357f5e25e4295af8311fbc45ad87f33c1ea6f00874a15afb388d8a8a281f7"
+      },
+      "sources": [
+        "docs/development.md",
+        "docs/repository-architecture-review.md",
+        "tests/test_dependency_lock.py",
+        "tools/verify_dependency_lock.py",
+        "tools/verify_dev_lock.py"
+      ]
+    },
+    {
+      "id": "work-order-report",
+      "review": {
+        "path": "artifacts/research/2026-12-04/work-order-report/review.json",
+        "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "tests/test_development_plan_report.py",
+        "tools/report_development_plan.py"
+      ]
     }
   ],
-  "history_sha256": "f974e5fb3fcb69507704305a953413a317c29af96efeda7b55fb6a9e99237ab7"
+  "history_sha256": "d5275a2d7279d252f9cb52feb40deaafe75cc9710b4681f17f37b2f418ac8bc2"
 }

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "7b01a77ab12977252061395a6f048eadd1e2de3d",
+  "scope": "Read-only development work-order report, prerequisite topology, and focused release-readiness context.",
+  "source_sha256": {
+    "docs/development-history.md": "786235cb775b91ba0e5b73fb95c9166fb973353def75713f50646cb4a9fe17ae",
+    "docs/development-status.md": "24f56c47a161c63fa60bb3a95e6e7aab6d20f9303650bce86edfdc99224a1dfa",
+    "docs/improvement-plan.md": "89810cc09d51fcaca5a82e702684fd28e18d50688a4aecabc7fe98efb462ca76",
+    "tests/test_development_plan_report.py": "ced55f2ffc6760ffd5e6cce9bd2fa77849ea2454c41358c59b43e60a7eb54444",
+    "tools/report_development_plan.py": "5926b1935ab84ce26731d804036e2c2fce1a0b091677aab805b6022ed43ad2e1"
+  },
+  "artifacts": {
+    "controls.json": "522163427d3a26293a7271fa94cdbcf71bd16c3e328ccf4483f5a7a3bb5bdb46"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_development_plan_report.py",
+      "first_line": 1,
+      "last_line": 93,
+      "sha256": "ced55f2ffc6760ffd5e6cce9bd2fa77849ea2454c41358c59b43e60a7eb54444"
+    },
+    {
+      "path": "tools/report_development_plan.py",
+      "first_line": 1,
+      "last_line": 155,
+      "sha256": "5926b1935ab84ce26731d804036e2c2fce1a0b091677aab805b6022ed43ad2e1"
+    }
+  ]
+}

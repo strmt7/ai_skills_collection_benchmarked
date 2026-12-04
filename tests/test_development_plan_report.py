@@ -1,0 +1,93 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+from report_development_plan import PLAN, main, summarize
+
+
+@pytest.fixture
+def plan() -> dict[str, Any]:
+    return {
+        "schema_version": 1,
+        "objective_status": "active_and_incomplete",
+        "release_hold": True,
+        "requirements": {"R1": "Keep the original", "R2": "Verify maintained output"},
+        "tasks": [
+            {"id": "P0", "title": "Read inputs", "status": "complete", "depends_on": [], "requirements": ["R1"]},
+            {
+                "id": "P1",
+                "title": "Verify output",
+                "status": "held",
+                "depends_on": ["P0"],
+                "requirements": ["R2"],
+                "next_action": "Complete the scoped output check.",
+            },
+            {"id": "P2", "title": "Audit", "status": "pending", "depends_on": ["P1"], "requirements": ["R1", "R2"]},
+        ],
+    }
+
+
+def test_selects_one_task_with_current_prerequisite_state(plan: dict[str, Any]) -> None:
+    report = summarize(plan, "P2")
+    assert report["objective_status"] == "active_and_incomplete"
+    assert report["release_hold"] is True
+    assert report["tasks"] == [
+        {
+            "id": "P2",
+            "title": "Audit",
+            "status": "pending",
+            "depends_on": [{"id": "P1", "status": "held"}],
+            "requirements": ["R1", "R2"],
+            "next_action": "",
+        }
+    ]
+    assert [task["id"] for task in summarize(plan)["tasks"]] == ["P0", "P1", "P2"]
+
+
+@pytest.mark.parametrize(
+    ("row", "field", "replacement", "message"),
+    [
+        (2, "id", "P1", "duplicate task identifier"),
+        (2, "depends_on", ["P9"], "Unknown prerequisites"),
+        (1, "depends_on", ["P2"], "prerequisites contain a cycle"),
+        (2, "depends_on", ["P1", "P1"], "Duplicate identifiers"),
+        (1, "requirements", ["R9"], "Unknown requirements"),
+        (2, "status", "complete", "still has open prerequisites"),
+    ],
+)
+def test_rejects_inconsistent_development_graph(
+    plan: dict[str, Any], row: int, field: str, replacement: str | list[str], message: str
+) -> None:
+    plan["tasks"][row][field] = replacement
+    with pytest.raises(ValueError, match=message):
+        summarize(plan)
+
+
+def test_rejects_requirement_without_work_package(plan: dict[str, Any]) -> None:
+    plan["requirements"]["R3"] = "Add an uncovered requirement"
+    with pytest.raises(ValueError, match="Unassigned requirements"):
+        summarize(plan)
+
+
+def test_current_work_order_reconciles_every_requirement() -> None:
+    order = json.loads(PLAN.read_bytes())
+    report = summarize(order)
+    assert set(order["requirements"]) == {item for task in report["tasks"] for item in task["requirements"]}
+    audit = summarize(order, "P11")["tasks"][0]
+    actual = {task["id"]: task["status"] for task in order["tasks"]}
+    assert all(actual[item["id"]] == item["status"] for item in audit["depends_on"])
+
+
+def test_json_cli_selects_or_reports_missing_task(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], plan: dict[str, Any]
+) -> None:
+    path = tmp_path / "plan.json"
+    path.write_text(json.dumps(plan), encoding="utf-8")
+    args = ["--plan", str(path), "--json", "--task"]
+    assert main([*args, "P2"]) == 0
+    assert json.loads(capsys.readouterr().out)["tasks"][0]["id"] == "P2"
+    assert main([*args, "P9"]) == 1
+    assert json.loads(capsys.readouterr().out) == {"errors": ["Unknown development task: P9"]}

@@ -18,6 +18,19 @@ The checkpoint record lists each commit and its verification results. [Developme
 
 ## Integration evidence
 
+The dependency-lock verifier checks the project and lock again after
+resolution. A real offline pip-tools fixture reproduced the original
+passing result after a project edit. The revised command returned an error,
+and its output for unchanged inputs matched. The developer verifier reads
+the same 31-byte uv version file as the workflow installers.
+[Resolver controls](../artifacts/research/2026-12-04/dependency-lock-inputs/controls.json)
+
+The work-order report lists the current status of each prerequisite and
+checks for incomplete references and cycles. The P11 report used 354
+pinned WordPiece tokens compared with 33,097 in the complete work order
+at `7b01a77a`.
+[Current audit steps](improvement-plan.md#p11--exact-revision-readiness-evaluation-without-releasing) · [Report controls](../artifacts/research/2026-12-04/work-order-report/controls.json)
+
 The publisher report rejects inconsistent task metadata and attempt counts.
 The recorded 12-task, 36-slot report reproduced its original bytes.
 [Publisher report controls](../artifacts/research/2026-12-04/publisher-cohort-record-contract/controls.json)
@@ -370,8 +383,8 @@ Use exact official artifacts and run the compatibility controls for each
 affected platform before changing dependency pins. For the shared uv update,
 check the regular bootstrap, provider, and coverage runs at the published
 revision. The pre-adoption Windows and Linux controls are linked above.
-The LLVM 23.1.7 Windows AMD64 archive passed inspection on Linux. Complete
-the 11 native Windows controls before changing the existing LLVM 23.1.6 pin.
+The LLVM 23.1.7 Windows AMD64 archive passed inspection on Linux. The
+Windows native-fuzzing qualification follows the held cybersecurity scope.
 [Dependency steps](development-implementation-guide.md#p7-dependency-and-workflow-maintenance) · [LLVM steps](development-implementation-guide.md#pending-llvm-windows-qualification)
 
 ### Locked release build and source archive
