@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "7402d15b740b23d8888bae681dff0c64ce25f6be",
+  "scope": "Resolve a direct ZIP assembly input to the committed revision stored in its manifest.",
+  "source_sha256": {
+    "docs/development-history.md": "d7542143cf87f4729969af112c8dc839ad1f65463c4f9fb1cdf5fabd6ebce91d",
+    "docs/development-status.md": "938cbf39643df585d9394a7400fa0b0ea2a727d8139bbe61650b6f20586b6e6b",
+    "tests/test_package_skills.py": "33abe7f6169f06f03342725abb7a8bfa7132a34349876a717e7f962366374941",
+    "tools/package_skills.py": "a4a74e89b05a5081cc430114bed805e026de6fb34a2790d77fd3293596e4d5b5"
+  },
+  "artifacts": {
+    "controls.json": "afd38ee18f515331f247abfb35c9f097ff116562e63fa4bfbbf06dd2bb9aaa82"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 338,
+      "last_line": 352,
+      "sha256": "33abe7f6169f06f03342725abb7a8bfa7132a34349876a717e7f962366374941"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 766,
+      "last_line": 793,
+      "sha256": "a4a74e89b05a5081cc430114bed805e026de6fb34a2790d77fd3293596e4d5b5"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 810,
+      "last_line": 811,
+      "sha256": "a4a74e89b05a5081cc430114bed805e026de6fb34a2790d77fd3293596e4d5b5"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 832,
+      "last_line": 833,
+      "sha256": "a4a74e89b05a5081cc430114bed805e026de6fb34a2790d77fd3293596e4d5b5"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 840,
+      "last_line": 841,
+      "sha256": "a4a74e89b05a5081cc430114bed805e026de6fb34a2790d77fd3293596e4d5b5"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1353,
+      "last_line": 1353,
+      "sha256": "a4a74e89b05a5081cc430114bed805e026de6fb34a2790d77fd3293596e4d5b5"
+    }
+  ]
+}

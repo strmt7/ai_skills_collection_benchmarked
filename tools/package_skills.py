@@ -763,6 +763,34 @@ def _maintained_wrapper(data: bytes, details: dict[str, Any]) -> bytes:
     ).encode()
 
 
+def _resolve_package_commit(root: Path, revision: str) -> str:
+    """Resolve a Git revision to the full commit ID stored in a package.
+
+    Parameters
+    ----------
+    root : Path
+        Collection Git checkout containing the requested revision.
+    revision : str
+        Git revision or commit ID to resolve exactly once.
+
+    Returns
+    -------
+    str
+        Full lowercase SHA-1 of the collection commit.
+
+    Raises
+    ------
+    ValueError
+        If Git reports a commit ID the package manifest cannot represent.
+    subprocess.SubprocessError
+        If the input cannot be resolved to a commit.
+    """
+    commit = git_bytes(root, "rev-parse", "--verify", "--end-of-options", f"{revision}^{{commit}}").decode().strip()
+    if re.fullmatch(r"[0-9a-f]{40}", commit) is None:
+        raise ValueError("An immutable collection revision is required")
+    return commit
+
+
 def assemble(
     root: Path,
     revision: str,
@@ -779,7 +807,8 @@ def assemble(
     root : Path
         Collection Git checkout containing the required package inputs.
     revision : str
-        Commit supplying the catalog, selected packages and tool runtime.
+        Git revision supplying the catalog, selected packages and tool runtime.
+        A symbolic or abbreviated revision is resolved before any package inputs are read.
     identifiers : list[str]
         Exact catalog IDs to include.
     output : Path
@@ -800,12 +829,16 @@ def assemble(
     ValueError
         If package inputs are inconsistent or the uncompressed members,
         including the manifest, exceed the package budget.
+    subprocess.SubprocessError
+        If Git cannot resolve the supplied revision or read its package inputs.
 
     Notes
     -----
     Use `export` to verify the ZIP in private staging before publishing it
     to the caller's output path.
     """
+    if re.fullmatch(r"[0-9a-f]{40}", revision) is None:
+        revision = _resolve_package_commit(root, revision)
     rows = selected_rows(root, revision, identifiers)
     overlays = _select_maintained(root, revision, rows) if maintained else {}
     files: dict[str, Any] = {}
@@ -1317,9 +1350,7 @@ def export(
     """
     if output.suffix.lower() != ".zip" or output.is_symlink() or output.exists():
         raise ValueError("Choose a new .zip output file")
-    revision = git_bytes(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
-    if re.fullmatch(r"[0-9a-f]{40}", revision) is None:
-        raise ValueError("An immutable collection revision is required")
+    revision = _resolve_package_commit(root, "HEAD")
     with _stage_beside(output, ".skill-package-") as scratch:
         package = Path(scratch) / "package.zip"
         assemble(root, revision, identifiers, package, linux_cocoindex=linux_cocoindex, maintained=maintained)

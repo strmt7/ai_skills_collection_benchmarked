@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "7402d15b740b23d8888bae681dff0c64ce25f6be",
+  "scope": "Resolve a direct ZIP assembly input to the committed revision stored in its manifest.",
+  "official_primary_sources": [
+    {
+      "source": "git-rev-parse",
+      "url": "https://git-scm.com/docs/git-rev-parse",
+      "sha256": "8718e9a911dadc7cdff4da3d53c1be073f6625ecaf56ae2381cb40eeb4bc4909",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "--verify",
+        "--end-of-options",
+        "^{commit}",
+        "object name"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://git-scm.com/docs/git-rev-parse",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "baseline_rejected_in_verification": [
+    "HEAD",
+    "abbreviated commit"
+  ],
+  "verified_identical_to_canonical_export": [
+    "HEAD",
+    "abbreviated commit"
+  ],
+  "focused_tests_passed": 60,
+  "typing_targets": [
+    "3.11",
+    "3.14"
+  ],
+  "preceding_checkpoint_detached_package": {
+    "collection_commit": "7402d15b740b23d8888bae681dff0c64ce25f6be",
+    "skills": 1,
+    "files": 74,
+    "sha256": "c8b3740ce98156c61dc07b014444e6d78b66332572ed80349ea76693f99f17af",
+    "variant": "maintained",
+    "verified_maintained_files": 6,
+    "bundled_helper_matches_repository": true,
+    "generated_review_sha256": "f2bcceb0e1ea2b0c7762ce5aed44bf538afc6e8e6fe9878e48d7d5953115148e",
+    "detached_review_check": true
+  },
+  "callable_contract_census": {
+    "tracked_python_files": 192,
+    "public_callables": 1216,
+    "with_docstrings": 560,
+    "with_parameter_section": 243,
+    "with_return_or_yield_section": 254,
+    "entrypoints_missing_applicable_sections": 160
+  }
+}

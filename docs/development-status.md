@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `66e4603fa9fbb72c986aca544224d90c9c77aa46` as its published code baseline. The current update covers review, badge and upstream inventory command contracts. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/66e4603fa9fbb72c986aca544224d90c9c77aa46) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `7402d15b740b23d8888bae681dff0c64ce25f6be` as its published code baseline. The current update binds direct ZIP assembly to the resolved commit before it reads package inputs. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/7402d15b740b23d8888bae681dff0c64ce25f6be) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -167,6 +167,8 @@ The effective ledger and the work order distinguish research, implementation, an
 
 ## Callable and documentation review
 
+The published CLI checkpoint documents 560 of 1,216 public callables across 192 tracked Python files. 160 entry points are missing applicable parameter or output sections. [Current callable totals](../artifacts/research/2026-12-04/portable-package-revision-contract/controls.json)
+
 The current review documents 17 callables across the standalone review, README badge, upstream comparison and inventory verification tools. The bundled review script matches its maintained copy. Help and invalid-argument bytes and exit status match the prior versions across all five scripts. New upstream comparisons record the revised implementation checksum. Continue with the remaining public command contracts in the exact-revision inventory. [Offline CLI controls](../artifacts/research/2026-12-04/offline-cli-docstring-contracts/controls.json)
 
 The maintained census reads both qualification layouts. At `7ce1a865`, it found 11,686 source-bound reviewed lines across 77 files, with 76 files fully covered. The summary uses 164 pinned WordPiece tokens, and the detailed report uses 4,358. [Census controls](../artifacts/research/2026-12-04/maintained-review-census/controls.json) · [Commands](development-implementation-guide.md#whole-repository-code-and-architecture-review)
@@ -192,6 +194,8 @@ through their producers. Keep source mirrors, license notices and historical
 benchmark evidence fixed. [Architecture work order](../data/development_plan.json)
 
 ## Installation and developer setup review
+
+Direct assembly accepts `HEAD` and abbreviated commit names. It resolves them before reading the ZIP inputs and records the full commit ID. Both forms produced the same bytes and verified report as a regular export. [Package revision controls](../artifacts/research/2026-12-04/portable-package-revision-contract/controls.json)
 
 The ZIP CLI reports unsupported archive versions consistently. The
 assembler and verifier count the manifest within the same 512 MiB limit.

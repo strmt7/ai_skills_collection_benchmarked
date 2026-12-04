@@ -1532,9 +1532,7 @@
         "sha256": "f31083c0fffd18b3b8a6e19c741a8b192c2125b64972c750bac1846dba40a924"
       },
       "sources": [
-        "docs/installation.md",
-        "tests/test_package_skills.py",
-        "tools/package_skills.py"
+        "docs/installation.md"
       ]
     },
     {
@@ -1545,8 +1543,6 @@
       },
       "sources": [
         "data/improved_skills_manifest.json",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/documentation-guide.md",
         "included/improved/skills/skill-authoring-current/scripts/build_skill_review.py",
         "tools/build_skill_review.py",
@@ -1554,7 +1550,20 @@
         "tools/update_readme_badges.py",
         "tools/verify_upstream_skill_inventory.py"
       ]
+    },
+    {
+      "id": "portable-package-revision-contract",
+      "review": {
+        "path": "artifacts/research/2026-12-04/portable-package-revision-contract/review.json",
+        "sha256": "3fbdf1221cff7a0b23af5aefcc4c245ee2f2af1f9b0e57c23eb70935c3617554"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "7988a8e01b7736ac5987e22374531403cca471d471f7ca85d79647988bd503ea"
+  "history_sha256": "37c1e55829e79dd5c50f1a20519b92ef69f1734278361e42fa76f8bc0e3f1c23"
 }

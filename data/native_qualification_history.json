@@ -2106,6 +2106,18 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/offline-cli-docstring-contracts/review.json",
+        "sha256": "f5a99b028b5ed182711fa863dfe101aa289c9247024a76703d78a7e5296f65c4"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
         "docs/development-status.md"
       ]
     }

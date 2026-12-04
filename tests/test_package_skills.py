@@ -337,6 +337,21 @@ def test_package_cli_reports_the_requested_output_parent(
         assert not parent.exists()
 
 
+@pytest.mark.parametrize("revision_input", ["HEAD", "abbreviated"])
+def test_assembly_resolves_the_revision_before_recording_it(
+    published_source: Path, tmp_path: Path, revision_input: str
+) -> None:
+    exported = tmp_path / "exported.zip"
+    expected = package_skills.export(published_source, [ENTRY["id"]], exported)
+    assembled = tmp_path / "assembled.zip"
+    revision = expected["collection_commit"][:12] if revision_input == "abbreviated" else revision_input
+
+    package_skills.assemble(published_source, revision, [ENTRY["id"]], assembled)
+
+    assert package_skills.verify(assembled) == expected
+    assert assembled.read_bytes() == exported.read_bytes()
+
+
 def test_assembly_and_verification_use_the_same_manifest_byte_budget(
     published_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
