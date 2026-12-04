@@ -109,6 +109,32 @@ def test_check_is_read_only_and_input_is_never_overwritten(tmp_path: Path) -> No
     assert source.read_bytes() == original
 
 
+def test_checks_a_receipt_larger_than_the_valid_input_frame(tmp_path: Path) -> None:
+    source = tmp_path / "frame.json"
+    receipt = tmp_path / "selection.json"
+    frame = metadata()
+    exposures = 1900
+    frame["tasks_by_difficulty"] = {
+        "1": list(range(1, exposures + 9)),
+        "2": list(range(10001, 10009)),
+        "3": list(range(20001, 20009)),
+    }
+    frame["previous_exposures"] = [{"task_num": task, "reason": "x" * 512} for task in range(1, exposures + 1)]
+    contents = json.dumps(frame, separators=(",", ":")).encode("utf-8")
+    assert len(contents) <= schedule.MAX_FRAME_BYTES
+    source.write_bytes(contents)
+    arguments = ["--frame", str(source), "--output", str(receipt)]
+    assert schedule.main(arguments) == 0
+    original = receipt.read_bytes()
+    assert len(original) > schedule.MAX_FRAME_BYTES + 1
+    assert schedule.main([*arguments, "--check"]) == 0
+    assert receipt.read_bytes() == original
+    extra = original + b"\n"
+    receipt.write_bytes(extra)
+    assert schedule.main([*arguments, "--check"]) == 1
+    assert receipt.read_bytes() == extra
+
+
 def test_checked_in_publisher_schedule_reproduces() -> None:
     assert schedule.main(["--check"]) == 0
     selection = json.loads((schedule.PILOT / "selection.json").read_bytes())

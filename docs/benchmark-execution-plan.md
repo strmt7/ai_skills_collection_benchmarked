@@ -325,6 +325,11 @@ Verify the checked-in schedule from the metadata-only publisher frame.
 python tools/select_testeval_tasks.py --check
 ```
 
+The 1 MiB input budget applies to the publisher frame. The receipt check
+compares the complete serialized output, including previous exposure records.
+A 1,037,666-byte fixture produced a 1,081,830-byte receipt and passed the
+read-only replay. [Selection controls](../artifacts/research/2026-12-04/native-task-selection-commands/controls.json)
+
 The pilot contains public development tasks, including examples used in
 model-free grader controls. The schedule establishes the assignments alone.
 Native execution still requires the declared model, subject runtime, independent

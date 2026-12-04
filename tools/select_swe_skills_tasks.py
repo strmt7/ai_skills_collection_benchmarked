@@ -19,10 +19,28 @@ CONDITIONS = ("default", "karpathy", "collection")
 
 
 def select_tasks(raw: bytes, *, seed: str, count: int, exclusions: Any) -> dict[str, Any]:
-    """Rank declared source groups and take one skill/batch cell per group.
+    """Rank repository groups and select one skill and batch per group.
 
-    This is a deterministic development design, not proof of random sampling,
-    independent tasks, preregistration timing or a qualified model launcher.
+    Parameters
+    ----------
+    raw : bytes
+        UTF-8 publisher metadata frame in the supported JSON format.
+    seed : str
+        Explicit lowercase SHA-256 seed used to rank groups, cells and orders.
+    count : int
+        Number of repository groups to select, from one through 1,000.
+    exclusions : dict
+        Skill IDs mapped to nonempty reasons for prior exclusion.
+
+    Returns
+    -------
+    dict
+        Frozen metadata, selected task identities, condition orders and schedule counters.
+
+    Raises
+    ------
+    ValueError
+        If the frame, seed, exclusions or requested group count are invalid.
     """
     if not isinstance(seed, str) or re.fullmatch(r"[0-9a-f]{64}", seed) is None:
         raise ValueError("Selection seed must be an explicit lowercase SHA-256 value")
@@ -115,6 +133,13 @@ def _read(path: Path) -> bytes:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the command parser for repository-grouped selection.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the metadata frame, exclusions, seed, task count, output and check option.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frame", type=Path, required=True)
     parser.add_argument("--exclusions", type=Path, required=True, help="JSON skill ID to predeclared exclusion reason")
@@ -128,6 +153,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Create or verify the frozen development selection receipt.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for a saved or matching receipt, or one for a JSON error on standard output.
+
+    Raises
+    ------
+    SystemExit
+        If argparse prints help or rejects the command arguments.
+    """
     args = build_parser().parse_args(argv)
     try:
         if args.output.resolve() in {args.frame.resolve(), args.exclusions.resolve()}:

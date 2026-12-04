@@ -24,6 +24,27 @@ ROW = re.compile(r"\((-?[0-9]+),([0-9]+)\)")
 
 
 def pinned(path: Path, expected: str) -> bytes:
+    """Read and verify a single pinned reconstruction input.
+
+    Parameters
+    ----------
+    path : pathlib.Path
+        File to read as raw bytes.
+    expected : str
+        Expected lowercase SHA-256 of the entire file.
+
+    Returns
+    -------
+    bytes
+        The original file contents.
+
+    Raises
+    ------
+    OSError
+        If the file cannot be read.
+    ValueError
+        If the input bytes differ from the expected digest.
+    """
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError(f"Unexpected input bytes: {path.name}")
@@ -31,7 +52,25 @@ def pinned(path: Path, expected: str) -> bytes:
 
 
 def longest_stage(timestamps: list[int], *, split_on_equal: bool) -> int:
-    """Return the largest session, counting every submitted event separately."""
+    """Find the largest session of submitted events.
+
+    Parameters
+    ----------
+    timestamps : list of int
+        One or more event timestamps in microseconds, in any order.
+    split_on_equal : bool
+        Start a new session at a ten-minute gap when true, or after it when false.
+
+    Returns
+    -------
+    int
+        The largest event count across sessions, including repeated timestamps.
+
+    Raises
+    ------
+    ValueError
+        If no events were supplied.
+    """
     if not timestamps:
         raise ValueError("A stage requires at least one observed submission")
     ordered = sorted(timestamps)
@@ -45,10 +84,33 @@ def longest_stage(timestamps: list[int], *, split_on_equal: bool) -> int:
 
 
 def parse_events(data: bytes, event_column: int, event_type: str) -> dict[int, list[int]]:
+    """Group matching compressed CSV events by job.
+
+    Parameters
+    ----------
+    data : bytes
+        Gzip-compressed UTF-8 CSV with timestamp at index zero and job ID at index two.
+    event_column : int
+        Column containing the event type. Negative indexes count from the last column.
+    event_type : str
+        Exact event code to retain.
+
+    Returns
+    -------
+    dict[int, list[int]]
+        Event timestamps grouped by job ID, with repeated entries preserved.
+
+    Raises
+    ------
+    ValueError
+        If a row lacks a required column, contains invalid numeric data or has invalid UTF-8.
+    OSError
+        If the compressed input cannot be decoded.
+    """
     by_job: dict[int, list[int]] = collections.defaultdict(list)
     text = gzip.decompress(data).decode("utf-8")
     for line, row in enumerate(csv.reader(io.StringIO(text, newline="")), 1):
-        if len(row) <= event_column:
+        if len(row) < 3 or not -len(row) <= event_column < len(row):
             raise ValueError(f"Malformed event row {line}")
         if row[event_column] == event_type:
             by_job[int(row[2])].append(int(row[0]))
@@ -56,6 +118,23 @@ def parse_events(data: bytes, event_column: int, event_type: str) -> dict[int, l
 
 
 def parse_reference(data: bytes) -> dict[int, int]:
+    """Parse one record per job in the pinned tuple reference.
+
+    Parameters
+    ----------
+    data : bytes
+        UTF-8 lines containing integer job IDs and nonnegative counts.
+
+    Returns
+    -------
+    dict[int, int]
+        Reference counts keyed by job ID.
+
+    Raises
+    ------
+    ValueError
+        If a row is malformed, UTF-8 is invalid or a job ID is repeated.
+    """
     records = {}
     for line in data.decode("utf-8").splitlines():
         match = ROW.fullmatch(line)
@@ -69,6 +148,13 @@ def parse_reference(data: bytes) -> dict[int, int]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the command parser for the Flink reconstruction.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the pinned job events, task events and reference file.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=Path, required=True)
     parser.add_argument("--tasks", type=Path, required=True)
@@ -77,12 +163,34 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Reconstruct and report the pinned Flink development reference.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero when both gap conventions reproduce the reference, or one when either differs.
+
+    Raises
+    ------
+    SystemExit
+        If argparse prints help or rejects the command arguments.
+    OSError
+        If an input file cannot be read or decompressed.
+    ValueError
+        If pinned input bytes or records violate the reconstruction contract.
+    """
     args = build_parser().parse_args(argv)
     data = {name: pinned(getattr(args, name), digest) for name, digest in HASHES.items()}
     finishes = parse_events(data["jobs"], 3, "4")
     submissions = parse_events(data["tasks"], 5, "0")
     expected = parse_reference(data["reference"])
     common = submissions.keys() & finishes.keys()
+    last_finish = {job: max(finishes[job]) for job in common}
     reconstructed = {
         split: {job: longest_stage(submissions[job], split_on_equal=split) for job in common} for split in (True, False)
     }
@@ -101,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
         "finished_with_observed_submissions": len(common),
         "finished_without_observed_submissions": len(finishes.keys() - submissions.keys()),
         "submitted_without_observed_finish": len(submissions.keys() - finishes.keys()),
-        "submissions_after_last_finish": sum(t > max(finishes[j]) for j in common for t in submissions[j]),
+        "submissions_after_last_finish": sum(t > last_finish[job] for job in common for t in submissions[job]),
         "reference_records": len(expected),
         "gaps_exactly_ten_minutes": exact_gap_count,
         "reference_matches_split_on_equal": matches[True],

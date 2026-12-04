@@ -85,3 +85,8 @@ an altered input fails its digest check. This exploratory reconstruction was per
 was available; it is not a blinded or held-out validation. It is a
 reference-data control, not a Flink execution or an agent benchmark. The independent comparator above still
 requires a separately predeclared protocol before it is used for scoring.
+
+A later Linux replay restored all three pinned input blobs and reproduced the
+644 reference records. The reconstructor now finds the last finish timestamp
+once per job. Searches fell from 875 to 644 with identical report bytes.
+[Reconstruction controls](../artifacts/research/2026-12-04/native-task-selection-commands/controls.json)

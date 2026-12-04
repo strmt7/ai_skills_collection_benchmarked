@@ -30,6 +30,12 @@ def test_events_select_type_and_preserve_repeated_submits():
     assert target.parse_events(data, 5, "0") == {7: [10, 10], 8: [20]}
 
 
+@pytest.mark.parametrize("event_column", [0, -2])
+def test_matching_event_rows_require_the_job_column(event_column):
+    with pytest.raises(ValueError, match="Malformed event row 1"):
+        target.parse_events(gzip.compress(b"match,x\n"), event_column, "match")
+
+
 def test_reference_rejects_duplicates_and_malformed_rows():
     with pytest.raises(ValueError, match="Duplicate"):
         target.parse_reference(b"(7,2)\n(7,2)\n")

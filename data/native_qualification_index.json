@@ -331,9 +331,7 @@
         "included/improved/skills/verification-loop-shell-status/NOTICE.md",
         "included/improved/skills/verification-loop-shell-status/SKILL.md",
         "included/improved/skills/verification-loop-shell-status/provenance/original-SKILL.md",
-        "included/improved/skills/verification-loop-shell-status/references/native-command-status.md",
-        "tests/test_select_testeval_tasks.py",
-        "tools/select_testeval_tasks.py"
+        "included/improved/skills/verification-loop-shell-status/references/native-command-status.md"
       ]
     },
     {
@@ -412,7 +410,6 @@
         "sha256": "ec4c054b2f62b93ceec10b97046ef3fa8559e4779aa39dc17b80d6f919cc73e2"
       },
       "sources": [
-        "docs/benchmark-execution-plan.md",
         "tests/test_collect_testeval_submission.py",
         "tools/collect_testeval_submission.py",
         "tools/grade_testeval_submission.py",
@@ -1646,13 +1643,29 @@
       "sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md.json",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "included/improved/skills/nextjs-turbopack-cache/NOTICE.md",
         "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
         "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md"
       ]
+    },
+    {
+      "id": "native-task-selection-commands",
+      "review": {
+        "path": "artifacts/research/2026-12-04/native-task-selection-commands/review.json",
+        "sha256": "2fc098ceeda6a2851e89c6594e5fc3e7b212b2b783a068b00b3f1ca9415d91ec"
+      },
+      "sources": [
+        "docs/benchmark-execution-plan.md",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/research-skillsbench-flink.md",
+        "tests/test_reconstruct_skillsbench_flink.py",
+        "tests/test_select_testeval_tasks.py",
+        "tools/reconstruct_skillsbench_flink.py",
+        "tools/select_swe_skills_tasks.py",
+        "tools/select_testeval_tasks.py"
+      ]
     }
   ],
-  "history_sha256": "51c8fde27ae0df6d495e2f8a1886fe70f67379e2fc4b87712f32003ed9b7d264"
+  "history_sha256": "1a85bb5a6e99c40621ceb1bd8a41018ea3091bce7d1bfe331c520d72c8c514f3"
 }

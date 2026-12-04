@@ -441,6 +441,11 @@
           "path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json",
           "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693",
           "scope": "Exact publisher task metadata and frozen report validation."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/native-task-selection-commands/review.json",
+          "sha256": "2fc098ceeda6a2851e89c6594e5fc3e7b212b2b783a068b00b3f1ca9415d91ec",
+          "scope": "Verify complete TestEval receipts and reuse each Flink job end timestamp while documenting the three development commands."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."

@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "4e9d21bdddff7461de2792099df81a5eb2c0d145",
+  "scope": "Verify complete TestEval receipts and reuse each Flink job end timestamp while documenting the three development commands.",
+  "official_primary_sources": [
+    {
+      "source": "argparse",
+      "url": "https://docs.python.org/3/library/argparse.html",
+      "sha256": "c9caf52b2ee148a6a8ab5687318cf96907c1ce3ad311d861e2ec5905b1703a67",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "parse_args",
+        "ArgumentParser",
+        "sys.argv"
+      ]
+    },
+    {
+      "source": "numpydoc",
+      "url": "https://numpydoc.readthedocs.io/en/latest/format.html",
+      "sha256": "1774fa369072e0612f5f7b9e42209e9448b0f81db177df08716e18ffe19c4ede",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Parameters",
+        "Returns",
+        "Yields"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/argparse.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://numpydoc.readthedocs.io/en/latest/format.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "public_flink_input_identity": {
+    "commit": "55bfe693f2a19f6b2f29aca3f54fe98b9d994668",
+    "sources": {
+      "jobs": {
+        "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/55bfe693f2a19f6b2f29aca3f54fe98b9d994668/tasks/flink-query/environment/workspace/data/job_events/part-00001-of-00500.csv.gz",
+        "bytes": 125467,
+        "git_blob": "38655406d56629a6ded5f8b6714666b9e7bd8125",
+        "sha256": "8d8c0278664757c79b2ce865d3e4e83531abf836e7ed6da3321b8309a3099c58"
+      },
+      "tasks": {
+        "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/55bfe693f2a19f6b2f29aca3f54fe98b9d994668/tasks/flink-query/environment/workspace/data/task_events/part-00001-of-00500.csv.gz",
+        "bytes": 924634,
+        "git_blob": "15adcc8f19b019fbed24c5294c71523742dc9588",
+        "sha256": "c122f250cf1f9817dc722a5b7457eb5caf122619accfada078de66d40f311501"
+      },
+      "reference": {
+        "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/55bfe693f2a19f6b2f29aca3f54fe98b9d994668/tasks/flink-query/verifier/out_lsj_001a.txt",
+        "bytes": 9665,
+        "git_blob": "02f9cab7bba77f8f2efd0aaf95928392f84d67c9",
+        "sha256": "54a97eff4388b2a195f047a37250a5bad0648c6f15437bbe35acac3cf610828c"
+      }
+    }
+  },
+  "documented_callables": 12,
+  "command_parity": {
+    "identical_command_cases": 9,
+    "commands": {
+      "select_swe_skills_tasks": [
+        {
+          "status": 0,
+          "stdout_sha256": "6f114174fcbaeb9d705b60a2b74cb7f64c42286cd63cd2e7bc40692b83d2481d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "1c87d44a2059d53a29fd2b31225ae8300a06914746da16dc6968f81f2e597c58"
+        },
+        {
+          "status": 0,
+          "stdout_sha256": "e3df67cacd49108c3a8ed5170486c10ff16254a0bbd8700119082f0305406a99",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "select_testeval_tasks": [
+        {
+          "status": 0,
+          "stdout_sha256": "f4ed0e9f1a41a94ea33b911046145007c384ce2db02e8817b5f79b8df11862e6",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "6e9a4b3f193be75e7e6be1cad1a73330d5434fd528de22c2f29ed74037cb5935"
+        },
+        {
+          "status": 0,
+          "stdout_sha256": "26d9519489f464a81e9cf3800dab9e5499ca9e09e6ed273d387a737498445293",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reconstruct_skillsbench_flink": [
+        {
+          "status": 0,
+          "stdout_sha256": "ee8477ad53be886bcc43c12fc1298e3b0afa6498944b6940e3b285d1a007bdf5",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "b881ea780cfb146376c53e0c36ba51ae34d3d9812ca889b9d3f95f9d51b368c0"
+        },
+        {
+          "status": 0,
+          "stdout_sha256": "f2c76f7fb1c87a132db8fec8677926efae0cd2000971e190c52d48426fb4a647",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  },
+  "large_selection_receipt": {
+    "original": {
+      "mode": "original",
+      "frame_bytes": 1037666,
+      "receipt_bytes": 1081830,
+      "check_exit": 1,
+      "read_only": true
+    },
+    "candidate": {
+      "mode": "candidate",
+      "frame_bytes": 1037666,
+      "receipt_bytes": 1081830,
+      "check_exit": 0,
+      "read_only": true
+    }
+  },
+  "last_finish_searches": {
+    "original": {
+      "mode": "original",
+      "report_identical": true,
+      "latest_finish_searches": 875,
+      "records": 644
+    },
+    "candidate": {
+      "mode": "candidate",
+      "report_identical": true,
+      "latest_finish_searches": 644,
+      "records": 644
+    }
+  },
+  "original_source_command_reports": {
+    "swe-skills": {
+      "ok": true,
+      "planned_tasks": 12,
+      "planned_attempts": 36,
+      "execution_admitted": false,
+      "model_invocations": 0
+    },
+    "testeval": {
+      "ok": true,
+      "planned_attempts": 36,
+      "execution_admitted": false
+    }
+  },
+  "focused_tests_passed": 50
+}

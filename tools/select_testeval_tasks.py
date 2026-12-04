@@ -119,7 +119,23 @@ def _frame(raw: bytes) -> dict[str, Any]:
 
 
 def select(raw: bytes) -> dict[str, Any]:
-    """Retain the original seeded case selection and improve within-difficulty order."""
+    """Select four tasks per difficulty and assign balanced condition orders.
+
+    Parameters
+    ----------
+    raw : bytes
+        UTF-8 metadata-only JSON with pinned publisher identities and prior exposures.
+
+    Returns
+    -------
+    dict
+        The versioned schedule, exposure records, position counts and planned attempt total.
+
+    Raises
+    ------
+    ValueError
+        If the frame is invalid or a difficulty has too few eligible tasks.
+    """
     frame = _frame(raw)
     publisher = frame["publisher"]
     selection_seed = frame["selection_seed"]
@@ -175,6 +191,13 @@ def select(raw: bytes) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the command parser for the public TestEval schedule.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the optional metadata path, output path and read-only check.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frame", type=Path, default=PILOT / "frame.json")
     parser.add_argument("--output", type=Path, default=PILOT / "selection.json")
@@ -182,12 +205,29 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _read(path: Path) -> bytes:
+def _read(path: Path, limit: int = MAX_FRAME_BYTES) -> bytes:
     with path.open("rb") as stream:
-        return stream.read(MAX_FRAME_BYTES + 1)
+        return stream.read(limit + 1)
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Create or verify the public TestEval selection receipt.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for a saved or matching receipt, or one for a JSON error on standard output.
+
+    Raises
+    ------
+    SystemExit
+        If argparse prints help or rejects the command arguments.
+    """
     arguments = build_parser().parse_args(argv)
     try:
         if arguments.frame.resolve() == arguments.output.resolve():
@@ -198,7 +238,8 @@ def main(argv: list[str] | None = None) -> int:
         if _read(arguments.frame) != raw:
             raise ValueError("The metadata frame changed during selection")
         if arguments.check:
-            if _read(arguments.output) != output.encode("utf-8"):
+            expected = output.encode("utf-8")
+            if _read(arguments.output, len(expected)) != expected:
                 raise ValueError("The TestEval selection receipt is stale")
         else:
             write_text(arguments.output, output)

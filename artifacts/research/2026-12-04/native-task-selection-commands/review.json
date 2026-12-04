@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "4e9d21bdddff7461de2792099df81a5eb2c0d145",
+  "scope": "Verify complete TestEval receipts and reuse each Flink job end timestamp while documenting the three development commands.",
+  "source_sha256": {
+    "docs/benchmark-execution-plan.md": "a5828ae6b33784d1a36238ba04520721c96451325740ce003919ff4c71cce8b5",
+    "docs/development-history.md": "e96a676098dd7d10a6ab6f65a34c6052300af9d9fb69d05e2bb3363b8cc73070",
+    "docs/development-status.md": "046fd8057597b34bad0803bd9eb8f45e1b908bd0fe7eb3809e55e478bea80736",
+    "docs/research-skillsbench-flink.md": "7b9306e26353b591f191f1bf8b1c2bd7d388fdfcacebf9d368c6f1c19dce5eb0",
+    "tests/test_reconstruct_skillsbench_flink.py": "c6168eebb281ebe784ce0521a4168f1b5d65b31d4d0225e0aa6c16e04ac20d86",
+    "tests/test_select_testeval_tasks.py": "6dcc4245aaf78fa8b220e431d32c9e85944bd5cb527025ee51181b9abcaa2bce",
+    "tools/reconstruct_skillsbench_flink.py": "74c7953f701281920144fb1407ce4bec1f9b9b6c93342c977e04f0b936fd8534",
+    "tools/select_swe_skills_tasks.py": "5712a44c43670e2d5dc81febf8bbed50fd82183d3772b6b48ad5a1a5f6319c0c",
+    "tools/select_testeval_tasks.py": "70f68bb6195e4368e1de54c5b5b0091e139df28a09df4bfc37fa724639a02a42"
+  },
+  "artifacts": {
+    "controls.json": "d198306226e3bfe65e1243467929827374004041776c0b02a60130c9aaa16ab2"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/select_swe_skills_tasks.py",
+      "first_line": 22,
+      "last_line": 22,
+      "sha256": "5712a44c43670e2d5dc81febf8bbed50fd82183d3772b6b48ad5a1a5f6319c0c"
+    },
+    {
+      "path": "tools/select_swe_skills_tasks.py",
+      "first_line": 24,
+      "last_line": 43,
+      "sha256": "5712a44c43670e2d5dc81febf8bbed50fd82183d3772b6b48ad5a1a5f6319c0c"
+    },
+    {
+      "path": "tools/select_swe_skills_tasks.py",
+      "first_line": 136,
+      "last_line": 142,
+      "sha256": "5712a44c43670e2d5dc81febf8bbed50fd82183d3772b6b48ad5a1a5f6319c0c"
+    },
+    {
+      "path": "tools/select_swe_skills_tasks.py",
+      "first_line": 156,
+      "last_line": 172,
+      "sha256": "5712a44c43670e2d5dc81febf8bbed50fd82183d3772b6b48ad5a1a5f6319c0c"
+    },
+    {
+      "path": "tools/select_testeval_tasks.py",
+      "first_line": 122,
+      "last_line": 138,
+      "sha256": "70f68bb6195e4368e1de54c5b5b0091e139df28a09df4bfc37fa724639a02a42"
+    },
+    {
+      "path": "tools/select_testeval_tasks.py",
+      "first_line": 194,
+      "last_line": 200,
+      "sha256": "70f68bb6195e4368e1de54c5b5b0091e139df28a09df4bfc37fa724639a02a42"
+    },
+    {
+      "path": "tools/select_testeval_tasks.py",
+      "first_line": 208,
+      "last_line": 208,
+      "sha256": "70f68bb6195e4368e1de54c5b5b0091e139df28a09df4bfc37fa724639a02a42"
+    },
+    {
+      "path": "tools/select_testeval_tasks.py",
+      "first_line": 210,
+      "last_line": 210,
+      "sha256": "70f68bb6195e4368e1de54c5b5b0091e139df28a09df4bfc37fa724639a02a42"
+    },
+    {
+      "path": "tools/select_testeval_tasks.py",
+      "first_line": 214,
+      "last_line": 230,
+      "sha256": "70f68bb6195e4368e1de54c5b5b0091e139df28a09df4bfc37fa724639a02a42"
+    },
+    {
+      "path": "tools/select_testeval_tasks.py",
+      "first_line": 241,
+      "last_line": 242,
+      "sha256": "70f68bb6195e4368e1de54c5b5b0091e139df28a09df4bfc37fa724639a02a42"
+    },
+    {
+      "path": "tools/reconstruct_skillsbench_flink.py",
+      "first_line": 27,
+      "last_line": 47,
+      "sha256": "74c7953f701281920144fb1407ce4bec1f9b9b6c93342c977e04f0b936fd8534"
+    },
+    {
+      "path": "tools/reconstruct_skillsbench_flink.py",
+      "first_line": 55,
+      "last_line": 73,
+      "sha256": "74c7953f701281920144fb1407ce4bec1f9b9b6c93342c977e04f0b936fd8534"
+    },
+    {
+      "path": "tools/reconstruct_skillsbench_flink.py",
+      "first_line": 87,
+      "last_line": 109,
+      "sha256": "74c7953f701281920144fb1407ce4bec1f9b9b6c93342c977e04f0b936fd8534"
+    },
+    {
+      "path": "tools/reconstruct_skillsbench_flink.py",
+      "first_line": 113,
+      "last_line": 113,
+      "sha256": "74c7953f701281920144fb1407ce4bec1f9b9b6c93342c977e04f0b936fd8534"
+    },
+    {
+      "path": "tools/reconstruct_skillsbench_flink.py",
+      "first_line": 121,
+      "last_line": 137,
+      "sha256": "74c7953f701281920144fb1407ce4bec1f9b9b6c93342c977e04f0b936fd8534"
+    },
+    {
+      "path": "tools/reconstruct_skillsbench_flink.py",
+      "first_line": 151,
+      "last_line": 157,
+      "sha256": "74c7953f701281920144fb1407ce4bec1f9b9b6c93342c977e04f0b936fd8534"
+    },
+    {
+      "path": "tools/reconstruct_skillsbench_flink.py",
+      "first_line": 166,
+      "last_line": 186,
+      "sha256": "74c7953f701281920144fb1407ce4bec1f9b9b6c93342c977e04f0b936fd8534"
+    },
+    {
+      "path": "tools/reconstruct_skillsbench_flink.py",
+      "first_line": 193,
+      "last_line": 193,
+      "sha256": "74c7953f701281920144fb1407ce4bec1f9b9b6c93342c977e04f0b936fd8534"
+    },
+    {
+      "path": "tools/reconstruct_skillsbench_flink.py",
+      "first_line": 212,
+      "last_line": 212,
+      "sha256": "74c7953f701281920144fb1407ce4bec1f9b9b6c93342c977e04f0b936fd8534"
+    },
+    {
+      "path": "tests/test_select_testeval_tasks.py",
+      "first_line": 112,
+      "last_line": 137,
+      "sha256": "6dcc4245aaf78fa8b220e431d32c9e85944bd5cb527025ee51181b9abcaa2bce"
+    },
+    {
+      "path": "tests/test_reconstruct_skillsbench_flink.py",
+      "first_line": 33,
+      "last_line": 38,
+      "sha256": "c6168eebb281ebe784ce0521a4168f1b5d65b31d4d0225e0aa6c16e04ac20d86"
+    }
+  ]
+}

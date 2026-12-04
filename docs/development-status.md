@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `7cc59fbeb9a931c48efe37d53e1de42a0434b140` as its published code baseline. The current update verifies the Next.js skill against four native builds, local development and bundle analysis. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/7cc59fbeb9a931c48efe37d53e1de42a0434b140) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `4e9d21bdddff7461de2792099df81a5eb2c0d145` as its published code baseline. The current update verifies full TestEval receipts and reuses the last finish event per Flink job. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/4e9d21bdddff7461de2792099df81a5eb2c0d145) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -315,6 +315,8 @@ The reporting checkpoint also reproduced the Python distribution offline.
 [Build and install evidence](#locked-release-build-and-source-archive)
 
 ## Publisher cohort follow-through
+
+The two public selection checks reproduced 36 planned attempts each. A valid 1,037,666-byte TestEval frame produced a 1,081,830-byte receipt that the revised command verified without writing. The pinned Flink replay matched all 644 reference records. Searches for each last finish timestamp fell from 875 to 644. [Selection and reconstruction controls](../artifacts/research/2026-12-04/native-task-selection-commands/controls.json)
 
 Run the CPU-only cohort report to inspect exact task identities, original evaluator order, and scheduled conditions. The JSON can support a per-task checklist without reopening the large preflight matrix. [Cohort command](../tools/report_publisher_cohort.py) · [Recorded report](../artifacts/research/2026-12-01/publisher-cohort-status/cohort-report.json) · [Pinned source-tree inspection](../artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json)
 
