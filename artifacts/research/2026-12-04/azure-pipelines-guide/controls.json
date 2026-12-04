@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_review_base": "3d292dd169fd6c7fc14badddb994eaac99930250",
+  "publisher_release": {
+    "tag": "v1.0.0",
+    "published_at": "2026-03-04T06:44:32Z",
+    "revision": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "tree": "3f9664f363fe0cc6816552c6feec35a36dffdd61",
+    "resource_count": 16
+  },
+  "upstream_resource_comparison": {
+    "upstream_tree": "3f9664f363fe0cc6816552c6feec35a36dffdd61",
+    "upstream_revision": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "same_membership": true,
+    "exact": [
+      {
+        "path": "SKILL.md",
+        "source_git_blob": "6b67a50fe1beb0c25665e2488f30ab02c21dc021",
+        "mirror_git_blob": "6b67a50fe1beb0c25665e2488f30ab02c21dc021",
+        "mirror_sha256": "99e7ae998f87bb6a54ee543f84539efe8e1bc46a9da3bb7a8ed584d1f5c96428",
+        "source_bytes": 7606,
+        "mirror_bytes": 7606
+      },
+      {
+        "path": "docs/tasks-reference.md",
+        "source_git_blob": "6c8e5865610c70c18ed6b3e04531f65f8bd9e373",
+        "mirror_git_blob": "6c8e5865610c70c18ed6b3e04531f65f8bd9e373",
+        "mirror_sha256": "5a6b77baa1382e08aad8276fe854f4a7da81a5f0d55c0151828f008aad795cc3",
+        "source_bytes": 14331,
+        "mirror_bytes": 14331
+      },
+      {
+        "path": "docs/templates-guide.md",
+        "source_git_blob": "859f33709d7ec709185bcc944815fab2507737e9",
+        "mirror_git_blob": "859f33709d7ec709185bcc944815fab2507737e9",
+        "mirror_sha256": "7d9e680f925e80223311a67484ed7c5ca0ab160d7de39cbcdb45b9e99bdf047a",
+        "source_bytes": 14597,
+        "mirror_bytes": 14597
+      },
+      {
+        "path": "docs/yaml-schema.md",
+        "source_git_blob": "e3e21f42e970f438d401deed4a299fcecd87a89e",
+        "mirror_git_blob": "e3e21f42e970f438d401deed4a299fcecd87a89e",
+        "mirror_sha256": "6ee93b930e9c49a4fce5c3477d3185ad140cc975fa0fb9e5a4efeb6377fe904f",
+        "source_bytes": 13980,
+        "mirror_bytes": 13980
+      },
+      {
+        "path": "examples/basic-ci.yml",
+        "source_git_blob": "f8bcc33ac3306c8861b10ab824d544fd44d0ed96",
+        "mirror_git_blob": "f8bcc33ac3306c8861b10ab824d544fd44d0ed96",
+        "mirror_sha256": "1475c23454c1386ed0019d119233bc20b04ae32d7827bae53a7ef06801e52215",
+        "source_bytes": 1683,
+        "mirror_bytes": 1683
+      },
+      {
+        "path": "examples/dotnet-cicd.yml",
+        "source_git_blob": "ff2de2cce52fe62c75b12a5c5a6935668e064e77",
+        "mirror_git_blob": "ff2de2cce52fe62c75b12a5c5a6935668e064e77",
+        "mirror_sha256": "5e6a728fda4c8a0b0a8d4993005403403cb6f7643554904ee7d358463135a76b",
+        "source_bytes": 4697,
+        "mirror_bytes": 4697
+      },
+      {
+        "path": "examples/go-cicd.yml",
+        "source_git_blob": "4842c519abf5b62555e56b46ed1d822bc6e5c38d",
+        "mirror_git_blob": "4842c519abf5b62555e56b46ed1d822bc6e5c38d",
+        "mirror_sha256": "c6b459cbd5258fd32cf2fb58df8311c1f7f61d590a025b4bb536ce1d14379ac6",
+        "source_bytes": 11740,
+        "mirror_bytes": 11740
+      },
+      {
+        "path": "examples/kubernetes-deploy.yml",
+        "source_git_blob": "8d9c847e0ca9314bdaec1fd1afc59df1c5daba43",
+        "mirror_git_blob": "8d9c847e0ca9314bdaec1fd1afc59df1c5daba43",
+        "mirror_sha256": "614d0ac8777b1efd8497e0fdb00efeabd94a5b7e3382bef78f47958bbce9c6bf",
+        "source_bytes": 3879,
+        "mirror_bytes": 3879
+      },
+      {
+        "path": "examples/multi-stage-cicd.yml",
+        "source_git_blob": "db116fb562142aa1fb2580cf905c572ec3b78469",
+        "mirror_git_blob": "db116fb562142aa1fb2580cf905c572ec3b78469",
+        "mirror_sha256": "c20279799ecaaf921e42e5a7fa736506bad5357e42992e1e00f685183c1efff3",
+        "source_bytes": 5498,
+        "mirror_bytes": 5498
+      },
+      {
+        "path": "examples/python-cicd.yml",
+        "source_git_blob": "1e64639023cbf2bfa9cf3b16eb66ae491a50eb49",
+        "mirror_git_blob": "1e64639023cbf2bfa9cf3b16eb66ae491a50eb49",
+        "mirror_sha256": "b910f8757cf026d5e35af1d017418b8ae3e0eb74eba3e6f01d386fc59b157220",
+        "source_bytes": 4675,
+        "mirror_bytes": 4675
+      },
+      {
+        "path": "examples/template-usage.yml",
+        "source_git_blob": "84611a9e206382ddb669080ab0571ac9c44365e4",
+        "mirror_git_blob": "84611a9e206382ddb669080ab0571ac9c44365e4",
+        "mirror_sha256": "5ab0123fc75b76de9912d368d7f9b0e02ca10bde38d00d2bfeeb3d4ac34269a8",
+        "source_bytes": 1508,
+        "mirror_bytes": 1508
+      },
+      {
+        "path": "examples/templates/build-template.yml",
+        "source_git_blob": "9be88a9f30b6e335bec31681570957c3995d6f09",
+        "mirror_git_blob": "9be88a9f30b6e335bec31681570957c3995d6f09",
+        "mirror_sha256": "2c38e7a4835e4bd1e0f9a9dadc8498a0351407484348fa6734c0379e60860cc8",
+        "source_bytes": 2028,
+        "mirror_bytes": 2028
+      },
+      {
+        "path": "examples/templates/deploy-template.yml",
+        "source_git_blob": "ee86c9a290ad81f20b1a0bc6dfb1369bc8dcb8cb",
+        "mirror_git_blob": "ee86c9a290ad81f20b1a0bc6dfb1369bc8dcb8cb",
+        "mirror_sha256": "02a2a125eecf058b0be3b52818bc125ad01de91b94137e0ca8168412701ae86f",
+        "source_bytes": 3354,
+        "mirror_bytes": 3354
+      },
+      {
+        "path": "tests/test_template_regressions.py",
+        "source_git_blob": "74be65850a283ebba971da9a91738671593ac6df",
+        "mirror_git_blob": "74be65850a283ebba971da9a91738671593ac6df",
+        "mirror_sha256": "88d8e687928e499a5499d08965a3401ad6ef1c919a90bb708882bf1476c55d6a",
+        "source_bytes": 2978,
+        "mirror_bytes": 2978
+      }
+    ],
+    "changed": [
+      {
+        "path": ".gitignore",
+        "source_git_blob": "ef339d00767eb78ff01488ab0e67b7e1b57a4bee",
+        "mirror_git_blob": "0e16de9974f69b016b86b02eb7538a745ed8aff7",
+        "mirror_sha256": "1733f3700ca4eb5a8f8861a710f9c73281ae63cb9709a94752a42332bf789d62",
+        "source_bytes": 238,
+        "mirror_bytes": 239
+      },
+      {
+        "path": "docs/best-practices.md",
+        "source_git_blob": "b14755ffa5665874e270b93e6375e498398b4871",
+        "mirror_git_blob": "02c018661167b7ecf4cbdf8c7e582d8236c0a71e",
+        "mirror_sha256": "68406f1b714566e09847706a41e92d4b7ac8d568dc5356be94f8b72b2cd8a8b4",
+        "source_bytes": 12094,
+        "mirror_bytes": 12095
+      }
+    ]
+  },
+  "declared_mirror_transforms": [
+    {
+      "path": ".gitignore",
+      "source_blob": "ef339d00767eb78ff01488ab0e67b7e1b57a4bee",
+      "source_sha256": "2ca405e601af6dc879eaf4583e887fd7c80564ed25d1f1db111c2c8dea7a2650",
+      "mirror_sha256": "1733f3700ca4eb5a8f8861a710f9c73281ae63cb9709a94752a42332bf789d62",
+      "declared_transform": "final_line_feed"
+    },
+    {
+      "path": "docs/best-practices.md",
+      "source_blob": "b14755ffa5665874e270b93e6375e498398b4871",
+      "source_sha256": "0331a3ae38ba696dfc24fe501b7476bc05b30e1bd3e1e3447843100205aa2d9d",
+      "mirror_sha256": "68406f1b714566e09847706a41e92d4b7ac8d568dc5356be94f8b72b2cd8a8b4",
+      "declared_transform": "declared_mirror_policy"
+    }
+  ],
+  "context": {
+    "original_entrypoint_tokens": 1929,
+    "maintained_entrypoint_tokens": 994,
+    "original_unconditional_tokens": 8919,
+    "maintained_unconditional_tokens": 994,
+    "original_basic_ci_route_tokens": 9374,
+    "maintained_basic_ci_route_tokens": 1449,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "padding_enabled": false,
+    "truncation_enabled": false,
+    "unchanged_original_paths": 13,
+    "copied_changed_source_files_into_provenance": [
+      "SKILL.md",
+      "examples/go-cicd.yml",
+      "examples/multi-stage-cicd.yml"
+    ],
+    "unchanged_pipeline_examples": 7,
+    "local_entrypoint_links_resolve": true,
+    "exact_original_guide_preserved": true,
+    "exact_apache_license_preserved": true
+  },
+  "primary_research": [
+    {
+      "source": "schema",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/?view=azure-pipelines",
+      "sha256": "8199d0a019593913bac1bbff62334f11ee890447337b8668d8384a56e89358e5",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "verified_terms": [
+        "A pipeline is one or more stages",
+        "A stage is a collection of related jobs"
+      ]
+    },
+    {
+      "source": "pr",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/pr?view=azure-pipelines",
+      "sha256": "f5958bb2b2c2d9b443e65af02d63cae5f75bbda451f2e1d9fd54ab5bedda0f66",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "verified_terms": [
+        "only in GitHub and Bitbucket Cloud",
+        "branch policy for build validation"
+      ]
+    },
+    {
+      "source": "canonical-templates",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates?view=azure-devops&pivots=templates-includes",
+      "sha256": "0754ac67612e6f2debf3d23571383c6c8315f66e0c0aaa248e3309db640ac49d",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "verified_terms": [
+        "Insert reusable content into a pipeline",
+        "Includes templates"
+      ]
+    },
+    {
+      "source": "stages",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/stages-stage?view=azure-pipelines",
+      "sha256": "399fc8411624b8c40739d0fbb9325f78770f4ccef4d2eb3ee5be7a5c7a9845a1",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "verified_terms": [
+        "By default, stages run sequentially",
+        "dependsOn: []"
+      ]
+    },
+    {
+      "source": "conditions",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/conditions?view=azure-devops",
+      "sha256": "bed35bc12daac420c552bd4866a80e23e8e9846de0337f32dd67d6e10f45ec75",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "verified_terms": [
+        "all previous dependencies succeed",
+        "condition: succeeded()"
+      ]
+    },
+    {
+      "source": "go-test",
+      "url": "https://pkg.go.dev/cmd/go",
+      "sha256": "e116a3957e5b09243ab16e923daba6332b07ab17fdf52a5fe64e48d2949f2128",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "verified_terms": [
+        "See 'go doc test2json' for the encoding details",
+        "reports build output and failures as structured JSON output"
+      ]
+    }
+  ],
+  "original_yaml_inventory": [
+    {
+      "path": "examples/basic-ci.yml",
+      "valid_yaml": true,
+      "root_keys": [
+        "pool",
+        "pr",
+        "steps",
+        "trigger",
+        "variables"
+      ],
+      "template_references": []
+    },
+    {
+      "path": "examples/dotnet-cicd.yml",
+      "valid_yaml": true,
+      "root_keys": [
+        "stages",
+        "trigger",
+        "variables"
+      ],
+      "template_references": []
+    },
+    {
+      "path": "examples/go-cicd.yml",
+      "valid_yaml": true,
+      "root_keys": [
+        "pr",
+        "stages",
+        "trigger",
+        "variables"
+      ],
+      "template_references": []
+    },
+    {
+      "path": "examples/kubernetes-deploy.yml",
+      "valid_yaml": true,
+      "root_keys": [
+        "stages",
+        "trigger",
+        "variables"
+      ],
+      "template_references": []
+    },
+    {
+      "path": "examples/multi-stage-cicd.yml",
+      "valid_yaml": true,
+      "root_keys": [
+        "stages",
+        "trigger",
+        "variables"
+      ],
+      "template_references": []
+    },
+    {
+      "path": "examples/python-cicd.yml",
+      "valid_yaml": true,
+      "root_keys": [
+        "stages",
+        "trigger",
+        "variables"
+      ],
+      "template_references": []
+    },
+    {
+      "path": "examples/template-usage.yml",
+      "valid_yaml": true,
+      "root_keys": [
+        "stages",
+        "trigger",
+        "variables"
+      ],
+      "template_references": [
+        {
+          "relative_path": "templates/build-template.yml",
+          "exists_in_package": true
+        },
+        {
+          "relative_path": "templates/deploy-template.yml",
+          "exists_in_package": true
+        },
+        {
+          "relative_path": "templates/deploy-template.yml",
+          "exists_in_package": true
+        }
+      ]
+    },
+    {
+      "path": "examples/templates/build-template.yml",
+      "valid_yaml": true,
+      "root_keys": [
+        "parameters",
+        "steps"
+      ],
+      "template_references": []
+    },
+    {
+      "path": "examples/templates/deploy-template.yml",
+      "valid_yaml": true,
+      "root_keys": [
+        "parameters",
+        "stages"
+      ],
+      "template_references": []
+    }
+  ],
+  "original_go_exit_reproduction": {
+    "fixture_go_exit": 42,
+    "upstream_pipeline_step_exit": 0,
+    "failure_logged": true,
+    "build_depends_on_test_matrix": true
+  },
+  "native_go_exit_and_reports": {
+    "go": "1.27.4",
+    "go_sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+    "network_enabled_during_verification": false,
+    "cases": [
+      {
+        "case": "pass",
+        "exit": 0,
+        "json_events": 9,
+        "retained_reports": [
+          "coverage.html",
+          "coverage.out",
+          "test-output.jsonl"
+        ]
+      },
+      {
+        "case": "fail",
+        "exit": 1,
+        "json_events": 10,
+        "retained_reports": [
+          "coverage.html",
+          "coverage.out",
+          "test-output.jsonl"
+        ]
+      }
+    ]
+  },
+  "bash_contract": {
+    "runtime": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)",
+    "pipefail_nonzero_propagation_documented_locally": true
+  },
+  "stage_predicate_replay": {
+    "original_main": {
+      "Build": "succeeded",
+      "Test": "succeeded",
+      "DeployStaging": "skipped",
+      "DeployProduction": "skipped"
+    },
+    "maintained_main": {
+      "Build": "succeeded",
+      "Test": "succeeded",
+      "DeployStaging": "succeeded",
+      "DeployProduction": "succeeded"
+    },
+    "develop_retains_only_staging": true,
+    "release_branch_builds_and_tests": true,
+    "failed_staging_blocks_production": true,
+    "control_scope": "Offline replay of the example predicates and prerequisite states."
+  },
+  "maintained_payload_verification": {
+    "maintained_manifest_checks_passed": true,
+    "verified_overlay_payloads": 21,
+    "raw_payload_bytes": 138566,
+    "approved_upstream_license_blob": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "entrypoint_sha256": "c48cea73893eb0929547e7fe7729fc8d2b4cbf2db8e56632383871c47ebca53e",
+    "full_overlay_validation_count": 32
+  },
+  "native_original_export_and_relocated_install": {
+    "collection_commit": "7b01a77ab12977252061395a6f048eadd1e2de3d",
+    "skills": 1,
+    "files": 84,
+    "sha256": "0aa6f8d71ca6c8ef1789b29a80722ecd08bd15dfcd2d760610e284049be3806a"
+  },
+  "upstream_template_controls_passed": 4,
+  "maintained_regressions_passed": 4
+}

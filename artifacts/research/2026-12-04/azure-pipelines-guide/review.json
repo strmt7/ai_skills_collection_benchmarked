@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "3d292dd169fd6c7fc14badddb994eaac99930250",
+  "scope": "Repository-aware Azure Pipelines guidance, exact provenance, reliable Go test reporting, and stage prerequisite behavior.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "19f742dbfcec6bc07ddfb6da6a0f0b02aa23d8d079449d1f2a850f04f486ff11",
+    "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json": "351a00979a9cb921b906ed97b46adb922880bca605fe0cd652a7cee0de56385e",
+    "docs/development-history.md": "6246b86e2c03b933200427ad219560897edabd9784bd96a28c727e58d0574377",
+    "docs/development-status.md": "8605ed0bcaec1e416730f54e85932fd08a765df6618f520d444839474eafee6b",
+    "included/improved/skills/azure-pipelines-generator/LICENSE": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "included/improved/skills/azure-pipelines-generator/NOTICE.md": "ca417d59d83001569aa3cb2d82a5f3ab76ece9adf4b18bd757da1c07700037be",
+    "included/improved/skills/azure-pipelines-generator/SKILL.md": "c48cea73893eb0929547e7fe7729fc8d2b4cbf2db8e56632383871c47ebca53e",
+    "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml": "58ae23e8f9fc2a9478267fdf1166d119d8e2c7a537e76f51f74bb37f56e75608",
+    "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml": "dd32c5bd8b6401d722be0444c364fbe90a5ae085fa8552395d7d5fb09fd73980",
+    "included/improved/skills/azure-pipelines-generator/provenance/original-go-cicd.yml": "c6b459cbd5258fd32cf2fb58df8311c1f7f61d590a025b4bb536ce1d14379ac6",
+    "included/improved/skills/azure-pipelines-generator/provenance/original-multi-stage-cicd.yml": "c20279799ecaaf921e42e5a7fa736506bad5357e42992e1e00f685183c1efff3",
+    "included/improved/skills/azure-pipelines-generator/provenance/original.SKILL.md": "99e7ae998f87bb6a54ee543f84539efe8e1bc46a9da3bb7a8ed584d1f5c96428",
+    "tests/test_azure_pipeline_examples.py": "db2d3acc316615bd73e8e5e2827609ff347176573a22b7ba79e8de3bf6c5f3dd"
+  },
+  "artifacts": {
+    "controls.json": "55253059d18c931a10e750ce1246911aa70ab07d55b4b6eda615233a7e067f33"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/examples/go-cicd.yml",
+      "first_line": 1,
+      "last_line": 324,
+      "sha256": "c6b459cbd5258fd32cf2fb58df8311c1f7f61d590a025b4bb536ce1d14379ac6"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/examples/multi-stage-cicd.yml",
+      "first_line": 1,
+      "last_line": 184,
+      "sha256": "c20279799ecaaf921e42e5a7fa736506bad5357e42992e1e00f685183c1efff3"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/tests/test_template_regressions.py",
+      "first_line": 1,
+      "last_line": 75,
+      "sha256": "88d8e687928e499a5499d08965a3401ad6ef1c919a90bb708882bf1476c55d6a"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml",
+      "first_line": 1,
+      "last_line": 323,
+      "sha256": "58ae23e8f9fc2a9478267fdf1166d119d8e2c7a537e76f51f74bb37f56e75608"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml",
+      "first_line": 1,
+      "last_line": 188,
+      "sha256": "dd32c5bd8b6401d722be0444c364fbe90a5ae085fa8552395d7d5fb09fd73980"
+    },
+    {
+      "path": "tests/test_azure_pipeline_examples.py",
+      "first_line": 1,
+      "last_line": 98,
+      "sha256": "db2d3acc316615bd73e8e5e2827609ff347176573a22b7ba79e8de3bf6c5f3dd"
+    }
+  ]
+}

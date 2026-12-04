@@ -18,6 +18,15 @@ The checkpoint record lists each commit and its verification results. [Developme
 
 ## Integration evidence
 
+The maintained Azure Pipelines guide selects pull-request behavior by
+repository provider and loads references on demand. The basic CI route
+uses 1,449 pinned WordPiece tokens compared with 9,374 in the original.
+The Go example propagates test failures and keeps JSON and coverage files.
+The multi-stage example satisfies the staging prerequisite on `main` and
+keeps production gated on successful staging. The original guide,
+examples, and Apache license are retained with the package.
+[Azure Pipelines controls](../artifacts/research/2026-12-04/azure-pipelines-guide/controls.json)
+
 The dependency-lock verifier checks the project and lock again after
 resolution. A real offline pip-tools fixture reproduced the original
 passing result after a project edit. The revised command returned an error,

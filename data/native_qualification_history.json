@@ -2017,6 +2017,25 @@
         "docs/development-status.md",
         "tools/verify_dev_lock.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json",
+        "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/work-order-report/review.json",
+        "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
     }
   ]
 }

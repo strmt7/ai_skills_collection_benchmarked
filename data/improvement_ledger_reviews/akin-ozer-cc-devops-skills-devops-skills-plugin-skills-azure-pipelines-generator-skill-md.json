@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "e8abe0a3f1d88d67fbc00a1ad890faa4216a2ec84a80ba36493a15edd36c2fa5",
+    "skill_file_sha256": "99e7ae998f87bb6a54ee543f84539efe8e1bc46a9da3bb7a8ed584d1f5c96428"
+  },
+  "base_phases_sha256": "5fe11d5f7e3e0db66048c0c7ae7d01546a6a03f544c19d252a51769cfc8fa63c",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-azure-pipelines-node.md",
+          "scope": "Basic Node CI example and local command controls; not full skill, Azure service or agent evaluation.",
+          "sha256": "8e5ccf6d2d5dccc443f58c3c19d075be5fba76ec90ff162827f8b821a2120a8e"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/azure-pipelines-node-ci-v1/sources.json",
+          "scope": "Basic Node CI example and local command controls; not full skill, Azure service or agent evaluation.",
+          "sha256": "e12c564e0e974f3a0131f71b42da1c04a3d0f369aa46b7665e9f2cae9b3c194f"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/azure-pipelines-node-ci-v1/upstream-observation.json",
+          "scope": "Basic Node CI example and local command controls; not full skill, Azure service or agent evaluation.",
+          "sha256": "4b02eeda15f07f13b7d5350966da7c180033db4d841018a4169330b3dc342696"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/azure-pipelines-node-ci-v1/qualification.json",
+          "scope": "Basic Node CI example and local command controls; not full skill, Azure service or agent evaluation.",
+          "sha256": "a3797f89b36f047a4f7473404fe963ba4194122c872e407d5f3a5f1ade3a9ab9"
+        },
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "artifacts/research/2026-12-04/azure-pipelines-guide/controls.json",
+          "sha256": "55253059d18c931a10e750ce1246911aa70ab07d55b4b6eda615233a7e067f33",
+          "scope": "Exact release inventory, unchanged local YAML examples, and current Microsoft schema and template documentation."
+        }
+      ],
+      "status": "in_progress",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".gitignore": {
+          "sha256": "1733f3700ca4eb5a8f8861a710f9c73281ae63cb9709a94752a42332bf789d62",
+          "status": "reviewed",
+          "review_scope": "Complete repository ignore rules and the declared final line-feed normalization."
+        },
+        "SKILL.md": {
+          "sha256": "99e7ae998f87bb6a54ee543f84539efe8e1bc46a9da3bb7a8ed584d1f5c96428",
+          "status": "reviewed",
+          "review_scope": "Complete original instructions and implicit reference requirements, with official trigger and stage documentation checked."
+        },
+        "docs/best-practices.md": {
+          "sha256": "68406f1b714566e09847706a41e92d4b7ac8d568dc5356be94f8b72b2cd8a8b4",
+          "status": "pending"
+        },
+        "docs/tasks-reference.md": {
+          "sha256": "5a6b77baa1382e08aad8276fe854f4a7da81a5f0d55c0151828f008aad795cc3",
+          "status": "pending"
+        },
+        "docs/templates-guide.md": {
+          "sha256": "7d9e680f925e80223311a67484ed7c5ca0ab160d7de39cbcdb45b9e99bdf047a",
+          "status": "pending"
+        },
+        "docs/yaml-schema.md": {
+          "sha256": "6ee93b930e9c49a4fce5c3477d3185ad140cc975fa0fb9e5a4efeb6377fe904f",
+          "status": "pending"
+        },
+        "examples/basic-ci.yml": {
+          "sha256": "1475c23454c1386ed0019d119233bc20b04ae32d7827bae53a7ef06801e52215",
+          "status": "reviewed",
+          "review_scope": "Complete YAML, branch filters, npm cache key, report paths, and artifact output."
+        },
+        "examples/dotnet-cicd.yml": {
+          "sha256": "5e6a728fda4c8a0b0a8d4993005403403cb6f7643554904ee7d358463135a76b",
+          "status": "reviewed",
+          "review_scope": "Complete YAML, package restore and test/report steps, stage conditions, and published application artifact."
+        },
+        "examples/go-cicd.yml": {
+          "sha256": "c6b459cbd5258fd32cf2fb58df8311c1f7f61d590a025b4bb536ce1d14379ac6",
+          "status": "reviewed",
+          "review_scope": "Complete YAML and test matrix. Reproduced the masked test status and reviewed the corrected Go report and artifact steps."
+        },
+        "examples/kubernetes-deploy.yml": {
+          "sha256": "614d0ac8777b1efd8497e0fdb00efeabd94a5b7e3382bef78f47958bbce9c6bf",
+          "status": "reviewed",
+          "review_scope": "Complete YAML, image-tag flow and ordering of build, deploy, and smoke-test stages."
+        },
+        "examples/multi-stage-cicd.yml": {
+          "sha256": "c20279799ecaaf921e42e5a7fa736506bad5357e42992e1e00f685183c1efff3",
+          "status": "reviewed",
+          "review_scope": "Complete YAML. Reconciled branch-specific staging eligibility with the production stage prerequisites."
+        },
+        "examples/python-cicd.yml": {
+          "sha256": "b910f8757cf026d5e35af1d017418b8ae3e0eb74eba3e6f01d386fc59b157220",
+          "status": "reviewed",
+          "review_scope": "Complete YAML, Python test results, package artifact and illustrative deployment commands."
+        },
+        "examples/template-usage.yml": {
+          "sha256": "5ab0123fc75b76de9912d368d7f9b0e02ca10bde38d00d2bfeeb3d4ac34269a8",
+          "status": "reviewed",
+          "review_scope": "Complete YAML and both local references, including sequential staging and explicit production dependency."
+        },
+        "examples/templates/build-template.yml": {
+          "sha256": "2c38e7a4835e4bd1e0f9a9dadc8498a0351407484348fa6734c0379e60860cc8",
+          "status": "reviewed",
+          "review_scope": "Complete YAML, typed parameters, and conditional test and artifact steps."
+        },
+        "examples/templates/deploy-template.yml": {
+          "sha256": "02a2a125eecf058b0be3b52818bc125ad01de91b94137e0ca8168412701ae86f",
+          "status": "reviewed",
+          "review_scope": "Complete YAML, conditional stage dependency and compatibility of the informational reminder parameters."
+        },
+        "tests/test_template_regressions.py": {
+          "sha256": "88d8e687928e499a5499d08965a3401ad6ef1c919a90bb708882bf1476c55d6a",
+          "status": "reviewed",
+          "review_scope": "Complete Python test source, with all four controls replayed through the packaged paths."
+        }
+      },
+      "open_work": [
+        "Complete the optional reference review and verify the maintained package in a supported client."
+      ]
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-node-ci/repair.json",
+          "scope": "Narrow maintained Node CI overlay; hosted Azure behavior and agent performance remain unqualified.",
+          "sha256": "91db44edd80d93011a57f3f0ce5248318a5010b6caf4f29a31d8024185c2c786"
+        },
+        {
+          "path": "artifacts/research/2026-12-04/azure-pipelines-guide/controls.json",
+          "sha256": "55253059d18c931a10e750ce1246911aa70ab07d55b4b6eda615233a7e067f33",
+          "scope": "Shorter repository-aware entrypoint, original guide provenance, and maintained payload verification."
+        }
+      ],
+      "status": "in_progress",
+      "open_work": [
+        "Export and install the maintained package from its committed revision, then verify client discovery and use."
+      ]
+    }
+  }
+}

@@ -82,10 +82,18 @@
 | `bc1356d1` | Qualify a Windows uv candidate and validate Cosmos indexes before setup. | The serial suite passed 3,840 tests with 203 skips and six subtests. The Cosmos CLI stopped four invalid inputs before opening a client. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/bc1356d18c971e6b388e3cbf23ed75604b196ccf) |
 | `ec7eb559` | Validate publisher report inputs and stage complete Makefile writes. | The serial suite passed 3,846 tests with 203 skips and six subtests. The 36-slot report kept its original bytes, and the generator retried after a native write-limit failure. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/ec7eb559c3c11ca1fa4be17a34e72912ba3cbe04) |
 | `7b01a77a` | Adopt the shared uv 0.13.12 pin after native Windows and Linux qualification. | The serial suite passed 3,846 tests with 203 skips and six subtests. Windows verified fresh setup and reuse. Offline Linux reproduced three locks and both managed provider profiles. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/7b01a77ab12977252061395a6f048eadd1e2de3d) |
+| `3d292dd1` | Verify dependency lock inputs and report release readiness prerequisites. | The serial suite passed 3,858 tests with 203 skips and six subtests. The native resolver rejects a project edit during resolution, and the focused P11 report uses 354 pinned WordPiece tokens. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/3d292dd169fd6c7fc14badddb994eaac99930250) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `7b01a77a` push completed 34 workflows and 116 jobs. Windows
+  setup, CocoIndex, Crawl4AI, and the Linux coverage lanes passed. In
+  the first Windows validation attempt, a Java compiler timeout stopped
+  one test and skipped the collector. The Windows retry and collector
+  passed. The five downloaded reports matched 187 committed Python files.
+  [First Windows attempt](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47304897856/job/144945292776) · [Coverage collector](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47304897856/job/144975839763)
 
 - The `ec7eb559` push completed 10 workflows and 57 jobs. The five
   validation lanes and coverage collector passed. The downloaded reports

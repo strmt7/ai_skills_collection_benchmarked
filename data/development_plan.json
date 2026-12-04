@@ -462,7 +462,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Continue the source-bound skill queue after the Event Hubs TypeScript and Cosmos Python controls. Qualify platform discovery, authorized service behavior and independent client activation. Reproduce the opt-in maintained ZIP from each candidate's source and license inventory.",
+      "next_action": "Finish maintained Azure Pipelines package export and discovery, and continue the source-bound skill and resource queue. Qualify authorized platform behavior and independent confirmation separately for each candidate.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -676,6 +676,11 @@
           "path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json",
           "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a",
           "scope": "Complete Makefile publication and retry after interrupted output."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/azure-pipelines-guide/review.json",
+          "sha256": "f394cd639102447b8134c687124866fb3dcecaf6553390d0de6f827e04afb989",
+          "scope": "Repository-aware Azure Pipelines guidance, exact provenance, reliable Go test reporting, and stage prerequisite behavior."
         }
       ]
     },
