@@ -1697,6 +1697,11 @@
           "path": "artifacts/research/2026-12-04/catalog-prepared-journal-check/review.json",
           "sha256": "2edead9e5448052296034c76ab217b5e1d9d49d5d52fd1faf9a6c59034ba2c94",
           "scope": "Verify the retained prepared catalog journal before beginning any publication operations."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/active-status-and-review-history/review.json",
+          "sha256": "fe836f9edd8a6c9b4be1a3d995f49ea7992692feb8d2f5861d70756f94c314c3",
+          "scope": "Compact the active status routes while preserving exact earlier review and delivery evidence."
         }
       ]
     },

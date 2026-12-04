@@ -112,6 +112,7 @@
 | `27a919b9` | Specify the TestEval preparation, inspection and grade replay contracts. | The serial suite passed 3,931 tests with 203 skips and 6 subtests. Nine CLI cases kept exact output and 36 archived controls replayed. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/27a919b9f79bc769229dc309e572f297c8d308fb) |
 | `b7ac22f0` | Verify semantic corpora before installing them. | The serial suite passed 3,933 tests with 203 skips and 6 subtests. A failed preparation could retry at the same path and valid output kept its exact files. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b7ac22f048ca3c64837a33a988f4517cc47f095a) |
 | `574e513a` | Verify the developer lock from an explicit offline cache. | The serial suite passed 3,935 tests with 203 skips and 6 subtests. The complete pinned graph reproduced with the primed cache. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/574e513a3c697567a69a452350f903544677cd5d) |
+| `572409c0` | Preserve Python interpreter flags and script arguments. | The serial suite passed 3,937 tests with 203 skips and 6 subtests. The native child preserved the literal flag in two invocation modes. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/572409c09744dcdbedca09f05ca32bb3557cc132) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -250,6 +251,159 @@ matched the exact tree, and the source checks passed in both Git object formats.
 [Coverage guide](coverage.md) · [Coverage controls](../artifacts/research/2026-12-03/portable-package-verification/coverage-source-controls.json)
 
 The hosted record links exact workflow runs, job outcomes, and coverage receipts. [Hosted validation evidence](development-history.md#integration-evidence)
+
+## Earlier review and delivery controls
+
+### Callable and documentation review
+
+The public TestEval guides now specify the input cache, the completed-turn observation and a retained grade replay. Nine documented callables kept the same executable structure, nine command cases kept their exact outcomes, and the archived grades replayed across 12 tasks. The published preparation command verified 14 assets and reused the whole cache offline. [Command controls](../artifacts/research/2026-12-04/testeval-cli-callable-contracts/controls.json) · [TestEval guide](recognized-skill-benchmarks.md#testeval-for-python-test-generation)
+
+At `ec8a724b`, 574 of 1,217 public callables had docstrings across 192 tracked Python files. 150 command entry points were missing applicable sections. The current batch documents 17 callables across four reporting tools. All 14 compared CLI outcomes matched at the same inputs. A directory blocking `summary.json` now preserves the previous report, and the archive replay produced identical JSON and Markdown. [Reporting controls](../artifacts/research/2026-12-04/paired-reporting-contracts/controls.json) · [Sampling receipt](../artifacts/research/2026-12-04/paired-reporting-contracts/sampling-result.json) · [Report replay](agent-trial-protocol.md#replay-the-archived-report)
+
+Run the documentation census with `python tools/report_code_review_coverage.py --callable-contracts --summary`. At `cabe8d97`, the summary used 165 pinned WordPiece tokens and the detailed entry point list used 3,126. The command reproduced the earlier inventory and list for that revision. The audit and verification tools now describe 11 more callable contracts. Their command outputs and filtered quality audit matched the previous implementation. [Callable documentation controls](../artifacts/research/2026-12-04/auditable-callable-documentation/controls.json)
+
+The published CLI checkpoint documents 560 of 1,216 public callables across 192 tracked Python files. 160 entry points are missing applicable parameter or output sections. [Earlier callable totals](../artifacts/research/2026-12-04/portable-package-revision-contract/controls.json)
+
+The current review documents 17 callables across the standalone review, README badge, upstream comparison and inventory verification tools. The bundled review script matches its maintained copy. Help and invalid-argument bytes and exit status match the prior versions across all five scripts. New upstream comparisons record the revised implementation checksum. Continue with the remaining public command contracts in the exact-revision inventory. [Offline CLI controls](../artifacts/research/2026-12-04/offline-cli-docstring-contracts/controls.json)
+
+The maintained census reads both qualification layouts. At `7ce1a865`, it found 11,686 source-bound reviewed lines across 77 files, with 76 files fully covered. The summary uses 164 pinned WordPiece tokens, and the detailed report uses 4,358. [Census controls](../artifacts/research/2026-12-04/maintained-review-census/controls.json) · [Commands](development-implementation-guide.md#whole-repository-code-and-architecture-review)
+
+The current plan derives its inventory from the exact published inputs. The
+ordered steps prioritize CPU-ready work, hosted acceptance, the native Windows
+compiler, and independent study admission. Historical counts remain dated.
+[Implementation plan](improvement-plan.md) · [Plan and package controls](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
+
+The code census at `27f18310` counts 1,209 public
+functions and methods across 190 maintained tooling
+and grader modules. It records 508 docstrings,
+200 parameter sections, and
+195 return or yield sections. Another
+185 entry functions lacked applicable sections
+at that revision. Verify command examples and behavior with each contract review.
+[Current callable inventory](../artifacts/research/2026-12-04/evidence-index-and-link-report/controls.json) · [Documentation guide](documentation-guide.md)
+
+The documentation inventory contains 157 root guides and 689 generated catalog
+pages under `docs/`. Review authored setup, catalog delivery, evaluation and
+contributor guides against their current entry points. Update generated pages
+through their producers. Keep source mirrors, license notices and historical
+benchmark evidence fixed. [Architecture work order](../data/development_plan.json)
+
+### Installation and developer setup review
+
+Direct assembly accepts `HEAD` and abbreviated commit names. It resolves them before reading the ZIP inputs and records the full commit ID. Both forms produced the same bytes and verified report as a regular export. [Package revision controls](../artifacts/research/2026-12-04/portable-package-revision-contract/controls.json)
+
+The ZIP CLI reports unsupported archive versions consistently. The
+assembler and verifier count the manifest within the same 512 MiB limit.
+Both sample package variants reproduced their original archive bytes.
+[Package controls](../artifacts/research/2026-12-04/coverage-and-package-read-contracts/package-controls.json)
+
+A fresh Linux crawler profile installed and launched offline. The same profile
+then retrieved the official Python style guide with strict TLS and matching
+browser and provider URLs.
+[Fresh crawler controls](../artifacts/research/2026-12-04/coverage-and-package-read-contracts/fresh-crawler-controls.json)
+
+Public-document receipts verify the observed browser URL when the metadata
+is linked. Direct and redirected official Python documentation captures
+preserved their native results and exact URL evidence.
+[Research policy](agent-tools.md) · [Native capture controls](../artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/crawl-controls.json)
+
+All 29 portable maintained packages exported, verified, and extracted in one
+268-member payload excluding the manifest. The five renamed-source packages
+retain the catalog's repository identity and the exact pinned upstream URL.
+The other two maintained records are native testing repairs documented for
+use from a clone. Both ordinary sample archives stayed byte-identical.
+[Installation](installation.md) · [Package controls](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
+
+The rewritten Linux installation commands exported, verified and extracted a
+real catalog package. The package refactor produced byte-identical baseline
+and maintained ZIPs and preserved installation in a path with spaces and
+Unicode. For 31 maintained IDs it inspected 673 rows per catalog and source
+lock, down from 20,863, with the same 31 source admission checks. The guide
+contains 1,601 pinned WordPiece tokens, down from 1,884.
+[Installation](installation.md) · [Package controls](../artifacts/research/2026-12-03/installation-contracts/controls.json)
+
+A fresh Linux Python 3.12.14 environment installed the exact hashed developer
+lock and the editable distribution with networking disabled. uv 0.13.9
+verified all 30 installed distributions. The contributor guide identifies the
+registry-dependent lock re-resolution step and the cached package setup path.
+[Development setup](development.md#set-up-validation-from-a-fresh-clone)
+
+### Reporting and command examples
+
+The Markdown link report now checks exact UTF-8 bytes and names the first differing byte. Mixed-case HTTP and mail links stay outside the local target list. The 70-target retained report reproduced byte for byte. [Link report controls](../artifacts/research/2026-12-04/markdown-link-report-freshness/controls.json)
+
+The Flink comparator streams UTF-8 input files into job ID and count records. With 300,000 rows per file on Python 3.12.14, median peak memory fell from 88,444 KiB to 75,284 KiB across three runs per implementation. The commands reported identical stdout, stderr and status on the large fixture and six smaller cases. The TF-IDF loader rejects JSON exponents that overflow a finite float. [Comparison controls](../artifacts/research/2026-12-04/benchmark-comparison-input-contracts/controls.json)
+
+Both chart commands verify the encoded types of recorded counts and fractions.
+The historical multi-task report and all nine SVGs reproduced their exact bytes.
+The number of non-default pair projections fell from four to two.
+Both chart commands preserved existing output after a write reached a Linux file
+size limit.
+[Chart and report controls](../artifacts/research/2026-12-04/trial-report-chart-contracts/controls.json)
+
+The reporting check replayed nine archived attempts offline. All six fresh
+report files matched byte for byte before and after the refactor. The
+historical JSON and Markdown also matched exactly. The historical charts
+matched as normalized SVG and decoded PNG pixels. The bytecode writer now
+checks the reader's 16 MiB limit before publishing an archive.
+[Trial replay](agent-trial-protocol.md#replay-the-archived-report) · [Reporting controls](../artifacts/research/2026-12-03/reporting-and-cli-contracts/controls.json)
+
+The coverage guide's producer and collector completed a local run against the
+published revision. Five retained hosted reports still match their 186 source
+files. The collector now rejects duplicate lane declarations.
+[Coverage guide](coverage.md#run-tests-with-coverage)
+
+A static audit checked 85 Python examples across 27 of 157 authored root
+guides. Of the 48 entry points, 47 show help in the locked base environment.
+The archived SimPO reproducer shows help once its pinned NumPy dependency is
+installed. Its original bytes remain bound to the archived evidence. The
+comparison reproduced all five synthetic cases with the pinned public input.
+[Comparison guide](research-skillsbench-simpo.md#separate-snapshot-comparison-control)
+
+### Catalog recovery and package graphs
+
+The skill audit publishes its JSON and Markdown together through the catalog transaction. Failed writes and installs preserve the previous pair. The file-only snapshot rejects a directory at either output. [Audit publication controls](../artifacts/research/2026-12-04/skill-audit-report-publication/controls.json) · [Recovery commands](development.md)
+
+Catalog recovery now uses the same 1 MiB journal limit when reading a
+pending transaction and when discarding a check-only stage. A journal one
+byte over the limit preserves its stage for inspection. The normal unscoped
+and scoped recovery commands passed, including an idempotent retry after
+restoring the original output. The original and revised implementations
+produced identical results at all 20 recorded writer interruption points.
+[Recovery guide](development.md#catalog-rebuild-requires-upstream-checkouts) · [Catalog controls](../artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/controls.json)
+
+The file fingerprint still matches the complete committed skills mirror.
+Metadata calls through `Path.stat` dropped from 79,030 to 19,757 in that
+control, and a dangling symlink is rejected. The registered npm comparison
+now parses the already verified manifest bytes. Both implementations returned
+the same two exact replacement files and verified the committed mirror pair.
+[Graph registry](../data/dependency_graphs.json)
+
+### Source-lock validation
+
+The source-lock validator now reports missing, malformed, invalid UTF-8 and
+directory inputs through the same JSON result shape. It verifies portable
+skill paths within the declared checkout before hashing. Offline validation
+retained identical JSON for all 673 committed mirrors. The strict live
+example passed on a linked Git worktree and reported a dirty checkout as
+an error. [Source-lock guide](development.md#catalog-rebuild-requires-upstream-checkouts) · [Native controls](../artifacts/research/2026-12-03/source-lock-cli-contracts/controls.json)
+
+A signature check across 19 reviewed Python modules found 83 new
+documented argument lists in signature order and no mismatches in those
+lists. The documentation guide also calls out archived reproducer hashes
+and dependencies needed before command parsing.
+[Documentation guide](documentation-guide.md#verify-instructions-before-publication)
+
+Provider admission now binds the shared path guard independently of catalog
+journal code. Fourteen path cases kept their previous results. The Linux
+provider identities respond to guard changes, and both Windows launchers
+declare the guard as an input. Both detached package variants include it and
+load from a relocated installation. Historical and current fixture support
+imports passed on Linux.
+[Mandatory agent tools](agent-tools.md)
+
+The reporting checkpoint also reproduced the Python distribution offline.
+[Build and install evidence](development-status.md#locked-release-build-and-source-archive)
 
 ## Integration evidence
 

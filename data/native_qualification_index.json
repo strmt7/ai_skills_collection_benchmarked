@@ -1765,12 +1765,21 @@
       },
       "sources": [
         "docs/agent-tool-reference.md",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_crawl4ai_launcher.py",
         "tools/_agent_tool_runtime.py"
       ]
+    },
+    {
+      "id": "active-status-and-review-history",
+      "review": {
+        "path": "artifacts/research/2026-12-04/active-status-and-review-history/review.json",
+        "sha256": "fe836f9edd8a6c9b4be1a3d995f49ea7992692feb8d2f5861d70756f94c314c3"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
     }
   ],
-  "history_sha256": "2c80974ad60c2a5a573006cd3d40f940cebc4d0706dc6c618b24437af2f38993"
+  "history_sha256": "96aca04f1a219a9e8b1ae3d2ff207671c7c8dc77348a6e7c6359e62fcbf8a19a"
 }

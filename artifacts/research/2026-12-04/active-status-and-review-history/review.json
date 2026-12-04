@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "572409c09744dcdbedca09f05ca32bb3557cc132",
+  "scope": "Compact the active status routes while preserving exact earlier review and delivery evidence.",
+  "source_sha256": {
+    "docs/development-history.md": "01eaea985efc733015a0a91df718487a910971b9090154161aa6691b3b5a2a63",
+    "docs/development-status.md": "7de00f7fcec6230a2995e2c47c20de69c36a8915387947381d4a9503ba7a7fdc"
+  },
+  "artifacts": {
+    "controls.json": "24f83afaa1abc3daf33dc365e88ba81a93fe382c278ab3fb5b561168218dfa84"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": []
+}

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "572409c09744dcdbedca09f05ca32bb3557cc132",
+  "scope": "Compact the active status routes while preserving exact earlier review and delivery evidence.",
+  "qualified_on": "2026-12-05",
+  "exact_published_census_and_compaction": {
+    "revision": "572409c09744dcdbedca09f05ca32bb3557cc132",
+    "callable_census": {
+      "schema_version": 1,
+      "baseline_revision": "572409c09744dcdbedca09f05ca32bb3557cc132",
+      "scope": [
+        "tools",
+        "benchmarks/agent-effectiveness/graders"
+      ],
+      "tracked_python_files": 192,
+      "callable_contract_counts": {
+        "public_callables": 1220,
+        "with_docstrings": 631,
+        "with_parameter_section": 317,
+        "with_return_or_yield_section": 345
+      },
+      "entrypoint_modules": 124,
+      "main_or_parser_contracts": 227,
+      "missing_entrypoints": 121
+    },
+    "review_census": {
+      "schema_version": 1,
+      "baseline_revision": "572409c09744dcdbedca09f05ca32bb3557cc132",
+      "scope": "Tracked Git objects and text line counts. File review requires separate dispositions.",
+      "totals": {
+        "tracked_blobs": 23598,
+        "text_files": 23150,
+        "text_lines": 3806583,
+        "source_files": 2017,
+        "source_lines": 549651
+      },
+      "reviews": {
+        "matching_files": 138,
+        "matching_lines": 17155,
+        "fully_reviewed_files": 87
+      }
+    },
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "wordpiece_tokens_before": 10249,
+    "wordpiece_tokens_after": 7944,
+    "archived_sections": [
+      {
+        "section": "Callable and documentation review",
+        "source_body_sha256": "d1cf2672061055bc6298f16f21b7778bb9c27c4b6eddf769a3e87bd27885502d",
+        "archived_body_sha256": "d1cf2672061055bc6298f16f21b7778bb9c27c4b6eddf769a3e87bd27885502d",
+        "preserved_link_occurrences": 15
+      },
+      {
+        "section": "Installation and developer setup review",
+        "source_body_sha256": "8973b70013fa5660c48e656530b8f23c1f47487b798497ce594825aafcb2b42f",
+        "archived_body_sha256": "8973b70013fa5660c48e656530b8f23c1f47487b798497ce594825aafcb2b42f",
+        "preserved_link_occurrences": 10
+      },
+      {
+        "section": "Reporting and command examples",
+        "source_body_sha256": "05e5daaa3726954c89a8a5e812b09b3a1f94be34e3745fa7d976675b4fbf8f2d",
+        "archived_body_sha256": "05e5daaa3726954c89a8a5e812b09b3a1f94be34e3745fa7d976675b4fbf8f2d",
+        "preserved_link_occurrences": 7
+      },
+      {
+        "section": "Catalog recovery and package graphs",
+        "source_body_sha256": "5e0a90b995a096ddabc2c8f18476ed842565c196eabf8f7a31a63fef998b49d9",
+        "archived_body_sha256": "5e0a90b995a096ddabc2c8f18476ed842565c196eabf8f7a31a63fef998b49d9",
+        "preserved_link_occurrences": 5
+      },
+      {
+        "section": "Source-lock validation",
+        "source_body_sha256": "bb89abe1a8de90e72ffe0d9df0fb8d84b3fb7c9d6f6738ca0b63c2585aacd28c",
+        "archived_body_sha256": "b54ea738651617d8d195f31572b6ceebeed2dab3446c245c7a2977d30bb8c70b",
+        "preserved_link_occurrences": 5
+      }
+    ]
+  },
+  "execution_policy": {
+    "ok": true,
+    "verified_matches": 12,
+    "scoped_sources": 5,
+    "source_manifest_sha256": "063b3c33416240b21475a376d69096ca81a1b809a70e1cb68ec478e5db1e9815"
+  },
+  "previous_published_provider_flags": {
+    "revision": "572409c09744dcdbedca09f05ca32bb3557cc132",
+    "native_sha256": "5ba4c92d21a30ef12dceacf54ea3f832b880b69a0b36d7c00ec150459f33b9b4",
+    "scripted_windows_supervision_on_linux": true,
+    "native_child_process_cases": 4,
+    "preserved_literal_argument_cases": 2,
+    "ok": true
+  },
+  "previous_provider_native_flags": {
+    "code_explicit_interpreter_flag": {
+      "interpreter_bytecode_flag_count": 1,
+      "oracle_output": [
+        true,
+        [
+          "-B",
+          "λ"
+        ]
+      ]
+    },
+    "code_literal_flag": {
+      "interpreter_bytecode_flag_count": 1,
+      "oracle_output": [
+        true,
+        [
+          "-B",
+          "λ"
+        ]
+      ]
+    },
+    "code_plain": {
+      "interpreter_bytecode_flag_count": 1,
+      "oracle_output": [
+        true,
+        [
+          "ordinary"
+        ]
+      ]
+    },
+    "script_literal_flag": {
+      "interpreter_bytecode_flag_count": 1,
+      "oracle_output": [
+        true,
+        [
+          "-B",
+          "λ"
+        ]
+      ]
+    }
+  },
+  "earlier_published_offline_distribution": {
+    "revision": "574e513a3c697567a69a452350f903544677cd5d",
+    "build_python": "3.14.10",
+    "uv": "0.13.12",
+    "source_sha256": "e0544b5693ef519ea02768427b58bd1d7d4837b14bdcddbba1836ec5ec99e194",
+    "wheel_sha256": "e93063c07fc96bf6222ee28738afff4a421c7bf3203592c5bce823a4259205cf",
+    "exact_committed_source_members": 226,
+    "generated_source_members": 7,
+    "source_file_modes": {
+      "0o644": 233
+    },
+    "wheel_metadata_members": 4,
+    "offline_reproduced": true,
+    "wheel_matches_sdist_rebuild": true,
+    "offline_runtime_dependency_counts": {
+      "3.11.18": 7,
+      "3.14.10": 6
+    },
+    "locked_build_distributions": 29
+  },
+  "earlier_offline_lock_hosted_coverage": {
+    "revision": "574e513a3c697567a69a452350f903544677cd5d",
+    "workflow_runs": 10,
+    "verified_shards": 5,
+    "source_files": 189,
+    "coverage_job": 145393875099,
+    "verified_json_sha256": "9a7b1f252aa130c48f77a96edbb2f799ff05d9332649f5d3e9a1d8983cb2e0e9"
+  }
+}
