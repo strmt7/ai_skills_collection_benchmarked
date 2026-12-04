@@ -33,11 +33,15 @@
       "evidence": [
         {
           "path": "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
-          "sha256": "8e056c16efd451ac52b12ab42a12cb7eef23d577fa76dcb3b2a06d19f9ed64bd"
+          "sha256": "8fe7794f0fabd86d376b4d32e0151142859fc533ecb673fbff9ad49b3d700f6a"
         },
         {
           "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
           "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+        },
+        {
+          "path": "artifacts/research/2026-12-04/nextjs-turbopack-release-contract/controls.json",
+          "sha256": "05bf3ab9330fcf7a98dfaf22f55954dcaed93d5e653412f8a310d9fddd763d72"
         }
       ],
       "status": "in_progress"

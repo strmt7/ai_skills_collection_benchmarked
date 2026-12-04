@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "files": {
+    "package.json": {
+      "sha256": "8bf7e80c1de28780a34890abf05cb789007acfd92c11017db92cd6107ba9527d",
+      "utf8": "{\n  \"name\": \"next-cache-fixture\",\n  \"version\": \"0.0.0\",\n  \"private\": true,\n  \"dependencies\": {\n    \"next\": \"16.5.0\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  }\n}\n"
+    },
+    "next.config.js": {
+      "sha256": "6d3457aaf3a57489659d74c9ec943e502e73f29a90be1396e78b3ebe588df90d",
+      "utf8": "const disabled = process.env.FIXTURE_CACHE === 'disabled';\nconst preserve = process.env.FIXTURE_AGENT_RULES === 'preserve';\nmodule.exports = {\n  distDir: process.env.FIXTURE_DIST || '.next',\n  ...(preserve ? { agentRules: false } : {}),\n  experimental: {\n    cpus: 2,\n    ...(disabled ? { turbopackFileSystemCacheForBuild: false } : {}),\n    ...(preserve ? { agentUpgrade: false } : {}),\n  },\n};\n"
+    },
+    "app/layout.js": {
+      "sha256": "698897ee77d287dba619fb00d625dc0fc239a30c5ef3858480ed9774c9860cea",
+      "utf8": "export default function Layout({ children }) {\n  return <html lang=\"en\"><body>{children}</body></html>;\n}\n"
+    },
+    "app/page.js": {
+      "sha256": "8ec72dee1a80d949d2937eb494092cf1df0f45727694e313551a3e43c0840030",
+      "utf8": "export default function Index() {\n  return <main>Offline Next.js fixture verified</main>;\n}\n"
+    }
+  },
+  "native_options": {
+    "default": {},
+    "warm": {
+      "FIXTURE_DIST": ".next"
+    },
+    "disabled": {
+      "FIXTURE_CACHE": "disabled",
+      "FIXTURE_DIST": ".next-no-cache"
+    },
+    "webpack": {
+      "FIXTURE_DIST": ".next-webpack"
+    },
+    "analysis": {
+      "FIXTURE_DIST": ".next-analysis"
+    },
+    "keep_existing_instructions": {
+      "FIXTURE_AGENT_RULES": "preserve",
+      "FIXTURE_DIST": ".next-dev-preserve"
+    }
+  }
+}

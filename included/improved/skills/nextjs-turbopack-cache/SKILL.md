@@ -1,6 +1,6 @@
 ---
 name: nextjs-turbopack-cache
-description: Diagnose Next.js bundler and filesystem-cache behavior using the project's installed release, configuration and measured workload.
+description: Choose and verify Next.js bundler, filesystem cache and bundle analysis using the installed release and workspace.
 license: MIT
 metadata:
   source: affaan-m/everything-claude-code
@@ -10,43 +10,24 @@ metadata:
 
 # Next.js bundler and cache decisions
 
-Follow the target project's development instructions and use its required tools.
-Inspect the installed Next.js version, lockfile, scripts, configuration, router,
-deployment and tests. Use the installed CLI and documentation for that version;
-preserve existing webpack plugins and application behavior unless a change is
-requested and validated.
-
-Next.js documents Turbopack as the default for `next dev` and `next build` in
-version 16. The earlier 16.4.3 component check confirmed that build default,
-accepted `--webpack`, and rejected `--no-turbopack`; do not assume those CLI
-details apply unchanged to every release. Webpack plugins do not automatically
-work with Turbopack. Verify actual plugin and loader compatibility before a switch.
+Follow the project's instructions and required tools. Inspect the locked Next.js
+version, package scripts, `next.config.*`, plugins, loaders and deployment.
+Check the installed CLI's help before changing arguments. Next.js 16 defaults
+to Turbopack with native bindings. Use `--webpack` when the installed release or
+required plugins, loaders or platform need it. Check how a development launch
+handles the project's `AGENTS.md` before running it.
 
 ## Filesystem cache
 
-Check the project's explicit options before relying on defaults. Next.js's
-version history says development filesystem caching became default in 16.1,
-and build filesystem caching became default in 16.3; 16.0 introduced separate
-opt-in flags. Later releases or project overrides can differ. Checks of the
-shipped 16.4.6 configuration confirmed that both development and build caching
-default to enabled. Use a real server or build to measure cache reuse.
+Check the development and build options separately. Their defaults changed in
+different releases. Confirm the configured output directory and what the CI job
+actually restores. Consider disabling the build cache when the environment never
+restores it and the installed release supports the option.
 
-For the documented default output directory, development and build caches use
-different locations under `.next`. A warm build requires the build cache to be
-preserved and restored by the actual environment. Do not assume a container or
-CI runner retains it. Check the configured output directory and release-specific
-documentation before changing or clearing any cache.
+## Verify the change
 
-## Analysis and measurement
-
-Use the installed release's official bundle-analysis instructions. The 16.4.3
-component control found that `next analyze --output` wrote analysis files without
-starting its server and did not itself produce an application build. Webpack
-analysis uses a different integration. Verify proposed changes with the project's
-functional and build checks.
-
-Define the workload and success metric, distinguish cold and warm caches, record
-versions and environment, and use repeated comparable runs. Do not assume a
-fixed startup, rebuild or bundle-size improvement. Report commands, versions,
-bundler, outcomes and untested environments. The source mirror and the earlier
-repair remain available; component checks do not establish an agent advantage.
+Run the project's build and functional checks. Compare equivalent workloads
+with cold and restored caches and record the versions, commands, results and
+untested environments. For bundle analysis, check `next analyze --help` and read
+the emitted report. Run the application build separately for deployment checks.
+[Cache paths, commands and build evidence](references/cache-verification.md)

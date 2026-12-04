@@ -608,8 +608,7 @@
       },
       "sources": [
         "included/improved/skills/coding-standards-current/SKILL.md",
-        "included/improved/skills/frontend-patterns-current/SKILL.md",
-        "included/improved/skills/nextjs-turbopack-cache/SKILL.md"
+        "included/improved/skills/frontend-patterns-current/SKILL.md"
       ]
     },
     {
@@ -1570,7 +1569,6 @@
         "sha256": "38802f926c2fc97691b62664cf721f7a207e88bec7fe1dc4e149c0570780e510"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md.json",
         "included/improved/skills/loki-storage-config-current/LICENSE",
         "included/improved/skills/loki-storage-config-current/NOTICE.md",
@@ -1630,8 +1628,6 @@
       },
       "sources": [
         "docs/agent-trial-protocol.md",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/research-eval-harness-sampling.md",
         "tests/test_eval_harness_sampling_receipt.py",
         "tests/test_summarize_agent_trials.py",
@@ -1640,7 +1636,23 @@
         "tools/summarize_agent_trials.py",
         "tools/summarize_best_of_k.py"
       ]
+    },
+    {
+      "id": "nextjs-turbopack-release-contract",
+      "review": {
+        "path": "artifacts/research/2026-12-04/nextjs-turbopack-release-contract/review.json",
+        "sha256": "638a0a85fa3b1633c26f6d15c9fb371c79bd072bd1b074dffe2863432d3b66d7"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md.json",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "included/improved/skills/nextjs-turbopack-cache/NOTICE.md",
+        "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
+        "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md"
+      ]
     }
   ],
-  "history_sha256": "e2fa93afabab1dfd75240fa6c0538d34695895f37674f441fac9324897a34481"
+  "history_sha256": "51c8fde27ae0df6d495e2f8a1886fe70f67379e2fc4b87712f32003ed9b7d264"
 }

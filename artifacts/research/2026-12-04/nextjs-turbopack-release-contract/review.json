@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "7cc59fbeb9a931c48efe37d53e1de42a0434b140",
+  "scope": "Reverify the maintained Next.js skill against the pinned Next.js 16.5.0 package and a native offline build fixture.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "6ebfa877e854557bb754810d37d6a72cc44ee798ecd91e23be126c9a9a7dc16b",
+    "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md.json": "3b05634d168163ad8622e9197905e6948e1ca9e7dc087339e470a4574e3f68a7",
+    "docs/development-history.md": "f8c13bed9fccc85a25790eca6b959d7d04cf3c4833f9df21896e50926760d015",
+    "docs/development-status.md": "9bf96dadb43fcd1eb96d44bb92f849a487c37f9338429abb8a9a94697891be85",
+    "included/improved/skills/nextjs-turbopack-cache/NOTICE.md": "9c49965f436831a6465740cd69e5769f435bd9ff132f4478d27ac095e1b6873f",
+    "included/improved/skills/nextjs-turbopack-cache/SKILL.md": "8fe7794f0fabd86d376b4d32e0151142859fc533ecb673fbff9ad49b3d700f6a",
+    "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md": "62fcfe4aeb5ec50c94d2e860c055b7909a03d816a759b3ed10291aba2b639adb"
+  },
+  "artifacts": {
+    "controls.json": "05bf3ab9330fcf7a98dfaf22f55954dcaed93d5e653412f8a310d9fddd763d72",
+    "fixture-sources.json": "4242b3848ad4c42bdecabe7a9cb6a7246222782f93adb34dc362f3f8031dbf13",
+    "fixture-package-lock.json": "4c7536300d36daf6ab88fa11a784a392ceca1ef5db4491de1883d5d1ad73c9ff",
+    "README.md": "e96d92a72836e7e9045378bdf7c03158f42f138ab923d2e9d89d5c18b09cbba5"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": []
+}

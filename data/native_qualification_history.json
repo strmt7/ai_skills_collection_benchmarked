@@ -2157,6 +2157,7 @@
         "sha256": "38802f926c2fc97691b62664cf721f7a207e88bec7fe1dc4e149c0570780e510"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-history.md",
         "docs/development-status.md"
       ]
@@ -2204,6 +2205,26 @@
       "review": {
         "path": "artifacts/research/2026-12-04/skill-audit-report-publication/review.json",
         "sha256": "2df6e3930cd2976c8204283d072695d69081b0ee9cb374266d97f08ca169f0c1"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
+        "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/nextjs-turbopack-cache/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/paired-reporting-contracts/review.json",
+        "sha256": "05013c0e8b446dc06f5876dae6529df118b74acdad9fce9e94fed0560c7d6c5d"
       },
       "superseded_sources": [
         "docs/development-history.md",

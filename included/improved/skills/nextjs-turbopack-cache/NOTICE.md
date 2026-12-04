@@ -4,6 +4,6 @@ Adapted from ECC's `nextjs-turbopack` entrypoint at
 `846ffb75da9a5f4e677d927af1ad4a1951652267`, under its MIT license. The
 unchanged source is preserved in `provenance/original-SKILL.md`.
 
-The earlier maintained repair remains unchanged. This experimental overlay adds
-the documented filesystem-cache version boundaries and selected package-export
-controls. It does not claim a measured coding-agent or performance improvement.
+This experimental overlay adds release-specific bundler and cache instructions,
+a portable verification guide and an offline Next.js 16.5.0 build control. The
+original skill, MIT terms and earlier maintained repair are retained.

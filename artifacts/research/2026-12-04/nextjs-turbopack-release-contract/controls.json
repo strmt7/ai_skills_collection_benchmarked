@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "7cc59fbeb9a931c48efe37d53e1de42a0434b140",
+  "scope": "Reverify the maintained Next.js skill against the pinned Next.js 16.5.0 package and a native offline build fixture.",
+  "official_sources": [
+    {
+      "url": "https://nextjs.org/docs/app/api-reference/turbopack",
+      "sha256": "c3cf983b361bcbba51f78b05b1181a14e60d9980ec027d35c1ae0bc785c51d79",
+      "http_status": 200,
+      "reviewed_statements": [
+        "--webpack",
+        "turbopackFileSystemCacheForBuild",
+        "turbopackGc"
+      ]
+    },
+    {
+      "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache",
+      "sha256": "d48e4c9dd6ee604b0e8fcb78d492ce7189fdbed99f262d2ce3f222b4f4a7239b",
+      "http_status": 200,
+      "reviewed_statements": [
+        ".next/dev/cache/turbopack",
+        ".next/cache/turbopack",
+        "turbopackFileSystemCacheForBuild: false",
+        "v16.3.0"
+      ]
+    },
+    {
+      "url": "https://nextjs.org/docs/app/api-reference/cli/next",
+      "sha256": "b212b10e93b6f63712041e84ce243832a9254dc568a3a85be37e0fb85b457c08",
+      "http_status": 200,
+      "reviewed_statements": [
+        "next analyze",
+        "--output",
+        "--snapshot",
+        "<distDir>/diagnostics/analyze"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://nextjs.org/docs/app/api-reference/turbopack",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://nextjs.org/docs/app/api-reference/cli/next",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "upstream_release": {
+    "tag": "v16.5.0",
+    "release": "https://github.com/vercel/next.js/releases/tag/v16.5.0",
+    "release_id": 466559934,
+    "published_at": "2026-12-02T16:19:47Z",
+    "commit": "62f94d4a9a8fc30e79a6295413cfeba462ab75ac",
+    "source": "https://github.com/vercel/next.js/blob/62f94d4a9a8fc30e79a6295413cfeba462ab75ac/packages/next/src/server/config-shared.ts",
+    "tagged_default_lines": [
+      {
+        "line": 2654,
+        "value": "turbopackFileSystemCacheForDev: true,"
+      },
+      {
+        "line": 2655,
+        "value": "turbopackFileSystemCacheForBuild: true,"
+      }
+    ]
+  },
+  "shipped_config": {
+    "shipped_config_sha256": "d9f53f38ccf6bf6e29b9ec5e831586e56649c42a03a2ba4975af64e7b76a597b",
+    "dev": true,
+    "build": true
+  },
+  "fixture_runtime_graph": {
+    "node": "v26.13.1",
+    "release": "16.5.0",
+    "package_lock_sha256": "4c7536300d36daf6ab88fa11a784a392ceca1ef5db4491de1883d5d1ad73c9ff",
+    "react": "19.3.1",
+    "graph_entries": 66,
+    "next_npm_integrity": "sha512-L3GsRCRxyxzQS7TSkr/rHY65hUg7v/GdHEhyHuXJ0SSFkCTbL492gk2OUUVZc6+2hIUIdn6WTaFuTH+LogRFNw==",
+    "registry": "https://registry.npmjs.org/next/-/next-16.5.0.tgz",
+    "install_scripts": false
+  },
+  "native_builds_and_analysis": {
+    "next": "16.5.0",
+    "node": "v26.13.1",
+    "native_builds": [
+      "implicit-turbopack",
+      "explicit-turbopack-rebuild",
+      "explicit-cache-disabled",
+      "webpack"
+    ],
+    "rendered_fixture_marker": true,
+    "default_cache_files": 20,
+    "disabled_cache_absent": true,
+    "webpack_turbopack_cache_absent": true,
+    "analyze_output_entries": [
+      "404.html",
+      "__next.__PAGE__.txt",
+      "__next._full.txt",
+      "__next._tree.txt",
+      "_next",
+      "_not-found",
+      "_not-found.html",
+      "_not-found.txt",
+      "analyze",
+      "analyze.html",
+      "analyze.txt",
+      "compare",
+      "compare.html",
+      "compare.txt",
+      "data",
+      "history",
+      "index.html",
+      "index.txt"
+    ],
+    "analyze_produced_application_build": false,
+    "network_during_build": false,
+    "documented_npm_exec": true
+  },
+  "loopback_development": {
+    "default": {
+      "http_status": 200,
+      "cache_files": 1,
+      "local_host": "127.0.0.1",
+      "network_namespace_isolated": true,
+      "disposed_process_group": true,
+      "generated_agent_rules": true
+    },
+    "preserve": {
+      "http_status": 200,
+      "cache_files": 1,
+      "local_host": "127.0.0.1",
+      "network_namespace_isolated": true,
+      "disposed_process_group": true,
+      "existing_agent_rules_preserved_byte_for_byte": true
+    }
+  },
+  "wordpiece_context": {
+    "base": "cabe8d97a80cb27a952f19ab606642a2ecb94c75",
+    "wordpiece_tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "padding": false,
+    "truncation": false,
+    "entrypoint": {
+      "before": 600,
+      "after": 366
+    },
+    "optional_guide_tokens": 857
+  },
+  "previous_maintained_entry": {
+    "commit": "7cc59fbeb9a931c48efe37d53e1de42a0434b140",
+    "path": "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
+    "sha256": "8e056c16efd451ac52b12ab42a12cb7eef23d577fa76dcb3b2a06d19f9ed64bd"
+  },
+  "tagged_source_contract": {
+    "commit": "62f94d4a9a8fc30e79a6295413cfeba462ab75ac",
+    "file": "packages/next/src/server/config-shared.ts",
+    "lines": [
+      {
+        "line": 533,
+        "value": "agentUpgrade?: 'security' | 'latest' | 'experimental-future' | false"
+      },
+      {
+        "line": 2370,
+        "value": "agentRules?: boolean"
+      },
+      {
+        "line": 2549,
+        "value": "agentUpgrade: 'security',"
+      },
+      {
+        "line": 2654,
+        "value": "turbopackFileSystemCacheForDev: true,"
+      },
+      {
+        "line": 2655,
+        "value": "turbopackFileSystemCacheForBuild: true,"
+      }
+    ]
+  },
+  "fixture_files": {
+    "fixture-sources.json": "4242b3848ad4c42bdecabe7a9cb6a7246222782f93adb34dc362f3f8031dbf13",
+    "fixture-package-lock.json": "4c7536300d36daf6ab88fa11a784a392ceca1ef5db4491de1883d5d1ad73c9ff",
+    "README.md": "e96d92a72836e7e9045378bdf7c03158f42f138ab923d2e9d89d5c18b09cbba5"
+  },
+  "focused_overlay_tests_passed": 164
+}
