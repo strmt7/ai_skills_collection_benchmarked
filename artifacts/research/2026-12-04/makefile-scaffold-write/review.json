@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "bc1356d18c971e6b388e3cbf23ed75604b196ccf",
+  "scope": "Complete Makefile publication and retry after interrupted output.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "f8cbd2c88bcab04554ae713fc8970c771064c49abdc5d0410dcacf24b72c8e5f",
+    "included/improved/skills/makefile-generator-cpp/SKILL.md": "904b13f0aa8b36153304bb941ce4ca6d69662b8b1b9ec76d2d08f91dfb66fd91",
+    "included/improved/skills/makefile-generator-cpp/generate.py": "2438ae368cfda2d070b1f9177ca50bba5b51625afe6285b990c9c9f3918b21e5",
+    "included/improved/skills/makefile-generator-cpp/test_generator.py": "14979035e80b32d35c8e951eddfbec50e6c91cf6ae09239b7b2d9e9dba776e63"
+  },
+  "artifacts": {
+    "controls.json": "e114cf38864f060d9b7054191f9e753cc3391026c45547e65bf4f5558b17d789"
+  }
+}

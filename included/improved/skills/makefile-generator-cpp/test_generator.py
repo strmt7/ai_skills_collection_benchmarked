@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import json
 import os
 import shutil
@@ -10,6 +11,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 PACKAGE = Path(__file__).resolve().parent
 MAKE = os.environ.get("TASK_MAKE_BIN") or shutil.which("make")
@@ -82,6 +84,63 @@ class GeneratorTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(json.loads(result.stdout)["ok"])
         self.assertFalse((self.root / "Makefile").exists())
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux file-size limit control")
+    def test_write_failure_leaves_the_destination_available_for_retry(self) -> None:
+        limited = (
+            "import resource,runpy,signal,sys;"
+            "signal.signal(signal.SIGXFSZ,signal.SIG_IGN);"
+            "resource.setrlimit(resource.RLIMIT_FSIZE,(16,16));"
+            "sys.argv=sys.argv[1:];"
+            "runpy.run_path(sys.argv[0],run_name='__main__')"
+        )
+        failed = self.run_command(
+            [
+                sys.executable,
+                "-B",
+                "-c",
+                limited,
+                str(PACKAGE / "generate.py"),
+                "--name",
+                "demo",
+            ]
+        )
+        self.assertEqual(failed.returncode, 1, failed.stderr)
+        self.assertFalse(json.loads(failed.stdout)["ok"])
+        self.assertFalse((self.root / "Makefile").exists())
+        self.assertEqual(list(self.root.glob(".makefile-*")), [])
+        self.assertEqual(self.generate().returncode, 0)
+        self.assertEqual(self.generate("--check").returncode, 0)
+
+    @unittest.skipIf(os.name == "nt", "POSIX publication with unavailable hard links")
+    def test_scaffold_can_use_an_exclusive_copy_when_links_are_unavailable(self) -> None:
+        from generate import write_scaffold
+
+        destination = self.root / "Makefile"
+        with patch("generate.os.link", side_effect=OSError(errno.EOPNOTSUPP, "Hard links unavailable")):
+            write_scaffold(destination, "all:\n")
+            with self.assertRaises(FileExistsError):
+                write_scaffold(destination, "clean:\n")
+        self.assertEqual(destination.read_bytes(), b"all:\n")
+        self.assertEqual(list(self.root.glob(".makefile-*")), [])
+
+    @unittest.skipIf(os.name == "nt", "POSIX publication with unavailable hard links")
+    def test_failed_exclusive_copy_removes_its_incomplete_destination(self) -> None:
+        from generate import write_scaffold
+
+        def partial_write(original, target):
+            target.write(original.read(1))
+            raise OSError(errno.ENOSPC, "Fixture disk is full")
+
+        destination = self.root / "Makefile"
+        with (
+            patch("generate.os.link", side_effect=OSError(errno.EOPNOTSUPP, "Hard links unavailable")),
+            patch("generate.shutil.copyfileobj", side_effect=partial_write),
+            self.assertRaises(OSError),
+        ):
+            write_scaffold(destination, "all:\n")
+        self.assertFalse(destination.exists())
+        self.assertEqual(list(self.root.glob(".makefile-*")), [])
 
     @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
     def test_runtime_flags_reach_compilation_and_linking(self) -> None:

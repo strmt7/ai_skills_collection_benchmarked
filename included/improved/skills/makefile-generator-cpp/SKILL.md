@@ -53,9 +53,10 @@ letters, digits, dots, underscores or hyphens, an optional scaffold is available
 python <installed-skill-directory>/generate.py --name demo --output Makefile
 ```
 
-The destination parent must exist. Existing files are never overwritten; review
-the Makefile before running it. `--check` compares an unmodified scaffold without
-writing. The default C++20 flags are overridable. GNU Make, a GCC-compatible C++
+The destination parent must exist. Generation stages the scaffold before
+creating the destination exclusively. Review the Makefile before running it.
+`--check` compares an unmodified scaffold without writing. The default C++20
+flags are overridable. GNU Make, a GCC-compatible C++
 driver and POSIX recipe utilities are required for this scaffold. A project root
 containing spaces is supported; whitespace in source filenames, nested source
 layouts, MSVC and shared libraries require project-specific rules.

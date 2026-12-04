@@ -65,6 +65,26 @@ JOB_FIELDS = (
 
 
 def events(relative: str, workflow: dict[str | bool, Any]) -> dict[str, Any]:
+    """Normalize the event declarations of one parsed workflow.
+
+    Parameters
+    ----------
+    relative : str
+        Repository-relative workflow path used in diagnostics.
+    workflow : dict[str | bool, Any]
+        Parsed workflow mapping. YAML 1.1 may represent the `on` key as True.
+
+    Returns
+    -------
+    dict[str, Any]
+        Event names mapped to their declared configuration. Unconfigured
+        events receive an empty dictionary.
+
+    Raises
+    ------
+    ValueError
+        If the event declaration is ambiguous or has an invalid shape.
+    """
     # PyYAML represents an unquoted YAML 1.1 `on` key as True.
     if "on" in workflow and True in workflow:
         raise ValueError(f"{relative}: workflow event declaration is ambiguous")
@@ -87,6 +107,25 @@ def events(relative: str, workflow: dict[str | bool, Any]) -> dict[str, Any]:
 
 
 def action_inputs(relative: str, declaration: dict[str, Any]) -> dict[str, Any]:
+    """Read the input mapping for an action or reusable workflow.
+
+    Parameters
+    ----------
+    relative : str
+        Repository-relative workflow path used in diagnostics.
+    declaration : dict[str, Any]
+        Parsed action step or reusable workflow job.
+
+    Returns
+    -------
+    dict[str, Any]
+        Declared `with` input values, or an empty mapping when absent.
+
+    Raises
+    ------
+    ValueError
+        If the input mapping or its keys have an invalid type.
+    """
     inputs = declaration.get("with")
     if inputs is None:
         return {}
@@ -96,6 +135,26 @@ def action_inputs(relative: str, declaration: dict[str, Any]) -> dict[str, Any]:
 
 
 def step_contract(relative: str, step: dict[str, Any]) -> dict[str, Any]:
+    """Collect the inspected action, script, and input fields for a step.
+
+    Parameters
+    ----------
+    relative : str
+        Repository-relative workflow path used in diagnostics.
+    step : dict[str, Any]
+        Parsed workflow step.
+
+    Returns
+    -------
+    dict[str, Any]
+        Declared step fields, the inline command digest, and selected runtime
+        or artifact action inputs where present.
+
+    Raises
+    ------
+    ValueError
+        If an inline command, action reference, or input declaration is invalid.
+    """
     result: dict[str, Any] = {
         name: step[name] for name in ("name", "id", "if", "shell", "working-directory") if name in step
     }
@@ -119,6 +178,28 @@ def step_contract(relative: str, step: dict[str, Any]) -> dict[str, Any]:
 
 
 def report(root: Path) -> dict[str, Any]:
+    """Inventory the workflow declarations in a repository.
+
+    Parameters
+    ----------
+    root : Path
+        Repository containing the `.github/workflows` directory.
+
+    Returns
+    -------
+    dict[str, Any]
+        Versioned workflows, jobs and ordered steps. Workflow source digests
+        use normalized UTF-8 line endings.
+
+    Raises
+    ------
+    OSError
+        If a workflow cannot be read.
+    ValueError
+        If the checkout has no workflows or an inspected declaration is invalid.
+    yaml.YAMLError
+        If a workflow cannot be parsed.
+    """
     workflows: dict[str, Any] = {}
     for relative, source, workflow in workflow_documents(root):
         jobs = {}
@@ -147,6 +228,19 @@ def report(root: Path) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Print the workflow inventory as JSON.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero after printing the inventory. Validation and read errors return
+        one and write JSON diagnostics to standard error.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args(argv)

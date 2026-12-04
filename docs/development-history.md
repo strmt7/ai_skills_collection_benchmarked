@@ -79,10 +79,16 @@
 | `bed8be41` | Separate retained qualification history and verify the link report and Codex discovery. | The serial suite passed 3,825 tests with 203 skips and six subtests. The active index used 20,588 pinned WordPiece tokens. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/bed8be41e325f46829e69496dc9730bd53721404) |
 | `5b5418c5` | Preserve interrupted package archives and verify locked distribution builds. | The serial suite passed 3,834 tests with 203 skips and six subtests. Both offline builds and the wheel rebuilt from the sdist matched. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/5b5418c54de3d072c41ec2d9082147163f442acc) |
 | `0b1f6f5f` | Correct Windows package diagnostics and streamline source-bound skill reviews. | The serial suite passed 3,836 tests with 203 skips and six subtests. The ledger replay read 379 distinct evidence files. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/0b1f6f5f89a382323f98ddc62be8b52a48b28735) |
+| `bc1356d1` | Qualify a Windows uv candidate and validate Cosmos indexes before setup. | The serial suite passed 3,840 tests with 203 skips and six subtests. The Cosmos CLI stopped four invalid inputs before opening a client. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/bc1356d18c971e6b388e3cbf23ed75604b196ccf) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
 ## Integration evidence
+
+- The `0b1f6f5f` push completed 10 workflows and 57 jobs. The corrected
+  Windows validation, four Linux lanes, and coverage collector passed.
+  The five raw coverage reports matched 187 committed Python files.
+  [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47291685624) · [Coverage collector](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47291685624/job/144908857038)
 
 - The `5b5418c5` Windows validation reached the test suite. Four package
   diagnostics failed on the filename representation. All four Linux reports

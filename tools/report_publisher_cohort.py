@@ -17,6 +17,7 @@ SELECTION = ROOT / "benchmarks/agent-effectiveness/development/swe-skills-pilot-
 PREFLIGHT = ROOT / "artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json"
 TOPOLOGY = ROOT / "artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json"
 GIT_MODES = frozenset({"040000", "100644", "100755", "120000", "160000"})
+GIT_OBJECT_ID = re.compile(r"[0-9a-f]{40}")
 
 
 def task_records(records: Any) -> dict[str, dict[str, Any]]:
@@ -91,7 +92,7 @@ def report(
     ):
         raise ValueError("Expected a v1 frozen selection and publisher preflight")
     publisher_revision = selection.get("source_commit")
-    if not isinstance(publisher_revision, str) or re.fullmatch(r"[0-9a-f]{40}", publisher_revision) is None:
+    if not isinstance(publisher_revision, str) or GIT_OBJECT_ID.fullmatch(publisher_revision) is None:
         raise ValueError("Invalid frozen publisher revision")
     selection_digest = hashlib.sha256(selection_raw).hexdigest()
     if preflight["selection_sha256"] != selection_digest or preflight["benchmark_source_commit"] != publisher_revision:
@@ -131,6 +132,16 @@ def report(
     for task_id, task in selected.items():
         observation = reviewed[task_id]
         order = task["condition_order"]
+        source_commit = task.get("source_commit")
+        if (
+            any(
+                not isinstance(value, str) or not value.strip()
+                for value in (task.get("skill_id"), task.get("repository"))
+            )
+            or not isinstance(source_commit, str)
+            or GIT_OBJECT_ID.fullmatch(source_commit) is None
+        ):
+            raise ValueError(f"Invalid frozen publisher task identity: {task_id}")
         if (
             not isinstance(order, list)
             or len(order) != len(conditions)
@@ -155,6 +166,14 @@ def report(
         admitted = observation["common_execution_admitted"]
         if type(admitted) is not bool:
             raise ValueError(f"Invalid recorded admission status: {task_id}")
+        image_reference = observation.get("publisher_image_reference")
+        if not isinstance(image_reference, str):
+            raise ValueError(f"Invalid publisher image reference: {task_id}")
+        sparse_checkout = observation.get("source_sparse_checkout")
+        if not isinstance(sparse_checkout, list) or any(
+            not isinstance(path, str) or not path for path in sparse_checkout
+        ):
+            raise ValueError(f"Invalid recorded sparse checkout paths: {task_id}")
         project = projects[task_id]
         modes = project["modes"]
         entries = project.get("entries")
@@ -162,9 +181,9 @@ def report(
             project.get("complete") is not True
             or project["source_repository"] != task["repository"]
             or project["source_commit"] != task["source_commit"]
-            or project["source_sparse_checkout"] != observation["source_sparse_checkout"]
+            or project["source_sparse_checkout"] != sparse_checkout
             or not isinstance(project["tree"], str)
-            or re.fullmatch(r"[0-9a-f]{40}", project["tree"]) is None
+            or GIT_OBJECT_ID.fullmatch(project["tree"]) is None
             or not isinstance(modes, dict)
             or not modes
             or not modes.keys() <= GIT_MODES
@@ -182,7 +201,7 @@ def report(
                 "source_tree": project["tree"],
                 "source_modes": modes,
                 "tracked_leaves": entries - modes.get("040000", 0),
-                "publisher_image_reference": observation["publisher_image_reference"],
+                "publisher_image_reference": image_reference,
                 "common_execution_admitted_in_preflight": admitted,
                 "ordered_evaluators": [{key: stage[key] for key in ("level", "method")} for stage in stages],
                 "scheduled_slots": [
@@ -194,6 +213,8 @@ def report(
     planned_attempts = selection.get("planned_attempts")
     if type(planned_attempts) is not int or attempts != planned_attempts:
         raise ValueError("Publisher schedule differs from the frozen attempt count")
+    if counted_attempts > attempts:
+        raise ValueError("Recorded attempts exceed the frozen publisher schedule")
     return {
         "schema_version": 1,
         "scope": "Recorded publisher preflight and frozen schedule",

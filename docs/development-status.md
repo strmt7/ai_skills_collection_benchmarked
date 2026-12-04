@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `0b1f6f5f89a382323f98ddc62be8b52a48b28735` as its published code baseline. The current update validates Cosmos composite indexes earlier, records repository-conventions research, and prepares the native Windows uv candidate. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/0b1f6f5f89a382323f98ddc62be8b52a48b28735) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `bc1356d18c971e6b388e3cbf23ed75604b196ccf` as its published code baseline. The current update checks frozen publisher metadata, documents workflow interfaces, and improves Makefile generation after interrupted writes. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/bc1356d18c971e6b388e3cbf23ed75604b196ccf) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,25 @@ This handoff uses `0b1f6f5f89a382323f98ddc62be8b52a48b28735` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The publisher report rejects inconsistent task metadata and attempt counts.
+The recorded 12-task, 36-slot report reproduced its original bytes.
+[Publisher report controls](../artifacts/research/2026-12-04/publisher-cohort-record-contract/controls.json)
+
+Nine workflow helper contracts describe their arguments and returned fields.
+The 47-workflow map, action inventory and both command help outputs matched
+the published tools during replay.
+[Workflow interface controls](../artifacts/research/2026-12-04/workflow-callable-contracts/controls.json)
+
+The Makefile generator stages the scaffold before creating the destination.
+A native 16-byte write limit left a partial output with the original generator.
+The revised generator left the destination available and passed a normal retry.
+Successful scaffold bytes and modes matched.
+[Makefile controls](../artifacts/research/2026-12-04/makefile-scaffold-write/controls.json)
+
+The Windows packaging correction passed on the hosted runner. All five
+coverage reports matched the same 187 committed Python files.
+[Corrected Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47291685624)
 
 The Windows uv candidate workflow stages the official 0.13.12 archive in a
 disposable checkout. The archive and all three executable hashes were checked

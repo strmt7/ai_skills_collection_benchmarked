@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "collection_revision": "bc1356d18c971e6b388e3cbf23ed75604b196ccf",
+  "published_report_sha256": "fb8d5e12b56f0f2ee905e9d340d213b837bf0f28ac2c9627b2c5ccefcba56ea7",
+  "published_output_identical": true,
+  "source_sha256": "aab994865ebc979b24c139552bf86104178cf02b7b2e8ea25e35c80f87991245",
+  "candidate_sha256": "6d575ae7636148a6a497eda9bea145d9876fc010c02c21b680895b213b9d77a1",
+  "valid_declared_tasks": 12,
+  "valid_declared_slots": 36,
+  "input_controls": {
+    "counted_attempts": {
+      "previous_exit": 0,
+      "candidate_exit": 1,
+      "expected_diagnostic": true
+    },
+    "source_commit": {
+      "previous_exit": 0,
+      "candidate_exit": 1,
+      "expected_diagnostic": true
+    },
+    "skill_id": {
+      "previous_exit": 0,
+      "candidate_exit": 1,
+      "expected_diagnostic": true
+    },
+    "repository": {
+      "previous_exit": 0,
+      "candidate_exit": 1,
+      "expected_diagnostic": true
+    },
+    "source_sparse_checkout": {
+      "previous_exit": 0,
+      "candidate_exit": 1,
+      "expected_diagnostic": true
+    },
+    "publisher_image_reference": {
+      "previous_exit": 0,
+      "candidate_exit": 1,
+      "expected_diagnostic": true
+    }
+  },
+  "candidate_focused_tests_passed": 24
+}

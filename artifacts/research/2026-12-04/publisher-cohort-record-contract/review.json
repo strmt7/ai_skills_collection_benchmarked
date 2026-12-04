@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "bc1356d18c971e6b388e3cbf23ed75604b196ccf",
+  "scope": "Exact publisher task metadata and frozen report validation.",
+  "source_sha256": {
+    "tests/test_report_publisher_cohort.py": "dbde28957f9873b78bdf9388fba069c0a9704a6b78387a0608b7c3a0630337f3",
+    "tools/report_publisher_cohort.py": "6d575ae7636148a6a497eda9bea145d9876fc010c02c21b680895b213b9d77a1"
+  },
+  "artifacts": {
+    "controls.json": "25298a9661655079c5ba8f0c0f513c82be9641aec93dccc46c7cd9e6def1f52b"
+  }
+}

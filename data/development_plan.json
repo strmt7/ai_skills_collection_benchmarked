@@ -436,6 +436,11 @@
           "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
           "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
           "scope": "Source-proof generator keeps the original 31 archived files and reproduces ten source-proof results."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json",
+          "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693",
+          "scope": "Exact publisher task metadata and frozen report validation."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -666,6 +671,11 @@
           "path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json",
           "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31",
           "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json",
+          "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a",
+          "scope": "Complete Makefile publication and retry after interrupted output."
         }
       ]
     },
@@ -1129,6 +1139,16 @@
           "path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json",
           "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31",
           "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/workflow-callable-contracts/review.json",
+          "sha256": "4d599af4c392d0a76f0a69a6959eaad02de1cfef2c0358e0316af58e1c22e538",
+          "scope": "Documented workflow and action inventory interfaces."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json",
+          "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a",
+          "scope": "Complete Makefile publication and retry after interrupted output."
         }
       ]
     },
@@ -1482,6 +1502,21 @@
           "path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json",
           "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31",
           "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json",
+          "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693",
+          "scope": "Exact publisher task metadata and frozen report validation."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/workflow-callable-contracts/review.json",
+          "sha256": "4d599af4c392d0a76f0a69a6959eaad02de1cfef2c0358e0316af58e1c22e538",
+          "scope": "Documented workflow and action inventory interfaces."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json",
+          "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a",
+          "scope": "Complete Makefile publication and retry after interrupted output."
         }
       ]
     },
@@ -1585,6 +1620,11 @@
           "path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json",
           "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e",
           "scope": "Official Windows uv archive qualification and isolated native validation route."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json",
+          "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693",
+          "scope": "Exact publisher task metadata and frozen report validation."
         }
       ]
     }

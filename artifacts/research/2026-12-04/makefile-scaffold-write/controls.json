@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "collection_revision": "bc1356d18c971e6b388e3cbf23ed75604b196ccf",
+  "source_sha256": "aaff7fb0607dd8924d6216b832b0ee73f7e06d779a814578c8ad3031f129b4f0",
+  "candidate_sha256": "2438ae368cfda2d070b1f9177ca50bba5b51625afe6285b990c9c9f3918b21e5",
+  "file_size_limit": 16,
+  "versions": {
+    "python": "3.12.14",
+    "make": "GNU Make 4.4.1",
+    "cxx": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "ordinary_outputs_identical": true,
+  "results": {
+    "previous": {
+      "interrupted_destination_bytes": 16,
+      "normal_mode": "0600",
+      "retry_exit": 1,
+      "normal_sha256": "1b5f9daf861a376438c041db146ed42326fabc613c39616a9868d39e4f6c2be7"
+    },
+    "candidate": {
+      "interrupted_destination_bytes": null,
+      "normal_mode": "0600",
+      "retry_exit": 0,
+      "normal_sha256": "1b5f9daf861a376438c041db146ed42326fabc613c39616a9868d39e4f6c2be7"
+    }
+  },
+  "native_package_controls_passed": 9,
+  "public_file_operations_reference": {
+    "url": "https://docs.python.org/3.14/library/os.html",
+    "live_capture_policy_passed": true,
+    "http_status": 200
+  },
+  "exclusive_copy_fallback_controls_passed": 2
+}

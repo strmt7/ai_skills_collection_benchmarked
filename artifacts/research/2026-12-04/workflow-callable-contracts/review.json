@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "bc1356d18c971e6b388e3cbf23ed75604b196ccf",
+  "scope": "Documented workflow and action inventory interfaces.",
+  "source_sha256": {
+    "docs/development-history.md": "cf7572ad33047da9a8120b7809ad56cb4d9454bd72dd032258ea1c278ffbfd5d",
+    "docs/development-status.md": "4ee430f345f5d045e52b6533c2c881da70fccdc0d318019f21495f3a8fa233ac",
+    "tools/audit_workflow_versions.py": "fa98fd32c1daa8085781832d53d1910a13382d60b07b15b90b4a64a3dbcb4516",
+    "tools/report_workflow_contracts.py": "3d2746168df8e93967b49b181f43a5330d4044dd83c0edb8858448ae03a5add3"
+  },
+  "artifacts": {
+    "controls.json": "6f150d875af4736dcc7d2494598af380447d2c0ca2cb10d9410f6e2a4988ce8f"
+  }
+}

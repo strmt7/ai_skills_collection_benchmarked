@@ -25,7 +25,28 @@ VERSION = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$")
 
 
 def workflow_documents(root: Path) -> Iterator[tuple[str, str, dict[str | bool, Any]]]:
-    """Read workflow YAML in deterministic path order."""
+    """Read workflow YAML in deterministic path order.
+
+    Parameters
+    ----------
+    root : Path
+        Repository containing the `.github/workflows` directory.
+
+    Yields
+    ------
+    tuple[str, str, dict[str | bool, Any]]
+        Repository-relative path, source text with normalized line endings,
+        and parsed workflow mapping.
+
+    Raises
+    ------
+    OSError
+        If a workflow cannot be read.
+    ValueError
+        If a workflow lacks a jobs mapping.
+    yaml.YAMLError
+        If Python cannot parse the workflow YAML.
+    """
     for path in sorted((root / ".github/workflows").glob("*.y*ml")):
         text = path.read_text(encoding="utf-8")
         relative = path.relative_to(root).as_posix()
@@ -36,6 +57,25 @@ def workflow_documents(root: Path) -> Iterator[tuple[str, str, dict[str | bool, 
 
 
 def workflow_steps(relative: str, job: Any) -> list[dict[str, Any]]:
+    """Read the declared steps of a job.
+
+    Parameters
+    ----------
+    relative : str
+        Repository-relative workflow path used in diagnostics.
+    job : Any
+        Parsed job object.
+
+    Returns
+    -------
+    list[dict[str, Any]]
+        Steps in declaration order. Jobs without inline steps yield an empty list.
+
+    Raises
+    ------
+    ValueError
+        If the job or its step declarations have an invalid shape.
+    """
     if not isinstance(job, dict):
         raise ValueError(f"{relative}: job must be a mapping")
     steps = job.get("steps", [])
@@ -45,6 +85,27 @@ def workflow_steps(relative: str, job: Any) -> list[dict[str, Any]]:
 
 
 def inventory(root: Path) -> dict[str, Any]:
+    """Collect action references and workflow source identities offline.
+
+    Parameters
+    ----------
+    root : Path
+        Repository containing the workflow declarations to inspect.
+
+    Returns
+    -------
+    dict[str, Any]
+        Normalized workflow source digests and declared action references.
+
+    Raises
+    ------
+    OSError
+        If a workflow cannot be read.
+    ValueError
+        If a workflow or action reference has an unsupported shape.
+    yaml.YAMLError
+        If Python cannot parse the workflow YAML.
+    """
     files, uses = {}, []
     for relative, text, document in workflow_documents(root):
         files[relative] = hashlib.sha256(text.encode()).hexdigest()
@@ -155,6 +216,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verify a saved action snapshot or record a new stable-release observation.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero if the workflow pins pass. Input, observation, or pin errors
+        return one.
+    """
     args = build_parser().parse_args(argv)
     errors = []
     try:

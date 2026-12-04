@@ -1024,7 +1024,8 @@
         ".github/workflows/soma-anndata-ingestion.yml",
         ".github/workflows/workflow-call-inputs.yml",
         ".github/workflows/yarn-cache-install.yml",
-        ".github/workflows/zarr-python-basics.yml"
+        ".github/workflows/zarr-python-basics.yml",
+        "tools/audit_workflow_versions.py"
       ]
     },
     {
@@ -1393,6 +1394,8 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/repository-architecture-review.md",
+        "included/improved/skills/makefile-generator-cpp/generate.py",
+        "included/improved/skills/makefile-generator-cpp/test_generator.py",
         "tests/test_improved_skills.py",
         "tools/build_catalog.py",
         "tools/validate_improved_skills.py"
@@ -1857,7 +1860,9 @@
         "docs/skill-improvement-method.md",
         "tests/test_improvement_ledger.py",
         "tests/test_native_qualification_index.py",
+        "tests/test_report_publisher_cohort.py",
         "tools/manage_improvement_ledger.py",
+        "tools/report_publisher_cohort.py",
         "tools/validate_native_qualification_index.py"
       ]
     },
@@ -1946,6 +1951,35 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/workflow-contract-map/review.json",
+        "sha256": "67c317c4c3cae384a63724cacea724771a82957506469d5eb27d6c7df8ec9568"
+      },
+      "superseded_sources": [
+        "tools/audit_workflow_versions.py",
+        "tools/report_workflow_contracts.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json",
+        "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json",
+        "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
       ]
     }
   ]

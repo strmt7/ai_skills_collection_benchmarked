@@ -57,6 +57,7 @@ def test_report_rejects_a_mismatched_preflight(tmp_path: Path, changed_identity:
         ("counted_attempts", -3, "attempt count"),
         ("counted_attempts", True, "attempt count"),
         ("counted_attempts", "0", "attempt count"),
+        ("counted_attempts", 37, "exceed the frozen publisher schedule"),
     ],
 )
 def test_report_rejects_invalid_preflight_summary(tmp_path: Path, field: str, value: object, message: str) -> None:
@@ -66,6 +67,48 @@ def test_report_rejects_invalid_preflight_summary(tmp_path: Path, field: str, va
     preflight.write_text(json.dumps(recorded), encoding="utf-8")
     with pytest.raises(ValueError, match=message):
         report(preflight_path=preflight)
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("source_commit", "invalid", "task identity"),
+        ("skill_id", [], "task identity"),
+        ("repository", None, "task identity"),
+        ("source_sparse_checkout", [7], "sparse checkout"),
+        ("publisher_image_reference", {}, "image reference"),
+    ],
+)
+def test_report_rejects_invalid_metadata_even_if_it_matches_across_inputs(
+    tmp_path: Path,
+    field: str,
+    value: object,
+    message: str,
+) -> None:
+    selection = json.loads(SELECTION.read_bytes())
+    preflight = json.loads(PREFLIGHT.read_bytes())
+    topology = json.loads(TOPOLOGY.read_bytes())
+    task = selection["selected"][0]
+    original = next(row for row in preflight["tasks"] if row["task_id"] == task["task_id"])
+    project = next(row for row in topology["projects"] if row["task_id"] == task["task_id"])
+    if field in {"source_commit", "skill_id", "repository"}:
+        task[field] = value
+        matching = "source_repository" if field == "repository" else field
+        original[matching] = value
+        if field != "skill_id":
+            project[matching] = value
+    else:
+        original[field] = value
+        if field == "source_sparse_checkout":
+            project[field] = value
+    paths = [tmp_path / name for name in ("selection.json", "preflight.json", "topology.json")]
+    paths[0].write_text(json.dumps(selection), encoding="utf-8")
+    digest = hashlib.sha256(paths[0].read_bytes()).hexdigest()
+    preflight["selection_sha256"] = topology["selection_sha256"] = digest
+    for path, data in zip(paths[1:], (preflight, topology), strict=True):
+        path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        report(*paths)
 
 
 @pytest.mark.parametrize("field", ["source_commit", "tree", "modes"])

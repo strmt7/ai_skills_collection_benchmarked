@@ -567,18 +567,18 @@
       "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
       "original_path": "included/improved/skills/makefile-generator-cpp/provenance/original-SKILL.md",
       "overlay_path": "included/improved/skills/makefile-generator-cpp",
-      "overlay_sha256": "fa7331261f4a5230f45edbc742924146504b64de65f396b4fb632cf37b8c7316",
+      "overlay_sha256": "904b13f0aa8b36153304bb941ce4ca6d69662b8b1b9ec76d2d08f91dfb66fd91",
       "package_file_sha256": {
         "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
         "NOTICE.md": "2c13c3a2e93cbc2e849f7342c7bee270502ea2fc8223d5601187ee44dcbd9ed8",
-        "SKILL.md": "fa7331261f4a5230f45edbc742924146504b64de65f396b4fb632cf37b8c7316",
-        "generate.py": "aaff7fb0607dd8924d6216b832b0ee73f7e06d779a814578c8ad3031f129b4f0",
+        "SKILL.md": "904b13f0aa8b36153304bb941ce4ca6d69662b8b1b9ec76d2d08f91dfb66fd91",
+        "generate.py": "2438ae368cfda2d070b1f9177ca50bba5b51625afe6285b990c9c9f3918b21e5",
         "provenance/original-SKILL.md": "c0090361f2f9999c81050beb7d65aaf4338094559bd227d944aafbf1500286fe",
         "provenance/original-generate.sh": "f85287a85ab0b152b2d7f8681642d616031896e4e75d45b78970de514a324747",
         "references/build-reliability.md": "f623bd66209a463e4146553169408f4f1c2c895badbda245d46a785a58569317",
         "references/configuration-and-variables.md": "143127ba439978bd4efc1973238c18ef0ee32c55f4f4fa33ba31459692a849dc",
         "templates/cpp.mk": "7c8df9fa6b16ed267b249e19e277579d17320b8b0a4a94a9c78c2959b56e4384",
-        "test_generator.py": "8a002cc3e5254b1dd5783fe673d95c50f15bf5eded7ede3e114e7808775d821c"
+        "test_generator.py": "14979035e80b32d35c8e951eddfbec50e6c91cf6ae09239b7b2d9e9dba776e63"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",

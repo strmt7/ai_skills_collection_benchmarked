@@ -598,9 +598,7 @@
       },
       "sources": [
         "docs/workflow-contracts.md",
-        "tests/test_workflow_contracts.py",
-        "tools/audit_workflow_versions.py",
-        "tools/report_workflow_contracts.py"
+        "tests/test_workflow_contracts.py"
       ]
     },
     {
@@ -810,9 +808,7 @@
         "sha256": "c7960111fae40f059b0eb208f924eb1b9717be92489d9c2dbaba21805ba8b7eb"
       },
       "sources": [
-        "included/improved/skills/makefile-generator-cpp/generate.py",
         "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
-        "included/improved/skills/makefile-generator-cpp/test_generator.py",
         "artifacts/research/2026-12-02/committed-overlay-admission/syntax_inventory.py"
       ]
     },
@@ -1228,8 +1224,6 @@
         "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc"
       },
       "sources": [
-        "tools/report_publisher_cohort.py",
-        "tests/test_report_publisher_cohort.py",
         "tools/validate_catalog.py",
         "tests/test_catalog_reference_validation.py",
         "docs/development.md",
@@ -1432,9 +1426,7 @@
       },
       "sources": [
         ".github/workflows/windows-uv-candidate.yml",
-        "docs/development-history.md",
         "docs/development-implementation-guide.md",
-        "docs/development-status.md",
         "tests/fixtures/windows_uv_candidate.json"
       ]
     },
@@ -1455,12 +1447,48 @@
         "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "included/improved/skills/azure-cosmos-container/SKILL.md",
         "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py",
         "tests/test_azure_cosmos_overlay.py"
       ]
+    },
+    {
+      "id": "publisher-cohort-record-contract",
+      "review": {
+        "path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json",
+        "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693"
+      },
+      "sources": [
+        "tests/test_report_publisher_cohort.py",
+        "tools/report_publisher_cohort.py"
+      ]
+    },
+    {
+      "id": "workflow-callable-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/workflow-callable-contracts/review.json",
+        "sha256": "4d599af4c392d0a76f0a69a6959eaad02de1cfef2c0358e0316af58e1c22e538"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tools/audit_workflow_versions.py",
+        "tools/report_workflow_contracts.py"
+      ]
+    },
+    {
+      "id": "makefile-scaffold-write",
+      "review": {
+        "path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json",
+        "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/makefile-generator-cpp/SKILL.md",
+        "included/improved/skills/makefile-generator-cpp/generate.py",
+        "included/improved/skills/makefile-generator-cpp/test_generator.py"
+      ]
     }
   ],
-  "history_sha256": "976d615fd6696a5ae13eb50350244d5e769c2ddef2b6345f5f17a7cec9fad48c"
+  "history_sha256": "4201440de47a0205f95c8bc72776f2a0ec033e4a6ddac65064f71eb580c21723"
 }

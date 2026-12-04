@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "collection_revision": "bc1356d18c971e6b388e3cbf23ed75604b196ccf",
+  "callable_contracts_added": 9,
+  "runtime_asts_identical": true,
+  "help_outputs_byte_identical": 2,
+  "workflow_inventory_byte_identical": true,
+  "action_inventory_byte_identical": true,
+  "workflow_count": 47,
+  "job_count": 65,
+  "step_count": 421,
+  "workflow_report_sha256": "e9f47552312347ba7e61526de4a24cbf1abdc8151bbd2b4c1aa7e55e33491ab2",
+  "action_inventory_sha256": "db2c09f9949ea817eee63c5f39b29616a426b1c5839c12fed06041c3dbb155d0"
+}
