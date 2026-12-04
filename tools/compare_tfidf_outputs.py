@@ -10,7 +10,7 @@ import argparse
 import json
 import math
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 
 REQUIRED_INDEX_FIELDS = {
     "num_documents",
@@ -24,7 +24,25 @@ REQUIRED_INDEX_FIELDS = {
 
 
 def compare(expected: dict[str, Any], actual: Any) -> list[str]:
-    """Check full cardinality, keys, ordering, types and finite numeric values."""
+    """Compare a complete candidate index and search result to its reference.
+
+    Parameters
+    ----------
+    expected : dict[str, Any]
+        Independent reference with the required index and result sections.
+    actual : Any
+        Observed output parsed from the candidate's JSON file.
+
+    Returns
+    -------
+    list[str]
+        Shape, type, or value differences in reference traversal order.
+
+    Raises
+    ------
+    ValueError
+        If the trusted reference envelope is incomplete or invalid.
+    """
     if set(expected) != {"index", "search_results"} or not isinstance(expected["index"], dict):
         raise ValueError("invalid trusted reference envelope")
     if set(expected["index"]) != REQUIRED_INDEX_FIELDS or not isinstance(expected["search_results"], list):
@@ -72,6 +90,27 @@ def compare(expected: dict[str, Any], actual: Any) -> list[str]:
 
 
 def load_bounded(path: Path) -> Any:
+    """Read a bounded JSON comparison input with finite decimal numbers.
+
+    Parameters
+    ----------
+    path : Path
+        UTF-8 comparison file of at most 16 MiB.
+
+    Returns
+    -------
+    Any
+        Parsed JSON using the default Python JSON value types.
+
+    Raises
+    ------
+    ValueError
+        If the input exceeds the limit, is invalid JSON, contains duplicate
+        keys, or uses a decimal number that converts to a nonfinite float.
+    OSError
+        If the file cannot be read.
+    """
+
     def pairs(items: list[tuple[str, Any]]) -> dict[str, Any]:
         result = {}
         for key, value in items:
@@ -80,17 +119,35 @@ def load_bounded(path: Path) -> Any:
             result[key] = value
         return result
 
-    def constant(value: str) -> Any:
+    def reject_nonfinite(value: str) -> NoReturn:
         raise ValueError(f"nonfinite comparison number: {value}")
+
+    def finite_float(value: str) -> float:
+        number = float(value)
+        if not math.isfinite(number):
+            reject_nonfinite(value)
+        return number
 
     with path.open("rb") as stream:
         raw = stream.read(16 * 1024 * 1024 + 1)
     if len(raw) > 16 * 1024 * 1024:
         raise ValueError("comparison input exceeds 16 MiB")
-    return json.loads(raw.decode("utf-8"), object_pairs_hook=pairs, parse_constant=constant)
+    return json.loads(
+        raw.decode("utf-8"),
+        object_pairs_hook=pairs,
+        parse_constant=reject_nonfinite,
+        parse_float=finite_float,
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the TF-IDF result comparison command parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the reference file, observed file and optional JSON report.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expected", type=Path, required=True)
     parser.add_argument("--actual", type=Path, required=True)
@@ -99,6 +156,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Compare the supplied JSON files and print the comparison result.
+
+    Parameters
+    ----------
+    argv : list[str] or None, optional
+        Command arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero when the results match. One for mismatches and input errors.
+        The command prints a count or JSON report to standard output.
+    """
     args = build_parser().parse_args(argv)
     try:
         expected = load_bounded(args.expected)

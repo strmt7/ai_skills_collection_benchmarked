@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "f7695b950d6dece4f0f5e068d8dc133f7d6d75f5",
+  "scope": "Stream Flink result files and reject nonfinite TF-IDF JSON decimals.",
+  "source_sha256": {
+    "docs/development-history.md": "9659c9e658f8c29e13c17ccaf6dff599d5d8d985cbf90c5be266f7fa68345d77",
+    "docs/development-status.md": "0dc00b86fd718fb1ade8ae13d8e4594251ef7de69d9885d4d219981889b5815a",
+    "tests/test_compare_flink_outputs.py": "0bb376b032919870402097d18fb7df60e72683544347595e81ae346ae4a1529b",
+    "tests/test_tfidf_comparison.py": "bec259e213042675b54930487428c6139f6c75139fdac796e044cecff59195bb",
+    "tools/compare_flink_outputs.py": "d426279987ba29c47f83ccb1bb5cbe2b3b119ef87af93303259772f30084eb39",
+    "tools/compare_tfidf_outputs.py": "ae894d8724ee6cf9f7e86c620afa1dce782b208deada792e2087826b1b5afbf8"
+  },
+  "artifacts": {
+    "controls.json": "9e739639c67f4c575b2f9ff5a5d9c3c2616a4fc599383aa2db2068793891544a"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_compare_flink_outputs.py",
+      "first_line": 49,
+      "last_line": 58,
+      "sha256": "0bb376b032919870402097d18fb7df60e72683544347595e81ae346ae4a1529b"
+    },
+    {
+      "path": "tests/test_tfidf_comparison.py",
+      "first_line": 97,
+      "last_line": 99,
+      "sha256": "bec259e213042675b54930487428c6139f6c75139fdac796e044cecff59195bb"
+    },
+    {
+      "path": "tests/test_tfidf_comparison.py",
+      "first_line": 105,
+      "last_line": 111,
+      "sha256": "bec259e213042675b54930487428c6139f6c75139fdac796e044cecff59195bb"
+    },
+    {
+      "path": "tools/compare_flink_outputs.py",
+      "first_line": 12,
+      "last_line": 12,
+      "sha256": "d426279987ba29c47f83ccb1bb5cbe2b3b119ef87af93303259772f30084eb39"
+    },
+    {
+      "path": "tools/compare_flink_outputs.py",
+      "first_line": 18,
+      "last_line": 18,
+      "sha256": "d426279987ba29c47f83ccb1bb5cbe2b3b119ef87af93303259772f30084eb39"
+    },
+    {
+      "path": "tools/compare_flink_outputs.py",
+      "first_line": 20,
+      "last_line": 20,
+      "sha256": "d426279987ba29c47f83ccb1bb5cbe2b3b119ef87af93303259772f30084eb39"
+    },
+    {
+      "path": "tools/compare_flink_outputs.py",
+      "first_line": 33,
+      "last_line": 62,
+      "sha256": "d426279987ba29c47f83ccb1bb5cbe2b3b119ef87af93303259772f30084eb39"
+    },
+    {
+      "path": "tools/compare_flink_outputs.py",
+      "first_line": 73,
+      "last_line": 95,
+      "sha256": "d426279987ba29c47f83ccb1bb5cbe2b3b119ef87af93303259772f30084eb39"
+    },
+    {
+      "path": "tools/compare_flink_outputs.py",
+      "first_line": 97,
+      "last_line": 103,
+      "sha256": "d426279987ba29c47f83ccb1bb5cbe2b3b119ef87af93303259772f30084eb39"
+    },
+    {
+      "path": "tools/compare_flink_outputs.py",
+      "first_line": 112,
+      "last_line": 124,
+      "sha256": "d426279987ba29c47f83ccb1bb5cbe2b3b119ef87af93303259772f30084eb39"
+    },
+    {
+      "path": "tools/compare_flink_outputs.py",
+      "first_line": 127,
+      "last_line": 127,
+      "sha256": "d426279987ba29c47f83ccb1bb5cbe2b3b119ef87af93303259772f30084eb39"
+    },
+    {
+      "path": "tools/compare_tfidf_outputs.py",
+      "first_line": 13,
+      "last_line": 13,
+      "sha256": "ae894d8724ee6cf9f7e86c620afa1dce782b208deada792e2087826b1b5afbf8"
+    },
+    {
+      "path": "tools/compare_tfidf_outputs.py",
+      "first_line": 27,
+      "last_line": 45,
+      "sha256": "ae894d8724ee6cf9f7e86c620afa1dce782b208deada792e2087826b1b5afbf8"
+    },
+    {
+      "path": "tools/compare_tfidf_outputs.py",
+      "first_line": 93,
+      "last_line": 113,
+      "sha256": "ae894d8724ee6cf9f7e86c620afa1dce782b208deada792e2087826b1b5afbf8"
+    },
+    {
+      "path": "tools/compare_tfidf_outputs.py",
+      "first_line": 122,
+      "last_line": 122,
+      "sha256": "ae894d8724ee6cf9f7e86c620afa1dce782b208deada792e2087826b1b5afbf8"
+    },
+    {
+      "path": "tools/compare_tfidf_outputs.py",
+      "first_line": 124,
+      "last_line": 129,
+      "sha256": "ae894d8724ee6cf9f7e86c620afa1dce782b208deada792e2087826b1b5afbf8"
+    },
+    {
+      "path": "tools/compare_tfidf_outputs.py",
+      "first_line": 135,
+      "last_line": 140,
+      "sha256": "ae894d8724ee6cf9f7e86c620afa1dce782b208deada792e2087826b1b5afbf8"
+    },
+    {
+      "path": "tools/compare_tfidf_outputs.py",
+      "first_line": 144,
+      "last_line": 150,
+      "sha256": "ae894d8724ee6cf9f7e86c620afa1dce782b208deada792e2087826b1b5afbf8"
+    },
+    {
+      "path": "tools/compare_tfidf_outputs.py",
+      "first_line": 159,
+      "last_line": 171,
+      "sha256": "ae894d8724ee6cf9f7e86c620afa1dce782b208deada792e2087826b1b5afbf8"
+    }
+  ]
+}

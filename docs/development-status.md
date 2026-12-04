@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `cabe8d97a80cb27a952f19ab606642a2ecb94c75` as its published code baseline. The current update addresses Loki configuration retention and version compatibility. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/cabe8d97a80cb27a952f19ab606642a2ecb94c75) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `f7695b950d6dece4f0f5e068d8dc133f7d6d75f5` as its published code baseline. The current update streams Flink data through the existing comparison contract and rejects nonfinite TF-IDF decimals at decode time. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/f7695b950d6dece4f0f5e068d8dc133f7d6d75f5) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -234,6 +234,8 @@ registry-dependent lock re-resolution step and the cached package setup path.
 [Development setup](development.md#set-up-validation-from-a-fresh-clone)
 
 ## Reporting and command examples
+
+The Flink comparator streams UTF-8 input files into job ID and count records. With 300,000 rows per file on Python 3.12.14, median peak memory fell from 88,444 KiB to 75,284 KiB across three runs per implementation. The commands reported identical stdout, stderr and status on the large fixture and six smaller cases. The TF-IDF loader rejects JSON exponents that overflow a finite float. [Comparison controls](../artifacts/research/2026-12-04/benchmark-comparison-input-contracts/controls.json)
 
 Both chart commands verify the encoded types of recorded counts and fractions.
 The historical multi-task report and all nine SVGs reproduced their exact bytes.

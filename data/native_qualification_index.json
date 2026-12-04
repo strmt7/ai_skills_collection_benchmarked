@@ -1581,8 +1581,6 @@
       "sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md.json",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "included/improved/skills/loki-storage-config-current/LICENSE",
         "included/improved/skills/loki-storage-config-current/NOTICE.md",
         "included/improved/skills/loki-storage-config-current/SKILL.md",
@@ -1591,7 +1589,22 @@
         "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
         "included/improved/skills/loki-storage-config-current/tests/test_retention.py"
       ]
+    },
+    {
+      "id": "benchmark-comparison-input-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/benchmark-comparison-input-contracts/review.json",
+        "sha256": "4457db60d4810ed068040dc89915b0fc699afba67c3ca8ed3454fa3e4885853c"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_compare_flink_outputs.py",
+        "tests/test_tfidf_comparison.py",
+        "tools/compare_flink_outputs.py",
+        "tools/compare_tfidf_outputs.py"
+      ]
     }
   ],
-  "history_sha256": "9f826e159fe8ce8ea755e8dfcaa55113a8363e44bd430e057a1f79572f02108b"
+  "history_sha256": "65b84e7d170b48d9b0eeb94cd7169c330eaae014314a1359aaba2bf22195ceb6"
 }

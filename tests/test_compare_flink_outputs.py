@@ -46,3 +46,13 @@ def test_cli_exit_and_json(tmp_path, capsys):
     actual.write_text("(1,2)\n", encoding="utf-8")
     assert target.main(["--expected", str(expected), "--actual", str(actual), "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["passed"] is True
+
+
+def test_cli_preserves_text_line_boundaries(tmp_path, capsys):
+    expected = tmp_path / "expected.txt"
+    actual = tmp_path / "actual.txt"
+    expected.write_bytes(b"(1,2)\r(2,3)\r\n(3,4)\n")
+    actual.write_text("(3,4)\u2028(1,2)\x85(2,3)", encoding="utf-8")
+
+    assert target.main(["--expected", str(expected), "--actual", str(actual), "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["errors"] == []

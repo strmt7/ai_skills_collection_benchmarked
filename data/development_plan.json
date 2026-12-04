@@ -1592,6 +1592,11 @@
           "path": "artifacts/research/2026-12-04/portable-package-revision-contract/review.json",
           "sha256": "3fbdf1221cff7a0b23af5aefcc4c245ee2f2af1f9b0e57c23eb70935c3617554",
           "scope": "Resolve a direct ZIP assembly input to the committed revision stored in its manifest."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/benchmark-comparison-input-contracts/review.json",
+          "sha256": "4457db60d4810ed068040dc89915b0fc699afba67c3ca8ed3454fa3e4885853c",
+          "scope": "Stream Flink result files and reject nonfinite TF-IDF JSON decimals."
         }
       ]
     },

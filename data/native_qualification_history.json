@@ -2142,6 +2142,16 @@
         "docs/development-history.md",
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/loki-storage-retention-contract/review.json",
+        "sha256": "38802f926c2fc97691b62664cf721f7a207e88bec7fe1dc4e149c0570780e510"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
     }
   ]
 }

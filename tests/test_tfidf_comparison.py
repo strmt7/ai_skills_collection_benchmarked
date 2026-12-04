@@ -94,9 +94,18 @@ def test_command_line_wrong_type_is_failure(tmp_path: Path, capsys: pytest.Captu
     assert '"performance_scored": false' in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("raw", ['{"key":1,"key":2}', '{"score":NaN}', '{"score":Infinity}'])
+@pytest.mark.parametrize(
+    "raw", ['{"key":1,"key":2}', '{"score":NaN}', '{"score":Infinity}', '{"score":1e309}', '{"score":-1e309}']
+)
 def test_file_protocol_rejects_ambiguous_json(tmp_path: Path, raw: str) -> None:
     path = tmp_path / "response.json"
     path.write_text(raw, encoding="utf-8")
     with pytest.raises(ValueError):
         grader.load_bounded(path)
+
+
+def test_file_protocol_accepts_the_largest_finite_float(tmp_path: Path) -> None:
+    path = tmp_path / "response.json"
+    path.write_text('{"score":1.7976931348623157e308}', encoding="utf-8")
+
+    assert grader.load_bounded(path) == {"score": 1.7976931348623157e308}

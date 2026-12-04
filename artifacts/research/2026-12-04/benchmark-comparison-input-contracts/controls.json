@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "f7695b950d6dece4f0f5e068d8dc133f7d6d75f5",
+  "scope": "Stream Flink result files and reject nonfinite TF-IDF JSON decimals.",
+  "official_primary_sources": [
+    {
+      "source": "pathlib",
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "sha256": "b9f55f0c0696d88167087128f2412bb56168d289f6680618794ddbc674fef5db",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Path.open",
+        "encoding",
+        "newline"
+      ]
+    },
+    {
+      "source": "python-json",
+      "url": "https://docs.python.org/3/library/json.html",
+      "sha256": "005eda71810c211ce8206de8a1cdd98ef686f88a14ac95ebbeb363f30783c35c",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "parse_float",
+        "parse_constant",
+        "float"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.python.org/3/library/json.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "local_memory_and_cli_parity": {
+    "python_version": "3.12.14",
+    "rows_per_file": 300000,
+    "bytes_per_file": 3661961,
+    "runs_per_implementation": 3,
+    "same_valid_and_invalid_cli_results": 6,
+    "same_large_cli_result": true,
+    "peak_kib_by_run": {
+      "baseline": [
+        88444,
+        88412,
+        88444
+      ],
+      "streaming": [
+        75380,
+        75284,
+        75252
+      ]
+    },
+    "median_peak_kib": {
+      "baseline": 88444,
+      "streaming": 75284
+    },
+    "source_sha256": {
+      "baseline": "067dd0cc319aeedfb7b831b44b9caf2e9f42d8ba1dcd768eab4324c164791438",
+      "streaming": "d426279987ba29c47f83ccb1bb5cbe2b3b119ef87af93303259772f30084eb39"
+    }
+  },
+  "line_boundary_parity": {
+    "python_line_boundaries": 11,
+    "same_outcomes_and_diagnostics": 484
+  },
+  "focused_tests_passed": 41,
+  "typing_targets": [
+    "3.11",
+    "3.14"
+  ],
+  "preceding_checkpoint_detached_package": {
+    "collection_commit": "f7695b950d6dece4f0f5e068d8dc133f7d6d75f5",
+    "skills": 1,
+    "files": 75,
+    "sha256": "fd530d5da2f49ca5214d8234eef98df6b7d531c86439edfc8d0ac993e2c4aa90",
+    "variant": "maintained",
+    "verified_maintained_files": 7,
+    "bundled_helper_matches_native_qualified_source": true,
+    "generated_loki_profiles_checked": 15,
+    "malformed_duration_refused": true,
+    "detached_retention_tests": 3
+  },
+  "tfidf_json_decimal_overflow_cases": 2,
+  "official_cpython_json_reference": "https://github.com/python/cpython/blob/v3.12.14/Doc/library/json.rst"
+}
