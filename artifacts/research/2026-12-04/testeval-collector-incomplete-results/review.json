@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "8d9a9fad1a92ecacb45a42bb112d8eba33f01f7e",
+  "scope": "Retain incomplete TestEval grades with a nonzero command exit and support nested capture paths after input verification.",
+  "source_sha256": {
+    "docs/development-history.md": "a952454dce36d463cadd686908b946d31b59a6611c2cf0b246dfac7196a65b41",
+    "docs/development-status.md": "62fe0a11d06ca7e97c26ca10ffb47b90b0bfef85954e99a7822557e78d69affe",
+    "docs/recognized-skill-benchmarks.md": "72580a4885f47c0d3324fc08cabe4f336d919c12d9fdabd12bce9ce73566389b",
+    "tests/test_collect_testeval_reply.py": "921e8569daff4d1f486bae5583ff90fc3837fd544db35d7d3b83233d4d99a726",
+    "tests/test_collect_testeval_submission.py": "511694075ea0086e7b2440e1903dd7bd2d130716a8f5851f31f629a7b6446590",
+    "tools/collect_testeval_reply.py": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae",
+    "tools/collect_testeval_submission.py": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+  },
+  "artifacts": {
+    "controls.json": "80535015cb206a679f3b718bd0ef9faea43776f948c5fd7ae240bd9f8b68d572"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "first_line": 8,
+      "last_line": 8,
+      "sha256": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "first_line": 18,
+      "last_line": 25,
+      "sha256": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "first_line": 36,
+      "last_line": 51,
+      "sha256": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "first_line": 114,
+      "last_line": 127,
+      "sha256": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "first_line": 134,
+      "last_line": 152,
+      "sha256": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "first_line": 169,
+      "last_line": 194,
+      "sha256": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "first_line": 202,
+      "last_line": 202,
+      "sha256": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "first_line": 228,
+      "last_line": 234,
+      "sha256": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "first_line": 248,
+      "last_line": 260,
+      "sha256": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "first_line": 273,
+      "last_line": 273,
+      "sha256": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "first_line": 277,
+      "last_line": 277,
+      "sha256": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 67,
+      "last_line": 80,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 89,
+      "last_line": 100,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 108,
+      "last_line": 114,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 126,
+      "last_line": 143,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 170,
+      "last_line": 185,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 203,
+      "last_line": 226,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 280,
+      "last_line": 291,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 300,
+      "last_line": 321,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 334,
+      "last_line": 357,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 361,
+      "last_line": 361,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 363,
+      "last_line": 363,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 377,
+      "last_line": 377,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 438,
+      "last_line": 438,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 503,
+      "last_line": 520,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 522,
+      "last_line": 528,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 540,
+      "last_line": 552,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 567,
+      "last_line": 567,
+      "sha256": "b355976432922634f24aac4ccea196565303ed446022b8fda148850991599499"
+    },
+    {
+      "path": "tests/test_collect_testeval_reply.py",
+      "first_line": 4,
+      "last_line": 4,
+      "sha256": "921e8569daff4d1f486bae5583ff90fc3837fd544db35d7d3b83233d4d99a726"
+    },
+    {
+      "path": "tests/test_collect_testeval_reply.py",
+      "first_line": 150,
+      "last_line": 202,
+      "sha256": "921e8569daff4d1f486bae5583ff90fc3837fd544db35d7d3b83233d4d99a726"
+    },
+    {
+      "path": "tests/test_collect_testeval_submission.py",
+      "first_line": 83,
+      "last_line": 83,
+      "sha256": "511694075ea0086e7b2440e1903dd7bd2d130716a8f5851f31f629a7b6446590"
+    },
+    {
+      "path": "tests/test_collect_testeval_submission.py",
+      "first_line": 255,
+      "last_line": 255,
+      "sha256": "511694075ea0086e7b2440e1903dd7bd2d130716a8f5851f31f629a7b6446590"
+    }
+  ]
+}

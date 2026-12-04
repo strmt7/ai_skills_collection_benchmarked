@@ -80,6 +80,7 @@ def pilot(tmp_path, monkeypatch):
 
 
 def test_missing_defect_remains_in_planned_denominator(pilot, monkeypatch):
+    pilot = (*pilot[:-1], pilot[-1].parent / "fresh" / "nested" / "capture")
     observed = []
     monkeypatch.setattr(collector, "DockerClient", lambda *args: object())
 
@@ -251,6 +252,7 @@ def test_sealed_submission_uses_the_reference_inventory(
     sealed_submission, monkeypatch, case, defect_status, sensitivity
 ):
     task, handoff, archive, defects, assets, runtime, output, raw, snippets = sealed_submission
+    output = output.parent / "fresh" / "nested" / "capture"
     observed = []
     monkeypatch.setattr(collector, "DockerClient", lambda *args: object())
 

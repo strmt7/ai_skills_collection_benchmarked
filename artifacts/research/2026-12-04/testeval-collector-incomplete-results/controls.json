@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "8d9a9fad1a92ecacb45a42bb112d8eba33f01f7e",
+  "scope": "Retain incomplete TestEval grades with a nonzero command exit and support nested capture paths after input verification.",
+  "command_parity": {
+    "identical_command_cases": 6,
+    "archive_replay": {
+      "ok": true,
+      "public_tasks": 12,
+      "control_runs": 36,
+      "model_attempts": 0
+    }
+  },
+  "official_primary_sources": [
+    {
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "sha256": "61ce8b8f4ac4c820c763df60ba079a94e6c4dfaacd7977c6fef0c0ee6dc6d35a",
+      "http_status": 200,
+      "reviewed_statements": [
+        "Path.mkdir",
+        "parents",
+        "FileNotFoundError"
+      ]
+    },
+    {
+      "url": "https://docs.python.org/3/library/tempfile.html",
+      "sha256": "a9998d286dd2ad41fdeee4f5db42a9a668b3ecc1a9932a35088ad45f4ecad9a9",
+      "http_status": 200,
+      "reviewed_statements": [
+        "TemporaryDirectory",
+        "context manager",
+        "cleanup"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.python.org/3/library/tempfile.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "focused_tests_passed": 74,
+  "original_regressions": 7,
+  "documented_callables": 18,
+  "previous_mcp_coverage": {
+    "revision": "998f71d8a622ef8d9b43f816d409ded317a9f543",
+    "source_files": 189,
+    "verified_shards": 5,
+    "collector": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47388396540/job/145251028706"
+  },
+  "capture_controls": {
+    "new_nested_capture_succeeds_after_verification": true,
+    "unchanged_complete_exit": 0,
+    "incomplete_grade_exit": 1,
+    "incomplete_grade_json_retained": true,
+    "archive_error_exit": 1
+  }
+}

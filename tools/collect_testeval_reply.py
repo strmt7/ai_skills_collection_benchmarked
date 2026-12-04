@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tarfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
@@ -14,7 +15,14 @@ from _testeval_subject import prepare_subject, stopped_execution
 from _trial_collection import capture_owned
 from _trial_transcript import parse_events
 from _windows_appcontainer import checked_path
-from collect_testeval_submission import ROOT, capture_directory, collect_handoff, object_from, read_asset
+from collect_testeval_submission import (
+    ROOT,
+    capture_directory,
+    collect_handoff,
+    grade_complete,
+    object_from,
+    read_asset,
+)
 from grade_testeval_submission import TEST_SUBMISSION, load_test_snippets, sha256
 from transfer_benchmark_submission import plan_handoff, seal
 from validate_testeval_calibration import read_evidence
@@ -25,7 +33,22 @@ TRANSCRIPT_LIMIT = 8 * 1024**2
 def observe_completed_reply(
     execution: Path, prompt_sha256: str, *, turn_output_budget: int | None = None
 ) -> tuple[bytes | None, dict[str, Any]]:
-    """Measure a completed turn even when the client delivered no final reply."""
+    """Inspect an owned completed turn and verify any final message export.
+
+    Parameters
+    ----------
+    execution : Path
+        Directory with the native process receipt, request, transcript and export.
+    prompt_sha256 : str
+        Frozen SHA-256 digest of the request bytes.
+    turn_output_budget : int or None
+        Optional positive output token budget for the usage observation.
+
+    Returns
+    -------
+    tuple
+        Verified message bytes if delivered, and the turn and delivery evidence.
+    """
     if turn_output_budget is not None and (type(turn_output_budget) is not int or turn_output_budget < 1):
         raise ValueError("The declared turn output budget must be a positive token count")
     process = read_evidence(execution / "process.json")
@@ -88,13 +111,45 @@ def observe_completed_reply(
 
 
 def budget_status(observed: int, declared: int) -> str:
+    """Compare observed and declared output token counts.
+
+    Parameters
+    ----------
+    observed : int
+        Output tokens reported by the native turn.
+    declared : int
+        Scheduled maximum output tokens.
+
+    Returns
+    -------
+    str
+        Below-budget, at-budget or above-budget status label.
+    """
     if observed < declared:
         return "below_budget"
     return "at_budget" if observed == declared else "above_budget"
 
 
 def extract_reply(execution: Path, prompt_sha256: str) -> tuple[bytes, dict[str, Any]]:
-    """Require a verified final message before sealing and grading."""
+    """Require a verified final message before sealing and grading.
+
+    Parameters
+    ----------
+    execution : Path
+        Completed native execution directory.
+    prompt_sha256 : str
+        Frozen SHA-256 digest of the request bytes.
+
+    Returns
+    -------
+    tuple
+        Exact message bytes and the delivery evidence.
+
+    Raises
+    ------
+    ValueError
+        If the turn cannot be verified or has no final assistant message.
+    """
     exported, evidence = observe_completed_reply(execution, prompt_sha256)
     if exported is None:
         raise ValueError("The completed native turn has no final assistant message")
@@ -111,7 +166,32 @@ def collect_reply(
     runtime: Path,
     output: Path,
 ) -> dict[str, Any]:
-    """Build a controller envelope and grade its single exact publisher test string."""
+    """Seal and grade the exact final message as one publisher test string.
+
+    Parameters
+    ----------
+    plan : Path
+        Frozen TestEval task plan.
+    baseline : Path
+        Sealed starting workspace for the task.
+    execution : Path
+        Owned directory holding the completed native client records.
+    prompt_sha256 : str
+        Frozen SHA-256 digest of the native request.
+    defects : Path
+        Directory of prepared defect programs.
+    assets : Path
+        Directory of frozen evaluator inputs and wheels.
+    runtime : Path
+        Admitted runtime declaration.
+    output : Path
+        New controller-owned directory under the checkout's ignored state.
+
+    Returns
+    -------
+    dict
+        Publisher and independent grades with the observed stage outcomes.
+    """
     execution, output = checked_path(execution), capture_directory(output)
     if not execution.is_relative_to(ROOT / ".venv") or output.is_relative_to(execution):
         raise ValueError("Native execution and grading evidence require disjoint controller-owned paths")
@@ -119,7 +199,7 @@ def collect_reply(
     snippet = reply.decode("utf-8")
     tests = (json.dumps([snippet], ensure_ascii=False) + "\n").encode("utf-8")
     load_test_snippets(tests)
-    output.mkdir()
+    output.mkdir(parents=True)
     write_json(output / "reply-evidence.json", evidence)
 
     with TemporaryDirectory(prefix="testeval-reply-") as temporary:
@@ -145,6 +225,13 @@ def collect_reply(
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Define arguments for grading one final native message.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Configured parser with the required controller paths and request digest.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True, help="Frozen TestEval task plan")
     parser.add_argument("--baseline", type=Path, required=True, help="Sealed starting workspace")
@@ -158,6 +245,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Print the grading result and indicate whether all stages were measured.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero when all planned stages completed. One for incomplete grading or a
+        collection error. The JSON result distinguishes these outcomes.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = collect_reply(
@@ -170,11 +270,11 @@ def main(argv: list[str] | None = None) -> int:
             args.runtime,
             args.output,
         )
-    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError, tarfile.TarError) as error:
         print(json.dumps({"ok": False, "error": str(error)}))
         return 1
     print(json.dumps({"ok": True, "result": result}))
-    return 0
+    return 0 if grade_complete(result) else 1
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `998f71d8a622ef8d9b43f816d409ded317a9f543` as its published code baseline. The current update adds a bounded queue for uncovered source ranges. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/998f71d8a622ef8d9b43f816d409ded317a9f543) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `8d9a9fad1a92ecacb45a42bb112d8eba33f01f7e` as its published code baseline. The current update aligns the TestEval collectors on incomplete outcomes and verifies nested capture paths. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/8d9a9fad1a92ecacb45a42bb112d8eba33f01f7e) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -321,6 +321,8 @@ The reporting checkpoint also reproduced the Python distribution offline.
 [Build and install evidence](#locked-release-build-and-source-archive)
 
 ## Publisher cohort follow-through
+
+The normal TestEval reply command retains the original JSON grade for incomplete measurements and returns exit 1. The native capture controls exercised both submission routes with new nested directories. The archived 36 public control grades replayed exactly across 12 tasks. [Collector controls](../artifacts/research/2026-12-04/testeval-collector-incomplete-results/controls.json) · [Final-message instructions](recognized-skill-benchmarks.md#grade-a-native-final-message)
 
 The two public selection checks reproduced 36 planned attempts each. A valid 1,037,666-byte TestEval frame produced a 1,081,830-byte receipt that the revised command verified without writing. The pinned Flink replay matched all 644 reference records. Searches for each last finish timestamp fell from 875 to 644. [Selection and reconstruction controls](../artifacts/research/2026-12-04/native-task-selection-commands/controls.json)
 

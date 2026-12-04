@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import tarfile
 
 import pytest
 from collect_testeval_reply import collect_reply, extract_reply
@@ -146,3 +147,56 @@ def test_observation_rejects_nonpositive_token_budget(native_turn):
     execution, _, _ = native_turn
     with pytest.raises(ValueError, match="positive token count"):
         observe_completed_reply(execution, sha256(PROMPT), turn_output_budget=0)
+
+
+def test_verified_reply_creates_missing_capture_parents(native_turn, monkeypatch):
+    import collect_testeval_reply as replies
+    import collect_testeval_submission as submissions
+
+    root, _, _ = native_turn
+    execution = root / ".venv" / "execution"
+    execution.mkdir(parents=True)
+    for name in ("process.json", "input.native", "last-message.native", "transcript.jsonl"):
+        (root / name).rename(execution / name)
+    output = root / ".venv" / "new" / "nested" / "capture"
+    monkeypatch.setattr(replies, "ROOT", root)
+    monkeypatch.setattr(submissions, "ROOT", root)
+
+    def stop_after_capture(*args):
+        receipt = json.loads((output / "reply-evidence.json").read_bytes())
+        assert receipt["reply_status"] == "verified"
+        assert receipt["message_sha256"] == sha256(REPLY.encode())
+        raise ValueError("controlled admission stop")
+
+    monkeypatch.setattr(replies, "prepare_subject", stop_after_capture)
+    with pytest.raises(ValueError, match="controlled admission stop"):
+        collect_reply(root, root, execution, sha256(PROMPT), root, root, root, output)
+
+
+@pytest.mark.parametrize(
+    ("defect_status", "expected"), [("test_failed", (0, True)), ("fixture_unavailable", (1, True)), (None, (1, False))]
+)
+def test_native_reply_cli_distinguishes_incomplete_grading_and_collection_error(
+    monkeypatch, capsys, defect_status, expected
+):
+    import collect_testeval_reply as replies
+
+    def collect(*args):
+        if defect_status is None:
+            raise tarfile.ReadError("controlled archive read failure")
+        return {
+            "native_test_eval": {"status": "measured"},
+            "reference": {"status": "passed"},
+            "defects": {"synthetic": {"status": defect_status}},
+        }
+
+    monkeypatch.setattr(replies, "collect_reply", collect)
+    paths = ("plan", "baseline", "execution", "defects", "assets", "runtime", "output")
+    arguments = [value for name in paths for value in (f"--{name}", name)]
+    exit_code = replies.main([*arguments, "--prompt-sha256", sha256(PROMPT)])
+    response = json.loads(capsys.readouterr().out)
+    assert (exit_code, response["ok"]) == expected
+    if defect_status is None:
+        assert response["error"] == "controlled archive read failure"
+    else:
+        assert response["result"]["defects"]["synthetic"]["status"] == defect_status

@@ -410,8 +410,6 @@
         "sha256": "ec4c054b2f62b93ceec10b97046ef3fa8559e4779aa39dc17b80d6f919cc73e2"
       },
       "sources": [
-        "tests/test_collect_testeval_submission.py",
-        "tools/collect_testeval_submission.py",
         "tools/grade_testeval_submission.py",
         "tools/validate_testeval_calibration.py"
       ]
@@ -466,10 +464,8 @@
         "sha256": "05b19ee7c1ccd3e223b1d5188edf53246ce6534d35b16b8e9ab4f9d9074afe15"
       },
       "sources": [
-        "tests/test_collect_testeval_reply.py",
         "tests/test_stage_ollama_model.py",
         "tools/_trial_transcript.py",
-        "tools/collect_testeval_reply.py",
         "tools/inspect_testeval_reply.py",
         "tools/stage_ollama_model.py"
       ]
@@ -489,16 +485,6 @@
         "tools/_trial_signin.py",
         "tools/qualify_trial_context.py",
         "tools/run_agent_trial.py"
-      ]
-    },
-    {
-      "id": "catalog-reference-validation",
-      "review": {
-        "path": "artifacts/research/2026-11-26/catalog-reference-validation/review.json",
-        "sha256": "4611ec7f46e9d51df1fa3fdab687782b38ec7671f63e436bbf5ad8da8425a2d4"
-      },
-      "sources": [
-        "docs/recognized-skill-benchmarks.md"
       ]
     },
     {
@@ -1678,13 +1664,27 @@
         "sha256": "cc69eb3ded22c8b02c896becac2039c1c0a39081134b50a2f9513d41a8ddafe1"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/documentation-guide.md",
         "tests/test_code_review_coverage.py",
         "tools/report_code_review_coverage.py"
       ]
+    },
+    {
+      "id": "testeval-collector-incomplete-results",
+      "review": {
+        "path": "artifacts/research/2026-12-04/testeval-collector-incomplete-results/review.json",
+        "sha256": "5af966e7c6a493dfa47eabc0c9907c5b469b6c70a13fffadb7ab3cb92c0b8148"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/recognized-skill-benchmarks.md",
+        "tests/test_collect_testeval_reply.py",
+        "tests/test_collect_testeval_submission.py",
+        "tools/collect_testeval_reply.py",
+        "tools/collect_testeval_submission.py"
+      ]
     }
   ],
-  "history_sha256": "728cf9b9c2db4ae1c95eb42482b76eacfe3cb2dff48c81016fff6babaf986f3b"
+  "history_sha256": "865aa700424430939a8688bad5c836d9ec4b1f938767e9ba686d2556a6183bf7"
 }

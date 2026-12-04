@@ -99,9 +99,13 @@ reference and defect graders.
 python tools/collect_testeval_reply.py --plan <task-plan> --baseline <baseline> --execution <native-records> --prompt-sha256 <frozen-digest> --defects <fixture-dir> --assets <assets-dir> --runtime <runtime-plan> --output .venv/reports/testeval-reply
 ```
 
-Use the paths and digest from the frozen study. The execution records and new
-output directory belong under the controller's `.venv`. Retain the delivery
-receipt, original grader result, and independent reference and defect results.
+Use the paths and digest from the frozen study. Keep the execution records and
+new output directory under the controller's `.venv`. The collector can create
+missing parent directories for a new capture after it verifies the reply.
+Exit 0 means every planned stage produced a measurement. Exit 1 means either
+an incomplete measurement with `ok` true or a collection error with `ok` false
+in the JSON result. Retain the delivery receipt, original grader result, and
+independent reference and defect results.
 [Publisher evaluation instructions](https://github.com/LLM4SoftwareTesting/TestEval/blob/6f67dee71de6ccda1767b8c219a93f4ae0a7ce90/README.md#run-your-own-pipeline)
 
 

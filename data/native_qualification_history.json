@@ -728,7 +728,9 @@
         "sha256": "05b19ee7c1ccd3e223b1d5188edf53246ce6534d35b16b8e9ab4f9d9074afe15"
       },
       "superseded_sources": [
-        "docs/recognized-skill-benchmarks.md"
+        "docs/recognized-skill-benchmarks.md",
+        "tests/test_collect_testeval_reply.py",
+        "tools/collect_testeval_reply.py"
       ]
     },
     {
@@ -758,6 +760,7 @@
         "sha256": "4611ec7f46e9d51df1fa3fdab687782b38ec7671f63e436bbf5ad8da8425a2d4"
       },
       "superseded_sources": [
+        "docs/recognized-skill-benchmarks.md",
         "tests/test_catalog_reference_validation.py",
         "tools/validate_catalog.py"
       ]
@@ -2246,7 +2249,9 @@
         "sha256": "ec4c054b2f62b93ceec10b97046ef3fa8559e4779aa39dc17b80d6f919cc73e2"
       },
       "superseded_sources": [
-        "docs/benchmark-execution-plan.md"
+        "docs/benchmark-execution-plan.md",
+        "tests/test_collect_testeval_submission.py",
+        "tools/collect_testeval_submission.py"
       ]
     },
     {
@@ -2294,6 +2299,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/mcp-streamable-http-loopback/review.json",
         "sha256": "a92c26c99ed2b0ff7e86331818ebad5b1a9c3ffc7614bccc393878af33a68a67"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/source-review-gap-navigation/review.json",
+        "sha256": "cc69eb3ded22c8b02c896becac2039c1c0a39081134b50a2f9513d41a8ddafe1"
       },
       "superseded_sources": [
         "docs/development-history.md",

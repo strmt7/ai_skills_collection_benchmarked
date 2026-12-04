@@ -64,6 +64,20 @@ os.execve(sys.executable,[sys.executable,"-B","-X","utf8",*args],env)
 
 
 def read_asset(path: Path, digest: str | None = None) -> bytes:
+    """Read an evaluator asset within the declared byte limit.
+
+    Parameters
+    ----------
+    path : Path
+        Asset file to read.
+    digest : str or None
+        Expected SHA-256 digest when the file has a frozen identity.
+
+    Returns
+    -------
+    bytes
+        Exact bounded asset bytes after any requested digest check.
+    """
     with path.open("rb") as stream:
         content = stream.read(ASSET_LIMIT + 1)
     if len(content) > ASSET_LIMIT or (digest is not None and sha256(content) != digest):
@@ -72,6 +86,18 @@ def read_asset(path: Path, digest: str | None = None) -> bytes:
 
 
 def object_from(content: bytes) -> dict[str, Any]:
+    """Decode one strict UTF-8 JSON object.
+
+    Parameters
+    ----------
+    content : bytes
+        UTF-8 JSON input containing an object.
+
+    Returns
+    -------
+    dict
+        Parsed object with its declared keys and values.
+    """
     value = strict_json(content.decode("utf-8"))
     if not isinstance(value, dict):
         raise ValueError("Expected a JSON object")
@@ -79,6 +105,13 @@ def object_from(content: bytes) -> dict[str, Any]:
 
 
 def load_profile() -> tuple[bytes, dict[str, Any], dict[str, Any]]:
+    """Load the public TestEval pilot profile and its pinned selection.
+
+    Returns
+    -------
+    tuple
+        Exact profile bytes, decoded profile and verified selection object.
+    """
     raw = read_asset(PILOT / "native-profile.json")
     profile = object_from(raw)
     if type(profile.get("schema_version")) is not int or profile["schema_version"] != 1:
@@ -90,6 +123,24 @@ def load_profile() -> tuple[bytes, dict[str, Any], dict[str, Any]]:
 def publisher_inputs(
     profile: dict[str, Any], selection: dict[str, Any], plan: dict[str, Any], assets: Path
 ) -> tuple[dict, dict[str, bytes]]:
+    """Bind the grade plan to one task and its frozen publisher files.
+
+    Parameters
+    ----------
+    profile : dict
+        Pilot profile declaring publisher input digests.
+    selection : dict
+        Public development task selection and publisher identity.
+    plan : dict
+        Validated grade plan with the task and reference identities.
+    assets : Path
+        Directory containing the frozen publisher files.
+
+    Returns
+    -------
+    tuple
+        The selected task and verified files for the evaluator stage.
+    """
     selected = {row["task_num"] for row in selection["selected"]}
     source = selection["publisher"]
     if (
@@ -116,6 +167,22 @@ def publisher_inputs(
 
 
 def report_file(output: Path, name: str, content: bytes) -> dict[str, str] | None:
+    """Write a nonempty native report once.
+
+    Parameters
+    ----------
+    output : Path
+        Existing capture directory.
+    name : str
+        Report filename inside that directory.
+    content : bytes
+        Exact native report bytes.
+
+    Returns
+    -------
+    dict or None
+        Filename and SHA-256, or None when no report bytes were emitted.
+    """
     if not content:
         return None
     with (output / name).open("xb") as stream:
@@ -133,6 +200,30 @@ def run_stage(
     *,
     timeout: int = TIMEOUT,
 ) -> tuple[str, int | None, bytes]:
+    """Collect one publisher or independent pytest stage in an owned lease.
+
+    Parameters
+    ----------
+    client : DockerClient
+        Client for the admitted local benchmark runtime.
+    output : Path
+        Existing capture directory for the stage and its lease receipts.
+    name : str
+        Publisher stage name or the independent pytest stage identifier.
+    payload : dict
+        Stage files indexed by their relative paths.
+    dependencies : dict
+        Verified runtime input files indexed by their relative paths.
+    environment : dict
+        Validated setup budget, dependencies and resource declaration.
+    timeout : int
+        Stage execution limit in seconds.
+
+    Returns
+    -------
+    tuple
+        Termination status, native exit code when available, and report bytes.
+    """
     mode = "publisher" if name == "publisher" else "pytest"
     setup_timeout = environment["setup_timeout_seconds"]
     lease = ContainerLease(
@@ -186,6 +277,18 @@ def run_stage(
 
 
 def capture_directory(output: Path) -> Path:
+    """Resolve an unused path under the checkout's ignored state.
+
+    Parameters
+    ----------
+    output : Path
+        Proposed capture directory.
+
+    Returns
+    -------
+    Path
+        Absolute path where the controller may create the capture.
+    """
     directory = output.resolve()
     ignored = (ROOT / ".venv").resolve()
     if directory == ignored or not directory.is_relative_to(ignored) or directory.exists():
@@ -194,7 +297,28 @@ def capture_directory(output: Path) -> Path:
 
 
 def collect(plan_path: Path, suite: Path, defects: Path, assets: Path, runtime: Path, output: Path) -> dict[str, Any]:
-    """Execute a reviewed development suite with an authored pytest inventory."""
+    """Execute a reviewed development suite and its declared pytest inventory.
+
+    Parameters
+    ----------
+    plan_path : Path
+        Version 1 plan with the publisher, suite and expected case identities.
+    suite : Path
+        Reviewed test suite matching the plan's SHA-256 digest.
+    defects : Path
+        Directory of prepared defect programs.
+    assets : Path
+        Directory of publisher inputs and runtime wheels.
+    runtime : Path
+        Admitted runtime declaration.
+    output : Path
+        New ignored directory for the capture and grade.
+
+    Returns
+    -------
+    dict
+        Publisher and independent grades with the observed stage outcomes.
+    """
     raw = read_asset(plan_path)
     plan = object_from(raw)
     validate_plan(plan)
@@ -207,12 +331,36 @@ def collect(plan_path: Path, suite: Path, defects: Path, assets: Path, runtime: 
 def collect_handoff(
     task_path: Path, handoff_dir: Path, archive_sha256: str, defects: Path, assets: Path, runtime: Path, output: Path
 ) -> dict[str, Any]:
-    """Grade only exact tests reconstructed from a controller-owned handoff."""
+    """Grade the tests reconstructed from a controller-owned handoff.
+
+    Parameters
+    ----------
+    task_path : Path
+        Frozen version 2 task plan.
+    handoff_dir : Path
+        Owned directory with the sealed baseline and submission.
+    archive_sha256 : str
+        Frozen SHA-256 digest of the sealed submission archive.
+    defects : Path
+        Directory of prepared defect programs.
+    assets : Path
+        Directory of publisher inputs and runtime wheels.
+    runtime : Path
+        Admitted runtime declaration.
+    output : Path
+        New ignored directory for the capture and grade.
+
+    Returns
+    -------
+    dict
+        Publisher and independent grades with the observed stage outcomes.
+    """
     task_bytes = read_evidence(task_path)
     task = object_from(task_bytes)
     validate_task_plan(task)
+    ignored = (ROOT / ".venv").resolve()
     directory = handoff_dir.resolve(strict=True)
-    if not directory.is_relative_to((ROOT / ".venv").resolve()) or not is_digest(archive_sha256):
+    if not directory.is_relative_to(ignored) or not is_digest(archive_sha256):
         raise ValueError("TestEval handoff requires controller-owned paths and the sealed archive digest")
     output = capture_directory(output)
     if output.is_relative_to(directory) or directory.is_relative_to(output):
@@ -226,7 +374,7 @@ def collect_handoff(
         or handoff.submission["directories"] != handoff.baseline["directories"]
     ):
         raise ValueError(f"TestEval handoff must change only {TEST_SUBMISSION}")
-    with TemporaryDirectory(prefix="testeval-restore-", dir=output.parent) as scratch:
+    with TemporaryDirectory(prefix="testeval-restore-", dir=ignored) as scratch:
         rebuilt = Path(scratch) / "workspace"
         receipt = restore(handoff, directory / "baseline", directory / "submission.tar", archive_sha256, rebuilt)
         tests = read_evidence(rebuilt / TEST_SUBMISSION)
@@ -287,7 +435,7 @@ def _collect_admitted(
     if object_from(read_asset(runtime)).get("image_reference") != profile["image_reference"]:
         raise ValueError("Runtime differs from the frozen public TestEval pilot image")
     output = capture_directory(output)
-    output.mkdir()
+    output.mkdir(parents=True)
     (output / "plan.json").write_bytes(plan_bytes)
     (output / "native-profile.json").write_bytes(profile_bytes)
     (output / "collector.py.txt").write_bytes(Path(__file__).read_bytes())
@@ -352,7 +500,32 @@ def _collect_admitted(
     return result
 
 
+def grade_complete(result: dict[str, Any]) -> bool:
+    """Check whether every planned TestEval stage produced a measurement.
+
+    Parameters
+    ----------
+    result : dict
+        Grade with the publisher, reference and all planned defect outcomes.
+
+    Returns
+    -------
+    bool
+        True when every stage has a measured outcome, including failed tests.
+    """
+    complete = {"measured", "passed", "test_failed"}
+    statuses = [result["native_test_eval"], result["reference"], *result["defects"].values()]
+    return all(row["status"] in complete for row in statuses)
+
+
 def build_parser() -> argparse.ArgumentParser:
+    """Define collector arguments for the reviewed suite and sealed handoff.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Configured parser for both public development collection routes.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("plan", "defects", "assets", "runtime", "output"):
         parser.add_argument("--" + option, required=True, type=Path)
@@ -364,6 +537,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Collect and print the grade for one public development submission.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero for a complete measurement, one for an incomplete measurement,
+        or two when collection could not start or finalize.
+    """
     parser = build_parser()
     args = parser.parse_args(argv)
     if (args.handoff is None) != (args.archive_sha256 is None):
@@ -378,9 +564,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"TestEval collection failed: {error}", file=sys.stderr)
         return 2
     print(json.dumps({"ok": True, "result": result}, indent=2))
-    complete = {"measured", "passed", "test_failed"}
-    statuses = [result["native_test_eval"], result["reference"], *result["defects"].values()]
-    return 0 if all(row["status"] in complete for row in statuses) else 1
+    return 0 if grade_complete(result) else 1
 
 
 if __name__ == "__main__":
