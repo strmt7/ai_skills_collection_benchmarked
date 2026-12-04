@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "66e4603fa9fbb72c986aca544224d90c9c77aa46",
+  "scope": "Document offline review, badge and upstream inventory command inputs, outputs and exit status.",
+  "official_primary_sources": [
+    {
+      "source": "argparse",
+      "url": "https://docs.python.org/3/library/argparse.html",
+      "sha256": "c9caf52b2ee148a6a8ab5687318cf96907c1ce3ad311d861e2ec5905b1703a67",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "parse_args",
+        "ArgumentParser",
+        "sys.argv"
+      ]
+    },
+    {
+      "source": "numpydoc",
+      "url": "https://numpydoc.readthedocs.io/en/latest/format.html",
+      "sha256": "1774fa369072e0612f5f7b9e42209e9448b0f81db177df08716e18ffe19c4ede",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Parameters",
+        "Returns",
+        "Yields"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/argparse.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://numpydoc.readthedocs.io/en/latest/format.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "canonical_callable_contracts": 17,
+  "matching_bundled_callable_contracts": 4,
+  "maintained_package_manifest_sha256": "f877c56f0bc4f10d4f3cf3b3bb8bf32ab7cc1957b6616b7a315264fdc56480c6",
+  "behavior_comparison": {
+    "base": "dcef75f0027bc019ee557e2afee508e6c01989d0",
+    "files": [
+      {
+        "path": "tools/build_skill_review.py",
+        "base_sha256": "ce42e17652879b48574b6a6f1e5b628640c4baba745a7c41437f42195a4cc3b3",
+        "revised_sha256": "da180d53b8b422ff3562fbc8d6bc2c6247c94e1b0a14a8c83f4b77b75d39e793",
+        "non_docstring_ast_unchanged": true
+      },
+      {
+        "path": "tools/update_readme_badges.py",
+        "base_sha256": "4df117d6c242f65ca0262d4c827230d223ee3371b9d5e32ba169ca6d8c8b3d96",
+        "revised_sha256": "a76b9f4becb31a585de50c9bb4853d9690cddf259a86154f8553687494953f78",
+        "non_docstring_ast_unchanged": true
+      },
+      {
+        "path": "tools/compare_upstream_skill_trees.py",
+        "base_sha256": "05e917977ecc539679f7c1856d4d89f01e7be67bd09ad72b1c3fe3814a11c71a",
+        "revised_sha256": "bc23231e25a7f3d2253e29254c48ab8084dcc857588208f20a779bda6993f484",
+        "non_docstring_ast_unchanged": true
+      },
+      {
+        "path": "tools/verify_upstream_skill_inventory.py",
+        "base_sha256": "95b9cbdc50fb7515998a4872723e0ba1ff35d9979457ae2c43133ae1b416f9c2",
+        "revised_sha256": "56d7d76b1b5e2ca25a59a8fdf0ddd211f71f3779822cc38605f28763391cf1e3",
+        "non_docstring_ast_unchanged": true
+      },
+      {
+        "path": "included/improved/skills/skill-authoring-current/scripts/build_skill_review.py",
+        "base_sha256": "ce42e17652879b48574b6a6f1e5b628640c4baba745a7c41437f42195a4cc3b3",
+        "revised_sha256": "da180d53b8b422ff3562fbc8d6bc2c6247c94e1b0a14a8c83f4b77b75d39e793",
+        "non_docstring_ast_unchanged": true
+      }
+    ]
+  },
+  "cli_output_comparison": {
+    "base": "dcef75f0027bc019ee557e2afee508e6c01989d0",
+    "files": [
+      {
+        "path": "tools/build_skill_review.py",
+        "contracts_documented": 4,
+        "same_help_bytes": true,
+        "same_invalid_argument_bytes_and_status": true,
+        "source_sha256": "da180d53b8b422ff3562fbc8d6bc2c6247c94e1b0a14a8c83f4b77b75d39e793"
+      },
+      {
+        "path": "tools/compare_upstream_skill_trees.py",
+        "contracts_documented": 3,
+        "same_help_bytes": true,
+        "same_invalid_argument_bytes_and_status": true,
+        "source_sha256": "bc23231e25a7f3d2253e29254c48ab8084dcc857588208f20a779bda6993f484"
+      },
+      {
+        "path": "tools/update_readme_badges.py",
+        "contracts_documented": 7,
+        "same_help_bytes": true,
+        "same_invalid_argument_bytes_and_status": true,
+        "source_sha256": "a76b9f4becb31a585de50c9bb4853d9690cddf259a86154f8553687494953f78"
+      },
+      {
+        "path": "tools/verify_upstream_skill_inventory.py",
+        "contracts_documented": 3,
+        "same_help_bytes": true,
+        "same_invalid_argument_bytes_and_status": true,
+        "source_sha256": "56d7d76b1b5e2ca25a59a8fdf0ddd211f71f3779822cc38605f28763391cf1e3"
+      },
+      {
+        "path": "included/improved/skills/skill-authoring-current/scripts/build_skill_review.py",
+        "contracts_documented": 4,
+        "same_help_bytes": true,
+        "same_invalid_argument_bytes_and_status": true,
+        "source_sha256": "da180d53b8b422ff3562fbc8d6bc2c6247c94e1b0a14a8c83f4b77b75d39e793"
+      }
+    ]
+  },
+  "focused_tests_passed": 47,
+  "new_upstream_capture_implementation_fingerprint_changes_with_source_docstrings": true,
+  "archive_snapshot_checkpoint_package": {
+    "collection_commit": "66e4603fa9fbb72c986aca544224d90c9c77aa46",
+    "variant": "maintained",
+    "zip_sha256": "8fe1b5e882e2d96e65ff1c0f6c1e3f91a1cb8b5c5217e860fe47ca99bace4c18",
+    "manifest_files": 94,
+    "maintained_files_with_exact_mode_and_identity": 26,
+    "matching_provenance_files": 7,
+    "local_agent_entrypoint_present": true,
+    "local_provider_reference_links": 19,
+    "external_provider_sources": 15,
+    "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "unicode_installation": true
+  }
+}

@@ -42,6 +42,18 @@ def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 def read_runs(path: Path) -> list[dict[str, str]]:
+    """Load and validate skill runs from a UTF-8 JSON file.
+
+    Parameters
+    ----------
+    path : Path
+        JSON input with one to 100 runs containing IDs, prompts, and output text.
+
+    Returns
+    -------
+    list of dict
+        Validated runs in input order with unique IDs.
+    """
     with path.open("rb") as stream:
         raw = stream.read(MAX_INPUT_BYTES + 1)
     if len(raw) > MAX_INPUT_BYTES:
@@ -66,6 +78,18 @@ def content_hash(value: str) -> str:
 
 
 def render(runs: list[dict[str, str]]) -> str:
+    """Render the review interface as standalone HTML.
+
+    Parameters
+    ----------
+    runs : list of dict
+        Validated run records from ``read_runs``.
+
+    Returns
+    -------
+    str
+        Complete HTML that displays each run and exports feedback locally.
+    """
     policy = f"default-src 'none'; script-src 'sha256-{content_hash(SCRIPT)}'; style-src 'sha256-{content_hash(STYLE)}'; base-uri 'none'; form-action 'none'"
     parts = [
         f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{html.escape(policy, quote=True)}"><title>Skill output review</title><style>{STYLE}</style><h1>Skill output review</h1><p>Review each run explicitly. Outputs appear as text. Export saves your feedback locally.</p>'
@@ -81,6 +105,13 @@ def render(runs: list[dict[str, str]]) -> str:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the standalone review command parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the input JSON, output HTML, and optional freshness check.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, type=Path, help="UTF-8 JSON array of id/prompt/output_text records")
     parser.add_argument("--output", required=True, type=Path, help="New standalone HTML file; never overwritten")
@@ -89,6 +120,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Write a new review page or check an existing page for freshness.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. ``None`` uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero after writing or matching the page, or one if a freshness check finds
+        missing or different HTML. Freshness checks print a JSON result.
+    """
     args = build_parser().parse_args(argv)
     data = render(read_runs(args.input))
     if args.check:

@@ -190,7 +190,7 @@
         "SKILL.md": "024b5254f8d75a828ba6b3f816a278b12d93089fdd6456096e43f3c0e955194b",
         "provenance/original-SKILL.md": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
         "references/review-contract.md": "b94daaa2d0694b33b38bb294d6823f7b21c6e89387c63a8dc065c594124cc4ab",
-        "scripts/build_skill_review.py": "ce42e17652879b48574b6a6f1e5b628640c4baba745a7c41437f42195a4cc3b3"
+        "scripts/build_skill_review.py": "da180d53b8b422ff3562fbc8d6bc2c6247c94e1b0a14a8c83f4b77b75d39e793"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "anthropics-skills-skills-skill-creator-skill-md",

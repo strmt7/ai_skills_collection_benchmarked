@@ -333,6 +333,14 @@ def inspect(repo: str, source: dict[str, Any], selected: list[dict[str, Any]], f
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the upstream skill tree comparison command parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the source lock, selection, observation time, output directory,
+        and optional replay capture.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-lock", type=Path, required=True)
     parser.add_argument(
@@ -357,6 +365,20 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def run(args: argparse.Namespace) -> int:
+    """Compare selected upstream skill trees and write capture evidence.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Parsed comparison arguments from ``build_parser``. A replay uses its
+        retained capture to resolve upstream metadata and trees.
+
+    Returns
+    -------
+    int
+        Zero if every repository comparison completes. One if a repository
+        comparison fails. Writes ``summary.json`` and prints aggregate counts.
+    """
     stamp = datetime.fromisoformat(args.observed_at_utc)
     if stamp.tzinfo is None or stamp.utcoffset() != UTC.utcoffset(stamp):
         raise ValueError("Observation time must be an explicit UTC timestamp")
@@ -442,6 +464,19 @@ def run(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the upstream skill tree comparison from the command line.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. ``None`` uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero if every comparison completes, or one if a comparison or handled
+        input error occurs. Prints JSON counts or an error to standard output.
+    """
     args = build_parser().parse_args(argv)
     try:
         return run(args)

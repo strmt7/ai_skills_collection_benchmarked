@@ -1572,6 +1572,11 @@
           "path": "artifacts/research/2026-12-04/portable-package-snapshot-contract/review.json",
           "sha256": "f31083c0fffd18b3b8a6e19c741a8b192c2125b64972c750bac1846dba40a924",
           "scope": "Detect ordinary changes to an open ZIP during verification and staged extraction."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/offline-cli-docstring-contracts/review.json",
+          "sha256": "f5a99b028b5ed182711fa863dfe101aa289c9247024a76703d78a7e5296f65c4",
+          "scope": "Document offline review, badge and upstream inventory command inputs, outputs and exit status."
         }
       ]
     },

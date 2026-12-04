@@ -15,6 +15,23 @@ def digest(data: bytes) -> str:
 
 
 def verify(capture: Path, selection_path: Path, source_lock_path: Path) -> dict[str, Any]:
+    """Reconcile a retained inventory against its captured Git evidence.
+
+    Parameters
+    ----------
+    capture : Path
+        Directory containing the summary and raw response streams.
+    selection_path : Path
+        JSON mapping of repository names to selected skill IDs.
+    source_lock_path : Path
+        JSON lock containing the selected sources, pinned commits, and paths.
+
+    Returns
+    -------
+    dict
+        JSON-compatible result containing the verified summary digest and
+        counts of the repositories, comparisons, and streams checked.
+    """
     selection_bytes = selection_path.read_bytes()
     lock_bytes = source_lock_path.read_bytes()
     selection = json.loads(selection_bytes)
@@ -180,6 +197,13 @@ def verify(capture: Path, selection_path: Path, source_lock_path: Path) -> dict[
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the upstream inventory verification command parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the retained capture, selection, source lock, and new receipt path.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", type=Path, required=True)
     parser.add_argument("--selection", type=Path, required=True)
@@ -189,6 +213,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verify a retained upstream inventory and write a new receipt.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. ``None`` uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero after writing a receipt, or one for a handled input, evidence, or
+        output error. Prints a JSON result to standard output.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = verify(args.capture, args.selection, args.source_lock)

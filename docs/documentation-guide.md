@@ -25,6 +25,13 @@ Use the signature for types and the docstring for caller-visible behavior. Use a
 summary for a helper that has no additional caller constraints. Explain
 runtime behavior at the point where a caller observes it. [PEP 257](https://peps.python.org/pep-0257/) · [numpydoc format](https://numpydoc.readthedocs.io/en/latest/format.html)
 
+For a command entry point, document how it handles `argv=None`, what it writes
+or prints, and what its returned status means. List the command parser's return
+value in its own docstring. Compare the command's help and argument-error paths with the
+previous revision when updating docstrings. Keep a maintained script and its
+bundled copy byte-identical where the package's tests require it.
+[Argument parsing](https://docs.python.org/3/library/argparse.html)
+
 ## Verify instructions before publication
 
 1. Read the implementation and its normal callers. Confirm option names,

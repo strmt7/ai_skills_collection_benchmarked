@@ -1110,7 +1110,6 @@
       },
       "sources": [
         "tools/_lib_b/source_lock.py",
-        "docs/documentation-guide.md",
         "tools/_bootstrap_paths.py",
         "tools/_catalog_publication.py",
         "tools/_agent_tool_runtime.py",
@@ -1512,7 +1511,6 @@
         "sha256": "4ec00eb7db3801f5bf726281a3c3b184bdada2f1d74fb87219f84408ba8dcc52"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
         "included/improved/skills/azure-pipelines-generator/NOTICE.md",
         "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
@@ -1534,13 +1532,29 @@
         "sha256": "f31083c0fffd18b3b8a6e19c741a8b192c2125b64972c750bac1846dba40a924"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/installation.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "offline-cli-docstring-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/offline-cli-docstring-contracts/review.json",
+        "sha256": "f5a99b028b5ed182711fa863dfe101aa289c9247024a76703d78a7e5296f65c4"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/documentation-guide.md",
+        "included/improved/skills/skill-authoring-current/scripts/build_skill_review.py",
+        "tools/build_skill_review.py",
+        "tools/compare_upstream_skill_trees.py",
+        "tools/update_readme_badges.py",
+        "tools/verify_upstream_skill_inventory.py"
+      ]
     }
   ],
-  "history_sha256": "0512867c7a7aff368dba8680ca8f5c2bb476963d8a7d33428feed0b380458e00"
+  "history_sha256": "7988a8e01b7736ac5987e22374531403cca471d471f7ca85d79647988bd503ea"
 }

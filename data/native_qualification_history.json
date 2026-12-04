@@ -1820,6 +1820,7 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/development.md",
+        "docs/documentation-guide.md",
         "tests/test_validate_source_lock.py",
         "tools/package_skills.py",
         "tools/validate_source_lock.py"
@@ -2080,6 +2081,7 @@
         "sha256": "4ec00eb7db3801f5bf726281a3c3b184bdada2f1d74fb87219f84408ba8dcc52"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-history.md",
         "docs/development-status.md"
       ]
@@ -2095,6 +2097,16 @@
         "docs/installation.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/portable-package-snapshot-contract/review.json",
+        "sha256": "f31083c0fffd18b3b8a6e19c741a8b192c2125b64972c750bac1846dba40a924"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
       ]
     }
   ]

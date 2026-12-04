@@ -99,6 +99,19 @@ def _load_badges(payload: dict[str, object]) -> tuple[BadgeTemplate, ...]:
 
 
 def load_metadata(repo_root: Path) -> BadgeMetadata:
+    """Read badge templates and resolve the repository identity.
+
+    Parameters
+    ----------
+    repo_root : Path
+        Checkout containing the configured badge metadata and Git repository.
+
+    Returns
+    -------
+    BadgeMetadata
+        Ordered badge templates and canonical repository details. Older metadata
+        obtains its repository details from Git.
+    """
     payload = json.loads((repo_root / CANONICAL_METADATA_PATH).read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
         raise RuntimeError(f"{CANONICAL_METADATA_PATH} must contain a JSON object.")
@@ -198,6 +211,18 @@ def _parse_remote_url(remote_url: str) -> tuple[str, str, str]:
 
 
 def resolve_repo_metadata(repo_root: Path) -> RepoMetadata:
+    """Resolve the badge target from local Git configuration.
+
+    Parameters
+    ----------
+    repo_root : Path
+        Git checkout whose remote and branch identify the badge target.
+
+    Returns
+    -------
+    RepoMetadata
+        Remote host, owner, repository, remote name, and branch name.
+    """
     remote_name = _resolve_remote_name(repo_root)
     host, owner, repo = _parse_remote_url(_run_git(repo_root, "remote", "get-url", remote_name))
     branch_name = _resolve_branch_name(repo_root, remote_name)
@@ -211,6 +236,18 @@ def resolve_repo_metadata(repo_root: Path) -> RepoMetadata:
 
 
 def render_badge_block(metadata: BadgeMetadata) -> str:
+    """Render the badge block between its README markers.
+
+    Parameters
+    ----------
+    metadata : BadgeMetadata
+        Repository identity and ordered badge templates.
+
+    Returns
+    -------
+    str
+        Generated Markdown surrounded by the opening and closing markers.
+    """
     lines = [BADGE_BLOCK_BEGIN]
     for badge in metadata.badges:
         image = badge.image.format(
@@ -227,6 +264,23 @@ def render_badge_block(metadata: BadgeMetadata) -> str:
 
 
 def extract_badge_block(readme_text: str) -> str:
+    """Find the generated badge block in existing README text.
+
+    Parameters
+    ----------
+    readme_text : str
+        Complete README contents, including both generated block markers.
+
+    Returns
+    -------
+    str
+        Existing badge block including its markers.
+
+    Raises
+    ------
+    RuntimeError
+        If a generated block marker is missing.
+    """
     start = readme_text.find(BADGE_BLOCK_BEGIN)
     end = readme_text.find(BADGE_BLOCK_END)
     if start == -1 or end == -1:
@@ -236,6 +290,21 @@ def extract_badge_block(readme_text: str) -> str:
 
 
 def update_readme(repo_root: Path, write: bool) -> int:
+    """Check or update the generated README badge block.
+
+    Parameters
+    ----------
+    repo_root : Path
+        Checkout containing the README and its badge configuration.
+    write : bool
+        Rewrite a stale badge block when true. Otherwise report a stale block.
+
+    Returns
+    -------
+    int
+        Zero if the README matches or is rewritten. One if the README is stale
+        in check mode.
+    """
     readme_path = repo_root / README_PATH
     original_text = readme_path.read_text(encoding="utf-8")
     badge_block = render_badge_block(load_metadata(repo_root))
@@ -252,6 +321,13 @@ def update_readme(repo_root: Path, write: bool) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the README badge command parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the repository root and mutually exclusive check and write modes.
+    """
     parser = argparse.ArgumentParser(description="Render the generated README badge block.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
@@ -273,6 +349,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Check the README badges or update them in write mode.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. ``None`` uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero if the README matches or is updated. One if the default check mode
+        finds stale badges.
+    """
     args = build_parser().parse_args(argv)
     return update_readme(Path(args.repo_root).resolve(), write=args.write)
 
