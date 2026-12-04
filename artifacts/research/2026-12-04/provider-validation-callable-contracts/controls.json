@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "b8e519971f6e305624371cecffa2333205383697",
+  "scope": "Standardize provider validation callables and preserve native command outcomes.",
+  "execution_policy": {
+    "ok": true,
+    "verified_matches": 12,
+    "scoped_sources": 5,
+    "source_manifest_sha256": "5c58654ab9d41ef9b778e5a22c901c7d6020d9d0f156bfeb875511b9768e1919",
+    "official_primary_sources": [
+      {
+        "url": "https://docs.python.org/3/library/argparse.html",
+        "native_sha256": "deb9b395a2f420e6a8fa732f20d87d4629df60b85b4140132ab135eaf72c734f",
+        "http_status": 200,
+        "reviewed_statements": [
+          "ArgumentParser",
+          "parse_args",
+          "exit"
+        ]
+      },
+      {
+        "url": "https://packaging.python.org/en/latest/specifications/binary-distribution-format/",
+        "native_sha256": "478f23066f1060b0c8e12f1b1536f06d62a08de565196a21c2aedf0c593309cb",
+        "http_status": 200,
+        "reviewed_statements": [
+          "Wheel",
+          "METADATA",
+          ".dist-info"
+        ]
+      }
+    ]
+  },
+  "verified_documentation_edits": {
+    "source_revision": "af0d1ce62d91a5e12ffeeab390e884f7a4ef139a",
+    "documented_callables": 29,
+    "executable_asts_identical": true,
+    "modules": {
+      "tools/check_crawl4ai_browser.py": [
+        "run_controls",
+        "build_parser",
+        "main"
+      ],
+      "tools/check_crawl4ai_contracts.py": [
+        "require",
+        "error_chain",
+        "model_controls",
+        "flag_controls",
+        "http_controls",
+        "run",
+        "build_parser",
+        "main"
+      ],
+      "tools/verify_cocoindex_linux.py": [
+        "canonical_wheel",
+        "linux_requirements",
+        "core_sources",
+        "prepare",
+        "main"
+      ],
+      "tools/verify_cocoindex_wheel.py": [
+        "verify_metadata",
+        "verify_wheel",
+        "installed_versions",
+        "installed_files",
+        "prepare",
+        "build_parser",
+        "main"
+      ],
+      "tools/verify_crawl4ai_wheel.py": [
+        "linux_profile",
+        "verify_wheel",
+        "installed_files",
+        "prepare",
+        "build_parser",
+        "main"
+      ]
+    }
+  },
+  "native_command_comparison": {
+    "comparison_cases": 15,
+    "exact_cases": {
+      "check_crawl4ai_browser/help": {
+        "exit_code": 0,
+        "stdout_sha256": "c8ee55187695fa94c921b4bfc1a692c66b0bfcc1ae65dafb502ac46a2279f80a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "check_crawl4ai_browser/invalid": {
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "2ef0838434e342ffb4abe71dcdbcb0afb7e9fb931b5071cf9d0c3709cded81f0"
+      },
+      "check_crawl4ai_contracts/help": {
+        "exit_code": 0,
+        "stdout_sha256": "a24842fdf97a5291b2cc6e7ec89177c02ba34d0f3afe2ea696360f30f543c13d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "check_crawl4ai_contracts/invalid": {
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "353bf9246a39a47f363751f849c884b84b2ede6e99684800252eecd2f9d45059"
+      },
+      "verify_cocoindex_linux/help": {
+        "exit_code": 0,
+        "stdout_sha256": "68cbc9cafb2f0003a448b14da77fb4f35380e1ebce0c7cfc41d4c5805ac62d51",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_cocoindex_linux/invalid": {
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "c64a0af92dd08be8de1fd2c02059271c141a3945f07154a206b75d802dd8a118"
+      },
+      "verify_cocoindex_wheel/help": {
+        "exit_code": 0,
+        "stdout_sha256": "82f688eb7452fae1ae6ad6ce4b5df0db082d613723638e07a2a1470e3de17482",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_cocoindex_wheel/invalid": {
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e1a746eb1b09ad200d2b5a159b865137001dcfb7bb50c5855667f40a58aaf521"
+      },
+      "verify_crawl4ai_wheel/help": {
+        "exit_code": 0,
+        "stdout_sha256": "b0d25cac5ac37443073cbf0e7ead3d68f4e964e0fc5488110b4ec05e7310c16d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_crawl4ai_wheel/invalid": {
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9a15c4c170651f20200a8cd8656dd92e71e8161a78b19c4caca05d06807719e6"
+      },
+      "crawl4ai/linux-component-outcome": {
+        "exit_code": 1,
+        "stdout_sha256": "2d0003faa88dd06ebec24d9d4b971eabf36584f457cb2e934a1df0a6f9bb217f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receipt_sha256": "9d5e427fdd6bc90fef97ccf5ea49dc4e80c1719e18fe117a43eda712fa5e3465"
+      },
+      "cocoindex/linux-live-installed-files": {
+        "exit_code": 0,
+        "stdout_sha256": "dae46723f9d148889d31c0f971c402d6920bb20ec6947f9cd6b4ceec6cbf0ecb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_cocoindex_linux/missing-wheel": {
+        "exit_code": 1,
+        "stdout_sha256": "6fb471e9d82112dce879acee55f8d27bb9352b2ca37e91b8808ec4def0bd93ff",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_cocoindex_wheel/missing-wheel": {
+        "exit_code": 1,
+        "stdout_sha256": "b0a3a753687c9744947f3627ef978b8aad0fefb49553261dbb7dca26ab9a9c91",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_crawl4ai_wheel/missing-wheel": {
+        "exit_code": 1,
+        "stdout_sha256": "b0a3a753687c9744947f3627ef978b8aad0fefb49553261dbb7dca26ab9a9c91",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "native_cocoindex_distributions": 74,
+    "native_cocoindex_source_files": 126,
+    "model_invocations": 0,
+    "live_provider_requests": 0
+  },
+  "focused_tests_passed": 52,
+  "previous_published_work_order_paths": {
+    "existing_native_outcomes_preserved": 6,
+    "release_path_count": 10,
+    "held_scanner_task_retained": true,
+    "exact_shortest_nested_paths": true,
+    "selected_release_task": "P11",
+    "paths": [
+      {
+        "path": [
+          "P11",
+          "P3"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P6"
+        ],
+        "status": "pending"
+      },
+      {
+        "path": [
+          "P11",
+          "P7"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P8"
+        ],
+        "status": "held"
+      },
+      {
+        "path": [
+          "P11",
+          "P9"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P10"
+        ],
+        "status": "pending"
+      },
+      {
+        "path": [
+          "P11",
+          "P6",
+          "P5"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P6",
+          "P5",
+          "P4"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P6",
+          "P5",
+          "P4",
+          "P1"
+        ],
+        "status": "active"
+      },
+      {
+        "path": [
+          "P11",
+          "P6",
+          "P5",
+          "P4",
+          "P2"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "source_hashed_native_evaluator": {
+    "path": "tools/check_crawl4ai_contracts.py",
+    "previous_sha256": "56ce398e74626fff0b69452a8f0924db745bd74e265f3899cc871c63488d24ee",
+    "candidate_sha256": "f5fbe3742b8cbce0882ce8b6690efecfed6b76de517db7bfa4071ad3e94c3f52"
+  }
+}

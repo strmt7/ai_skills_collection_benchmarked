@@ -520,8 +520,7 @@
       },
       "sources": [
         "tests/test_cocoindex_linux.py",
-        "toolchains/cocoindex-code/linux.json",
-        "tools/verify_cocoindex_linux.py"
+        "toolchains/cocoindex-code/linux.json"
       ]
     },
     {
@@ -1075,7 +1074,6 @@
         "tools/crawl4ai_tool.py",
         "tools/prepare_cocoindex_source.py",
         "tools/prepare_crawl4ai_source.py",
-        "tools/verify_crawl4ai_wheel.py",
         "tools/search_semantic_corpus.py",
         "tools/cocoindex_linux_search.py",
         "tools/grade_validator_appcontainer_modern.py",
@@ -1800,13 +1798,27 @@
         "sha256": "fc862bc27fbb6e7144c16ba326b208962326f9ed68cdc01c07256b39d6f3a1c0"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/improvement-plan.md",
         "tests/test_development_plan_report.py",
         "tools/report_development_plan.py"
       ]
+    },
+    {
+      "id": "provider-validation-callable-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/provider-validation-callable-contracts/review.json",
+        "sha256": "bd9683aeb4f5c363e1a954d51de23116b5765f2ca71db59111d68ae6f8f0641e"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tools/check_crawl4ai_browser.py",
+        "tools/check_crawl4ai_contracts.py",
+        "tools/verify_cocoindex_linux.py",
+        "tools/verify_cocoindex_wheel.py",
+        "tools/verify_crawl4ai_wheel.py"
+      ]
     }
   ],
-  "history_sha256": "2cb4ebe7db0879925cf97addb44d177e082e9eec591125424cbd20cae6855522"
+  "history_sha256": "33083286b3bcb60bf23828e325e04415cb716d7c786dda4b77eb4368caf4309b"
 }

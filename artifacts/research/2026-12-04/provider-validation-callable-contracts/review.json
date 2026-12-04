@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "b8e519971f6e305624371cecffa2333205383697",
+  "scope": "Standardize provider validation callables and preserve native command outcomes.",
+  "source_sha256": {
+    "docs/development-history.md": "3c26f948e06dff42a8ef41639c3145f36ef8580b61113216b5c0cf13406a1b16",
+    "docs/development-status.md": "ea67f5a73d92fd15ce46ef6baceaa0a3ea22b6aa12df3c7e2090558470b50220",
+    "tools/check_crawl4ai_browser.py": "fa3cbe029d1a0521ab0af8e504555966783e942ddef70921a1b9e74c9cc985de",
+    "tools/check_crawl4ai_contracts.py": "f5fbe3742b8cbce0882ce8b6690efecfed6b76de517db7bfa4071ad3e94c3f52",
+    "tools/verify_cocoindex_linux.py": "cd0545f094a336291b122df5713d2b88569ee747937c705c4e4198072375b8d8",
+    "tools/verify_cocoindex_wheel.py": "e71cda6483cabee725cf5da9e6c232da7227dd70208acfef8a22e34191f8f563",
+    "tools/verify_crawl4ai_wheel.py": "22ec5f5b1387084ca9a2b737df4a7875e3f1151100c063405b4d69419c593706"
+  },
+  "artifacts": {
+    "controls.json": "538f4a99a0ff1ca71832e4889e23307b3b175b467ff8788d98ea9aca97da9102"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/check_crawl4ai_browser.py",
+      "first_line": 22,
+      "last_line": 38,
+      "sha256": "fa3cbe029d1a0521ab0af8e504555966783e942ddef70921a1b9e74c9cc985de"
+    },
+    {
+      "path": "tools/check_crawl4ai_browser.py",
+      "first_line": 205,
+      "last_line": 211,
+      "sha256": "fa3cbe029d1a0521ab0af8e504555966783e942ddef70921a1b9e74c9cc985de"
+    },
+    {
+      "path": "tools/check_crawl4ai_browser.py",
+      "first_line": 219,
+      "last_line": 237,
+      "sha256": "fa3cbe029d1a0521ab0af8e504555966783e942ddef70921a1b9e74c9cc985de"
+    },
+    {
+      "path": "tools/check_crawl4ai_contracts.py",
+      "first_line": 26,
+      "last_line": 39,
+      "sha256": "f5fbe3742b8cbce0882ce8b6690efecfed6b76de517db7bfa4071ad3e94c3f52"
+    },
+    {
+      "path": "tools/check_crawl4ai_contracts.py",
+      "first_line": 45,
+      "last_line": 56,
+      "sha256": "f5fbe3742b8cbce0882ce8b6690efecfed6b76de517db7bfa4071ad3e94c3f52"
+    },
+    {
+      "path": "tools/check_crawl4ai_contracts.py",
+      "first_line": 68,
+      "last_line": 79,
+      "sha256": "f5fbe3742b8cbce0882ce8b6690efecfed6b76de517db7bfa4071ad3e94c3f52"
+    },
+    {
+      "path": "tools/check_crawl4ai_contracts.py",
+      "first_line": 160,
+      "last_line": 166,
+      "sha256": "f5fbe3742b8cbce0882ce8b6690efecfed6b76de517db7bfa4071ad3e94c3f52"
+    },
+    {
+      "path": "tools/check_crawl4ai_contracts.py",
+      "first_line": 189,
+      "last_line": 202,
+      "sha256": "f5fbe3742b8cbce0882ce8b6690efecfed6b76de517db7bfa4071ad3e94c3f52"
+    },
+    {
+      "path": "tools/check_crawl4ai_contracts.py",
+      "first_line": 360,
+      "last_line": 378,
+      "sha256": "f5fbe3742b8cbce0882ce8b6690efecfed6b76de517db7bfa4071ad3e94c3f52"
+    },
+    {
+      "path": "tools/check_crawl4ai_contracts.py",
+      "first_line": 413,
+      "last_line": 419,
+      "sha256": "f5fbe3742b8cbce0882ce8b6690efecfed6b76de517db7bfa4071ad3e94c3f52"
+    },
+    {
+      "path": "tools/check_crawl4ai_contracts.py",
+      "first_line": 427,
+      "last_line": 443,
+      "sha256": "f5fbe3742b8cbce0882ce8b6690efecfed6b76de517db7bfa4071ad3e94c3f52"
+    },
+    {
+      "path": "tools/verify_cocoindex_linux.py",
+      "first_line": 22,
+      "last_line": 40,
+      "sha256": "cd0545f094a336291b122df5713d2b88569ee747937c705c4e4198072375b8d8"
+    },
+    {
+      "path": "tools/verify_cocoindex_linux.py",
+      "first_line": 59,
+      "last_line": 77,
+      "sha256": "cd0545f094a336291b122df5713d2b88569ee747937c705c4e4198072375b8d8"
+    },
+    {
+      "path": "tools/verify_cocoindex_linux.py",
+      "first_line": 95,
+      "last_line": 113,
+      "sha256": "cd0545f094a336291b122df5713d2b88569ee747937c705c4e4198072375b8d8"
+    },
+    {
+      "path": "tools/verify_cocoindex_linux.py",
+      "first_line": 130,
+      "last_line": 156,
+      "sha256": "cd0545f094a336291b122df5713d2b88569ee747937c705c4e4198072375b8d8"
+    },
+    {
+      "path": "tools/verify_cocoindex_linux.py",
+      "first_line": 207,
+      "last_line": 218,
+      "sha256": "cd0545f094a336291b122df5713d2b88569ee747937c705c4e4198072375b8d8"
+    },
+    {
+      "path": "tools/verify_cocoindex_wheel.py",
+      "first_line": 21,
+      "last_line": 38,
+      "sha256": "e71cda6483cabee725cf5da9e6c232da7227dd70208acfef8a22e34191f8f563"
+    },
+    {
+      "path": "tools/verify_cocoindex_wheel.py",
+      "first_line": 55,
+      "last_line": 73,
+      "sha256": "e71cda6483cabee725cf5da9e6c232da7227dd70208acfef8a22e34191f8f563"
+    },
+    {
+      "path": "tools/verify_cocoindex_wheel.py",
+      "first_line": 109,
+      "last_line": 120,
+      "sha256": "e71cda6483cabee725cf5da9e6c232da7227dd70208acfef8a22e34191f8f563"
+    },
+    {
+      "path": "tools/verify_cocoindex_wheel.py",
+      "first_line": 131,
+      "last_line": 147,
+      "sha256": "e71cda6483cabee725cf5da9e6c232da7227dd70208acfef8a22e34191f8f563"
+    },
+    {
+      "path": "tools/verify_cocoindex_wheel.py",
+      "first_line": 173,
+      "last_line": 197,
+      "sha256": "e71cda6483cabee725cf5da9e6c232da7227dd70208acfef8a22e34191f8f563"
+    },
+    {
+      "path": "tools/verify_cocoindex_wheel.py",
+      "first_line": 235,
+      "last_line": 241,
+      "sha256": "e71cda6483cabee725cf5da9e6c232da7227dd70208acfef8a22e34191f8f563"
+    },
+    {
+      "path": "tools/verify_cocoindex_wheel.py",
+      "first_line": 252,
+      "last_line": 263,
+      "sha256": "e71cda6483cabee725cf5da9e6c232da7227dd70208acfef8a22e34191f8f563"
+    },
+    {
+      "path": "tools/verify_crawl4ai_wheel.py",
+      "first_line": 20,
+      "last_line": 38,
+      "sha256": "22ec5f5b1387084ca9a2b737df4a7875e3f1151100c063405b4d69419c593706"
+    },
+    {
+      "path": "tools/verify_crawl4ai_wheel.py",
+      "first_line": 56,
+      "last_line": 76,
+      "sha256": "22ec5f5b1387084ca9a2b737df4a7875e3f1151100c063405b4d69419c593706"
+    },
+    {
+      "path": "tools/verify_crawl4ai_wheel.py",
+      "first_line": 120,
+      "last_line": 136,
+      "sha256": "22ec5f5b1387084ca9a2b737df4a7875e3f1151100c063405b4d69419c593706"
+    },
+    {
+      "path": "tools/verify_crawl4ai_wheel.py",
+      "first_line": 156,
+      "last_line": 182,
+      "sha256": "22ec5f5b1387084ca9a2b737df4a7875e3f1151100c063405b4d69419c593706"
+    },
+    {
+      "path": "tools/verify_crawl4ai_wheel.py",
+      "first_line": 220,
+      "last_line": 226,
+      "sha256": "22ec5f5b1387084ca9a2b737df4a7875e3f1151100c063405b4d69419c593706"
+    },
+    {
+      "path": "tools/verify_crawl4ai_wheel.py",
+      "first_line": 242,
+      "last_line": 253,
+      "sha256": "22ec5f5b1387084ca9a2b737df4a7875e3f1151100c063405b4d69419c593706"
+    }
+  ]
+}

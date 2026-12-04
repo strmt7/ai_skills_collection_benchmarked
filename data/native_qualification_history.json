@@ -818,7 +818,8 @@
         "docs/development-handoff.md",
         "tests/test_semantic_search.py",
         "toolchains/cocoindex-code/linux.md",
-        "tools/search_semantic_corpus.py"
+        "tools/search_semantic_corpus.py",
+        "tools/verify_cocoindex_linux.py"
       ]
     },
     {
@@ -841,7 +842,9 @@
         "tools/prepare_crawl4ai_source.py",
         "tools/prepare_semantic_corpus.py",
         "tools/search_semantic_corpus.py",
-        "tools/setup_cocoindex_linux.py"
+        "tools/setup_cocoindex_linux.py",
+        "tools/verify_cocoindex_linux.py",
+        "tools/verify_cocoindex_wheel.py"
       ]
     },
     {
@@ -867,7 +870,8 @@
         "tools/cocoindex_linux_search.py",
         "tools/cocoindex_runtime.py",
         "tools/search_semantic_corpus.py",
-        "tools/setup_cocoindex_linux.py"
+        "tools/setup_cocoindex_linux.py",
+        "tools/verify_cocoindex_linux.py"
       ]
     },
     {
@@ -931,7 +935,8 @@
         "tools/_linux_provider_process.py",
         "tools/cocoindex_linux_search.py",
         "tools/package_skills.py",
-        "tools/setup_cocoindex_linux.py"
+        "tools/setup_cocoindex_linux.py",
+        "tools/verify_cocoindex_linux.py"
       ]
     },
     {
@@ -972,7 +977,8 @@
         "tools/cocoindex_linux_search.py",
         "tools/cocoindex_runtime.py",
         "tools/search_semantic_corpus.py",
-        "tools/setup_cocoindex_linux.py"
+        "tools/setup_cocoindex_linux.py",
+        "tools/verify_cocoindex_linux.py"
       ]
     },
     {
@@ -1856,7 +1862,8 @@
         "tools/_bootstrap_paths.py",
         "tools/_catalog_publication.py",
         "tools/package_skills.py",
-        "tools/validate_source_lock.py"
+        "tools/validate_source_lock.py",
+        "tools/verify_crawl4ai_wheel.py"
       ]
     },
     {
@@ -2508,6 +2515,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/wiki-changelog-evidence/review.json",
         "sha256": "5a18feebfa490bd1a2685a8ace44adc1bc3063da6fc4204b2703467ea0bccf44"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/development-work-order-paths/review.json",
+        "sha256": "fc862bc27fbb6e7144c16ba326b208962326f9ed68cdc01c07256b39d6f3a1c0"
       },
       "superseded_sources": [
         "docs/development-history.md",

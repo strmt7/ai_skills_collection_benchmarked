@@ -19,7 +19,25 @@ from prepare_semantic_corpus import checked_output
 
 
 def canonical_wheel(raw: bytes, expected: str) -> bytes:
-    """Match the shared wheel pin by normalizing ZIP creator OS metadata."""
+    """Verify a Linux wheel against the shared canonical wheel pin.
+
+    Parameters
+    ----------
+    raw : bytes
+        Complete wheel archive to inspect.
+    expected : str
+        SHA-256 of the admitted canonical wheel.
+
+    Returns
+    -------
+    bytes
+        Exact canonical wheel bytes after permitted ZIP creator metadata normalization.
+
+    Raises
+    ------
+    ValueError
+        If the supplied wheel, lock or admission inputs differ from their pins.
+    """
     if digest(raw) == expected:
         return raw
     normalized = bytearray(raw)
@@ -38,7 +56,25 @@ def canonical_wheel(raw: bytes, expected: str) -> bytes:
 
 
 def linux_requirements(lock: bytes, torch: dict[str, str]) -> bytes:
-    """Keep the shared graph and use the exact CPU wheel instead of PyPI torch."""
+    """Derive the admitted Linux CPU dependency lock.
+
+    Parameters
+    ----------
+    lock : bytes
+        Complete shared requirements lock.
+    torch : dict of str to str
+        Pinned CPU version, wheel URL and digest.
+
+    Returns
+    -------
+    bytes
+        Shared lock with the CPU torch requirement substituted.
+
+    Raises
+    ------
+    ValueError
+        If the shared lock does not contain the expected torch requirement.
+    """
     lines = lock.splitlines(keepends=True)
     release = torch["version"].removesuffix("+cpu")
     positions = [index for index, line in enumerate(lines) if line.startswith(f"torch=={release} ".encode("ascii"))]
@@ -56,6 +92,25 @@ def linux_requirements(lock: bytes, torch: dict[str, str]) -> bytes:
 
 
 def core_sources(artifact: Path, pin: dict[str, Any]) -> list[dict[str, str]]:
+    """Verify a pinned Linux CocoIndex core wheel and inventory its source files.
+
+    Parameters
+    ----------
+    artifact : Path
+        Local native CocoIndex core wheel.
+    pin : dict
+        Qualified name, byte count and SHA-256.
+
+    Returns
+    -------
+    list of dict
+        Source and native library member paths with their SHA-256 digests.
+
+    Raises
+    ------
+    ValueError
+        If the supplied wheel, lock or admission inputs differ from their pins.
+    """
     if artifact.name != pin["filename"] or artifact.stat().st_size != pin["bytes"]:
         raise ValueError("Linux CocoIndex core wheel name or size differs from the pin")
     raw = artifact.read_bytes()
@@ -72,6 +127,33 @@ def core_sources(artifact: Path, pin: dict[str, Any]) -> list[dict[str, str]]:
 def prepare(
     root: Path, built_wheel: Path, core_wheel: Path, stage: Path, *, check: bool, installed: bool
 ) -> dict[str, Any]:
+    """Create or verify the pinned Linux wheel admission stage.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing provider source and lock inputs.
+    built_wheel : Path
+        Built local-only CocoIndex Code wheel.
+    core_wheel : Path
+        Pinned Linux native CocoIndex core wheel.
+    stage : Path
+        Dedicated admission directory under the checkout’s .venv.
+    check : bool
+        Read and verify a retained stage when true. Otherwise create a new stage.
+    installed : bool
+        Also verify the active interpreter’s installed provider source when true.
+
+    Returns
+    -------
+    dict
+        Wheel and lock identities, dependency count, and verified installed-source count.
+
+    Raises
+    ------
+    ValueError
+        If the supplied wheel, lock or admission inputs differ from their pins.
+    """
     root = root.resolve(strict=True)
     inputs = root / INPUTS
     stage = checked_output(root, stage)
@@ -122,6 +204,18 @@ def prepare(
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Validate the Linux CocoIndex wheels and print their admission result.
+
+    Parameters
+    ----------
+    argv : list of str or None
+        Arguments to parse. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero when the wheel admission checks pass and one when the reported checks fail.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wheel", type=Path, required=True)
     parser.add_argument("--core-wheel", type=Path, required=True)

@@ -19,6 +19,23 @@ import crawl4ai_runtime as runtime
 
 
 def run_controls(home: Path) -> dict[str, Any]:
+    """Exercise the qualified Crawl4AI browser against local fixtures.
+
+    Parameters
+    ----------
+    home : Path
+        Owned provider home containing the admitted runtime and browser.
+
+    Returns
+    -------
+    dict
+        Pass status, checks, browser observations, and local request evidence.
+
+    Raises
+    ------
+    ValueError
+        If the installed runtime or browser fails admission.
+    """
     from crawl4ai import AsyncWebCrawler, BrowserConfig, CacheMode, CrawlerRunConfig
 
     runtime.check_runtime(home)
@@ -185,6 +202,13 @@ def run_controls(home: Path) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the browser qualification command parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the owned browser profile and new receipt path.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--home", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -192,6 +216,25 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the browser controls and save their receipt.
+
+    Parameters
+    ----------
+    argv : list of str or None
+        Arguments to parse. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero when all browser controls pass and one when the reported checks fail.
+
+    Raises
+    ------
+    ValueError
+        If the profile fails admission or the receipt destination already exists.
+    OSError
+        If the receipt cannot be created or written.
+    """
     args = build_parser().parse_args(argv)
     if args.output.exists():
         raise ValueError("Preserve existing browser-control evidence; select a new output")

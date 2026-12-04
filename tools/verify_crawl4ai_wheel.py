@@ -17,6 +17,25 @@ from prepare_crawl4ai_source import INPUTS, ROOT, digest, files, runtime_sources
 
 
 def linux_profile(root: Path, *, source_pin: bytes | None = None) -> tuple[dict[str, Any], bytes]:
+    """Read the Linux crawler profile bound to the exact source pin.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing provider source and lock inputs.
+    source_pin : bytes or None
+        Exact source-pin bytes. None reads the checkout’s pin.
+
+    Returns
+    -------
+    tuple of dict and bytes
+        Verified Linux profile and its original file bytes.
+
+    Raises
+    ------
+    ValueError
+        If the profile version, platform or source-pin digest differs.
+    """
     directory = root / INPUTS
     raw = (directory / "linux.json").read_bytes()
     profile = json.loads(raw)
@@ -34,6 +53,27 @@ def linux_profile(root: Path, *, source_pin: bytes | None = None) -> tuple[dict[
 
 
 def verify_wheel(root: Path, wheel: Path, *, linux_x86_64: bool = False) -> tuple[dict[str, Any], bytes]:
+    """Verify a Crawl4AI wheel and derive the platform install lock.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing provider source and lock inputs.
+    wheel : Path
+        Local provider wheel to verify against the pinned build.
+    linux_x86_64 : bool
+        Use the admitted Linux x86_64 pin when true.
+
+    Returns
+    -------
+    tuple of dict and bytes
+        Verified source pin and exact derived install lock.
+
+    Raises
+    ------
+    ValueError
+        If the supplied wheel, lock or admission inputs differ from their pins.
+    """
     directory = root / INPUTS
     source_pin = (directory / "source.json").read_bytes()
     pin = json.loads(source_pin)
@@ -77,6 +117,23 @@ def verify_wheel(root: Path, wheel: Path, *, linux_x86_64: bool = False) -> tupl
 
 
 def installed_files(pin: dict[str, Any]) -> int:
+    """Verify the installed Crawl4AI version and admitted source files.
+
+    Parameters
+    ----------
+    pin : dict
+        Admitted Crawl4AI version and runtime source digests.
+
+    Returns
+    -------
+    int
+        Number of installed source files verified.
+
+    Raises
+    ------
+    ValueError
+        If the supplied wheel, lock or admission inputs differ from their pins.
+    """
     distribution = importlib.metadata.distribution("crawl4ai")
     if distribution.version != pin["version"]:
         raise ValueError("installed Crawl4AI version differs from admitted source build")
@@ -96,6 +153,33 @@ def prepare(
     installed: bool = False,
     linux_x86_64: bool = False,
 ) -> dict[str, Any]:
+    """Create or verify the Crawl4AI wheel admission stage.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing provider source and lock inputs.
+    wheel : Path
+        Local provider wheel to verify against the pinned build.
+    stage : Path
+        Dedicated admission directory under the checkout’s .venv.
+    check : bool
+        Read and verify a retained stage when true. Otherwise create a new stage.
+    installed : bool
+        Also verify the active interpreter’s installed provider source when true.
+    linux_x86_64 : bool
+        Use the admitted Linux x86_64 pin when true.
+
+    Returns
+    -------
+    dict
+        Admitted wheel identity and verified wheel and installed-source counts.
+
+    Raises
+    ------
+    ValueError
+        If the supplied wheel, lock or admission inputs differ from their pins.
+    """
     root, stage = root.resolve(), stage.absolute()
     if stage == root / ".venv" or not stage.is_relative_to(root / ".venv"):
         raise ValueError("wheel admission stage must be under workspace .venv")
@@ -133,6 +217,13 @@ def prepare(
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the Crawl4AI wheel admission parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for wheel, platform, stage and installed-source options.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wheel", type=Path, required=True)
     parser.add_argument(
@@ -148,6 +239,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Validate the Crawl4AI wheel and report its admission.
+
+    Parameters
+    ----------
+    argv : list of str or None
+        Arguments to parse. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero when the wheel admission checks pass and one when the reported checks fail.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = prepare(

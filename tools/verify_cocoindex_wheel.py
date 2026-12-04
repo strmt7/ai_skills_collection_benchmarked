@@ -18,6 +18,24 @@ from prepare_semantic_corpus import checked_output, regular_file
 
 
 def verify_metadata(directory: Path, archive: zipfile.ZipFile, names: list[str], pin: dict[str, Any]) -> None:
+    """Verify wheel distribution metadata, license and build attribution.
+
+    Parameters
+    ----------
+    directory : Path
+        Provider input directory containing the pinned notices.
+    archive : zipfile.ZipFile
+        Open wheel archive.
+    names : list of str
+        Exact member names from the wheel.
+    pin : dict
+        Qualified provider version and source identity.
+
+    Raises
+    ------
+    ValueError
+        If the version, dependency metadata or required notices differ.
+    """
     licenses = [name for name in names if name.endswith("/licenses/LICENSE")]
     metadata_files = [name for name in names if name.endswith(".dist-info/METADATA")]
     if len(licenses) != 1 or archive.read(licenses[0]) != (directory / "LICENSE").read_bytes():
@@ -34,6 +52,25 @@ def verify_metadata(directory: Path, archive: zipfile.ZipFile, names: list[str],
 
 
 def verify_wheel(root: Path, wheel: Path) -> tuple[dict[str, Any], bytes]:
+    """Verify a local-only CocoIndex wheel and derive its install lock.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing provider source and lock inputs.
+    wheel : Path
+        Local provider wheel to verify against the pinned build.
+
+    Returns
+    -------
+    tuple of dict and bytes
+        Verified source pin and exact derived install lock.
+
+    Raises
+    ------
+    ValueError
+        If the supplied wheel, lock or admission inputs differ from their pins.
+    """
     directory = root / INPUTS
     pin = json.loads((directory / "source.json").read_bytes())
     if digest(wheel.read_bytes()) != pin["qualified_wheel_sha256"]:
@@ -69,6 +106,18 @@ def verify_wheel(root: Path, wheel: Path) -> tuple[dict[str, Any], bytes]:
 
 
 def installed_versions() -> dict[str, str]:
+    """Inventory distributions in the active interpreter.
+
+    Returns
+    -------
+    dict of str to str
+        Normalized distribution names and installed versions.
+
+    Raises
+    ------
+    ValueError
+        If multiple distributions resolve to one normalized name.
+    """
     result = {}
     for distribution in importlib.metadata.distributions():
         name = re.sub(r"[-_.]+", "-", distribution.metadata["Name"]).lower()
@@ -79,6 +128,23 @@ def installed_versions() -> dict[str, str]:
 
 
 def installed_files(pin: dict[str, Any]) -> int:
+    """Verify the complete installed CocoIndex dependency graph and source files.
+
+    Parameters
+    ----------
+    pin : dict
+        Admitted versions and source digests for the provider and core module.
+
+    Returns
+    -------
+    int
+        Number of installed source files verified.
+
+    Raises
+    ------
+    ValueError
+        If the supplied wheel, lock or admission inputs differ from their pins.
+    """
     if installed_versions() != pin["runtime_versions"]:
         raise ValueError("Installed CocoIndex dependency versions differ from the complete admitted graph")
     records = {**runtime_sources(pin), **runtime_sources(pin["core"])}
@@ -104,6 +170,31 @@ def installed_files(pin: dict[str, Any]) -> int:
 
 
 def prepare(root: Path, wheel: Path, stage: Path, *, check: bool = False, installed: bool = False) -> dict[str, Any]:
+    """Create or verify the CocoIndex wheel admission stage.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing provider source and lock inputs.
+    wheel : Path
+        Local provider wheel to verify against the pinned build.
+    stage : Path
+        Dedicated admission directory under the checkout’s .venv.
+    check : bool
+        Read and verify a retained stage when true. Otherwise create a new stage.
+    installed : bool
+        Also verify the active interpreter’s installed provider source when true.
+
+    Returns
+    -------
+    dict
+        Admitted wheel identity, dependency count, and verified installed-source count.
+
+    Raises
+    ------
+    ValueError
+        If the supplied wheel, lock or admission inputs differ from their pins.
+    """
     root = root.resolve(strict=True)
     stage = checked_output(root, stage)
     if stage == root / ".venv":
@@ -141,6 +232,13 @@ def prepare(root: Path, wheel: Path, stage: Path, *, check: bool = False, instal
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the CocoIndex wheel admission parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for wheel, stage, installed-source and JSON options.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wheel", type=Path, required=True)
     parser.add_argument("--stage", type=Path, required=True)
@@ -151,6 +249,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Validate the CocoIndex wheel and report its admission.
+
+    Parameters
+    ----------
+    argv : list of str or None
+        Arguments to parse. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero when the wheel admission checks pass and one when the reported checks fail.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = prepare(ROOT, args.wheel, args.stage, check=args.check, installed=args.installed)

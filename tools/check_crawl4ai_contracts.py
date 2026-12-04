@@ -23,12 +23,37 @@ from typing import Any
 
 
 def require(condition: bool, message: str) -> None:
+    """Require the expected result of one control.
+
+    Parameters
+    ----------
+    condition : bool
+        Whether the result meets the control.
+    message : str
+        Diagnostic for a failed check.
+
+    Raises
+    ------
+    ValueError
+        If the control condition is false.
+    """
     if not condition:
         raise ValueError(message)
 
 
 def error_chain(error: BaseException) -> list[BaseException]:
-    """Inspect wrapped native failures so an unrelated outage cannot pass rejection controls."""
+    """Read a native exception and its wrapped causes.
+
+    Parameters
+    ----------
+    error : BaseException
+        Observed failure at the provider boundary.
+
+    Returns
+    -------
+    list of BaseException
+        Exceptions in outer-to-inner order, with cycles visited once.
+    """
     result = []
     while error not in result:
         result.append(error)
@@ -40,6 +65,18 @@ def error_chain(error: BaseException) -> list[BaseException]:
 
 
 def model_controls(check: Callable[..., None]) -> dict[str, Any]:
+    """Qualify result models through the supplied check recorder.
+
+    Parameters
+    ----------
+    check : callable
+        Callback receiving a control name and callable.
+
+    Returns
+    -------
+    dict
+        Observed support for generating the complete result JSON schema.
+    """
     from crawl4ai.models import CrawlResult, MarkdownGenerationResult
 
     def failed():
@@ -120,6 +157,13 @@ def model_controls(check: Callable[..., None]) -> dict[str, Any]:
 
 
 def flag_controls(check: Callable[..., None]) -> None:
+    """Check browser flags under both configured stealth settings.
+
+    Parameters
+    ----------
+    check : callable
+        Callback receiving a control name and callable.
+    """
     from crawl4ai import BrowserConfig
     from crawl4ai.browser_manager import BrowserManager, ManagedBrowser
 
@@ -142,6 +186,20 @@ def flag_controls(check: Callable[..., None]) -> None:
 
 
 async def http_controls(checks: list[dict[str, Any]], fixture: Path) -> list[str]:
+    """Exercise native download behavior on a loopback fixture.
+
+    Parameters
+    ----------
+    checks : list of dict
+        Mutable destination for control outcomes.
+    fixture : Path
+        Owned directory for the temporary fixture files.
+
+    Returns
+    -------
+    list of str
+        Paths observed by the loopback fixture server.
+    """
     import psutil
     from crawl4ai import CrawlerRunConfig
     from crawl4ai.async_configs import HTTPCrawlerConfig
@@ -299,6 +357,25 @@ async def http_controls(checks: list[dict[str, Any]], fixture: Path) -> list[str
 
 
 def run(fixture: Path) -> dict[str, Any]:
+    """Run the qualified Crawl4AI component controls.
+
+    Parameters
+    ----------
+    fixture : Path
+        New directory for the Windows loopback fixture.
+
+    Returns
+    -------
+    dict
+        Source-bound control results, version metadata and local observations.
+
+    Raises
+    ------
+    ValueError
+        If the host is outside the Windows control scope.
+    OSError
+        If the new fixture directory cannot be created.
+    """
     if os.name != "nt":
         raise ValueError("these download controls require Windows; no other platform is qualified")
     fixture.mkdir()  # Never overwrite a prior fixture or reuse its files.
@@ -333,6 +410,13 @@ def run(fixture: Path) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the component controls command parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the new fixture and evidence paths.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixture-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="New JSON receipt; never replaces prior results")
@@ -340,6 +424,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the component controls and retain the outcome.
+
+    Parameters
+    ----------
+    argv : list of str or None
+        Arguments to parse. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero when all component controls pass and one when the reported checks fail.
+
+    Raises
+    ------
+    OSError
+        If the new evidence file cannot be created or written.
+    """
     args = build_parser().parse_args(argv)
     # Reserve the evidence file before any native package import or fixture work.
     with args.output.open("x", encoding="utf-8", newline="\n") as stream:

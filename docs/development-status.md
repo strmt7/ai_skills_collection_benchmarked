@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `da6884c98893ed5b050a27194403268a9f0d03c0` as its published code baseline. The work-order report now displays nested prerequisite paths. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/da6884c98893ed5b050a27194403268a9f0d03c0) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `b8e519971f6e305624371cecffa2333205383697` as its published code baseline. The current update standardizes provider validation callable contracts. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b8e519971f6e305624371cecffa2333205383697) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `da6884c98893ed5b050a27194403268a9f0d03c0` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+Five provider tools document 29 callable contracts while preserving their executable syntax. Fifteen CLI outcomes matched byte for byte, and CocoIndex verified 126 installed source files offline. [Provider CLI controls](../artifacts/research/2026-12-04/provider-validation-callable-contracts/controls.json) · [Provider reference](agent-tool-reference.md#source-bound-execution)
 
 The release audit reached 10 incomplete prerequisites in the published work order. The work-order report retains one shortest route per prerequisite and preserves the six existing command outcomes. [Work-order controls](../artifacts/research/2026-12-04/development-work-order-paths/controls.json) · [Release audit](improvement-plan.md#p11--exact-revision-readiness-evaluation-without-releasing)
 
