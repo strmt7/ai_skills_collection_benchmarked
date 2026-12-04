@@ -42,6 +42,8 @@ def verify(
     lock: Path,
     uv: str,
     resolver_source: tuple[str, ...] = ("--default-index", "https://pypi.org/simple"),
+    *,
+    offline_cache: Path | None = None,
 ) -> dict[str, object]:
     """Resolve the seeded developer lock again and compare its contents.
 
@@ -55,6 +57,9 @@ def verify(
         Executable path or command name for the pinned uv version.
     resolver_source : tuple[str, ...]
         uv resolver source arguments. The CLI uses the published PyPI index.
+    offline_cache : Path or None
+        Existing uv cache for a network-disabled resolution. None uses a
+        fresh temporary cache and the normal resolver mode.
 
     Returns
     -------
@@ -77,6 +82,10 @@ def verify(
     if executable is None:
         raise ValueError("Required uv executable is unavailable")
     uv = str(Path(executable).resolve(strict=True))
+    if offline_cache is not None:
+        if not offline_cache.is_dir():
+            raise ValueError("offline cache must be an existing directory")
+        offline_cache = offline_cache.resolve(strict=True)
     project = project.resolve(strict=True)
     lock = lock.resolve(strict=True)
     project_bytes = project.read_bytes()
@@ -156,11 +165,13 @@ def verify(
             "--no-config",
             *resolver_source,
             "--cache-dir",
-            str(temp / "cache"),
+            str(offline_cache if offline_cache is not None else temp / "cache"),
             "--output-file",
             str(candidate),
             "--quiet",
         ]
+        if offline_cache is not None:
+            args.append("--offline")
         result = subprocess.run(
             args,
             capture_output=True,
@@ -192,12 +203,15 @@ def build_parser() -> argparse.ArgumentParser:
     Returns
     -------
     ArgumentParser
-        Parser for the project, lock, uv executable, and output format.
+        Parser for the project, lock, uv executable, cache and output format.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=ROOT / "pyproject.toml")
     parser.add_argument("--lock", type=Path, default=ROOT / "requirements-dev-lock.txt")
     parser.add_argument("--uv", default="uv")
+    parser.add_argument(
+        "--offline-cache", type=Path, help="Resolve without network access using this existing uv cache"
+    )
     parser.add_argument("--json", action="store_true")
     return parser
 
@@ -219,9 +233,11 @@ def main(argv: list[str] | None = None) -> int:
     """
     args = build_parser().parse_args(argv)
     try:
-        result = verify(args.project, args.lock, args.uv)
+        result = verify(args.project, args.lock, args.uv, offline_cache=args.offline_cache)
     except (OSError, ValueError, TypeError, subprocess.TimeoutExpired) as exc:
         result = {"valid": False, "errors": [str(exc)]}
+    if args.offline_cache is not None:
+        result["resolution"] = "offline-cache"
     print(json.dumps(result, sort_keys=True) if args.json else result)
     return 0 if result["valid"] else 1
 

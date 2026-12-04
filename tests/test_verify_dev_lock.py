@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tomllib
 import zipfile
 from pathlib import Path
@@ -124,6 +125,38 @@ def fixture(tmp_path: Path, uv: str) -> tuple[Path, Path, str, tuple[str, ...]]:
 
 def test_valid_lock(fixture: tuple[Path, Path, str, tuple[str, ...]]) -> None:
     assert module.verify(*fixture)["valid"] is True
+
+
+def test_verifies_using_a_selected_offline_cache(
+    fixture: tuple[Path, Path, str, tuple[str, ...]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    project, lock, uv, source = fixture
+    cache = project.parent / "offline cache"
+    cache.mkdir()
+    run = module.subprocess.run
+    commands = []
+
+    def record(*args: Any, **kwargs: Any) -> subprocess.CompletedProcess[str]:
+        commands.append(args[0])
+        return run(*args, **kwargs)
+
+    monkeypatch.setattr(module.subprocess, "run", record)
+    monkeypatch.setenv("UV_CACHE_DIR", str(project.parent / "unused ambient cache"))
+    report = module.verify(project, lock, uv, source, offline_cache=cache)
+    assert report["valid"] is True
+    assert len(commands) == 2
+    resolver = commands[1]
+    assert "--offline" in resolver
+    assert resolver[resolver.index("--cache-dir") + 1] == str(cache)
+
+
+def test_cli_rejects_an_unavailable_offline_cache(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    arguments = ["--offline-cache", str(tmp_path / "missing cache"), "--uv", sys.executable, "--json"]
+    assert module.main(arguments) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["resolution"] == "offline-cache"
+    assert report["valid"] is False
+    assert report["errors"] == ["offline cache must be an existing directory"]
 
 
 @pytest.mark.parametrize("target", ["runtime", "build", "hash"])

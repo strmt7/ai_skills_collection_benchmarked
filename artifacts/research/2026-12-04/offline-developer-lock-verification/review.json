@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "b7ac22f048ca3c64837a33a988f4517cc47f095a",
+  "scope": "Verify the frozen universal developer lock from a caller-selected uv cache without network access.",
+  "source_sha256": {
+    "docs/development-history.md": "14ddb42bd06e9fff3cc6ddf696c8422ab844d2f5477c5fd6598fa45dd1e5c37d",
+    "docs/development-status.md": "a2333c69cbebcce3a730c98698317c200d5704034e7478925f5c18a9d2ea469f",
+    "docs/development.md": "20874787a7cccf9bde52f0c72bf4d650e6d4cde8f567106d7fcddcd27c441026",
+    "tests/test_verify_dev_lock.py": "d17b4932e1755dc4d52a003f0ac74868d5d18831137e7ffd5ae9e0aed77d4a09",
+    "tools/verify_dev_lock.py": "30e79a926db4ea2b150b64b905c08118cbc6491e2348921c35c5595ebbda6d44"
+  },
+  "artifacts": {
+    "controls.json": "11a7e578ab0a22b3705a9a3748d09e6a395e5575ac593890f05524b7e17f9241"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/verify_dev_lock.py",
+      "first_line": 1,
+      "last_line": 246,
+      "sha256": "30e79a926db4ea2b150b64b905c08118cbc6491e2348921c35c5595ebbda6d44"
+    },
+    {
+      "path": "tests/test_verify_dev_lock.py",
+      "first_line": 9,
+      "last_line": 9,
+      "sha256": "d17b4932e1755dc4d52a003f0ac74868d5d18831137e7ffd5ae9e0aed77d4a09"
+    },
+    {
+      "path": "tests/test_verify_dev_lock.py",
+      "first_line": 130,
+      "last_line": 161,
+      "sha256": "d17b4932e1755dc4d52a003f0ac74868d5d18831137e7ffd5ae9e0aed77d4a09"
+    }
+  ]
+}

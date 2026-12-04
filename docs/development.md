@@ -79,9 +79,21 @@ install commands for a disconnected replay. To refresh lock evidence, run
 package source. That verifier reads the same uv version file as the workflow
 installers, resolves the seeded pins again, and checks their hashes. The
 offline unit controls use synthetic wheels and require the pinned
-uv for the Ruff and main validation jobs. Binary availability is checked for
-each supported runtime. The weekly and manual latest-compatible matrix has
-its own dependency resolution and evidence.
+uv for the Ruff and main validation jobs.
+
+Choose a cache directory with `--cache-dir` during compilation. Use that cache
+for a disconnected verification:
+
+```bash
+python tools/verify_dev_lock.py --offline-cache .venv/uv-cache --json
+```
+
+This mode uses cached registry metadata and artifacts and labels the JSON
+result `offline-cache`. A missing cached dependency causes resolution to
+fail. Registry freshness remains covered by the online checks. [uv cache documentation](https://docs.astral.sh/uv/concepts/cache/)
+
+Binary availability is checked for each supported runtime. The weekly and
+manual latest-compatible matrix has its own dependency resolution and evidence.
 
 A fresh Linux environment reproduced the cached developer lock with
 networking disabled. uv 0.13.9 installed the hashed graph on Python 3.12.14

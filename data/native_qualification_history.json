@@ -2224,7 +2224,8 @@
       },
       "superseded_sources": [
         "docs/development.md",
-        "docs/repository-architecture-review.md"
+        "docs/repository-architecture-review.md",
+        "tools/verify_dev_lock.py"
       ]
     },
     {
@@ -2429,13 +2430,24 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/development.md"
       ]
     },
     {
       "review": {
         "path": "artifacts/research/2026-12-04/testeval-cli-callable-contracts/review.json",
         "sha256": "d47b9c27f2b99d9ac3f926c01ff4b76dd2a84234762430e99720fb27f860e59a"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/semantic-corpus-staging/review.json",
+        "sha256": "5201458b773956022e140743a9466d21a3f1376aa63bb5efc984c122144ca305"
       },
       "superseded_sources": [
         "docs/development-history.md",

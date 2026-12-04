@@ -1249,6 +1249,11 @@
           "path": "artifacts/research/2026-12-04/semantic-corpus-staging/review.json",
           "sha256": "5201458b773956022e140743a9466d21a3f1376aa63bb5efc984c122144ca305",
           "scope": "Verify semantic corpora before installing them and share the portable directory publication primitive with skill packages."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/offline-developer-lock-verification/review.json",
+          "sha256": "c08e8f491494512c241eed8e7aa7c3ab4e0168340991898870232d5580db1c1a",
+          "scope": "Verify the frozen universal developer lock from a caller-selected uv cache without network access."
         }
       ]
     },

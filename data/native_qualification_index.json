@@ -1394,8 +1394,7 @@
       },
       "sources": [
         "tests/test_dependency_lock.py",
-        "tools/verify_dependency_lock.py",
-        "tools/verify_dev_lock.py"
+        "tools/verify_dependency_lock.py"
       ]
     },
     {
@@ -1718,7 +1717,6 @@
         "sha256": "2edead9e5448052296034c76ab217b5e1d9d49d5d52fd1faf9a6c59034ba2c94"
       },
       "sources": [
-        "docs/development.md",
         "tests/test_catalog_publication.py",
         "tools/_catalog_publication.py"
       ]
@@ -1743,15 +1741,27 @@
         "sha256": "5201458b773956022e140743a9466d21a3f1376aa63bb5efc984c122144ca305"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_semantic_corpus.py",
         "toolchains/cocoindex-code/linux.md",
         "tools/_bootstrap_paths.py",
         "tools/package_skills.py",
         "tools/prepare_semantic_corpus.py"
       ]
+    },
+    {
+      "id": "offline-developer-lock-verification",
+      "review": {
+        "path": "artifacts/research/2026-12-04/offline-developer-lock-verification/review.json",
+        "sha256": "c08e8f491494512c241eed8e7aa7c3ab4e0168340991898870232d5580db1c1a"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/development.md",
+        "tests/test_verify_dev_lock.py",
+        "tools/verify_dev_lock.py"
+      ]
     }
   ],
-  "history_sha256": "39a64ba3f6fbd220f4f948d6ac078e15a3d8bc7c2494351f2d4b6d3fc5f50211"
+  "history_sha256": "92d7b85d82e70829e90a671509863adb2134507ad433ab36fc6da6970aea2d15"
 }

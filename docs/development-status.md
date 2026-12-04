@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `27a919b9f79bc769229dc309e572f297c8d308fb` as its published code baseline. The current update verifies semantic corpora before installing them. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/27a919b9f79bc769229dc309e572f297c8d308fb) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `b7ac22f048ca3c64837a33a988f4517cc47f095a` as its published code baseline. The current update verifies the developer lock from an explicit offline cache. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b7ac22f048ca3c64837a33a988f4517cc47f095a) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `27a919b9f79bc769229dc309e572f297c8d308fb` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The developer lock verifier reproduced the complete pinned graph from a primed uv cache with networking disabled. Two caches that could install locked packages lacked universal resolver metadata and reported the missing inputs. [Offline resolver controls](../artifacts/research/2026-12-04/offline-developer-lock-verification/controls.json) · [Setup guide](development.md#locked-python-setup)
 
 A source change during corpus preparation leaves the destination available for a retry. The native control reused the same destination and preserved the original manifest and source bytes for a stable input. Package extraction and corpus preparation share the same directory installation step. [Corpus controls](../artifacts/research/2026-12-04/semantic-corpus-staging/controls.json) · [Linux index guide](../toolchains/cocoindex-code/linux.md#index-and-search)
 

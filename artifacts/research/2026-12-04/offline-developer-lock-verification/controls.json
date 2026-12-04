@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "b7ac22f048ca3c64837a33a988f4517cc47f095a",
+  "scope": "Verify the frozen universal developer lock from a caller-selected uv cache without network access.",
+  "official_primary_sources": [
+    {
+      "url": "https://docs.astral.sh/uv/concepts/cache/",
+      "sha256": "74e7c8c54eb3d6d693ae025621b0c2a63cd09018b4a287b339ca40cf195b0280",
+      "http_status": 200,
+      "reviewed_statements": [
+        "cache-dir",
+        "offline"
+      ]
+    },
+    {
+      "url": "https://docs.astral.sh/uv/pip/compile/",
+      "sha256": "5f9aabfff473182709c11c52cf2b4fd544c64147b1d1375bcfa23be2cd1a6616",
+      "http_status": 200,
+      "reviewed_statements": [
+        "uv pip compile",
+        "constraints"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.astral.sh/uv/concepts/cache/",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.astral.sh/uv/pip/compile/",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "primed_cache_native_resolution": {
+    "errors": [],
+    "lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+    "minimum_python": "3.11.18",
+    "project_sha256": "c7bd185a7c8d9d396c86d68d34c0c28ea0e248a2198a00b59b75347e744c24d8",
+    "resolution": "offline-cache",
+    "uv_version": "0.13.12",
+    "valid": true
+  },
+  "incomplete_reused_caches": {
+    "release": {
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because coverage>=7.6.0 needs to be downloaded from a registry and ai-skills-collection-benchmarked depends on coverage>=7.6.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.\n",
+      "errors": [
+        "uv resolution failed"
+      ],
+      "resolution": "offline-cache",
+      "valid": false
+    },
+    "development": {
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because coverage>=7.6.0 needs to be downloaded from a registry and ai-skills-collection-benchmarked depends on coverage>=7.6.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.\n",
+      "errors": [
+        "uv resolution failed"
+      ],
+      "resolution": "offline-cache",
+      "valid": false
+    }
+  },
+  "focused_tests_passed": 12,
+  "earlier_exact_published_distribution": {
+    "revision": "f917904a76846428cce17eb5150046ebffc55f4c",
+    "build_python": "3.14.10",
+    "uv": "0.13.12",
+    "source_sha256": "38e318e000cef6d8561902d5995caf3e046092da8e2b42ddacc841785738c60a",
+    "wheel_sha256": "8f3cab737b0e07c1fb81acdf777ce52a75ac00df46cb6e3a26ee506e34e1a9ab",
+    "exact_committed_source_members": 226,
+    "generated_source_members": 7,
+    "source_file_modes": {
+      "0o644": 233
+    },
+    "wheel_metadata_members": 4,
+    "offline_reproduced": true,
+    "wheel_matches_sdist_rebuild": true,
+    "offline_runtime_dependency_counts": {
+      "3.11.18": 7,
+      "3.14.10": 6
+    },
+    "locked_build_distributions": 29
+  },
+  "previous_published_corpus_replay": {
+    "revision": "b7ac22f048ca3c64837a33a988f4517cc47f095a",
+    "ok": true,
+    "native_result_sha256": "2fb8abc9946203748bbd2e45950a809020036bcd5242916acae736cf6ab63c6e",
+    "failed_copy_left_destination_free": true,
+    "same_destination_retried": true,
+    "indexable_files": 2,
+    "excluded_files": 1,
+    "unicode_and_crlf_preserved": true,
+    "successful_manifest_and_files_match_baseline": true
+  },
+  "earlier_testeval_hosted_coverage": {
+    "revision": "27a919b9f79bc769229dc309e572f297c8d308fb",
+    "workflow_runs": 10,
+    "verified_shards": 5,
+    "source_files": 189,
+    "coverage_job": 145374556824,
+    "verified_json_sha256": "09208630faba8a298a7dfb0a8725e4ca0cdcd3e0713e6c760eeefb42052fe272"
+  }
+}
