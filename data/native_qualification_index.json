@@ -1418,7 +1418,6 @@
         "sha256": "7aa357f5e25e4295af8311fbc45ad87f33c1ea6f00874a15afb388d8a8a281f7"
       },
       "sources": [
-        "docs/repository-architecture-review.md",
         "tests/test_dependency_lock.py",
         "tools/verify_dependency_lock.py",
         "tools/verify_dev_lock.py"
@@ -1650,7 +1649,6 @@
         "sha256": "a92c26c99ed2b0ff7e86331818ebad5b1a9c3ffc7614bccc393878af33a68a67"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/anthropics-skills-skills-mcp-builder-skill-md.json",
         "included/improved/skills/mcp-builder-current/NOTICE.md",
         "included/improved/skills/mcp-builder-current/references/python-contracts.md",
@@ -1676,15 +1674,29 @@
         "sha256": "5af966e7c6a493dfa47eabc0c9907c5b469b6c70a13fffadb7ab3cb92c0b8148"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/recognized-skill-benchmarks.md",
         "tests/test_collect_testeval_reply.py",
         "tests/test_collect_testeval_submission.py",
         "tools/collect_testeval_reply.py",
         "tools/collect_testeval_submission.py"
       ]
+    },
+    {
+      "id": "strategic-compact-handoff-and-tokens",
+      "review": {
+        "path": "artifacts/research/2026-12-04/strategic-compact-handoff-and-tokens/review.json",
+        "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/repository-architecture-review.md",
+        "included/improved/skills/strategic-compact-resume/SKILL.md",
+        "included/improved/skills/strategic-compact-resume/references/checkpoint.md",
+        "included/improved/skills/strategic-compact-resume/references/token-accounting.md"
+      ]
     }
   ],
-  "history_sha256": "865aa700424430939a8688bad5c836d9ec4b1f938767e9ba686d2556a6183bf7"
+  "history_sha256": "31dc7fc16c5b67e03c4f1357d15a5caced66c3d2f88d0ee263eb8fd1fd614902"
 }

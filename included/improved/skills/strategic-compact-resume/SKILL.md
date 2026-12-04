@@ -10,40 +10,19 @@ metadata:
 
 # Resume from verified state
 
-Write a small task-local checkpoint at a phase boundary, before a handoff, or
-when the runtime reports context pressure. Use the current context meter when
-available. See [token accounting](references/token-accounting.md) when deriving
-headroom from provider telemetry.
+Save a task-local checkpoint before compaction or handoff.
 
-Keep what changes the next decision:
+- **Scope.** Keep the objective, latest corrections, authorization, pending
+  decisions, deadlines, and timezones.
+- **Evidence.** Keep the checkout and revision, verified input identities and
+  evidence paths, relevant failures, and next action. Use stable IDs and the
+  original total for a review queue. Leave raw output in place.
+- **Live work.** Keep the owned handle, last observed state, and the terminal
+  output and outcome required for completion.
 
-- **Scope and authorization.** Record the current objective, latest corrections,
-  required constraints, and any pending decision. Preserve exact time gates and
-  their timezones. Obtain explicit authorization when the task requires it.
-- **Work and evidence.** Record the checkout or environment, relevant revision,
-  completed checks with their input identities and evidence paths, unresolved
-  failures, and the next actionable step. Use stable item IDs and the original
-  total for large reviews. Count an item complete only when its required
-  evidence exists. Keep raw outputs in their existing locations.
-- **Live work.** Record the actual job or session handle, its owner, the last
-  observed state, and the evidence required to declare it finished. For a
-  local process, use an owned handle or an identity that includes creation
-  time. A numeric PID can be reused.
+Read back the checkpoint before handing off. On resume, apply the latest user
+and repository instructions. Check the same live job before any retry. Reuse
+evidence whose inputs still match. Verify the required outcome and artifacts
+before marking work complete. Continue with the next eligible action.
 
-On resumption, read the latest user instruction and applicable repository
-policy, then inspect current worktree and external state for the next action.
-Check the same live job before retrying or starting another. A wait expiring
-only ends the observation. If the handle is missing or status is unavailable,
-reconcile the authoritative service and its terminal artifacts before
-deciding whether to retry. Verify ownership before cleanup.
-
-Bind completed checks to the inputs they actually used. Reuse valid evidence
-and rerun checks affected by changed source, configuration, or scope.
-Distinguish a terminal process from a successful deliverable by checking
-the required output and the outcome. Preserve failed attempts that explain
-the next action.
-
-Write and read back the checkpoint before using the runtime's compaction or
-handoff mechanism. Continue from the next eligible item and update the record
-when the evidence changes. Keep task checkpoints out of personal memory and
-global hooks.
+See the [live job example](references/checkpoint.md) and [API token accounting](references/token-accounting.md).

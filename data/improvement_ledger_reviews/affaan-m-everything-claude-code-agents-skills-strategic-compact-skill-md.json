@@ -28,6 +28,10 @@
         {
           "path": "artifacts/research/2026-11-30/strategic-compact-linux/review.json",
           "sha256": "8930fe8a03e97721cc474b07c640c1dcee3fd14f7eda3a647c73d888802ea010"
+        },
+        {
+          "path": "artifacts/research/2026-12-04/strategic-compact-handoff-and-tokens/review.json",
+          "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec"
         }
       ],
       "status": "in_progress"

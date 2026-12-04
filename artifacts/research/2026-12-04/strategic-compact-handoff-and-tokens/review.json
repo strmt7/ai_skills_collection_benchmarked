@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "c666e250c8e90d363e52a9c5ab104cf67db3c814",
+  "scope": "Reduce default checkpoint context and document how to trace source review and release readiness.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "0dfa3226a074763c972cb733fcf77969a3d981f3fa4b413250f134abfde88917",
+    "docs/development-history.md": "d566d8b7b35f32c45aaceb43847f3fd0dfb9da525a98b1bfcd3d79ab412a8281",
+    "docs/development-status.md": "74d646838d30534afe191c023c19781a99ddb218498a36366d21d7b1397235ae",
+    "docs/repository-architecture-review.md": "71cb87e4761a3c5c1c9f693f226d82687fd0312c6acf49e74bea68911a30a065",
+    "included/improved/skills/strategic-compact-resume/SKILL.md": "ef7a5e209e1a3730b80a4437dfbba736ad39513e9c8ba9731728eeef2c74c8fa",
+    "included/improved/skills/strategic-compact-resume/references/checkpoint.md": "782b009dde6360a21c5eb65985598446a9a6222d5b6e07f78274f16a1e612115",
+    "included/improved/skills/strategic-compact-resume/references/token-accounting.md": "260f6998f6226267fe3f66219e4ad5db7b4399f2533d1997f537bba6e90d4182"
+  },
+  "artifacts": {
+    "controls.json": "11c9a4382cdc73f4900820a343d7fdb3d02306f39f1b2aefe176967320c9ac19"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": []
+}

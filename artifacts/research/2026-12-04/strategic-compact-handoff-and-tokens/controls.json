@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "c666e250c8e90d363e52a9c5ab104cf67db3c814",
+  "scope": "Reduce default checkpoint context and document how to trace source review and release readiness.",
+  "official_primary_sources": [
+    {
+      "url": "https://developers.openai.com/api/docs/guides/compaction",
+      "sha256": "d6e644dc3c52f248601a7dde6bc0354c3a0b507cb0855ccfcea9397543162d40",
+      "http_status": 200,
+      "reviewed_statements": [
+        "opaque",
+        "previous_response_id",
+        "context window"
+      ]
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "sha256": "50a49c2c9ae9477f03fd49ed3280fb13c93f59a245273b1510a96a205baa12cb",
+      "http_status": 200,
+      "reviewed_statements": [
+        "context window",
+        "cache_read_input_tokens",
+        "cache_creation_input_tokens"
+      ]
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "sha256": "23cce8df4c04322b3f38a3a3b18fb5c5fc38699e32885d5e48401224561a0300",
+      "http_status": 200,
+      "reviewed_statements": [
+        "token counting",
+        "estimate",
+        "structured"
+      ]
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "sha256": "60b796341010c0d98628806cebf1bf797c2c52bfe952d7c4f41351645bae5f1e",
+      "http_status": 200,
+      "reviewed_statements": [
+        "cached_tokens",
+        "input_tokens_details",
+        "input_tokens"
+      ]
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/observability",
+      "sha256": "d0d1f76ec1f5f2dbe178cd414163ac337e400ccbe8ac6af4f6b59e3213af5c03",
+      "http_status": 200,
+      "reviewed_statements": [
+        "cached_tokens",
+        "input_tokens",
+        "usage"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://developers.openai.com/api/docs/guides/compaction",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://developers.openai.com/api/docs/guides/prompt-caching",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://developers.openai.com/api/docs/guides/agents-api/observability",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "isolated_package_control": {
+    "skill_id": "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+    "skill_files": 5,
+    "maintained_manifest_verified": true,
+    "ledger_verified": true
+  },
+  "architecture_navigation": {
+    "execution_policy": {
+      "ok": true,
+      "scoped_sources": 5,
+      "verified_matches": 12
+    },
+    "command_controls": {
+      "published_revision": "2afa26791d1312606c2ad240b1a3f2cca504b027",
+      "published_work_order_sha256": "bdbab8b07dac2395739b65589f1511eb5cb46fd58887f73f8e3d1f7d32aa5699",
+      "readiness": {
+        "schema_version": 1,
+        "objective_status": "active_and_incomplete",
+        "release_hold": true,
+        "tasks": [
+          {
+            "id": "P11",
+            "title": "Audit readiness for the owner's later release decision",
+            "status": "pending",
+            "depends_on": [
+              {
+                "id": "P3",
+                "status": "active"
+              },
+              {
+                "id": "P6",
+                "status": "pending"
+              },
+              {
+                "id": "P7",
+                "status": "active"
+              },
+              {
+                "id": "P8",
+                "status": "held"
+              },
+              {
+                "id": "P9",
+                "status": "active"
+              },
+              {
+                "id": "P10",
+                "status": "pending"
+              }
+            ],
+            "requirements": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5",
+              "R6",
+              "R7",
+              "R8",
+              "R9",
+              "R10",
+              "R11",
+              "R12"
+            ],
+            "next_action": "When dependencies pass, audit every R1-R12 requirement, every catalog/resource and manual disposition, native independent confirmation, delivery licenses/portability, current dependencies, effective protections and all final hosted evidence. Report readiness or exact blockers without releasing, tagging or enabling the release workflow. Decide the intended contents and applicable notices for each release artifact using the verified locked build as the payload baseline."
+          }
+        ]
+      },
+      "review_summary": {
+        "schema_version": 1,
+        "baseline_revision": "2afa26791d1312606c2ad240b1a3f2cca504b027",
+        "scope": "Tracked Git objects and text line counts. File review requires separate dispositions.",
+        "totals": {
+          "tracked_blobs": 23558,
+          "text_files": 23110,
+          "text_lines": 3800695,
+          "source_files": 2014,
+          "source_lines": 547741
+        },
+        "reviews": {
+          "matching_files": 114,
+          "matching_lines": 14085,
+          "fully_reviewed_files": 79
+        }
+      },
+      "verified_development_index_tree": "fc1df03a853ce73c990c431d8b677d8e40b76f30",
+      "verified_current_index": {
+        "ok": true,
+        "errors": [],
+        "scope": "Current source binding and retained review evidence"
+      },
+      "bounded_review_example": {
+        "revision": "7cc59fbeb9a931c48efe37d53e1de42a0434b140",
+        "files": 3,
+        "source_identities_verified": 6
+      }
+    },
+    "published_range_summary": {
+      "schema_version": 1,
+      "baseline_revision": "8d9a9fad1a92ecacb45a42bb112d8eba33f01f7e",
+      "scope": "Tracked Git objects and text line counts. File review requires separate dispositions.",
+      "totals": {
+        "tracked_blobs": 23565,
+        "text_files": 23117,
+        "text_lines": 3801892,
+        "source_files": 2015,
+        "source_lines": 548118
+      },
+      "reviews": {
+        "matching_files": 115,
+        "matching_lines": 14206,
+        "fully_reviewed_files": 78
+      }
+    },
+    "published_callable_summary": {
+      "schema_version": 1,
+      "baseline_revision": "8d9a9fad1a92ecacb45a42bb112d8eba33f01f7e",
+      "scope": [
+        "tools",
+        "benchmarks/agent-effectiveness/graders"
+      ],
+      "tracked_python_files": 192,
+      "callable_contract_counts": {
+        "public_callables": 1218,
+        "with_docstrings": 592,
+        "with_parameter_section": 281,
+        "with_return_or_yield_section": 304
+      },
+      "entrypoint_modules": 124,
+      "main_or_parser_contracts": 227,
+      "missing_entrypoints": 137
+    },
+    "published_coverage": {
+      "verified_shards": 5,
+      "source_files": 189,
+      "collector": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47393310675/job/145261083361"
+    }
+  },
+  "token_accounting_and_live_job": {
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "old_default_tokens": 533,
+    "new_default_tokens": 307,
+    "original_upstream_tokens": 989,
+    "old_default_and_reference_tokens": 765,
+    "new_default_and_both_references_tokens": 745,
+    "new_token_reference_tokens": 265,
+    "new_checkpoint_reference_tokens": 173,
+    "native_live_control": {
+      "mirror_inventory": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ],
+      "declared_hook_present_in_mirror": false,
+      "observation_expired_with_same_live_incarnation": true,
+      "same_pid_different_start_identity_rejected": true,
+      "terminal_handle_signalled": true,
+      "terminal_artifact_sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1",
+      "owned_worker_reaped": true
+    },
+    "model_invocations": 0
+  },
+  "provenance_sha256": "c83c4c9d60d30d508bbd2bf0c6ffa724b5fdac679addd4828b268892dc39dc1b",
+  "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+  "handoff_navigation": {
+    "execution_policy": {
+      "ok": true,
+      "scoped_sources": 2,
+      "verified_matches": 12
+    },
+    "measured_draft": {
+      "draft_tree": "fc1df03a853ce73c990c431d8b677d8e40b76f30",
+      "draft_base_revision": "2afa26791d1312606c2ad240b1a3f2cca504b027",
+      "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+      "status_wordpiece_tokens_before": 11302,
+      "status_wordpiece_tokens_after": 8926,
+      "moved_utf8_bytes": 10225,
+      "moved_sha256": "afa59ff5977fe5aa07afef64dfacbe7d231a0970cf32ecd0a7dafe729c93cee2",
+      "moved_links": 32,
+      "retained_anchor": "component-qualification-evidence"
+    },
+    "candidate_move": {
+      "moved_utf8_bytes": 11148,
+      "moved_sha256": "cbe4ba0e6d2d88e976d2fee4e04c60a4b058ebb0ce4f740f7cb0cbf19a4bf1b1",
+      "moved_links": 36,
+      "retained_anchor": "component-qualification-evidence"
+    }
+  }
+}

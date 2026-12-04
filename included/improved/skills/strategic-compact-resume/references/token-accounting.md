@@ -1,16 +1,14 @@
 # Estimate context headroom
 
-Use telemetry for the actual model call and provider. A session or turn total
-can include many requests and may change after the call. Tool-call counts and
-elapsed time do not measure the current context window. Use the documented
-model window and allow room for the requested output. Leave headroom unknown
-when the relevant fields are unavailable.
+Use the actual model and request. Respect the client's current context meter
+and reserve space for generation. Leave headroom unknown when the relevant
+fields are unavailable. [OpenAI compaction](https://developers.openai.com/api/docs/guides/compaction)
 
-- For a Claude Messages API request with the documented caching fields,
-  request input is `input_tokens + cache_read_input_tokens +
-  cache_creation_input_tokens`. [Claude context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
-- For OpenAI Agents API usage, cached input is included in `input_tokens`.
-  Adding it again double-counts the cached tokens. [OpenAI usage](https://developers.openai.com/api/docs/guides/agents-api/observability)
+- **Claude Messages API.** With caching fields, total input is `input_tokens +
+  cache_creation_input_tokens + cache_read_input_tokens`. Token counting gives
+  an estimate for the structured request. [Context window](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+- **OpenAI Responses API.** Treat `input_tokens_details.cached_tokens` as part
+  of `input_tokens`. [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
 
-Check an agent client's documentation before applying those rules to its CLI
-telemetry.
+Retain key task facts separately from vendor compaction items. Session totals
+and tool-call counts describe activity across requests.

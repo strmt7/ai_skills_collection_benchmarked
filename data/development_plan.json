@@ -726,6 +726,11 @@
           "path": "artifacts/research/2026-12-04/mcp-streamable-http-loopback/review.json",
           "sha256": "a92c26c99ed2b0ff7e86331818ebad5b1a9c3ffc7614bccc393878af33a68a67",
           "scope": "Qualify the maintained Python MCP package through an isolated Streamable HTTP loopback session."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/strategic-compact-handoff-and-tokens/review.json",
+          "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec",
+          "scope": "Reduce default checkpoint context and document how to trace source review and release readiness."
         }
       ]
     },

@@ -46,12 +46,13 @@
       "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
       "original_path": "included/improved/skills/strategic-compact-resume/provenance/original-SKILL.md",
       "overlay_path": "included/improved/skills/strategic-compact-resume",
-      "overlay_sha256": "b04c4e20f081782b94504b80f5dda57a749aacd2679d3e237e43b1f606f6ce4a",
+      "overlay_sha256": "ef7a5e209e1a3730b80a4437dfbba736ad39513e9c8ba9731728eeef2c74c8fa",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        "SKILL.md": "b04c4e20f081782b94504b80f5dda57a749aacd2679d3e237e43b1f606f6ce4a",
+        "SKILL.md": "ef7a5e209e1a3730b80a4437dfbba736ad39513e9c8ba9731728eeef2c74c8fa",
         "provenance/original-SKILL.md": "c83c4c9d60d30d508bbd2bf0c6ffa724b5fdac679addd4828b268892dc39dc1b",
-        "references/token-accounting.md": "668d1f858a115273cf8fa36cca2d35d9fe019b62c126f12976449cd534a34712"
+        "references/checkpoint.md": "782b009dde6360a21c5eb65985598446a9a6222d5b6e07f78274f16a1e612115",
+        "references/token-accounting.md": "260f6998f6226267fe3f66219e4ad5db7b4399f2533d1997f537bba6e90d4182"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",

@@ -1,17 +1,18 @@
 # Repository architecture and release work
 
-This review started from development revision `c5266460`. Its Git tree contains
-23,186 tracked files, 181 Python tool modules and 46 workflow definitions. It has
-117 Python entry modules, including private process workers. The inventory and
-static import edges identify callers for the redesign. [Source inventory](../artifacts/research/2026-12-01/repository-architecture-review/repository-structure.json)
+Use the development status and work order for the current review, validation,
+package and release evidence. The initial architecture inventory at `c5266460`
+recorded 23,186 tracked files, 181 Python tool modules, 46 workflow definitions
+and 117 Python entry modules. The static import edges identify callers affected
+by changes. [Development status](development-status.md) · [Initial source inventory](../artifacts/research/2026-12-01/repository-architecture-review/repository-structure.json)
 
 ## The product boundary
 
 Use a source checkout or a detached ZIP for selected locked skills. Both ZIP
 variants carry discovery entrypoints, original sources, and notices. The
 maintained variant also carries qualified overlay instructions and provenance.
-A native control verified and relocated the complete portable maintained set
-of 29 packages and 268 payload files. Two native repairs use checkout context.
+The December 3 native control verified and relocated 29 maintained packages
+and 268 payload files. Two native repairs in that inventory used checkout context.
 [Installation](installation.md) · [Portable package controls](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
 
 The sampled wheel contained four distribution metadata entries. The sampled
@@ -19,6 +20,26 @@ source distribution omitted the catalog and operational tools. Choose the
 intended distribution contents and confirm which source and notice obligations
 apply before selecting release attachments.
 [Project metadata](../pyproject.toml) · [Delivery controls](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json)
+
+## Trace the exact revision
+
+Start with the readiness task and the committed source review. Use the same
+revision for a focused file or directory query and its next page.
+
+```sh
+revision=$(git rev-parse HEAD)
+python tools/report_development_plan.py --task P11
+python tools/validate_native_qualification_index.py --check
+python tools/report_code_review_coverage.py --revision "$revision" --reviewed --summary
+python tools/report_code_review_coverage.py --revision "$revision" --review-gaps tools --limit 3
+```
+
+The work order reports readiness prerequisites. The qualification index binds
+review records to source digests and keeps superseded records accessible.
+The range report finds lines without matching review evidence and carries
+the exact blob ID and digest for each file. Hosted test coverage records the
+paths executed by a specific test run. Keep both receipts with the revision.
+[Review ranges](documentation-guide.md#find-unreviewed-source-ranges) · [Hosted coverage verification](coverage.md) · [Readiness criteria](improvement-plan.md#p11--exact-revision-readiness-evaluation-without-releasing)
 
 ## Contracts to carry forward
 
@@ -30,8 +51,8 @@ apply before selecting release attachments.
 | Benchmark execution | The frozen selection binds task identity. Transfer, native execution and independent scoring bind subsequent results. | Admit each task against its filesystem capabilities and ordered publisher evaluators. Keep all scheduled slots visible. A complete publisher score requires every declared stage. |
 | Hosted evidence and release | Workflow declarations define triggers and job contracts. Hosted jobs and artifact digests supply the observations used by the work order. | Bind every promoted result to its run attempt, exact head and retained artifact. Keep a live release authorization distinct from source-only preparation. |
 
-The overlay inventory found 20 differences between raw and normalized digests
-across 170 declared files. Both identities matter when an exporter, an installed
+The December 1 overlay inventory found 20 differences between raw and normalized
+digests across 170 declared files. Both identities matter when an exporter, an installed
 client and a reviewer need to agree on the payload. Ownership belongs at the
 package boundary, where membership, license, provenance revision and raw bytes
 are checked together. The existing normalized hashes keep their v1 meaning.
@@ -99,7 +120,8 @@ revision also identifies checkout-level research citations.
 
 ## The next benchmark boundary
 
-The frozen cohort has 12 tasks and 36 scheduled slots. Native handoff now
+The frozen cohort has 12 tasks and 36 scheduled slots. The retained preflight
+records zero common admissions and zero counted attempts. Native handoff
 records modes and link targets alongside the committed bytes. The Bats tree
 requires 32 executable files and 10 symlinks, and its frozen verifier still
 has a positive-control blocker. Prometheus, vector-index tuning and Nx need
@@ -111,9 +133,10 @@ native admission evidence for every selected task.
 Use the frozen selection as the input to an admission view. For each task,
 record the runtime, required filesystem capabilities, expected evaluator order
 and independent positive and negative controls. Record blocked and missing
-slots explicitly. Extend the transfer and grading schemas only after a real
-CPU control can preserve filesystem topology or reproduce an entire ordered
-score. Historical readers need a compatible migration path.
+slots explicitly. Use the verified original stage order and preserve the score inputs and
+receipts. Extend the transfer and grading schemas after a CPU control preserves
+filesystem topology or reproduces the ordered score. Historical readers need
+compatible inputs.
 [Native controller](native-benchmark-controller.md) · [Execution plan](benchmark-execution-plan.md)
 
 ## Context loaded by agents
@@ -144,10 +167,12 @@ every guide byte for byte and verified the original heading and destination
 for each of the 673 skills.
 [Category measurements](../artifacts/research/2026-12-02/compact-category-discovery/controls.json) · [Agent Skills progressive disclosure](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx#L204)
 
-The current development handoff fell from 25,455 to 7,839 WordPiece tokens.
-The component guide retains the original detailed procedures. The current
-qualification index links its separate retained history by SHA-256.
-[Handoff measurement](../artifacts/research/2026-12-04/coverage-and-package-read-contracts/handoff-navigation-controls.json) · [Component procedures](development-implementation-guide.md) · [Qualification history](../data/native_qualification_history.json)
+The December 4 handoff comparison measured 25,455 WordPiece tokens before
+navigation changes and 7,839 after them. The component guide retains the
+procedures. The qualification index links its retained history by SHA-256.
+Read the maintained compaction entry before loading its live-job and token
+references.
+[Handoff measurement](../artifacts/research/2026-12-04/coverage-and-package-read-contracts/handoff-navigation-controls.json) · [Component procedures](development-implementation-guide.md) · [Qualification history](../data/native_qualification_history.json) · [Maintained compaction guide](../included/improved/skills/strategic-compact-resume/SKILL.md)
 
 ## Implementation order
 
@@ -160,9 +185,13 @@ qualification index links its separate retained history by SHA-256.
 3. Keep regular push validation and floating dependency canaries independent.
    Retain the exact dependency graph and coverage artifacts with the revision
    evaluated by each job.
-4. Reconcile delivery, research, benchmark and hosted evidence against the
-   existing release criteria. Consolidate modules only where observed callers
-   and compatibility tests justify the move.
+4. Review the next exact source ranges and walk the affected callers. Bind the
+   resulting test and review evidence to the current source, and rerun checks
+   whose inputs changed. Consolidate where a shared contract and compatible
+   callers justify it.
+5. Reconcile delivery, research, benchmark and hosted evidence against the
+   release criteria. Record the owner's outstanding payload and license decisions
+   in the readiness report.
 
 The [development plan](improvement-plan.md#p10--final-complete-refactor-and-end-user-documentation)
 and [work order](../data/development_plan.json) retain the acceptance gates,

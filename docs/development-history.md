@@ -100,9 +100,146 @@
 | `2afa2679` | Verify full TestEval receipts and reuse Flink finish times. | The serial suite passed 3,897 tests with 203 skips and 6 subtests. The pinned Flink replay reproduced 644 reference rows. Four Linux coverage producers verified against 189 source files. The Windows Java compilation timed out on both attempts. [First attempt](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47376867019/job/145194168652) · [Targeted retry](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47376867019/job/145206922782) · [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/2afa26791d1312606c2ad240b1a3f2cca504b027) |
 | `468bb7c8` | Check exact Markdown link report bytes. | The serial suite passed 3,901 tests with 203 skips and 6 subtests. The 70-target retained report reproduced exactly. All five hosted coverage reports verified against 189 source files. [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47383495871) · [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/468bb7c85310283ef4be8b560966d1c89fb40e30) |
 | `998f71d8` | Verify a portable MCP Streamable HTTP loopback. | The serial suite passed 3,901 tests with 203 skips and 6 subtests. Detached extraction retained 11 maintained files and both valid and invalid tool calls passed. All five hosted coverage reports verified against 189 source files. [Collector](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47388396540/job/145251028706) · [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/998f71d8a622ef8d9b43f816d409ded317a9f543) |
-| `8d9a9fad` | Show exact uncovered source line ranges in bounded pages. | The serial suite passed 3,902 tests with 203 skips and 6 subtests. Six existing reports retained their exact bytes. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/8d9a9fad1a92ecacb45a42bb112d8eba33f01f7e) |
+| `8d9a9fad` | Show exact uncovered source line ranges in bounded pages. | The serial suite passed 3,902 tests with 203 skips and 6 subtests. Six existing reports retained their exact bytes. The source census matched 14,206 recorded review lines across 115 files. The callable census recorded 137 remaining command entrypoint contracts. All five hosted coverage reports verified against 189 source files. [Collector](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47393310675/job/145261083361) · [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/8d9a9fad1a92ecacb45a42bb112d8eba33f01f7e) |
+| `c666e250` | Keep incomplete TestEval grading receipts and support nested capture paths. | The serial suite passed 3,906 tests with 203 skips and 6 subtests. The native archive replayed all 36 public controls. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/c666e250c8e90d363e52a9c5ab104cf67db3c814) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
+
+## Component qualification evidence
+
+The exact source inventory at `7cc59fbe` classified 2,014 source and build files. Review receipts matched 13,852 lines across 109 files, including 79 complete files. The Python census found 143 command entry points with missing applicable documentation sections. The directory report identifies the next committed line ranges to review. [Range report](documentation-guide.md#find-unreviewed-source-ranges) · [Controls](../artifacts/research/2026-12-04/source-review-gap-navigation/controls.json)
+
+Python MCP 2.3.0 established and closed a loopback Streamable HTTP session under the `2025-11-25` handshake. The portable fixture discovered a tool, verified a typed result and preserved the error for invalid arguments. [MCP loopback controls](../artifacts/research/2026-12-04/mcp-streamable-http-loopback/controls.json) · [Python transports](../included/improved/skills/mcp-builder-current/references/python-contracts.md)
+
+Next.js 16.5.0 built the fixture with default Turbopack, explicit Turbopack, disabled build caching and Webpack. The local development requests and bundle analysis passed with networking isolated. The disabled agent options preserved the existing instructions file. The maintained entry uses 366 pinned WordPiece tokens compared with 600. The detailed commands and version rules are available on demand. [Next.js controls](../artifacts/research/2026-12-04/nextjs-turbopack-release-contract/controls.json) · [Fixture replay](../artifacts/research/2026-12-04/nextjs-turbopack-release-contract/README.md) · [Maintained skill](../included/improved/skills/nextjs-turbopack-cache/SKILL.md)
+
+Archive verification reads the ZIP and its digest from one file handle and checks the size and modification time afterward. Both direct verification and extraction rejected a file edited during the digest step in the native regression. [Archive verification controls](../artifacts/research/2026-12-04/portable-package-snapshot-contract/controls.json)
+
+The archive verification checkpoint census covered 192 tracked Python files. Of 1,216 public callables, 543 have docstrings, 230 have a parameter section, and 237 have a return or yield section. 168 entry points are missing a section that applies to their interface. [Callable contract census](../artifacts/research/2026-12-04/portable-package-snapshot-contract/controls.json)
+
+The portable archive uses canonical caseless identities for files and directories. The authored documentation audit resolved 65 section links across 162 guides. The latest Azure ZIP carried 26 maintained files and a local provider index through detached extraction and offline client discovery. [Portability controls](../artifacts/research/2026-12-04/portable-package-name-contract/controls.json)
+
+The Azure references now separate alternative YAML examples, keep template IDs independent of version labels, select artifact tasks by Azure DevOps product, and preserve test reports after failures. The four optional guides use 15,144 pinned WordPiece tokens. The source index is available on demand. [Reference controls](../artifacts/research/2026-12-04/azure-pipelines-reference-contracts/controls.json)
+
+The maintained Azure Pipelines guide selects pull-request behavior by
+repository provider and loads references on demand. The basic CI route
+uses 1,449 pinned WordPiece tokens compared with 9,374 in the original.
+The Go example propagates test failures and keeps JSON and coverage files.
+The multi-stage example satisfies the staging prerequisite on `main` and
+keeps production gated on successful staging. The original guide,
+examples, and Apache license are retained with the package. The detached ZIP
+carried all 21 maintained files with exact Git modes and raw bytes.
+Codex 0.174.0 found the Azure entry and three bundled tools in a relocated installation.
+[Detached package and discovery](../artifacts/research/2026-12-04/maintained-review-census/controls.json)
+[Azure Pipelines controls](../artifacts/research/2026-12-04/azure-pipelines-guide/controls.json)
+
+The dependency-lock verifier checks the project and lock again after
+resolution. A real offline pip-tools fixture reproduced the original
+passing result after a project edit. The revised command returned an error,
+and its output for unchanged inputs matched. The developer verifier reads
+the same 31-byte uv version file as the workflow installers.
+[Resolver controls](../artifacts/research/2026-12-04/dependency-lock-inputs/controls.json)
+
+The work-order report lists the current status of each prerequisite and
+checks for incomplete references and cycles. The P11 report used 354
+pinned WordPiece tokens compared with 33,097 in the complete work order
+at `7b01a77a`.
+[Current audit steps](improvement-plan.md#p11--exact-revision-readiness-evaluation-without-releasing) · [Report controls](../artifacts/research/2026-12-04/work-order-report/controls.json)
+
+The publisher report rejects inconsistent task metadata and attempt counts.
+The recorded 12-task, 36-slot report reproduced its original bytes.
+[Publisher report controls](../artifacts/research/2026-12-04/publisher-cohort-record-contract/controls.json)
+
+Nine workflow helper contracts describe their arguments and returned fields.
+The 47-workflow map, action inventory and both command help outputs matched
+the published tools during replay.
+[Workflow interface controls](../artifacts/research/2026-12-04/workflow-callable-contracts/controls.json)
+
+The Makefile generator stages the scaffold before creating the destination.
+A native 16-byte write limit left a partial output with the original generator.
+The revised generator left the destination available and passed a normal retry.
+Successful scaffold bytes and modes matched.
+[Makefile controls](../artifacts/research/2026-12-04/makefile-scaffold-write/controls.json)
+
+The Windows packaging correction passed on the hosted runner. All five
+coverage reports matched the same 187 committed Python files.
+[Corrected Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47291685624)
+
+The shared bootstrap uses uv 0.13.12. The hosted Windows candidate verified
+the archive and all three executables and completed fresh setup and reuse for
+the validation environment, CocoIndex, and Crawl4AI. The Linux replays
+installed the three hashed graphs, reproduced the reporting image, and
+verified fresh setup and reuse for both providers with networking disabled.
+[Native controls](../artifacts/research/2026-12-04/uv-shared-pin/controls.json) · [Windows run](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47294567797)
+
+The repository-conventions review closes both original resource dispositions.
+The baseline package carries the normalized metadata, and the maintained
+package carries the original metadata bytes in provenance. The maintained
+guide uses 502 pinned WordPiece tokens, down from 3,186 for the original.
+[Delivery controls](../artifacts/research/2026-12-04/repository-conventions-delivery/controls.json)
+
+The Cosmos CLI rejects four malformed composite-index inputs before opening a
+client. All eight previous SDK fixture cases reproduced the same receipts and
+output. The replay used a local transport.
+[Cosmos SDK controls](../artifacts/research/2026-12-04/cosmos-composite-index-contract/controls.json)
+
+The Windows packaging tests exposed the path representation in the staging
+error. The helper supplies the platform filename string to the original
+exception type. Four Linux coverage reports matched the published source.
+The failed Windows lane prevented the coverage collector from running.
+[Windows job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47287166115/job/144886528219) · [Path and partial coverage controls](../artifacts/research/2026-12-04/windows-package-diagnostic/controls.json)
+
+The ledger validates shared evidence bytes once per invocation. A replay of
+the same ledger reduced evidence reads from 902 to 379 and verified the same
+default command output. The three-row research summary used 225 pinned
+WordPiece tokens, down from 881 for the full page.
+[Ledger navigation controls](../artifacts/research/2026-12-04/ledger-navigation/controls.json)
+
+The original MCP Builder package has a complete 10-file research inventory.
+The unchanged connection helper still fails to import with Python MCP 2.3.0
+because it imports the earlier Streamable HTTP client name. The maintained SDK
+controls cover local stdio. Live remote interoperability and agent efficacy
+require separate evidence.
+[Source review](../artifacts/research/2026-12-04/mcp-builder-source-review/controls.json)
+
+The revised source normalizer passed two offline builds at the published
+checkpoint. The reconstructed wheel matched the release wheel and passed
+locked installs on Python 3.11 and 3.14.
+[Published build replay](../artifacts/research/2026-12-04/ledger-navigation/published-package-build.json)
+
+The package commands report the requested parent when staging cannot begin.
+The source normalizer verifies the complete gzip stream before replacement.
+The previous and revised commands produced identical bytes for a 29-skill
+maintained ZIP and a retained source archive. At the published baseline,
+two separate offline builds reproduced both Python artifacts. Rebuilding
+from the sdist reproduced the wheel. The wheel passed locked installations
+on CPython 3.11.18 and 3.14.10.
+[Packaging and build controls](../artifacts/research/2026-12-04/package-diagnostics-and-build/controls.json)
+
+The current qualification index links its retained history by SHA-256. The
+earlier inventory replay checked 1,146 evidence files and reproduced the same
+validation result. Reading the current index alone uses fewer context tokens.
+The failure report reproduced all 70 retained Markdown targets byte for byte.
+Thirteen callable contracts were documented across eight existing commands with
+byte-identical help output.
+[Evidence controls](../artifacts/research/2026-12-04/evidence-index-and-link-report/controls.json)
+
+The collector reads the committed source snapshot once. Five archived
+hosted reports reproduced the exact collector output while source-file
+reads fell from 1,124 to 189.
+[Collector controls](../artifacts/research/2026-12-04/coverage-and-package-read-contracts/collector-controls.json)
+
+The v10.4.2 action installed the official uv 0.13.9 archive under Node 24
+and verified its published SHA-256.
+[Fresh action control](../artifacts/research/2026-12-04/coverage-and-package-read-contracts/setup-uv-cold-controls.json)
+
+The coverage producer and collector compare raw Python files to the
+committed Git blobs. Two controls caught a checkout where line-ending filters
+made different bytes appear clean. The staged CPU report's 187 measured files
+matched the exact tree, and the source checks passed in both Git object formats.
+[Coverage guide](coverage.md) · [Coverage controls](../artifacts/research/2026-12-03/portable-package-verification/coverage-source-controls.json)
+
+The hosted record links exact workflow runs, job outcomes, and coverage receipts. [Hosted validation evidence](development-history.md#integration-evidence)
 
 ## Integration evidence
 

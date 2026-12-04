@@ -2196,7 +2196,8 @@
         "sha256": "7aa357f5e25e4295af8311fbc45ad87f33c1ea6f00874a15afb388d8a8a281f7"
       },
       "superseded_sources": [
-        "docs/development.md"
+        "docs/development.md",
+        "docs/repository-architecture-review.md"
       ]
     },
     {
@@ -2301,6 +2302,7 @@
         "sha256": "a92c26c99ed2b0ff7e86331818ebad5b1a9c3ffc7614bccc393878af33a68a67"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-history.md",
         "docs/development-status.md"
       ]
@@ -2309,6 +2311,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/source-review-gap-navigation/review.json",
         "sha256": "cc69eb3ded22c8b02c896becac2039c1c0a39081134b50a2f9513d41a8ddafe1"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/testeval-collector-incomplete-results/review.json",
+        "sha256": "5af966e7c6a493dfa47eabc0c9907c5b469b6c70a13fffadb7ab3cb92c0b8148"
       },
       "superseded_sources": [
         "docs/development-history.md",
