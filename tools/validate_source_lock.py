@@ -357,6 +357,14 @@ def validate_live_checkouts(
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the offline mirror and local source checkout checks.
+
+    Returns
+    -------
+    ArgumentParser
+        Parser for the lock file, optional upstream checkout root, strict
+        worktree checks, and output format.
+    """
     parser = argparse.ArgumentParser(
         description=(
             "Validate data/source_lock.json structurally and (optionally) "

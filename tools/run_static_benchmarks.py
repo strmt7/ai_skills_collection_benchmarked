@@ -420,6 +420,19 @@ def _check_all(results: dict[str, Any]) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run local static checks and compare or write the result tables.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, with None using the process arguments.
+
+    Returns
+    -------
+    int
+        Zero after writing results or confirming freshness, or one when the
+        read-only check detects drift.
+    """
     parser = argparse.ArgumentParser(
         description="Run offline static benchmarks and write real benchmark result tables.",
     )

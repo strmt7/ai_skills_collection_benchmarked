@@ -18,6 +18,7 @@ from _trial_transcript import strict_json
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = "data/native_qualification_index.json"
+HISTORY = "data/native_qualification_history.json"
 DOCUMENT_BYTE_LIMIT = 16 * 1024**2
 
 
@@ -37,6 +38,8 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
 
     Notes
     -----
+    The current index binds its history document by SHA-256. Version 2
+    indexes retain the same review data inside the index.
     Shared review references are validated once per call. The validator
     retains their source digests until the final reference.
     """
@@ -98,18 +101,33 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
 
     try:
         index = read(checked_path(root, INDEX))
+        version = index.get("schema_version")
+        history_field = "historical_reviews" if version == 2 else "history_sha256"
         if (
-            set(index) != {"schema_version", "components", "historical_reviews"}
-            or type(index["schema_version"]) is not int
-            or index["schema_version"] != 2
+            set(index) != {"schema_version", "components", history_field}
+            or type(version) is not int
+            or version not in {2, 3}
             or not isinstance(index["components"], list)
             or not index["components"]
-            or not isinstance(index["historical_reviews"], list)
         ):
             raise ValueError("Expected a versioned current/historical qualification index")
+        historical = index.get("historical_reviews")
+        if version == 3:
+            history_digest = index["history_sha256"]
+            require_digest(HISTORY, history_digest)
+            history = read(checked_path(root, HISTORY), history_digest)
+            if (
+                set(history) != {"schema_version", "historical_reviews"}
+                or type(history["schema_version"]) is not int
+                or history["schema_version"] != 1
+            ):
+                raise ValueError("Expected a versioned qualification history")
+            historical = history["historical_reviews"]
+        if not isinstance(historical, list):
+            raise ValueError("Qualification history requires a list of retained reviews")
         remaining_reviews.update(
             reference["path"]
-            for row in (*index["components"], *index["historical_reviews"])
+            for row in (*index["components"], *historical)
             if isinstance(row, dict)
             and isinstance(reference := row.get("review"), dict)
             and isinstance(reference.get("path"), str)
@@ -137,7 +155,7 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         for name, digest in sources.items():
             check_digest(checked_path(root, name), digest)
         seen = set()
-        for entry in index["historical_reviews"]:
+        for entry in historical:
             if not isinstance(entry, dict) or set(entry) != {"review", "superseded_sources"}:
                 raise ValueError("Historical entries must declare their source supersessions")
             path, previous = review(entry["review"])

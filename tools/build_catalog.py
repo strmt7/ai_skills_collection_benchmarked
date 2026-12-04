@@ -2183,6 +2183,14 @@ GENERATED_OUTPUTS = (
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare catalog generation, verification, and recovery options.
+
+    Returns
+    -------
+    ArgumentParser
+        Parser for the source location, scoped refresh, recovery paths, and
+        credential neutralization version.
+    """
     parser = argparse.ArgumentParser(description="Build the AI skill catalog from local source checkouts.")
     parser.add_argument(
         "--source-root",
@@ -2406,6 +2414,24 @@ def require_source_history(root: Path, entries: list[dict[str, Any]]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Build the catalog, compare generated outputs, or recover a publication.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, with None using the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for success, one when a read-only comparison detects changes, or
+        two when JSON output reports a generation or recovery error.
+
+    Notes
+    -----
+    The default publishes verified outputs. Check mode discards staged files
+    after comparing them. Recovery uses the named output scope when supplied.
+    """
     global SOURCE_ROOT, BUILD_DATE, CREDENTIAL_POLICY_VERSION
     args = build_parser().parse_args(argv)
     original_source, original_date = SOURCE_ROOT, BUILD_DATE

@@ -188,6 +188,14 @@ def archive(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the source archive and freshness-check options.
+
+    Returns
+    -------
+    ArgumentParser
+        Parser for the pinned revision, selected skills, reviewed notices,
+        output format, and read-only check.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--revision", required=True)
@@ -203,6 +211,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Archive selected source evidence or verify the retained records.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, with None using the process arguments.
+
+    Returns
+    -------
+    int
+        Zero when publication or the freshness check succeeds, otherwise one.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = archive(args)

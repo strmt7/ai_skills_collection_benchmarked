@@ -360,6 +360,26 @@ def test_local_markdown_link_failure_report_is_current():
     assert "`REPO_URL/blob/BRANCH/file`" in report_text
 
 
+@pytest.mark.parametrize("invalid_record", ["[]", '{"outputs": {}, "outputs": {}}'])
+def test_link_report_keeps_previous_output_if_a_record_is_invalid(
+    invalid_record: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    batch = tmp_path / "artifacts" / "benchmark-runs" / "example"
+    batch.mkdir(parents=True)
+    (batch / "artifact.json").write_text(
+        '{"artifact_kind": "independent_benchmark", "outputs": {"path": "result.json"}}', encoding="utf-8"
+    )
+    (batch / "result.json").write_text(invalid_record, encoding="utf-8")
+    report = tmp_path / "report.md"
+    report.write_bytes(b"Retained report\n")
+    monkeypatch.setattr(report_local_markdown_link_failures, "ROOT", tmp_path)
+    monkeypatch.setattr(report_local_markdown_link_failures, "REPORT_PATH", report)
+
+    assert report_local_markdown_link_failures.main([]) == 1
+    assert report.read_bytes() == b"Retained report\n"
+    assert "Could not report recorded Markdown links" in capsys.readouterr().err
+
+
 def test_extract_local_links_finds_true_positives():
     text = "See [guide](docs/guide.md) and [api](../api/index.md) for details."
     assert report_local_markdown_link_failures.extract_local_links(text) == [

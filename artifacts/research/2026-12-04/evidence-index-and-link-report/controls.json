@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "base": "27f183109e2a86aac2b16ec0c3b85341a1b129cc",
+  "qualification_history": {
+    "schema_version": 1,
+    "baseline_index_sha256": "e09f6f4c5ff5e8a7383fbfdfdd5a912d480597e1f074a02adb33534ecacd0fd1",
+    "current_index_sha256": "49e00ac706956d47e1e2969b2828990f77d58a94ab80ba5898c3530cbb7f41e8",
+    "history_sha256": "96c290743945ec6a475c205d760dbf042caa822cce2ae4944fb35a4b360c6115",
+    "active_components": 104,
+    "historical_reviews": 145,
+    "source_review_references": 163,
+    "exact_retained_file_count": 1146,
+    "baseline_index_bytes": 122674,
+    "current_index_bytes": 56193,
+    "history_bytes": 66595,
+    "wordpiece_tokens": {
+      "original": 44929,
+      "current": 20332,
+      "history": 24662
+    },
+    "validation_output_identical": true,
+    "historical_review_objects_preserved": true,
+    "candidate_source_sha256": {
+      "tools/validate_native_qualification_index.py": "18506bb5854a36e4193244f57b8eadc7f04069b1d456aaee3a0d6abb2e48b01e",
+      "tests/test_native_qualification_index.py": "f960d96e3ea083f44f6bfb0fbfd3f498680e04aeef2b637176843a88d8a101bd",
+      "docs/development-handoff.md": "982920c30acef15fcea59999dd5eae69f51e6546f432b94ad7a751c761c25cda",
+      "docs/improvement-plan.md": "57c2f53bf870094b9a9138a0244778cdb2467be7179da3c7f77382306b34749f"
+    },
+    "baseline_source_sha256": {
+      "tools/validate_native_qualification_index.py": "d8c4574eb469a979682d04dc3ee963397456e70e6f7b191ea87686d8ecc95603",
+      "tests/test_native_qualification_index.py": "12a4dfdce5c9e3dc18e457471cccc7795bd7980ed6a15bcffad5a21b5d9bef20",
+      "docs/development-handoff.md": "fd1c7f1c29eb974f65d9461bfb5981c62db5702b3c4f5f700841ea04780c4762",
+      "docs/improvement-plan.md": "e06a50a0bc243033cf00297e1c792b09fb16d6eae0837d6b19ef26f31e872e64"
+    },
+    "candidate_focused_tests_passed": 27,
+    "baseline_failed_regressions": 5,
+    "native_history_uri": "https://github.com/in-toto/attestation/blob/50bf01716982189898823e90586075f37cd9bb7d/spec/v1/statement.md",
+    "qualified_primary_reference_http_status": 200,
+    "generated_model_attempts": 0,
+    "byte_preserving_checkout": {
+      "schema_version": 1,
+      "paths": [
+        "data/native_qualification_index.json",
+        "data/native_qualification_history.json"
+      ],
+      "autocrlf_both_exact": true,
+      "verified_files": 2
+    }
+  },
+  "link_report": {
+    "schema_version": 1,
+    "candidate_source_sha256": {
+      "tools/report_local_markdown_link_failures.py": "31ad46f36d7f7a2a2fe6aeeb76adb8df03c553799fb2f47df236be16f7c24b4a",
+      "tests/test_benchmark_artifacts.py": "a6c07dc7c0f5ebb906ebce21f9d93cd26f669cde48e029aaaef3a6100b6c095d"
+    },
+    "baseline_source_sha256": {
+      "tools/report_local_markdown_link_failures.py": "f063aaaac3e5fc021ff552c4c7189bdac732d471e18efe013187a421b281788c",
+      "tests/test_benchmark_artifacts.py": "b8f97dfed3d6c0912d24fa1b298573c310ae54ea6f545fc56f5cde5749e71e18"
+    },
+    "runtime_reports": 34,
+    "runtime_reports_with_recorded_failures": 31,
+    "recorded_targets": 70,
+    "matching_report_sha256": "04e6c64b6b3f87d4bb4bb9f6cb248cb995432eed76b4ff6a0ecc78f8c6597a23",
+    "candidate_focused_tests_passed": 8,
+    "baseline_failed_regressions": 2,
+    "public_callable_contracts": 8,
+    "new_counted_model_attempts": 0,
+    "native_interrupted_publication": {
+      "control_output_limit": 1024,
+      "outcomes": {
+        "baseline": {
+          "status": 1,
+          "old_bytes_preserved": false,
+          "bytes": 1024,
+          "staging_removed": true
+        },
+        "candidate": {
+          "status": 1,
+          "old_bytes_preserved": true,
+          "bytes": 16,
+          "staging_removed": true
+        }
+      }
+    }
+  },
+  "cli_contracts": {
+    "schema_version": 1,
+    "verified_entrypoints": 8,
+    "documented_callable_contracts": 13,
+    "runtime_asts_match": true,
+    "help_output_matches": true,
+    "files": {
+      "tools/archive_catalog_source.py": {
+        "baseline_sha256": "20daaf85f00e7bfd68cd597a8e7be6529670e9aa2c5da6a3d0de63560d138e7d",
+        "candidate_sha256": "ed6c799f0e60c302324bd7109bb96ed130e3c57171cfb533ff69ef491185db36",
+        "changed_callable_names": [
+          "build_parser",
+          "main"
+        ],
+        "help_stdout_sha256": "f226a1424dbd9a9f2496a4d7d17ff8a31f4f39821c4622b42cb97505eb1262c4"
+      },
+      "tools/build_catalog.py": {
+        "baseline_sha256": "5350711791971ad959dffd7cf5ccd469623eca089fd4e2c2920af8337aa98b04",
+        "candidate_sha256": "1acd1bc2ae26050e4647483db6b89a9ee687c199f48decc6c704e1f454778845",
+        "changed_callable_names": [
+          "build_parser",
+          "main"
+        ],
+        "help_stdout_sha256": "8e441e73fe815adb8c8c529a4e2f2ce0f794482e62176abcc273b1ce9bdea5fc"
+      },
+      "tools/evaluate_external_benchmark_methods.py": {
+        "baseline_sha256": "c34be8362ebe5aacfcd031e2decc955e5b439a5d85cf972cd93719f5a762962d",
+        "candidate_sha256": "ef17e6cf14b1f5ba517cd7d543bce5c84f1fcb535901284cd83fd4379e031397",
+        "changed_callable_names": [
+          "build_parser",
+          "main"
+        ],
+        "help_stdout_sha256": "6a39c42567a04d4d7dcc277a7c2d1f7a56ad7dc9cc49cecbcd9cb517f8d0ad2c"
+      },
+      "tools/verify_dev_lock.py": {
+        "baseline_sha256": "b116bce435030d313388e69c9e9314fe58ae8a49b8b491ab5297f91e603d65e3",
+        "candidate_sha256": "76b3d9ac7163a41a44c0e32a2ea4ec30ea2382d1a4befdb093a782947f139988",
+        "changed_callable_names": [
+          "build_parser"
+        ],
+        "help_stdout_sha256": "f2f82ef3f387d82f65e5ca8de45d7db8b62925dcc10adf248b536b1e06d3d436"
+      },
+      "tools/validate_agent_tool_policy.py": {
+        "baseline_sha256": "a232a98a17a15d5fce8ba97375c0847f55e818faf2bf4ecc7f8dfbbd8694644e",
+        "candidate_sha256": "80488d4661bd6efd3626fadd9b7e629552580355fe518febada6e8ea0ba69400",
+        "changed_callable_names": [
+          "build_parser",
+          "main"
+        ],
+        "help_stdout_sha256": "4c65ca4a36a3b2c6bcef0bd298382d54c0f819354d110926d3db7b83701bf6a5"
+      },
+      "tools/run_static_benchmarks.py": {
+        "baseline_sha256": "7d24223a7c037de7b5cc4ce9030c25606c3e5691fe0caa375b4b6804436d6781",
+        "candidate_sha256": "ba7c228dde9ffeaa12bc6c6bee00de797c85182d8e51c734a5905616aba6b918",
+        "changed_callable_names": [
+          "main"
+        ],
+        "help_stdout_sha256": "1d3c9bbd2459db9b081a7eb770175ffaf6c20445e90a79460254424b82c31361"
+      },
+      "tools/validate_source_lock.py": {
+        "baseline_sha256": "8a13d5c750f180834e614591e6f734e77ddcdaec91d75604ab4be3e58375e7f4",
+        "candidate_sha256": "3537e5491f30f8522879c7424606afdd9409aa13c50c48c25568a6e028e4553f",
+        "changed_callable_names": [
+          "build_parser"
+        ],
+        "help_stdout_sha256": "18bedc9da3da0d19c436c493c353fdc5dc4f1455fd37ee42881464aaa142aaa5"
+      },
+      "tools/verify_dependency_lock.py": {
+        "baseline_sha256": "aaf0f3b36aad1ed3f5291e19b5134cbe9beb51cabe09e04b9e7310a31e83c470",
+        "candidate_sha256": "87da566bd6dd55413c9e7a056a13ed70abb0645a7b1862b3b93d740308ac1c73",
+        "changed_callable_names": [
+          "build_parser",
+          "main"
+        ],
+        "help_stdout_sha256": "6bb17f9609c34ac35bbe54efa50de42f7ce6555c24888f3b56a59ddc241aff4a"
+      }
+    }
+  },
+  "readonly_cli_checks": {
+    "evaluate_external_benchmark_methods": {
+      "exact_stdout_sha256": "93504800f04517deed673f5dfe64a667faf51a253bb56d035f140bc7e015ce2a",
+      "matched": true
+    },
+    "verify_dev_lock": {
+      "exact_stdout_sha256": "22b0cc1c191e66a4083d994ffd92eb20def633e173f58241f713924aae7b09ec",
+      "matched": true
+    },
+    "validate_agent_tool_policy": {
+      "exact_stdout_sha256": "e1876a82bea7040a1600ee073ce18045acf4a4d9e8912f7e4f9146ed0851dfcf",
+      "matched": true
+    },
+    "validate_source_lock": {
+      "exact_stdout_sha256": "227de46eda80702a97289f33f2209df7747a1e7ff8eb0b787ab28eb446464ce5",
+      "matched": true
+    },
+    "run_static_benchmarks": {
+      "exact_stdout_sha256": "38b3cfe5b7a82713eafd240fcca2a311ff984eb2934e3b561c17d3a04a918fca",
+      "matched": true
+    }
+  },
+  "architecture_review": {
+    "schema_version": 1,
+    "path": "docs/repository-architecture-review.md",
+    "baseline_sha256": "9a7ae432a1b98b4eb319a28661b919caa6ae1a6c71a86663f06aac2646020c3d",
+    "candidate_sha256": "665defaae18d6801b992e8d98e930c719d8526ce20c6786fbbb89286a5f20ff1",
+    "verified_relative_links": 31,
+    "published_package_control": {
+      "schema_version": 1,
+      "published_source_revision": "0bd596572511eb19336eddcd3f7a22bc9f9d5a59",
+      "verified_skills": 29,
+      "verified_payload_files": 268,
+      "original_source_receipts": 29,
+      "archive_sha256": "c5d77eb564e8d1e2a287f245caed5adabdfe6081e083996310c83a022f25f1d0",
+      "relative_relocation_passed": true
+    }
+  },
+  "released_codex_discovery": {
+    "release": "0.174.0",
+    "source_revision": "2d42293d1d32079068f1e4ed8aa70fdbf146ec01",
+    "release_asset_sha256": "f724403204e9c42ce4d4f7d4a3de15b1d7aadb267cd0dd86e1f8d6e6da54aca1",
+    "launcher_sha256": "3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f",
+    "launcher_bytes": 292071096,
+    "native_methods": [
+      "initialize",
+      "initialized",
+      "skills/list"
+    ],
+    "network_isolated": true,
+    "archives": {
+      "maintained": {
+        "collection_commit": "0bd596572511eb19336eddcd3f7a22bc9f9d5a59",
+        "skills": 3,
+        "files": 94,
+        "sha256": "e1f99529e6994917a69bbb39c9f8de54343ce422cc784ea873fd1be0092e172c",
+        "variant": "maintained"
+      },
+      "baseline": {
+        "collection_commit": "0bd596572511eb19336eddcd3f7a22bc9f9d5a59",
+        "skills": 3,
+        "files": 89,
+        "sha256": "6e340bd1bcf899d05d2035808f0ddbb590b6add798af62c71e8a499177b5b510"
+      }
+    },
+    "workspaces": [
+      {
+        "workspace": "Relocated maintained é",
+        "entries": [
+          {
+            "name": "azure-cosmos-container",
+            "path": ".agents/skills/azure-cosmos-container/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "caveman",
+            "path": ".agents/skills/caveman/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "cocoindex-code-search",
+            "path": ".agents/skills/cocoindex-code-search/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "coding-standards-current",
+            "path": ".agents/skills/coding-standards-current/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "crawl4ai-research",
+            "path": ".agents/skills/crawl4ai-research/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "makefile-generator-cpp",
+            "path": ".agents/skills/makefile-generator-cpp/SKILL.md",
+            "enabled": true
+          }
+        ],
+        "workspace_errors": 0,
+        "git_directory_present": false
+      },
+      {
+        "workspace": "Relocated baseline é",
+        "entries": [
+          {
+            "name": "azure-cosmos-py",
+            "path": ".agents/skills/azure-cosmos-py/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "caveman",
+            "path": ".agents/skills/caveman/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "cocoindex-code-search",
+            "path": ".agents/skills/cocoindex-code-search/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "coding-standards",
+            "path": ".agents/skills/coding-standards/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "crawl4ai-research",
+            "path": ".agents/skills/crawl4ai-research/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "makefile-generator",
+            "path": ".agents/skills/makefile-generator/SKILL.md",
+            "enabled": true
+          }
+        ],
+        "workspace_errors": 0,
+        "git_directory_present": false
+      },
+      {
+        "workspace": "Empty workspace",
+        "entries": [],
+        "workspace_errors": 0,
+        "git_directory_present": false
+      }
+    ],
+    "new_counted_model_attempts": 0
+  },
+  "windows_codex_candidate_archive": {
+    "archive_sha256": "75476ea16558f31a44873c515d70b0fdd8296b524f9ab9fbe417677da7969ffa",
+    "archive_bytes": 162219372,
+    "windows_archive_files": 47,
+    "canonical_member_set_unchanged": true,
+    "verified_public_resources": {
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/openai/codex/2d42293d1d32079068f1e4ed8aa70fdbf146ec01/LICENSE",
+        "bytes": 10926,
+        "sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc"
+      },
+      "NOTICE": {
+        "url": "https://raw.githubusercontent.com/openai/codex/2d42293d1d32079068f1e4ed8aa70fdbf146ec01/NOTICE",
+        "bytes": 242,
+        "sha256": "9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915"
+      },
+      "models.json": {
+        "url": "https://raw.githubusercontent.com/openai/codex/2d42293d1d32079068f1e4ed8aa70fdbf146ec01/codex-rs/models-manager/models.json",
+        "bytes": 667893,
+        "sha256": "d50b6749506d97e5f334dbabcb666eb1689f423cf3e88cfabdcf3c536b873068"
+      }
+    },
+    "model_catalog_shape": {
+      "metadata_records_seen": 14
+    },
+    "native_windows_execution_performed": false
+  },
+  "public_callable_inventory": {
+    "source_revision": "27f183109e2a86aac2b16ec0c3b85341a1b129cc",
+    "python_modules": 190,
+    "public_callables": 1209,
+    "with_docstrings": 508,
+    "with_parameter_section": 200,
+    "with_return_or_yield_section": 195,
+    "entrypoints_missing_applicable_sections": 185
+  }
+}

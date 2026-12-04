@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "27f183109e2a86aac2b16ec0c3b85341a1b129cc",
+  "scope": "Current and archived qualification scopes, stable report reads, and atomic generated report output.",
+  "source_sha256": {
+    "docs/development-handoff.md": "982920c30acef15fcea59999dd5eae69f51e6546f432b94ad7a751c761c25cda",
+    "docs/development-history.md": "29721700e6dafff8175a1734043a939474f6576506147ad4cfba5d0673a61db3",
+    "docs/development-status.md": "68a12733306fa40b29ba0a198b5e904af83cb872406813ce1ed96fa26fe4c1b6",
+    "docs/improvement-plan.md": "57c2f53bf870094b9a9138a0244778cdb2467be7179da3c7f77382306b34749f",
+    "docs/installation.md": "e2d173c9ebc47276531330ca61d45800d5bbab67bd3f3dd28c073619deb2e411",
+    "docs/repository-architecture-review.md": "665defaae18d6801b992e8d98e930c719d8526ce20c6786fbbb89286a5f20ff1",
+    "tests/test_benchmark_artifacts.py": "a6c07dc7c0f5ebb906ebce21f9d93cd26f669cde48e029aaaef3a6100b6c095d",
+    "tests/test_native_qualification_index.py": "f960d96e3ea083f44f6bfb0fbfd3f498680e04aeef2b637176843a88d8a101bd",
+    "tools/archive_catalog_source.py": "ed6c799f0e60c302324bd7109bb96ed130e3c57171cfb533ff69ef491185db36",
+    "tools/build_catalog.py": "1acd1bc2ae26050e4647483db6b89a9ee687c199f48decc6c704e1f454778845",
+    "tools/evaluate_external_benchmark_methods.py": "ef17e6cf14b1f5ba517cd7d543bce5c84f1fcb535901284cd83fd4379e031397",
+    "tools/report_local_markdown_link_failures.py": "31ad46f36d7f7a2a2fe6aeeb76adb8df03c553799fb2f47df236be16f7c24b4a",
+    "tools/run_static_benchmarks.py": "ba7c228dde9ffeaa12bc6c6bee00de797c85182d8e51c734a5905616aba6b918",
+    "tools/validate_agent_tool_policy.py": "80488d4661bd6efd3626fadd9b7e629552580355fe518febada6e8ea0ba69400",
+    "tools/validate_native_qualification_index.py": "18506bb5854a36e4193244f57b8eadc7f04069b1d456aaee3a0d6abb2e48b01e",
+    "tools/validate_source_lock.py": "3537e5491f30f8522879c7424606afdd9409aa13c50c48c25568a6e028e4553f",
+    "tools/verify_dependency_lock.py": "87da566bd6dd55413c9e7a056a13ed70abb0645a7b1862b3b93d740308ac1c73",
+    "tools/verify_dev_lock.py": "76b3d9ac7163a41a44c0e32a2ea4ec30ea2382d1a4befdb093a782947f139988"
+  },
+  "artifacts": {
+    "controls.json": "690e503ad43a6bebad71368e122ec8bdd107c8dff679c6ba3f9a697eb9183a7d",
+    "reproduce-codex-discovery.py": "ce528f5aed8595cb06fdfe2c7e5641c8ee3eec192642b3f06690088785f4f644"
+  },
+  "observations": [
+    "The current index binds the separate retained history by SHA-256 and the reader continues to accept version 2 inputs.",
+    "The retained review and source-supersession checks reproduce their previous result on 1,146 evidence files.",
+    "The exact Markdown report still contains 34 recorded runs, 31 runs with link failures, and 70 targets.",
+    "All eight reviewed command help outputs matched exactly after documenting thirteen callable contracts.",
+    "Codex 0.174.0 discovered the six expected entries in each portable package and zero in an empty workspace with networking disabled.",
+    "The corresponding Windows archive and three release resources were verified. Native Windows qualification remains pending."
+  ]
+}

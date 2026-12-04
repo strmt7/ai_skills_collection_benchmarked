@@ -87,6 +87,13 @@ def verify(project: Path, lock: Path, extras: tuple[str, ...] = ("test", "lint",
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare dependency verification paths and optional project extras.
+
+    Returns
+    -------
+    ArgumentParser
+        Parser for the project, lock, repeatable extras, and output format.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=ROOT / "pyproject.toml")
     parser.add_argument("--lock", type=Path, default=ROOT / "requirements-lock.txt")
@@ -98,6 +105,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Resolve the selected project extras and compare with the retained lock.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, with None using the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for a matching lock and one for reported resolution errors or drift.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = verify(args.project, args.lock, tuple(args.extra) if args.extra else ("test", "lint", "security"))

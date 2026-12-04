@@ -1084,6 +1084,11 @@
           "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
           "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
           "scope": "Coverage source reuse and fresh Linux crawler setup with a scope-verified public capture."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/evidence-index-and-link-report/review.json",
+          "sha256": "ea2249a1470663736f31b577c4b22126ca487693f6ab2e9957b5f894b5a6a30b",
+          "scope": "Digest-linked qualification history and byte-exact benchmark evidence reporting."
         }
       ]
     },
@@ -1402,6 +1407,11 @@
           "path": "artifacts/research/2026-12-04/trial-report-chart-contracts/review.json",
           "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f",
           "scope": "Twenty-nine reporting functions document parameters and outputs with exact retained byte checks."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/evidence-index-and-link-report/review.json",
+          "sha256": "ea2249a1470663736f31b577c4b22126ca487693f6ab2e9957b5f894b5a6a30b",
+          "scope": "Digest-linked qualification history and byte-exact benchmark evidence reporting."
         }
       ]
     },

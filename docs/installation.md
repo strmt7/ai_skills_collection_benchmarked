@@ -86,11 +86,13 @@ included `README.md` has setup and search instructions. To move the
 installation, extract the verified ZIP at the new location and prepare
 provider caches there.
 
-Codex 0.173.0 discovered both package variants and their required tool skills
-after Linux x86_64 extraction. Use the manifest's collection revision to
-resolve citations outside an installation. When GitHub renamed an upstream
+Codex 0.173.0 and 0.174.0 discovered both package variants and their required
+tool skills after Linux x86_64 extraction. The 0.174.0 control used local
+discovery with networking disabled. Use the manifest's collection revision
+to resolve citations outside an installation. When GitHub renamed an upstream
 repository, the manifest keeps the catalog's `source_repo` and records the
-GitHub name separately in `upstream_repo`. [Client discovery controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json)
+GitHub name in `upstream_repo`.
+[Client discovery controls](../artifacts/research/2026-12-04/evidence-index-and-link-report/controls.json) · [Earlier client controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json)
 
 ## Set up the providers for actual work
 

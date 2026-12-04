@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from validate_native_qualification_index import DOCUMENT_BYTE_LIMIT, INDEX, ROOT, validate
+from validate_native_qualification_index import DOCUMENT_BYTE_LIMIT, HISTORY, INDEX, ROOT, validate
 
 
 def test_recorded_review_ranges_merge_only_matching_source_bytes() -> None:
@@ -69,6 +69,43 @@ def test_explicit_fresh_source_proof_preserves_historical_review_bytes(qualified
     before = (qualified_history / "old/review.json").read_bytes()
     assert validate(qualified_history)["ok"]
     assert (qualified_history / "old/review.json").read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    "change, expected_error",
+    [
+        ("none", None),
+        ("raw bytes", "Qualification bytes differ"),
+        ("version type", "Expected a versioned qualification history"),
+        ("review type", "Qualification history requires a list"),
+        ("missing review scope", "Source supersessions differ"),
+    ],
+)
+def test_separate_qualification_history_preserves_v2_bindings(
+    qualified_history: Path, change: str, expected_error: str | None
+) -> None:
+    path = qualified_history / INDEX
+    history_path = qualified_history / HISTORY
+    before = validate(qualified_history)
+    prior_bytes = (qualified_history / "old/review.json").read_bytes()
+    index = json.loads(path.read_bytes())
+    history = {"schema_version": 1, "historical_reviews": index.pop("historical_reviews")}
+    if change == "version type":
+        history["schema_version"] = True
+    elif change == "review type":
+        history["historical_reviews"] = {}
+    elif change == "missing review scope":
+        history["historical_reviews"][0]["superseded_sources"] = []
+    write(history_path, history)
+    write(path, {**index, "schema_version": 3, "history_sha256": digest(history_path)})
+    if change == "raw bytes":
+        history_path.write_bytes(history_path.read_bytes() + b"\n")
+    result = validate(qualified_history)
+    if expected_error is None:
+        assert result == before and result["ok"]
+    else:
+        assert not result["ok"] and any(expected_error in message for message in result["errors"])
+    assert (qualified_history / "old/review.json").read_bytes() == prior_bytes
 
 
 def test_qualification_review_is_opened_once_for_hashing_and_parsing(
@@ -228,7 +265,12 @@ def test_byte_bound_qualification_paths_have_explicit_git_transport() -> None:
 
     index = json.loads((ROOT / INDEX).read_bytes())
     paths = {path for component in index["components"] for path in component["sources"]}
-    references = {item["review"]["path"] for group in ("components", "historical_reviews") for item in index[group]}
+    historical = index.get("historical_reviews", [])
+    paths.add(INDEX)
+    if index["schema_version"] == 3:
+        paths.add(HISTORY)
+        historical = json.loads((ROOT / HISTORY).read_bytes())["historical_reviews"]
+    references = {item["review"]["path"] for item in (*index["components"], *historical)}
     for reference in references:
         review_path = Path(reference)
         paths.add(reference)

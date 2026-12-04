@@ -59,7 +59,7 @@ tests, and graders. Mirrored programs are outside that module count.
 | data/improvement_ledger.json | Exact per-skill source signatures, research/revision/evaluation state and evidence |
 | benchmarks/, evaluators/ and tools/ | Task selection, execution, native scoring and result validation; keep oracles outside subject access |
 | toolchains/ and dev.ps1 | Verified isolated setup, bounded process ownership and actual public command contracts |
-| artifacts/ and data/native_qualification_index.json | Dated observations and exact current/historical source qualification, never a substitute for model outcomes |
+| artifacts/ and the [qualification index](../data/native_qualification_index.json) | Dated observations and exact current source qualification. The index binds [historical reviews](../data/native_qualification_history.json) by SHA-256. Review model outcomes through their benchmark records. |
 | docs/installation.md and README | End-user discovery, requirements, setup and honest evidence; developer operations remain linked separately |
 
 The package metadata currently declares version 0.2.0 with empty setuptools

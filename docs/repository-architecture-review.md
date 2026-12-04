@@ -7,18 +7,17 @@ static import edges identify callers for the redesign. [Source inventory](../art
 
 ## The product boundary
 
-The verified delivery paths are a source checkout and a detached ZIP for
-selected locked skills. The ZIP carries the generated discovery entrypoints,
-the pinned source package and the notices for its payload. The Verification
-Loop ZIP reproduced byte for byte and verified after relocation to a path with
-spaces and Unicode. The maintained overlay is consumed from the checkout.
-[Installation](installation.md) · [Delivery controls](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json)
+Use a source checkout or a detached ZIP for selected locked skills. Both ZIP
+variants carry discovery entrypoints, original sources, and notices. The
+maintained variant also carries qualified overlay instructions and provenance.
+A native control verified and relocated the complete portable maintained set
+of 29 packages and 268 payload files. Two native repairs use checkout context.
+[Installation](installation.md) · [Portable package controls](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
 
-The wheel built from the current metadata contains four distribution-metadata
-entries. The source distribution omitted the catalog and operational tools in
-the tested build. Define the intended distribution contents and repository-level
-license before selecting release attachments. The upstream notices remain
-bound to the shipped files in the sampled ZIP.
+The sampled wheel contained four distribution metadata entries. The sampled
+source distribution omitted the catalog and operational tools. Choose the
+intended distribution contents and confirm which source and notice obligations
+apply before selecting release attachments.
 [Project metadata](../pyproject.toml) · [Delivery controls](../artifacts/research/2026-12-01/repository-architecture-review/delivery-controls.json)
 
 ## Contracts to carry forward
@@ -26,7 +25,7 @@ bound to the shipped files in the sampled ZIP.
 | Surface | Current owners and consumers | Design direction |
 | --- | --- | --- |
 | Original source and discovery | The source lock drives catalog generation and mirror admission. The catalog drives skill discovery and detached export. | Keep one locked source identity. Bind exports to complete admitted file inventories and retain the existing baseline ZIP contract. |
-| Maintained overlays | The overlay manifest binds entries to their provenance and normalized package digests. The ledger records research, revisions and evaluations independently. | Inventory committed raw bytes and Git modes before adding an opt-in maintained ZIP. Preserve normalized v1 digests and historical source references. |
+| Maintained overlays | The overlay manifest binds entries to their provenance and normalized package digests. The ledger records research, revisions and evaluations independently. | Use the committed raw bytes and Git modes in maintained ZIPs. Preserve normalized v1 digests and historical source references. |
 | Native tools and dependency graphs | The development lock serves the test matrix. The audit, report and bootstrap graphs serve their own consumers. | Compare shared active pins in the existing tests. Retain the versions that actually ran in each canary, together with the exact source revision and check outcomes. |
 | Benchmark execution | The frozen selection binds task identity. Transfer, native execution and independent scoring bind subsequent results. | Admit each task against its filesystem capabilities and ordered publisher evaluators. Keep all scheduled slots visible. A complete publisher score requires every declared stage. |
 | Hosted evidence and release | Workflow declarations define triggers and job contracts. Hosted jobs and artifact digests supply the observations used by the work order. | Bind every promoted result to its run attempt, exact head and retained artifact. Keep a live release authorization distinct from source-only preparation. |
@@ -100,13 +99,14 @@ revision also identifies checkout-level research citations.
 
 ## The next benchmark boundary
 
-The frozen cohort has 12 tasks and 36 scheduled slots. A native transfer
-control restored an unchanged executable as `0644` after seeing a matching
-byte inventory. The original Bats tree requires 32 executable files and 10
-symlinks, and its frozen verifier has an independent positive-control blocker.
-Prometheus, vector-index tuning and Nx also require both the original build
-stage and the original unit-test stage. The current native grader verifies the
-unit-test score. [Publisher cohort](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json) · [Benchmark controls](../artifacts/research/2026-12-01/repository-architecture-review/benchmark-controls.json)
+The frozen cohort has 12 tasks and 36 scheduled slots. Native handoff now
+records modes and link targets alongside the committed bytes. The Bats tree
+requires 32 executable files and 10 symlinks, and its frozen verifier still
+has a positive-control blocker. Prometheus, vector-index tuning and Nx need
+both original evaluator stages. Retained build, aggregate, and pytest results
+reproduced exactly after the verifier changes. New comparisons still require
+native admission evidence for every selected task.
+[Publisher cohort](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json) · [Native source topology](native-source-topology.md) · [Verifier controls](../artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/verifier-controls.json)
 
 Use the frozen selection as the input to an admission view. For each task,
 record the runtime, required filesystem capabilities, expected evaluator order
@@ -144,11 +144,16 @@ every guide byte for byte and verified the original heading and destination
 for each of the 673 skills.
 [Category measurements](../artifacts/research/2026-12-02/compact-category-discovery/controls.json) · [Agent Skills progressive disclosure](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx#L204)
 
+The current development handoff fell from 25,455 to 7,839 WordPiece tokens.
+The component guide retains the original detailed procedures. The current
+qualification index links its separate retained history by SHA-256.
+[Handoff measurement](../artifacts/research/2026-12-04/coverage-and-package-read-contracts/handoff-navigation-controls.json) · [Component procedures](development-implementation-guide.md) · [Qualification history](../data/native_qualification_history.json)
+
 ## Implementation order
 
-1. Establish exact delivery identities for existing maintained overlays. Use
-   one benign maintained ZIP as the first opt-in integration once its license,
-   discovery metadata and relocated install can be verified.
+1. Use the qualified checkout and portable package scopes to resolve the
+   remaining distribution obligations and supported-client checks. Record the
+   source revision, notices, and package manifest for each proposed payload.
 2. Make task admission explicit before expanding native execution. Reuse the
    independent build and pytest replayers and require the complete publisher
    stage receipts for each score.

@@ -1,53 +1,59 @@
 #!/usr/bin/env python3
-"""Report exact local Markdown link failures from runtime artifacts.
-
-This tool reads every independent-runtime benchmark ``artifact.json`` and its
-associated ``result.json`` to find the ``local_markdown_links_resolve`` check
-evidence. Each unresolved target is grouped with the skill, batch and artifact
-path that recorded it so human reviewers can repair mirrored SKILL.md files in
-a targeted way.
-
-Public helpers (used by tests and other tools):
-
-- ``extract_local_links(text)`` -- returns the list of inline Markdown link
-  targets in a text buffer, excluding images and autolinks. Anchor fragments
-  and query strings are stripped so a caller can compare against real file
-  paths.
-- ``iter_runtime_results()`` -- yields ``(artifact_path, artifact, result)``
-  tuples for every independent-benchmark artifact on disk.
-- ``render_report()`` -- returns the exact Markdown body that ``main()``
-  writes to ``docs/local-markdown-link-failures.md``.
-"""
+"""Report recorded local Markdown link failures from runtime artifacts."""
 
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+from _bootstrap_paths import checked_path
+from _lib_b.io_utils import write_text
+from _trial_transcript import strict_json
+
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_PATH = ROOT / "docs" / "local-markdown-link-failures.md"
 
-# Inline Markdown link pattern. We deliberately stay with a pragmatic regex
-# instead of pulling in markdown-it-py or mistune as a dependency: the
-# documentation files in this repo are CommonMark-compatible and never embed
-# links inside code spans, so the simpler approach is both faster and
-# sufficient for the contract tested elsewhere.
-#
-# ``(?<!!)`` excludes image syntax (``![alt](url)``) so cover-image URLs are
-# not reported.
+# The documentation checks use this simple inline-link pattern. Its lookbehind
+# excludes images.
 INLINE_LINK_PATTERN = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 
 
-def load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+def load_json(path: Path) -> dict[str, Any]:
+    """Read the JSON object for one recorded artifact or result.
+
+    Parameters
+    ----------
+    path : Path
+        Artifact or result file to read as UTF-8.
+
+    Returns
+    -------
+    dict
+        Parsed JSON object with unique keys.
+    """
+    value = strict_json(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"Expected a JSON object in {path.name}")
+    return value
 
 
 def table_cell(value: Any) -> str:
+    """Format a value as one Markdown table cell.
+
+    Parameters
+    ----------
+    value : object
+        Value displayed via its string representation.
+
+    Returns
+    -------
+    str
+        Cell text with escaped separators and single-line content.
+    """
     return str(value).replace("|", "\\|").replace("\n", " ")
 
 
@@ -57,11 +63,17 @@ def table_cell(value: Any) -> str:
 
 
 def extract_local_links(text: str) -> list[str]:
-    """Return Markdown inline link targets that look local (not URLs).
+    """Find local targets matching the simple inline link pattern.
 
-    Fragments (``#anchor``) and query strings (``?x=y``) are stripped to leave
-    just the path portion, matching the behaviour of the existing
-    documentation-contract test in ``tests/test_documentation_contracts.py``.
+    Parameters
+    ----------
+    text : str
+        Markdown text to inspect.
+
+    Returns
+    -------
+    list[str]
+        Local targets in source order, with queries and fragments removed.
     """
     links: list[str] = []
     for raw_target in INLINE_LINK_PATTERN.findall(text):
@@ -78,17 +90,37 @@ def extract_local_links(text: str) -> list[str]:
 
 
 def iter_runtime_results() -> list[tuple[Path, dict[str, Any], dict[str, Any]]]:
+    """Read recorded independent runtime results from the checkout.
+
+    Returns
+    -------
+    list[tuple]
+        Artifact path, artifact object, and result object in path order.
+    """
     rows = []
-    for artifact_path in sorted((ROOT / "artifacts" / "benchmark-runs").rglob("artifact.json")):
+    for path in sorted((ROOT / "artifacts" / "benchmark-runs").rglob("artifact.json")):
+        artifact_path = checked_path(ROOT, path.relative_to(ROOT).as_posix())
         artifact = load_json(artifact_path)
         if artifact.get("artifact_kind") != "independent_benchmark":
             continue
-        result_path = artifact_path.parent / artifact["outputs"]["path"]
+        result_path = checked_path(artifact_path.parent, artifact["outputs"]["path"])
         rows.append((artifact_path, artifact, load_json(result_path)))
     return rows
 
 
 def local_link_failures(result: dict[str, Any]) -> list[str]:
+    """Extract the first failed local-link check's recorded evidence.
+
+    Parameters
+    ----------
+    result : dict
+        Recorded runtime result.
+
+    Returns
+    -------
+    list[str]
+        Recorded targets in order, or an empty list when the check passed.
+    """
     for check in result.get("outputs", {}).get("checks", []):
         if check.get("name") == "local_markdown_links_resolve" and check.get("passed") is False:
             return [str(item) for item in check.get("evidence", [])]
@@ -101,6 +133,13 @@ def local_link_failures(result: dict[str, Any]) -> list[str]:
 
 
 def render_report() -> str:
+    """Render the retained local-link failure inventory.
+
+    Returns
+    -------
+    str
+        Complete Markdown report grouped by the recorded target.
+    """
     groups: dict[str, list[dict[str, str]]] = defaultdict(list)
     runtime_results = iter_runtime_results()
     for artifact_path, artifact, result in runtime_results:
@@ -144,6 +183,13 @@ def render_report() -> str:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the read and write modes for the report command.
+
+    Returns
+    -------
+    ArgumentParser
+        Parser for selecting the freshness check or stdout mode.
+    """
     parser = argparse.ArgumentParser(
         description=(
             "Report unresolved local Markdown link targets recorded by the "
@@ -169,24 +215,39 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Check, print, or write the retained runtime link report.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, with None using the process arguments.
+
+    Returns
+    -------
+    int
+        Zero on success and one when validation or publication fails.
+    """
     args = build_parser().parse_args(argv)
-    rendered = render_report()
-    if args.check:
-        on_disk = REPORT_PATH.read_text(encoding="utf-8") if REPORT_PATH.is_file() else ""
-        if on_disk != rendered:
-            print(
-                f"FAIL: {REPORT_PATH.relative_to(ROOT).as_posix()} is stale "
-                f"(diff: {abs(len(on_disk) - len(rendered))} bytes)",
-                file=sys.stderr,
-            )
-            return 1
-        print(f"OK: {REPORT_PATH.relative_to(ROOT).as_posix()} is current")
-        return 0
-    if args.stdout:
-        print(rendered, end="")
-        return 0
-    REPORT_PATH.write_text(rendered, encoding="utf-8")
-    print(f"Wrote {REPORT_PATH.relative_to(ROOT).as_posix()}")
+    try:
+        rendered = render_report()
+        if args.check:
+            on_disk = REPORT_PATH.read_text(encoding="utf-8") if REPORT_PATH.is_file() else ""
+            if on_disk != rendered:
+                print(
+                    f"FAIL: {REPORT_PATH.relative_to(ROOT).as_posix()} is stale "
+                    f"(diff: {abs(len(on_disk) - len(rendered))} bytes)",
+                    file=sys.stderr,
+                )
+                return 1
+            print(f"OK: {REPORT_PATH.relative_to(ROOT).as_posix()} is current")
+        elif args.stdout:
+            print(rendered, end="")
+        else:
+            write_text(REPORT_PATH, rendered)
+            print(f"Wrote {REPORT_PATH.relative_to(ROOT).as_posix()}")
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+        print(f"Could not report recorded Markdown links: {error}", file=sys.stderr)
+        return 1
     return 0
 
 

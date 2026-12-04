@@ -185,7 +185,13 @@ def verify(
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Build the developer lock CLI with project, lock and uv defaults."""
+    """Build the developer lock verification command's argument parser.
+
+    Returns
+    -------
+    ArgumentParser
+        Parser for the project, lock, uv executable, and output format.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=ROOT / "pyproject.toml")
     parser.add_argument("--lock", type=Path, default=ROOT / "requirements-dev-lock.txt")

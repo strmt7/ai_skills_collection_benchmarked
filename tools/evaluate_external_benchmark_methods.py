@@ -786,6 +786,14 @@ def check_outputs() -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare registry, verification, and repository probe options.
+
+    Returns
+    -------
+    ArgumentParser
+        Parser for the requested mode, method filters, fresh run identity,
+        observation timestamp, and output format.
+    """
     parser = argparse.ArgumentParser(
         description="Record benchmark registry declarations and immutable repository resolution."
     )
@@ -803,6 +811,25 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Check retained evidence, write the registry, or record source probes.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, with None using the process arguments.
+
+    Returns
+    -------
+    int
+        Zero when the requested checks or writes succeed. One for incomplete
+        probes or a reported probe failure.
+
+    Raises
+    ------
+    SystemExit
+        If a freshness check fails or a fresh probe lacks its run name or
+        observation timestamp.
+    """
     args = build_parser().parse_args(argv)
     if args.check:
         check_outputs()

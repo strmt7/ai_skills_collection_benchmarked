@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `0bd596572511eb19336eddcd3f7a22bc9f9d5a59` as its published code baseline. The current update verifies chart report values, reuses paired attempt projections, and stages SVG output before replacement. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/0bd596572511eb19336eddcd3f7a22bc9f9d5a59) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `27f183109e2a86aac2b16ec0c3b85341a1b129cc` as its published code baseline. The current update links the qualification history by digest and validates recorded Markdown report inputs. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/27f183109e2a86aac2b16ec0c3b85341a1b129cc) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,14 @@ This handoff uses `0bd596572511eb19336eddcd3f7a22bc9f9d5a59` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The current qualification index links its retained history by SHA-256. The
+earlier inventory replay checked 1,146 evidence files and reproduced the same
+validation result. Reading the current index alone uses fewer context tokens.
+The failure report reproduced all 70 retained Markdown targets byte for byte.
+Thirteen callable contracts were documented across eight existing commands with
+byte-identical help output.
+[Evidence controls](../artifacts/research/2026-12-04/evidence-index-and-link-report/controls.json)
 
 The collector reads the committed source snapshot once. Five archived
 hosted reports reproduced the exact collector output while source-file
@@ -61,13 +69,14 @@ ordered steps prioritize CPU-ready work, hosted acceptance, the native Windows
 compiler, and independent study admission. Historical counts remain dated.
 [Implementation plan](improvement-plan.md) · [Plan and package controls](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
 
-The published code census counts 1,205 public functions and methods
-across 190 maintained tooling and grader modules. It records
-454 docstrings, including 131 parameter sections and
-118 return or yield sections. The original survey recorded 355
-docstrings across 1,203 public callables. Each contract review verifies the
-affected CLI examples and behavior separately.
-[Callable inventory](../artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/crawl-controls.json) · [Documentation guide](documentation-guide.md) · [Initial contract review](../artifacts/research/2026-12-03/source-handoff-contracts/controls.json)
+The code census at `27f18310` counts 1,209 public
+functions and methods across 190 maintained tooling
+and grader modules. It records 508 docstrings,
+200 parameter sections, and
+195 return or yield sections. Another
+185 entry functions lacked applicable sections
+at that revision. Verify command examples and behavior with each contract review.
+[Current callable inventory](../artifacts/research/2026-12-04/evidence-index-and-link-report/controls.json) · [Documentation guide](documentation-guide.md)
 
 The documentation inventory contains 157 root guides and 689 generated catalog
 pages under `docs/`. Review authored setup, catalog delivery, evaluation and

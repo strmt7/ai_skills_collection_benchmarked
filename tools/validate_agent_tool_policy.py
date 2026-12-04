@@ -268,6 +268,14 @@ def validate_execution(root: Path, path: Path) -> list[str]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare routing and execution receipt verification options.
+
+    Returns
+    -------
+    ArgumentParser
+        Parser for the collection root, routing checks, optional task receipt,
+        and response format.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--check", action="store_true", help="Verify repository routing and all catalog entrypoints")
@@ -277,6 +285,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Validate the requested routing and classified execution evidence.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, with None using the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for verified evidence and one when validation reports errors.
+
+    Notes
+    -----
+    A receipt alone selects execution checks. Add ``--check`` to verify
+    repository routing in the same invocation.
+    """
     args = build_parser().parse_args(argv)
     root = args.root.resolve()
     check_routing = args.check or args.execution_receipt is None

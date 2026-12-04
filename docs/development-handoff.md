@@ -40,7 +40,11 @@ tasks as the repository rules allow.
 ## Current checkpoints
 
 - The [qualification index](../data/native_qualification_index.json) binds
-  current sources to evidence and retains superseded reviews.
+  current sources to evidence and records the SHA-256 of the
+  [retained review history](../data/native_qualification_history.json).
+  The qualification checker verifies both documents and their source scopes.
+  Update the digest with the history whenever a source supersession changes,
+  then run `python tools/validate_native_qualification_index.py --check --json`.
 - [Portable source locks and catalog recovery](../artifacts/research/2026-11-26/portable-source-lock/review.json)
   include two relocated Git builds and controlled Windows interruption recovery.
 - [Detached skill delivery](../artifacts/research/2026-11-26/detached-skill-installation/review.json)
