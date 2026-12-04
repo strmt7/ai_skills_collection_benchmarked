@@ -485,6 +485,7 @@
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_account_readiness.py",
         "toolchains/bootstrap/README.md",
+        "tools/check_native_trial_readiness.py",
         "tools/qualify_trial_context.py"
       ]
     },
@@ -518,7 +519,8 @@
         "docs/native-benchmark-controller.md",
         "tests/test_trial_signin.py",
         "tools/_trial_context.py",
-        "tools/_trial_signin.py"
+        "tools/_trial_signin.py",
+        "tools/check_native_trial_readiness.py"
       ]
     },
     {
@@ -1344,7 +1346,8 @@
         "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md"
       ]
     },
     {
@@ -2471,6 +2474,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/provider-interpreter-arguments/review.json",
         "sha256": "72260c493cc324ae8c62a6dd2a3381689e01bb64cad2931efda3526268ec0912"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/active-status-and-review-history/review.json",
+        "sha256": "fe836f9edd8a6c9b4be1a3d995f49ea7992692feb8d2f5861d70756f94c314c3"
       },
       "superseded_sources": [
         "docs/development-history.md",

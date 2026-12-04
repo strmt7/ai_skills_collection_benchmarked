@@ -184,8 +184,7 @@
         "sha256": "f8421961875909bd86738f36d735e4147586e2231daf17b30fa0bfc34e8323cb"
       },
       "sources": [
-        "toolchains/bootstrap/codex.json",
-        "tools/check_native_trial_readiness.py"
+        "toolchains/bootstrap/codex.json"
       ]
     },
     {
@@ -692,8 +691,7 @@
         "tools/_native_benchmark_runtime.py",
         "tools/grade_swe_skills_submission.py",
         "tests/test_native_benchmark_runtime.py",
-        "tests/test_grade_swe_skills_submission.py",
-        "docs/native-benchmark-controller.md"
+        "tests/test_grade_swe_skills_submission.py"
       ]
     },
     {
@@ -1770,16 +1768,19 @@
       ]
     },
     {
-      "id": "active-status-and-review-history",
+      "id": "native-readiness-summary",
       "review": {
-        "path": "artifacts/research/2026-12-04/active-status-and-review-history/review.json",
-        "sha256": "fe836f9edd8a6c9b4be1a3d995f49ea7992692feb8d2f5861d70756f94c314c3"
+        "path": "artifacts/research/2026-12-04/native-readiness-summary/review.json",
+        "sha256": "1bf4b00b91a69adf3e6cd672e87864c2ca76ca2941d5d98f5ef7284ebda42ec7"
       },
       "sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_readiness_command.py",
+        "tools/check_native_trial_readiness.py"
       ]
     }
   ],
-  "history_sha256": "96aca04f1a219a9e8b1ae3d2ff207671c7c8dc77348a6e7c6359e62fcbf8a19a"
+  "history_sha256": "b674b9761b3e9f56b35eeb20c07e45226dec34c8bdf9d5cefecc03f2acfe166c"
 }

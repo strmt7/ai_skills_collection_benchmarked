@@ -120,3 +120,27 @@ def test_cli_exit_distinguishes_metadata_rejection_from_harness_failure(monkeypa
     )
     assert command.main(["--plan", "input.json", "--output", "new-output"]) == exit_code
     assert json.loads(capsys.readouterr().out)["status"] == status
+
+
+@pytest.mark.parametrize(("status", "exit_code"), [("eligible", 0), ("ineligible", 1), ("harness_error", 2)])
+def test_summary_preserves_the_full_readiness_record(admitted, capsys, status, exit_code):
+    root, _, _, plan_path, _, state = admitted
+    state["status"] = status
+    records = []
+    for mode in ([], ["--summary"]):
+        output = root / ".venv" / ("summarized" if mode else "default")
+        assert command.main(["--plan", str(plan_path), "--output", str(output), *mode]) == exit_code
+        console = json.loads(capsys.readouterr().out)
+        stored = (output / "readiness.json").read_bytes()
+        records.append(stored)
+        if mode:
+            assert console == {
+                "status": status,
+                "eligible": status == "eligible",
+                "model_inferences": 0,
+                "whole_model_trial_boundary_qualified": False,
+            }
+        else:
+            assert console == json.loads(stored)
+    assert records[0] == records[1]
+    assert len(state["probes"]) == len(state["archives"]) == 2

@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `572409c09744dcdbedca09f05ca32bb3557cc132` as its published code baseline. Use one development worker on `main`. Review the work order for package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/572409c09744dcdbedca09f05ca32bb3557cc132) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `fa44c448506aa18c5c37cefef1ae45d5b5fd40b9` as its published code baseline. The current update compacts readiness console output. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/fa44c448506aa18c5c37cefef1ae45d5b5fd40b9) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `572409c09744dcdbedca09f05ca32bb3557cc132` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The readiness summary used 84 pinned WordPiece tokens compared with 3,852 for the full console record in the scripted eligible case. All three statuses retained their exit codes and tests verified the full evidence files. [Readiness controls](../artifacts/research/2026-12-04/native-readiness-summary/controls.json) · [Metadata guide](native-benchmark-controller.md#account-quota-and-model-metadata)
 
 The handoff keeps the active review and delivery routes. The history preserves the prior measurements and their links. [Compaction controls](../artifacts/research/2026-12-04/active-status-and-review-history/controls.json) · [Earlier review and delivery controls](development-history.md#earlier-review-and-delivery-controls)
 

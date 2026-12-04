@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "fa44c448506aa18c5c37cefef1ae45d5b5fd40b9",
+  "scope": "Offer compact readiness console output while preserving the original decisions, exit statuses and complete evidence.",
+  "source_sha256": {
+    "docs/development-history.md": "870561665a445688bd493af34bb85b73b723a91e4a236ef6ccc143cf79ced04e",
+    "docs/development-status.md": "87c0ac8429c63056122b71beb3d0a3515bdcf7d60896561f1cd6e6d4982bf42e",
+    "docs/native-benchmark-controller.md": "9f4824ff61f5d401c0eeceda8edd6068f06b477c6f0c54a568f973b7aba70269",
+    "tests/test_native_readiness_command.py": "423ba6ccf08ba12137f7426a6f8f41fa61d0fb9c7aa2fa65cd79ac98d37aa806",
+    "tools/check_native_trial_readiness.py": "738b671b10dfbd25e6549020cf512d7e74005c5dfaa2b99aa45dfb47d398352c"
+  },
+  "artifacts": {
+    "controls.json": "aaa759223449a4f14f39ec7ee2d2ca87cb408b81222d8b7e319e691c1e8ebb7f"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/check_native_trial_readiness.py",
+      "first_line": 1,
+      "last_line": 138,
+      "sha256": "738b671b10dfbd25e6549020cf512d7e74005c5dfaa2b99aa45dfb47d398352c"
+    },
+    {
+      "path": "tests/test_native_readiness_command.py",
+      "first_line": 123,
+      "last_line": 146,
+      "sha256": "423ba6ccf08ba12137f7426a6f8f41fa61d0fb9c7aa2fa65cd79ac98d37aa806"
+    }
+  ]
+}

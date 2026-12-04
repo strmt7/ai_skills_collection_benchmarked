@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "fa44c448506aa18c5c37cefef1ae45d5b5fd40b9",
+  "scope": "Offer compact readiness console output while preserving the original decisions, exit statuses and complete evidence.",
+  "execution_policy": {
+    "ok": true,
+    "verified_matches": 12,
+    "scoped_sources": 4,
+    "source_manifest_sha256": "7439d33ca58a3f17f14f2a0a8dce3e96d556a921cd2f3423f25a5620c9b09faf"
+  },
+  "scripted_readiness_measurements": {
+    "revision": "fa44c448506aa18c5c37cefef1ae45d5b5fd40b9",
+    "recorded_input": "artifacts/research/2026-11-25/official-signed-metadata/observations.json",
+    "recorded_input_sha256": "5dcd93c03e10800199f679dbc1a321d3d095c956f22f6ac8629b9c3330300ba6",
+    "execution_sources": 54,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "scripted_cases": {
+      "eligible_metadata": {
+        "exit_code": 0,
+        "default_bytes": 6690,
+        "summary_bytes": 228,
+        "default_wordpiece_tokens": 3852,
+        "summary_wordpiece_tokens": 84
+      },
+      "ineligible_metadata": {
+        "exit_code": 1,
+        "default_bytes": 6737,
+        "summary_bytes": 275,
+        "default_wordpiece_tokens": 3868,
+        "summary_wordpiece_tokens": 100
+      },
+      "incomplete_check": {
+        "exit_code": 2,
+        "default_bytes": 6757,
+        "summary_bytes": 295,
+        "default_wordpiece_tokens": 3877,
+        "summary_wordpiece_tokens": 109
+      }
+    },
+    "model_invocations": 0,
+    "live_metadata_requests": 0
+  },
+  "focused_tests_passed": 168,
+  "standardized_callable_docstrings": 3,
+  "previous_status_compaction": {
+    "revision": "fa44c448506aa18c5c37cefef1ae45d5b5fd40b9",
+    "native_sha256": "36bdc223d3bb83cee97e4ce95007500d1a546ebf890e24257dd272ed56014179",
+    "ok": true,
+    "baseline": "572409c09744dcdbedca09f05ca32bb3557cc132",
+    "wordpiece_before": 10249,
+    "wordpiece_after": 7944,
+    "archived_sections": 5,
+    "preserved_link_occurrences": 42
+  },
+  "previous_status_local_coverage": {
+    "base": "572409c09744dcdbedca09f05ca32bb3557cc132",
+    "tested_tree": "b8d9297b3e62caa727e5739ff6d9d929b9c56ff7",
+    "static_exit": 0,
+    "pytest_exit": 0,
+    "serial_native_test_log_sha256": "22b4fadf6103d2386f4221159fc6e5359d09014c13ef78a2a398eba9f646463f",
+    "total_coverage_terminal_summary": [
+      "25752",
+      "6742",
+      "9334",
+      "1361",
+      "72.4%"
+    ],
+    "temporary_xml_written": true,
+    "temporary_xml_retained_after_environment_reconnect": false
+  },
+  "earlier_provider_flag_hosted_coverage": {
+    "revision": "572409c09744dcdbedca09f05ca32bb3557cc132",
+    "workflow_runs": 12,
+    "verified_shards": 5,
+    "source_files": 189,
+    "coverage_job": 145403589850,
+    "verified_json_sha256": "bb0d08dced1482192ec05b9c9dd1fa169d70c66a7815c44219780fcade140ba0"
+  },
+  "existing_pre_probe_cli_outcomes_byte_identical": 2
+}

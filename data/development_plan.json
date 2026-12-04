@@ -1702,6 +1702,11 @@
           "path": "artifacts/research/2026-12-04/active-status-and-review-history/review.json",
           "sha256": "fe836f9edd8a6c9b4be1a3d995f49ea7992692feb8d2f5861d70756f94c314c3",
           "scope": "Compact the active status routes while preserving exact earlier review and delivery evidence."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/native-readiness-summary/review.json",
+          "sha256": "1bf4b00b91a69adf3e6cd672e87864c2ca76ca2941d5d98f5ef7284ebda42ec7",
+          "scope": "Offer compact readiness console output while preserving the original decisions, exit statuses and complete evidence."
         }
       ]
     },

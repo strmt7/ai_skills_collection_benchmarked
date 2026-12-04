@@ -539,6 +539,10 @@ identities after implementation changes. Automatic tool setup is described in
 the [installation guide](installation.md). The output directory must be new and
 separate from authentication, runtime and tracked source inputs.
 
+Add `--summary` for a smaller console report with the eligibility decision,
+reason codes and actionable diagnostics. It preserves the exit status and
+the full `readiness.json` written by the check.
+
 Exit status 0 means the selected CLI profile supplied eligible account/quota/model
 metadata. Status 1 means metadata did not establish eligibility; status 2 means
 setup or execution was incomplete. The checker requires a ChatGPT account,
