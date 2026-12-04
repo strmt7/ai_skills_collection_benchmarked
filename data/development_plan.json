@@ -1234,6 +1234,11 @@
           "path": "artifacts/research/2026-12-04/bootstrap-readiness-contracts/review.json",
           "sha256": "ce924fa477c58ac4c82aeb5dcd683a9f53b56881deabc0a8f4757f2fb004c9c3",
           "scope": "Verify the owned package directory and preserve Python command semantics in the managed launcher."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/linux-provider-log-contracts/review.json",
+          "sha256": "5183eba0c3e730d05f5a96c7502c388071d30a7f2e7c7cfa162a10c09d7f8145",
+          "scope": "Fail a Linux provider phase if its retained log is incomplete and verify cleanup before reporting the failure."
         }
       ]
     },

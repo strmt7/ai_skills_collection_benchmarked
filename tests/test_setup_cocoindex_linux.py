@@ -157,6 +157,26 @@ def test_native_phase_bounds(tmp_path: Path, body: str, timeout: int, status: in
         assert output.read_bytes() in {b"started\n", b"native exit\n"}
 
 
+def test_native_phase_reaps_worker_after_short_log_write(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    marker = tmp_path / "worker.pid"
+    body = """
+import os, sys, time
+from pathlib import Path
+Path(sys.argv[1]).write_text(str(os.getpid()), encoding='ascii')
+print('native output', flush=True)
+time.sleep(30)
+"""
+    output = tmp_path / "phase.log"
+    with output.open("xb") as stream:
+        write = stream.write
+        monkeypatch.setattr(stream, "write", lambda block: write(block[:-1]))
+        with pytest.raises(OSError, match="complete native phase log block"):
+            process.run([sys.executable, "-I", "-c", body, str(marker)], tmp_path, {}, stream, timeout=5)
+    pid = marker.read_text(encoding="ascii")
+    assert pid.isdecimal() and not (Path("/proc") / pid).exists()
+    assert output.read_bytes() == b"native output"
+
+
 @pytest.mark.parametrize("leader_exit", ["command_exit", "leader_killed"])
 def test_native_phase_reaps_workers_with_open_output(tmp_path: Path, leader_exit: str) -> None:
     marker = tmp_path / "started.json"

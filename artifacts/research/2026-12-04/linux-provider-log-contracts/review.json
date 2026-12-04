@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "af0d1ce62d91a5e12ffeeab390e884f7a4ef139a",
+  "scope": "Fail a Linux provider phase if its retained log is incomplete and verify cleanup before reporting the failure.",
+  "source_sha256": {
+    "docs/agent-tools.md": "3721013eec06a3f5e7c275e3476c7d29ba5f7cc34ad4cbb57f0e83da59e3fa9c",
+    "docs/development-history.md": "54a4ded533b529afc2f97ccae1a917252970fb952f162e3672e38114eea9bcf2",
+    "docs/development-status.md": "96abfcd9894b93cfb9547e01802e3510bf2bd2463546b9f5531f96bb32683510",
+    "tests/test_setup_cocoindex_linux.py": "99a365e4342c7dca9736cc6959d3f6d99bd26805b204be7920a0390b21087f65",
+    "tools/_linux_provider_process.py": "53a27036ca91330d52971ecb954b43ec7120d76826ccff3f6077f18cbe344ac7"
+  },
+  "artifacts": {
+    "controls.json": "4dd62f8fc0762102fb51d8bf169d6742a5206eb7f0bd4156c7a18a2dab40f9d9"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/_linux_provider_process.py",
+      "first_line": 1,
+      "last_line": 301,
+      "sha256": "53a27036ca91330d52971ecb954b43ec7120d76826ccff3f6077f18cbe344ac7"
+    },
+    {
+      "path": "tests/test_setup_cocoindex_linux.py",
+      "first_line": 160,
+      "last_line": 179,
+      "sha256": "99a365e4342c7dca9736cc6959d3f6d99bd26805b204be7920a0390b21087f65"
+    }
+  ]
+}

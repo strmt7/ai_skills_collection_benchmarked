@@ -19,6 +19,13 @@ CLEANUP_TIMEOUT = 5
 
 
 def kill_group(group: int) -> None:
+    """Stop the specified group on Linux.
+
+    Parameters
+    ----------
+    group : int
+        Process group ID owned by the active phase.
+    """
     if sys.platform == "linux":
         from os import killpg
 
@@ -35,6 +42,37 @@ def run(
     guard_fd: int | None = None,
     memory_limit: int = MEMORY_LIMIT,
 ) -> dict[str, Any]:
+    """Run an owned phase and write its bounded output to a caller's log.
+
+    Parameters
+    ----------
+    command : list[str]
+        Absolute executable and its arguments.
+    cwd : Path
+        Working directory for the phase.
+    environment : dict[str, str]
+        Complete environment for the reaper and its workers.
+    log : BinaryIO
+        Destination for combined stdout and stderr. The caller owns the stream.
+    timeout : float
+        Maximum time to observe the command result, in seconds.
+    guard_fd : int or None
+        Optional lock descriptor kept open until the phase is reaped.
+    memory_limit : int
+        Maximum virtual address space per worker, in bytes.
+
+    Returns
+    -------
+    dict[str, Any]
+        Observed exit, termination reason and applied budgets.
+
+    Raises
+    ------
+    ValueError
+        If the command or its bounds are invalid for Linux.
+    OSError
+        If launching the phase or retaining its complete output fails.
+    """
     if sys.platform != "linux" or not command or not Path(command[0]).is_absolute() or not 0 < timeout < math.inf:
         raise ValueError("An owned Linux phase requires an absolute executable and a positive timeout")
     if type(memory_limit) is not int or memory_limit <= 0:
@@ -95,6 +133,29 @@ def run(
 
 
 def collect(output: IO[bytes], status_fd: int, log: BinaryIO, deadline: float) -> tuple[int | None, str | None]:
+    """Retain bounded output and read the private exit record after EOF.
+
+    Parameters
+    ----------
+    output : IO[bytes]
+        Combined stdout and stderr pipe from the phase.
+    status_fd : int
+        Read descriptor for the reaper's integer result.
+    log : BinaryIO
+        Destination that accepts each complete retained block.
+    deadline : float
+        Absolute monotonic time for observing completion.
+
+    Returns
+    -------
+    tuple[int or None, str or None]
+        Worker exit code and optional termination reason.
+
+    Raises
+    ------
+    OSError
+        If a pipe or log operation fails, including a short log write.
+    """
     available = OUTPUT_LIMIT
     with selectors.DefaultSelector() as selector:
         selector.register(output, selectors.EVENT_READ)
@@ -106,7 +167,9 @@ def collect(output: IO[bytes], status_fd: int, log: BinaryIO, deadline: float) -
             if not block:
                 status = os.read(status_fd, 32)
                 return (int(status), None) if status else (None, "missing_status")
-            log.write(block[:available])
+            retained = block[:available]
+            if log.write(retained) != len(retained):
+                raise OSError("Could not retain the complete native phase log block")
             log.flush()
             available -= len(block)
             if available < 0:
@@ -114,6 +177,21 @@ def collect(output: IO[bytes], status_fd: int, log: BinaryIO, deadline: float) -
 
 
 def reap(timeout: float, status_fd: int, guard_fd: int, memory_limit: int, command: list[str]) -> None:
+    """Own the leader and reap its descendants before forwarding the result.
+
+    Parameters
+    ----------
+    timeout : float
+        Phase limit plus the cleanup grace, in seconds.
+    status_fd : int
+        Write descriptor for the result returned to the controller.
+    guard_fd : int
+        Inherited lock descriptor, or -1 without a lock.
+    memory_limit : int
+        Per-worker virtual address limit in bytes.
+    command : list[str]
+        Absolute executable and arguments to pass to the phase leader.
+    """
     if sys.platform == "linux":
         import ctypes
         from os import P_PID, WEXITED, WNOHANG, WNOWAIT, waitid, waitpid
@@ -177,6 +255,19 @@ def reap(timeout: float, status_fd: int, guard_fd: int, memory_limit: int, comma
 
 
 def lead(timeout: float, status_fd: int, memory_limit: int, command: list[str]) -> None:
+    """Run the command in a private session and report its observed exit.
+
+    Parameters
+    ----------
+    timeout : float
+        Maximum command lifetime in seconds before stopping the group.
+    status_fd : int
+        Write descriptor for the exit status retained by the reaper.
+    memory_limit : int
+        Per-worker virtual address limit in bytes.
+    command : list[str]
+        Absolute executable and arguments to launch.
+    """
     if sys.platform == "linux":
         import resource
         from os import getpgrp, getsid

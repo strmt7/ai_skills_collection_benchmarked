@@ -1065,6 +1065,7 @@
         "tests/test_semantic_search.py",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/linux.md",
+        "tools/_linux_provider_process.py",
         "tools/cocoindex_linux_search.py",
         "tools/search_semantic_corpus.py",
         "tools/setup_cocoindex_linux.py"
@@ -1840,6 +1841,7 @@
         "docs/development-status.md",
         "docs/development.md",
         "docs/documentation-guide.md",
+        "tests/test_setup_cocoindex_linux.py",
         "tests/test_validate_source_lock.py",
         "tools/_catalog_publication.py",
         "tools/package_skills.py",
@@ -1920,6 +1922,7 @@
         "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513"
       },
       "superseded_sources": [
+        "docs/agent-tools.md",
         "docs/development-history.md",
         "docs/development-status.md",
         "tools/validate_agent_tool_policy.py"
@@ -2381,6 +2384,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/llms-txt-documentation-index/review.json",
         "sha256": "0bc998d46c0008c2d737eb331f7f83a5974265c40394b2dec2e297a91fa2d2e7"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/bootstrap-readiness-contracts/review.json",
+        "sha256": "ce924fa477c58ac4c82aeb5dcd683a9f53b56881deabc0a8f4757f2fb004c9c3"
       },
       "superseded_sources": [
         "docs/development-history.md",

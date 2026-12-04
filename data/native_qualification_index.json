@@ -529,16 +529,6 @@
       ]
     },
     {
-      "id": "linux-cocoindex-supervised-search",
-      "review": {
-        "path": "artifacts/research/2026-12-01/linux-provider-phase-reaping/review.json",
-        "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab"
-      },
-      "sources": [
-        "tools/_linux_provider_process.py"
-      ]
-    },
-    {
       "id": "trial-profile-cleanup-windows",
       "review": {
         "path": "artifacts/research/2026-12-01/windows-trial-profile-handle-control/review.json",
@@ -1100,7 +1090,6 @@
         "tools/search_semantic_corpus.py",
         "tools/cocoindex_linux_search.py",
         "tools/grade_validator_appcontainer_modern.py",
-        "tests/test_setup_cocoindex_linux.py",
         "tests/test_appcontainer_modern_grader.py"
       ]
     },
@@ -1204,7 +1193,6 @@
         "artifacts/research/2026-11-13/publisher-build-scorer/reproducers/tests/test_swe_skills_build_result.py.txt",
         "artifacts/research/2026-11-13/publisher-build-scorer/reproducers/tools/verify_swe_skills_bench_build_result.py.txt",
         "docs/agent-tool-reference.md",
-        "docs/agent-tools.md",
         "docs/benchmark-build-results.md",
         "tests/test_agent_tool_policy.py",
         "tests/test_crawl4ai_launcher.py",
@@ -1717,14 +1705,26 @@
         "sha256": "ce924fa477c58ac4c82aeb5dcd683a9f53b56881deabc0a8f4757f2fb004c9c3"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/development.md",
         "tests/test_bootstrap_runtime.py",
         "tools/_bootstrap_doctor.py",
         "tools/_bootstrap_launch.py"
       ]
+    },
+    {
+      "id": "linux-provider-log-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/linux-provider-log-contracts/review.json",
+        "sha256": "5183eba0c3e730d05f5a96c7502c388071d30a7f2e7c7cfa162a10c09d7f8145"
+      },
+      "sources": [
+        "docs/agent-tools.md",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_setup_cocoindex_linux.py",
+        "tools/_linux_provider_process.py"
+      ]
     }
   ],
-  "history_sha256": "6f8af0d43c7e644398e9df082cd31f4659d29a093636d4a53756a5131b9dafb3"
+  "history_sha256": "2d49677a1f24880b1d0730424a9394b1872d5de3462344e56c384dc79a17f81d"
 }

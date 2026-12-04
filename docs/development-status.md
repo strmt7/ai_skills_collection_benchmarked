@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `f16337a1432203ffe9f6c2eb82ab9a0f4a2bc55f` as its published code baseline. The current update repairs local bootstrap readiness checks. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/f16337a1432203ffe9f6c2eb82ab9a0f4a2bc55f) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `af0d1ce62d91a5e12ffeeab390e884f7a4ef139a` as its published code baseline. The current update verifies full Linux provider phase logs. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/af0d1ce62d91a5e12ffeeab390e884f7a4ef139a) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `f16337a1432203ffe9f6c2eb82ab9a0f4a2bc55f` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+A short Linux provider log write now aborts the phase and waits for its worker to exit. Normal exit status and log bytes matched the native control. Both managed tools rebuilt offline and the browser launched. [Linux log controls](../artifacts/research/2026-12-04/linux-provider-log-contracts/controls.json) · [Managed tool guide](agent-tools.md#source-bound-execution)
 
 The bootstrap probe now requires the package directory created by setup and restores the import path after each check. The native 29-distribution graph produced the original JSON bytes, and the launcher matched the native namespace, annotation and indentation behavior on Python 3.12, 3.13 and 3.14. [Probe controls](../artifacts/research/2026-12-04/bootstrap-readiness-contracts/controls.json) · [Setup guide](development.md#windows-x64-managed-setup)
 
