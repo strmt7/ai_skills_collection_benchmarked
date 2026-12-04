@@ -12,13 +12,57 @@ from _trial_comparisons import verify_usage as _verify_usage
 
 
 def fraction(value: Fraction | None) -> dict[str, int] | None:
+    """Encode an exact fraction for JSON reports.
+
+    Parameters
+    ----------
+    value : Fraction or None
+        Observed fraction, or None when the value is unavailable.
+
+    Returns
+    -------
+    dict or None
+        Integer numerator and denominator, or None when unavailable.
+    """
     if value is None:
         return None
     return {"numerator": value.numerator, "denominator": value.denominator}
 
 
+def same_report_value(left: Any, right: Any) -> bool:
+    """Compare report values with their encoded JSON types.
+
+    Parameters
+    ----------
+    left : Any
+        Recorded JSON value to verify.
+    right : Any
+        Independently recomputed value.
+
+    Returns
+    -------
+    bool
+        True when the sorted JSON representations match.
+    """
+    return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(right, sort_keys=True, allow_nan=False)
+
+
 def summarize_paired_outcomes(rows: list[dict[str, Any]], condition: str) -> dict[str, Any]:
-    """Describe validated matched outcomes without treating repetitions as independent tasks."""
+    """Summarize validated matched outcomes with equal weight per task.
+
+    Parameters
+    ----------
+    rows : list[dict]
+        Nonempty task rows containing verified block comparisons.
+    condition : str
+        Candidate condition paired with the default.
+
+    Returns
+    -------
+    dict
+        Planned task and block counts, pooled outcomes, weighted outcome
+        fractions, and counts of task-level outcome directions.
+    """
     if not rows:
         raise ValueError("A nonempty task set is required for paired outcome summaries")
     totals: Counter[str] = Counter()
@@ -53,7 +97,22 @@ def summarize_paired_outcomes(rows: list[dict[str, Any]], condition: str) -> dic
 def summarize_planned_order(
     reports: list[dict[str, Any]], configs: list[dict[str, Any]], condition: str
 ) -> dict[str, Any]:
-    """Describe outcomes by planned relative order, not by observed launch order."""
+    """Group outcomes by the planned order of the two conditions.
+
+    Parameters
+    ----------
+    reports : list[dict]
+        Nonempty task reports with verified outcome blocks.
+    configs : list[dict]
+        Protocols with the planned block order, aligned with reports.
+    condition : str
+        Candidate condition paired with the default.
+
+    Returns
+    -------
+    dict
+        Pooled and task-level outcome counts for each planned order.
+    """
     if not reports or len(reports) != len(configs):
         raise ValueError("A protocol is required for every task")
     groups = ("baseline_first", "candidate_first")
@@ -108,7 +167,20 @@ def summarize_planned_order(
 
 
 def summarize_snapshot_evidence(reports: list[dict[str, Any]], condition: str) -> dict[str, Any]:
-    """Describe reported snapshot identifiers without asserting their authenticity."""
+    """Compare reported snapshot identifiers within matched blocks.
+
+    Parameters
+    ----------
+    reports : list[dict]
+        Task reports with verified blocks and optional attempt identifiers.
+    condition : str
+        Candidate condition paired with the default.
+
+    Returns
+    -------
+    dict
+        Identifier counts and status describing the reported metadata.
+    """
     pairs: Counter[str] = Counter()
     identifiers: set[str] = set()
     for report in reports:
@@ -142,7 +214,20 @@ def summarize_snapshot_evidence(reports: list[dict[str, Any]], condition: str) -
 
 
 def summarize_prompt_runtime_evidence(reports: list[dict[str, Any]], condition: str) -> dict[str, Any]:
-    """Pool within-task path-text comparisons; do not compare paths between tasks."""
+    """Pool prompt runtime path comparisons made within each task.
+
+    Parameters
+    ----------
+    reports : list[dict]
+        Task reports with planned attempts and optional runtime evidence.
+    condition : str
+        Candidate condition paired with the default.
+
+    Returns
+    -------
+    dict
+        Planned tasks and pairs, unavailable evidence, and path-text counts.
+    """
     totals: Counter[str] = Counter()
     unavailable_tasks = 0
     for report in reports:
@@ -194,7 +279,21 @@ def summarize_prompt_runtime_evidence(reports: list[dict[str, Any]], condition: 
 
 
 def summarize_paired_tokens(reports: list[dict[str, Any]], condition: str) -> dict[str, Any]:
-    """Average fully observed successful paired deltas with equal weight per task."""
+    """Average fully observed successful paired deltas with equal task weights.
+
+    Parameters
+    ----------
+    reports : list[dict]
+        Nonempty reports containing verified matched blocks and planned counts.
+    condition : str
+        Candidate condition paired with the default.
+
+    Returns
+    -------
+    dict
+        Comparable task and block counts, per-task mean deltas, and an overall
+        mean when every task has complete evidence.
+    """
     if not reports:
         raise ValueError("A nonempty task set is required for paired token summaries")
     tasks = []
@@ -263,7 +362,21 @@ def summarize_paired_tokens(reports: list[dict[str, Any]], condition: str) -> di
 
 
 def summarize_all_attempt_usage(reports: list[dict[str, Any]], conditions: set[str]) -> dict[str, Any]:
-    """Account for observed usage across every status without filling missing values."""
+    """Account for observed usage and missing evidence across all statuses.
+
+    Parameters
+    ----------
+    reports : list[dict]
+        Nonempty task reports containing attempt statuses, usage, and plans.
+    conditions : set[str]
+        Declared conditions including the default.
+
+    Returns
+    -------
+    dict
+        Observed totals and availability by condition and status, complete
+        condition means, and complete condition-minus-default differences.
+    """
     if not reports or "default" not in conditions:
         raise ValueError("A nonempty task set and default condition are required for usage accounting")
 
@@ -346,7 +459,20 @@ def summarize_all_attempt_usage(reports: list[dict[str, Any]], conditions: set[s
 
 
 def missing_outcome_sensitivity(rows: list[dict[str, Any]], condition: str) -> dict[str, Any]:
-    """Bound the observed-task mean under hypothetical binary outcomes for unscored attempts."""
+    """Bound the mean difference under hypothetical outcomes for unscored attempts.
+
+    Parameters
+    ----------
+    rows : list[dict]
+        Nonempty task rows with status counts for both conditions.
+    condition : str
+        Candidate condition paired with the default.
+
+    Returns
+    -------
+    dict
+        Equal-task-weight bounds, availability counts, and individual bounds.
+    """
     if not rows:
         raise ValueError("A nonempty task set is required for missing-outcome sensitivity")
     tasks = []
@@ -383,7 +509,22 @@ def missing_outcome_sensitivity(rows: list[dict[str, Any]], condition: str) -> d
 
 
 def project_condition_pair(reports: list[dict[str, Any]], baseline: str, candidate: str) -> list[dict[str, Any]]:
-    """Project two verified conditions into the existing paired-comparison machinery."""
+    """Project two distinct planned conditions into baseline and candidate roles.
+
+    Parameters
+    ----------
+    reports : list[dict]
+        Verified task reports with declared conditions and recorded attempts.
+    baseline : str
+        Condition to use as the projected default.
+    candidate : str
+        Condition to use as the projected candidate.
+
+    Returns
+    -------
+    list[dict]
+        Task records with remapped attempts and recomputed block comparisons.
+    """
     if baseline == candidate:
         raise ValueError("Pair members must be distinct")
     projected = []
@@ -409,8 +550,42 @@ def project_condition_pair(reports: list[dict[str, Any]], baseline: str, candida
     return projected
 
 
-def summarize_non_default_pairs(reports: list[dict[str, Any]], rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Compare each ordered pair of non-default conditions using their own matched attempts."""
+def _project_pair_schedule(configs: list[dict[str, Any]], baseline: str, candidate: str) -> list[dict[str, Any]]:
+    roles = {baseline: "default", candidate: "candidate"}
+    return [
+        {
+            "conditions": {role: config["conditions"][name] for name, role in roles.items()},
+            "planned_order": [
+                {
+                    "repetition": block["repetition"],
+                    "conditions": [roles[name] for name in block["conditions"] if name in roles],
+                }
+                for block in config["planned_order"]
+            ],
+        }
+        for config in configs
+    ]
+
+
+def summarize_non_default_pairs(
+    reports: list[dict[str, Any]], rows: list[dict[str, Any]], *, protocols: list[dict[str, Any]] | None = None
+) -> dict[str, Any]:
+    """Compare each ordered pair of non-default conditions.
+
+    Parameters
+    ----------
+    reports : list[dict]
+        Nonempty verified task reports with planned conditions and attempts.
+    rows : list[dict]
+        Task identifiers and status counts aligned with reports.
+    protocols : list[dict] or None
+        Verified protocols aligned with reports for planned order summaries.
+
+    Returns
+    -------
+    dict
+        Pair comparisons keyed by baseline, then candidate condition.
+    """
     names = sorted(set(reports[0]["conditions"]) - {"default"})
     pairs: dict[str, Any] = {}
     for baseline in names:
@@ -445,7 +620,7 @@ def summarize_non_default_pairs(reports: list[dict[str, Any]], rows: list[dict[s
                 item["candidate_minus_baseline"] for item in differences if item["candidate_minus_baseline"] is not None
             ]
             average = sum(complete, Fraction()) / len(rows) if len(complete) == len(rows) else None
-            candidates[candidate] = {
+            comparison = {
                 "baseline": baseline,
                 "candidate": candidate,
                 "planned_tasks": len(rows),
@@ -461,13 +636,34 @@ def summarize_non_default_pairs(reports: list[dict[str, Any]], rows: list[dict[s
                 "model_snapshot_evidence": summarize_snapshot_evidence(projected, "candidate"),
                 "paired_token_differences": summarize_paired_tokens(projected, "candidate"),
             }
+            if protocols is not None:
+                schedule = _project_pair_schedule(protocols, baseline, candidate)
+                comparison["planned_order_outcomes"] = summarize_planned_order(projected, schedule, "candidate")
+            candidates[candidate] = comparison
         if candidates:
             pairs[baseline] = candidates
     return pairs
 
 
-def aggregate(reports: list[dict[str, Any]], definitions: list[dict[str, Any]]) -> dict[str, Any]:
-    """Describe equally weighted task differences; callers must verify reports first."""
+def aggregate(
+    reports: list[dict[str, Any]], definitions: list[dict[str, Any]], *, protocols: list[dict[str, Any]] | None = None
+) -> dict[str, Any]:
+    """Aggregate previously verified task reports with equal weight per task.
+
+    Parameters
+    ----------
+    reports : list[dict]
+        Nonempty task reports with unique identifiers and compatible protocols.
+    definitions : list[dict]
+        Condition definitions aligned with reports and equal across tasks.
+    protocols : list[dict] or None
+        Verified protocols aligned with reports for non-default order summaries.
+
+    Returns
+    -------
+    dict
+        Multi-task comparison report with outcome, usage, and evidence summaries.
+    """
     if not reports or len(reports) != len(definitions):
         raise ValueError("A nonempty definition is required for each task")
     ids = [report["task_id"] for report in reports]
@@ -571,7 +767,7 @@ def aggregate(reports: list[dict[str, Any]], definitions: list[dict[str, Any]]) 
         "condition_definitions": definitions[0],
         "tasks": rows,
         "comparisons": comparisons,
-        "non_default_comparisons": summarize_non_default_pairs(reports, rows),
+        "non_default_comparisons": summarize_non_default_pairs(reports, rows, protocols=protocols),
         "paired_outcomes": {
             condition: summarize_paired_outcomes(rows, condition) for condition in sorted(conditions - {"default"})
         },

@@ -2,11 +2,18 @@
 
 from __future__ import annotations
 
+import json
+import os
+import stat
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import Barrier, Lock
+from types import ModuleType
+from typing import Any
 
 import pytest
+import render_multi_task_chart
+import render_token_chart
 from _lib_b import io_utils
 
 
@@ -75,3 +82,55 @@ def test_transient_windows_sharing_failure_retains_the_staged_bytes(
     io_utils.write_text(target, "complete")
     assert len(attempts) == 2 and attempts[0] == attempts[1]
     assert target.read_bytes() == b"complete" and list(tmp_path.iterdir()) == [target]
+
+
+@pytest.mark.parametrize("chart", [render_multi_task_chart, render_token_chart])
+def test_short_chart_write_preserves_existing_svg(
+    chart: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    output = tmp_path / "chart.svg"
+    original = b"<svg>existing</svg>\n"
+    output.write_bytes(original)
+    monkeypatch.setattr(chart, "run_plan", lambda path: {"task_count": 1})
+    monkeypatch.setattr(chart, "render_svg", lambda report: b"<svg>replacement</svg>\n")
+    open_file = Path.open
+
+    class InterruptedWrite:
+        def __init__(self, handle: Any) -> None:
+            self.handle = handle
+
+        def __enter__(self) -> InterruptedWrite:
+            self.handle.__enter__()
+            return self
+
+        def __exit__(self, *error: object) -> None:
+            self.handle.__exit__(*error)
+
+        def write(self, data: bytes) -> int:
+            self.handle.write(data[:7])
+            raise OSError("short chart write")
+
+    def open_with_failure(path: Path, mode: str = "r", *args: Any, **kwargs: Any) -> Any:
+        handle = open_file(path, mode, *args, **kwargs)
+        if path.parent == tmp_path and mode in {"wb", "xb"}:
+            return InterruptedWrite(handle)
+        return handle
+
+    monkeypatch.setattr(Path, "open", open_with_failure)
+    assert chart.main(["--plan", "unused.json", "--output", str(output)]) == 1
+    assert json.loads(capsys.readouterr().out) == {"ok": False, "error": "short chart write"}
+    assert output.read_bytes() == original and list(tmp_path.iterdir()) == [output]
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX link and file mode control")
+def test_staged_chart_bytes_keep_an_existing_output_link_and_mode(tmp_path: Path) -> None:
+    target = tmp_path / "destination.svg"
+    target.write_bytes(b"old")
+    target.chmod(0o640)
+    output = tmp_path / "chart.svg"
+    output.symlink_to(target.name)
+
+    io_utils.write_bytes(output, b"<svg>binary\r\nbytes</svg>")
+
+    assert output.is_symlink() and output.read_bytes() == b"<svg>binary\r\nbytes</svg>"
+    assert stat.S_IMODE(target.stat().st_mode) == 0o640

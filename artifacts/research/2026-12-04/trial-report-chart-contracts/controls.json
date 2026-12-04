@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "candidate_source_sha256": {
+    "docs/agent-trial-protocol.md": "7eb8096a85882725ffbdd03218f820ab9a97070ffde854062f6fdf4657c18204",
+    "tests/test_deterministic_writes.py": "0ed05dba47a83696dec8637a376918e8bda8d654c09a7becd7e15839b496dd12",
+    "tests/test_render_multi_task_chart.py": "5c8af8125b43d7eb1a0ba106a7e7c2d7b8906986b52d90f87b2cf26c4ad3dfa0",
+    "tests/test_render_token_chart.py": "883106abb54980effd579d65c1f57d1d9bfdbe04efc694d7fe0a2b1ca95c786d",
+    "tests/test_summarize_multi_task_trials.py": "f80e361d5e453fd1a31208499872d2d2453999ac2ae6d47206cba08df5f2aa06",
+    "tools/_lib_b/io_utils.py": "85d3402940b44e3715756fc29f02d2d9cc888c6266eb80e3b8f61c439ce3d744",
+    "tools/_trial_summary.py": "28f69050dcd34c111d0c9112402d6e3c565df19dc64b0df10278d6adf3490965",
+    "tools/render_multi_task_chart.py": "6b22291c7ef4a00a3de106ba83b87fb8c87802aa2dbc7700f84b5ff53a05f4b5",
+    "tools/render_token_chart.py": "25f340d574b50b9208f78f46d101f38385e0e28c33ee38ca236bac6347d114e0",
+    "tools/summarize_multi_task_trials.py": "8ddfa6cab0a94f9fca4fe6725d36f26ecddf67291d23662d830fd89bb5092473"
+  },
+  "baseline_source_sha256": {
+    "docs/agent-trial-protocol.md": "fa71c21deacbb5fed036f7f7e6ba5a84f2d8d2c7903a8d34f0cc200ade97886d",
+    "tests/test_deterministic_writes.py": "4c6ceb9e28425683c657d5b354450ee7ab8dfb1133b22dda73cf107710ff7c53",
+    "tests/test_render_multi_task_chart.py": "87d8e6d6a726dae84c8b43b696fb9ccf6bd68b8ed61498d5a1e3a6224a558520",
+    "tests/test_render_token_chart.py": "0f7fbbb4a01b9b4d5b64e174d4cb854724769ba19b96f45e2fa3ab331d8ba3d9",
+    "tests/test_summarize_multi_task_trials.py": "daff89c8322cc07eafd99113eccd7bbc528a3a344330673b453fad63b002325b",
+    "tools/_lib_b/io_utils.py": "055f0e6b12fc9b633720af536d7c853a3b9293ca3ea3d2c169a5031a8f6d5825",
+    "tools/_trial_summary.py": "cf1ca87ca54aa1417d2ea958546d0fd3dff03070dcdf6605da395dc2114fe2c8",
+    "tools/render_multi_task_chart.py": "2e99ecf2258acafd9de649d30cf8e96a0fc81b2648d598c1ec474db8fe0042d9",
+    "tools/render_token_chart.py": "624886ffe55d1faed8517b4783e611854f8e358710824999f37a04807f241e54",
+    "tools/summarize_multi_task_trials.py": "c2eb1155d6b8ff9aa6c1b3143dd337045e8c39e6ea150191da2ad0108e9b5ead"
+  },
+  "baseline_failed_regressions": 8,
+  "candidate_focused_tests_passed": 164,
+  "candidate_focused_subtests_passed": 6,
+  "report_python": "3.14.10",
+  "matplotlib": "3.11.2",
+  "type_targets": [
+    "Python 3.11 Linux",
+    "Python 3.14 Windows"
+  ],
+  "public_callable_contracts": 29,
+  "public_parameter_sections": 26,
+  "retained_report": {
+    "plan_sha256": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5",
+    "retained_report_sha256": "e0c0f86e433e1c71c9e20e3c6a165f975d18822bc23fa4af7efcb1f63e8d9d44",
+    "matching_svg_bytes": {
+      "default-difference": {
+        "bytes": 11343,
+        "sha256": "522f6f578606a21e9113920bf4704659c4228a82a6e4e6ce6b341b90045c53e1"
+      },
+      "default-paired": {
+        "bytes": 13259,
+        "sha256": "8698c046312f41a19d1587aada8318507412554a6fc19896750d518fae5a8b45"
+      },
+      "default-tokens": {
+        "bytes": 18796,
+        "sha256": "bfc1b9eb67c7f48c11353a912a7f9bc20b77c28cb1f4e84afa891afe40107f79"
+      },
+      "improved-difference": {
+        "bytes": 10255,
+        "sha256": "e4056ce087d91ab92244ed29c6824f7509060fe76c8f5716c2af296d58e79b20"
+      },
+      "improved-paired": {
+        "bytes": 11167,
+        "sha256": "11f04b2cd82af8e1f4678e82f25363e1a426c81d0bac33de5b1f88990e8af2fd"
+      },
+      "improved-tokens": {
+        "bytes": 16426,
+        "sha256": "f39a00185b26a0ede3aa77fdc434a27c3a733316ecf15491a3f23714611d050c"
+      },
+      "karpathy-difference": {
+        "bytes": 10255,
+        "sha256": "f10d6aad2eb4231229ce87f1bee521866e07fee248f53f2f40c205230665627b"
+      },
+      "karpathy-paired": {
+        "bytes": 11167,
+        "sha256": "363139638dc7faa969ec3a5eef93b618c4898a5c7f9fbe0ecfed2bad287bc2d9"
+      },
+      "karpathy-tokens": {
+        "bytes": 16399,
+        "sha256": "7da7adcee019a1db5ee2cc7d72272e0375536e8ee4e77d06d9740f4750899327"
+      }
+    },
+    "new_model_attempts": 0
+  },
+  "ordered_pair_projections": {
+    "baseline": {
+      "projection_calls": 4,
+      "attempt_rows": 24,
+      "plan_sha256": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5",
+      "sha256": "e0c0f86e433e1c71c9e20e3c6a165f975d18822bc23fa4af7efcb1f63e8d9d44",
+      "task_count": 1
+    },
+    "candidate": {
+      "projection_calls": 2,
+      "attempt_rows": 12,
+      "plan_sha256": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5",
+      "sha256": "e0c0f86e433e1c71c9e20e3c6a165f975d18822bc23fa4af7efcb1f63e8d9d44",
+      "task_count": 1
+    }
+  },
+  "official_references": [
+    "https://json-schema.org/understanding-json-schema/reference/boolean",
+    "https://docs.python.org/3.14/library/stdtypes.html#boolean-type-bool",
+    "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html",
+    "https://docs.python.org/3.14/library/os.html#os.replace",
+    "https://docs.python.org/3.14/library/resource.html#resource.RLIMIT_FSIZE"
+  ],
+  "new_counted_model_attempts": 0,
+  "chart_output_publication": {
+    "schema_version": 1,
+    "enforced_linux_file_size_bytes": 1024,
+    "results": {
+      "baseline-render_multi_task_chart": {
+        "exit_status": 1,
+        "output_size": 1024,
+        "original_preserved": false,
+        "staging_removed": true
+      },
+      "baseline-render_token_chart": {
+        "exit_status": 1,
+        "output_size": 1024,
+        "original_preserved": false,
+        "staging_removed": true
+      },
+      "candidate-render_multi_task_chart": {
+        "exit_status": 1,
+        "output_size": 32,
+        "original_preserved": true,
+        "staging_removed": true
+      },
+      "candidate-render_token_chart": {
+        "exit_status": 1,
+        "output_size": 32,
+        "original_preserved": true,
+        "staging_removed": true
+      }
+    }
+  },
+  "source_baseline": "0bd596572511eb19336eddcd3f7a22bc9f9d5a59"
+}

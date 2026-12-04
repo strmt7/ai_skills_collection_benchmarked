@@ -841,10 +841,19 @@ def test_boolean_and_integer_condition_parameters_are_not_equivalent():
         summary_core.aggregate([first, second], [yes, one])
 
 
-def test_historical_example_revalidates_recorded_attempts():
+def test_historical_example_revalidates_recorded_attempts(monkeypatch):
     root = Path(__file__).resolve().parents[1]
     plan = root / "benchmarks/agent-effectiveness/development/multi-task-historical-example.json"
+    pair_projections = []
+
+    def count_pair_projections(attempts, conditions):
+        if conditions == {"default", "candidate"}:
+            pair_projections.append(len(attempts))
+        return compare_blocks(attempts, conditions)
+
+    monkeypatch.setattr(summary_core, "compare_blocks", count_pair_projections)
     result = target.run_plan(plan)
+    assert pair_projections == [6, 6]
     assert result["task_count"] == 1
     assert result["tasks"][0]["attempt_status_counts"]["default"]["task_passed"] == 3
     assert result["tasks"][0]["provider_model_snapshots"]["default"]["unavailable_attempts"] == 3

@@ -801,8 +801,12 @@ planned task in that comparison is scored. Unscored tasks remain counted, and
 points may overlap. When outcomes are unscored, a separate line shows their
 hypothetical sensitivity bounds; it is not a confidence interval. The chart
 recomputes those bounds and status counts from the recorded attempts before
-rendering. The offline-validation workflow tests and uploads a chart
-for the historical example; it shows no demonstrated advantage. Rendering
+rendering. Recorded counts and rational score components use JSON integers.
+The charts compare recorded summaries with recomputed values, including their
+JSON types. For a non-default baseline, the combined report reuses each
+verified pair for both outcomes and planned order. Each chart stages the
+complete SVG before replacing a file. Offline validation tests and uploads a
+chart for the historical example, which shows no demonstrated advantage. Rendering
 checks require the reports dependencies and run in that workflow's report job.
 The chart also counts attempts without snapshot metadata and distinct reported
 snapshot identifiers. These are reported metadata, not independently verified

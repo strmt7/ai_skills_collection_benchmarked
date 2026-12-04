@@ -332,7 +332,6 @@
         "included/improved/skills/verification-loop-shell-status/SKILL.md",
         "included/improved/skills/verification-loop-shell-status/provenance/original-SKILL.md",
         "included/improved/skills/verification-loop-shell-status/references/native-command-status.md",
-        "tests/test_deterministic_writes.py",
         "tests/test_select_testeval_tasks.py",
         "tools/select_testeval_tasks.py"
       ]
@@ -1005,7 +1004,6 @@
       },
       "sources": [
         "tools/_trial_comparisons.py",
-        "tools/_trial_summary.py",
         "artifacts/research/2026-12-03/matched-trial-report-publication/reproduce.py"
       ]
     },
@@ -1140,9 +1138,7 @@
       },
       "sources": [
         "tools/summarize_agent_trials.py",
-        "tools/summarize_multi_task_trials.py",
         "tests/test_summarize_agent_trials.py",
-        "docs/agent-trial-protocol.md",
         "docs/research-skillsbench-simpo.md"
       ]
     },
@@ -1153,7 +1149,6 @@
         "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133"
       },
       "sources": [
-        "tools/_lib_b/io_utils.py",
         "tests/test_catalog_publication.py",
         "tools/_lib_b/dependency_graphs.py",
         "tests/test_dependency_graph_refresh.py"
@@ -1370,9 +1365,7 @@
       "sources": [
         "docs/benchmarks.md",
         "docs/coverage.md",
-        "docs/development-history.md",
         "docs/development-implementation-guide.md",
-        "docs/development-status.md",
         "docs/installation.md",
         "docs/skill-improvement-method.md",
         "tests/test_coverage_bundle.py",
@@ -1383,6 +1376,27 @@
         "tools/create_source_proof_batch.py",
         "tools/package_skills.py",
         "tools/validate_coverage_bundle.py"
+      ]
+    },
+    {
+      "id": "trial-report-chart-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/trial-report-chart-contracts/review.json",
+        "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_deterministic_writes.py",
+        "tests/test_render_multi_task_chart.py",
+        "tests/test_render_token_chart.py",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/_lib_b/io_utils.py",
+        "tools/_trial_summary.py",
+        "tools/render_multi_task_chart.py",
+        "tools/render_token_chart.py",
+        "tools/summarize_multi_task_trials.py"
       ]
     }
   ],
@@ -1980,6 +1994,7 @@
       "superseded_sources": [
         "docs/benchmark-execution-plan.md",
         "included/improved/skills/eval-harness-integrity/SKILL.md",
+        "tests/test_deterministic_writes.py",
         "tools/_lib_b/io_utils.py"
       ]
     },
@@ -2979,6 +2994,7 @@
         "docs/development-status.md",
         "tests/test_summarize_agent_trials.py",
         "tools/_lib_b/io_utils.py",
+        "tools/_trial_summary.py",
         "tools/summarize_agent_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
@@ -3137,11 +3153,13 @@
         "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a"
       },
       "superseded_sources": [
+        "docs/agent-trial-protocol.md",
         "docs/coverage.md",
         "docs/development-history.md",
         "docs/development-status.md",
         "tests/test_coverage_bundle.py",
         "tools/record_coverage_shard.py",
+        "tools/summarize_multi_task_trials.py",
         "tools/validate_coverage_bundle.py"
       ]
     },
@@ -3165,7 +3183,8 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/development.md",
-        "tools/_catalog_publication.py"
+        "tools/_catalog_publication.py",
+        "tools/_lib_b/io_utils.py"
       ]
     },
     {
@@ -3243,6 +3262,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
         "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
+        "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18"
       },
       "superseded_sources": [
         "docs/development-history.md",

@@ -9,19 +9,33 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+from _lib_b.io_utils import write_bytes
 from _trial_comparisons import TOKEN_KEYS, compare_blocks
-from _trial_summary import summarize_paired_tokens
+from _trial_summary import same_report_value, summarize_paired_tokens
 from render_multi_task_chart import snapshot_pair_labels, snapshot_summary
 from summarize_multi_task_trials import run_plan
 
 
 def token_rows(report: dict[str, Any]) -> list[tuple[str, dict[str, list[Fraction]], Any, int, int, int, int]]:
-    """Recompute matched pairs and task-weighted summaries before rendering."""
+    """Recompute matched token pairs and task-weighted chart summaries.
+
+    Parameters
+    ----------
+    report : dict
+        Verified task report containing the attempts and reported token comparisons.
+
+    Returns
+    -------
+    list[tuple]
+        Condition labels, per-task token differences, optional means, and
+        comparable and planned task and block counts.
+    """
     conditions = set(report["comparisons"]) | {"default"}
     tasks = report["tasks"]
     if (
         len(conditions) < 2
         or not tasks
+        or type(report["task_count"]) is not int
         or report["task_count"] != len(tasks)
         or report["quality_superiority_established"] is not False
         or set(report["token_comparisons"]) != conditions - {"default"}
@@ -30,7 +44,7 @@ def token_rows(report: dict[str, Any]) -> list[tuple[str, dict[str, list[Fractio
     inputs = []
     for task in tasks:
         attempts = task["attempts"]
-        if task["block_comparison"] != compare_blocks(attempts, conditions):
+        if not same_report_value(task["block_comparison"], compare_blocks(attempts, conditions)):
             raise ValueError("Matched blocks disagree with attempts")
         inputs.append(
             {
@@ -45,7 +59,7 @@ def token_rows(report: dict[str, Any]) -> list[tuple[str, dict[str, list[Fractio
     rows = []
     for condition in sorted(conditions - {"default"}):
         comparison = summarize_paired_tokens(inputs, condition)
-        if report["token_comparisons"][condition] != comparison:
+        if not same_report_value(report["token_comparisons"][condition], comparison):
             raise ValueError("Token summaries disagree with matched blocks")
         values: dict[str, list[Fraction]] = {key: [] for key in TOKEN_KEYS}
         for task in comparison["tasks"]:
@@ -74,7 +88,18 @@ def token_rows(report: dict[str, Any]) -> list[tuple[str, dict[str, list[Fractio
 
 
 def render_svg(report: dict[str, Any]) -> bytes:
-    """Plot observed task means; omit the overall mean when any task is incomplete."""
+    """Render observed task means and an overall mean when all tasks qualify.
+
+    Parameters
+    ----------
+    report : dict
+        Verified report containing task-level token comparisons.
+
+    Returns
+    -------
+    bytes
+        SVG with paired token differences, coverage, and limitations.
+    """
     import matplotlib
 
     matplotlib.use("Agg")
@@ -176,6 +201,13 @@ def render_svg(report: dict[str, Any]) -> bytes:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Create the token chart command's argument parser.
+
+    Returns
+    -------
+    ArgumentParser
+        Parser for the plan, output, and check mode.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -184,6 +216,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Render or verify the token chart and print its result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, with None using the process arguments.
+
+    Returns
+    -------
+    int
+        Zero on success and one for verification, rendering, or file errors.
+    """
     args = build_parser().parse_args(argv)
     try:
         report = run_plan(args.plan)
@@ -192,8 +236,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.output.read_bytes().replace(b"\r\n", b"\n") != rendered.replace(b"\r\n", b"\n"):
                 raise ValueError("Chart differs from the current verified report")
         else:
-            args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_bytes(rendered)
+            write_bytes(args.output, rendered)
     except (OSError, ValueError, KeyError, TypeError, ImportError) as exc:
         print(json.dumps({"ok": False, "error": str(exc)}))
         return 1

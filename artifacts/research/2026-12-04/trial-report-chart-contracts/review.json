@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "0bd596572511eb19336eddcd3f7a22bc9f9d5a59",
+  "scope": "Typed chart report values, paired projections, staged SVG replacement, and reporting function contracts.",
+  "source_sha256": {
+    "docs/agent-trial-protocol.md": "7eb8096a85882725ffbdd03218f820ab9a97070ffde854062f6fdf4657c18204",
+    "docs/development-history.md": "82046b38c53308719538155ea8b6a7aa01dc00c2bd39b6e97e29414c35ecb3bc",
+    "docs/development-status.md": "eac9d2542e1f71c3b1250268e41a9c79db1ad5b7021f8183954eb2364dbc4daf",
+    "tests/test_deterministic_writes.py": "0ed05dba47a83696dec8637a376918e8bda8d654c09a7becd7e15839b496dd12",
+    "tests/test_render_multi_task_chart.py": "5c8af8125b43d7eb1a0ba106a7e7c2d7b8906986b52d90f87b2cf26c4ad3dfa0",
+    "tests/test_render_token_chart.py": "883106abb54980effd579d65c1f57d1d9bfdbe04efc694d7fe0a2b1ca95c786d",
+    "tests/test_summarize_multi_task_trials.py": "f80e361d5e453fd1a31208499872d2d2453999ac2ae6d47206cba08df5f2aa06",
+    "tools/_lib_b/io_utils.py": "85d3402940b44e3715756fc29f02d2d9cc888c6266eb80e3b8f61c439ce3d744",
+    "tools/_trial_summary.py": "28f69050dcd34c111d0c9112402d6e3c565df19dc64b0df10278d6adf3490965",
+    "tools/render_multi_task_chart.py": "6b22291c7ef4a00a3de106ba83b87fb8c87802aa2dbc7700f84b5ff53a05f4b5",
+    "tools/render_token_chart.py": "25f340d574b50b9208f78f46d101f38385e0e28c33ee38ca236bac6347d114e0",
+    "tools/summarize_multi_task_trials.py": "8ddfa6cab0a94f9fca4fe6725d36f26ecddf67291d23662d830fd89bb5092473"
+  },
+  "artifacts": {
+    "controls.json": "f9a336521e51c80c824f222e530fc293ec5130d1a17995c2aac1c1a3aeedb035"
+  },
+  "observations": [
+    "Five invalid encodings, one redundant projection control, and two truncated chart outputs reproduced on the preceding implementation.",
+    "The revised implementation passed 164 focused tests with the qualified Python 3.14 report dependencies.",
+    "The retained task report and all nine SVGs reproduced their exact bytes.",
+    "One verified projection per ordered pair supplies outcome and planned-order summaries.",
+    "A native Linux write limit left both existing SVGs unchanged and removed the staging files."
+  ]
+}

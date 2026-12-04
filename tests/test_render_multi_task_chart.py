@@ -92,6 +92,20 @@ def reference_fixture_report(*, incomplete: bool = False):
 
 
 class ChartRowsTests(unittest.TestCase):
+    def test_graph_requires_integer_fractions_and_comparison_counts(self):
+        for field in ("task denominator", "mean denominator", "planned count"):
+            with self.subTest(field=field):
+                report = fixture_report(single=True)
+                comparison = report["comparisons"]["candidate"]
+                if field == "task denominator":
+                    report["tasks"][0]["candidate_minus_default"]["candidate"]["denominator"] = True
+                elif field == "mean denominator":
+                    comparison["equal_task_weight_mean_difference"]["denominator"] = True
+                else:
+                    comparison["planned_tasks"] = True
+                with self.assertRaises(ValueError):
+                    target.graph_rows(report)
+
     def test_non_default_baseline_recomputes_direct_pair_from_attempts(self):
         report = reference_fixture_report()
         view = target.baseline_chart_view(report, "karpathy")

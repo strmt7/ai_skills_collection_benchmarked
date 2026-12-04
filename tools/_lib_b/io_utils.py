@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import stat
 from pathlib import Path
 from time import sleep
 from typing import Any
@@ -29,7 +30,7 @@ def _replace_file(source: Path, target: Path) -> None:
     os.replace(source, target)
 
 
-def _atomic_write_bytes(path: Path, data: bytes) -> None:
+def _atomic_write_bytes(path: Path, data: bytes, *, mode: int | None = None) -> None:
     """Write one complete artifact using a private staging file on the same filesystem."""
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(f".write-{uuid4().hex}.tmp")
@@ -38,12 +39,46 @@ def _atomic_write_bytes(path: Path, data: bytes) -> None:
         with handle:
             handle.write(data)
             handle.flush()
+            if mode is not None:
+                temporary.chmod(mode)
             # Some filesystems do not support fsync.
             with contextlib.suppress(OSError):
                 os.fsync(handle.fileno())
         _replace_file(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def write_bytes(path: Path, data: bytes) -> None:
+    """Stage exact binary data before replacing a generated file.
+
+    Parameters
+    ----------
+    path : Path
+        Destination path. Missing parent directories are created. Existing
+        links continue to point to the replaced destination.
+    data : bytes
+        Complete generated artifact bytes.
+
+    Raises
+    ------
+    OSError
+        If the destination cannot be resolved, staged, or replaced.
+    """
+    try:
+        destination = path.resolve()
+    except RuntimeError as error:
+        raise OSError(f"Cannot resolve output path: {path}") from error
+    try:
+        existing = destination.stat().st_mode
+    except FileNotFoundError:
+        mode = None
+    else:
+        if not stat.S_ISREG(existing):
+            path.write_bytes(data)
+            return
+        mode = existing & 0o777 if os.name != "nt" else None
+    _atomic_write_bytes(destination, data, mode=mode)
 
 
 def dumps_deterministic(data: Any) -> str:

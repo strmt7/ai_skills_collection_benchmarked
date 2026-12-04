@@ -57,6 +57,21 @@ def fixture_report(incomplete: bool = False):
 
 
 class TokenRowsTests(unittest.TestCase):
+    def test_numeric_equivalence_does_not_validate_token_encoding(self):
+        for field in ("task count", "block count", "ratio"):
+            with self.subTest(field=field):
+                report = fixture_report()
+                if field == "task count":
+                    report["task_count"] = 2.0
+                elif field == "block count":
+                    report["tasks"][0]["block_comparison"]["comparisons"]["candidate"]["planned_blocks"] = True
+                else:
+                    report["token_comparisons"]["candidate"]["equal_task_weight_mean_delta"]["input_tokens"][
+                        "denominator"
+                    ] = True
+                with self.assertRaises(ValueError):
+                    target.token_rows(report)
+
     def test_complete_and_incomplete_pairs(self):
         complete = target.token_rows(fixture_report())
         self.assertEqual(complete[0][1]["input_tokens"], [20, -10])

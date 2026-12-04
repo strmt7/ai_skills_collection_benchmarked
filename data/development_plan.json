@@ -766,6 +766,11 @@
           "path": "artifacts/research/2026-11-17/fixture-lifecycle/review-v2.json",
           "sha256": "3e3df833247abccf8ddbf98e70d400336b285745e57edcb4d19c8b7c50621753",
           "scope": "Independent functional runner and fixture checks qualify the instructions before new model tests. Current revision efficacy remains unmeasured."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/trial-report-chart-contracts/review.json",
+          "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f",
+          "scope": "Replayed report and chart evidence preserves benchmark contracts and recorded outcomes."
         }
       ],
       "dependency_scope": "Per study"
@@ -1392,6 +1397,11 @@
           "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
           "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
           "scope": "Consistent ZIP CLI and callable contracts, and a shorter handoff with complete component procedures."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/trial-report-chart-contracts/review.json",
+          "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f",
+          "scope": "Twenty-nine reporting functions document parameters and outputs with exact retained byte checks."
         }
       ]
     },

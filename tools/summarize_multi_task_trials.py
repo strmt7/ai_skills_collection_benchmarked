@@ -10,7 +10,7 @@ from typing import Any
 
 from _lib_b.hashing import sha256_file
 from _trial_declarations import declared_task_signatures
-from _trial_summary import aggregate, project_condition_pair, summarize_planned_order
+from _trial_summary import aggregate, summarize_planned_order
 from _trial_transcript import strict_json
 from summarize_agent_trials import summarize
 
@@ -80,36 +80,12 @@ def run_plan(path: Path) -> dict[str, Any]:
     task_signatures = [task for task, _ in signatures]
     if len(set(task_signatures)) != len(task_signatures):
         raise ValueError("Plan contains a duplicate declared task prompt and workspace")
-    result = aggregate(reports, definitions)
+    result = aggregate(reports, definitions, protocols=configs)
     result["plan_sha256"] = plan_hash
     result["planned_order_outcomes"] = {
         condition: summarize_planned_order(reports, configs, condition)
         for condition in sorted(set(definitions[0]) - {"default"})
     }
-    for baseline, candidates in result["non_default_comparisons"].items():
-        for candidate, comparison in candidates.items():
-            projected = project_condition_pair(reports, baseline, candidate)
-            projected_configs = [
-                {
-                    "conditions": {
-                        "default": config["conditions"][baseline],
-                        "candidate": config["conditions"][candidate],
-                    },
-                    "planned_order": [
-                        {
-                            "repetition": block["repetition"],
-                            "conditions": [
-                                "default" if name == baseline else "candidate"
-                                for name in block["conditions"]
-                                if name in {baseline, candidate}
-                            ],
-                        }
-                        for block in config["planned_order"]
-                    ],
-                }
-                for config in configs
-            ]
-            comparison["planned_order_outcomes"] = summarize_planned_order(projected, projected_configs, "candidate")
     result["limitations"].append(
         "Order groups describe planned relative positions, not verified execution order or an order effect; "
         "pooled blocks can be dependent and tasks may have unequal repetition counts."
@@ -128,7 +104,13 @@ def run_plan(path: Path) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Build the offline multi-task plan replay interface."""
+    """Build the offline multi-task plan replay interface.
+
+    Returns
+    -------
+    ArgumentParser
+        Parser requiring the frozen plan path.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
     return parser

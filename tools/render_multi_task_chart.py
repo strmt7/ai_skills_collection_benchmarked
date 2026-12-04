@@ -11,10 +11,12 @@ from pathlib import Path
 from textwrap import fill
 from typing import Any
 
+from _lib_b.io_utils import write_bytes
 from _trial_comparisons import OUTCOMES, STATUSES, compare_blocks
 from _trial_summary import (
     aggregate,
     missing_outcome_sensitivity,
+    same_report_value,
     summarize_paired_outcomes,
     summarize_snapshot_evidence,
 )
@@ -22,7 +24,21 @@ from summarize_multi_task_trials import run_plan
 
 
 def baseline_chart_view(report: dict[str, Any], baseline: str) -> dict[str, Any]:
-    """Recompute a chart view from attempts with an explicit non-default baseline."""
+    """Recompute a chart view for the selected baseline.
+
+    Parameters
+    ----------
+    report : dict
+        Complete task, attempt, and comparison report.
+    baseline : str
+        Declared condition used for the comparison.
+
+    Returns
+    -------
+    dict
+        Original report for the default condition, or a verified projection for
+        a different condition.
+    """
     if baseline == "default":
         return report
     if (
@@ -38,20 +54,18 @@ def baseline_chart_view(report: dict[str, Any], baseline: str) -> dict[str, Any]
     if not candidates:
         raise ValueError("A non-default baseline requires another non-default condition")
 
-    def same(left: Any, right: Any) -> bool:
-        return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(right, sort_keys=True, allow_nan=False)
-
     projected_definitions = {
         "default": definitions[baseline],
         **{name: definitions[name] for name in sorted(candidates)},
     }
     reports = []
     for task in report["tasks"]:
-        if not same(task["block_comparison"], compare_blocks(task["attempts"], set(definitions))):
+        if not same_report_value(task["block_comparison"], compare_blocks(task["attempts"], set(definitions))):
             raise ValueError("Recorded blocks disagree with attempts")
         for name in definitions:
             counts = Counter(attempt["status"] for attempt in task["attempts"] if attempt["condition"] == name)
-            if not same(task["attempt_status_counts"][name], {status: counts[status] for status in sorted(STATUSES)}):
+            observed = {status: counts[status] for status in sorted(STATUSES)}
+            if not same_report_value(task["attempt_status_counts"][name], observed):
                 raise ValueError("Recorded attempt counts disagree with attempts")
         attempts = [
             {**attempt, "condition": "default" if attempt["condition"] == baseline else attempt["condition"]}
@@ -85,12 +99,14 @@ def baseline_chart_view(report: dict[str, Any], baseline: str) -> dict[str, Any]
         if (
             direct["baseline"] != baseline
             or direct["candidate"] != candidate
-            or any(not same(direct[key], comparison[key]) for key in comparison)
-            or not same(direct["paired_outcomes"], projected["paired_outcomes"][candidate])
-            or not same(direct["missing_outcome_sensitivity"], projected["missing_outcome_sensitivity"][candidate])
-            or not same(direct["model_snapshot_evidence"], projected["model_snapshot_evidence"][candidate])
-            or not same(direct["paired_token_differences"], projected["token_comparisons"][candidate])
-            or not same(
+            or any(not same_report_value(direct[key], comparison[key]) for key in comparison)
+            or not same_report_value(direct["paired_outcomes"], projected["paired_outcomes"][candidate])
+            or not same_report_value(
+                direct["missing_outcome_sensitivity"], projected["missing_outcome_sensitivity"][candidate]
+            )
+            or not same_report_value(direct["model_snapshot_evidence"], projected["model_snapshot_evidence"][candidate])
+            or not same_report_value(direct["paired_token_differences"], projected["token_comparisons"][candidate])
+            or not same_report_value(
                 direct["task_differences"],
                 [
                     {"task_id": row["task_id"], "candidate_minus_baseline": row["candidate_minus_default"][candidate]}
@@ -104,8 +120,27 @@ def baseline_chart_view(report: dict[str, Any], baseline: str) -> dict[str, Any]
     return projected
 
 
+def _chart_fraction(value: dict[str, Any]) -> Fraction:
+    numerator, denominator = value["numerator"], value["denominator"]
+    if type(numerator) is not int or type(denominator) is not int:
+        raise ValueError("Chart fractions require integer numerator and denominator values")
+    return Fraction(numerator, denominator)
+
+
 def graph_rows(report: dict[str, Any]) -> list[tuple[str, list[Fraction], Fraction | None, int]]:
-    """Validate chart denominators and means against the verified task data."""
+    """Validate and prepare the task differences plotted for each condition.
+
+    Parameters
+    ----------
+    report : dict
+        Verified task report with comparisons and JSON-encoded fractions.
+
+    Returns
+    -------
+    list[tuple]
+        Condition name, scored differences, optional complete-task mean, and
+        planned task count in display order.
+    """
     conditions = sorted(report["comparisons"])
     tasks = report["tasks"]
     if (
@@ -121,13 +156,14 @@ def graph_rows(report: dict[str, Any]) -> list[tuple[str, list[Fraction], Fracti
         comparison = report["comparisons"][condition]
         values = [task["candidate_minus_default"][condition] for task in tasks]
         try:
-            scored = [Fraction(value["numerator"], value["denominator"]) for value in values if value is not None]
+            scored = [_chart_fraction(value) for value in values if value is not None]
             recorded = comparison["equal_task_weight_mean_difference"]
-            mean = Fraction(recorded["numerator"], recorded["denominator"]) if recorded is not None else None
+            mean = _chart_fraction(recorded) if recorded is not None else None
         except (ValueError, ZeroDivisionError) as exc:
             raise ValueError("Invalid chart fraction") from exc
         if (
-            len(values) != comparison["planned_tasks"]
+            any(type(comparison[key]) is not int for key in ("planned_tasks", "fully_scored_tasks", "unscored_tasks"))
+            or len(values) != comparison["planned_tasks"]
             or len(scored) != comparison["fully_scored_tasks"]
             or len(values) - len(scored) != comparison["unscored_tasks"]
             or any(not -1 <= value <= 1 for value in scored)
@@ -141,7 +177,18 @@ def graph_rows(report: dict[str, Any]) -> list[tuple[str, list[Fraction], Fracti
 
 
 def snapshot_summary(report: dict[str, Any]) -> tuple[int, int, int]:
-    """Count unavailable and distinct reported snapshots across all attempts."""
+    """Count unavailable and distinct reported snapshots across all attempts.
+
+    Parameters
+    ----------
+    report : dict
+        Report containing recorded attempts and optional snapshot identifiers.
+
+    Returns
+    -------
+    tuple[int, int, int]
+        Unavailable, total, and distinct reported snapshot counts.
+    """
     attempts = [attempt for task in report["tasks"] for attempt in task["attempts"]]
     if not attempts or any(not isinstance(attempt, dict) for attempt in attempts):
         raise ValueError("Chart requires recorded attempts")
@@ -152,16 +199,24 @@ def snapshot_summary(report: dict[str, Any]) -> tuple[int, int, int]:
 
 
 def snapshot_pair_labels(report: dict[str, Any]) -> dict[str, str]:
-    """Validate and describe snapshot evidence separately for each candidate."""
+    """Validate and describe snapshot evidence for each candidate.
+
+    Parameters
+    ----------
+    report : dict
+        Report containing recorded attempts and pair evidence.
+
+    Returns
+    -------
+    dict[str, str]
+        Display label for each comparison condition.
+    """
     conditions = set(report["comparisons"])
     if set(report["model_snapshot_evidence"]) != conditions:
         raise ValueError("Snapshot evidence condition set differs from the comparisons")
     for task in report["tasks"]:
-        recorded = json.dumps(task["block_comparison"], sort_keys=True, allow_nan=False)
-        recomputed = json.dumps(
-            compare_blocks(task["attempts"], conditions | {"default"}), sort_keys=True, allow_nan=False
-        )
-        if recorded != recomputed:
+        recomputed = compare_blocks(task["attempts"], conditions | {"default"})
+        if not same_report_value(task["block_comparison"], recomputed):
             raise ValueError("Snapshot evidence blocks disagree with attempts")
     descriptions = {
         "incomplete": "incomplete",
@@ -172,17 +227,7 @@ def snapshot_pair_labels(report: dict[str, Any]) -> dict[str, str]:
     for condition in sorted(conditions):
         evidence = summarize_snapshot_evidence(report["tasks"], condition)
         recorded = report["model_snapshot_evidence"][condition]
-        counts = (
-            "planned_pairs",
-            "same_reported_identifier_pairs",
-            "different_reported_identifier_pairs",
-            "incomplete_pairs",
-        )
-        if (
-            not isinstance(recorded, dict)
-            or any(type(recorded.get(key)) is not int for key in counts)
-            or recorded != evidence
-        ):
+        if not same_report_value(recorded, evidence):
             raise ValueError("Snapshot evidence disagrees with attempts")
         labels[condition] = (
             f"IDs: {descriptions[evidence['status']]}; pairs: "
@@ -193,7 +238,18 @@ def snapshot_pair_labels(report: dict[str, Any]) -> dict[str, str]:
 
 
 def sensitivity_ranges(report: dict[str, Any]) -> dict[str, tuple[Fraction, Fraction] | None]:
-    """Validate hypothetical missing-outcome bounds against recorded attempts."""
+    """Validate hypothetical missing-outcome bounds against recorded attempts.
+
+    Parameters
+    ----------
+    report : dict
+        Report containing recorded attempts and missing-outcome sensitivity.
+
+    Returns
+    -------
+    dict
+        Lower and upper bounds per condition, or None for a complete condition.
+    """
     conditions = set(report["comparisons"])
     if set(report["missing_outcome_sensitivity"]) != conditions:
         raise ValueError("Missing-outcome sensitivity condition set differs from the comparisons")
@@ -201,17 +257,13 @@ def sensitivity_ranges(report: dict[str, Any]) -> dict[str, tuple[Fraction, Frac
         for condition in conditions | {"default"}:
             counts = Counter(item["status"] for item in task["attempts"] if item["condition"] == condition)
             observed = {status: counts[status] for status in sorted(STATUSES)}
-            if json.dumps(task["attempt_status_counts"][condition], sort_keys=True) != json.dumps(
-                observed, sort_keys=True
-            ):
+            if not same_report_value(task["attempt_status_counts"][condition], observed):
                 raise ValueError("Missing-outcome status counts disagree with attempts")
     ranges = {}
     for condition in sorted(conditions):
         expected = missing_outcome_sensitivity(report["tasks"], condition)
         recorded = report["missing_outcome_sensitivity"][condition]
-        if json.dumps(recorded, sort_keys=True, allow_nan=False) != json.dumps(
-            expected, sort_keys=True, allow_nan=False
-        ):
+        if not same_report_value(recorded, expected):
             raise ValueError("Missing-outcome sensitivity disagrees with attempts")
         ranges[condition] = (
             (Fraction(**expected["equal_task_weight_lower"]), Fraction(**expected["equal_task_weight_upper"]))
@@ -222,7 +274,19 @@ def sensitivity_ranges(report: dict[str, Any]) -> dict[str, tuple[Fraction, Frac
 
 
 def paired_rows(report: dict[str, Any]) -> list[tuple[str, list[Fraction], int, int, dict[str, int]]]:
-    """Recompute paired outcomes from the attempts before displaying them."""
+    """Recompute paired outcomes from the verified attempts.
+
+    Parameters
+    ----------
+    report : dict
+        Report containing comparisons, attempts, and recorded paired outcomes.
+
+    Returns
+    -------
+    list[tuple]
+        Condition name, outcome fractions, planned task and block counts, and
+        counts of task-level outcome directions in display order.
+    """
     graph_rows(report)
     conditions = set(report["comparisons"])
     if set(report["paired_outcomes"]) != conditions:
@@ -231,9 +295,7 @@ def paired_rows(report: dict[str, Any]) -> list[tuple[str, list[Fraction], int, 
     rows = []
     for condition in sorted(conditions):
         expected = summarize_paired_outcomes(report["tasks"], condition)
-        if json.dumps(report["paired_outcomes"][condition], sort_keys=True, allow_nan=False) != json.dumps(
-            expected, sort_keys=True, allow_nan=False
-        ):
+        if not same_report_value(report["paired_outcomes"][condition], expected):
             raise ValueError("Paired outcomes disagree with the recorded attempts")
         values = [Fraction(**expected["equal_task_weight_block_fractions"][outcome]) for outcome in OUTCOMES]
         if sum(values, Fraction()) != 1 or any(value < 0 for value in values):
@@ -251,7 +313,18 @@ def paired_rows(report: dict[str, Any]) -> list[tuple[str, list[Fraction], int, 
 
 
 def render_paired_svg(report: dict[str, Any]) -> bytes:
-    """Show the equally task-weighted composition of matched outcomes."""
+    """Render the equally task-weighted composition of matched outcomes.
+
+    Parameters
+    ----------
+    report : dict
+        Verified chart report for the selected baseline.
+
+    Returns
+    -------
+    bytes
+        SVG with outcome composition, coverage, and limitations.
+    """
     import matplotlib
 
     matplotlib.use("Agg")
@@ -374,7 +447,18 @@ def render_paired_svg(report: dict[str, Any]) -> bytes:
 
 
 def render_svg(report: dict[str, Any]) -> bytes:
-    """Show each scored task and any fully observed equal-task-weight mean."""
+    """Render scored task differences and any fully observed task-weighted mean.
+
+    Parameters
+    ----------
+    report : dict
+        Verified chart report for the selected baseline.
+
+    Returns
+    -------
+    bytes
+        SVG with task differences, comparison means, and limitations.
+    """
     import matplotlib
 
     matplotlib.use("Agg")
@@ -492,6 +576,13 @@ def render_svg(report: dict[str, Any]) -> bytes:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Create the multi-task chart command's argument parser.
+
+    Returns
+    -------
+    ArgumentParser
+        Parser for the plan, output, selected baseline, view, and check mode.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -502,6 +593,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Render or verify the selected multi-task chart and print its result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments, with None using the process arguments.
+
+    Returns
+    -------
+    int
+        Zero on success and one for verification, rendering, or file errors.
+    """
     args = build_parser().parse_args(argv)
     try:
         report = baseline_chart_view(run_plan(args.plan), args.baseline)
@@ -510,8 +613,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.output.read_bytes().replace(b"\r\n", b"\n") != rendered.replace(b"\r\n", b"\n"):
                 raise ValueError("Chart differs from the current verified report")
         else:
-            args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_bytes(rendered)
+            write_bytes(args.output, rendered)
     except (OSError, ValueError, KeyError, TypeError, ImportError) as exc:
         print(json.dumps({"ok": False, "error": str(exc)}))
         return 1

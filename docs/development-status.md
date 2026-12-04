@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `e378f5860dfad2f6c5ffe9c9f6c3739fd759aa05` as its published code baseline. The current update reuses committed coverage source evidence, aligns package limits, and protects the archived source-proof batch. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e378f5860dfad2f6c5ffe9c9f6c3739fd759aa05) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `0bd596572511eb19336eddcd3f7a22bc9f9d5a59` as its published code baseline. The current update verifies chart report values, reuses paired attempt projections, and stages SVG output before replacement. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/0bd596572511eb19336eddcd3f7a22bc9f9d5a59) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -114,6 +114,13 @@ registry-dependent lock re-resolution step and the cached package setup path.
 [Development setup](development.md#set-up-validation-from-a-fresh-clone)
 
 ## Reporting and command examples
+
+Both chart commands verify the encoded types of recorded counts and fractions.
+The historical multi-task report and all nine SVGs reproduced their exact bytes.
+The number of non-default pair projections fell from four to two.
+Both chart commands preserved existing output after a write reached a Linux file
+size limit.
+[Chart and report controls](../artifacts/research/2026-12-04/trial-report-chart-contracts/controls.json)
 
 The reporting check replayed nine archived attempts offline. All six fresh
 report files matched byte for byte before and after the refactor. The
