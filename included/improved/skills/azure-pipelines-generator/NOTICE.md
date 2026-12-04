@@ -12,3 +12,10 @@ example runs staging on the production branch so production can require it in
 the same run. The upstream files remain available in [guide provenance](provenance/original.SKILL.md),
 [Go example provenance](provenance/original-go-cicd.yml), and
 [multi-stage example provenance](provenance/original-multi-stage-cicd.yml).
+
+The collection separates alternative YAML examples, distinguishes macro and
+template evaluation, and declares the inputs used by the Node step template.
+The pinned collection reference bytes are retained alongside the updates.
+[YAML schema](provenance/original-yaml-schema.md) · [Templates guide](provenance/original-templates-guide.md) · [Best practices](provenance/original-best-practices.md)
+
+The collection documents platform-specific artifact tasks and real task inputs. [Task reference provenance](provenance/original-tasks-reference.md)

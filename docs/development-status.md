@@ -1,10 +1,10 @@
 # Development status and implementation handoff
 
-This handoff uses `7ce1a865f5c65c5f3a239964ee12c8c13291d7f7` as its published code baseline. The current update restores review coverage reporting and verifies detached Azure Pipelines delivery. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/7ce1a865f5c65c5f3a239964ee12c8c13291d7f7) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `0b74c63bf1953956fadb3a09947a127e0845e853` as its published code baseline. The current update verifies Azure task inputs and reference examples. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/0b74c63bf1953956fadb3a09947a127e0845e853) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
-- The catalog contains 673 skills across 15 categories. The maintained manifest covers 32 overlays and 203 files. The effective ledger records 34 completed, 279 active, and 360 pending research reviews. Revision has 10 completed, 54 active, 602 pending, and 7 inapplicable entries. Evaluation has 6 active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- The catalog contains 673 skills across 15 categories. The maintained manifest covers 32 overlays and 208 files. The effective ledger records 34 completed, 279 active, and 360 pending research reviews. Revision has 10 completed, 54 active, 602 pending, and 7 inapplicable entries. Evaluation has 6 active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - Native CPU controls exported, verified, and extracted all 29 portable maintained packages together in a 268-file ZIP payload. The archive preserves original instructions, notices, and raw Git identities. Aggregate distribution licensing and Python distribution contents still need an owner decision. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
 - Codex 0.174.0 discovered all six expected entries in each of two isolated installations. The empty control returned zero package entries. The Linux crawler admission verified 97 installed distributions, 87 provider source files, and 289 browser files. Six official public pages have native, scope-reviewed captures. [Offline client controls](../artifacts/research/2026-12-04/evidence-index-and-link-report/controls.json) · [Linux crawler controls](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json)
@@ -17,6 +17,8 @@ This handoff uses `7ce1a865f5c65c5f3a239964ee12c8c13291d7f7` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The Azure references now separate alternative YAML examples, keep template IDs independent of version labels, select artifact tasks by Azure DevOps product, and preserve test reports after failures. The four optional guides use 15,144 pinned WordPiece tokens. The source index is available on demand. [Reference controls](../artifacts/research/2026-12-04/azure-pipelines-reference-contracts/controls.json)
 
 The maintained Azure Pipelines guide selects pull-request behavior by
 repository provider and loads references on demand. The basic CI route

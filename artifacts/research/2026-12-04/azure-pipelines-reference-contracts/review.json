@@ -1,0 +1,822 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "0b74c63bf1953956fadb3a09947a127e0845e853",
+  "scope": "Scoped Azure YAML reference examples, task contracts, template identifiers, and portable provider source links.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "c09bb9daa70d779d3cb0bb174b4db93b8f5a2858c3e0157c3638bc7d37e7b289",
+    "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json": "76461a6f2a97cd3fddede686310694d379ffdf124fa1798fb4f9de45e4d86c09",
+    "docs/development-history.md": "0901b399f14493298e2246c1cf817e2d494968a7c4d099d40f6c9de30b866960",
+    "docs/development-status.md": "51755659ffa431ab36dbab2b13b47ca2de413341fd528b4cf06e38facd878500",
+    "included/improved/skills/azure-pipelines-generator/NOTICE.md": "71402b67ba894cfb398368fb8511d125a46e9386a98f6933b1e83149dcbb9a68",
+    "included/improved/skills/azure-pipelines-generator/docs/best-practices.md": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215",
+    "included/improved/skills/azure-pipelines-generator/docs/provider-sources.md": "db812339a2a81cbac688b339f3fce0a7ae1e53b9e41dd3a7decfdd2338bffbad",
+    "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6",
+    "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1",
+    "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f",
+    "included/improved/skills/azure-pipelines-generator/provenance/original-best-practices.md": "68406f1b714566e09847706a41e92d4b7ac8d568dc5356be94f8b72b2cd8a8b4",
+    "included/improved/skills/azure-pipelines-generator/provenance/original-tasks-reference.md": "5a6b77baa1382e08aad8276fe854f4a7da81a5f0d55c0151828f008aad795cc3",
+    "included/improved/skills/azure-pipelines-generator/provenance/original-templates-guide.md": "7d9e680f925e80223311a67484ed7c5ca0ab160d7de39cbcdb45b9e99bdf047a",
+    "included/improved/skills/azure-pipelines-generator/provenance/original-yaml-schema.md": "6ee93b930e9c49a4fce5c3477d3185ad140cc975fa0fb9e5a4efeb6377fe904f",
+    "tests/test_azure_pipeline_examples.py": "7da33845d0979321c7580a5119c0c4dc06c20430405564d9c5f0dc0de0018d1b"
+  },
+  "artifacts": {
+    "controls.json": "e0377e7618ce54999209c88280e6d2f4ea1b311d27b5ff95741b3ee6fa087e75"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 1,
+      "last_line": 21,
+      "sha256": "68406f1b714566e09847706a41e92d4b7ac8d568dc5356be94f8b72b2cd8a8b4"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 173,
+      "last_line": 356,
+      "sha256": "68406f1b714566e09847706a41e92d4b7ac8d568dc5356be94f8b72b2cd8a8b4"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 457,
+      "last_line": 575,
+      "sha256": "68406f1b714566e09847706a41e92d4b7ac8d568dc5356be94f8b72b2cd8a8b4"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 35,
+      "last_line": 74,
+      "sha256": "5a6b77baa1382e08aad8276fe854f4a7da81a5f0d55c0151828f008aad795cc3"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 128,
+      "last_line": 205,
+      "sha256": "5a6b77baa1382e08aad8276fe854f4a7da81a5f0d55c0151828f008aad795cc3"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 355,
+      "last_line": 438,
+      "sha256": "5a6b77baa1382e08aad8276fe854f4a7da81a5f0d55c0151828f008aad795cc3"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 575,
+      "last_line": 635,
+      "sha256": "5a6b77baa1382e08aad8276fe854f4a7da81a5f0d55c0151828f008aad795cc3"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 29,
+      "last_line": 150,
+      "sha256": "7d9e680f925e80223311a67484ed7c5ca0ab160d7de39cbcdb45b9e99bdf047a"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 410,
+      "last_line": 495,
+      "sha256": "7d9e680f925e80223311a67484ed7c5ca0ab160d7de39cbcdb45b9e99bdf047a"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 682,
+      "last_line": 714,
+      "sha256": "7d9e680f925e80223311a67484ed7c5ca0ab160d7de39cbcdb45b9e99bdf047a"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 1,
+      "last_line": 205,
+      "sha256": "6ee93b930e9c49a4fce5c3477d3185ad140cc975fa0fb9e5a4efeb6377fe904f"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 232,
+      "last_line": 267,
+      "sha256": "6ee93b930e9c49a4fce5c3477d3185ad140cc975fa0fb9e5a4efeb6377fe904f"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 401,
+      "last_line": 456,
+      "sha256": "6ee93b930e9c49a4fce5c3477d3185ad140cc975fa0fb9e5a4efeb6377fe904f"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 473,
+      "last_line": 600,
+      "sha256": "6ee93b930e9c49a4fce5c3477d3185ad140cc975fa0fb9e5a4efeb6377fe904f"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 715,
+      "last_line": 747,
+      "sha256": "6ee93b930e9c49a4fce5c3477d3185ad140cc975fa0fb9e5a4efeb6377fe904f"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_azure_pipeline_examples.py",
+      "first_line": 1,
+      "last_line": 228,
+      "sha256": "7da33845d0979321c7580a5119c0c4dc06c20430405564d9c5f0dc0de0018d1b"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/provider-sources.md",
+      "first_line": 1,
+      "last_line": 63,
+      "sha256": "db812339a2a81cbac688b339f3fce0a7ae1e53b9e41dd3a7decfdd2338bffbad"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 7,
+      "last_line": 10,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 168,
+      "last_line": 168,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 172,
+      "last_line": 173,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 177,
+      "last_line": 178,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 181,
+      "last_line": 185,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 187,
+      "last_line": 187,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 189,
+      "last_line": 190,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 195,
+      "last_line": 197,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 199,
+      "last_line": 199,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 201,
+      "last_line": 201,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 205,
+      "last_line": 205,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 207,
+      "last_line": 208,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 212,
+      "last_line": 212,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 216,
+      "last_line": 217,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 223,
+      "last_line": 225,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 229,
+      "last_line": 231,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 235,
+      "last_line": 236,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 373,
+      "last_line": 376,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 386,
+      "last_line": 387,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 390,
+      "last_line": 393,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 396,
+      "last_line": 397,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 401,
+      "last_line": 405,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 408,
+      "last_line": 409,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 413,
+      "last_line": 417,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 420,
+      "last_line": 421,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 423,
+      "last_line": 426,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 431,
+      "last_line": 439,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 441,
+      "last_line": 446,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 449,
+      "last_line": 450,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+      "first_line": 452,
+      "last_line": 454,
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 68,
+      "last_line": 69,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 73,
+      "last_line": 75,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 147,
+      "last_line": 147,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 149,
+      "last_line": 150,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 153,
+      "last_line": 153,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 156,
+      "last_line": 156,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 389,
+      "last_line": 390,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 403,
+      "last_line": 404,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 419,
+      "last_line": 420,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 425,
+      "last_line": 425,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 434,
+      "last_line": 434,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 436,
+      "last_line": 438,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 441,
+      "last_line": 443,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 446,
+      "last_line": 446,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 448,
+      "last_line": 449,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 595,
+      "last_line": 595,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 601,
+      "last_line": 604,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 622,
+      "last_line": 623,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "first_line": 627,
+      "last_line": 629,
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 59,
+      "last_line": 60,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 64,
+      "last_line": 65,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 68,
+      "last_line": 68,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 71,
+      "last_line": 71,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 74,
+      "last_line": 75,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 79,
+      "last_line": 79,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 81,
+      "last_line": 82,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 87,
+      "last_line": 88,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 90,
+      "last_line": 98,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 100,
+      "last_line": 100,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 104,
+      "last_line": 105,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 110,
+      "last_line": 112,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 121,
+      "last_line": 121,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 141,
+      "last_line": 144,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 148,
+      "last_line": 148,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 153,
+      "last_line": 153,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 421,
+      "last_line": 424,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 427,
+      "last_line": 427,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 430,
+      "last_line": 435,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 440,
+      "last_line": 440,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 444,
+      "last_line": 444,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 446,
+      "last_line": 448,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 451,
+      "last_line": 452,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 463,
+      "last_line": 465,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 471,
+      "last_line": 471,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 704,
+      "last_line": 706,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 708,
+      "last_line": 718,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 721,
+      "last_line": 721,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "first_line": 725,
+      "last_line": 727,
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 7,
+      "last_line": 9,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 71,
+      "last_line": 72,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 77,
+      "last_line": 78,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 80,
+      "last_line": 81,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 83,
+      "last_line": 83,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 88,
+      "last_line": 89,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 94,
+      "last_line": 94,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 96,
+      "last_line": 96,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 98,
+      "last_line": 99,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 148,
+      "last_line": 148,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 152,
+      "last_line": 153,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 155,
+      "last_line": 157,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 159,
+      "last_line": 159,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 166,
+      "last_line": 167,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 171,
+      "last_line": 173,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 176,
+      "last_line": 177,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 383,
+      "last_line": 386,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 390,
+      "last_line": 390,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 393,
+      "last_line": 395,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 449,
+      "last_line": 451,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 453,
+      "last_line": 459,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 462,
+      "last_line": 462,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 465,
+      "last_line": 465,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 469,
+      "last_line": 473,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 475,
+      "last_line": 478,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 482,
+      "last_line": 484,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 486,
+      "last_line": 488,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 490,
+      "last_line": 494,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 496,
+      "last_line": 497,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 503,
+      "last_line": 504,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 506,
+      "last_line": 507,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 509,
+      "last_line": 510,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 512,
+      "last_line": 514,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 516,
+      "last_line": 516,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 518,
+      "last_line": 518,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 520,
+      "last_line": 521,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+      "first_line": 650,
+      "last_line": 652,
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f"
+    }
+  ]
+}

@@ -65,10 +65,14 @@ Build, test, package, or publish a .NET Core project.
   displayName: 'Publish'
   inputs:
     command: 'publish'
-    projects: '**/*.csproj'
+    publishWebProjects: false
+    projects: 'src/App/App.csproj'
     arguments: '--configuration Release --output $(Build.ArtifactStagingDirectory)'
     zipAfterPublish: true
 ```
+
+Set `publishWebProjects: false` to select the project in `projects` explicitly.
+[.NET task inputs](provider-sources.md#dotnetcorecli-task)
 
 ### NuGetCommand@2
 
@@ -140,17 +144,16 @@ Select a Python version to run on an agent.
     architecture: 'x64'
 ```
 
-### Pip@1 / Script
+### Python dependency and test commands
 
-Install Python packages.
+Run pip and Pytest with the interpreter selected by `UsePythonVersion@0`.
+Include the project's test dependencies in the requirements file.
 
 ```yaml
-- script: |
-    python -m pip install --upgrade pip
-    pip install -r requirements.txt
+- script: python -m pip install -r requirements.txt
   displayName: 'Install dependencies'
 
-- script: pytest tests/ --junitxml=junit/test-results.xml
+- script: python -m pytest tests/ --junitxml=junit/test-results.xml
   displayName: 'Run tests'
 ```
 
@@ -383,7 +386,8 @@ Download build artifacts.
 
 ### PublishPipelineArtifact@1
 
-Publish artifacts (preferred over PublishBuildArtifacts).
+Publish pipeline artifacts on Azure DevOps Services. Use `PublishBuildArtifacts@1`
+for Azure DevOps Server. [Publish Pipeline Artifact](provider-sources.md#publish-pipeline-artifacts)
 
 ```yaml
 - task: PublishPipelineArtifact@1
@@ -396,7 +400,8 @@ Publish artifacts (preferred over PublishBuildArtifacts).
 
 ### DownloadPipelineArtifact@2
 
-Download pipeline artifacts (preferred over DownloadBuildArtifacts).
+Download pipeline artifacts on Azure DevOps Services. Use `DownloadBuildArtifacts@1`
+for Azure DevOps Server. [Download Pipeline Artifact](provider-sources.md#download-pipeline-artifacts)
 
 ```yaml
 - task: DownloadPipelineArtifact@2
@@ -411,11 +416,13 @@ Download pipeline artifacts (preferred over DownloadBuildArtifacts).
 
 ### PublishTestResults@2
 
-Publish test results.
+Match the result format and file glob to the test command. Publish available
+results when tests fail. [Test results task](provider-sources.md#publish-test-results)
 
 ```yaml
 - task: PublishTestResults@2
   displayName: 'Publish Test Results'
+  condition: succeededOrFailed()
   inputs:
     testResultsFormat: 'JUnit'
     testResultsFiles: '**/test-results.xml'
@@ -424,18 +431,22 @@ Publish test results.
     failTaskOnFailedTests: true
 ```
 
-### PublishCodeCoverageResults@1
+### PublishCodeCoverageResults@2
 
-Publish code coverage results.
+Point to the XML produced by the coverage tool. Set `pathToSources` when the
+coverage report stores relative source paths. Run `UseDotNet@2` earlier in the
+pipeline with the SDK version selected by the project.
 
 ```yaml
-- task: PublishCodeCoverageResults@1
-  displayName: 'Publish Code Coverage'
+- task: PublishCodeCoverageResults@2
+  displayName: Publish code coverage
+  condition: succeededOrFailed()
   inputs:
-    codeCoverageTool: 'Cobertura'
     summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/coverage.xml'
-    reportDirectory: '$(System.DefaultWorkingDirectory)/**/htmlcov'
+    pathToSources: '$(Build.SourcesDirectory)'
 ```
+
+[Code coverage task inputs and prerequisites](provider-sources.md#publish-code-coverage)
 
 ## Utility Tasks
 
@@ -581,18 +592,16 @@ Create a GitHub release.
 5. **Set timeouts**: Prevent hung tasks with timeoutInMinutes
 6. **Use service connections**: Store credentials in service connections, not in pipeline
 7. **Publish test results**: Always publish test results for visibility
-8. **Use artifact tasks**: Prefer PublishPipelineArtifact over PublishBuildArtifacts
+8. **Publish artifacts**: Select the artifact tasks for Azure DevOps Services or Server
 9. **Error handling**: Use continueOnError for non-critical tasks
 10. **Environment variables**: Pass sensitive data via env, not as task inputs
 
 ## Finding Task Documentation
 
-For detailed task documentation, use this order:
-
-1. **Context7**: Resolve library ID, then query task-specific docs.
-2. **Official Task Reference**: https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/
-3. **Task Source Code**: https://github.com/microsoft/azure-pipelines-tasks
-4. **Targeted web search**: `"[TaskName] Azure Pipelines task documentation"` (prefer Microsoft Learn URLs)
+Select the installed task major and the target Azure DevOps product. Verify
+required inputs and defaults in the official reference, then inspect the
+upstream task manifest when those details depend on the exact version.
+[Task reference](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/) · [Task source](https://github.com/microsoft/azure-pipelines-tasks)
 
 ## Task Versioning
 
@@ -610,26 +619,11 @@ Pin a known-compatible major version for your environment. Upgrade deliberately 
 
 ## Custom Tasks
 
-You can also create and use custom tasks from:
-- Azure DevOps Marketplace
-- Private extensions
-- YAML templates
-
-```yaml
-# Marketplace task
-- task: PublisherName.ExtensionName.TaskName@version
-
-# Template as reusable task
-- template: templates/my-custom-task.yml
-  parameters:
-    parameter1: value
-```
+Use the name or identifier and major version exposed by the installed
+extension. Use a step template to reuse YAML steps. [Step template schema](provider-sources.md#step-templates)
 
 ## Done Criteria
 
-Use of this reference is complete when:
-
-- The selected task examples match the requested pipeline mode.
-- Task majors are pinned and inputs are explicitly set where required.
-- Any missing-task assumptions or external-source lookups are documented.
-- The resulting pipeline is validated with `azure-pipelines-validator` (or documented manual fallback).
+Confirm task availability, required inputs, and output paths on the target
+pipeline. Record the validation checks and any provider assumptions.
+[Validation procedure](../SKILL.md#verify-and-return)

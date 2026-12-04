@@ -1494,17 +1494,13 @@
         "sha256": "f394cd639102447b8134c687124866fb3dcecaf6553390d0de6f827e04afb989"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
-        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
         "included/improved/skills/azure-pipelines-generator/LICENSE",
-        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
         "included/improved/skills/azure-pipelines-generator/SKILL.md",
         "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml",
         "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml",
         "included/improved/skills/azure-pipelines-generator/provenance/original-go-cicd.yml",
         "included/improved/skills/azure-pipelines-generator/provenance/original-multi-stage-cicd.yml",
-        "included/improved/skills/azure-pipelines-generator/provenance/original.SKILL.md",
-        "tests/test_azure_pipeline_examples.py"
+        "included/improved/skills/azure-pipelines-generator/provenance/original.SKILL.md"
       ]
     },
     {
@@ -1515,14 +1511,36 @@
       },
       "sources": [
         "artifacts/research/2026-12-02/publisher-report-review/census.py",
-        "docs/development-history.md",
         "docs/development-implementation-guide.md",
-        "docs/development-status.md",
         "tests/test_code_review_coverage.py",
         "tools/report_code_review_coverage.py",
         "tools/validate_native_qualification_index.py"
       ]
+    },
+    {
+      "id": "azure-pipelines-reference-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/azure-pipelines-reference-contracts/review.json",
+        "sha256": "4ec00eb7db3801f5bf726281a3c3b184bdada2f1d74fb87219f84408ba8dcc52"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+        "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+        "included/improved/skills/azure-pipelines-generator/docs/provider-sources.md",
+        "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+        "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+        "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+        "included/improved/skills/azure-pipelines-generator/provenance/original-best-practices.md",
+        "included/improved/skills/azure-pipelines-generator/provenance/original-tasks-reference.md",
+        "included/improved/skills/azure-pipelines-generator/provenance/original-templates-guide.md",
+        "included/improved/skills/azure-pipelines-generator/provenance/original-yaml-schema.md",
+        "tests/test_azure_pipeline_examples.py"
+      ]
     }
   ],
-  "history_sha256": "b81ff3224d83e07a789879888a185d329eb2a701ac3613552ebcf25b2be03bd3"
+  "history_sha256": "63b729c355ab301e300f01d463c5b39f9e77776fcf46971e425a991cd1a21121"
 }

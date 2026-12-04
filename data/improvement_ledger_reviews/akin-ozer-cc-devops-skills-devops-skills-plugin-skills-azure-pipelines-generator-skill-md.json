@@ -37,6 +37,11 @@
           "path": "artifacts/research/2026-12-04/azure-pipelines-guide/controls.json",
           "sha256": "55253059d18c931a10e750ce1246911aa70ab07d55b4b6eda615233a7e067f33",
           "scope": "Exact release inventory, unchanged local YAML examples, and current Microsoft schema and template documentation."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/azure-pipelines-reference-contracts/controls.json",
+          "sha256": "e0377e7618ce54999209c88280e6d2f4ea1b311d27b5ff95741b3ee6fa087e75",
+          "scope": "Selected reference ranges and 11 exact official task and YAML sources."
         }
       ],
       "status": "in_progress",
@@ -120,7 +125,7 @@
         }
       },
       "open_work": [
-        "Complete the optional reference review and verify the maintained package in a supported client."
+        "Complete remaining source-reference ranges and retain separately qualified provider execution evidence."
       ]
     },
     "revision": {
@@ -134,11 +139,16 @@
           "path": "artifacts/research/2026-12-04/azure-pipelines-guide/controls.json",
           "sha256": "55253059d18c931a10e750ce1246911aa70ab07d55b4b6eda615233a7e067f33",
           "scope": "Shorter repository-aware entrypoint, original guide provenance, and maintained payload verification."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/azure-pipelines-reference-contracts/controls.json",
+          "sha256": "e0377e7618ce54999209c88280e6d2f4ea1b311d27b5ff95741b3ee6fa087e75",
+          "scope": "Corrected YAML snippets, stable template identifiers, platform-aware tasks, and a local provider index."
         }
       ],
       "status": "in_progress",
       "open_work": [
-        "Export and install the maintained package from its committed revision, then verify client discovery and use."
+        "Export the updated maintained revision and verify its installed reference routes and client discovery."
       ]
     }
   }

@@ -1,0 +1,1650 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "0b74c63bf1953956fadb3a09947a127e0845e853",
+  "provider_primary_sources": [
+    {
+      "source": "canonical-variables",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch",
+      "sha256": "8262c094f4edf41c2f48f1a58c0640c8c6b9b95175fe7df27684ef94b370c420",
+      "official_http_status": 200,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "get processed during runtime before a task runs",
+        "used for a value, not as a keyword",
+        "stageDependencies.STAGE.JOB.outputs['TASK.VARIABLE']"
+      ]
+    },
+    {
+      "source": "expressions",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/expressions?view=azure-devops",
+      "sha256": "90bb6cab8d2980f55d4b00fa70785d9270aafd6ac1472a73e4be3a088f86128a",
+      "official_http_status": 200,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "at [compile time]",
+        "Evaluates to `False` if the pipeline is canceled",
+        "The context is called `dependencies` for jobs and stages"
+      ]
+    },
+    {
+      "source": "steps-template",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/steps-template?view=azure-pipelines",
+      "sha256": "1e078c2527980c718b38909e258269c33f3b19e9f182fe6a78957e197b70158a",
+      "official_http_status": 200,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Define a set of steps in one file and use it multiple times in another file",
+        "Parameters used in a step template"
+      ]
+    },
+    {
+      "source": "use-node",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/use-node-v1?view=azure-pipelines",
+      "sha256": "b618def15d34565ba8a326b55ab171999c109c747a1156ffe0f909c8a83900f9",
+      "official_http_status": 200,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Specifies the [Node.js version]",
+        "versionSource: 'spec'",
+        "using SemVer"
+      ]
+    },
+    {
+      "source": "dotnet-core-cli-v2",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/dotnet-core-cli-v2?view=azure-pipelines",
+      "sha256": "fad043c01899a7c1369f48af93f0968cf9463ec3c0c3e151c75765c762f7ab88",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "#publishWebProjects: true",
+        "publishWebProjects = false. Path to project(s)"
+      ]
+    },
+    {
+      "source": "publish-pipeline-artifact-v1",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-pipeline-artifact-v1?view=azure-pipelines",
+      "sha256": "c89a7db22146a3a3b48b49ad14e9af755490d8ca34683329378437c572ddeeac",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "supported on Azure DevOps Services only",
+        "Use [Publish Build Artifacts]"
+      ]
+    },
+    {
+      "source": "download-pipeline-artifact-v2",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/download-pipeline-artifact-v2?view=azure-pipelines",
+      "sha256": "8050f04bc48918d67a5a767b055cac5bd4112c0552143b0b6b6ae9ad5cea1c3a",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "supported on Azure DevOps Services only",
+        "Use [Download Build Artifacts]"
+      ]
+    },
+    {
+      "source": "publish-code-coverage-results-v2",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-code-coverage-results-v2?view=azure-pipelines",
+      "sha256": "ca6ab616393e7ddf584fd0e9a20698b6617a039fb569ffc8d01882398bf3681b",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "summaryFileLocation: # string. Required",
+        "pathToSources",
+        "as a pre-requisite in the pipeline"
+      ]
+    },
+    {
+      "source": "publish-test-results-v2",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-test-results-v2?view=azure-pipelines&tabs=trx%2Ctrxattachments%2Cyaml",
+      "sha256": "7e426adae86d27f0723b18a4e76c1b10f98f5378012ce952afad12ea23e6ccdf",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "#failTaskOnFailedTests: false",
+        "testResultsFormat",
+        "testResultsFiles"
+      ]
+    },
+    {
+      "source": "jobs-job-strategy",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/jobs-job-strategy?view=azure-pipelines",
+      "sha256": "ff6ec4150b8b3f36693cc8d8c175309cf71e7fb26951cc6cb974bc9dc4267b14",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Matrix configuration names must contain only basic Latin alphabet letters",
+        "They must start with a letter",
+        "100 characters or fewer"
+      ]
+    },
+    {
+      "source": "jobs-job",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/jobs-job?view=azure-pipelines",
+      "sha256": "fa0fbed8e894d83afcd05cde0bf23ccf8763e4f1c6ccee88106e7ab2888d0b46",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Valid names may only contain alphanumeric characters",
+        "may not start with a number"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/expressions?view=azure-devops",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/steps-template?view=azure-pipelines",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/use-node-v1?view=azure-pipelines",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/dotnet-core-cli-v2?view=azure-pipelines",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-pipeline-artifact-v1?view=azure-pipelines",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/download-pipeline-artifact-v2?view=azure-pipelines",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-code-coverage-results-v2?view=azure-pipelines",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-test-results-v2?view=azure-pipelines&tabs=trx%2Ctrxattachments%2Cyaml",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/jobs-job-strategy?view=azure-pipelines",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/jobs-job?view=azure-pipelines",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "original_yaml_inventory": [
+    {
+      "document": "best-practices.md",
+      "sha256": "68406f1b714566e09847706a41e92d4b7ac8d568dc5356be94f8b72b2cd8a8b4",
+      "lines": 581,
+      "fences_by_language": {
+        "yaml": 31
+      },
+      "yaml_examples": [
+        {
+          "first_line": 27,
+          "last_line": 29,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 34,
+          "last_line": 37,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 44,
+          "last_line": 47,
+          "syntax_error_at": 47,
+          "syntax_problem": "expected <block end>, but found '-'"
+        },
+        {
+          "first_line": 52,
+          "last_line": 55,
+          "syntax_error_at": 55,
+          "syntax_problem": "expected <block end>, but found '-'"
+        },
+        {
+          "first_line": 63,
+          "last_line": 66,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 72,
+          "last_line": 76,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 90,
+          "last_line": 99,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 107,
+          "last_line": 129,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 137,
+          "last_line": 140,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 148,
+          "last_line": 154,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 162,
+          "last_line": 170,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 178,
+          "last_line": 185,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 193,
+          "last_line": 206,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 214,
+          "last_line": 232,
+          "duplicate_mapping_keys": [
+            {
+              "line": 229,
+              "key": "steps"
+            }
+          ]
+        },
+        {
+          "first_line": 240,
+          "last_line": 242,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 250,
+          "last_line": 259,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 267,
+          "last_line": 280,
+          "syntax_error_at": 278,
+          "syntax_problem": "expected <block end>, but found '?'"
+        },
+        {
+          "first_line": 286,
+          "last_line": 310,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 316,
+          "last_line": 333,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 341,
+          "last_line": 352,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 362,
+          "last_line": 374,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 380,
+          "last_line": 390,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 398,
+          "last_line": 406,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 412,
+          "last_line": 415,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 421,
+          "last_line": 426,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 434,
+          "last_line": 437,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 443,
+          "last_line": 456,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 462,
+          "last_line": 464,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 472,
+          "last_line": 497,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 503,
+          "last_line": 512,
+          "syntax_error_at": 510,
+          "syntax_problem": "expected <block end>, but found '-'"
+        },
+        {
+          "first_line": 518,
+          "last_line": 534,
+          "duplicate_mapping_keys": []
+        }
+      ]
+    },
+    {
+      "document": "tasks-reference.md",
+      "sha256": "5a6b77baa1382e08aad8276fe854f4a7da81a5f0d55c0151828f008aad795cc3",
+      "lines": 635,
+      "fences_by_language": {
+        "yaml": 32
+      },
+      "yaml_examples": [
+        {
+          "first_line": 24,
+          "last_line": 34,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 44,
+          "last_line": 70,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 78,
+          "last_line": 89,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 99,
+          "last_line": 102,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 110,
+          "last_line": 125,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 135,
+          "last_line": 140,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 148,
+          "last_line": 154,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 164,
+          "last_line": 202,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 210,
+          "last_line": 217,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 227,
+          "last_line": 241,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 249,
+          "last_line": 258,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 266,
+          "last_line": 276,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 286,
+          "last_line": 294,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 302,
+          "last_line": 309,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 317,
+          "last_line": 323,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 331,
+          "last_line": 337,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 345,
+          "last_line": 352,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 362,
+          "last_line": 367,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 375,
+          "last_line": 381,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 389,
+          "last_line": 394,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 402,
+          "last_line": 407,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 417,
+          "last_line": 424,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 432,
+          "last_line": 437,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 447,
+          "last_line": 456,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 464,
+          "last_line": 470,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 478,
+          "last_line": 492,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 500,
+          "last_line": 514,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 524,
+          "last_line": 539,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 547,
+          "last_line": 550,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 560,
+          "last_line": 572,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 602,
+          "last_line": 606,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 619,
+          "last_line": 625,
+          "duplicate_mapping_keys": []
+        }
+      ]
+    },
+    {
+      "document": "templates-guide.md",
+      "sha256": "7d9e680f925e80223311a67484ed7c5ca0ab160d7de39cbcdb45b9e99bdf047a",
+      "lines": 733,
+      "fences_by_language": {
+        "yaml": 30,
+        "plain": 1
+      },
+      "yaml_examples": [
+        {
+          "first_line": 33,
+          "last_line": 46,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 51,
+          "last_line": 54,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 63,
+          "last_line": 86,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 91,
+          "last_line": 102,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 111,
+          "last_line": 133,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 138,
+          "last_line": 150,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 159,
+          "last_line": 162,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 167,
+          "last_line": 170,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 178,
+          "last_line": 222,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 228,
+          "last_line": 238,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 244,
+          "last_line": 257,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 265,
+          "last_line": 280,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 286,
+          "last_line": 298,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 304,
+          "last_line": 323,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 332,
+          "last_line": 351,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 356,
+          "last_line": 364,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 372,
+          "last_line": 378,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 384,
+          "last_line": 394,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 400,
+          "last_line": 408,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 417,
+          "last_line": 446,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 453,
+          "last_line": 471,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 478,
+          "last_line": 493,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 501,
+          "last_line": 521,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 531,
+          "last_line": 538,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 546,
+          "last_line": 552,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 579,
+          "last_line": 584,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 593,
+          "last_line": 622,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 629,
+          "last_line": 659,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 666,
+          "last_line": 685,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 697,
+          "last_line": 699,
+          "syntax_error_at": 698,
+          "syntax_problem": "mapping values are not allowed here"
+        }
+      ]
+    },
+    {
+      "document": "yaml-schema.md",
+      "sha256": "6ee93b930e9c49a4fce5c3477d3185ad140cc975fa0fb9e5a4efeb6377fe904f",
+      "lines": 747,
+      "fences_by_language": {
+        "plain": 1,
+        "yaml": 34
+      },
+      "yaml_examples": [
+        {
+          "first_line": 35,
+          "last_line": 44,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 50,
+          "last_line": 74,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 84,
+          "last_line": 104,
+          "duplicate_mapping_keys": [
+            {
+              "line": 90,
+              "key": "trigger"
+            }
+          ]
+        },
+        {
+          "first_line": 112,
+          "last_line": 118,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 126,
+          "last_line": 132,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 140,
+          "last_line": 163,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 171,
+          "last_line": 179,
+          "duplicate_mapping_keys": [
+            {
+              "line": 176,
+              "key": "pool"
+            }
+          ]
+        },
+        {
+          "first_line": 187,
+          "last_line": 199,
+          "duplicate_mapping_keys": [
+            {
+              "line": 192,
+              "key": "variables"
+            },
+            {
+              "line": 198,
+              "key": "variables"
+            }
+          ]
+        },
+        {
+          "first_line": 207,
+          "last_line": 227,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 235,
+          "last_line": 252,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 271,
+          "last_line": 309,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 317,
+          "last_line": 353,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 361,
+          "last_line": 365,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 371,
+          "last_line": 382,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 388,
+          "last_line": 399,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 409,
+          "last_line": 416,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 422,
+          "last_line": 427,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 433,
+          "last_line": 437,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 443,
+          "last_line": 453,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 459,
+          "last_line": 465,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 471,
+          "last_line": 477,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 483,
+          "last_line": 486,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 496,
+          "last_line": 500,
+          "duplicate_mapping_keys": [
+            {
+              "line": 497,
+              "key": "condition"
+            },
+            {
+              "line": 498,
+              "key": "condition"
+            },
+            {
+              "line": 499,
+              "key": "condition"
+            },
+            {
+              "line": 500,
+              "key": "condition"
+            }
+          ]
+        },
+        {
+          "first_line": 506,
+          "last_line": 519,
+          "duplicate_mapping_keys": [
+            {
+              "line": 510,
+              "key": "condition"
+            },
+            {
+              "line": 513,
+              "key": "condition"
+            },
+            {
+              "line": 514,
+              "key": "condition"
+            },
+            {
+              "line": 515,
+              "key": "condition"
+            },
+            {
+              "line": 518,
+              "key": "condition"
+            },
+            {
+              "line": 519,
+              "key": "condition"
+            }
+          ]
+        },
+        {
+          "first_line": 527,
+          "last_line": 548,
+          "syntax_error_at": 537,
+          "syntax_problem": "expected '<document start>', but found '<scalar>'"
+        },
+        {
+          "first_line": 554,
+          "last_line": 561,
+          "syntax_error_at": 558,
+          "syntax_problem": "expected '<document start>', but found '<scalar>'"
+        },
+        {
+          "first_line": 567,
+          "last_line": 571,
+          "syntax_error_at": 571,
+          "syntax_problem": "expected '<document start>', but found '<scalar>'"
+        },
+        {
+          "first_line": 579,
+          "last_line": 588,
+          "syntax_error_at": 585,
+          "syntax_problem": "expected <block end>, but found '?'"
+        },
+        {
+          "first_line": 594,
+          "last_line": 605,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 611,
+          "last_line": 626,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 634,
+          "last_line": 644,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 652,
+          "last_line": 668,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 676,
+          "last_line": 696,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 704,
+          "last_line": 713,
+          "duplicate_mapping_keys": []
+        }
+      ]
+    }
+  ],
+  "maintained_yaml_inventory": [
+    {
+      "document": "best-practices.md",
+      "sha256": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215",
+      "lines": 520,
+      "fences_by_language": {
+        "yaml": 25
+      },
+      "yaml_examples": [
+        {
+          "first_line": 18,
+          "last_line": 20,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 25,
+          "last_line": 28,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 35,
+          "last_line": 38,
+          "syntax_error_at": 38,
+          "syntax_problem": "expected <block end>, but found '-'"
+        },
+        {
+          "first_line": 43,
+          "last_line": 46,
+          "syntax_error_at": 46,
+          "syntax_problem": "expected <block end>, but found '-'"
+        },
+        {
+          "first_line": 54,
+          "last_line": 57,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 63,
+          "last_line": 67,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 81,
+          "last_line": 90,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 98,
+          "last_line": 120,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 128,
+          "last_line": 131,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 139,
+          "last_line": 145,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 153,
+          "last_line": 161,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 181,
+          "last_line": 196,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 202,
+          "last_line": 205,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 243,
+          "last_line": 254,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 264,
+          "last_line": 276,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 282,
+          "last_line": 292,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 300,
+          "last_line": 308,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 314,
+          "last_line": 317,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 323,
+          "last_line": 328,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 336,
+          "last_line": 339,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 345,
+          "last_line": 358,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 364,
+          "last_line": 366,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 378,
+          "last_line": 417,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 429,
+          "last_line": 446,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 457,
+          "last_line": 473,
+          "duplicate_mapping_keys": []
+        }
+      ]
+    },
+    {
+      "document": "tasks-reference.md",
+      "sha256": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6",
+      "lines": 629,
+      "fences_by_language": {
+        "yaml": 31
+      },
+      "yaml_examples": [
+        {
+          "first_line": 24,
+          "last_line": 34,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 44,
+          "last_line": 71,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 82,
+          "last_line": 93,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 103,
+          "last_line": 106,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 114,
+          "last_line": 129,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 139,
+          "last_line": 144,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 153,
+          "last_line": 157,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 167,
+          "last_line": 205,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 213,
+          "last_line": 220,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 230,
+          "last_line": 244,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 252,
+          "last_line": 261,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 269,
+          "last_line": 279,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 289,
+          "last_line": 297,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 305,
+          "last_line": 312,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 320,
+          "last_line": 326,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 334,
+          "last_line": 340,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 348,
+          "last_line": 355,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 365,
+          "last_line": 370,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 378,
+          "last_line": 384,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 393,
+          "last_line": 398,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 407,
+          "last_line": 412,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 423,
+          "last_line": 431,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 441,
+          "last_line": 446,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 458,
+          "last_line": 467,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 475,
+          "last_line": 481,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 489,
+          "last_line": 503,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 511,
+          "last_line": 525,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 535,
+          "last_line": 550,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 558,
+          "last_line": 561,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 571,
+          "last_line": 583,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 611,
+          "last_line": 615,
+          "duplicate_mapping_keys": []
+        }
+      ]
+    },
+    {
+      "document": "templates-guide.md",
+      "sha256": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1",
+      "lines": 735,
+      "fences_by_language": {
+        "yaml": 30,
+        "plain": 1
+      },
+      "yaml_examples": [
+        {
+          "first_line": 33,
+          "last_line": 46,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 51,
+          "last_line": 54,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 63,
+          "last_line": 84,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 90,
+          "last_line": 97,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 109,
+          "last_line": 134,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 139,
+          "last_line": 156,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 165,
+          "last_line": 168,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 173,
+          "last_line": 176,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 184,
+          "last_line": 228,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 234,
+          "last_line": 244,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 250,
+          "last_line": 263,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 271,
+          "last_line": 286,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 292,
+          "last_line": 304,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 310,
+          "last_line": 329,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 338,
+          "last_line": 357,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 362,
+          "last_line": 370,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 378,
+          "last_line": 384,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 390,
+          "last_line": 400,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 406,
+          "last_line": 414,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 426,
+          "last_line": 449,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 458,
+          "last_line": 479,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 486,
+          "last_line": 501,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 509,
+          "last_line": 529,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 539,
+          "last_line": 546,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 554,
+          "last_line": 560,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 587,
+          "last_line": 592,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 601,
+          "last_line": 630,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 637,
+          "last_line": 667,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 674,
+          "last_line": 693,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 708,
+          "last_line": 718,
+          "duplicate_mapping_keys": []
+        }
+      ]
+    },
+    {
+      "document": "yaml-schema.md",
+      "sha256": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f",
+      "lines": 672,
+      "fences_by_language": {
+        "plain": 1,
+        "yaml": 32
+      },
+      "yaml_examples": [
+        {
+          "first_line": 25,
+          "last_line": 34,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 40,
+          "last_line": 64,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 75,
+          "last_line": 83,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 92,
+          "last_line": 96,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 106,
+          "last_line": 112,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 120,
+          "last_line": 143,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 151,
+          "last_line": 152,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 158,
+          "last_line": 161,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 170,
+          "last_line": 174,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 184,
+          "last_line": 204,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 212,
+          "last_line": 229,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 248,
+          "last_line": 286,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 294,
+          "last_line": 330,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 338,
+          "last_line": 342,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 348,
+          "last_line": 359,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 365,
+          "last_line": 376,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 389,
+          "last_line": 395,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 401,
+          "last_line": 411,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 417,
+          "last_line": 423,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 429,
+          "last_line": 435,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 441,
+          "last_line": 444,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 462,
+          "last_line": 462,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 486,
+          "last_line": 487,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 493,
+          "last_line": 494,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 506,
+          "last_line": 509,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 515,
+          "last_line": 518,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 526,
+          "last_line": 537,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 543,
+          "last_line": 558,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 566,
+          "last_line": 576,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 584,
+          "last_line": 600,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 608,
+          "last_line": 628,
+          "duplicate_mapping_keys": []
+        },
+        {
+          "first_line": 636,
+          "last_line": 645,
+          "duplicate_mapping_keys": []
+        }
+      ]
+    }
+  ],
+  "resolved_in_scope_syntax_or_duplicate_key_cases": 13,
+  "preserved_out_of_scope_example_findings": 2,
+  "wordpiece_reference_context": {
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "padding": false,
+    "truncation": false,
+    "counts": {
+      "best-practices": {
+        "original": 3289,
+        "maintained": 3305
+      },
+      "templates-guide": {
+        "original": 3921,
+        "maintained": 3926
+      },
+      "yaml-schema": {
+        "original": 3701,
+        "maintained": 3530
+      },
+      "tasks-reference": {
+        "original": 4242,
+        "maintained": 4383
+      }
+    },
+    "selected_original_total": 15153,
+    "selected_draft_total": 15144,
+    "pinned_references_preserved": 4,
+    "on_demand_provider_index_tokens": 798
+  },
+  "focused_tests_passed": 12,
+  "maintained_package_asset_count": 26,
+  "prior_detached_package_evidence": {
+    "collection_commit": "7ce1a865f5c65c5f3a239964ee12c8c13291d7f7",
+    "variant": "maintained",
+    "zip_sha256": "48b956452905029937ae0b0f9a842bb9130a9d8b4a529e4e450e052cca8f0868",
+    "manifest_files": 89,
+    "maintained_files_with_exact_mode_and_identity": 21,
+    "matching_provenance_files": 3,
+    "local_agent_entrypoint_present": true,
+    "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "unicode_installation": true
+  },
+  "census_before_this_change": {
+    "schema_version": 1,
+    "baseline_revision": "0b74c63bf1953956fadb3a09947a127e0845e853",
+    "scope": "Tracked Git objects and text line counts. File review requires separate dispositions.",
+    "totals": {
+      "tracked_blobs": 23513,
+      "text_files": 23065,
+      "text_lines": 3785229,
+      "source_files": 2010,
+      "source_lines": 543539
+    },
+    "reviews": {
+      "matching_files": 80,
+      "matching_lines": 12380,
+      "fully_reviewed_files": 79
+    }
+  }
+}

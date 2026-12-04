@@ -2045,6 +2045,20 @@
         "sha256": "f394cd639102447b8134c687124866fb3dcecaf6553390d0de6f827e04afb989"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+        "tests/test_azure_pipeline_examples.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/maintained-review-census/review.json",
+        "sha256": "efc7536406970431a9ea613cd7408540b09dea17af101a1c03bd8d182564e071"
+      },
+      "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md"
       ]

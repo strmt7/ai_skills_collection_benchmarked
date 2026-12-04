@@ -4,19 +4,9 @@ This document provides a comprehensive reference for Azure Pipelines YAML syntax
 
 ## How to Use This Reference
 
-Use this deterministic sequence:
-
-1. Confirm root structure (`steps`-only, `jobs`-based, or `stages`-based pipeline).
-2. Add required root keys (`trigger`, `pr`, `pool`, `variables`, `resources`) for the requested mode.
-3. Build hierarchy in order: `stages -> jobs -> steps`.
-4. Apply `dependsOn`, `condition`, and deployment `environment` settings.
-5. Validate YAML and schema compliance.
-
-Fallback behavior:
-
-- If advanced expressions are uncertain, prefer simpler explicit conditions.
-- If schema details are missing locally, use the official schema links in this file and document assumptions.
-- If validation tooling is unavailable, run manual hierarchy and syntax sanity checks before delivery.
+Choose a `steps`, `jobs`, or `stages` root. Add the triggers, pool, variables,
+and resources the pipeline uses. Verify dependencies, conditions, and
+environments before validating the file against the linked official schema.
 
 ## Pipeline Structure
 
@@ -78,45 +68,35 @@ stages:
 
 ### trigger
 
-Defines CI triggers (when the pipeline should run automatically).
+Use a branch list for branch-only CI. Use one mapping when you need branch,
+path, or tag filters. Match the root schema for the target repository provider.
 
 ```yaml
-# Simple trigger
-trigger:
-  - main
-  - develop
-
-# Advanced trigger with path filters
 trigger:
   branches:
-    include:
-    - main
-    - release/*
-    exclude:
-    - feature/*
+    include: [main, release/*]
+    exclude: [feature/*]
   paths:
-    include:
-    - src/**
-    exclude:
-    - docs/**
+    include: [src/**]
+    exclude: [docs/**]
   tags:
-    include:
-    - v*
+    include: [v*]
 ```
 
 ### pr
 
-Defines pull request triggers.
+YAML `pr` configures pull-request validation for GitHub and Bitbucket Cloud.
+Use an Azure Repos Git build-validation branch policy for the target branch.
 
 ```yaml
 pr:
   branches:
-    include:
-    - main
+    include: [main]
   paths:
-    exclude:
-    - docs/**
+    exclude: [docs/**]
 ```
+
+[PR trigger schema](provider-sources.md#pull-request-triggers)
 
 ### schedules
 
@@ -165,39 +145,36 @@ resources:
 
 ### pool
 
-Defines the default agent pool for all jobs.
+Microsoft-hosted jobs select an image.
 
 ```yaml
-# Microsoft-hosted agent
 pool:
-  vmImage: 'ubuntu-22.04'
+  vmImage: ubuntu-22.04
+```
 
-# Self-hosted agent pool
+Self-hosted jobs name the pool and can request agent capabilities.
+
+```yaml
 pool:
-  name: 'MyAgentPool'
+  name: MyAgentPool
   demands:
   - agent.os -equals Linux
 ```
 
 ### variables
 
-Defines pipeline-level variables.
+Use a mapping for simple variables. Use a single list to combine variables,
+groups, and template references.
 
 ```yaml
 variables:
-  buildConfiguration: 'Release'
-  vmImage: 'ubuntu-22.04'
-
-# Variable groups
-variables:
-- group: 'my-variable-group'
-- name: customVar
-  value: 'customValue'
-
-# Template variables
-variables:
+- name: buildConfiguration
+  value: Release
+- group: build-settings
 - template: variables-template.yml
 ```
+
+[Variables](provider-sources.md#variables)
 
 ### parameters
 
@@ -403,38 +380,19 @@ strategy:
 
 Steps are the individual tasks that run in a job.
 
-### Script Step
+### Shell Steps
+
+Select the shell available on the target agent. Set `workingDirectory` and
+`env` on the step that needs them.
 
 ```yaml
 steps:
-- script: echo "Hello World"
-  displayName: 'Run Script'
+- script: echo "Run the project check"
   workingDirectory: $(Build.SourcesDirectory)
-  failOnStderr: false
-  condition: succeeded()
   env:
-    MY_VAR: value
-```
-
-### Bash Step
-
-```yaml
-steps:
-- bash: |
-    echo "Multi-line bash script"
-    npm install
-    npm test
-  displayName: 'Run Bash Script'
-```
-
-### PowerShell Step
-
-```yaml
-steps:
-- powershell: |
-    Write-Host "PowerShell script"
-    Get-ChildItem
-  displayName: 'Run PowerShell'
+    BUILD_VARIANT: development
+- bash: printf 'Bash check\n'
+- powershell: Write-Host "PowerShell check"
 ```
 
 ### Task Step
@@ -488,105 +446,79 @@ steps:
 
 ## Conditions
 
-Conditions control when stages, jobs, or steps run.
+Declare a condition on the stage, job, or step that should use it. A custom
+condition replaces the default. Keep `succeeded()` in the expression when it
+must also require successful dependencies.
 
-### Built-in Conditions
-
-```yaml
-condition: succeeded()           # Previous succeeded (default)
-condition: failed()              # Previous failed
-condition: succeededOrFailed()   # Previous completed
-condition: always()              # Always run
-condition: canceled()            # Pipeline was canceled
-```
-
-### Custom Conditions
+| Function | Use |
+| --- | --- |
+| `succeeded()` | Proceed after success. |
+| `failed()` | Run on a failure path. |
+| `succeededOrFailed()` | Run after success or failure while the pipeline is active. |
+| `always()` | Attempt cleanup even when canceled, subject to the parent scope and cancellation timeout. |
+| `canceled()` | Match a canceled pipeline state. |
 
 ```yaml
-# Variable equality
-condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
-
-# Contains check
-condition: contains(variables['Build.SourceBranch'], 'release')
-
-# And/Or/Not
-condition: and(succeeded(), eq(variables['environment'], 'prod'))
-condition: or(eq(variables['Build.Reason'], 'PullRequest'), eq(variables['Build.Reason'], 'Manual'))
-condition: not(eq(variables['Skip'], 'true'))
-
-# StartsWith/EndsWith
-condition: startsWith(variables['Build.SourceBranch'], 'refs/heads/feature/')
-condition: endsWith(variables['artifactName'], '.zip')
+condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
 ```
+
+[Conditions](provider-sources.md#pipeline-conditions) · [Expressions](provider-sources.md#expressions)
 
 ## Expressions and Variables
 
-### Predefined Variables
+| Syntax | Timing and use |
+| --- | --- |
+| `$(name)` | Macro syntax expands at runtime before each task. Use it in task inputs and variable values. |
+| `${{ variables.name }}` | Template expressions expand while Azure compiles the plan. Use them for supported predefined variables and statically available values. |
+| `$[variables.name]` | Runtime expressions can use runtime variables. An expression used as a value occupies the entire right-hand side. |
 
-```yaml
-# Build variables
-$(Build.BuildId)
-$(Build.BuildNumber)
-$(Build.SourceBranch)
-$(Build.SourceVersion)
-$(Build.Reason)
-$(Build.ArtifactStagingDirectory)
-$(Build.SourcesDirectory)
-
-# Agent variables
-$(Agent.OS)
-$(Agent.MachineName)
-$(Agent.WorkFolder)
-
-# System variables
-$(System.TeamProject)
-$(System.StageName)
-$(System.JobName)
-$(System.HostType)
-
-# Pipeline variables
-$(Pipeline.Workspace)
-```
-
-### Variable Syntax
-
-```yaml
-# Macro syntax (processed at queue time)
-$(variableName)
-
-# Template expression syntax (processed at compile time)
-${{ variables.variableName }}
-
-# Runtime expression syntax (processed at runtime)
-$[variables.variableName]
-```
+Common predefined variables include `Build.BuildId`, `Build.BuildNumber`,
+`Build.SourceBranch`, `Build.SourceVersion`, `Build.Reason`,
+`Build.ArtifactStagingDirectory`, `Build.SourcesDirectory`, `Agent.OS`,
+`System.StageName`, `System.JobName`, and `Pipeline.Workspace`.
 
 ### Accessing Job Outputs
 
-```yaml
-# In the same stage
-dependencies.jobName.outputs['stepName.variableName']
+Name the producer step and set the variable with `isOutput=true`. Declare the
+dependent job or stage explicitly. Map a same-stage output inside the dependent job.
 
-# Across stages
-stageDependencies.stageName.jobName.outputs['stepName.variableName']
+```yaml
+variables:
+  artifactName: $[ dependencies.Build.outputs['publish.artifactName'] ]
 ```
+
+Map a previous stage's job output in the dependent stage or job.
+
+```yaml
+variables:
+  artifactName: $[ stageDependencies.BuildStage.Build.outputs['publish.artifactName'] ]
+```
+
+[Output variables](provider-sources.md#output-variables)
 
 ## Template Syntax
 
 ### Template Reference
 
-```yaml
-# Include template
-- template: path/to/template.yml
-  parameters:
-    paramName: value
+Include a step template inside a `steps` list.
 
-# Extends template
-extends:
-  template: path/to/template.yml
+```yaml
+steps:
+- template: templates/build.yml
   parameters:
-    paramName: value
+    configuration: Release
 ```
+
+Use `extends` at the pipeline root to inherit the selected pipeline template.
+
+```yaml
+extends:
+  template: templates/pipeline.yml
+  parameters:
+    configuration: Release
+```
+
+[Step template schema](provider-sources.md#step-templates)
 
 ### Template Parameters
 
@@ -715,16 +647,9 @@ jobs:
 
 ## Best Practices Summary
 
-1. **Use specific versions**: Pin `vmImage` and task versions
-2. **Use displayName**: Add clear display names for readability
-3. **Use stages**: Organize complex pipelines with stages
-4. **Use templates**: Create reusable templates for common patterns
-5. **Use conditions**: Control execution flow with conditions
-6. **Use dependsOn**: Optimize with explicit dependencies
-7. **Use environments**: Track deployments with environments
-8. **Use parameters**: Make pipelines configurable with runtime parameters
-9. **Cache dependencies**: Use Cache task for package managers
-10. **Set timeouts**: Prevent hung jobs with timeout settings
+Select compatible image and task versions. Name jobs and steps, set timeouts,
+and cache repeatable inputs. Use templates and parameters for reusable stages.
+Declare dependencies, conditions, and environments where stages need them.
 
 ## Official Documentation
 

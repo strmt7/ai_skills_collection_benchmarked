@@ -4,19 +4,10 @@ This document outlines best practices for creating maintainable, secure, and eff
 
 ## How to Apply This Document
 
-Use this deterministic sequence:
-
-1. Apply `Security` and `Version` rules first.
-2. Add reliability controls (`dependsOn`, `condition`, `timeoutInMinutes`).
-3. Apply performance improvements (`Cache@2`, shallow checkout, scoped artifacts).
-4. Add maintainability improvements (`displayName`, templates, concise comments).
-5. Validate the resulting pipeline with `azure-pipelines-validator`.
-
-Fallback behavior:
-
-- If a recommended task or feature is unavailable in your environment, keep the closest safe alternative and note the tradeoff.
-- If you cannot run automatic validation, use manual checks for secrets, task version pinning, hierarchy, and deployment safety.
-- If constraints force intentional deviations, list each deviation and explain risk and mitigation.
+Start with the listed safeguards, then set dependencies, timeouts, caching, and
+artifact boundaries. Validate the structure and task inputs with the target
+provider's available tooling. When only local checks are available, record the
+checks run and any provider assumptions. [YAML schema](yaml-schema.md)
 
 ## Security Best Practices
 
@@ -174,164 +165,75 @@ strategy:
 
 ### 1. Use displayName Everywhere
 
-```yaml
-- stage: Build
-  displayName: 'Build Application'
-  jobs:
-  - job: BuildJob
-    displayName: 'Build and Compile'
-    steps:
-    - script: npm run build
-      displayName: 'Build with npm'
-```
+Use names that tell readers what each stage, job, or step does in the run log.
 
 ### 2. Organize with Stages
 
-Separate concerns into stages for complex pipelines.
-
-```yaml
-stages:
-- stage: Build
-  displayName: 'Build Stage'
-  jobs: [...]
-
-- stage: Test
-  displayName: 'Test Stage'
-  dependsOn: Build
-  jobs: [...]
-
-- stage: Deploy
-  displayName: 'Deploy Stage'
-  dependsOn: Test
-  jobs: [...]
-```
+Separate build, test, and deployment stages so their dependencies are explicit.
+[Stage schema](yaml-schema.md#stages)
 
 ### 3. Use Templates for Reusability
 
-Extract common logic into templates.
+Place the reusable steps in `templates/npm-build.yml`. Declare the Node version
+as a template parameter and select it through the task input.
 
 ```yaml
-# templates/npm-build.yml
-steps:
-- task: NodeTool@0
-  inputs:
-    versionSpec: $(nodeVersion)
+parameters:
+- name: nodeVersion
+  type: string
+  default: '24.x'
 
+steps:
+- task: UseNode@1
+  inputs:
+    versionSource: spec
+    version: ${{ parameters.nodeVersion }}
 - task: Cache@2
   inputs:
     key: 'npm | "$(Agent.OS)" | package-lock.json'
     path: $(Pipeline.Workspace)/.npm
-
-- script: npm ci --cache $(Pipeline.Workspace)/.npm
+- script: npm ci --cache "$(Pipeline.Workspace)/.npm"
 - script: npm run build
+```
 
-# azure-pipelines.yml
+Reference the template from the pipeline as a separate YAML file.
+
+```yaml
 steps:
 - template: templates/npm-build.yml
   parameters:
-    nodeVersion: '20'
+    nodeVersion: '24.x'
 ```
+
+[Step template schema](provider-sources.md#step-templates) · [Use Node.js task](provider-sources.md#use-nodejs)
 
 ### 4. Use Variable Groups
 
-Organize variables in variable groups for different environments.
-
-```yaml
-variables:
-- group: 'dev-variables'
-- group: 'common-variables'
-```
+Share environment-specific settings through declared groups. [Variable schema](yaml-schema.md#variables)
 
 ### 5. Document Your Pipeline
 
-Add comments to explain complex logic.
-
-```yaml
-# This pipeline builds the frontend and backend separately,
-# then runs integration tests before deploying to staging.
-
-stages:
-- stage: Build
-  # We build frontend and backend in parallel to save time
-  jobs:
-  - job: BuildFrontend
-    # Frontend uses React and requires Node 20
-    steps: [...]
-```
+Explain choices that affect future changes, such as a tool version required by
+the project or build dependencies that allow two jobs to run independently.
 
 ## Pipeline Structure
 
 ### 1. Naming Conventions
 
-```yaml
-# Stage names: PascalCase
-- stage: BuildAndTest
-
-# Job names: PascalCase
-- job: BuildApplication
-
-# Step displayNames: Sentence case
-- script: echo "test"
-  displayName: 'Run integration tests'
-
-# Variables: camelCase or snake_case (be consistent)
-variables:
-  buildConfiguration: 'Release'
-  node_version: '20'
-```
+Use consistent stage and job identifiers such as `BuildAndTest` and
+`BuildApplication`. Use sentence case for display names and a consistent
+convention for variables such as `buildConfiguration`.
 
 ### 2. Logical Stage Organization
 
-```yaml
-stages:
-- stage: Build
-  jobs: [...]
-
-- stage: UnitTest
-  dependsOn: Build
-  jobs: [...]
-
-- stage: IntegrationTest
-  dependsOn: Build
-  jobs: [...]
-
-- stage: DeployStaging
-  dependsOn:
-  - UnitTest
-  - IntegrationTest
-  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
-  jobs: [...]
-
-- stage: DeployProduction
-  dependsOn:
-  - UnitTest
-  - IntegrationTest
-  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
-  jobs: [...]
-```
+Run independent tests after the build and make deployment depend on every test
+it needs. When production requires staging in the same run, ensure both stages
+are eligible on the production branch. [Multi-stage example](../examples/multi-stage-cicd.yml)
 
 ### 3. Conditions and Triggers
 
-```yaml
-trigger:
-  branches:
-    include:
-    - main
-    - develop
-    - release/*
-  paths:
-    exclude:
-    - docs/**
-    - README.md
-
-pr:
-  branches:
-    include:
-    - main
-  paths:
-    exclude:
-    - docs/**
-```
+Name the exact branches and paths that start CI. Keep pull-request validation
+consistent with the repository provider. [Trigger schema](yaml-schema.md#trigger) · [Pull-request schema](yaml-schema.md#pr)
 
 ## Deployment Best Practices
 
@@ -468,6 +370,10 @@ jobs:
 
 ### 1. Multi-Environment Deployment
 
+Expand boolean parameters when the plan compiles and evaluate stage status at
+runtime. Production requires both its parameter and a successful staging
+deployment. Substitute the project's build and deployment commands before use.
+
 ```yaml
 parameters:
 - name: deployToStaging
@@ -477,42 +383,75 @@ parameters:
   type: boolean
   default: false
 
+pool:
+  vmImage: ubuntu-22.04
 stages:
 - stage: Build
-  jobs: [...]
+  jobs:
+  - job: Package
+    steps:
+    - bash: printf 'Run the project build\n'
 
 - stage: DeployStaging
-  condition: eq(parameters.deployToStaging, true)
+  dependsOn: Build
+  condition: and(succeeded(), ${{ eq(parameters.deployToStaging, true) }})
   jobs:
   - deployment: DeployStaging
     environment: staging
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - bash: printf 'Run the staging deployment\n'
 
 - stage: DeployProduction
-  condition: and(succeeded(), eq(parameters.deployToProduction, true))
-  dependsOn:
-  - Build
-  - DeployStaging
+  dependsOn: [Build, DeployStaging]
+  condition: and(succeeded(), ${{ eq(parameters.deployToProduction, true) }})
   jobs:
   - deployment: DeployProduction
     environment: production
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - bash: printf 'Run the production deployment\n'
 ```
 
+[Parameters in conditions](provider-sources.md#parameters-in-conditions)
+
 ### 2. Feature Branch Builds
+
+Trigger builds on `main` and feature branches. A deployment stage can depend on
+the build while restricting its own runs to `main`. Replace the two example
+commands with the build and deployment for the project.
 
 ```yaml
 trigger:
   branches:
-    include:
-    - main
-    - feature/*
-
-# Only deploy from main
+    include: [main, feature/*]
+pool:
+  vmImage: ubuntu-22.04
+stages:
+- stage: Build
+  jobs:
+  - job: Package
+    steps:
+    - bash: printf 'Run the project build\n'
 - stage: Deploy
-  condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
-  jobs: [...]
+  dependsOn: Build
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+  jobs:
+  - job: DeployMain
+    steps:
+    - bash: printf 'Run the project deployment\n'
 ```
 
+[Pipeline conditions](provider-sources.md#pipeline-conditions)
+
 ### 3. Pull Request Validation
+
+Use the following YAML for GitHub or Bitbucket Cloud repositories. For Azure
+Repos Git, configure a build-validation branch policy for `main`.
 
 ```yaml
 pr:

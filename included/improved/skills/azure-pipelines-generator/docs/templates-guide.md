@@ -56,59 +56,60 @@ jobs:
 
 ### 2. Job Templates
 
-Reusable job definitions.
+Pass the job identifier independently of the Node version, which may contain
+periods. Save the job as `templates/test-job.yml`.
 
-**templates/test-job.yml**
 ```yaml
 parameters:
+- name: jobName
+  type: string
 - name: nodeVersion
   type: string
-  default: '20'
-
+  default: '24.x'
 - name: osImage
   type: string
-  default: 'ubuntu-22.04'
+  default: ubuntu-24.04
 
 jobs:
-- job: Test_Node_${{ parameters.nodeVersion }}
-  displayName: 'Test on Node ${{ parameters.nodeVersion }}'
+- job: ${{ parameters.jobName }}
+  displayName: Test on Node ${{ parameters.nodeVersion }}
   pool:
     vmImage: ${{ parameters.osImage }}
   steps:
-  - task: NodeTool@0
+  - task: UseNode@1
     inputs:
-      versionSpec: ${{ parameters.nodeVersion }}
-
+      versionSource: spec
+      version: ${{ parameters.nodeVersion }}
   - script: npm ci
-    displayName: 'Install dependencies'
-
   - script: npm test
-    displayName: 'Run tests'
 ```
 
-**Usage:**
+Supply a distinct job name for each inclusion.
+
 ```yaml
-stages:
-- stage: Test
-  jobs:
-  - template: templates/test-job.yml
-    parameters:
-      nodeVersion: '18'
-      osImage: 'ubuntu-22.04'
-
-  - template: templates/test-job.yml
-    parameters:
-      nodeVersion: '20'
-      osImage: 'ubuntu-22.04'
+jobs:
+- template: templates/test-job.yml
+  parameters:
+    jobName: TestNode24Linux
+- template: templates/test-job.yml
+  parameters:
+    jobName: TestNode24Windows
+    osImage: windows-2022
 ```
+
+[Job schema](provider-sources.md#jobs)
 
 ### 3. Stage Templates
 
-Reusable stage definitions.
+Pass a stage identifier independently of the environment name. An empty
+dependency list uses normal stage ordering in this template.
 
 **templates/deploy-stage.yml**
 ```yaml
 parameters:
+- name: stageName
+  type: string
+  default: Deploy
 - name: environment
   type: string
 
@@ -117,7 +118,7 @@ parameters:
   default: []
 
 stages:
-- stage: Deploy_${{ parameters.environment }}
+- stage: ${{ parameters.stageName }}
   displayName: 'Deploy to ${{ parameters.environment }}'
   ${{ if gt(length(parameters.dependsOn), 0) }}:
     dependsOn: ${{ parameters.dependsOn }}
@@ -137,14 +138,19 @@ stages:
 ```yaml
 stages:
 - stage: Build
-  jobs: [...]
+  jobs:
+  - job: Package
+    steps:
+    - script: echo "Run the project build"
 
 - template: templates/deploy-stage.yml
   parameters:
+    stageName: Deploy_staging
     environment: 'staging'
 
 - template: templates/deploy-stage.yml
   parameters:
+    stageName: Deploy_production
     environment: 'production'
     dependsOn:
     - Deploy_staging
@@ -412,39 +418,38 @@ jobs:
 
 ### Matrix Build Template
 
-**templates/matrix-test.yml**
+Name matrix entries with letters, digits, and underscores. Start each name
+with a letter and keep it within 100 characters. Retain the agent image and Node
+version as values in the matrix entry.
+
 ```yaml
 parameters:
-- name: operatingSystems
+- name: matrix
   type: object
   default:
-  - ubuntu-22.04
-  - windows-2022
-  - macOS-12
-
-- name: nodeVersions
-  type: object
-  default:
-  - '18'
-  - '20'
+    Linux_Node24:
+      imageName: ubuntu-24.04
+      nodeVersion: '24.x'
+    Windows_Node24:
+      imageName: windows-2022
+      nodeVersion: '24.x'
 
 jobs:
 - job: Test
   strategy:
-    matrix:
-      ${{ each os in parameters.operatingSystems }}:
-        ${{ each version in parameters.nodeVersions }}:
-          ${{ os }}_Node_${{ version }}:
-            imageName: ${{ os }}
-            nodeVersion: ${{ version }}
+    matrix: ${{ parameters.matrix }}
   pool:
     vmImage: $(imageName)
   steps:
-  - task: NodeTool@0
+  - task: UseNode@1
     inputs:
-      versionSpec: $(nodeVersion)
+      versionSource: spec
+      version: $(nodeVersion)
+  - script: npm ci
   - script: npm test
 ```
+
+[Matrix schema](provider-sources.md#matrix-names)
 
 ### Conditional Stage Template
 
@@ -455,12 +460,15 @@ parameters:
   type: boolean
   default: false
 
+- name: stageName
+  type: string
+  default: Deploy
 - name: environment
   type: string
 
 stages:
 - ${{ if eq(parameters.shouldDeploy, true) }}:
-  - stage: Deploy_${{ parameters.environment }}
+  - stage: ${{ parameters.stageName }}
     jobs:
     - deployment: Deploy
       environment: ${{ parameters.environment }}
@@ -693,36 +701,30 @@ Use the Azure DevOps UI to view the fully expanded YAML after template processin
 
 ### Template Syntax Validation
 
+Declare the parameter in the template. Pass it to the script as an environment
+value so the example can display the selected environment.
+
 ```yaml
-# Use template expressions for debugging
-- script: echo "Environment: ${{ parameters.environment }}"
-  displayName: 'Debug: Show parameters'
+parameters:
+- name: environment
+  type: string
+  default: staging
+
+steps:
+- bash: |
+    printf 'Environment: %s\n' "$TARGET_ENVIRONMENT"
+  displayName: Show environment
+  env:
+    TARGET_ENVIRONMENT: ${{ parameters.environment }}
 ```
 
-## Summary
-
-Templates are powerful for:
-- **Reusability**: Write once, use many times
-- **Maintainability**: Update in one place
-- **Consistency**: Enforce standards across pipelines
-- **Modularity**: Break complex pipelines into manageable pieces
-
-Key takeaways:
-1. Use parameters for flexibility
-2. Provide sensible defaults
-3. Document your templates
-4. Organize templates logically
-5. Version your template repositories
-6. Test templates thoroughly
+[Step template schema](provider-sources.md#step-templates)
 
 ## Done Criteria
 
-Template design is complete when:
-
-- Selected template type matches the requested reuse scope.
-- Parameters are typed and defaults are explicit.
-- Branch/environment gating is implemented with deterministic runtime conditions.
-- Root pipeline and template composition can be validated without path ambiguity.
+Match each template to its calling level. Document typed inputs and defaults,
+verify a representative expansion, and pin cross-repository template refs when
+reproducibility requires it. Record any assumptions that affect expansion.
 
 ## Further Reading
 
