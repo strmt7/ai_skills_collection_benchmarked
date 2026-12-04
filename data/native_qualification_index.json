@@ -197,8 +197,7 @@
       },
       "sources": [
         "docs/research-skillsbench-native.md",
-        "tests/test_verify_skillsbench_pytest_reports.py",
-        "tools/verify_skillsbench_pytest_reports.py"
+        "tests/test_verify_skillsbench_pytest_reports.py"
       ]
     },
     {
@@ -1499,8 +1498,6 @@
       "sources": [
         "artifacts/research/2026-12-02/publisher-report-review/census.py",
         "docs/development-implementation-guide.md",
-        "tests/test_code_review_coverage.py",
-        "tools/report_code_review_coverage.py",
         "tools/validate_native_qualification_index.py"
       ]
     },
@@ -1542,7 +1539,6 @@
         "sha256": "f5a99b028b5ed182711fa863dfe101aa289c9247024a76703d78a7e5296f65c4"
       },
       "sources": [
-        "docs/documentation-guide.md",
         "included/improved/skills/skill-authoring-current/scripts/build_skill_review.py",
         "tools/build_skill_review.py",
         "tools/compare_upstream_skill_trees.py",
@@ -1597,14 +1593,30 @@
         "sha256": "4457db60d4810ed068040dc89915b0fc699afba67c3ca8ed3454fa3e4885853c"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_compare_flink_outputs.py",
         "tests/test_tfidf_comparison.py",
         "tools/compare_flink_outputs.py",
         "tools/compare_tfidf_outputs.py"
       ]
+    },
+    {
+      "id": "auditable-callable-documentation",
+      "review": {
+        "path": "artifacts/research/2026-12-04/auditable-callable-documentation/review.json",
+        "sha256": "717b524a917d1eb70078757b27cf2f5c68f66fed47bf9ae4ee7d9c36bbd7c0e2"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/documentation-guide.md",
+        "tests/test_code_review_coverage.py",
+        "tools/audit_skill_quality.py",
+        "tools/audit_trial_partitions.py",
+        "tools/check_benchmark_artifact.py",
+        "tools/report_code_review_coverage.py",
+        "tools/verify_skillsbench_pytest_reports.py"
+      ]
     }
   ],
-  "history_sha256": "65b84e7d170b48d9b0eeb94cd7169c330eaae014314a1359aaba2bf22195ceb6"
+  "history_sha256": "881cad4d0c18b24591bae31b8a2e9d58a0e0a6d20e320c3fdbcadff1a630063a"
 }

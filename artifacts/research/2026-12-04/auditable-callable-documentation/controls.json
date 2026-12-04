@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "1410f25a154cf72bca9f09d5eb75032ab15586ad",
+  "scope": "Document audit command contracts and make the committed callable census reproducible.",
+  "official_primary_sources": [
+    {
+      "source": "python-ast",
+      "url": "https://docs.python.org/3/library/ast.html",
+      "sha256": "c639f8ffa283a4b36b536daf24775d74bbfb54dd67ec78824ed24a0e551a4fd1",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "ast.get_docstring",
+        "ast.FunctionDef",
+        "ast.parse"
+      ]
+    },
+    {
+      "source": "argparse",
+      "url": "https://docs.python.org/3/library/argparse.html",
+      "sha256": "c9caf52b2ee148a6a8ab5687318cf96907c1ce3ad311d861e2ec5905b1703a67",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "parse_args",
+        "ArgumentParser",
+        "sys.argv"
+      ]
+    },
+    {
+      "source": "numpydoc",
+      "url": "https://numpydoc.readthedocs.io/en/latest/format.html",
+      "sha256": "1774fa369072e0612f5f7b9e42209e9448b0f81db177df08716e18ffe19c4ede",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Parameters",
+        "Returns",
+        "Yields"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "census": {
+      "ok": true,
+      "sources": [
+        {
+          "source": "https://docs.python.org/3/library/ast.html",
+          "http_status": 200,
+          "exact_execution_policy_passed": true
+        }
+      ]
+    },
+    "audit_commands": {
+      "ok": true,
+      "sources": [
+        {
+          "source": "https://docs.python.org/3/library/argparse.html",
+          "http_status": 200,
+          "exact_execution_policy_passed": true
+        },
+        {
+          "source": "https://numpydoc.readthedocs.io/en/latest/format.html",
+          "http_status": 200,
+          "exact_execution_policy_passed": true
+        }
+      ]
+    }
+  },
+  "callable_inventory_parity": {
+    "matched_existing_review_summary_sha256": "9686b11787be4af51f4b03422ff99579ef20baf2c1d31dcafbecff4a18268121",
+    "identical_legacy_callable_counts": true,
+    "exact_missing_entrypoint_list": true,
+    "schema_version": 1,
+    "baseline_revision": "cabe8d97a80cb27a952f19ab606642a2ecb94c75",
+    "scope": [
+      "tools",
+      "benchmarks/agent-effectiveness/graders"
+    ],
+    "tracked_python_files": 192,
+    "callable_contract_counts": {
+      "public_callables": 1216,
+      "with_docstrings": 560,
+      "with_parameter_section": 243,
+      "with_return_or_yield_section": 254
+    },
+    "entrypoint_modules": 124,
+    "main_or_parser_contracts": 227,
+    "missing_entrypoints": 160
+  },
+  "wordpiece_context": {
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "summary_wordpiece_tokens": 165,
+    "detailed_wordpiece_tokens": 3126,
+    "truncation": false,
+    "padding": false
+  },
+  "focused_census_tests_passed": 12,
+  "audit_command_contracts": 11,
+  "audit_command_outputs": {
+    "identical_output_files": 13,
+    "scripts": 4,
+    "quality_audit_sha256": "325afce16f30cf3bb6feda41fb09b336ae83c616e7af9a689d651f6a2f711c9b"
+  },
+  "focused_audit_tests_passed": 107
+}

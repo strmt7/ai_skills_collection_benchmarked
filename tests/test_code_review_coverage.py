@@ -96,3 +96,80 @@ def test_reviewed_alias_uses_digest_even_when_its_blob_was_already_counted(
     }
     assert result["reviews"] == {"matching_files": 1, "matching_lines": 3, "fully_reviewed_files": 1}
     assert "by_directory" not in result
+
+
+@pytest.mark.parametrize("summary", [False, True])
+def test_callable_census_reports_cli_sections_from_python_blobs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, summary: bool
+) -> None:
+    oid = "a" * 40
+    commit = "b" * 40
+    python = b'''def main(argv=None):
+    """Run a command.
+
+    Returns
+    -------
+    int
+        Exit status.
+    """
+
+
+def build_parser():
+    """Returns
+    -------
+    object
+        Parser.
+    """
+
+
+class Api:
+    async def lookup(self, name):
+        """Args:
+            name: Topic.
+        Returns:
+            Result.
+        """
+
+    def _private(self):
+        return None
+'''
+
+    class GitBatch:
+        def __init__(self) -> None:
+            self.stdin = io.BytesIO()
+            self.stdout = io.BytesIO(f"{oid} blob {len(python)}\n".encode() + python + b"\n")
+
+        def __enter__(self) -> GitBatch:
+            return self
+
+        def __exit__(self, *_: object) -> None:
+            self.stdout.close()
+
+        def wait(self, *, timeout: int) -> int:
+            assert timeout == 10
+            return 0
+
+    def objects(root: Path, revision: str, *prefixes: str) -> list[tuple[str, str, str, str]]:
+        assert root == tmp_path and revision == commit
+        assert prefixes == ("tools", "benchmarks/agent-effectiveness/graders")
+        return [("tools/commands.py", "100644", "blob", oid), ("tools/link.py", "120000", "blob", "c" * 40)]
+
+    monkeypatch.setattr(report, "_git", lambda *_: commit.encode())
+    monkeypatch.setattr(report, "_tracked_objects", objects)
+    monkeypatch.setattr(report.subprocess, "Popen", lambda *_, **__: GitBatch())
+    result = report.callable_census(commit, root=tmp_path, summary=summary)
+
+    assert result["baseline_revision"] == commit
+    assert result["tracked_python_files"] == result["entrypoint_modules"] == result["missing_entrypoints"] == 1
+    assert result["main_or_parser_contracts"] == 2
+    assert result["callable_contract_counts"] == {
+        "public_callables": 3,
+        "with_docstrings": 3,
+        "with_parameter_section": 1,
+        "with_return_or_yield_section": 3,
+    }
+    key = "entrypoints_missing_applicable_sections"
+    if summary:
+        assert key not in result
+    else:
+        assert result[key] == ["tools/commands.py:main"]

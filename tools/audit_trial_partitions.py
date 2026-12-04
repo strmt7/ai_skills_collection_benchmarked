@@ -14,7 +14,25 @@ from _trial_transcript import strict_json
 
 
 def audit(path: Path) -> dict[str, Any]:
-    """Compare pinned protocols and candidate records; neither proves independence."""
+    """Check declared development and holdout partitions for potential overlap.
+
+    Parameters
+    ----------
+    path : Path
+        JSON manifest identifying the pinned protocols and candidate task records.
+
+    Returns
+    -------
+    dict
+        Manifest SHA-256, partition counts, review status, potential overlaps and limits.
+
+    Raises
+    ------
+    ValueError
+        If the manifest or its declared input identities are invalid.
+    OSError
+        If the manifest or a required task definition cannot be read.
+    """
     raw = path.read_bytes()
     manifest = strict_json(raw.decode("utf-8"))
     if (
@@ -139,12 +157,32 @@ def audit(path: Path) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the partition audit command parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser requiring the partition manifest path.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Report declared partition overlap, counts and limitations as JSON.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. ``None`` uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero once the audit returns a result, including overlap or incomplete
+        statuses. One if the manifest or its inputs cannot be audited.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = audit(args.manifest)

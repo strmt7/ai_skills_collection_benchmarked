@@ -181,6 +181,13 @@ def render_report(results: dict[str, Any]) -> str:
 
 
 def run() -> dict[str, Any]:
+    """Audit the current catalog and its corresponding skill mirrors.
+
+    Returns
+    -------
+    dict
+        Build date, aggregate findings and result records for each catalog entry.
+    """
     catalog = load_json(ROOT / "data" / "skills_catalog.json")
     manifest = {entry["id"]: entry for entry in load_json(ROOT / "included" / "skills" / "manifest.json")}
     skills = [audit_entry(entry, manifest[entry["id"]]) for entry in catalog]
@@ -200,6 +207,25 @@ def run() -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Generate the mirrored-skill audit or check its recorded copies.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. ``None`` uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero once the audit is generated or its recorded files match. With
+        ``--json``, severity filters the displayed skills while retaining the
+        aggregate summary.
+
+    Raises
+    ------
+    SystemExit
+        If argument parsing exits or a freshness check finds stale output.
+    """
     parser = argparse.ArgumentParser(description="Audit mirrored skill quality and likely usability risks.")
     parser.add_argument("--check", action="store_true", help="Fail if generated audit artifacts are stale.")
     parser.add_argument(

@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `f7695b950d6dece4f0f5e068d8dc133f7d6d75f5` as its published code baseline. The current update streams Flink data through the existing comparison contract and rejects nonfinite TF-IDF decimals at decode time. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/f7695b950d6dece4f0f5e068d8dc133f7d6d75f5) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `1410f25a154cf72bca9f09d5eb75032ab15586ad` as its published code baseline. The current update makes the callable documentation census available through the normal source report and documents audit command contracts. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1410f25a154cf72bca9f09d5eb75032ab15586ad) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -166,6 +166,8 @@ The hosted record links exact workflow runs, job outcomes, and coverage receipts
 The effective ledger and the work order distinguish research, implementation, and model evaluation. Each review remains bound to its source signature. Use the executable queue when adding evidence or selecting the next reviewed package. [Skill improvement method](skill-improvement-method.md) · [Work order](../data/development_plan.json)
 
 ## Callable and documentation review
+
+Run the documentation census with `python tools/report_code_review_coverage.py --callable-contracts --summary`. At `cabe8d97`, the summary used 165 pinned WordPiece tokens and the detailed entry point list used 3,126. The command reproduced the earlier inventory and list for that revision. The audit and verification tools now describe 11 more callable contracts. Their command outputs and filtered quality audit matched the previous implementation. [Callable documentation controls](../artifacts/research/2026-12-04/auditable-callable-documentation/controls.json)
 
 The published CLI checkpoint documents 560 of 1,216 public callables across 192 tracked Python files. 160 entry points are missing applicable parameter or output sections. [Current callable totals](../artifacts/research/2026-12-04/portable-package-revision-contract/controls.json)
 

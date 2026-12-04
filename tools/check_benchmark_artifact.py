@@ -99,6 +99,25 @@ def _reject_constant(value: str) -> NoReturn:
 
 
 def load_json(path: Path) -> Any:
+    """Load UTF-8 benchmark metadata with unambiguous JSON values.
+
+    Parameters
+    ----------
+    path : Path
+        JSON file to decode.
+
+    Returns
+    -------
+    Any
+        Parsed metadata using Python's JSON value types.
+
+    Raises
+    ------
+    ValueError
+        If decoding fails, an object repeats a key, or a number is nonfinite.
+    OSError
+        If the metadata cannot be read.
+    """
     return json.loads(
         path.read_text(encoding="utf-8"),
         object_pairs_hook=_unique_object,
@@ -183,10 +202,22 @@ def validate_artifact(
     catalog_path: Path | None = None,
     scenarios_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Validate a single benchmark run artifact.
+    """Validate the structure and evidence of one benchmark artifact.
 
-    Returns a dict with ``verdict``, ``errors`` and ``warnings``. ``verdict`` is
-    one of ``artifact_complete``, ``artifact_incomplete`` or ``artifact_invalid``.
+    Parameters
+    ----------
+    artifact_path : Path
+        Artifact JSON file and starting point for its relative evidence paths.
+    catalog_path : Path or None, optional
+        Catalog for checking recorded skill identities. ``None`` uses the collection catalog.
+    scenarios_path : Path or None, optional
+        Scenario definitions for checking IDs. ``None`` uses the collection scenarios.
+
+    Returns
+    -------
+    dict
+        Verdict, errors, and warnings. Verdicts are ``artifact_complete``,
+        ``artifact_incomplete``, and ``artifact_invalid``.
     """
     warnings: list[str] = []
     base = artifact_path.parent
@@ -409,6 +440,25 @@ def _validate_all(
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Validate one artifact or recursively validate a directory of artifacts.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. ``None`` uses the process arguments.
+
+    Returns
+    -------
+    int
+        In single-file mode, zero, one, or two for a complete, invalid, or
+        incomplete artifact, respectively. Directory mode returns one if the
+        input is unavailable as a directory or two if any check fails.
+
+    Raises
+    ------
+    SystemExit
+        If the parser exits on help or argument errors.
+    """
     parser = argparse.ArgumentParser(
         prog="check_benchmark_artifact.py",
         description="Validate a benchmark run artifact.",

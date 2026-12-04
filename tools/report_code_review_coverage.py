@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import re
 import subprocess
 from collections import Counter, defaultdict
+from collections.abc import Iterator
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -16,6 +18,10 @@ from _trial_transcript import strict_json
 from validate_native_qualification_index import HISTORY, INDEX, qualification_sections
 
 ROOT = Path(__file__).resolve().parents[1]
+CALLABLE_ROOTS = ("tools", "benchmarks/agent-effectiveness/graders")
+PARAMETER_HEADINGS = {"Parameters", "Args", "Arguments"}
+OUTPUT_HEADINGS = {"Returns", "Yields"}
+CallableNode = ast.FunctionDef | ast.AsyncFunctionDef
 SOURCE_SUFFIXES = frozenset(
     [
         ".py",
@@ -190,15 +196,27 @@ def covered_lines(ranges: list[tuple[str, int, int]], digest: str, line_count: i
     return total
 
 
-def _tracked_objects(root: Path, commit: str) -> list[tuple[str, str, str, str]]:
+def _tracked_objects(root: Path, commit: str, *prefixes: str) -> list[tuple[str, str, str, str]]:
     """Read committed path, mode, object type, and identity tuples."""
-    inventory = _git(root, "ls-tree", "-r", "--full-tree", "-z", commit)
+    inventory = _git(root, "ls-tree", "-r", "--full-tree", "-z", commit, "--", *prefixes)
     objects = []
     for row in inventory.split(b"\0")[:-1]:
         header, raw_path = row.split(b"\t", 1)
         mode, kind, oid = header.decode("ascii").split()
         objects.append((raw_path.decode("utf-8", errors="surrogateescape"), mode, kind, oid))
     return objects
+
+
+def _read_blob(worker: subprocess.Popen[bytes], name: str, oid: str) -> bytes:
+    assert worker.stdin is not None and worker.stdout is not None
+    worker.stdin.write(oid.encode("ascii") + b"\n")
+    worker.stdin.flush()
+    observed, object_kind, length = worker.stdout.readline().decode("ascii").split()
+    size = int(length)
+    data = worker.stdout.read(size)
+    if observed != oid or object_kind != "blob" or len(data) != size or worker.stdout.read(1) != b"\n":
+        raise ValueError(f"Git returned different object bytes for {name}")
+    return data
 
 
 def census(
@@ -256,15 +274,9 @@ def census(
                 tally["other_paths"] += 1
                 continue
             if oid not in contents:
-                worker.stdin.write(oid.encode("ascii") + b"\n")
-                worker.stdin.flush()
-                observed, object_kind, length = worker.stdout.readline().decode("ascii").split()
-                size = int(length)
-                data = worker.stdout.read(size)
-                if observed != oid or object_kind != "blob" or len(data) != size or worker.stdout.read(1) != b"\n":
-                    raise ValueError(f"Git returned different object bytes for {name}")
+                data = _read_blob(worker, name, oid)
                 contents[oid] = (
-                    size,
+                    len(data),
                     _text_lines(data),
                     hashlib.sha256(data).hexdigest() if oid in reviewed_blobs else "",
                 )
@@ -321,8 +333,99 @@ def census(
     return report
 
 
+def _public_callables(module: ast.Module) -> Iterator[tuple[str, CallableNode]]:
+    function_types = (ast.FunctionDef, ast.AsyncFunctionDef)
+    for node in module.body:
+        if isinstance(node, function_types) and not node.name.startswith("_"):
+            yield node.name, node
+        if isinstance(node, ast.ClassDef) and not node.name.startswith("_"):
+            for method in node.body:
+                if isinstance(method, function_types) and not method.name.startswith("_"):
+                    yield f"{node.name}.{method.name}", method
+
+
+def callable_census(revision: str, *, root: Path = ROOT, summary: bool = False) -> dict[str, Any]:
+    """Count callable docstring sections in committed Python tooling and graders.
+
+    Parameters
+    ----------
+    revision : str
+        Git revision from which to read regular Python source files.
+    root : Path
+        Collection Git checkout containing the selected revision.
+    summary : bool
+        Show counts without the list of entry points requiring review.
+
+    Returns
+    -------
+    dict
+        Exact revision, scope, public callable totals and missing CLI sections.
+
+    Raises
+    ------
+    ValueError
+        If a source file cannot be parsed or Git returns inconsistent blob data.
+    subprocess.SubprocessError
+        If Git cannot read the requested revision or its objects.
+    """
+    commit = _git(root, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode("ascii").strip()
+    counts = dict.fromkeys(
+        ("public_callables", "with_docstrings", "with_parameter_section", "with_return_or_yield_section"), 0
+    )
+    file_count = 0
+    entrypoint_count = 0
+    entrypoint_modules: set[str] = set()
+    missing: list[str] = []
+    with subprocess.Popen(
+        ["git", "-C", str(root), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    ) as worker:
+        for name, mode, kind, oid in _tracked_objects(root, commit, *CALLABLE_ROOTS):
+            if kind != "blob" or mode == "120000" or not name.endswith(".py"):
+                continue
+            try:
+                page = ast.parse(_read_blob(worker, name, oid), filename=name)
+            except SyntaxError as error:
+                raise ValueError(f"{name}:{error.lineno}: {error.msg}") from error
+            file_count += 1
+            for identifier, node in _public_callables(page):
+                doc = ast.get_docstring(node) or ""
+                headings = {line.strip().rstrip(":") for line in doc.splitlines()}
+                parameters = bool(headings & PARAMETER_HEADINGS)
+                outputs = bool(headings & OUTPUT_HEADINGS)
+                counts["public_callables"] += 1
+                counts["with_docstrings"] += bool(doc)
+                counts["with_parameter_section"] += parameters
+                counts["with_return_or_yield_section"] += outputs
+                if identifier in {"main", "build_parser"}:
+                    entrypoint_count += 1
+                    entrypoint_modules.add(name)
+                    args = node.args
+                    takes_arguments = bool(
+                        args.args or args.kwonlyargs or args.posonlyargs or args.vararg or args.kwarg
+                    )
+                    if not outputs or (takes_arguments and not parameters):
+                        missing.append(f"{name}:{identifier}")
+        assert worker.stdin is not None
+        worker.stdin.close()
+        if worker.wait(timeout=10):
+            raise ValueError("Git did not complete the callable inventory")
+    result: dict[str, Any] = {
+        "schema_version": 1,
+        "baseline_revision": commit,
+        "scope": list(CALLABLE_ROOTS),
+        "tracked_python_files": file_count,
+        "callable_contract_counts": counts,
+        "entrypoint_modules": len(entrypoint_modules),
+        "main_or_parser_contracts": entrypoint_count,
+        "missing_entrypoints": len(missing),
+    }
+    if not summary:
+        result["entrypoints_missing_applicable_sections"] = sorted(missing)
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
-    """Print the committed inventory and requested review totals.
+    """Print the selected committed inventory and its requested detail.
 
     Parameters
     ----------
@@ -340,10 +443,21 @@ def main(argv: list[str] | None = None) -> int:
     detail = parser.add_mutually_exclusive_group()
     detail.add_argument("--files", action="store_true", help="Include the full tracked file inventory")
     detail.add_argument("--summary", action="store_true", help="Print aggregate counts")
-    parser.add_argument("--reviewed", action="store_true", help="Count matching source-bound review ranges")
+    report_type = parser.add_mutually_exclusive_group()
+    report_type.add_argument("--reviewed", action="store_true", help="Count matching source-bound review ranges")
+    report_type.add_argument(
+        "--callable-contracts", action="store_true", help="Count Python callable documentation sections"
+    )
     args = parser.parse_args(argv)
+    if args.callable_contracts and args.files:
+        parser.error("--files requires the source file inventory")
     try:
-        result = census(args.revision, include_files=args.files, include_reviews=args.reviewed, summary=args.summary)
+        if args.callable_contracts:
+            result = callable_census(args.revision, summary=args.summary)
+        else:
+            result = census(
+                args.revision, include_files=args.files, include_reviews=args.reviewed, summary=args.summary
+            )
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         print(json.dumps({"errors": [str(error)]}))
         return 1

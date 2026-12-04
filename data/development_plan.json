@@ -1597,6 +1597,11 @@
           "path": "artifacts/research/2026-12-04/benchmark-comparison-input-contracts/review.json",
           "sha256": "4457db60d4810ed068040dc89915b0fc699afba67c3ca8ed3454fa3e4885853c",
           "scope": "Stream Flink result files and reject nonfinite TF-IDF JSON decimals."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/auditable-callable-documentation/review.json",
+          "sha256": "717b524a917d1eb70078757b27cf2f5c68f66fed47bf9ae4ee7d9c36bbd7c0e2",
+          "scope": "Document audit command contracts and make the committed callable census reproducible."
         }
       ]
     },

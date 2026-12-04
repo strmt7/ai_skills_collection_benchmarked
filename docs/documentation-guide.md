@@ -32,6 +32,19 @@ previous revision when updating docstrings. Keep a maintained script and its
 bundled copy byte-identical where the package's tests require it.
 [Argument parsing](https://docs.python.org/3/library/argparse.html)
 
+Get the current committed Python callable counts and review queue from the
+collection checkout.
+
+```sh
+python tools/report_code_review_coverage.py --callable-contracts --summary
+python tools/report_code_review_coverage.py --callable-contracts
+```
+
+The summary counts callable docstrings, parameter headings, and return or yield
+headings in tooling and benchmark graders. The second command also lists
+`main` and `build_parser` functions with missing applicable sections. Use the
+list to choose code to read and test. [Python AST reference](https://docs.python.org/3/library/ast.html)
+
 ## Verify instructions before publication
 
 1. Read the implementation and its normal callers. Confirm option names,

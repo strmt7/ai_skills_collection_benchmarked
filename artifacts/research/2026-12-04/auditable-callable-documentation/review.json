@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "1410f25a154cf72bca9f09d5eb75032ab15586ad",
+  "scope": "Document audit command contracts and make the committed callable census reproducible.",
+  "source_sha256": {
+    "docs/development-history.md": "d0645f8db7e199369320786e0aac911e856cea5b31eb2982bb6f61b2cdff8911",
+    "docs/development-status.md": "0a2e7a1aad78561f7f720f2b2fa3de24a7a6c9eb1467acf5ec19aad04eef243d",
+    "docs/documentation-guide.md": "680199bc6e4e122c254a7a91ff71d5b5df5a3cca5aaee14d3b9d05cb9b5efc5c",
+    "tests/test_code_review_coverage.py": "d74c382ca54612bb67d7cb54d1bdc4d2e96d082ec48f1489bfb2ddaaef656484",
+    "tools/audit_skill_quality.py": "f300c9c44a13f2d63d58a04f6b8033fc856e1e61239bf8ea4fe6ee71f916b184",
+    "tools/audit_trial_partitions.py": "758f56abc8c44ed07ec65cc077455fc08e1f5a82cdd363e8c0c9c98f70bd41a2",
+    "tools/check_benchmark_artifact.py": "69f041ff55b5d7cc193c14fd2d0ea69273544e89104367ad0a8d43d81561e3ce",
+    "tools/report_code_review_coverage.py": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214",
+    "tools/verify_skillsbench_pytest_reports.py": "5f2ed5c1ddb9c4c5d6448d8e31da519e37ad72af0492efd87881af8f2b668ca9"
+  },
+  "artifacts": {
+    "controls.json": "e22d5cc54bff7986db2856458e1e5d2a5d76f3b56fdecaafd4694577dafffc2e"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 6,
+      "last_line": 6,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 12,
+      "last_line": 12,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 21,
+      "last_line": 24,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 199,
+      "last_line": 199,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 201,
+      "last_line": 201,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 208,
+      "last_line": 219,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 277,
+      "last_line": 277,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 279,
+      "last_line": 279,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 336,
+      "last_line": 426,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 428,
+      "last_line": 428,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 446,
+      "last_line": 450,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 452,
+      "last_line": 453,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 455,
+      "last_line": 460,
+      "sha256": "19d4de15302ad43dd3b46d82731ab6a2899253226ded5d1725cc45c4d6d11214"
+    },
+    {
+      "path": "tests/test_code_review_coverage.py",
+      "first_line": 99,
+      "last_line": 175,
+      "sha256": "d74c382ca54612bb67d7cb54d1bdc4d2e96d082ec48f1489bfb2ddaaef656484"
+    },
+    {
+      "path": "tools/audit_skill_quality.py",
+      "first_line": 184,
+      "last_line": 190,
+      "sha256": "f300c9c44a13f2d63d58a04f6b8033fc856e1e61239bf8ea4fe6ee71f916b184"
+    },
+    {
+      "path": "tools/audit_skill_quality.py",
+      "first_line": 210,
+      "last_line": 228,
+      "sha256": "f300c9c44a13f2d63d58a04f6b8033fc856e1e61239bf8ea4fe6ee71f916b184"
+    },
+    {
+      "path": "tools/check_benchmark_artifact.py",
+      "first_line": 102,
+      "last_line": 120,
+      "sha256": "69f041ff55b5d7cc193c14fd2d0ea69273544e89104367ad0a8d43d81561e3ce"
+    },
+    {
+      "path": "tools/check_benchmark_artifact.py",
+      "first_line": 205,
+      "last_line": 205,
+      "sha256": "69f041ff55b5d7cc193c14fd2d0ea69273544e89104367ad0a8d43d81561e3ce"
+    },
+    {
+      "path": "tools/check_benchmark_artifact.py",
+      "first_line": 207,
+      "last_line": 220,
+      "sha256": "69f041ff55b5d7cc193c14fd2d0ea69273544e89104367ad0a8d43d81561e3ce"
+    },
+    {
+      "path": "tools/check_benchmark_artifact.py",
+      "first_line": 443,
+      "last_line": 461,
+      "sha256": "69f041ff55b5d7cc193c14fd2d0ea69273544e89104367ad0a8d43d81561e3ce"
+    },
+    {
+      "path": "tools/verify_skillsbench_pytest_reports.py",
+      "first_line": 158,
+      "last_line": 183,
+      "sha256": "5f2ed5c1ddb9c4c5d6448d8e31da519e37ad72af0492efd87881af8f2b668ca9"
+    },
+    {
+      "path": "tools/verify_skillsbench_pytest_reports.py",
+      "first_line": 233,
+      "last_line": 239,
+      "sha256": "5f2ed5c1ddb9c4c5d6448d8e31da519e37ad72af0492efd87881af8f2b668ca9"
+    },
+    {
+      "path": "tools/verify_skillsbench_pytest_reports.py",
+      "first_line": 250,
+      "last_line": 262,
+      "sha256": "5f2ed5c1ddb9c4c5d6448d8e31da519e37ad72af0492efd87881af8f2b668ca9"
+    },
+    {
+      "path": "tools/audit_trial_partitions.py",
+      "first_line": 17,
+      "last_line": 35,
+      "sha256": "758f56abc8c44ed07ec65cc077455fc08e1f5a82cdd363e8c0c9c98f70bd41a2"
+    },
+    {
+      "path": "tools/audit_trial_partitions.py",
+      "first_line": 160,
+      "last_line": 166,
+      "sha256": "758f56abc8c44ed07ec65cc077455fc08e1f5a82cdd363e8c0c9c98f70bd41a2"
+    },
+    {
+      "path": "tools/audit_trial_partitions.py",
+      "first_line": 173,
+      "last_line": 185,
+      "sha256": "758f56abc8c44ed07ec65cc077455fc08e1f5a82cdd363e8c0c9c98f70bd41a2"
+    }
+  ]
+}

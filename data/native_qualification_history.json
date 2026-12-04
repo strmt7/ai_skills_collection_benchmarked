@@ -1794,6 +1794,7 @@
       "superseded_sources": [
         "tests/test_appcontainer_modern_grader.py",
         "tools/_lib_b/source_lock.py",
+        "tools/check_benchmark_artifact.py",
         "tools/grade_validator_appcontainer_modern.py"
       ]
     },
@@ -2062,7 +2063,9 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_code_review_coverage.py",
+        "tools/report_code_review_coverage.py"
       ]
     },
     {
@@ -2119,7 +2122,8 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/documentation-guide.md"
       ]
     },
     {
@@ -2147,6 +2151,25 @@
       "review": {
         "path": "artifacts/research/2026-12-04/loki-storage-retention-contract/review.json",
         "sha256": "38802f926c2fc97691b62664cf721f7a207e88bec7fe1dc4e149c0570780e510"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-25/skillsbench-v1-1-grading/review.json",
+        "sha256": "9110a8a49620106ac8080c87448729e23a244167bab9a18a4c94b7ddaba47aae"
+      },
+      "superseded_sources": [
+        "tools/verify_skillsbench_pytest_reports.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/benchmark-comparison-input-contracts/review.json",
+        "sha256": "4457db60d4810ed068040dc89915b0fc699afba67c3ca8ed3454fa3e4885853c"
       },
       "superseded_sources": [
         "docs/development-history.md",

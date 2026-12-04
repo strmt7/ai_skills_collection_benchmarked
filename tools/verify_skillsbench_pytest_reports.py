@@ -155,7 +155,32 @@ def verify_reports(
     expected_node_ids_sha256: str,
     pytest_version: str,
 ) -> dict[str, Any]:
-    """Retain the official grouped reward and independent per-case counts."""
+    """Reconcile the pinned reporter's grouped reward with native pytest output.
+
+    Parameters
+    ----------
+    ctrf : bytes
+        CTRF 0.3.6 JSON report containing final outcomes by test function.
+    pytest_output : bytes
+        Native pytest console output with cases in execution order.
+    reward : bytes
+        Recorded grouped reward as a short UTF-8 decimal.
+    expected_node_ids_sha256 : str
+        Independently frozen SHA-256 of the newline-separated ordered pytest node IDs.
+    pytest_version : str
+        Exact pytest version expected in both reports.
+
+    Returns
+    -------
+    dict
+        Reporter profile, grouped reward, totals by reporter and SHA-256
+        digests for the node inventory and supplied reports.
+
+    Raises
+    ------
+    ValueError
+        If report values, versions, grouped results or the frozen inventory disagree.
+    """
     if re.fullmatch(r"[0-9a-f]{64}", expected_node_ids_sha256) is None:
         raise ValueError("An independently frozen, ordered case inventory digest is required")
     if re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", pytest_version) is None:
@@ -205,6 +230,13 @@ def _read_report(path: Path) -> bytes:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the SkillsBench report verification command parser.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the two report files, reward, ordered node digest and pytest version.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ctrf", type=Path, required=True)
     parser.add_argument("--pytest-output", type=Path, required=True)
@@ -215,6 +247,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verify SkillsBench reporter evidence and print its JSON result.
+
+    Parameters
+    ----------
+    argv : list of str or None, optional
+        Arguments excluding the executable name. ``None`` uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for verified reports or two for an unscored result caused by an
+        input or validation error.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = verify_reports(
