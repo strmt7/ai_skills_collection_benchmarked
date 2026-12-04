@@ -1,0 +1,20 @@
+{
+  "version": "0.13.12",
+  "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-x86_64-pc-windows-msvc.zip",
+  "archive_bytes": 15723714,
+  "archive_sha256": "12c4aa5774d2924cbc8b9b7a6b351951f9dfc5d7f11995742ed558434114bd1d",
+  "files": {
+    "uv.exe": {
+      "bytes": 32971568,
+      "sha256": "e7dda63e9ff3a853ccc9fab500cd76ee5d1d9b33565ffc51f0d29561c23e3be3"
+    },
+    "uvw.exe": {
+      "bytes": 339248,
+      "sha256": "c718184b92561ab7deda0e3c547dd34ccef9fb705a337645a770c30359f47889"
+    },
+    "uvx.exe": {
+      "bytes": 338736,
+      "sha256": "510e8a6164fc0222cd443b0dcc1882999ccd7919cbde6bc891da5c6c57193a74"
+    }
+  }
+}

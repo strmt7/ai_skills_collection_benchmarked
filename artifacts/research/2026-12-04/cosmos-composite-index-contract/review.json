@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "0b1f6f5f89a382323f98ddc62be8b52a48b28735",
+  "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "0169e269414bc7dca6579edfb37378928bd5fa55a4954cbce161a620d2253e93",
+    "included/improved/skills/azure-cosmos-container/SKILL.md": "620661c929f83505235c5365b6fef632ed5387396b98bbce13c41b746b6b2729",
+    "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py": "f255b8611199260bd51a140cbb9ede17396c761c6333e17171dc5726664f66dc",
+    "tests/test_azure_cosmos_overlay.py": "f1483bc14f4d33a2679de4024acb40e750b4b391e033d822ad9c53596498be2b"
+  },
+  "artifacts": {
+    "controls.json": "7d86e25a3fa74a828e006b682ebd8b5e1eeb7fd36cbe2c9c0e9b9cd37d726b39"
+  }
+}

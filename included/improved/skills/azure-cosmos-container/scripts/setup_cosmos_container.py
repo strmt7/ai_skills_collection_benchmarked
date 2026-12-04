@@ -17,6 +17,20 @@ if TYPE_CHECKING:
 
 @contextmanager
 def environment_client() -> Iterator[CosmosClient]:
+    """Open the configured Cosmos DB account client for one command.
+
+    Yields
+    ------
+    CosmosClient
+        Client closed when the caller leaves the context.
+
+    Raises
+    ------
+    ValueError
+        If the account endpoint is missing.
+    ImportError
+        If a required Azure SDK distribution cannot be imported.
+    """
     from azure.cosmos import CosmosClient
 
     endpoint = os.environ.get("COSMOS_ENDPOINT")
@@ -31,7 +45,48 @@ def environment_client() -> Iterator[CosmosClient]:
         yield stack.enter_context(CosmosClient(endpoint, credential=credential))
 
 
+def _validate_composite_paths(composite: list[list[str]] | None) -> None:
+    """Check that each composite index specifies absolute property paths.
+
+    Parameters
+    ----------
+    composite : list[list[str]] or None
+        Composite indexes in property order.
+
+    Raises
+    ------
+    ValueError
+        If an index has fewer than two paths or uses a nonproperty path.
+    """
+    for fields in composite or ():
+        if len(fields) < 2:
+            raise ValueError("--composite-index requires at least two property paths")
+        for path in fields:
+            if not path.startswith("/") or path == "/" or path.endswith(("/*", "/?")):
+                raise ValueError("--composite-index requires absolute property paths without a trailing /* or /?")
+
+
 def indexing_policy(exclude: list[str] | None, composite: list[list[str]] | None) -> dict[str, Any] | None:
+    """Build the collection's optional Cosmos DB indexing policy.
+
+    Parameters
+    ----------
+    exclude : list[str] or None
+        Additional property paths to exclude from indexing.
+    composite : list[list[str]] or None
+        Property paths for each ascending composite index.
+
+    Returns
+    -------
+    dict[str, Any] or None
+        SDK policy argument, or None to use the service defaults.
+
+    Raises
+    ------
+    ValueError
+        If a composite index does not specify valid property paths.
+    """
+    _validate_composite_paths(composite)
     if not exclude and not composite:
         return None
     excluded = dict.fromkeys([*(exclude or []), "/_etag/?"])
@@ -47,8 +102,29 @@ def indexing_policy(exclude: list[str] | None, composite: list[list[str]] | None
 
 
 def ensure(client: CosmosClient, args: argparse.Namespace) -> dict[str, Any]:
+    """Create missing resources and check the returned container properties.
+
+    Parameters
+    ----------
+    client : CosmosClient
+        Open client for the intended account.
+    args : argparse.Namespace
+        Parsed creation options with ordered partition paths.
+
+    Returns
+    -------
+    dict[str, Any]
+        Container properties from the SDK.
+
+    Raises
+    ------
+    ValueError
+        If the indexing input is invalid or the observed partition paths or
+        requested TTL differ.
+    """
     from azure.cosmos import PartitionKey
 
+    policy = indexing_policy(args.exclude_paths, args.composite_index)
     database = client.create_database_if_not_exists(id=args.database)
     paths = args.partition_key
     key = PartitionKey(paths[0]) if len(paths) == 1 else PartitionKey(paths)
@@ -56,7 +132,7 @@ def ensure(client: CosmosClient, args: argparse.Namespace) -> dict[str, Any]:
         id=args.container,
         partition_key=key,
         default_ttl=args.ttl,
-        indexing_policy=indexing_policy(args.exclude_paths, args.composite_index),
+        indexing_policy=policy,
         offer_throughput=args.throughput,
         return_properties=True,
     )
@@ -68,10 +144,38 @@ def ensure(client: CosmosClient, args: argparse.Namespace) -> dict[str, Any]:
 
 
 def inspect(client: CosmosClient, args: argparse.Namespace) -> dict[str, Any]:
+    """Read the selected container.
+
+    Parameters
+    ----------
+    client : CosmosClient
+        Open client for the intended account.
+    args : argparse.Namespace
+        Parsed database and container IDs.
+
+    Returns
+    -------
+    dict[str, Any]
+        Container properties returned by the SDK read.
+    """
     return client.get_database_client(args.database).get_container_client(args.container).read()
 
 
 def describe(args: argparse.Namespace, properties: dict[str, Any]) -> dict[str, Any]:
+    """Select the observed properties shown by the command.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Parsed database ID.
+    properties : dict[str, Any]
+        Container properties supplied by the SDK.
+
+    Returns
+    -------
+    dict[str, Any]
+        JSON-compatible database, container, partition and indexing fields.
+    """
     partition = properties["partitionKey"]
     return {
         "database": args.database,
@@ -86,6 +190,13 @@ def describe(args: argparse.Namespace, properties: dict[str, Any]) -> dict[str, 
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the creation and inspection options.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for this command's account-independent arguments.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", "-d", required=True, help="Database ID")
     parser.add_argument("--container", "-c", required=True, help="Container ID")
@@ -97,13 +208,36 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--ttl", type=int, help="Default TTL in seconds or -1 for per-item TTL")
     parser.add_argument("--exclude-paths", nargs="+", help="Non-indexed paths for creation")
-    parser.add_argument("--composite-index", nargs="+", action="append", metavar="PATH", help="Ascending indexed paths")
+    parser.add_argument(
+        "--composite-index",
+        nargs="+",
+        action="append",
+        metavar="PATH",
+        help="Two or more absolute paths in each ascending composite index",
+    )
     parser.add_argument("--info", action="store_true", help="Read the existing container properties")
     parser.add_argument("--output", "-o", choices=("json", "text"), default="text")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Execute one command and print the observed container properties.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero after reporting the result. SDK or configuration errors return one.
+
+    Raises
+    ------
+    SystemExit
+        If argparse handles help or reports invalid arguments.
+    """
     parser = build_parser()
     args = parser.parse_args(argv)
     if not args.info and not args.partition_key:
@@ -116,6 +250,11 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--throughput must be positive")
     if args.ttl is not None and (args.ttl < -1 or args.ttl == 0):
         parser.error("--ttl must be positive or -1")
+    if not args.info:
+        try:
+            _validate_composite_paths(args.composite_index)
+        except ValueError as error:
+            parser.error(str(error))
 
     try:
         from azure.core.exceptions import AzureError

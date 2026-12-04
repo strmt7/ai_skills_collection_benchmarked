@@ -1,0 +1,109 @@
+name: Windows uv candidate controls
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/windows-uv-candidate.yml"
+      - "tests/fixtures/windows_uv_candidate.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-uv-candidate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
+      PYTHONUTF8: "1"
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: uv-candidate
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: uv-candidate
+          persist-credentials: false
+
+      - name: Qualify the candidate in the disposable checkout
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-StrictMode -Version Latest
+          if ($env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64') {
+            throw 'The uv candidate controls require a native Windows x64 runner'
+          }
+          function Read-Json([string]$Path) {
+            Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json -AsHashtable
+          }
+          $candidate = Read-Json 'tests/fixtures/windows_uv_candidate.json'
+          $manifest = Read-Json 'toolchains/bootstrap/manifest.json'
+          $sharedVersion = $manifest.uv.version
+          $manifest.uv = $candidate
+          $manifest | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath 'toolchains/bootstrap/manifest.json' -Encoding utf8NoBOM
+          ('required-version = "==' + $candidate.version + '"') |
+            Set-Content -LiteralPath 'toolchains/bootstrap/uv.toml' -Encoding utf8NoBOM
+
+          $native = New-Item -ItemType Directory -Force -Path '.venv/windows-uv-candidate'
+          $logs = $native.FullName
+          $cache = Join-Path $env:RUNNER_TEMP ('uv-candidate-' + [Guid]::NewGuid().ToString('N'))
+          function Invoke-SetupControl([string]$Name, [string[]]$Command) {
+            $stdout = & './dev.ps1' --cache-root $cache @Command 2> (Join-Path $logs ($Name + '.stderr'))
+            if ($LASTEXITCODE -ne 0) { throw "Windows uv qualification failed at $Name" }
+            $stdout -join "`n" | ConvertFrom-Json -AsHashtable
+          }
+          function Confirm-File([string]$Path, [long]$Length, [string]$Digest) {
+            $file = Get-Item -LiteralPath $Path
+            $actual = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($file.Length -ne $Length -or $actual -cne $Digest) {
+              throw 'The downloaded or installed uv candidate differs from the declared identity'
+            }
+          }
+
+          $fresh = Invoke-SetupControl 'doctor-fresh' @('doctor')
+          $reuse = Invoke-SetupControl 'doctor-reuse' @('doctor')
+          if (-not $fresh.ready -or -not $fresh.newly_installed -or -not $reuse.ready -or
+              $reuse.newly_installed -or $fresh.packages -cne $reuse.packages) {
+            throw 'The candidate validation profile did not complete fresh setup and reuse'
+          }
+          $pointers = @(Get-ChildItem -Path (Join-Path $cache '*/tools/uv.json') -File)
+          if ($pointers.Count -ne 1) { throw 'The candidate cache must contain one uv installation pointer' }
+          $uv = Read-Json $pointers[0].FullName
+          if ($uv.archive_sha256 -cne $candidate.archive_sha256) { throw 'The uv installation pointer has the wrong archive digest' }
+          Confirm-File (Join-Path $uv.home 'archive.zip') $candidate.archive_bytes $candidate.archive_sha256
+          foreach ($item in $candidate.files.GetEnumerator()) {
+            Confirm-File (Join-Path $uv.home $item.Key) $item.Value.bytes $item.Value.sha256
+          }
+
+          $providerVersions = @{}
+          foreach ($name in @('cocoindex', 'crawl4ai')) {
+            $first = Invoke-SetupControl "$name-fresh" @($name, 'check')
+            $second = Invoke-SetupControl "$name-reuse" @($name, 'check')
+            if (-not $first.ok -or -not $first.automatic_setup.newly_installed -or
+                -not $second.ok -or $second.automatic_setup.newly_installed -or
+                $first.automatic_setup.identity -cne $second.automatic_setup.identity -or
+                $first.provider_version -cne $second.provider_version) {
+              throw "The $name runtime did not complete candidate setup and reuse"
+            }
+            $providerVersions[$name] = $second.provider_version
+          }
+          $summary = [ordered]@{
+            schema_version = 1
+            source_revision = $env:GITHUB_SHA
+            shared_uv_version = $sharedVersion
+            qualified_uv_version = $candidate.version
+            archive_sha256 = $candidate.archive_sha256
+            verified_executables = $candidate.files.Count
+            validation_setup_and_reuse = $true
+            native_provider_versions = $providerVersions
+          }
+          Write-Output ('WINDOWS_UV_CANDIDATE ' + ($summary | ConvertTo-Json -Depth 5 -Compress))

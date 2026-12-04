@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "collection_revision": "0b1f6f5f89a382323f98ddc62be8b52a48b28735",
+  "source_sha256": "b3c1abc97bfc327bb73929b6105507ce00f967f7dafed3fca7600309401825f6",
+  "candidate_sha256": "f255b8611199260bd51a140cbb9ede17396c761c6333e17171dc5726664f66dc",
+  "sdk": {
+    "azure-cosmos": "4.17.1",
+    "azure-core": "1.41.0"
+  },
+  "existing_controls": 8,
+  "existing_machine_output_and_request_receipts_identical": true,
+  "invalid_composite_indexes": {
+    "one_path": {
+      "previous": {
+        "exit": 0,
+        "command_opened_client": 1,
+        "fixture_request_count": 4,
+        "fixture_post_count": 2,
+        "output_is_empty": false,
+        "reports_index_requirement": false
+      },
+      "candidate": {
+        "exit": 2,
+        "command_opened_client": 0,
+        "fixture_request_count": 0,
+        "fixture_post_count": 0,
+        "output_is_empty": true,
+        "reports_index_requirement": true
+      }
+    },
+    "relative_path": {
+      "previous": {
+        "exit": 0,
+        "command_opened_client": 1,
+        "fixture_request_count": 4,
+        "fixture_post_count": 2,
+        "output_is_empty": false,
+        "reports_index_requirement": false
+      },
+      "candidate": {
+        "exit": 2,
+        "command_opened_client": 0,
+        "fixture_request_count": 0,
+        "fixture_post_count": 0,
+        "output_is_empty": true,
+        "reports_index_requirement": true
+      }
+    },
+    "trailing_wildcard": {
+      "previous": {
+        "exit": 0,
+        "command_opened_client": 1,
+        "fixture_request_count": 4,
+        "fixture_post_count": 2,
+        "output_is_empty": false,
+        "reports_index_requirement": false
+      },
+      "candidate": {
+        "exit": 2,
+        "command_opened_client": 0,
+        "fixture_request_count": 0,
+        "fixture_post_count": 0,
+        "output_is_empty": true,
+        "reports_index_requirement": true
+      }
+    },
+    "trailing_scalar_wildcard": {
+      "previous": {
+        "exit": 0,
+        "command_opened_client": 1,
+        "fixture_request_count": 4,
+        "fixture_post_count": 2,
+        "output_is_empty": false,
+        "reports_index_requirement": false
+      },
+      "candidate": {
+        "exit": 2,
+        "command_opened_client": 0,
+        "fixture_request_count": 0,
+        "fixture_post_count": 0,
+        "output_is_empty": true,
+        "reports_index_requirement": true
+      }
+    }
+  },
+  "live_account_accessed": false,
+  "candidate_focused_tests_passed": 9,
+  "scope_reviewed_indexing_references": [
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy",
+      "http_status": 200,
+      "live_capture_policy_passed": true
+    }
+  ]
+}

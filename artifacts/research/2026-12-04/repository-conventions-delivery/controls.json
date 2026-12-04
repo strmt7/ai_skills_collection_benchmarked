@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "collection_revision": "5b5418c54de3d072c41ec2d9082147163f442acc",
+  "skill_id": "affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md",
+  "source_signature": {
+    "commit_sha": "846ffb75da9a5f4e677d927af1ad4a1951652267",
+    "skill_dir_sha256": "b04ae8dc0d5546545c9e81ac296159343518d5165f6855ef279dc18fdfd3bbb1",
+    "skill_file_sha256": "f3d3984ea3d05a632379408dfe91974ab0c7d890e0a86115650b48b47274cbfc"
+  },
+  "packages": {
+    "baseline": {
+      "package_sha256": "4d86fdd0599df4dfd4284433730489bae11f1fe24c5a284402cf2fbc290c7138",
+      "payload_identity_report_matches": true,
+      "archive_repeat_bytes_match": true,
+      "metadata_matches_expected_bytes": true,
+      "portable_metadata_path": "sources/everything-claude-code-conventions/agents/openai.yaml"
+    },
+    "maintained": {
+      "package_sha256": "43bfd1e035ca1c4e2d5f12426d8e2d6393299973912ce855b1ec3c6d9bba2642",
+      "payload_identity_report_matches": true,
+      "archive_repeat_bytes_match": true,
+      "metadata_matches_expected_bytes": true,
+      "portable_metadata_path": "included/improved/skills/repository-conventions-current/provenance/original-agents/openai.yaml"
+    }
+  },
+  "metadata_interface_keys": [
+    "default_prompt",
+    "display_name",
+    "short_description"
+  ],
+  "original_implicit_invocation_policy": true,
+  "original_metadata_sha256": "6d32ffdf7ae1ed8eb3d6b2899b611e0a884ae8f808781975c1cdb30fdcb746a2",
+  "canonical_metadata_sha256": "595da338b7ad5a3c3631db8367ada185bb15ddbd86c5c08a85bfcc9885c651e1",
+  "catalog_metadata_adds_one_terminal_line_feed": true,
+  "original_skill_sha256": "f3d3984ea3d05a632379408dfe91974ab0c7d890e0a86115650b48b47274cbfc",
+  "maintained_skill_sha256": "4a7fea347cdcf45db596d16f5ce654b25bdb6c88abde1b1609557e0aa091f570",
+  "pinned_wordpiece_tokens": {
+    "original": 3186,
+    "maintained": 502
+  },
+  "discovery_or_model_invocation_performed": false,
+  "network_enabled_during_replay": false,
+  "scope_reviewed_metadata_references": [
+    {
+      "url": "https://agentskills.io/specification",
+      "http_status": 200,
+      "live_capture_policy_passed": true
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "http_status": 200,
+      "live_capture_policy_passed": true
+    }
+  ]
+}

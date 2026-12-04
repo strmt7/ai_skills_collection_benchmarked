@@ -825,14 +825,11 @@
       "sources": [
         "included/improved/skills/azure-cosmos-container/LICENSE",
         "included/improved/skills/azure-cosmos-container/NOTICE.md",
-        "included/improved/skills/azure-cosmos-container/SKILL.md",
         "included/improved/skills/azure-cosmos-container/provenance/original-SKILL.md",
         "included/improved/skills/azure-cosmos-container/provenance/original-setup-cosmos-container.py.txt",
         "included/improved/skills/azure-cosmos-container/references/partitioning.md",
         "included/improved/skills/azure-cosmos-container/references/query-patterns.md",
-        "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py",
         "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py",
-        "tests/test_azure_cosmos_overlay.py",
         "artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py"
       ]
     },
@@ -980,8 +977,7 @@
         "included/improved/skills/mcp-builder-current/scripts/typescript/qualify.mts",
         "benchmarks/dependency-regressions/mcp_builder_current_sdk.py",
         "included/improved/skills/mcp-builder-current/scripts/typescript/package-lock.json",
-        "included/improved/skills/mcp-builder-current/scripts/typescript/package.json",
-        "data/improved_skills_manifest.json"
+        "included/improved/skills/mcp-builder-current/scripts/typescript/package.json"
       ]
     },
     {
@@ -1390,7 +1386,6 @@
         "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993"
       },
       "sources": [
-        "docs/development-implementation-guide.md",
         "docs/installation.md",
         "tests/test_normalize_release_sdist.py",
         "tools/normalize_release_sdist.py"
@@ -1403,8 +1398,6 @@
         "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/skill-improvement-method.md",
         "tests/test_improvement_ledger.py",
         "tools/manage_improvement_ledger.py"
@@ -1430,7 +1423,44 @@
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "windows-uv-candidate",
+      "review": {
+        "path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json",
+        "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e"
+      },
+      "sources": [
+        ".github/workflows/windows-uv-candidate.yml",
+        "docs/development-history.md",
+        "docs/development-implementation-guide.md",
+        "docs/development-status.md",
+        "tests/fixtures/windows_uv_candidate.json"
+      ]
+    },
+    {
+      "id": "repository-conventions-delivery",
+      "review": {
+        "path": "artifacts/research/2026-12-04/repository-conventions-delivery/review.json",
+        "sha256": "be559d94bc1abab49309e3d7975b41d7e4a26562d689a93c1dd71eac45942d5f"
+      },
+      "sources": [
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json"
+      ]
+    },
+    {
+      "id": "cosmos-composite-index-contract",
+      "review": {
+        "path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json",
+        "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/azure-cosmos-container/SKILL.md",
+        "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py",
+        "tests/test_azure_cosmos_overlay.py"
+      ]
     }
   ],
-  "history_sha256": "448de2aec170ad4a27a1e050d1617ed865d86b3a3806fba6bb92165a6cae10a7"
+  "history_sha256": "976d615fd6696a5ae13eb50350244d5e769c2ddef2b6345f5f17a7cec9fad48c"
 }

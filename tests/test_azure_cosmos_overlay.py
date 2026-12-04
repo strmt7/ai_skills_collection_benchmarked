@@ -96,3 +96,19 @@ def test_validation_precedes_client_creation(cosmos_cli, capsys):
         cli.main([*OPTIONS, "--partition-key", "/tenant", "--serverless", "--throughput", "400"])
     assert failure.value.code == 2 and not client.mock_calls
     assert "--serverless" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("paths", [("/first",), ("first", "/second"), ("/first/*", "/second"), ("/first/?", "/second")])
+def test_invalid_composite_index_stops_before_opening_account(cosmos_cli, capsys, monkeypatch, paths):
+    cli, client, _, _ = cosmos_cli
+    open_client = Mock(return_value=nullcontext(client))
+    monkeypatch.setattr(cli, "environment_client", open_client)
+
+    with pytest.raises(SystemExit) as failure:
+        cli.main([*OPTIONS, "--partition-key", "/tenant", "/day", "--composite-index", *paths])
+
+    assert failure.value.code == 2
+    output = capsys.readouterr()
+    assert not output.out and "--composite-index requires" in output.err
+    open_client.assert_not_called()
+    assert not client.mock_calls

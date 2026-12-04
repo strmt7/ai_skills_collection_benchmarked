@@ -656,6 +656,16 @@
           "path": "artifacts/research/2026-12-04/mcp-builder-source-review/review.json",
           "sha256": "d1e83a396cdc410f949d624b4dcbd06ccd27b57e7f149497c31e30925a84df5e",
           "scope": "Complete ten-resource original MCP Builder review, current SDK diagnostics and protocol evidence."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/repository-conventions-delivery/review.json",
+          "sha256": "be559d94bc1abab49309e3d7975b41d7e4a26562d689a93c1dd71eac45942d5f",
+          "scope": "Canonical and raw metadata preservation in both repository-conventions packages."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json",
+          "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31",
+          "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."
         }
       ]
     },
@@ -1109,6 +1119,16 @@
           "path": "artifacts/research/2026-12-04/windows-package-diagnostic/review.json",
           "sha256": "a92e5f4c9ccc437acb64f1edfc64c2125e6a1ae0a6800b1d873ffe6cf9306548",
           "scope": "Portable staging diagnostics and the four independently verified Linux reports from the incomplete hosted run."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json",
+          "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e",
+          "scope": "Official Windows uv archive qualification and isolated native validation route."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json",
+          "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31",
+          "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."
         }
       ]
     },
@@ -1447,6 +1467,21 @@
           "path": "artifacts/research/2026-12-04/ledger-navigation/review.json",
           "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c",
           "scope": "Compact review navigation, consistent evidence reads and exact published offline distribution controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json",
+          "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e",
+          "scope": "Official Windows uv archive qualification and isolated native validation route."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/repository-conventions-delivery/review.json",
+          "sha256": "be559d94bc1abab49309e3d7975b41d7e4a26562d689a93c1dd71eac45942d5f",
+          "scope": "Canonical and raw metadata preservation in both repository-conventions packages."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json",
+          "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31",
+          "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."
         }
       ]
     },
@@ -1545,6 +1580,11 @@
           "path": "artifacts/research/2026-12-04/ledger-navigation/review.json",
           "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c",
           "scope": "Compact review navigation, consistent evidence reads and exact published offline distribution controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json",
+          "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e",
+          "scope": "Official Windows uv archive qualification and isolated native validation route."
         }
       ]
     }

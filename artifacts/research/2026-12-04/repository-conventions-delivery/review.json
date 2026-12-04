@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "0b1f6f5f89a382323f98ddc62be8b52a48b28735",
+  "scope": "Canonical and raw metadata preservation in both repository-conventions packages.",
+  "source_sha256": {
+    "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json": "1ac4fb5e4ea7b16e850b086d36854455e9ca8ea5ad212432974b012d724f6e34"
+  },
+  "artifacts": {
+    "controls.json": "ab43e0c5e95f4f67d9e12857ff817ee13da891655a9110a717c180f1c9d9d14a"
+  }
+}

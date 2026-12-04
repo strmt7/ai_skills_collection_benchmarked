@@ -1,10 +1,10 @@
 # Development status and implementation handoff
 
-This handoff uses `5b5418c54de3d072c41ec2d9082147163f442acc` as its published code baseline. The current update reduces ledger navigation context and verifies the original MCP Builder resource inventory. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/5b5418c54de3d072c41ec2d9082147163f442acc) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `0b1f6f5f89a382323f98ddc62be8b52a48b28735` as its published code baseline. The current update validates Cosmos composite indexes earlier, records repository-conventions research, and prepares the native Windows uv candidate. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/0b1f6f5f89a382323f98ddc62be8b52a48b28735) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
-- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 182 files. The effective ledger records 33 completed, 280 active, and 360 pending research reviews. Revision has 10 completed, 54 active, 602 pending, and 7 inapplicable entries. Evaluation has 6 active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 182 files. The effective ledger records 34 completed, 279 active, and 360 pending research reviews. Revision has 10 completed, 54 active, 602 pending, and 7 inapplicable entries. Evaluation has 6 active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - Native CPU controls exported, verified, and extracted all 29 portable maintained packages together in a 268-file ZIP payload. The archive preserves original instructions, notices, and raw Git identities. Aggregate distribution licensing and Python distribution contents still need an owner decision. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
 - Codex 0.174.0 discovered all six expected entries in each of two isolated installations. The empty control returned zero package entries. The Linux crawler admission verified 97 installed distributions, 87 provider source files, and 289 browser files. Six official public pages have native, scope-reviewed captures. [Offline client controls](../artifacts/research/2026-12-04/evidence-index-and-link-report/controls.json) · [Linux crawler controls](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json)
@@ -17,6 +17,23 @@ This handoff uses `5b5418c54de3d072c41ec2d9082147163f442acc` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The Windows uv candidate workflow stages the official 0.13.12 archive in a
+disposable checkout. The archive and all three executable hashes were checked
+on Linux. The hosted job qualifies fresh setup and reuse on Windows before any
+shared pin update.
+[Candidate archive](../artifacts/research/2026-12-04/windows-uv-candidate/controls.json) · [Native workflow](../.github/workflows/windows-uv-candidate.yml)
+
+The repository-conventions review closes both original resource dispositions.
+The baseline package carries the normalized metadata, and the maintained
+package carries the original metadata bytes in provenance. The maintained
+guide uses 502 pinned WordPiece tokens, down from 3,186 for the original.
+[Delivery controls](../artifacts/research/2026-12-04/repository-conventions-delivery/controls.json)
+
+The Cosmos CLI rejects four malformed composite-index inputs before opening a
+client. All eight previous SDK fixture cases reproduced the same receipts and
+output. The replay used a local transport.
+[Cosmos SDK controls](../artifacts/research/2026-12-04/cosmos-composite-index-contract/controls.json)
 
 The Windows packaging tests exposed the path representation in the staging
 error. The helper supplies the platform filename string to the original
@@ -331,7 +348,7 @@ results, or dependency decisions for a specific change.
 
 Use exact official artifacts and run the compatibility controls for each
 affected platform before changing dependency pins. The shared bootstrap uses
-uv 0.13.9. Qualify 0.13.12 on Windows and in the native CocoIndex profile.
+uv 0.13.9. The 0.13.12 Linux graphs and native CocoIndex setup passed. Complete the Windows candidate controls before changing the shared pin.
 The LLVM 23.1.7 Windows AMD64 archive passed inspection on Linux. Complete
 the 11 native Windows controls before changing the existing LLVM 23.1.6 pin.
 [Dependency steps](development-implementation-guide.md#p7-dependency-and-workflow-maintenance) · [LLVM steps](development-implementation-guide.md#pending-llvm-windows-qualification)

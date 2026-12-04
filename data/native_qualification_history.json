@@ -1405,7 +1405,10 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "included/improved/skills/azure-cosmos-container/SKILL.md",
+        "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py",
+        "tests/test_azure_cosmos_overlay.py"
       ]
     },
     {
@@ -1563,6 +1566,7 @@
         "sha256": "6be0c779dbf8d959ac5dfd590a372e0aa924ff7708eacdb555d0c377ab919c66"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-status.md"
       ]
     },
@@ -1928,9 +1932,20 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
+        "docs/development-implementation-guide.md",
         "docs/development-status.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/ledger-navigation/review.json",
+        "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
       ]
     }
   ]

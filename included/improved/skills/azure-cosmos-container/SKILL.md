@@ -16,7 +16,7 @@ python scripts/setup_cosmos_container.py --database app --container orders \
 python scripts/setup_cosmos_container.py --database app --container orders --info --output json
 ```
 
-Run from this skill directory or pass the absolute path to the script. Supply the intended partition paths in order. The CLI checks the returned partition paths and any requested TTL. Existing containers retain their settings. For a serverless account, use `--serverless` or omit dedicated throughput.
+Run from this skill directory or pass the absolute path to the script. Supply the intended partition paths in order. Each `--composite-index` takes two or more absolute property paths in order, such as `/tenant /day`. The CLI checks the returned partition paths and any requested TTL. Existing containers retain their settings. For a serverless account, use `--serverless` or omit dedicated throughput. [Composite indexes](https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy#composite-indexes)
 
 JSON output contains the observed container properties. Diagnostics go to stderr. Read-only inspection returns the partition, TTL, and indexing settings from one container read. Use the actual workload and account limits when deciding on partition paths and indexing. [Partitioning](references/partitioning.md) · [Query patterns](references/query-patterns.md)
 

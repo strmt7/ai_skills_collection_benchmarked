@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "0b1f6f5f89a382323f98ddc62be8b52a48b28735",
+  "scope": "Official Windows uv archive qualification and isolated native validation route.",
+  "source_sha256": {
+    ".github/workflows/windows-uv-candidate.yml": "2d05f9fd1335554c3ff2a374899f2ce89931e352b6d88e99b65f19c3816ea280",
+    "docs/development-history.md": "ed72eacdb6aee75118a3058b0c1952f879d07f81f393b81bdd9811da982ca4a4",
+    "docs/development-implementation-guide.md": "d5e158d93f9404053c7fab3eee8f3d7c3e26123b916a13624ce970f8e55b6f2c",
+    "docs/development-status.md": "b7ac210d54e60c671f0f494bf204e7e7385972254eb6bd1c952cf8e5b5e3263b",
+    "tests/fixtures/windows_uv_candidate.json": "82fe61d0d2da12f6a1317576c19716d386345d2bd10774e7c2d8f87854f40002"
+  },
+  "artifacts": {
+    "controls.json": "5ebfc0ba2cc3c7a7ee7c3fc4c77829eea85e590a5a3a24d843b2d1ed6096754e"
+  }
+}
