@@ -78,6 +78,17 @@ independent runner rejected all 12 incorrect suites on the reference. These
 controls qualify the measurement method with authored tests.
 [Public pilot grader review](../artifacts/research/2026-11-25/testeval-pilot-grading/review.json)
 
+### Prepare or verify the public pilot cache
+
+```text
+python tools/prepare_testeval_inputs.py --output .venv/benchmarks/testeval-assets
+```
+
+The command verifies cached publisher inputs, Python wheels and the selected
+public task projection. It retrieves missing inputs from their declared sources.
+On success, stdout contains the profile digest, asset count and paths acquired
+on that call. Invalid inputs return exit 1 and a diagnostic on stderr.
+
 ### Grade a native final message
 
 For a first-turn study, freeze the original publisher task, installed runner
@@ -108,6 +119,16 @@ in the JSON result. Retain the delivery receipt, original grader result, and
 independent reference and defect results.
 [Publisher evaluation instructions](https://github.com/LLM4SoftwareTesting/TestEval/blob/6f67dee71de6ccda1767b8c219a93f4ae0a7ce90/README.md#run-your-own-pipeline)
 
+
+### Recompute a retained grade
+
+```text
+python tools/grade_testeval_submission.py --plan <task-plan> --capture <capture-record> --check <stored-grade>
+```
+
+Use the capture record alongside its retained native reports. The grader prints
+validated observations as JSON, including inconclusive measurements. With
+`--check`, the command reports a difference on stderr and exits 1.
 
 ### Inspect a completed turn before grading
 

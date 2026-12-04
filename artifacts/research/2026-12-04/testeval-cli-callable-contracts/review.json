@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "81f8e375027a1b3aaafe653729eb3394591fcaee",
+  "scope": "Document the preparation, inspection and replay interfaces used by the frozen public TestEval cohort.",
+  "source_sha256": {
+    "docs/development-history.md": "354f050c5929f545ccb173d55f0f89638eb731dcf052eed9dea6e051a17f6d59",
+    "docs/development-status.md": "2e72786effe9de300f6d1b933d07aad00274e21839abed3407a0495bcfb7d8dd",
+    "docs/recognized-skill-benchmarks.md": "da6a71257d0abf213c9f169407f2e85f0ca1ed4cc6dea8f7d0ec07ca27e77d74",
+    "tools/grade_testeval_submission.py": "dbc24da8b3bdd59290b1307ea9c76029fae82c1072f0c5ee96642dd4c9e108bd",
+    "tools/inspect_testeval_reply.py": "038009edee7123ff01fa5f25bd847f6799ea5f18a5546bacab5bdf581d101669",
+    "tools/prepare_testeval_inputs.py": "76d3b2043af9122ce736fb4fb6366c2dfaaf30c0b690c84940f3a4105379729e"
+  },
+  "artifacts": {
+    "controls.json": "bb9dbfc03de4dab24f09871d88a79de082e34665a8f3c86f6b21f6486149daa8"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/grade_testeval_submission.py",
+      "first_line": 1,
+      "last_line": 332,
+      "sha256": "dbc24da8b3bdd59290b1307ea9c76029fae82c1072f0c5ee96642dd4c9e108bd"
+    },
+    {
+      "path": "tools/inspect_testeval_reply.py",
+      "first_line": 1,
+      "last_line": 58,
+      "sha256": "038009edee7123ff01fa5f25bd847f6799ea5f18a5546bacab5bdf581d101669"
+    },
+    {
+      "path": "tools/prepare_testeval_inputs.py",
+      "first_line": 1,
+      "last_line": 207,
+      "sha256": "76d3b2043af9122ce736fb4fb6366c2dfaaf30c0b690c84940f3a4105379729e"
+    }
+  ]
+}

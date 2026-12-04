@@ -283,6 +283,13 @@ def grade(plan_bytes: bytes, capture_file: Path) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Define arguments for the TestEval command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the frozen plan, owned capture and optional stored grade.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--plan", type=Path, required=True, help="Controller-owned frozen task, suite and program identities"
@@ -295,6 +302,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Recompute the TestEval grade from a retained capture.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Arguments to parse. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero after printing the validated grade JSON. One after reporting an
+        input or stored-grade error to stderr.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = grade(read_evidence(args.plan), args.capture)

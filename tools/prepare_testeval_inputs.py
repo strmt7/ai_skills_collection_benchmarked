@@ -19,6 +19,27 @@ ORIGINS = {"raw.githubusercontent.com", "files.pythonhosted.org"}
 
 
 def download(url: str, digest: str) -> bytes:
+    """Read and verify a frozen public input from its declared endpoint.
+
+    Parameters
+    ----------
+    url : str
+        Publisher or Python package URL.
+    digest : str
+        Expected SHA-256 of the response bytes.
+
+    Returns
+    -------
+    bytes
+        Complete verified input within the byte and time limits.
+
+    Raises
+    ------
+    ValueError
+        If the endpoint, response, budget or digest differs from the contract.
+    OSError
+        If the connection or response cannot be read.
+    """
     endpoint = urlsplit(url)
     if endpoint.scheme != "https" or endpoint.netloc not in ORIGINS:
         raise ValueError("Expected an official TestEval publisher or Python package endpoint")
@@ -38,7 +59,25 @@ def download(url: str, digest: str) -> bytes:
 
 
 def projection(dataset: bytes, selection: dict[str, Any]) -> bytes:
-    """Retain just the selected public task IDs and required publisher fields."""
+    """Project the pinned publisher dataset onto the frozen public task IDs.
+
+    Parameters
+    ----------
+    dataset : bytes
+        Exact publisher JSON Lines source.
+    selection : dict[str, Any]
+        Frozen publisher identity and selected tasks.
+
+    Returns
+    -------
+    bytes
+        JSON Lines containing the required fields in publisher order.
+
+    Raises
+    ------
+    ValueError
+        If the source digest, input records or selected tasks differ.
+    """
     if sha256(dataset) != selection["publisher"]["dataset_sha256"]:
         raise ValueError("Dataset differs from the frozen TestEval publisher snapshot")
     selected = {row["task_num"] for row in selection["selected"]}
@@ -60,6 +99,25 @@ def projection(dataset: bytes, selection: dict[str, Any]) -> bytes:
 
 
 def prepare(output: Path) -> dict[str, Any]:
+    """Populate the owned public pilot cache with verified inputs.
+
+    Parameters
+    ----------
+    output : Path
+        Asset directory inside the checkout's ignored controller state.
+
+    Returns
+    -------
+    dict[str, Any]
+        Profile digest, total asset count and paths acquired on this call.
+
+    Raises
+    ------
+    OSError
+        If a required input cannot be obtained or stored.
+    ValueError
+        If the selection, destination or input identity differs.
+    """
     raw, profile, selection = load_profile()
     publisher = selection["publisher"]
     if (
@@ -109,12 +167,32 @@ def prepare(output: Path) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Define arguments for the TestEval command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the asset cache destination.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verify or materialize the frozen public pilot inputs.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Arguments to parse. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero after writing the profile digest, asset count and acquired paths
+        to stdout. One after reporting a preparation error to stderr.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = prepare(args.output)

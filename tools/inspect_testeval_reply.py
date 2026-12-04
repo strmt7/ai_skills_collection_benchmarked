@@ -11,6 +11,13 @@ from collect_testeval_reply import ROOT, observe_completed_reply
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Define arguments for the TestEval command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the owned execution directory, frozen prompt digest and optional turn output budget.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execution", type=Path, required=True, help="Owned native CLI execution records")
     parser.add_argument("--prompt-sha256", required=True, help="Frozen request digest")
@@ -21,6 +28,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Report delivery and token observations for a completed turn.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Arguments to parse. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero after writing the observation as JSON. One after writing a JSON
+        error to stdout.
+    """
     args = build_parser().parse_args(argv)
     try:
         execution = checked_path(args.execution)

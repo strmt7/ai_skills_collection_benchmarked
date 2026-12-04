@@ -353,8 +353,7 @@
         "sha256": "fc2dd94bddad65d6fc2b593a1476434ad20e5271db8da9845b5106122eba8f2e"
       },
       "sources": [
-        "benchmarks/agent-effectiveness/development/testeval-pilot-v2/native-profile.json",
-        "tools/prepare_testeval_inputs.py"
+        "benchmarks/agent-effectiveness/development/testeval-pilot-v2/native-profile.json"
       ]
     },
     {
@@ -409,7 +408,6 @@
         "sha256": "ec4c054b2f62b93ceec10b97046ef3fa8559e4779aa39dc17b80d6f919cc73e2"
       },
       "sources": [
-        "tools/grade_testeval_submission.py",
         "tools/validate_testeval_calibration.py"
       ]
     },
@@ -464,7 +462,6 @@
       },
       "sources": [
         "tests/test_stage_ollama_model.py",
-        "tools/inspect_testeval_reply.py",
         "tools/stage_ollama_model.py"
       ]
     },
@@ -1631,7 +1628,6 @@
         "sha256": "5af966e7c6a493dfa47eabc0c9907c5b469b6c70a13fffadb7ab3cb92c0b8148"
       },
       "sources": [
-        "docs/recognized-skill-benchmarks.md",
         "tests/test_collect_testeval_reply.py",
         "tests/test_collect_testeval_submission.py",
         "tools/collect_testeval_reply.py",
@@ -1727,13 +1723,26 @@
         "sha256": "2edead9e5448052296034c76ab217b5e1d9d49d5d52fd1faf9a6c59034ba2c94"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/development.md",
         "tests/test_catalog_publication.py",
         "tools/_catalog_publication.py"
       ]
+    },
+    {
+      "id": "testeval-cli-callable-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/testeval-cli-callable-contracts/review.json",
+        "sha256": "d47b9c27f2b99d9ac3f926c01ff4b76dd2a84234762430e99720fb27f860e59a"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/recognized-skill-benchmarks.md",
+        "tools/grade_testeval_submission.py",
+        "tools/inspect_testeval_reply.py",
+        "tools/prepare_testeval_inputs.py"
+      ]
     }
   ],
-  "history_sha256": "4a9cb7f4e6eda6f318c4f4ff5d0c9f9bc60382dd7a40d6d66989eed5b2d55fe5"
+  "history_sha256": "c892807196976f780d05a70ec7b05aba1451cbf2a20f209f1ec621715802f503"
 }

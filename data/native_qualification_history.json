@@ -634,7 +634,8 @@
         "docs/benchmark-execution-plan.md",
         "tests/test_collect_testeval_submission.py",
         "tools/_native_benchmark_runtime.py",
-        "tools/collect_testeval_submission.py"
+        "tools/collect_testeval_submission.py",
+        "tools/prepare_testeval_inputs.py"
       ]
     },
     {
@@ -735,7 +736,8 @@
         "docs/recognized-skill-benchmarks.md",
         "tests/test_collect_testeval_reply.py",
         "tools/_trial_transcript.py",
-        "tools/collect_testeval_reply.py"
+        "tools/collect_testeval_reply.py",
+        "tools/inspect_testeval_reply.py"
       ]
     },
     {
@@ -2275,7 +2277,8 @@
       "superseded_sources": [
         "docs/benchmark-execution-plan.md",
         "tests/test_collect_testeval_submission.py",
-        "tools/collect_testeval_submission.py"
+        "tools/collect_testeval_submission.py",
+        "tools/grade_testeval_submission.py"
       ]
     },
     {
@@ -2347,7 +2350,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/recognized-skill-benchmarks.md"
       ]
     },
     {
@@ -2407,6 +2411,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/linux-provider-log-contracts/review.json",
         "sha256": "5183eba0c3e730d05f5a96c7502c388071d30a7f2e7c7cfa162a10c09d7f8145"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/catalog-prepared-journal-check/review.json",
+        "sha256": "2edead9e5448052296034c76ab217b5e1d9d49d5d52fd1faf9a6c59034ba2c94"
       },
       "superseded_sources": [
         "docs/development-history.md",

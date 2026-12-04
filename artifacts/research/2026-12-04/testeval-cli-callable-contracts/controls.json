@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "81f8e375027a1b3aaafe653729eb3394591fcaee",
+  "scope": "Document the preparation, inspection and replay interfaces used by the frozen public TestEval cohort.",
+  "official_primary_sources": [
+    {
+      "url": "https://docs.python.org/3/library/argparse.html",
+      "sha256": "c9caf52b2ee148a6a8ab5687318cf96907c1ce3ad311d861e2ec5905b1703a67",
+      "http_status": 200,
+      "reviewed_statements": [
+        "ArgumentParser",
+        "parse_args",
+        "exit"
+      ]
+    },
+    {
+      "url": "https://numpydoc.readthedocs.io/en/latest/format.html",
+      "sha256": "1774fa369072e0612f5f7b9e42209e9448b0f81db177df08716e18ffe19c4ede",
+      "http_status": 200,
+      "reviewed_statements": [
+        "Parameters",
+        "Returns",
+        "Raises"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/argparse.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://numpydoc.readthedocs.io/en/latest/format.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "callable_contracts": {
+    "documented_callables": 9,
+    "tools": 3,
+    "implementation_ast_unchanged": true
+  },
+  "command_parity": {
+    "identical_command_cases": 9,
+    "exit_codes": {
+      "help": [
+        0,
+        0,
+        0
+      ],
+      "usage": [
+        2,
+        2,
+        2
+      ],
+      "input": [
+        1,
+        1,
+        1
+      ]
+    },
+    "native_archive_replay": {
+      "ok": true,
+      "public_tasks": 12,
+      "control_runs": 36,
+      "model_attempts": 0
+    }
+  },
+  "previous_published_catalog_replay": {
+    "revision": "81f8e375027a1b3aaafe653729eb3394591fcaee",
+    "proof_sha256": "34a374de1b81479142d3093617ecc66a3175dcd9ff8d1d9e229b7db501c681ab",
+    "rejected_before_publication": {
+      "persisted": "ValueError",
+      "caller": "ValueError",
+      "missing": "FileNotFoundError",
+      "oversized": "ValueError",
+      "wrong-version-type": "ValueError"
+    },
+    "unchanged_transaction_published": true,
+    "previous_outputs_preserved": true,
+    "changed_stages_retained": true
+  },
+  "earlier_provider_coverage": {
+    "verified_coverage": {
+      "revision": "f917904a76846428cce17eb5150046ebffc55f4c",
+      "source_files": 189,
+      "verified_shards": 5,
+      "reports": [
+        {
+          "lane": "coverage-ubuntu-latest-3.11.18",
+          "report_sha256": "9494d4288d8948cb814ae0fa35f2808557842b3032b8f18979162568f49374e9",
+          "native_metrics": {
+            "version": "7.18.0",
+            "timestamp": "1796417238460",
+            "lines-valid": "25725",
+            "lines-covered": "18969",
+            "line-rate": "0.7374",
+            "branches-valid": "9322",
+            "branches-covered": "6389",
+            "branch-rate": "0.6854",
+            "complexity": "0"
+          }
+        },
+        {
+          "lane": "coverage-ubuntu-latest-3.12.16",
+          "report_sha256": "abe9064142bac2aafafdc82e759d536a7dd91b5fc3e93229412e10ad3d58ce11",
+          "native_metrics": {
+            "version": "7.18.0",
+            "timestamp": "1796417297367",
+            "lines-valid": "25725",
+            "lines-covered": "18967",
+            "line-rate": "0.7373",
+            "branches-valid": "9322",
+            "branches-covered": "6387",
+            "branch-rate": "0.6852",
+            "complexity": "0"
+          }
+        },
+        {
+          "lane": "coverage-ubuntu-latest-3.13.18",
+          "report_sha256": "dfba0e195760a4c974cb28398750ef4d5cb333f5f8c97d9569d02cf57ca3b2f6",
+          "native_metrics": {
+            "version": "7.18.0",
+            "timestamp": "1796417144578",
+            "lines-valid": "25725",
+            "lines-covered": "18968",
+            "line-rate": "0.7373",
+            "branches-valid": "9322",
+            "branches-covered": "6388",
+            "branch-rate": "0.6853",
+            "complexity": "0"
+          }
+        },
+        {
+          "lane": "coverage-ubuntu-latest-3.14.10",
+          "report_sha256": "4eda58fdec3b4d78ddbd8f15c16e56dc5f61141ffedf86e623dd8560a2080dda",
+          "native_metrics": {
+            "version": "7.18.0",
+            "timestamp": "1796417199748",
+            "lines-valid": "25725",
+            "lines-covered": "18988",
+            "line-rate": "0.7381",
+            "branches-valid": "9322",
+            "branches-covered": "6391",
+            "branch-rate": "0.6856",
+            "complexity": "0"
+          }
+        },
+        {
+          "lane": "coverage-windows-latest-3.14.10",
+          "report_sha256": "54c857d358adaeb789e709ac9a4181229ba4b2da4c0fb02bdb5892f801758f8b",
+          "native_metrics": {
+            "version": "7.18.0",
+            "timestamp": "1796417365548",
+            "lines-valid": "25725",
+            "lines-covered": "19158",
+            "line-rate": "0.7447",
+            "branches-valid": "9322",
+            "branches-covered": "6445",
+            "branch-rate": "0.6914",
+            "complexity": "0"
+          }
+        }
+      ]
+    },
+    "collector": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47418967025/job/145354421605"
+  },
+  "published_native_asset_preparation": {
+    "revision": "dcdc37fc3d1e1cfbf573c918f93fd3121150e150",
+    "profile_sha256": "a97da16e3271ed87664e25cb60d153dfc680bd0fc544465a3f1b35a5b7e4ee26",
+    "verified_assets": 14,
+    "public_tasks": 12,
+    "projection_sha256": "d77e5dbaa3939903c54d1e6f887a3fc8876730293143f88d8ef00f538c64b232",
+    "cached_assets_reverified_offline": true,
+    "offline_downloads": 0,
+    "counted_model_attempts": 0
+  }
+}

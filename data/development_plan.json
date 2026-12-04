@@ -451,6 +451,11 @@
           "path": "artifacts/research/2026-12-04/testeval-collector-incomplete-results/review.json",
           "sha256": "5af966e7c6a493dfa47eabc0c9907c5b469b6c70a13fffadb7ab3cb92c0b8148",
           "scope": "Retain incomplete TestEval grades with a nonzero command exit and support nested capture paths after input verification."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/testeval-cli-callable-contracts/review.json",
+          "sha256": "d47b9c27f2b99d9ac3f926c01ff4b76dd2a84234762430e99720fb27f860e59a",
+          "scope": "Document the preparation, inspection and replay interfaces used by the frozen public TestEval cohort."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."

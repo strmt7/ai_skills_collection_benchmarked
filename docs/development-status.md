@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `f917904a76846428cce17eb5150046ebffc55f4c` as its published code baseline. The current update verifies the retained catalog journal before publication. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/f917904a76846428cce17eb5150046ebffc55f4c) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `81f8e375027a1b3aaafe653729eb3394591fcaee` as its published code baseline. The current update documents TestEval preparation, inspection and replay. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/81f8e375027a1b3aaafe653729eb3394591fcaee) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -52,6 +52,8 @@ The detailed component controls are available alongside the published checkpoint
 The effective ledger and the work order distinguish research, implementation, and model evaluation. Each review remains bound to its source signature. Use the executable queue when adding evidence or selecting the next reviewed package. [Skill improvement method](skill-improvement-method.md) · [Work order](../data/development_plan.json)
 
 ## Callable and documentation review
+
+The public TestEval guides now specify the input cache, the completed-turn observation and a retained grade replay. Nine documented callables kept the same executable structure, nine command cases kept their exact outcomes, and the archived grades replayed across 12 tasks. The published preparation command verified 14 assets and reused the whole cache offline. [Command controls](../artifacts/research/2026-12-04/testeval-cli-callable-contracts/controls.json) · [TestEval guide](recognized-skill-benchmarks.md#testeval-for-python-test-generation)
 
 At `ec8a724b`, 574 of 1,217 public callables had docstrings across 192 tracked Python files. 150 command entry points were missing applicable sections. The current batch documents 17 callables across four reporting tools. All 14 compared CLI outcomes matched at the same inputs. A directory blocking `summary.json` now preserves the previous report, and the archive replay produced identical JSON and Markdown. [Reporting controls](../artifacts/research/2026-12-04/paired-reporting-contracts/controls.json) · [Sampling receipt](../artifacts/research/2026-12-04/paired-reporting-contracts/sampling-result.json) · [Report replay](agent-trial-protocol.md#replay-the-archived-report)
 
