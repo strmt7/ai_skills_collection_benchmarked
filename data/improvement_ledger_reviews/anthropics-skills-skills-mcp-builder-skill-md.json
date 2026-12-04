@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c",
+    "skill_dir_sha256": "3f59d721ce446b114ffee51a5a9b31ac76efd071dd64b12cad238a4e28ab2207",
+    "skill_file_sha256": "0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295"
+  },
+  "base_phases_sha256": "63adbdbf3688d61b3dac70d32fc6bd3a92c59807b5c6abbe69d7c2a801609b42",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-authoring-and-api.md",
+          "sha256": "a3d1eced629ef1316309e756a94d819bb8eeda79e1576e88e5426a756b6269c3"
+        },
+        {
+          "path": "artifacts/research/2026-10-02/mcp-builder-current-sdk-probes.json",
+          "sha256": "00f519149317b3bdece5e37073fad008e5abe9088fd186f8d8cf20bca1a857d9"
+        },
+        {
+          "path": "artifacts/research/2026-10-02/mcp-builder-current-sdk-probes-v2.json",
+          "sha256": "9306fce2a5016b536e01a0c32bce5a39be638ebce0338c992e4e767bfb3d823d"
+        },
+        {
+          "path": "artifacts/research/2026-10-02/mcp-current-sdk-modern-roundtrip.json",
+          "sha256": "b75b441eade34302f329b3ebd1ab604e3e27e449c13a8fec5d29129befa20301"
+        },
+        {
+          "path": "artifacts/research/2026-10-02/mcp-current-sdk-handshake-roundtrip.json",
+          "sha256": "c7c68d711ca9b3ce67ab5a38b197c788792207fb74f276eed2377deddbb81320"
+        },
+        {
+          "path": "artifacts/research/2026-11-01/anthropic-upstream-tree-delta.json",
+          "scope": "Raw upstream Git tree comparison only; content, license, runtime and agent-effectiveness reviews remain separate.",
+          "sha256": "8627febb9e9ec18df126c1805a32e7f04060e5c62f7ccb76d9fc55ae4763d663"
+        },
+        {
+          "path": "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
+          "scope": "Current SDK pagination contract, corrected maintained overlay and local stdio/component controls only. No model-effectiveness or full-package review claim.",
+          "sha256": "b521001d32e22ee22b0614e44d584bd4f44201695a019a4082f04752bc2330d3"
+        },
+        {
+          "path": "artifacts/research/2026-12-04/mcp-builder-source-review/controls.json",
+          "sha256": "3cf0716b3493ef602cea14fc9a81c99e194411b1fc8420d56d3a0d049d3b7071",
+          "scope": "Complete pinned resource inventory and current SDK research. Live external transport behavior and measured agent efficacy remain open."
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "LICENSE.txt": {
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "status": "reviewed",
+          "review_scope": "Verified the complete bundled Apache License 2.0 text and the portable source notice reference."
+        },
+        "SKILL.md": {
+          "sha256": "0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295",
+          "status": "reviewed",
+          "review_scope": "Mapped the phased design, implementation and evaluation guidance to its complete local reference set."
+        },
+        "reference/evaluation.md": {
+          "sha256": "ee2e8d42a3c0e28c7da97484ee2b96532da4268a79b487d456bdf4c99f6a13ef",
+          "status": "reviewed",
+          "review_scope": "Checked criteria for task selection, independent answer checks, the XML instance format and the evaluator workflow."
+        },
+        "reference/mcp_best_practices.md": {
+          "sha256": "80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007",
+          "status": "reviewed",
+          "review_scope": "Checked tool discovery, result structure, pagination, stdio and Streamable HTTP against the current protocol."
+        },
+        "reference/node_mcp_server.md": {
+          "sha256": "b6521f4810d509440a5885f463f9e16b16632145a59f90db74858b57fb0780d4",
+          "status": "reviewed",
+          "review_scope": "Reviewed registration, Zod schemas, outputs, pagination and the documented transport examples against the qualified TypeScript fixture."
+        },
+        "reference/python_mcp_server.md": {
+          "sha256": "4fda54a3e825517fb6451acd1da2bc538a617f5fbe28c50767a88bb5e54e9fd0",
+          "status": "reviewed",
+          "review_scope": "Reviewed FastMCP registration, Pydantic input, structured outputs, lifecycle and the documented transport examples against the qualified Python fixture."
+        },
+        "scripts/connections.py": {
+          "sha256": "9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e",
+          "status": "reviewed",
+          "review_scope": "Read the connection factory, session lifecycle and tool response projection. Replayed the unchanged import in the qualified SDK."
+        },
+        "scripts/evaluation.py": {
+          "sha256": "49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7",
+          "status": "reviewed",
+          "review_scope": "Read the XML loader, tool dispatch, provider dependency and scoring. Reused the retained independent source review for multi-call and result-block handling."
+        },
+        "scripts/example_evaluation.xml": {
+          "sha256": "9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a",
+          "status": "reviewed",
+          "review_scope": "Parsed the packaged XML and verified task structure. Preserved the previously recorded ambiguity in one sample measure."
+        },
+        "scripts/requirements.txt": {
+          "sha256": "d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7",
+          "status": "reviewed",
+          "review_scope": "Verified both open-ended dependency declarations and the reproduced import failure allowed by the declared MCP range."
+        }
+      }
+    }
+  }
+}

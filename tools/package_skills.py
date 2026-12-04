@@ -1168,7 +1168,7 @@ def _stage_beside(destination: Path, prefix: str) -> tempfile.TemporaryDirectory
         return tempfile.TemporaryDirectory(prefix=prefix, dir=destination.parent)
     except (FileNotFoundError, NotADirectoryError) as error:
         raise type(error)(
-            error.errno, "Package output requires an existing parent directory", destination.parent
+            error.errno, "Package output requires an existing parent directory", os.fspath(destination.parent)
         ) from error
 
 

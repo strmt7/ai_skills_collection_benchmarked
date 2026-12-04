@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "published_windows_validation": {
+    "workflow_run": 47287166115,
+    "validation_job": 144886528219,
+    "failed_package_parent_cases": 4,
+    "passed_tests": 3937,
+    "skips": 96,
+    "passed_subtests": 6,
+    "coverage_collector_job": 144892180254,
+    "coverage_collector_conclusion": "skipped"
+  },
+  "verified_linux_reports": {
+    "revision": "5b5418c54de3d072c41ec2d9082147163f442acc",
+    "verified_linux_shards": 4,
+    "source_files": 187,
+    "windows_job": 144886528219,
+    "complete_hosted_bundle": false,
+    "reports": [
+      {
+        "lane": "coverage-ubuntu-latest-3.11.18",
+        "report_sha256": "48a791104f65df609d8d66af4c0c44d30a8bd86fa4b0d19969d8831120d200ac",
+        "producer_receipt_sha256": "eb10539ee4c6d1acf0e90f6e3f698f8886b69d4e102d80b7c97bcacf6c714f41"
+      },
+      {
+        "lane": "coverage-ubuntu-latest-3.12.16",
+        "report_sha256": "cda68fdac22f9ca24c465014f2a5e5dd8b621c3ec0705f9b1849bb35112b6ad9",
+        "producer_receipt_sha256": "ec59452e2ed099049b3ecf0dc4a0922ee24f835b7031d331a43a8eb11fe467e7"
+      },
+      {
+        "lane": "coverage-ubuntu-latest-3.13.18",
+        "report_sha256": "c2e1bebf679c0eb71e033996a099f84d6bbe45deceee48e338797339969f903e",
+        "producer_receipt_sha256": "6ce082dcc51e4f8b7889f38cc4a9ec9b9907a534f40b8012c826c506fd6944c8"
+      },
+      {
+        "lane": "coverage-ubuntu-latest-3.14.10",
+        "report_sha256": "5de6824153a359f205b63b462548aaea87f63bb8681064e0431d6ab63cbb0970",
+        "producer_receipt_sha256": "72622912856ca579a50453d2785559faf0db9dcfeb0bf75408535376d7766625"
+      }
+    ]
+  },
+  "portable_filename_replay": {
+    "collection_revision": "5b5418c54de3d072c41ec2d9082147163f442acc",
+    "baseline_source_sha256": "035c6bf14f7ce93d382702e9427217a3d4eb68d6e5a25c6009337af93f028cf0",
+    "candidate_source_sha256": "ab7ce39e5356d288dda0eb2524149fa75913db35f24457cb30417afbf80b5fd0",
+    "python": "3.12.14",
+    "source_signals": {
+      "before": [
+        {
+          "path_flavor": "PurePosixPath",
+          "exception": "FileNotFoundError",
+          "native_filename_string": false,
+          "message_uses_filename_repr": false
+        },
+        {
+          "path_flavor": "PurePosixPath",
+          "exception": "NotADirectoryError",
+          "native_filename_string": false,
+          "message_uses_filename_repr": false
+        },
+        {
+          "path_flavor": "PureWindowsPath",
+          "exception": "FileNotFoundError",
+          "native_filename_string": false,
+          "message_uses_filename_repr": false
+        },
+        {
+          "path_flavor": "PureWindowsPath",
+          "exception": "NotADirectoryError",
+          "native_filename_string": false,
+          "message_uses_filename_repr": false
+        }
+      ],
+      "after": [
+        {
+          "path_flavor": "PurePosixPath",
+          "exception": "FileNotFoundError",
+          "native_filename_string": true,
+          "message_uses_filename_repr": true
+        },
+        {
+          "path_flavor": "PurePosixPath",
+          "exception": "NotADirectoryError",
+          "native_filename_string": true,
+          "message_uses_filename_repr": true
+        },
+        {
+          "path_flavor": "PureWindowsPath",
+          "exception": "FileNotFoundError",
+          "native_filename_string": true,
+          "message_uses_filename_repr": true
+        },
+        {
+          "path_flavor": "PureWindowsPath",
+          "exception": "NotADirectoryError",
+          "native_filename_string": true,
+          "message_uses_filename_repr": true
+        }
+      ]
+    },
+    "native_windows_execution_performed": false
+  },
+  "candidate_use_cases_passed_locally": 53
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "5b5418c54de3d072c41ec2d9082147163f442acc",
+  "scope": "Portable package output diagnostics and partial hosted validation evidence.",
+  "source_sha256": {
+    "tests/test_package_skills.py": "180f295585ae1ac8d51c4c0d9a7fb17889dc7e9040cd47525f9e14cdd29e4bf9",
+    "tools/package_skills.py": "ab7ce39e5356d288dda0eb2524149fa75913db35f24457cb30417afbf80b5fd0"
+  },
+  "artifacts": {
+    "controls.json": "bb35004398d48ea140876954121f384421a740e092b5ec280a5512f608b07b24"
+  },
+  "observations": [
+    "The hosted Windows test reached four package cases that exposed a Path representation in the staging diagnostic.",
+    "Portable path fixtures verify the expected filename string and preserve the original error class and errno.",
+    "Four completed Linux reports matched 187 exact committed Python sources. Windows failed and the collector skipped."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "5b5418c54de3d072c41ec2d9082147163f442acc",
+  "scope": "Complete source-bound research for the original MCP Builder package and the current protocol and SDK references.",
+  "source_sha256": {
+    "data/improvement_ledger_reviews/anthropics-skills-skills-mcp-builder-skill-md.json": "470336a94a6e55809489450bcc34c375d55dc25a543c7cedd1a6d14900ac9461"
+  },
+  "artifacts": {
+    "controls.json": "3cf0716b3493ef602cea14fc9a81c99e194411b1fc8420d56d3a0d049d3b7071"
+  },
+  "observations": [
+    "All ten original files matched their committed blobs and catalog-normalized inventory.",
+    "The current SDK reproduces the original transport helper import failure.",
+    "Existing maintained stdio fixtures cover Python and TypeScript. The source review adds no provider requests or model attempts."
+  ]
+}

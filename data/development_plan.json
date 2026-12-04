@@ -651,6 +651,11 @@
           "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
           "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
           "scope": "Repair preflight reads the failure inventory once and preserves the previous outputs when required inputs are invalid."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/mcp-builder-source-review/review.json",
+          "sha256": "d1e83a396cdc410f949d624b4dcbd06ccd27b57e7f149497c31e30925a84df5e",
+          "scope": "Complete ten-resource original MCP Builder review, current SDK diagnostics and protocol evidence."
         }
       ]
     },
@@ -1094,6 +1099,16 @@
           "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
           "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993",
           "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/ledger-navigation/review.json",
+          "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c",
+          "scope": "Compact review navigation, consistent evidence reads and exact published offline distribution controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/windows-package-diagnostic/review.json",
+          "sha256": "a92e5f4c9ccc437acb64f1edfc64c2125e6a1ae0a6800b1d873ffe6cf9306548",
+          "scope": "Portable staging diagnostics and the four independently verified Linux reports from the incomplete hosted run."
         }
       ]
     },
@@ -1217,6 +1232,11 @@
           "path": "artifacts/research/2026-12-02/coverage-receipt-replacement/review.json",
           "sha256": "7d62e7966029e0da7af2205c2f869282424ee6fbe5415f6a6d271b1029e6c761",
           "scope": "Native coverage producer and collector on a relocated linked worktree and preservation of the prior verified receipt during a failed write."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/windows-package-diagnostic/review.json",
+          "sha256": "a92e5f4c9ccc437acb64f1edfc64c2125e6a1ae0a6800b1d873ffe6cf9306548",
+          "scope": "Portable staging diagnostics and the four independently verified Linux reports from the incomplete hosted run."
         }
       ]
     },
@@ -1422,6 +1442,11 @@
           "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
           "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993",
           "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/ledger-navigation/review.json",
+          "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c",
+          "scope": "Compact review navigation, consistent evidence reads and exact published offline distribution controls."
         }
       ]
     },
@@ -1515,6 +1540,11 @@
           "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
           "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993",
           "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/ledger-navigation/review.json",
+          "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c",
+          "scope": "Compact review navigation, consistent evidence reads and exact published offline distribution controls."
         }
       ]
     }

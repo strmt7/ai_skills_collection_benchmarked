@@ -1,10 +1,10 @@
 # Development status and implementation handoff
 
-This handoff uses `bed8be41e325f46829e69496dc9730bd53721404` as its published code baseline. The current update improves package diagnostics and verifies the locked Python artifacts offline. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/bed8be41e325f46829e69496dc9730bd53721404) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `5b5418c54de3d072c41ec2d9082147163f442acc` as its published code baseline. The current update reduces ledger navigation context and verifies the original MCP Builder resource inventory. Use one development worker on `main`. The work order remains the authority for package status, dependencies, and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/5b5418c54de3d072c41ec2d9082147163f442acc) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
-- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 182 files. The effective ledger records 32 completed, 281 active, and 360 pending research reviews. Revision has 10 completed, 54 active, 602 pending, and 7 inapplicable entries. Evaluation has 6 active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- The catalog contains 673 skills across 15 categories. The maintained manifest covers 31 overlays and 182 files. The effective ledger records 33 completed, 280 active, and 360 pending research reviews. Revision has 10 completed, 54 active, 602 pending, and 7 inapplicable entries. Evaluation has 6 active and 667 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - Native CPU controls exported, verified, and extracted all 29 portable maintained packages together in a 268-file ZIP payload. The archive preserves original instructions, notices, and raw Git identities. Aggregate distribution licensing and Python distribution contents still need an owner decision. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
 - Codex 0.174.0 discovered all six expected entries in each of two isolated installations. The empty control returned zero package entries. The Linux crawler admission verified 97 installed distributions, 87 provider source files, and 289 browser files. Six official public pages have native, scope-reviewed captures. [Offline client controls](../artifacts/research/2026-12-04/evidence-index-and-link-report/controls.json) · [Linux crawler controls](../artifacts/research/2026-12-02/linux-crawler-admission/controls.json)
@@ -17,6 +17,30 @@ This handoff uses `bed8be41e325f46829e69496dc9730bd53721404` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The Windows packaging tests exposed the path representation in the staging
+error. The helper supplies the platform filename string to the original
+exception type. Four Linux coverage reports matched the published source.
+The failed Windows lane prevented the coverage collector from running.
+[Windows job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47287166115/job/144886528219) · [Path and partial coverage controls](../artifacts/research/2026-12-04/windows-package-diagnostic/controls.json)
+
+The ledger validates shared evidence bytes once per invocation. A replay of
+the same ledger reduced evidence reads from 902 to 379 and verified the same
+default command output. The three-row research summary used 225 pinned
+WordPiece tokens, down from 881 for the full page.
+[Ledger navigation controls](../artifacts/research/2026-12-04/ledger-navigation/controls.json)
+
+The original MCP Builder package has a complete 10-file research inventory.
+The unchanged connection helper still fails to import with Python MCP 2.3.0
+because it imports the earlier Streamable HTTP client name. The maintained SDK
+controls cover local stdio. Live remote interoperability and agent efficacy
+require separate evidence.
+[Source review](../artifacts/research/2026-12-04/mcp-builder-source-review/controls.json)
+
+The revised source normalizer passed two offline builds at the published
+checkpoint. The reconstructed wheel matched the release wheel and passed
+locked installs on Python 3.11 and 3.14.
+[Published build replay](../artifacts/research/2026-12-04/ledger-navigation/published-package-build.json)
 
 The package commands report the requested parent when staging cannot begin.
 The source normalizer verifies the complete gzip stream before replacement.
@@ -287,7 +311,7 @@ The source mode inventory describes the files at each pinned project tree. A mod
 5. Use the distribution inventory to resolve applicability per repository, pinned revision, skill, and nested resource. A three-skill ZIP control carried both declared source notices and the MCP Builder package-local notice through extraction. Determine which obligations apply to the wider release payload. Record how each export carries the required files and links. The current Python metadata declares empty package and module lists and has no project license fields. [Distribution inventory and ZIP control](../artifacts/research/2026-12-01/release-distribution-scope/distribution-inventory.json)
 
 ```sh
-python tools/manage_improvement_ledger.py --list-open research --limit 3
+python tools/manage_improvement_ledger.py --list-open research --limit 3 --summary
 python tools/validate_improved_skills.py --package-inventory anthropics-skills-skills-mcp-builder-skill-md --json
 ```
 

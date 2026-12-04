@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "5b5418c54de3d072c41ec2d9082147163f442acc",
+  "scope": "Compact review navigation, source-bound evidence hashing, and an exact published packaging replay.",
+  "source_sha256": {
+    "docs/development-history.md": "78258d42afecda2f8fa54b060dde7064dd3e7d792b2f15289dc2a1bb5f0a2542",
+    "docs/development-status.md": "8513e6d974932c2f4fe206d9aa42483e345dc718fe8cad0c405b5e56f3a3cbe2",
+    "docs/skill-improvement-method.md": "63ef40698f89a42aab5a9c1d3da57181789810579f2e141d232b60fc0814e967",
+    "tests/test_improvement_ledger.py": "a50d2f637b05f29d543e6e91f6cf2ce3a3cbb889cf4b15f08280559eaca499f3",
+    "tools/manage_improvement_ledger.py": "778f24c901b22c94ac616ccf372eb09da9c1cc6f2bf0edddcd5698ceae44eae4"
+  },
+  "artifacts": {
+    "controls.json": "429fcfb5edc88bf06f169a596bd115e1b70f626bb4193b0b910cb9998b72fd69",
+    "published-package-build.json": "55897ca80c936cd4649354c5e2f1a5c93852dbbb88725600d6132b35e258cd9e"
+  },
+  "observations": [
+    "Each distinct evidence path is checked once per validation. Every reference still checks its recorded hash.",
+    "Five queue controls preserved default output bytes and page ordering. The selection summary carries IDs, categories, phase states and resource progress.",
+    "The published packaging checkpoint reproduced both distribution archives and the wheel from the sdist in network-disabled builds.",
+    "The exact rebuilt wheel passed isolated locked installation on CPython 3.11.18 and 3.14.10."
+  ]
+}

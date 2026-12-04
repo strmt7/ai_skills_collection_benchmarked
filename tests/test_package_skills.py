@@ -328,7 +328,7 @@ def test_package_cli_reports_the_requested_output_parent(
     output = capsys.readouterr()
     assert output.out == ""
     assert "Package output requires an existing parent directory" in output.err
-    assert str(parent) in output.err
+    assert output.err.endswith(f": {os.fspath(parent)!r}\n")
     assert ".skill-" not in output.err
     if parent_is_file:
         assert parent.read_bytes() == b"Existing file\n"

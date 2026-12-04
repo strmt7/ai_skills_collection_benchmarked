@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "locked_build": {
+    "collection_revision": "5b5418c54de3d072c41ec2d9082147163f442acc",
+    "source_date_epoch": 1796368246,
+    "source_sha256": "fe2d799382859f77df1f1f742f1fa8c8c8ac3549d5a8ef2563b85a0f3977d966",
+    "wheel_sha256": "931c88fbfa54db0e58a0036647ffb1cf068a43b9bcab385c69b4c6f70c8a2cb8",
+    "development_lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+    "sdist_members": 231,
+    "sdist_regular_files": 228,
+    "sdist_files_with_exact_git_contents_and_executable_status": 221,
+    "sdist_top_level_inventory": {
+      "PKG-INFO": 1,
+      "README.md": 1,
+      "ai_skills_collection_benchmarked.egg-info": 5,
+      "pyproject.toml": 1,
+      "setup.cfg": 1,
+      "tests": 219
+    },
+    "sdist_generated_files": [
+      "PKG-INFO",
+      "ai_skills_collection_benchmarked.egg-info/PKG-INFO",
+      "ai_skills_collection_benchmarked.egg-info/SOURCES.txt",
+      "ai_skills_collection_benchmarked.egg-info/dependency_links.txt",
+      "ai_skills_collection_benchmarked.egg-info/requires.txt",
+      "ai_skills_collection_benchmarked.egg-info/top_level.txt",
+      "setup.cfg"
+    ],
+    "wheel_metadata_members": 4,
+    "wheel_record_hashes_verified": 3,
+    "wheel_importable_modules": 0,
+    "python": "3.14.10",
+    "uv": "0.13.9",
+    "build_umask": "022",
+    "identical_offline_builds": 2,
+    "identical_wheel_from_source": true,
+    "isolated_checkout_writes": true,
+    "network_enabled_during_build": false
+  },
+  "locked_wheel_installation": {
+    "wheel_sha256": "931c88fbfa54db0e58a0036647ffb1cf068a43b9bcab385c69b4c6f70c8a2cb8",
+    "installations": {
+      "3.11.18": {
+        "runtime_dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.26.0",
+          "jsonschema-specifications": "2025.9.1",
+          "pyyaml": "6.0.4",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1",
+          "typing-extensions": "4.16.0"
+        },
+        "runtime_lock_sha256": "417dfc9e901d0398912a096b659506f6bb332ffbb3d789707ac0cea3ac2721cc",
+        "offline_install_and_dependency_check_passed": true
+      },
+      "3.14.10": {
+        "runtime_dependencies": {
+          "attrs": "26.1.0",
+          "jsonschema": "4.26.0",
+          "jsonschema-specifications": "2025.9.1",
+          "pyyaml": "6.0.4",
+          "referencing": "0.37.0",
+          "rpds-py": "2026.9.1"
+        },
+        "runtime_lock_sha256": "5525e23dd55bc3120956df1b8d7df310b2acbe3c89b73cd82ceb2e32463f1ea5",
+        "offline_install_and_dependency_check_passed": true
+      }
+    }
+  }
+}

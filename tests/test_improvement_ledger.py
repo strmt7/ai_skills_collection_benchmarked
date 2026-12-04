@@ -118,6 +118,34 @@ def test_finished_status_requires_existing_unchanged_evidence(tmp_path):
     assert any("external evidence" in error for error in ledger.validate(data, tmp_path))
 
 
+def test_shared_evidence_is_read_once_and_each_reference_is_checked(tmp_path, monkeypatch):
+    data = ledger.synchronize([entry()], {})
+    proof = tmp_path / "shared.json"
+    proof.write_bytes(b"first result\n")
+    expected = hashlib.sha256(proof.read_bytes()).hexdigest()
+    review = data["skills"]["one"]
+    review["revision"]["evidence"] = [{"path": proof.name, "sha256": expected}]
+    review["evaluation"]["evidence"] = [{"path": proof.name, "sha256": "0" * 64}]
+    original_open = Path.open
+    reads = []
+
+    def observe_open(path, *args, **kwargs):
+        mode = args[0] if args else kwargs.get("mode", "r")
+        if path == proof and mode == "rb":
+            reads.append(path)
+        return original_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", observe_open)
+    assert ledger.validate(data, tmp_path) == ["one/evaluation: evidence hash mismatch"]
+    assert reads == [proof]
+    proof.write_bytes(b"second result\n")
+    assert ledger.validate(data, tmp_path) == [
+        "one/revision: evidence hash mismatch",
+        "one/evaluation: evidence hash mismatch",
+    ]
+    assert reads == [proof, proof]
+
+
 @pytest.mark.parametrize(
     "bad", [[], {"skills": []}, {"skills": {"one": []}}, {"time_gates": {}}, {"time_gates": [None]}]
 )
@@ -451,6 +479,12 @@ def test_list_open_uses_effective_reviews_without_writing(review_workspace, tmp_
     [row] = report["skills"]
     assert row["status"] == "in_progress"
     assert row["research_resources"] == {"inventoried": 1, "reviewed": 1}
+    assert ledger.main([*args, "--list-open", "research", "--summary"]) == 0
+    compact = json.loads(capsys.readouterr().out)
+    assert compact == {
+        **report,
+        "skills": [{name: row[name] for name in ("id", "category", "status", "research_resources")}],
+    }
 
     ledger.write_json(catalog, [pinned_entry(tmp_path, commit="d" * 40)])
     assert ledger.main([*args, "--list-open", "research"]) == 1
@@ -463,6 +497,7 @@ def test_list_open_uses_effective_reviews_without_writing(review_workspace, tmp_
     "flags",
     [
         ["--limit", "3"],
+        ["--summary"],
         ["--list-open", "revision", "--limit", "0"],
         ["--list-open", "evaluation", "--offset", "-1"],
         ["--list-open", "research", "--gate", "example"],

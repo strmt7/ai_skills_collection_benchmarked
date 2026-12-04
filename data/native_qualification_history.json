@@ -1851,7 +1851,9 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/skill-improvement-method.md",
+        "tests/test_improvement_ledger.py",
         "tests/test_native_qualification_index.py",
+        "tools/manage_improvement_ledger.py",
         "tools/validate_native_qualification_index.py"
       ]
     },
@@ -1893,6 +1895,7 @@
         "docs/development-implementation-guide.md",
         "docs/development-status.md",
         "docs/installation.md",
+        "docs/skill-improvement-method.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
@@ -1916,6 +1919,18 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/installation.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
+        "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
       ]
     }
   ]

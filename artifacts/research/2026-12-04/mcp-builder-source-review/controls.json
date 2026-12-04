@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "collection_revision": "5b5418c54de3d072c41ec2d9082147163f442acc",
+  "skill_id": "anthropics-skills-skills-mcp-builder-skill-md",
+  "source_signature": {
+    "commit_sha": "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c",
+    "skill_dir_sha256": "3f59d721ce446b114ffee51a5a9b31ac76efd071dd64b12cad238a4e28ab2207",
+    "skill_file_sha256": "0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295"
+  },
+  "bundled_license": "Apache-2.0",
+  "exact_resources": {
+    "LICENSE.txt": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "normalized_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "git_mode": "100644",
+      "bytes": 11358,
+      "lines": 202,
+      "scope": "Verified the complete bundled Apache License 2.0 text and the portable source notice reference."
+    },
+    "SKILL.md": {
+      "sha256": "0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295",
+      "normalized_sha256": "0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295",
+      "git_blob": "8a1a77a47d141967b246adb4da4f91037578ff7d",
+      "git_mode": "100644",
+      "bytes": 9092,
+      "lines": 236,
+      "scope": "Mapped the phased design, implementation and evaluation guidance to its complete local reference set."
+    },
+    "reference/evaluation.md": {
+      "sha256": "ee2e8d42a3c0e28c7da97484ee2b96532da4268a79b487d456bdf4c99f6a13ef",
+      "normalized_sha256": "ee2e8d42a3c0e28c7da97484ee2b96532da4268a79b487d456bdf4c99f6a13ef",
+      "git_blob": "a719b1877d66877c70838a2132ceca8c67763ef4",
+      "git_mode": "100644",
+      "bytes": 21671,
+      "lines": 602,
+      "scope": "Checked criteria for task selection, independent answer checks, the XML instance format and the evaluator workflow."
+    },
+    "reference/mcp_best_practices.md": {
+      "sha256": "80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007",
+      "normalized_sha256": "80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007",
+      "git_blob": "b9d343cc3ae89b1fc139dae96bdb2b7e29ba3648",
+      "git_mode": "100644",
+      "bytes": 7330,
+      "lines": 249,
+      "scope": "Checked tool discovery, result structure, pagination, stdio and Streamable HTTP against the current protocol."
+    },
+    "reference/node_mcp_server.md": {
+      "sha256": "b6521f4810d509440a5885f463f9e16b16632145a59f90db74858b57fb0780d4",
+      "normalized_sha256": "b6521f4810d509440a5885f463f9e16b16632145a59f90db74858b57fb0780d4",
+      "git_blob": "bc5561d477624047550e60b37d2055b25454b9f0",
+      "git_mode": "100644",
+      "bytes": 28551,
+      "lines": 970,
+      "scope": "Reviewed registration, Zod schemas, outputs, pagination and the documented transport examples against the qualified TypeScript fixture."
+    },
+    "reference/python_mcp_server.md": {
+      "sha256": "4fda54a3e825517fb6451acd1da2bc538a617f5fbe28c50767a88bb5e54e9fd0",
+      "normalized_sha256": "4fda54a3e825517fb6451acd1da2bc538a617f5fbe28c50767a88bb5e54e9fd0",
+      "git_blob": "a8332ff376a884a4007ab7f84569a05a5b889822",
+      "git_mode": "100644",
+      "bytes": 25100,
+      "lines": 719,
+      "scope": "Reviewed FastMCP registration, Pydantic input, structured outputs, lifecycle and the documented transport examples against the qualified Python fixture."
+    },
+    "scripts/connections.py": {
+      "sha256": "9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e",
+      "normalized_sha256": "9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e",
+      "git_blob": "ffcd0da3fbe1539320d022017ae83b61a9587a5c",
+      "git_mode": "100644",
+      "bytes": 4875,
+      "lines": 151,
+      "scope": "Read the connection factory, session lifecycle and tool response projection. Replayed the unchanged import in the qualified SDK."
+    },
+    "scripts/evaluation.py": {
+      "sha256": "49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7",
+      "normalized_sha256": "49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7",
+      "git_blob": "41778569c45a458e0eea839b8917692ad65be2d5",
+      "git_mode": "100644",
+      "bytes": 12579,
+      "lines": 373,
+      "scope": "Read the XML loader, tool dispatch, provider dependency and scoring. Reused the retained independent source review for multi-call and result-block handling."
+    },
+    "scripts/example_evaluation.xml": {
+      "sha256": "9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a",
+      "normalized_sha256": "9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a",
+      "git_blob": "41e4459b5af861e61f1ca87d2f8f5ab5543dc054",
+      "git_mode": "100644",
+      "bytes": 1194,
+      "lines": 22,
+      "scope": "Parsed the packaged XML and verified task structure. Preserved the previously recorded ambiguity in one sample measure."
+    },
+    "scripts/requirements.txt": {
+      "sha256": "d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7",
+      "normalized_sha256": "d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7",
+      "git_blob": "e73e5d1e356edafadb9dc9243e6f300f2c5529b3",
+      "git_mode": "100644",
+      "bytes": 29,
+      "lines": 2,
+      "scope": "Verified both open-ended dependency declarations and the reproduced import failure allowed by the declared MCP range."
+    }
+  },
+  "sample_xml_tasks_checked": 5,
+  "current_specification": [
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports",
+      "http_status": 200,
+      "live_capture_policy_passed": true
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "http_status": 200,
+      "live_capture_policy_passed": true
+    }
+  ],
+  "verified_sdk_releases": [
+    {
+      "repository": "modelcontextprotocol/python-sdk",
+      "tag": "v2.3.0",
+      "commit": "2118f14f8a19bc158d8a1cf90af58d85d187f849",
+      "published_at": "2026-10-02T22:02:27Z",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0"
+    },
+    {
+      "repository": "modelcontextprotocol/typescript-sdk",
+      "tag": "v2.4.0",
+      "commit": "951fe5603a7ec0b2dcb6a0b95d92cd86f93ad9e5",
+      "published_at": "2026-10-23T18:32:25Z",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.4.0"
+    }
+  ],
+  "prior_fixture_artifact": {
+    "path": "artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/controls.json",
+    "sha256": "ec5cc9ff1a83f00b7d1ab339aa5a3879e1736fbdc589b904768adfdef8e9c4a3"
+  },
+  "original_helper_runtime": {
+    "collection_revision": "5b5418c54de3d072c41ec2d9082147163f442acc",
+    "original_connection_helper_sha256": "9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e",
+    "maintained_fixture_sha256": "c381fa57afa274d0bb2e0b23bca9f4d2e6043363a84e19b8136d9a452305b0cc",
+    "python": "3.14.10",
+    "mcp_sdk": "2.3.0",
+    "network_enabled_during_replay": false,
+    "provider_requests": 0,
+    "original_helper_imported": false,
+    "import_error": "cannot import name 'streamablehttp_client' from 'mcp.client.streamable_http'"
+  },
+  "provider_requests": 0,
+  "counted_model_attempts": 0
+}

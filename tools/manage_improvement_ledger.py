@@ -14,6 +14,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from _catalog_publication import _writer_guard
+from _lib_b.hashing import sha256_file
 from _lib_b.io_utils import dumps_deterministic, read_json, write_json
 from build_catalog import skill_tree_hashes
 
@@ -371,6 +372,8 @@ def validate(ledger: dict[str, Any], root: Path, *, file_modes: dict[str, dict[s
     if not isinstance(skills, dict):
         return [*errors, "skills must be an ID-indexed object"]
     modes = file_modes or {}
+    evidence_digests: dict[Path, str | None] = {}
+    evidence_root = root.resolve()
     for skill_id, state in skills.items():
         if not isinstance(state, dict):
             errors.append(f"{skill_id}: review state must be an object")
@@ -394,9 +397,15 @@ def validate(ledger: dict[str, Any], root: Path, *, file_modes: dict[str, dict[s
                     errors.append(f"{skill_id}/{phase}: evidence must contain path/hash records")
                     continue
                 path = root / str(item.get("path", ""))
-                if not path.resolve().is_relative_to(root.resolve()) or not path.is_file():
+                if path not in evidence_digests:
+                    resolved = path.resolve()
+                    evidence_digests[path] = (
+                        sha256_file(resolved) if resolved.is_relative_to(evidence_root) and resolved.is_file() else None
+                    )
+                digest = evidence_digests[path]
+                if digest is None:
                     errors.append(f"{skill_id}/{phase}: missing or external evidence")
-                elif hashlib.sha256(path.read_bytes()).hexdigest() != item.get("sha256"):
+                elif digest != item.get("sha256"):
                     errors.append(f"{skill_id}/{phase}: evidence hash mismatch")
         research = state.get("research", {})
         if isinstance(research, dict):
@@ -509,7 +518,7 @@ def validate_resources(
         if file is not None:
             if file.is_symlink() or not file.resolve().is_relative_to(mirror.resolve()):
                 errors.append(f"{skill_id}/{name}: linked or external resource")
-            elif hashlib.sha256(file.read_bytes()).hexdigest() != record.get("sha256"):
+            elif sha256_file(file) != record.get("sha256"):
                 errors.append(f"{skill_id}/{name}: resource hash mismatch")
         if name in canonical_hashes and canonical_hashes[name] != record.get("sha256"):
             errors.append(f"{skill_id}/{name}: resource hash mismatch")
@@ -765,7 +774,9 @@ def summary(ledger: dict[str, Any]) -> dict[str, Any]:
     return {"skill_count": len(ledger["skills"]), "category_count": len(categories), "categories": categories}
 
 
-def open_reviews(ledger: dict[str, Any], phase: str, category: str | None, offset: int, limit: int) -> dict[str, Any]:
+def open_reviews(
+    ledger: dict[str, Any], phase: str, category: str | None, offset: int, limit: int, *, summary_only: bool = False
+) -> dict[str, Any]:
     """Page through unfinished effective records for one phase.
 
     Parameters
@@ -780,6 +791,9 @@ def open_reviews(ledger: dict[str, Any], phase: str, category: str | None, offse
         Zero-based record offset.
     limit : int
         Maximum number of records to return.
+    summary_only : bool
+        Include skill IDs, categories, phase status and resource counts in
+        each row. Omit the source signature, repository and mirror path.
 
     Returns
     -------
@@ -803,22 +817,23 @@ def open_reviews(ledger: dict[str, Any], phase: str, category: str | None, offse
     rows = []
     for skill_id, state in remaining[offset : offset + limit]:
         resources = state["research"].get("resources")
-        rows.append(
-            {
-                "id": skill_id,
-                "category": state["category"],
-                "source_repo": state["source_repo"],
-                "source_signature": state["source_signature"],
-                "mirrored_path": state["mirrored_path"],
-                "status": state[phase]["status"],
-                "research_resources": None
-                if resources is None
-                else {
-                    "inventoried": len(resources),
-                    "reviewed": sum(record["status"] == "reviewed" for record in resources.values()),
-                },
-            }
+        row: dict[str, Any] = {"id": skill_id, "category": state["category"]}
+        if not summary_only:
+            row.update(
+                source_repo=state["source_repo"],
+                source_signature=state["source_signature"],
+                mirrored_path=state["mirrored_path"],
+            )
+        row.update(
+            status=state[phase]["status"],
+            research_resources=None
+            if resources is None
+            else {
+                "inventoried": len(resources),
+                "reviewed": sum(record["status"] == "reviewed" for record in resources.values()),
+            },
         )
+        rows.append(row)
     return {
         "phase": phase,
         "category": category,
@@ -869,6 +884,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--category", help="Exact category for --list-open")
     parser.add_argument("--limit", type=int, help="Maximum number of rows for --list-open (default: 25)")
     parser.add_argument("--offset", type=int, help="Number of rows to skip for --list-open (default: 0)")
+    parser.add_argument("--summary", action="store_true", help="Show only selection fields for --list-open")
     parser.add_argument("--json", action="store_true", help="Print machine-readable coverage and errors")
     mode.add_argument("--gate", help="Check a named time gate; exit 3 while it is closed")
     parser.add_argument("--at", help="UTC time for an explicit gate check (default: current UTC)")
@@ -921,7 +937,9 @@ def run(args: argparse.Namespace, directory: Path) -> int:
         print(dumps_deterministic(updated["skills"][args.show_skill]), end="")
         return 0
     if args.list_open is not None and not errors:
-        report = open_reviews(updated, args.list_open, args.category, args.offset, args.limit)
+        report = open_reviews(
+            updated, args.list_open, args.category, args.offset, args.limit, summary_only=args.summary
+        )
         print(dumps_deterministic(report), end="")
         return 0
     if not read_only and not errors:
@@ -967,6 +985,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.list_open is None:
         if any(value is not None for value in (args.category, args.limit, args.offset)):
             parser.error("--category, --limit and --offset require --list-open")
+        if args.summary:
+            parser.error("--summary requires --list-open")
     else:
         args.limit = 25 if args.limit is None else args.limit
         args.offset = 0 if args.offset is None else args.offset

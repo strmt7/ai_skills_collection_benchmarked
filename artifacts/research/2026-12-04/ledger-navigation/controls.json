@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "candidate_focused_tests_passed": 64,
+  "baseline_regressions_reproduced": 2,
+  "collection_revision": "bed8be41e325f46829e69496dc9730bd53721404",
+  "ledger_sha256": "151a4a8d2833b70abd789400e50e16b2602ffcf3bc51c191c5eabce71125039e",
+  "catalog_sha256": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+  "before_evidence_reads": {
+    "read_count": 902,
+    "unique_paths": 379,
+    "read_bytes": 94324707
+  },
+  "after_evidence_reads": {
+    "read_count": 379,
+    "unique_paths": 379,
+    "read_bytes": 3180856
+  },
+  "default_queue_outputs_byte_identical": true,
+  "summary_order_counts_and_selection_fields_identical": true,
+  "full_skill_and_validation_outputs_byte_identical": true,
+  "wordpiece_tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+  "pages": {
+    "research-first-three": {
+      "selected_skills": 3,
+      "total": 641,
+      "before_wordpiece_tokens": 881,
+      "summary_wordpiece_tokens": 225
+    },
+    "research-category": {
+      "selected_skills": 10,
+      "total": 177,
+      "before_wordpiece_tokens": 2931,
+      "summary_wordpiece_tokens": 783
+    },
+    "revision-second-page": {
+      "selected_skills": 25,
+      "total": 656,
+      "before_wordpiece_tokens": 7460,
+      "summary_wordpiece_tokens": 1980
+    },
+    "evaluation-second-page": {
+      "selected_skills": 25,
+      "total": 673,
+      "before_wordpiece_tokens": 7320,
+      "summary_wordpiece_tokens": 1901
+    },
+    "empty-research-page": {
+      "selected_skills": 0,
+      "total": 641,
+      "before_wordpiece_tokens": 41,
+      "summary_wordpiece_tokens": 41
+    }
+  }
+}
