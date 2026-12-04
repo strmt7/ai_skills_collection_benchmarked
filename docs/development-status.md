@@ -37,11 +37,12 @@ The Windows packaging correction passed on the hosted runner. All five
 coverage reports matched the same 187 committed Python files.
 [Corrected Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47291685624)
 
-The Windows uv candidate workflow stages the official 0.13.12 archive in a
-disposable checkout. The archive and all three executable hashes were checked
-on Linux. The hosted job qualifies fresh setup and reuse on Windows before any
-shared pin update.
-[Candidate archive](../artifacts/research/2026-12-04/windows-uv-candidate/controls.json) · [Native workflow](../.github/workflows/windows-uv-candidate.yml)
+The shared bootstrap uses uv 0.13.12. The hosted Windows candidate verified
+the archive and all three executables and completed fresh setup and reuse for
+the validation environment, CocoIndex, and Crawl4AI. The Linux replays
+installed the three hashed graphs, reproduced the reporting image, and
+verified fresh setup and reuse for both providers with networking disabled.
+[Native controls](../artifacts/research/2026-12-04/uv-shared-pin/controls.json) · [Windows run](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47294567797)
 
 The repository-conventions review closes both original resource dispositions.
 The baseline package carries the normalized metadata, and the maintained
@@ -366,8 +367,9 @@ results, or dependency decisions for a specific change.
 ### P7 dependency and workflow maintenance
 
 Use exact official artifacts and run the compatibility controls for each
-affected platform before changing dependency pins. The shared bootstrap uses
-uv 0.13.9. The 0.13.12 Linux graphs and native CocoIndex setup passed. Complete the Windows candidate controls before changing the shared pin.
+affected platform before changing dependency pins. For the shared uv update,
+check the regular bootstrap, provider, and coverage runs at the published
+revision. The pre-adoption Windows and Linux controls are linked above.
 The LLVM 23.1.7 Windows AMD64 archive passed inspection on Linux. Complete
 the 11 native Windows controls before changing the existing LLVM 23.1.6 pin.
 [Dependency steps](development-implementation-guide.md#p7-dependency-and-workflow-maintenance) · [LLVM steps](development-implementation-guide.md#pending-llvm-windows-qualification)

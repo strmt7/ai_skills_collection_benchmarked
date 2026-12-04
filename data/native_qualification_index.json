@@ -874,16 +874,6 @@
       ]
     },
     {
-      "id": "linux-wheel-builder",
-      "review": {
-        "path": "artifacts/research/2026-12-02/linux-wheel-builder/review.json",
-        "sha256": "8a00baaadca2e8bc36db7a0722719c1ea2a97e1d7e6325b990472852a5a6aef9"
-      },
-      "sources": [
-        "toolchains/crawl4ai/README.md"
-      ]
-    },
-    {
       "id": "maintained-example-audit",
       "review": {
         "path": "artifacts/research/2026-12-02/maintained-example-audit/review.json",
@@ -1426,7 +1416,6 @@
       },
       "sources": [
         ".github/workflows/windows-uv-candidate.yml",
-        "docs/development-implementation-guide.md",
         "tests/fixtures/windows_uv_candidate.json"
       ]
     },
@@ -1470,8 +1459,6 @@
         "sha256": "4d599af4c392d0a76f0a69a6959eaad02de1cfef2c0358e0316af58e1c22e538"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tools/audit_workflow_versions.py",
         "tools/report_workflow_contracts.py"
       ]
@@ -1488,7 +1475,22 @@
         "included/improved/skills/makefile-generator-cpp/generate.py",
         "included/improved/skills/makefile-generator-cpp/test_generator.py"
       ]
+    },
+    {
+      "id": "uv-shared-pin",
+      "review": {
+        "path": "artifacts/research/2026-12-04/uv-shared-pin/review.json",
+        "sha256": "e7a0e8321f77cb5543f7df9c82645013841d5dc6737dba661176f99586273200"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-implementation-guide.md",
+        "docs/development-status.md",
+        "toolchains/bootstrap/manifest.json",
+        "toolchains/bootstrap/uv.toml",
+        "toolchains/crawl4ai/README.md"
+      ]
     }
   ],
-  "history_sha256": "4201440de47a0205f95c8bc72776f2a0ec033e4a6ddac65064f71eb580c21723"
+  "history_sha256": "f974e5fb3fcb69507704305a953413a317c29af96efeda7b55fb6a9e99237ab7"
 }

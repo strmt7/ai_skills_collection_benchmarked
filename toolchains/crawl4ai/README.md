@@ -53,10 +53,10 @@ Browser caches and host-specific receipts must remain outside Git.
 
 ## Install and use on Linux x86_64
 
-Use the intact clone, CPython 3.13.18, uv 0.13.9, the qualified Linux
-wheel, and the system libraries Chromium needs. The default profile lives in
-`.venv/agent-tools/crawl4ai-linux`. Supply `--home PATH` before the operation
-to select another dedicated directory.
+Use the intact clone, CPython 3.13.18, the [pinned uv release](../bootstrap/uv.toml),
+the qualified Linux wheel, and the system libraries Chromium needs. The default
+profile lives in `.venv/agent-tools/crawl4ai-linux`. Supply `--home PATH`
+before the operation to select another dedicated directory.
 
 To prepare the wheel, download the exact source archive named in the source
 pin and set `CRAWL4AI_SDIST` to its path. Select a new stage. The builder checks

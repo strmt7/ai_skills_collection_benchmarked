@@ -152,7 +152,7 @@ python3 artifacts/research/2026-12-02/azure-cosmos-container-review/reproduce.py
 
 1. Resolve the exact official release, platform artifacts, and verify all expected hashes. Preserve unrelated pins. Run the shared-pin test in a locked environment, then verify the audit, reporting, runtime, and bootstrap graph in the platform where each applies. [Dependency procedure](development.md)
 2. Retain exact installed versions and source identities in any future canary artifact. The scheduled floating graph and the locked push matrix have distinct evidence. The prior full floating matrix observed Hypothesis 6.170.26. The currently installed pinned graph uses 6.170.27. [Dependency alignment](../artifacts/research/2026-12-01/dependency-lock-alignment/review.json)
-3. Use the uv 0.13.12 release evidence for the Windows qualification. The Linux binary installed the development, runtime, and report graphs on CPython 3.12 and reproduced the native CocoIndex profile. Advance the shared 0.13.9 pin after the Windows candidate passes setup and reuse. [Bootstrap manifest](../toolchains/bootstrap/manifest.json) · [Linux profile controls](../artifacts/research/2026-12-02/uv-01312-cocoindex/controls.json) · [Windows candidate](../.github/workflows/windows-uv-candidate.yml)
+3. Use the isolated Windows workflow and the Linux offline graph and provider controls to qualify a future uv candidate. Update the shared manifest and version file together after both platforms pass. For uv 0.13.12, the checked Linux graphs contain 29 development, one runtime, and 18 reporting distributions. The report reproduced the previous image bytes and validated its schema. [Bootstrap manifest](../toolchains/bootstrap/manifest.json) · [Native controls](../artifacts/research/2026-12-04/uv-shared-pin/controls.json)
 4. Keep the existing runtime setup and archive controls bound to their exact scripts and task inputs. Use the static workflow map to trace a job's triggers, artifacts, and cross-workflow contracts when the implementation changes. [Workflow map](../tools/report_workflow_contracts.py)
 5. Seed the reporting lock at Python 3.11.18 to retain compatible NumPy and contourpy versions and the conditional `typing-extensions` dependency. The repaired graph passed `uv pip check`, JSON Schema validation, and an identical PNG control on Python 3.11.18 and 3.12.14. The Windows 3.14.10 resolver selected the same 67 combined packages as the previous lock. [Lock commands](development.md) · [Native controls](../artifacts/research/2026-12-02/portable-report-lock/report-controls.json)
 
@@ -485,16 +485,22 @@ native receipt now records the original startup failure first and attaches the
 cleanup detail. The successful offline search repeated all four source locations.
 [Daemon controls](../artifacts/research/2026-12-02/uv-01312-cocoindex/controls.json) · [Exception notes](https://docs.python.org/3.14/builtins/exceptions.html#BaseException.add_note) · [Context manager exception behavior](https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager)
 
-1. Run the Windows candidate workflow on `main`. It stages the uv 0.13.12
-   manifest and version in a disposable Windows x64 checkout. The job checks
-   the archive and three executable digests and runs `dev.ps1 doctor`,
-   `dev.ps1 cocoindex check`, and `dev.ps1 crawl4ai check` for fresh setup and
-   reuse. Verify the commit and archive SHA-256 in the job summary.
+1. For a future pin, update the Windows candidate fixture with the official
+   archive and three executable digests. Run its workflow on `main`. It runs
+   `dev.ps1 doctor`, `dev.ps1 cocoindex check`, and `dev.ps1 crawl4ai check`
+   for fresh setup and reuse in a disposable Windows x64 checkout. Compare
+   the job summary's source commit and archive SHA-256 with the staged pin.
    [Candidate workflow](../.github/workflows/windows-uv-candidate.yml) · [Windows bootstrap](../toolchains/bootstrap/README.md)
-2. Compare the resulting tool and provider receipts with the Linux and Windows
-   lock evidence. Once native Windows qualification passes, update the shared uv
-   manifest and version file together and run the existing validation lanes.
-   The current shared pin is uv 0.13.9. [Bootstrap manifest](../toolchains/bootstrap/manifest.json) · [Work order](../data/development_plan.json)
+2. Verify the Linux x86_64 archive before installation. Use fresh environments
+   for the development, runtime, and reporting locks with `uv pip sync
+   --offline --require-hashes --only-binary=:all:`. Run `uv pip check` in each
+   environment. Rebuild the managed CocoIndex and Crawl4AI profiles from the
+   verified cached inputs and check reuse, source search, and Chromium launch.
+   [Lock commands](development.md) · [Linux crawler setup](../toolchains/crawl4ai/README.md#install-and-use-on-linux-x86_64)
+3. Change the shared manifest and version file together. Verify the normal
+   setup and provider jobs and the five coverage reports at the published
+   revision. uv 0.13.12 passed the pre-adoption Windows and Linux controls.
+   [Bootstrap manifest](../toolchains/bootstrap/manifest.json) · [Native controls](../artifacts/research/2026-12-04/uv-shared-pin/controls.json) · [Windows run](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47294567797)
 
 ### Native attempt evidence and cleanup
 

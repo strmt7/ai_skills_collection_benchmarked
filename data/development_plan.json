@@ -844,7 +844,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Complete the native Windows uv 0.13.12 fresh setup and reuse controls before changing the shared pin. Replay the managed crawler on a fresh supported Linux machine with its browser prerequisites.",
+      "next_action": "Confirm the ordinary bootstrap, provider, and coverage jobs at the published uv 0.13.12 revision. Repeat managed crawler setup on a fresh supported Linux machine with its browser prerequisites, and complete the native LLVM 23.1.7 Windows controls.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -1149,6 +1149,11 @@
           "path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json",
           "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a",
           "scope": "Complete Makefile publication and retry after interrupted output."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/uv-shared-pin/review.json",
+          "sha256": "e7a0e8321f77cb5543f7df9c82645013841d5dc6737dba661176f99586273200",
+          "scope": "Shared uv 0.13.12 bootstrap pin, native Windows qualification, and offline Linux lock, CocoIndex, and Crawl4AI qualification."
         }
       ]
     },

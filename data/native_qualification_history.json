@@ -27,6 +27,7 @@
         "tests/test_ci_transport.py",
         "toolchains/bootstrap/bootstrap.ps1",
         "toolchains/bootstrap/codex.json",
+        "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/requirements.txt",
         "tools/_bootstrap_archive.py",
         "tools/_lib_b/__init__.py",
@@ -815,6 +816,7 @@
         "docs/agent-tools.md",
         "docs/development-handoff.md",
         "tests/test_setup_cocoindex_linux.py",
+        "toolchains/bootstrap/manifest.json",
         "toolchains/cocoindex-code/linux.md",
         "tools/_agent_tool_runtime.py",
         "tools/_catalog_publication.py",
@@ -845,6 +847,8 @@
       },
       "superseded_sources": [
         ".github/workflows/cocoindex-provider.yml",
+        "toolchains/bootstrap/manifest.json",
+        "toolchains/bootstrap/uv.toml",
         "tools/_linux_provider_process.py",
         "tools/cocoindex_linux_search.py",
         "tools/cocoindex_runtime.py",
@@ -948,6 +952,8 @@
       },
       "superseded_sources": [
         ".github/workflows/cocoindex-provider.yml",
+        "toolchains/bootstrap/manifest.json",
+        "toolchains/bootstrap/uv.toml",
         "tools/_linux_provider_process.py",
         "tools/cocoindex_linux_search.py",
         "tools/cocoindex_runtime.py",
@@ -1025,6 +1031,7 @@
         ".github/workflows/workflow-call-inputs.yml",
         ".github/workflows/yarn-cache-install.yml",
         ".github/workflows/zarr-python-basics.yml",
+        "toolchains/bootstrap/uv.toml",
         "tools/audit_workflow_versions.py"
       ]
     },
@@ -1473,6 +1480,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "toolchains/crawl4ai/README.md",
         "tools/build_crawl4ai_wheel_linux.py"
       ]
     },
@@ -1970,6 +1978,7 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
+        "docs/development-implementation-guide.md",
         "docs/development-status.md"
       ]
     },
@@ -1980,6 +1989,16 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/workflow-callable-contracts/review.json",
+        "sha256": "4d599af4c392d0a76f0a69a6959eaad02de1cfef2c0358e0316af58e1c22e538"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
       ]
     }
   ]

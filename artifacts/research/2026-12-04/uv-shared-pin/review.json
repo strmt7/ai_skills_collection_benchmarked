@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "ec7eb559c3c11ca1fa4be17a34e72912ba3cbe04",
+  "scope": "Shared uv 0.13.12 bootstrap pin, native Windows qualification, and offline Linux lock, CocoIndex, and Crawl4AI qualification.",
+  "source_sha256": {
+    ".github/workflows/windows-uv-candidate.yml": "2d05f9fd1335554c3ff2a374899f2ce89931e352b6d88e99b65f19c3816ea280",
+    "artifacts/research/2026-12-02/portable-report-lock/report-smoke.py.txt": "02a2861c4acae75ea270df87040b1c178c5982de72c766bd452cba19a0582de1",
+    "docs/development-history.md": "3bfc67b1c13203fe77a4c02bb7ca7fff1103872b1a3ff097974d4d4b0a2fdf08",
+    "docs/development-implementation-guide.md": "963c3630c8d645a86468bf33df03963d76a508a3ec04d306d91981b3e2240e73",
+    "docs/development-status.md": "de19873e91a5c85f5e46d34a679f71b00d1225f038384a2bc5bf96f3ab0a902d",
+    "requirements-dev-lock.txt": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+    "requirements-reports-lock.txt": "ade6ccc33e03a303812758f579695670b3d02ca6b404711bda4d58f13c5adedb",
+    "requirements-runtime-lock.txt": "f323fca636c8f2111e1716ebf7408646f338a6af2924860759a66a414d7c71c0",
+    "tests/fixtures/windows_uv_candidate.json": "82fe61d0d2da12f6a1317576c19716d386345d2bd10774e7c2d8f87854f40002",
+    "toolchains/bootstrap/manifest.json": "9f00bd06f07c76a6e195daa0b8cb5ff3e6986eddf4c2f7b9347541a57bf9212e",
+    "toolchains/bootstrap/uv.toml": "524d4adad0edbeb6c5dece8aa9b0a3e1dcbb6f576f54adff79aa536bc11c87df",
+    "toolchains/cocoindex-code/linux.json": "185569bc3bfec8aa15d2bf33e49021fe53738ac3455546b7221a7064b74892bb",
+    "toolchains/crawl4ai/README.md": "1282483e8494196203bfcd33dbbfcd0f6c934cc0182147f37867e1635737ebd4",
+    "toolchains/crawl4ai/linux.json": "e42c4a88f5b618021b5d27ed6ed464511fd27c06fb790d7e7af0138b9690a26b",
+    "tools/setup_cocoindex_linux.py": "9e64a4f2bffd17209e14097a596a2ed1e1c4556da56422e5d6e8cc00ed5802a1",
+    "tools/setup_crawl4ai_linux.py": "a7f4c480a15e33bed34c27adf1898f0667cb6737a61ee15f5ea3fca681535149",
+    "tools/verify_dev_lock.py": "76b3d9ac7163a41a44c0e32a2ea4ec30ea2382d1a4befdb093a782947f139988"
+  },
+  "artifacts": {
+    "controls.json": "68d2479a0d44896c411ccdc7f386bf166742ccb3426660c38587ae8f3de7d600"
+  }
+}

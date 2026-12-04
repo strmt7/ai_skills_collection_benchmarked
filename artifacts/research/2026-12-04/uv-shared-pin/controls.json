@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "release": {
+    "version": "0.13.12",
+    "published_at": "2026-12-01T22:25:48Z",
+    "url": "https://github.com/astral-sh/uv/releases/tag/0.13.12",
+    "source_revision": "093e301bd35d6fa65f4d3498389c8b13478cdd72"
+  },
+  "uv_record_matches_windows_candidate": true,
+  "manifest_transport": {
+    "collection_revision": "bc1356d18c971e6b388e3cbf23ed75604b196ccf",
+    "manifest_before_sha256": "a56d0c9b56caac4e621af983f443786a891d4d64c27449761f073143a462aaa5",
+    "manifest_after_sha256": "9f00bd06f07c76a6e195daa0b8cb5ff3e6986eddf4c2f7b9347541a57bf9212e",
+    "manifest_after_bytes": 1811809,
+    "version_file_after_sha256": "524d4adad0edbeb6c5dece8aa9b0a3e1dcbb6f576f54adff79aa536bc11c87df",
+    "non_uv_manifest_bytes_preserved": true,
+    "candidate_matches_native_windows_input": true
+  },
+  "windows": {
+    "schema_version": 1,
+    "source_revision": "bc1356d18c971e6b388e3cbf23ed75604b196ccf",
+    "shared_uv_version": "0.13.9",
+    "qualified_uv_version": "0.13.12",
+    "archive_sha256": "12c4aa5774d2924cbc8b9b7a6b351951f9dfc5d7f11995742ed558434114bd1d",
+    "verified_executables": 3,
+    "validation_setup_and_reuse": true,
+    "native_provider_versions": {
+      "crawl4ai": "0.9.6+catalog.portable1",
+      "cocoindex": "0.2.44+catalog.local1"
+    },
+    "workflow_run": 47294567797,
+    "job_id": 144910837142,
+    "workflow_conclusion": "success"
+  },
+  "linux_locks_and_cocoindex": {
+    "collection_revision": "bc1356d18c971e6b388e3cbf23ed75604b196ccf",
+    "uv": "0.13.12",
+    "graph_python": "3.12.14",
+    "network_enabled_during_verification": false,
+    "copy_on_write_checkout_used": true,
+    "graph_controls": {
+      "dev": {
+        "distributions": 29,
+        "inventory_sha256": "03230a534e055fa16f1acdbea0b73771e049c54154201fa9a7c8b73b4a029fce",
+        "lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+        "pip_check_and_imports_passed": true
+      },
+      "runtime": {
+        "distributions": 1,
+        "inventory_sha256": "8ea6921a0d094177999d7a5e432111f207e5d604c2f3041eb358268b518ed495",
+        "lock_sha256": "f323fca636c8f2111e1716ebf7408646f338a6af2924860759a66a414d7c71c0",
+        "pip_check_and_imports_passed": true
+      },
+      "reports": {
+        "distributions": 18,
+        "inventory_sha256": "41861b4fd9b20ba8e7035b74585900ffe1290e716ac8841cda1509b299970d2b",
+        "lock_sha256": "ade6ccc33e03a303812758f579695670b3d02ca6b404711bda4d58f13c5adedb",
+        "pip_check_and_imports_passed": true,
+        "jsonschema_validated": true,
+        "rendered_png_sha256": "2c49a24f4a842d5555fe9950e7220eb3dc059b048fbe5745494cd312a6b73d70"
+      }
+    },
+    "cocoindex": {
+      "verified_distributions": 74,
+      "fresh_setup_passed": true,
+      "check_and_reuse_passed": true,
+      "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+      "verified_source_matches": 4
+    },
+    "staged_bootstrap_manifest_sha256": "9f00bd06f07c76a6e195daa0b8cb5ff3e6986eddf4c2f7b9347541a57bf9212e",
+    "staged_version_file_sha256": "524d4adad0edbeb6c5dece8aa9b0a3e1dcbb6f576f54adff79aa536bc11c87df",
+    "linux_uv_binary_sha256": "c08c4ed6732dbf98df97084193c0bf37e377ffac7ea84be32e6ffd00e04c4b33",
+    "linux_uv_binary_bytes": 39008472,
+    "archive_sha256": "0bc2e0afabc7791518b20545e54bc5dec8c401b4063ce4b5060133a73210f8ee",
+    "verified_official_report_wheels": 18
+  },
+  "linux_crawl4ai": {
+    "collection_revision": "ec7eb559c3c11ca1fa4be17a34e72912ba3cbe04",
+    "uv": "0.13.12",
+    "python": "3.13.18",
+    "network_enabled_during_verification": false,
+    "wheel_sha256": "c50d793384ac5ab2ac8f758e3e4c2b2135dd86adbc515565f149256b1f9c0e2c",
+    "staged_bootstrap_manifest_sha256": "9f00bd06f07c76a6e195daa0b8cb5ff3e6986eddf4c2f7b9347541a57bf9212e",
+    "fresh_setup_passed": true,
+    "check_and_reuse_passed": true,
+    "browser_launch_passed": true,
+    "runtime": {
+      "source_files_admitted": 87,
+      "runtime_distributions": 97
+    },
+    "browser": {
+      "browser_files_admitted": 289,
+      "browser_version": "159.0.8154.6",
+      "browser_pin_sha256": "e42c4a88f5b618021b5d27ed6ed464511fd27c06fb790d7e7af0138b9690a26b"
+    },
+    "linux_uv_binary_sha256": "c08c4ed6732dbf98df97084193c0bf37e377ffac7ea84be32e6ffd00e04c4b33",
+    "linux_uv_binary_bytes": 39008472,
+    "archive_sha256": "0bc2e0afabc7791518b20545e54bc5dec8c401b4063ce4b5060133a73210f8ee"
+  },
+  "post_adoption_scope": "Verify the ordinary hosted bootstrap, provider, and coverage runs on the published revision."
+}
