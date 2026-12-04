@@ -462,7 +462,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Finish maintained Azure Pipelines package export and discovery, and continue the source-bound skill and resource queue. Qualify authorized platform behavior and independent confirmation separately for each candidate.",
+      "next_action": "Carry forward the verified Azure Pipelines detached export and client discovery. Review the four remaining optional reference files against their official provider contracts and continue the source-bound skill queue. Qualify authorized platform execution and independent confirmation separately for each candidate.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -681,6 +681,11 @@
           "path": "artifacts/research/2026-12-04/azure-pipelines-guide/review.json",
           "sha256": "f394cd639102447b8134c687124866fb3dcecaf6553390d0de6f827e04afb989",
           "scope": "Repository-aware Azure Pipelines guidance, exact provenance, reliable Go test reporting, and stage prerequisite behavior."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/maintained-review-census/review.json",
+          "sha256": "efc7536406970431a9ea613cd7408540b09dea17af101a1c03bd8d182564e071",
+          "scope": "Committed Git source and review census, versioned qualification parsing, and detached Azure package delivery."
         }
       ]
     },
@@ -1542,6 +1547,11 @@
           "path": "artifacts/research/2026-12-04/work-order-report/review.json",
           "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e",
           "scope": "Read-only development work-order report, prerequisite topology, and focused release-readiness context."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/maintained-review-census/review.json",
+          "sha256": "efc7536406970431a9ea613cd7408540b09dea17af101a1c03bd8d182564e071",
+          "scope": "Committed Git source and review census, versioned qualification parsing, and detached Azure package delivery."
         }
       ]
     },

@@ -164,7 +164,14 @@ The reporting review covers the lock verifier, the publisher cohort reporter, an
 
 At `a1da445a`, indexed review ranges matched 100 files and 18,949 lines, including 97 complete files. Add exact ranges as each file is read and verified. [Review range method](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
 
-Use `--reviewed` to count the union of the recorded ranges whose file hashes match the selected commit. The count verifies the indexed review records against their exact artifact hashes. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+Use the maintained census to count committed files and lines and to reconcile recorded review ranges against the selected commit. Matching ranges on a file are counted once. Edited files contribute only when a review binds the new bytes. The command verifies exact review and history digests and supports both index layouts. [Coverage controls](../artifacts/research/2026-12-02/catalog-review-boundaries/controls.json)
+
+```bash
+python tools/report_code_review_coverage.py --reviewed --summary
+python tools/report_code_review_coverage.py --revision HEAD --files > source-census.json
+```
+
+Use the archived command to reproduce the dated `a1da445a` census.
 
 ```bash
 python artifacts/research/2026-12-02/publisher-report-review/census.py \

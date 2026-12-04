@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "git_version": "git version 2.56.1",
+  "effective_source_revision": "7ce1a865f5c65c5f3a239964ee12c8c13291d7f7",
+  "exact_archived_census_sha256": "86b3eb6b84efccbf207fa176051c705b0b3ebb25f9d5315186c96ece7b1c1213",
+  "historical_reviewed_json_unchanged": true,
+  "historical_full_file_inventory_json_unchanged": true,
+  "historical_replay": {
+    "historical_revision": "a1da445a900f1ed8d25486dd1f81fdd9ff7e5147",
+    "historical_summary_matches_exactly": true,
+    "old_sha256_work": {
+      "calls": 22352,
+      "bytes": 296173988
+    },
+    "maintained_sha256_work": {
+      "calls": 237,
+      "bytes": 1430096
+    },
+    "current_revision": "7b01a77ab12977252061395a6f048eadd1e2de3d",
+    "current_totals": {
+      "tracked_blobs": 23478,
+      "text_files": 23030,
+      "text_lines": 3777968,
+      "source_files": 1993,
+      "source_lines": 540836
+    },
+    "current_source_bound_reviews": {
+      "matching_files": 70,
+      "matching_lines": 10392,
+      "fully_reviewed_files": 69
+    },
+    "current_validation_compatible": true
+  },
+  "azure_revision_census": {
+    "schema_version": 1,
+    "baseline_revision": "7ce1a865f5c65c5f3a239964ee12c8c13291d7f7",
+    "scope": "Tracked Git objects and text line counts. File review requires separate dispositions.",
+    "totals": {
+      "tracked_blobs": 23509,
+      "text_files": 23061,
+      "text_lines": 3784496,
+      "source_files": 2008,
+      "source_lines": 543057
+    },
+    "reviews": {
+      "matching_files": 77,
+      "matching_lines": 11686,
+      "fully_reviewed_files": 76
+    }
+  },
+  "census_context": {
+    "revision": "7ce1a865f5c65c5f3a239964ee12c8c13291d7f7",
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "padding": false,
+    "truncation": false,
+    "formats": {
+      "reviewed_detail": {
+        "utf8_bytes": 14778,
+        "wordpiece_tokens": 4358
+      },
+      "reviewed_summary": {
+        "utf8_bytes": 451,
+        "wordpiece_tokens": 164
+      }
+    },
+    "inventory_and_review_totals_match": true
+  },
+  "focused_tests_passed": 37,
+  "primary_sources": [
+    {
+      "manual": "cat-file",
+      "url": "https://git-scm.com/docs/git-cat-file",
+      "sha256": "1325a5676744b2ba0b9ce6d290fbeb16db3584f067843c1f6c3fbd347c14614d",
+      "status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Normally batch output is flushed after each object is output",
+        "the default format is `%`(`objectname`) `%`(`objecttype`) `%`(`objectsize`)",
+        "the object information is followed by the object contents"
+      ]
+    },
+    {
+      "manual": "ls-tree",
+      "url": "https://git-scm.com/docs/git-ls-tree",
+      "sha256": "255e10bca5a193a3d9605dfc826d1ecffe86cdcba32d6811502509cf3d2876a6",
+      "status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Do not limit the listing to the current working directory",
+        "Without the `-z` option, pathnames with \"unusual\" characters are quoted"
+      ]
+    }
+  ],
+  "classified_tool_policy": {
+    "matches": 6,
+    "sources": [
+      {
+        "source": "https://git-scm.com/docs/git-cat-file",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://git-scm.com/docs/git-ls-tree",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "azure_detached_package": {
+    "collection_commit": "7ce1a865f5c65c5f3a239964ee12c8c13291d7f7",
+    "variant": "maintained",
+    "zip_sha256": "48b956452905029937ae0b0f9a842bb9130a9d8b4a529e4e450e052cca8f0868",
+    "manifest_files": 89,
+    "maintained_files_with_exact_mode_and_identity": 21,
+    "matching_provenance_files": 3,
+    "local_agent_entrypoint_present": true,
+    "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "unicode_installation": true
+  },
+  "azure_standard_export_matches_prepublication_package": true,
+  "azure_client_discovery": {
+    "collection_commit": "7ce1a865f5c65c5f3a239964ee12c8c13291d7f7",
+    "archive_sha256": "48b956452905029937ae0b0f9a842bb9130a9d8b4a529e4e450e052cca8f0868",
+    "release": "0.174.0",
+    "release_source_revision": "2d42293d1d32079068f1e4ed8aa70fdbf146ec01",
+    "release_asset_sha256": "f724403204e9c42ce4d4f7d4a3de15b1d7aadb267cd0dd86e1f8d6e6da54aca1",
+    "client_executable_sha256": "3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f",
+    "client_executable_bytes": 292071096,
+    "native_methods": [
+      "initialize",
+      "initialized",
+      "skills/list"
+    ],
+    "network_isolated": true,
+    "workspaces": [
+      {
+        "workspace": "Relocated Azure é",
+        "entries": [
+          {
+            "name": "azure-pipelines-generator",
+            "path": ".agents/skills/azure-pipelines-generator/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "caveman",
+            "path": ".agents/skills/caveman/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "cocoindex-code-search",
+            "path": ".agents/skills/cocoindex-code-search/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "crawl4ai-research",
+            "path": ".agents/skills/crawl4ai-research/SKILL.md",
+            "enabled": true
+          }
+        ],
+        "workspace_errors": 0,
+        "git_directory_present": false
+      },
+      {
+        "workspace": "Empty workspace",
+        "entries": [],
+        "workspace_errors": 0,
+        "git_directory_present": false
+      }
+    ],
+    "new_counted_model_attempts": 0
+  }
+}

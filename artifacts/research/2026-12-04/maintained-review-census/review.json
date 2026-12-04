@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "7ce1a865f5c65c5f3a239964ee12c8c13291d7f7",
+  "scope": "Committed Git source and review census, versioned qualification parsing, and detached Azure package delivery.",
+  "source_sha256": {
+    "artifacts/research/2026-12-02/publisher-report-review/census.py": "86b3eb6b84efccbf207fa176051c705b0b3ebb25f9d5315186c96ece7b1c1213",
+    "docs/development-history.md": "bcdd4a7c4969003dc876f7e31ed1f1d52442d35fb56f69337370614a6ea776bc",
+    "docs/development-implementation-guide.md": "00d5fd10172b0dfdf7a585fcce0de348f2fee101ad4512911a1810472d0d9750",
+    "docs/development-status.md": "0ec7f7d163f0ace1b4e6db042e48f11b9c79302e2a216a13df2dfe369e1660dd",
+    "tests/test_code_review_coverage.py": "f8cbff744f2253d5bf865dbb3242a3cbaf655afd106cd02b878c93d2263f44d4",
+    "tools/report_code_review_coverage.py": "eb19db359c614bf2653f98263f7555fb3beeaad8d720c7d38c5df617076c33b0",
+    "tools/validate_native_qualification_index.py": "c4049f4f188573cd00b419c1038248c6f53e03b89eab4aba7aade9d72ff199fa"
+  },
+  "artifacts": {
+    "controls.json": "a722853669c73f8f83e469c573e45600b83a3c1c9d69c4265958e4a0b83c9eeb"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_code_review_coverage.py",
+      "first_line": 1,
+      "last_line": 98,
+      "sha256": "f8cbff744f2253d5bf865dbb3242a3cbaf655afd106cd02b878c93d2263f44d4"
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 1,
+      "last_line": 355,
+      "sha256": "eb19db359c614bf2653f98263f7555fb3beeaad8d720c7d38c5df617076c33b0"
+    },
+    {
+      "path": "tools/validate_native_qualification_index.py",
+      "first_line": 1,
+      "last_line": 241,
+      "sha256": "c4049f4f188573cd00b419c1038248c6f53e03b89eab4aba7aade9d72ff199fa"
+    }
+  ]
+}

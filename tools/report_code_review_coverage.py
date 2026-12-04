@@ -1,0 +1,355 @@
+"""Count committed source lines and exact recorded review coverage."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+from collections import Counter, defaultdict
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+from _trial_protocol import relative_path
+from _trial_transcript import strict_json
+from validate_native_qualification_index import HISTORY, INDEX, qualification_sections
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE_SUFFIXES = frozenset(
+    [
+        ".py",
+        ".pyi",
+        ".ps1",
+        ".psd1",
+        ".psm1",
+        ".sh",
+        ".zsh",
+        ".bash",
+        ".fish",
+        ".bat",
+        ".cmd",
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".cjs",
+        ".mjs",
+        ".vue",
+        ".svelte",
+        ".go",
+        ".rs",
+        ".c",
+        ".cc",
+        ".cpp",
+        ".h",
+        ".hpp",
+        ".cs",
+        ".java",
+        ".kt",
+        ".rb",
+        ".pl",
+        ".php",
+        ".sql",
+        ".r",
+        ".jl",
+        ".lua",
+        ".swift",
+        ".cmake",
+        ".yml",
+        ".yaml",
+        ".toml",
+        ".ini",
+        ".cfg",
+        ".nix",
+        ".tf",
+        ".dockerfile",
+    ]
+)
+SOURCE_NAMES = frozenset(
+    ["makefile", "gnumakefile", "dockerfile", "cargofile", "jenkinsfile", "rakefile", "gemfile", "justfile"]
+)
+
+
+def _git(root: Path, *args: str) -> bytes:
+    """Read an exact Git result from the supplied checkout."""
+    return subprocess.check_output(["git", "-C", str(root), *args], timeout=30)
+
+
+def _text_lines(data: bytes) -> int | None:
+    """Count physical UTF-8 lines or return None for non-text data."""
+    if b"\0" in data:
+        return None
+    try:
+        data.decode("utf-8")
+    except UnicodeError:
+        return None
+    return data.count(b"\n") + int(bool(data and not data.endswith(b"\n")))
+
+
+def review_ranges(root: Path, commit: str) -> dict[str, list[tuple[str, int, int]]]:
+    """Load committed review ranges from both qualification layouts.
+
+    Parameters
+    ----------
+    root : Path
+        Git checkout containing the selected commit.
+    commit : str
+        Exact commit supplying the qualification index, history, and reviews.
+
+    Returns
+    -------
+    dict
+        Source paths mapped to their recorded digest and inclusive line ranges.
+
+    Raises
+    ------
+    ValueError
+        If a document, referenced digest, or range declaration is invalid.
+    subprocess.SubprocessError
+        If Git cannot read a required committed input.
+    """
+
+    def read(path: str, expected_digest: str | None = None) -> dict[str, Any]:
+        raw = _git(root, "show", f"{commit}:{relative_path(path)}")
+        if expected_digest is not None and hashlib.sha256(raw).hexdigest() != expected_digest:
+            raise ValueError(f"Qualification bytes differ: {path}")
+        value = strict_json(raw.decode("utf-8"))
+        if not isinstance(value, dict):
+            raise ValueError(f"Expected a qualification document: {path}")
+        return value
+
+    index = read(INDEX)
+    components, historical = qualification_sections(index, lambda digest: read(HISTORY, digest))
+    references: dict[str, str] = {}
+    for row in (*components, *historical):
+        if not isinstance(row, dict):
+            raise ValueError("Invalid qualification review record")
+        reference = row.get("review")
+        if not isinstance(reference, dict) or set(reference) != {"path", "sha256"}:
+            raise ValueError("A review requires its exact path and digest")
+        path, digest = relative_path(reference["path"]), reference["sha256"]
+        if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+            raise ValueError(f"Invalid qualification digest: {path}")
+        if references.setdefault(path, digest) != digest:
+            raise ValueError(f"Qualification index has conflicting review identities: {path}")
+
+    ranges: dict[str, list[tuple[str, int, int]]] = defaultdict(list)
+    for path, digest in references.items():
+        review = read(path, digest)
+        records = review.get("code_read_ranges", [])
+        if not isinstance(records, list):
+            raise ValueError(f"Expected a list of source review ranges: {path}")
+        for record in records:
+            if not isinstance(record, dict) or not {"path", "sha256", "first_line", "last_line"} <= record.keys():
+                raise ValueError(f"Invalid source review range in {path}")
+            source, identity = relative_path(record["path"]), record["sha256"]
+            first, last = record["first_line"], record["last_line"]
+            if (
+                not isinstance(identity, str)
+                or not re.fullmatch(r"[a-f0-9]{64}", identity)
+                or type(first) is not int
+                or type(last) is not int
+                or not 1 <= first <= last
+            ):
+                raise ValueError(f"Invalid source review range: {source}")
+            ranges[source].append((identity, first, last))
+    return ranges
+
+
+def covered_lines(ranges: list[tuple[str, int, int]], digest: str, line_count: int) -> int:
+    """Count the union of reviewed ranges matching one exact source digest.
+
+    Parameters
+    ----------
+    ranges : list[tuple[str, int, int]]
+        Reviewed digests with inclusive, one-based line boundaries.
+    digest : str
+        SHA-256 of the current committed file bytes.
+    line_count : int
+        Number of physical lines in the current file.
+
+    Returns
+    -------
+    int
+        Number of distinct current lines covered by matching reviews.
+
+    Raises
+    ------
+    ValueError
+        If a matching range lies outside the current file.
+    """
+    matched = sorted((first, last) for identity, first, last in ranges if identity == digest)
+    total = end = 0
+    for first, last in matched:
+        if type(first) is not int or type(last) is not int or not 1 <= first <= last <= line_count:
+            raise ValueError("Review range exceeds the exact source line count")
+        if last > end:
+            total += last - max(first - 1, end)
+            end = last
+    return total
+
+
+def _tracked_objects(root: Path, commit: str) -> list[tuple[str, str, str, str]]:
+    """Read committed path, mode, object type, and identity tuples."""
+    inventory = _git(root, "ls-tree", "-r", "--full-tree", "-z", commit)
+    objects = []
+    for row in inventory.split(b"\0")[:-1]:
+        header, raw_path = row.split(b"\t", 1)
+        mode, kind, oid = header.decode("ascii").split()
+        objects.append((raw_path.decode("utf-8", errors="surrogateescape"), mode, kind, oid))
+    return objects
+
+
+def census(
+    revision: str,
+    *,
+    root: Path = ROOT,
+    include_files: bool = False,
+    include_reviews: bool = False,
+    summary: bool = False,
+) -> dict[str, Any]:
+    """Inventory files and optionally compare recorded reviews at a commit.
+
+    Parameters
+    ----------
+    revision : str
+        Git revision resolved to a commit before reading any inputs.
+    root : Path
+        Collection Git checkout.
+    include_files : bool
+        Include individual tracked files and their identities when true.
+    include_reviews : bool
+        Count the union of matching current source reviews when true.
+    summary : bool
+        Return totals with the counts of matching reviewed files and lines.
+
+    Returns
+    -------
+    dict
+        Exact revision, inventory totals, and the requested detail.
+
+    Raises
+    ------
+    ValueError
+        If an object, qualification document, or matching range differs.
+    subprocess.SubprocessError
+        If Git cannot read the selected commit and its objects.
+    """
+    commit = _git(root, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode("ascii").strip()
+    objects = _tracked_objects(root, commit)
+    by_directory: dict[str, Counter[str]] = defaultdict(Counter)
+    contents: dict[str, tuple[int, int | None, str]] = {}
+    ranges = review_ranges(root, commit) if include_reviews else {}
+    reviewed_blobs = {oid for name, _, kind, oid in objects if kind == "blob" and name in ranges}
+    reviewed = {}
+    files = []
+    with subprocess.Popen(
+        ["git", "-C", str(root), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    ) as worker:
+        assert worker.stdin is not None and worker.stdout is not None
+        for name, mode, kind, oid in objects:
+            path = PurePosixPath(name)
+            directory = "/".join(path.parts[:2]) if name.startswith("included/") else path.parts[0]
+            tally = by_directory[directory if len(path.parts) > 1 else "(root)"]
+            if kind != "blob":
+                tally["other_paths"] += 1
+                continue
+            if oid not in contents:
+                worker.stdin.write(oid.encode("ascii") + b"\n")
+                worker.stdin.flush()
+                observed, object_kind, length = worker.stdout.readline().decode("ascii").split()
+                size = int(length)
+                data = worker.stdout.read(size)
+                if observed != oid or object_kind != "blob" or len(data) != size or worker.stdout.read(1) != b"\n":
+                    raise ValueError(f"Git returned different object bytes for {name}")
+                contents[oid] = (
+                    size,
+                    _text_lines(data),
+                    hashlib.sha256(data).hexdigest() if oid in reviewed_blobs else "",
+                )
+            size, lines, digest = contents[oid]
+            source = mode != "120000" and (
+                path.suffix.lower() in SOURCE_SUFFIXES
+                or path.name.lower() in SOURCE_NAMES
+                or bool(int(mode, 8) & 0o111)
+            )
+            tally["tracked_blobs"] += 1
+            if lines is not None:
+                tally["text_files"] += 1
+                tally["text_lines"] += lines
+                if source:
+                    tally["source_files"] += 1
+                    tally["source_lines"] += lines
+            if lines is not None and name in ranges:
+                matched = covered_lines(ranges[name], digest, lines)
+                if matched:
+                    reviewed[name] = {"lines": matched, "source_lines": lines, "complete": matched == lines}
+            if include_files:
+                files.append(
+                    {
+                        "path": name,
+                        "git_blob": oid,
+                        "mode": mode,
+                        "bytes": size,
+                        "lines": lines,
+                        "source_or_build_configuration": source and lines is not None,
+                    }
+                )
+        worker.stdin.close()
+        if worker.wait(timeout=10):
+            raise ValueError("Git did not complete the exact source inventory")
+    report = {
+        "schema_version": 1,
+        "baseline_revision": commit,
+        "scope": "Tracked Git objects and text line counts. File review requires separate dispositions.",
+        "totals": dict(sum(by_directory.values(), Counter())),
+    }
+    if not summary:
+        report["by_directory"] = {key: dict(value) for key, value in sorted(by_directory.items())}
+    if include_files:
+        report["files"] = files
+    if include_reviews:
+        review_totals: dict[str, Any] = {
+            "matching_files": len(reviewed),
+            "matching_lines": sum(row["lines"] for row in reviewed.values()),
+            "fully_reviewed_files": sum(row["complete"] for row in reviewed.values()),
+        }
+        if not summary:
+            review_totals["files"] = dict(sorted(reviewed.items()))
+        report["reviews"] = review_totals
+    return report
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Print the committed inventory and requested review totals.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero for a report or one for unreadable or inconsistent inputs.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--revision", default="HEAD", help="Git revision to inspect")
+    detail = parser.add_mutually_exclusive_group()
+    detail.add_argument("--files", action="store_true", help="Include the full tracked file inventory")
+    detail.add_argument("--summary", action="store_true", help="Print aggregate counts")
+    parser.add_argument("--reviewed", action="store_true", help="Count matching source-bound review ranges")
+    args = parser.parse_args(argv)
+    try:
+        result = census(args.revision, include_files=args.files, include_reviews=args.reviewed, summary=args.summary)
+    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
+        print(json.dumps({"errors": [str(error)]}))
+        return 1
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

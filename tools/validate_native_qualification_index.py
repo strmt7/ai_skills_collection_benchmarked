@@ -8,6 +8,7 @@ import json
 import os
 import re
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,57 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = "data/native_qualification_index.json"
 HISTORY = "data/native_qualification_history.json"
 DOCUMENT_BYTE_LIMIT = 16 * 1024**2
+
+
+def qualification_sections(
+    index: dict[str, Any], load_history: Callable[[str], dict[str, Any]]
+) -> tuple[list[Any], list[Any]]:
+    """Resolve current components and historical review records.
+
+    Parameters
+    ----------
+    index : dict
+        Decoded version 2 or 3 qualification index.
+    load_history : Callable
+        Reader that checks the supplied SHA-256 and decodes the version 3
+        history document from the same source.
+
+    Returns
+    -------
+    tuple[list, list]
+        Current components and historical review records in declaration order.
+
+    Raises
+    ------
+    ValueError
+        If the index or history has an unsupported structure or digest.
+    """
+    version = index.get("schema_version")
+    history_field = "historical_reviews" if version == 2 else "history_sha256"
+    if (
+        set(index) != {"schema_version", "components", history_field}
+        or type(version) is not int
+        or version not in {2, 3}
+        or not isinstance(index["components"], list)
+        or not index["components"]
+    ):
+        raise ValueError("Expected a versioned current/historical qualification index")
+    historical = index.get("historical_reviews")
+    if version == 3:
+        digest = index["history_sha256"]
+        if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+            raise ValueError("Invalid qualification digest: " + HISTORY)
+        history = load_history(digest)
+        if (
+            set(history) != {"schema_version", "historical_reviews"}
+            or type(history["schema_version"]) is not int
+            or history["schema_version"] != 1
+        ):
+            raise ValueError("Expected a versioned qualification history")
+        historical = history["historical_reviews"]
+    if not isinstance(historical, list):
+        raise ValueError("Qualification history requires a list of retained reviews")
+    return index["components"], historical
 
 
 def validate(root: Path = ROOT) -> dict[str, Any]:
@@ -101,40 +153,17 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
 
     try:
         index = read(checked_path(root, INDEX))
-        version = index.get("schema_version")
-        history_field = "historical_reviews" if version == 2 else "history_sha256"
-        if (
-            set(index) != {"schema_version", "components", history_field}
-            or type(version) is not int
-            or version not in {2, 3}
-            or not isinstance(index["components"], list)
-            or not index["components"]
-        ):
-            raise ValueError("Expected a versioned current/historical qualification index")
-        historical = index.get("historical_reviews")
-        if version == 3:
-            history_digest = index["history_sha256"]
-            require_digest(HISTORY, history_digest)
-            history = read(checked_path(root, HISTORY), history_digest)
-            if (
-                set(history) != {"schema_version", "historical_reviews"}
-                or type(history["schema_version"]) is not int
-                or history["schema_version"] != 1
-            ):
-                raise ValueError("Expected a versioned qualification history")
-            historical = history["historical_reviews"]
-        if not isinstance(historical, list):
-            raise ValueError("Qualification history requires a list of retained reviews")
+        components, historical = qualification_sections(index, lambda digest: read(checked_path(root, HISTORY), digest))
         remaining_reviews.update(
             reference["path"]
-            for row in (*index["components"], *historical)
+            for row in (*components, *historical)
             if isinstance(row, dict)
             and isinstance(reference := row.get("review"), dict)
             and isinstance(reference.get("path"), str)
         )
         sources = {}
         component_ids = set()
-        for component in index["components"]:
+        for component in components:
             if (
                 not isinstance(component, dict)
                 or set(component) != {"id", "review", "sources"}

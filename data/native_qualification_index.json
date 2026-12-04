@@ -732,16 +732,6 @@
       ]
     },
     {
-      "id": "catalog-review-boundaries",
-      "review": {
-        "path": "artifacts/research/2026-12-02/catalog-review-boundaries/review.json",
-        "sha256": "16a100499849714b683a480287b95c7b6ca4ccb71176a36a295f9966c5da905b"
-      },
-      "sources": [
-        "artifacts/research/2026-12-02/publisher-report-review/census.py"
-      ]
-    },
-    {
       "id": "compact-category-discovery",
       "review": {
         "path": "artifacts/research/2026-12-02/compact-category-discovery/review.json",
@@ -1344,7 +1334,6 @@
         "tools/report_local_markdown_link_failures.py",
         "tools/run_static_benchmarks.py",
         "tools/validate_agent_tool_policy.py",
-        "tools/validate_native_qualification_index.py",
         "tools/validate_source_lock.py"
       ]
     },
@@ -1467,7 +1456,6 @@
         "sha256": "e7a0e8321f77cb5543f7df9c82645013841d5dc6737dba661176f99586273200"
       },
       "sources": [
-        "docs/development-implementation-guide.md",
         "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/uv.toml",
         "toolchains/crawl4ai/README.md"
@@ -1508,8 +1496,6 @@
       "sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "included/improved/skills/azure-pipelines-generator/LICENSE",
         "included/improved/skills/azure-pipelines-generator/NOTICE.md",
         "included/improved/skills/azure-pipelines-generator/SKILL.md",
@@ -1520,7 +1506,23 @@
         "included/improved/skills/azure-pipelines-generator/provenance/original.SKILL.md",
         "tests/test_azure_pipeline_examples.py"
       ]
+    },
+    {
+      "id": "maintained-review-census",
+      "review": {
+        "path": "artifacts/research/2026-12-04/maintained-review-census/review.json",
+        "sha256": "efc7536406970431a9ea613cd7408540b09dea17af101a1c03bd8d182564e071"
+      },
+      "sources": [
+        "artifacts/research/2026-12-02/publisher-report-review/census.py",
+        "docs/development-history.md",
+        "docs/development-implementation-guide.md",
+        "docs/development-status.md",
+        "tests/test_code_review_coverage.py",
+        "tools/report_code_review_coverage.py",
+        "tools/validate_native_qualification_index.py"
+      ]
     }
   ],
-  "history_sha256": "a7bfac95961ede52f59ae9d5b3cf2fb5dfbe1397fa1bf6252db14937e9f9345f"
+  "history_sha256": "b81ff3224d83e07a789879888a185d329eb2a701ac3613552ebcf25b2be03bd3"
 }

@@ -1940,6 +1940,7 @@
         "docs/improvement-plan.md",
         "docs/installation.md",
         "docs/repository-architecture-review.md",
+        "tools/validate_native_qualification_index.py",
         "tools/verify_dependency_lock.py",
         "tools/verify_dev_lock.py"
       ]
@@ -2014,6 +2015,7 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
+        "docs/development-implementation-guide.md",
         "docs/development-status.md",
         "tools/verify_dev_lock.py"
       ]
@@ -2031,6 +2033,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/work-order-report/review.json",
         "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/azure-pipelines-guide/review.json",
+        "sha256": "f394cd639102447b8134c687124866fb3dcecaf6553390d0de6f827e04afb989"
       },
       "superseded_sources": [
         "docs/development-history.md",
