@@ -1581,7 +1581,9 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "included/improved/skills/mcp-builder-current/NOTICE.md",
+        "included/improved/skills/mcp-builder-current/references/python-contracts.md"
       ]
     },
     {
@@ -2251,6 +2253,7 @@
         "sha256": "638a0a85fa3b1633c26f6d15c9fb371c79bd072bd1b074dffe2863432d3b66d7"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-history.md",
         "docs/development-status.md"
       ]
@@ -2259,6 +2262,25 @@
       "review": {
         "path": "artifacts/research/2026-12-04/native-task-selection-commands/review.json",
         "sha256": "2fc098ceeda6a2851e89c6594e5fc3e7b212b2b783a068b00b3f1ca9415d91ec"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/mcp-builder-source-review/review.json",
+        "sha256": "d1e83a396cdc410f949d624b4dcbd06ccd27b57e7f149497c31e30925a84df5e"
+      },
+      "superseded_sources": [
+        "data/improvement_ledger_reviews/anthropics-skills-skills-mcp-builder-skill-md.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/markdown-link-report-freshness/review.json",
+        "sha256": "75f244aa03dc390787764ac969e6108f76cb82cf24b105e5f35d9d6ec87799d0"
       },
       "superseded_sources": [
         "docs/development-history.md",

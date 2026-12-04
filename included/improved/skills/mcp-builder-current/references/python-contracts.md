@@ -1,4 +1,4 @@
-# Qualified Python MCP contracts, 14 November 2026
+# Qualified Python MCP contracts
 
 These calls were exercised with Python 3.14.10 and official MCP 2.3.0. The portable
 fixture contains exact executable examples. For migrations from the SDK’s
@@ -33,6 +33,23 @@ second page, opaque empty-string continuation, cursor-cycle rejection and finite
 page/tool-count limits. Only `next_cursor is None` terminates enumeration;
 truthiness drops valid continuations. They do not stand for pagination support
 in every deployed server.
+
+## Loopback Streamable HTTP
+
+The Python 3.14.10 and MCP 2.3.0 fixture listens on an ephemeral port at
+`127.0.0.1`. Run it in the installed SDK environment.
+
+```sh
+python scripts/qualify_http.py
+```
+
+The fixture serves `server.streamable_http_app(json_response=True)` and
+opens `streamable_http_client(url, http_client=request)` as `(read, write)`.
+It uses `ClientSession.initialize()` to negotiate `2025-11-25`. It observes
+establishment and deletion of the session, a structured tool result, and an
+error result for invalid arguments. The command gives startup, requests and
+shutdown finite time limits and closes the socket on exit.
+[Negotiated transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) · [Tagged Python SDK client](https://github.com/modelcontextprotocol/python-sdk/blob/2118f14f8a19bc158d8a1cf90af58d85d187f849/src/mcp/client/streamable_http.py)
 
 Remote transport, authentication, concurrent request isolation, resource access,
 and form/URL elicitation still need dedicated fixtures. See the [TypeScript

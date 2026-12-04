@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "468bb7c85310283ef4be8b560966d1c89fb40e30",
+  "scope": "Qualify the maintained Python MCP package through an isolated Streamable HTTP loopback session.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "69c881a8d5094d102135882765d944e71ec10207df8911ac1410d7754b0f8bae",
+    "data/improvement_ledger_reviews/anthropics-skills-skills-mcp-builder-skill-md.json": "b1f0d8f107473d227c4265addb5cd1c1cba204b1f8cf94a6929e752209c1be45",
+    "docs/development-history.md": "363ac13358355fc5fb75f3a3adff955dbc9b40ae99e42467ea77105e2322935a",
+    "docs/development-status.md": "69c2ac93dffc4fba2ae5d1c0ff2c71829df101ac2b48e3c635452437d7585146",
+    "included/improved/skills/mcp-builder-current/NOTICE.md": "fdd3faa12c36c4507c028575f4e8b232ff2e0492bc4f351ac5a09fbddfd56792",
+    "included/improved/skills/mcp-builder-current/references/python-contracts.md": "d91359f9c83df04bc257e5403ef762fe5729fa10285c06c8cc0e79866f40e08c",
+    "included/improved/skills/mcp-builder-current/scripts/qualify_http.py": "523a531412108cd9af9aba9ead6f3ac7fbe698c06944610c3ede17e964173278"
+  },
+  "artifacts": {
+    "controls.json": "66b7d71b8764b3825a632e008bc17704fcae75e638c59baffbf173257a166e23"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/mcp-builder-current/scripts/qualify_http.py",
+      "first_line": 1,
+      "last_line": 149,
+      "sha256": "523a531412108cd9af9aba9ead6f3ac7fbe698c06944610c3ede17e964173278"
+    }
+  ]
+}

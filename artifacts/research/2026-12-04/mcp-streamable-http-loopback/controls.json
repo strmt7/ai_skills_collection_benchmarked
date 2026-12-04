@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "468bb7c85310283ef4be8b560966d1c89fb40e30",
+  "scope": "Qualify the maintained Python MCP package through an isolated Streamable HTTP loopback session.",
+  "official_sources": [
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports",
+      "sha256": "e237d58c4e09fe7baa43e901c4aac9a677b9b78d7876a19749d3f99ca430d154",
+      "http_status": 200,
+      "reviewed_statements": [
+        "Streamable HTTP",
+        "MCP-Session-Id",
+        "DELETE"
+      ]
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "sha256": "538d4abfbbd6f1fa67548c299e2bea4e2740a6a49e2e11fa02c36f9a8cb93f84",
+      "http_status": 200,
+      "reviewed_statements": [
+        "structuredContent",
+        "isError",
+        "inputSchema"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "upstream_release": {
+    "repository": "modelcontextprotocol/python-sdk",
+    "tag": "v2.3.0",
+    "commit": "2118f14f8a19bc158d8a1cf90af58d85d187f849",
+    "published_at": "2026-10-02T22:02:27Z",
+    "release": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0",
+    "client_source": "https://github.com/modelcontextprotocol/python-sdk/blob/2118f14f8a19bc158d8a1cf90af58d85d187f849/src/mcp/client/streamable_http.py",
+    "server_source": "https://github.com/modelcontextprotocol/python-sdk/blob/2118f14f8a19bc158d8a1cf90af58d85d187f849/src/mcp/server/mcpserver/server.py",
+    "client_stream_count": 2
+  },
+  "runtime_control": {
+    "phase": "offline native verification",
+    "python": "3.14.10",
+    "sdk": "2.3.0",
+    "locked_distributions": 28,
+    "runtime_lock_sha256": "c4097bed7f12949c9af7844e4742dfb92c001570a72a120523dc9f92a0a49540",
+    "protocol": "2025-11-25",
+    "listed_tools": 1,
+    "structured_sum": 7,
+    "invalid_arguments_rejected": true,
+    "session_header_observed": true,
+    "session_delete_succeeded": true,
+    "owned_socket_closed": true,
+    "server_task_finished": true,
+    "transport": "loopback Streamable HTTP",
+    "requested_provider_services": 0
+  },
+  "portable_control": {
+    "ok": true,
+    "python": "3.14.10",
+    "mcp_sdk": "2.3.0",
+    "transport": "loopback Streamable HTTP",
+    "protocol": "2025-11-25",
+    "listed_tools": 1,
+    "structured_sum": 7,
+    "invalid_arguments_rejected": true,
+    "session_header_observed": true,
+    "session_delete_succeeded": true,
+    "owned_socket_closed": true
+  },
+  "portable_script_sha256": "523a531412108cd9af9aba9ead6f3ac7fbe698c06944610c3ede17e964173278",
+  "prior_stdio_evidence": {
+    "path": "artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/controls.json",
+    "sha256": "ec5cc9ff1a83f00b7d1ab339aa5a3879e1736fbdc589b904768adfdef8e9c4a3"
+  },
+  "focused_overlay_tests_passed": 164,
+  "main_skill_entry_preserved": true,
+  "previous_checkpoint_validation": {
+    "revision": "2afa26791d1312606c2ad240b1a3f2cca504b027",
+    "initial_windows": {
+      "revision": "2afa26791d1312606c2ad240b1a3f2cca504b027",
+      "run": 47376867019,
+      "job": 145194168652,
+      "attempt": 1,
+      "platform": "windows-latest",
+      "python": "3.14.10",
+      "failed_step": "Run tests (with coverage)",
+      "passed": 4000,
+      "skipped": 99,
+      "subtests_passed": 6,
+      "java_compiler_timeouts": 1,
+      "java_timeout_seconds": 30,
+      "git_fixture_timeouts": 0,
+      "elapsed_seconds": 385.6,
+      "source": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47376867019/job/145194168652"
+    },
+    "windows_retry": {
+      "revision": "2afa26791d1312606c2ad240b1a3f2cca504b027",
+      "run": 47376867019,
+      "job": 145206922782,
+      "attempt": 2,
+      "platform": "windows-latest",
+      "python": "3.14.10",
+      "failed_step": "Run tests (with coverage)",
+      "passed": 4000,
+      "skipped": 99,
+      "subtests_passed": 6,
+      "java_compiler_timeouts": 1,
+      "java_timeout_seconds": 30,
+      "git_fixture_timeouts": 0,
+      "elapsed_seconds": 509.16,
+      "source": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47376867019/job/145206922782",
+      "conclusion": "failure"
+    },
+    "linux_coverage": {
+      "revision": "2afa26791d1312606c2ad240b1a3f2cca504b027",
+      "source_files": 189,
+      "tracked_tooling_files": 191,
+      "verified_shards": 4,
+      "expected_shards": 5,
+      "collector_succeeded": false,
+      "reports": [
+        {
+          "lane": "coverage-ubuntu-latest-3.11.18",
+          "report_sha256": "bd6757eec96bca36e340d82301eb093c5c17986fde05c0a6efb3c7aedb7ccd84",
+          "archive_sha256": "24085573a2e60c37ddd02ee084b3d5d67dbd78562c6e753f33cd81832b6fd1e2",
+          "metrics": {
+            "lines-covered": "18842",
+            "lines-valid": "25613",
+            "line-rate": "0.7356",
+            "branches-covered": "6347",
+            "branches-valid": "9272",
+            "branch-rate": "0.6845"
+          }
+        },
+        {
+          "lane": "coverage-ubuntu-latest-3.12.16",
+          "report_sha256": "389a6a22ed069e598d88e7fe970e8525890ef5e0c032202c45997f600d6cedd5",
+          "archive_sha256": "9cdcff5495878f9a7d765d1c81d0df4f833b2de7fc6fcc8f3a6f56523f824244",
+          "metrics": {
+            "lines-covered": "18840",
+            "lines-valid": "25613",
+            "line-rate": "0.7356",
+            "branches-covered": "6345",
+            "branches-valid": "9272",
+            "branch-rate": "0.6843"
+          }
+        },
+        {
+          "lane": "coverage-ubuntu-latest-3.13.18",
+          "report_sha256": "ba7168a547ff803dff453d5af324b1401979d8f3e65f4d49b6950a23e3bad815",
+          "archive_sha256": "a079d38c4933eab4ece694198a853860fbec18be982d3ea2259eedf0f57cb838",
+          "metrics": {
+            "lines-covered": "18840",
+            "lines-valid": "25613",
+            "line-rate": "0.7356",
+            "branches-covered": "6345",
+            "branches-valid": "9272",
+            "branch-rate": "0.6843"
+          }
+        },
+        {
+          "lane": "coverage-ubuntu-latest-3.14.10",
+          "report_sha256": "f4f8a5a0bb5fe209285f1562bd03b52684ee2eca2289edd469c93ff1d7f8e008",
+          "archive_sha256": "f1c100199f1f40a7b4545d5a2c9c2d5d584d83e96e3ef3a9c1096458c01eb10b",
+          "metrics": {
+            "lines-covered": "18861",
+            "lines-valid": "25613",
+            "line-rate": "0.7364",
+            "branches-covered": "6349",
+            "branches-valid": "9272",
+            "branch-rate": "0.6847"
+          }
+        }
+      ]
+    }
+  }
+}
