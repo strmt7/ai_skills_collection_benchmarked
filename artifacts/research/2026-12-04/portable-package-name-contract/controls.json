@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "dadcfd69f5b2179422e54b9b57df76ad54d17e75",
+  "scope": "Canonical caseless member and directory comparisons for portable ZIPs, with committed path and authored document audits.",
+  "official_primary_sources": [
+    {
+      "source": "python",
+      "url": "https://docs.python.org/3/library/unicodedata.html",
+      "sha256": "1f3ad66b7d12f96366932ced6686c428ab6a9c590ead9a96ca31fe65137ab81e",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "canonical equivalence and compatibility equivalence",
+        "normal form D (NFD)"
+      ]
+    },
+    {
+      "source": "python-howto",
+      "url": "https://docs.python.org/3/howto/unicode.html",
+      "sha256": "6e38832cdd134179c07f1f5c1d30440f377db4651a3be843569e0594a47d562c",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "The Unicode Standard also specifies how to do caseless comparisons",
+        "NFD(NFD(s1).casefold())",
+        "NFD(NFD(s2).casefold())"
+      ]
+    },
+    {
+      "source": "apple",
+      "url": "https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html",
+      "sha256": "f390c27e05d36a515cadb49be536f8fccf4226d0de8e7cfaafe77fbc5cef0a1c",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "APFS is normalization-insensitive in both the case-insensitive and case-sensitive variants"
+      ]
+    },
+    {
+      "source": "github-anchors",
+      "url": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax",
+      "sha256": "a9b405f21848a9229396862256271eb424e04319501a0f0d616ddaff21f46200",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Section links",
+        "Letters are converted to lower-case."
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/unicodedata.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.python.org/3/howto/unicode.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "normalization_overlap_cases": [
+    [
+      "café.md",
+      "café.md"
+    ],
+    [
+      "café/b",
+      "café/a"
+    ],
+    [
+      "café/a",
+      "café"
+    ]
+  ],
+  "focused_tests_passed": 56,
+  "committed_path_comparisons": {
+    "revision": "dadcfd69f5b2179422e54b9b57df76ad54d17e75",
+    "unicode_database": "15.0.0",
+    "paths": {
+      "names": 23520,
+      "non_ascii": 41,
+      "previous_casefold_collisions": [],
+      "canonical_caseless_collisions": [],
+      "changed_collision_groups": []
+    },
+    "directories": {
+      "names": 4315,
+      "non_ascii": 15,
+      "previous_casefold_collisions": [],
+      "canonical_caseless_collisions": [],
+      "changed_collision_groups": []
+    }
+  },
+  "authored_document_anchors": {
+    "revision": "dadcfd69f5b2179422e54b9b57df76ad54d17e75",
+    "parser": "pandoc 3.1.11.1",
+    "checked_fragment_links": 65,
+    "document_sha256": {
+      "README.md": "24dc1006542e4cdb156157880488a22767321b77cf9f5a76141d0061ada7544f",
+      "CONTRIBUTING.md": "cf87ddf563e42befb680f54c6c0f8fcb8a856df26aa8da4d0e23465bc0eb23a7",
+      "docs/README.md": "3d12d9d9bb67292af3d8446bbf2992cd3fdf3ba24f347abd7d4f271eb242c0a8",
+      "docs/agent-consumability.md": "3e033bbbc01ad846918a621b1b3a06567113c1a9540fb69d76db854c54221196",
+      "docs/agent-tool-reference.md": "cb10c9852a39ec6be35cac47c73ced7042ff5b17f2666c04c666b63e7168f96f",
+      "docs/agent-tools.md": "a73d6024f6485795203db1595c9adb448f1a4646737e0a473033bff7cc9a21f6",
+      "docs/agent-trial-protocol.md": "7eb8096a85882725ffbdd03218f820ab9a97070ffde854062f6fdf4657c18204",
+      "docs/benchmark-build-results.md": "57ac02ce2485b52e04df1daf8ffc754aa480fd8878403565da981f5e7d260dc5",
+      "docs/benchmark-execution-plan.md": "2351fdb8645e42de1fbf7141daa3774c2f02fd8baf0b6c257b684e0db9fbfe25",
+      "docs/benchmark-expansion.md": "bafe821debf688ca305cc24731e3ed85d41722bae25e4494e823c09c4f9db050",
+      "docs/benchmark-results.md": "3cd3a49699134275736de5a5513e966307ff6bdc291f4e118ebe41e7bf1ca403",
+      "docs/benchmark-runner-requirements.md": "bf3027119c7894f7ebccc1ece452fed4705397b4846ffccb80eee9766ed96437",
+      "docs/benchmark-subject-policy.md": "0ed871b4775561de3bd888728c7ae8dfd8cac2d489095dd33ab8f27da7e16a32",
+      "docs/benchmarks.md": "eb7aad44cf50f917bd1032be4d5a8dd75ce7301f56955074a2f74c3aa2b6948f",
+      "docs/citation-security-overlay.md": "3378b67c4b67946ea6c786ad0c5e30cae38854278e2b21cf16cf2594fda9bd96",
+      "docs/coverage.md": "2e7d2deaaf9b3aa56ecc5dda0411709c0e722b2da7c811c2e1099bb34155469b",
+      "docs/deepsource-inventory.md": "e6f1109b05a3b4d46dcada32b98d6024f93d9bcc8fccd7dec777168ec16b4eb9",
+      "docs/dependabot-remediation.md": "153ee8dc84c8693e03c9b1e1de2d96fb98782862e6f50f2088dfcbe4a0151797",
+      "docs/dependency-graph-updates.md": "88e4e0600afaab8708483736bcb447f886b1ed4f770b787999d024c963ff193f",
+      "docs/development-handoff.md": "982920c30acef15fcea59999dd5eae69f51e6546f432b94ad7a751c761c25cda",
+      "docs/development-history.md": "0901b399f14493298e2246c1cf817e2d494968a7c4d099d40f6c9de30b866960",
+      "docs/development-implementation-guide.md": "00d5fd10172b0dfdf7a585fcce0de348f2fee101ad4512911a1810472d0d9750",
+      "docs/development-status.md": "51755659ffa431ab36dbab2b13b47ca2de413341fd528b4cf06e38facd878500",
+      "docs/development.md": "1c273b571f6515fe84853d7947617038729d9c934550b197e1400e6480420d34",
+      "docs/documentation-guide.md": "6364f3ede2fe16ff6527683a4d1271f0c5a3498a2fada5bc1b834a2fc1c94c9c",
+      "docs/external-benchmark-adapter-smoke.md": "75859824f452cea9f12ecb970b6144b52d4417b41305f5fc293e16c63da7c60b",
+      "docs/immutable-audit-model.md": "84666ed49be1333e293a72c15fb03bf778e967a781876706de9312ecb37ca56f",
+      "docs/improvement-plan.md": "89810cc09d51fcaca5a82e702684fd28e18d50688a4aecabc7fe98efb462ca76",
+      "docs/installation.md": "b83944f3ad3a0ade548da3d1ee2895bd3d281cdd905428a89fbf5691b834fbcd",
+      "docs/isolated-grading-design.md": "009fedcdd8149a227f555bfa9d74dc0ace42395441e4d318c8ab3178a2e8f4ac",
+      "docs/karpathy-upstream-review.md": "fbfc47d8dfd2c42ba69bfd2dbd6d5d730f7401e9e764b4af17e8f9b51c2f7f3f",
+      "docs/keyvault-java-security-overlay.md": "fc51e5d3078fcf317887e2ba3a652441053cb1222364f3b5a5d440c8d7564bcf",
+      "docs/local-markdown-link-failures.md": "04e6c64b6b3f87d4bb4bb9f6cb248cb995432eed76b4ff6a0ecc78f8c6597a23",
+      "docs/methodology.md": "829caa54f15ea94cc86c5c18fd4e665215222397e23a344871968d535ab44233",
+      "docs/native-benchmark-controller.md": "3ad2bea007e44d46c90f6557a6b6a3a163a751a2455c86446096dd83c17639a3",
+      "docs/native-image-archives.md": "99358ea5d4a0cc0e298ef52ddab5d3d147b79347e8b49e4ca75956dfabdd78fe",
+      "docs/native-source-topology.md": "e71dbca2ae6d2307ea61a380e93159eaf027cfa16c2dd21c18df4bf09b45d997",
+      "docs/objective-benchmark-methods.md": "955b6493603c3503fd78093f8d8c0317e26f8052d132150c0b5d3d68334737eb",
+      "docs/owner-repository-research.md": "9438a95f99a32c637202a4b1c2d393149c72f18dee2853a347d44c220ea543d3",
+      "docs/poster-preflight-repair.md": "a1e1df4a1f00fbdaf137a3d62dc110a04a48c0c9c69e3349958f71faf7933725",
+      "docs/ppt-master-security.md": "fd668021385f5b6055ef1c98104ee74bb5f85d8ba978742ca71249c428bc2d02",
+      "docs/publisher-aggregate.md": "e9afa83d1283cdd683073b4b0fd7cd61c7f453b5916046b52b084c59a6f0a731",
+      "docs/recognized-skill-benchmarks.md": "d6d470d42945d3da40ddb1c11eef7925c14ba028938867ae35a3b702ec223b15",
+      "docs/repaired-skill-readiness.md": "d06400c07b6a349227ac5e045d90ad34258d0bd45b7bb983c539d8ce12836397",
+      "docs/repository-architecture-review.md": "2ec878ad511e4b15bb9f79ae59242988cf624dbc3c409c08f71ad125aac05f4a",
+      "docs/research-agentic-workflow-auditor.md": "80be5b687134e5fe7639610267815e957bb2fdece51347a0066412e595195c39",
+      "docs/research-anndata-10x.md": "6ffeb355aa23907c42ae59c742157a72b217e0f1b8b9dd4263f40daec7083e86",
+      "docs/research-anthropic-api.md": "3e4372df404455454cefbae3b08a2b18778e42ac31bce10766b3dd96737599bf",
+      "docs/research-anthropic-frontend.md": "13ed90520c0ef29d8ab35d3c898d208aee29df1294ced9cd9f5f4dc612c404c0",
+      "docs/research-anthropic-upstream.md": "9296f396c8a159b52ff0933e83917c3fe7274cacb1d688ff9aa1d8f47ff0c4b4",
+      "docs/research-authoring-and-api.md": "a3d1eced629ef1316309e756a94d819bb8eeda79e1576e88e5426a756b6269c3",
+      "docs/research-azure-ai-projects-dotnet.md": "4203e9ed003501d9bb9ab6e16552c077eb6065248671d3b641eaf651feabc911",
+      "docs/research-azure-event-hubs.md": "34f20de5cfb9e8eb9c97125d4088e839b1b653be640964482c68fece464e4cd6",
+      "docs/research-azure-eventhub-java.md": "a0676fd275c24bdf305a352b4813bb62e2c4fc20d11104ea76060c4b625c122d",
+      "docs/research-azure-eventhub-python.md": "1ae4c6f02e9c20b6557cf42a666f84be527186afcaf6617c41e93872d1348797",
+      "docs/research-azure-eventhub-rust.md": "c72f480a26b921057213b22d6856874110d74b940a6564226c9b7d10baaae13f",
+      "docs/research-azure-eventhub-typescript.md": "91dd6c2d7ad15efde69d5540aab1c2d1f05fce2f35df6efffb4adf207265e5ff",
+      "docs/research-azure-pipelines-node.md": "8e5ccf6d2d5dccc443f58c3c19d075be5fba76ec90ff162827f8b821a2120a8e",
+      "docs/research-azure-pipelines-syntax.md": "4d34338e8566666d0a2fcad6153ee02bae73faecd52e47ebea3d3d00e927934f",
+      "docs/research-backend-contracts.md": "28d1a8a2bf6c2bb44ec05a39a2b9afeaf349f0058873a6ff64b6abdd0b1fd2a1",
+      "docs/research-bash-generator.md": "3b2ecccb77b837cd78786481eafe25182c27c99b9d737f7df7d84c46f2e2e241",
+      "docs/research-biopython-record-io.md": "378b5df966feca156aff33646f2d7e7b47b39e461cabbf69037170a3585d9b8d",
+      "docs/research-black-publisher-runtime.md": "727c6c08bd869da8a1e5115911299e9275ea0664b044bd9c5ebe7a67da966168",
+      "docs/research-browser-testing-packages.md": "6dca464c14efbe81f9f2ffc454378009c6066137fafef517d75f28100f2d30b4",
+      "docs/research-bun-runtime.md": "36373612d07247578d1ec0a575bb266b1a390dae6b0e6db510e6283aafc64d85",
+      "docs/research-category-routing.md": "ebb12eeb2087d52667592165a53e37ec144ead27ab2f83e994dd857e371d1958",
+      "docs/research-caveman.md": "cb401c3367ce20e4ff453194cbf4a81e598b593ecef275b568d0c7983a99172c",
+      "docs/research-cellxgene-census.md": "17ea930073b3ff11a40f77b78ca6e0b1695d664292a74d4b4ccb0e4c2e6a36e9",
+      "docs/research-clarification-decisions.md": "92dd2bc718bb6cf8d04de0e99c58b89458320bc6f1b9bab58518c13192c8bb29",
+      "docs/research-claude-md-generator.md": "cda121931551c740346816b5a8690ebb3bd45216efd1d88c090b8687018234ed",
+      "docs/research-codex-authentication.md": "d91558dac505beafed9da2865d9d2722c0c9f7a5a861fff36d59c8b19575465f",
+      "docs/research-comfyui-model-lifecycle.md": "12953bbfea6da70551ecaf4f2bc88787125a4a72e66a0f04becfc700ccec3dd5",
+      "docs/research-context-token-accounting.md": "a14303ebd4cf07f4e216b04172db0a2e1a5a432fbab2ac539e84b21fbc7850d9",
+      "docs/research-coverage-analysis.md": "0f3177249045d4cca23e7cbeeecc808dc5a51b282fe2e1ce2b5a271117d98063",
+      "docs/research-cpp-contracts.md": "2f56a60434c845bfd8e071794819830d9164c9db533023e01ce731e684806465",
+      "docs/research-dataframe-compatibility.md": "b54983099ce6dd9fa5baaefe40dd980abc1982d7b6143500a2f040d2d504960d",
+      "docs/research-design-search.md": "796c4b92b33f6fe9dc58fc2947c8e63c1ae5be27fbb28f5ae732a398f833fa8d",
+      "docs/research-docs-from-code-js-inventory.md": "81bf82e8e01b77e93b3340824fd206b872ca89921dc5fffe37aa691cacc8229e",
+      "docs/research-docs-from-code-python-inventory.md": "b88be2f54c01a8ab28009dcc1e9832c3573ab26facbfc68dc907bf5427147db3",
+      "docs/research-docs-from-code.md": "d029cdfc232ebaffda56bb844fdf8e2b6c6e06c406a866c7000b9f3b37bdef63",
+      "docs/research-docx-portability.md": "3bc0aca9503f4554b3b6b953405fdb59c59a509668692f38f217b766d2d31e90",
+      "docs/research-e2e-response-order.md": "d69eddbd27b88b656f41f414a5c6298b35ebb4e50ee2410747348abaa622832a",
+      "docs/research-eval-harness-sampling.md": "93518a12556780f14bebe238bf118ea9f48ca772bbb174e1486ae99274518f51",
+      "docs/research-evaluation-and-resumption.md": "f2a216e27b872f8836ba5cb5b104358809e8532a75e66657987ea1cd8d3ffcf4",
+      "docs/research-explain-this-pr.md": "4534c23809981d22152ec5135d12404c11e3c2f6d5be91e243d7c21ca1f63b77",
+      "docs/research-flowio-fcs.md": "626a82ea9daa92b612e77fea22a27611e0bdb85de812d260b10ae5a4025b248d",
+      "docs/research-frontend-contracts.md": "dc7e9e056d6bf60267a0e23a2c5a56354cd812a9cdd8476f19cc5537a9d06fe5",
+      "docs/research-gemini-image-lifecycle.md": "556bb71dd1e853ab86cc65343976a01ece717dcfbba48f5c8d8eeb93beaeb082",
+      "docs/research-gitlab-pipeline-events.md": "f6782d63352f09599e97e7c548c3dc9694e18a8cd3fd986f4804faa5f297b037",
+      "docs/research-image-cli-acceptance.md": "6d559d80d8aeec547526dbc2dc781a978577752a5e15b0e6f3ac020f7efcbfe6",
+      "docs/research-image-cli-resources.md": "9e51a4a5e8d87e52d5f687ce12dd566685606ab686da34c3a3a290ab540f79c1",
+      "docs/research-image-generation.md": "696dd6cc489c209bdf593b2082a8b3fe8bfac2a11195791668871fec4a2ea5c0",
+      "docs/research-infographic-export.md": "d05af91e44ef92ef3875141013be6921c72e228917114166a06fc0143c162fef",
+      "docs/research-initial-agent-workflows.md": "04a54ee8f98e844081de808bc770fd9ab63cb7fcdb60c35f48378aec83496d05",
+      "docs/research-kubernetes-diagnostics.md": "000868ab4e107d2719a84865fa192cb7874d7f75b5510da0f3612889ccfc9730",
+      "docs/research-libfuzzer.md": "ccdae8bd5a4ddc5efcfa6bfbc63f31c5464fe73d3e0032a2423bd88f37895000",
+      "docs/research-makefile-generator-c.md": "7f70d35d6d50da4c482efe12fa5e67948c321d72ee81072e47bc3655bb15a793",
+      "docs/research-makefile-parallelism.md": "f9771883d651ba8664d4ae8030538ccc0b2bd1c44d7462825110c694286b414a",
+      "docs/research-mutation-triage.md": "23cb993aa9d5e1d05e7918f6931d9fde0aeb9d193a1fa6e296ad78400bbd0008",
+      "docs/research-native-runtime-origins.md": "0cc5dbccba104514fe8e9a98cc9b8959f2c9ac2cbef4339c6fadd570d1ffdcca",
+      "docs/research-native-testing-contracts.md": "fa148d3ec3f9e2c7e32035f34ccca35b617b3e339dd7a06c96f045056afefa7d",
+      "docs/research-next-cache-defaults.md": "0dcd3151652fb9525dfc36a4e50c121e326e090d85d961e870d33c2ca3b048ef",
+      "docs/research-next-turbopack.md": "aa7262bff149f7c05d0082f2b3949d06dbd7625f01667f12d924991409e04039",
+      "docs/research-npm-cache-install.md": "46d4725e785433a4b061ee6103e1ae60f4fbaf05c7765a64ddde59eacf0f370d",
+      "docs/research-office-helper-windows.md": "65fb405acde31fb00ccb20973ef18c058498d6017f59351f1420feaa6e4f63fa",
+      "docs/research-parallel-search-benchmark.md": "f98618657b095d50e82f7970a29e5ca3d411c0d732ee0c29a41e0cee4c6b647f",
+      "docs/research-pdf-metadata.md": "9c60de42fdc9116979599a07086d56fefdfd1024e7072e2aedd18d4c9d24504f",
+      "docs/research-playwright-executor.md": "7235f96a3f2c38e9be12ea01df0f8fe19e8ab932e80baaf0b9005f9fc74ae695",
+      "docs/research-pnpm-cache-install.md": "bfbad59d1e1d0ac73ade3d56e19d64c23607e0d6c561fad7dc8850311b8ce75b",
+      "docs/research-powershell-exit-status.md": "2257f0e9646c886235a0d10a208687155b741b5bab8c8ccd271e7437681ead45",
+      "docs/research-property-and-mutation-testing.md": "48bc86841bb5583585c4e818d2809312e40155816ca72653a0604b708f7c2bf4",
+      "docs/research-publication-admission.md": "9a7f02d108b5ae3ec9613732567aa950fe33eae15654dc886cc6ffe29c0e0a87",
+      "docs/research-python-ruby-fuzzing.md": "52725a13c7a17c3251fcd5ebed4b188819bf68b06852a04876409d6e958cca32",
+      "docs/research-retired-gemini-model.md": "b35ea4546482a95e8303997a399f798a4bcacdd5a161b7bf1d8381565a20b17a",
+      "docs/research-scanpy-workflow.md": "be9d0f926b768e2dce19b73e20834e5d9e57e158854c3f2a01c2e2c3328f9657",
+      "docs/research-scientific-provenance.md": "69334726661d700d83d60ff9880b0c7e65a3a65730a32dcdcc4913c44b70e635",
+      "docs/research-scvi-model-inputs.md": "3346877b21113bb64965ccf91e771f38d48c0b07ce6eec69754006d8a572dc8c",
+      "docs/research-secret-scan-coverage.md": "2d0706db20590f4de40f2253b3970929545581237d410accb9e6cadd68927ea0",
+      "docs/research-show-hn-readiness.md": "a18107dcfb2c7929831eca96158c065477fa592be372025c1b91c8ab866dbda5",
+      "docs/research-skill-creator.md": "563d697c26c622983fd6518bd6b9837caa8073576aa3f1dd096813669c4cec34",
+      "docs/research-skillsbench-dialogue.md": "834db30befe5da42964272221162bde3d1608dcbf873bb33989b8221018f2e4e",
+      "docs/research-skillsbench-flink.md": "a58ce619ef2b3d39f2befeb989d595c4ba4e18ca936b31a33b9e5559abaad90f",
+      "docs/research-skillsbench-native.md": "c52ab5584396efac4f574ac994a212b95c559a22fd7ea2ac118b5deda1fa277b",
+      "docs/research-skillsbench-scala.md": "3067e60387c9b51caad2a6760b763ba7e44be27d384f6b4e2211046889c21319",
+      "docs/research-skillsbench-simpo.md": "9ed91e537112529d854601a718c666202a2ca7f1e6be57d57bfff4e24f7a076c",
+      "docs/research-skillsbench-visual.md": "c4b05772d1fdf3abc011d6b775155d00cf6dc345fa69d2c1aabdb5eabff77661",
+      "docs/research-skillsbench.md": "fc01215bbb2dec29ae2a577e75638f8905be064fc6780166b8c7496dc2ce587f",
+      "docs/research-slides-keyboard.md": "232841a7a9c8189e5839f9edd8efafee4cdd357c8c0360c17118cdfcc8feb89e",
+      "docs/research-source-migrations.md": "aeba0a2d8faf0b3233d62c267b352d93c1043412d51070dede4e8d28fe2de65f",
+      "docs/research-swe-bench-verified.md": "62fd7e81bd97af70ca8b987318c97cdec012d9e330c64d6626477874317825c5",
+      "docs/research-swe-skills-bench-archive.md": "f258cb35383a2d13c75c94310c620847263f09145bfd1a13c6a4ec831aada4c9",
+      "docs/research-tdd-jest-configuration.md": "7b9a8c784753bef31a39e050a186dcc06b88d113938a0454b91cfc1931de9399",
+      "docs/research-tdd-red-phase.md": "a13e1626c017e4e7224c25a819623471253a466a7bff895d3da0e1efd7c9e887",
+      "docs/research-testing-category-boundaries.md": "50f852b3c771fa536f6daa80125cd74e5f7cbdf7fa4a9c3267ae8514b9d04a69",
+      "docs/research-testing-workflows.md": "b1c1e389a83345d776df6b922cebee42a8bf4a7890d4275657bd2c8122e0e71d",
+      "docs/research-theme-contrast.md": "663203820b40d87bb679ae73f811ce5cd01d65e0f70c697c192aacbb625716bb",
+      "docs/research-token-integration.md": "632e21fc4676460c9167162f4cd14149129f9383b1b0a7dd52ce55bbf341111c",
+      "docs/research-upstream-refresh.md": "9c057a94aee0c95816829dbdfde9486a1dafbc400fe601661494922292f68b43",
+      "docs/research-upstream-skill-trees.md": "bef7614ae3819c146f16bacbdb9617d3597ce3e8f002a500afb69ee9e457605b",
+      "docs/research-windows-node-timeout.md": "8890cee80b5e8cfb5b582e8fd454c71347adcd7bd3ec02237d66f4a136ad81c2",
+      "docs/research-workflow-call-inputs.md": "4358919160e380b0ae06bf27cb30cd008883f4e9c0cefa2aa9f46feacb728916",
+      "docs/research-wycheproof.md": "3ecab3c147f538593bcbfbabb49180715bca6a459311f61569cfd40fb0a5ae7c",
+      "docs/research-xlsx-recalculation.md": "57805e259df9a962976c610950a41e17622ec77943c4817ece3cbec16cb19bad",
+      "docs/research-yarn-cache-install.md": "010a379684267b5beed364c2aa372b99b22bd968116106b22d5688c07d3e8f3f",
+      "docs/research-zarr-python.md": "53e5e258f510428bd05a5669138d7571f8a9b017288c2781b82c9bea2e67f12b",
+      "docs/runtime-benchmark-batch-01.md": "2ee20467df2e028c706e2dcc2d0dd7e0631a89b917d806e4693d1881a52aa766",
+      "docs/runtime-benchmark-batch-02.md": "263033e010382a2f1e67338a8a4e149ae9e6cb71f4afa051d7ef3b9f48d5f3a8",
+      "docs/runtime-benchmark-batch-03.md": "bcbfd91d4255a00d657fb40b4e017cd8dee4fe1465d841fd91e948aaf8a8dbc9",
+      "docs/security-publication-checkpoint.md": "28893758d9b9b1f58ef83bd827d45227f55582360d68634b50883e0d1fe9caa9",
+      "docs/selected-skills.md": "81a1add0013d619ac3168b485fe7586c2cfd23d8283f2c9f056140c5b08dcc65",
+      "docs/semantic-navigation.md": "12f19772f7b98923dd15f1afb672432fd0c97be5b62ea6dacf25177f5415777f",
+      "docs/skill-improvement-method.md": "63ef40698f89a42aab5a9c1d3da57181789810579f2e141d232b60fc0814e967",
+      "docs/skill-limitations.md": "6565cbadc7290c3068c91a89f31b3c61ece1fef57da93cee2be446969829987b",
+      "docs/skill-quality-findings.md": "0b52553681189d0196c41a1f9d744614c8fe9e0e629b9827a49614c5d731b6c7",
+      "docs/skill-risk-findings.md": "83540802d0c23501cf576228bc8a6b96b8ae09e505c20ac7b6818a48eac01fde",
+      "docs/source-generation-review.md": "f45a06272c86093e86169ccf9f0689d8eb340892fdfa62757ddf25f6372b1ccf",
+      "docs/source-policy.md": "92a6b875e4b34edfafaca35e6ea149645e2ef2258e1d1cb2d785276e85e7e7a1",
+      "docs/stable-version-review.md": "38e334f93972f387f9cfec1512bbe6f283999a5627d5f4eff236030e71523e4d",
+      "docs/toolchain-maintenance.md": "aebe86404835b5bca34101503bed76a4d0d3e8cb518ee3f21a44ce4a2532a3cb",
+      "docs/upstream-tree-comparison.md": "4e2ffeff63bbed2038a03fd03e52c31633a8d0ebc37f4fbb5dc328172b763162",
+      "docs/workflow-contracts.md": "8ce180978450ea86fdf4905d10ae0645ff6def16ad831fa3ebeae21ca2f4f71c",
+      "docs/workflow-evaluator-controls.md": "feb5004de7e723504ca445e6ed2b2c8a9cafa3b4af4d009c9c90ed7a031bb636"
+    },
+    "candidates": []
+  },
+  "azure_reference_archive": {
+    "collection_commit": "dadcfd69f5b2179422e54b9b57df76ad54d17e75",
+    "variant": "maintained",
+    "zip_sha256": "7446d8009ce5fce923b561120aba2d92a0df8f0eb4585a6cc8a016cde62812f5",
+    "manifest_files": 94,
+    "maintained_files_with_exact_mode_and_identity": 26,
+    "matching_provenance_files": 7,
+    "local_agent_entrypoint_present": true,
+    "local_provider_reference_links": 19,
+    "external_provider_sources": 15,
+    "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "unicode_installation": true
+  },
+  "azure_reference_client_discovery": {
+    "collection_commit": "dadcfd69f5b2179422e54b9b57df76ad54d17e75",
+    "archive_sha256": "7446d8009ce5fce923b561120aba2d92a0df8f0eb4585a6cc8a016cde62812f5",
+    "release": "0.174.0",
+    "release_source_revision": "2d42293d1d32079068f1e4ed8aa70fdbf146ec01",
+    "release_asset_sha256": "f724403204e9c42ce4d4f7d4a3de15b1d7aadb267cd0dd86e1f8d6e6da54aca1",
+    "client_executable_sha256": "3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f",
+    "client_executable_bytes": 292071096,
+    "native_methods": [
+      "initialize",
+      "initialized",
+      "skills/list"
+    ],
+    "network_isolated": true,
+    "workspaces": [
+      {
+        "workspace": "Relocated Azure é",
+        "entries": [
+          {
+            "name": "azure-pipelines-generator",
+            "path": ".agents/skills/azure-pipelines-generator/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "caveman",
+            "path": ".agents/skills/caveman/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "cocoindex-code-search",
+            "path": ".agents/skills/cocoindex-code-search/SKILL.md",
+            "enabled": true
+          },
+          {
+            "name": "crawl4ai-research",
+            "path": ".agents/skills/crawl4ai-research/SKILL.md",
+            "enabled": true
+          }
+        ],
+        "workspace_errors": 0,
+        "git_directory_present": false
+      },
+      {
+        "workspace": "Empty workspace",
+        "entries": [],
+        "workspace_errors": 0,
+        "git_directory_present": false
+      }
+    ],
+    "new_counted_model_attempts": 0
+  },
+  "real_package_reextracted_with_new_names": {
+    "collection_commit": "532561dbbcd4efcb350061f93e5a57addf5e2a69",
+    "skills": 1,
+    "files": 94,
+    "sha256": "12023269ad2d00109e96c09ad0ec462683542e02e64a947fba8ce231c141e3fb",
+    "variant": "maintained"
+  },
+  "tested_payload_equivalence": {
+    "prepublication_commit": "532561dbbcd4efcb350061f93e5a57addf5e2a69",
+    "published_commit": "dadcfd69f5b2179422e54b9b57df76ad54d17e75",
+    "matching_payloads": 94,
+    "matching_manifest_fields_other_than_revision": true
+  }
+}

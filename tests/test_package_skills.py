@@ -520,10 +520,25 @@ def test_concurrent_extract_publishes_one_installation(
     assert not list(tmp_path.glob(".skill-install-*"))
 
 
-@pytest.mark.parametrize("paths", [("Readme", "README"), ("Tools/a", "tools/b"), ("a", "A/b")])
+@pytest.mark.parametrize(
+    "paths",
+    [
+        ("Readme", "README"),
+        ("Tools/a", "tools/b"),
+        ("a", "A/b"),
+        ("café.md", "cafe\u0301.md"),
+        ("café/a", "cafe\u0301/b"),
+        ("café", "cafe\u0301/a"),
+    ],
+)
 def test_installed_names_preserve_portable_path_identity(paths: tuple[str, ...]) -> None:
     with pytest.raises(ValueError, match="paths collide|paths overlap"):
         package_skills.portable_inventory(paths)
+
+
+def test_portable_inventory_keeps_each_original_unicode_spelling() -> None:
+    paths = {"docs/café.md", "docs/e\u0301lan.md"}
+    assert package_skills.portable_inventory(paths) == paths
 
 
 OVERLAY = "included/improved/skills/example-maintained"

@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `0b74c63bf1953956fadb3a09947a127e0845e853` as its published code baseline. The current update verifies Azure task inputs and reference examples. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/0b74c63bf1953956fadb3a09947a127e0845e853) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `dadcfd69f5b2179422e54b9b57df76ad54d17e75` as its published code baseline. The current update verifies portable archive names and release guide links. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/dadcfd69f5b2179422e54b9b57df76ad54d17e75) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `0b74c63bf1953956fadb3a09947a127e0845e853` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The portable archive uses canonical caseless identities for files and directories. The authored documentation audit resolved 65 section links across 162 guides. The latest Azure ZIP carried 26 maintained files and a local provider index through detached extraction and offline client discovery. [Portability controls](../artifacts/research/2026-12-04/portable-package-name-contract/controls.json)
 
 The Azure references now separate alternative YAML examples, keep template IDs independent of version labels, select artifact tasks by Azure DevOps product, and preserve test reports after failures. The four optional guides use 15,144 pinned WordPiece tokens. The source index is available on demand. [Reference controls](../artifacts/research/2026-12-04/azure-pipelines-reference-contracts/controls.json)
 

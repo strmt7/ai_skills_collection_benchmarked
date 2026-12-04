@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "dadcfd69f5b2179422e54b9b57df76ad54d17e75",
+  "scope": "Canonical caseless member and directory comparisons for portable ZIPs, with committed path and authored document audits.",
+  "source_sha256": {
+    "docs/development-history.md": "fea3bfd625d8b836a131e83dc842c06b82bfb74f7a09b4ae1e415400b3b24876",
+    "docs/development-status.md": "dcf69f5e19e3eef8d3718ff54216ad7b25d02c641e03eaacc339fd0fc746255b",
+    "docs/installation.md": "55177a0cabef34dad44ef60f45c34104f63a56a7613d85fab21315712a9983e0",
+    "tests/test_package_skills.py": "29ea4e7ecc57186f6036de8f66ddf1af912bf3b2ac86cf3d1b0735528a9a1dd3",
+    "tools/package_skills.py": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+  },
+  "artifacts": {
+    "controls.json": "90e566dd939677ae5a1dc1f2083688eefb4f757592dd60133fd41ce0b3f44d72"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 523,
+      "last_line": 533,
+      "sha256": "29ea4e7ecc57186f6036de8f66ddf1af912bf3b2ac86cf3d1b0735528a9a1dd3"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 537,
+      "last_line": 541,
+      "sha256": "29ea4e7ecc57186f6036de8f66ddf1af912bf3b2ac86cf3d1b0735528a9a1dd3"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 15,
+      "last_line": 15,
+      "sha256": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 412,
+      "last_line": 416,
+      "sha256": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 424,
+      "last_line": 440,
+      "sha256": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 442,
+      "last_line": 442,
+      "sha256": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 457,
+      "last_line": 458,
+      "sha256": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 465,
+      "last_line": 465,
+      "sha256": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 474,
+      "last_line": 474,
+      "sha256": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 792,
+      "last_line": 796,
+      "sha256": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 805,
+      "last_line": 806,
+      "sha256": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 820,
+      "last_line": 820,
+      "sha256": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 822,
+      "last_line": 822,
+      "sha256": "68bde0ae1044409a9695110cd85ca13b3975748e1bef31d99ff32b9dcba3a4ca"
+    }
+  ]
+}

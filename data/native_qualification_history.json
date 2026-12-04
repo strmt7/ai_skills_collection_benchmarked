@@ -1954,6 +1954,7 @@
         "docs/development-history.md",
         "docs/development-implementation-guide.md",
         "docs/development-status.md",
+        "docs/installation.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
@@ -2057,6 +2058,26 @@
       "review": {
         "path": "artifacts/research/2026-12-04/maintained-review-census/review.json",
         "sha256": "efc7536406970431a9ea613cd7408540b09dea17af101a1c03bd8d182564e071"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/windows-package-diagnostic/review.json",
+        "sha256": "a92e5f4c9ccc437acb64f1edfc64c2125e6a1ae0a6800b1d873ffe6cf9306548"
+      },
+      "superseded_sources": [
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/azure-pipelines-reference-contracts/review.json",
+        "sha256": "4ec00eb7db3801f5bf726281a3c3b184bdada2f1d74fb87219f84408ba8dcc52"
       },
       "superseded_sources": [
         "docs/development-history.md",

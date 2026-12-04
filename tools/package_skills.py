@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 import zipfile
 from collections.abc import Iterable, Iterator
 from contextlib import nullcontext
@@ -408,6 +409,11 @@ def put(archive: zipfile.ZipFile, name: str, data: bytes, mode: str) -> None:
         Original member payload.
     mode : str
         Git mode string for a regular or executable file.
+
+    Returns
+    -------
+    None
+        The member is written to the open archive.
     """
     item = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
     item.create_system = 3
@@ -415,8 +421,25 @@ def put(archive: zipfile.ZipFile, name: str, data: bytes, mode: str) -> None:
     archive.writestr(item, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
 
 
+def _portable_path_key(name: str) -> str:
+    """Return the canonical caseless identity of a relative path.
+
+    Parameters
+    ----------
+    name : str
+        Path in its original spelling.
+
+    Returns
+    -------
+    str
+        Canonically decomposed comparison key.
+    """
+    decomposed = unicodedata.normalize("NFD", name)
+    return unicodedata.normalize("NFD", decomposed.casefold())
+
+
 def portable_inventory(names: Iterable[str]) -> set[str]:
-    """Validate file names for case-insensitive installation.
+    """Validate file and directory names for portable extraction.
 
     Parameters
     ----------
@@ -431,15 +454,15 @@ def portable_inventory(names: Iterable[str]) -> set[str]:
     Raises
     ------
     ValueError
-        If a member path is nonportable, case-folded names collide or one
-        spelling is used for both a file and directory.
+        If a member path is nonportable, equivalent names collide, or a
+        path is used as both a file and a directory.
     """
     members: set[str] = set()
     directories: dict[str, str] = {}
     file_keys: set[str] = set()
     for name in names:
         path = PurePosixPath(relative_path(name))
-        folded = name.casefold()
+        folded = _portable_path_key(name)
         if folded in file_keys:
             raise ValueError(f"Package file paths collide: {name}")
         file_keys.add(folded)
@@ -448,7 +471,7 @@ def portable_inventory(names: Iterable[str]) -> set[str]:
             if parent == PurePosixPath("."):
                 continue
             spelling = parent.as_posix()
-            if directories.setdefault(spelling.casefold(), spelling) != spelling:
+            if directories.setdefault(_portable_path_key(spelling), spelling) != spelling:
                 raise ValueError(f"Package directory paths collide: {name}")
     if file_keys & directories.keys():
         raise ValueError("Package paths overlap as files and directories")
@@ -766,6 +789,11 @@ def assemble(
         Include the committed maintained package for each selected ID when
         true. The default uses the source-mirror package variant.
 
+    Returns
+    -------
+    None
+        A new ZIP is written to the requested output path.
+
     Raises
     ------
     ValueError
@@ -774,8 +802,8 @@ def assemble(
 
     Notes
     -----
-    This step writes a ZIP. `export` assembles into a private staging path,
-    verifies the ZIP and only then publishes it to the caller's output path.
+    Use `export` to verify the ZIP in private staging before publishing it
+    to the caller's output path.
     """
     rows = selected_rows(root, revision, identifiers)
     overlays = _select_maintained(root, revision, rows) if maintained else {}
@@ -789,9 +817,9 @@ def assemble(
         def write(name: str, data: bytes, mode: str = "100644", *, git_blob: str | None = None) -> None:
             nonlocal total_bytes
             relative_path(name)
-            normalized = name.casefold()
+            normalized = _portable_path_key(name)
             if normalized in portable_paths:
-                raise ValueError(f"Package paths collide on Windows: {name}")
+                raise ValueError(f"Package file paths collide: {name}")
             total_bytes += len(data)
             if total_bytes > MAX_BYTES or len(files) >= MAX_FILES:
                 raise ValueError("Package exceeds the resource budget")

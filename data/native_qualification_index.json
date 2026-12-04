@@ -1344,7 +1344,6 @@
         "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993"
       },
       "sources": [
-        "docs/installation.md",
         "tests/test_normalize_release_sdist.py",
         "tools/normalize_release_sdist.py"
       ]
@@ -1369,17 +1368,6 @@
       },
       "sources": [
         "data/improvement_ledger_reviews/anthropics-skills-skills-mcp-builder-skill-md.json"
-      ]
-    },
-    {
-      "id": "windows-package-diagnostic",
-      "review": {
-        "path": "artifacts/research/2026-12-04/windows-package-diagnostic/review.json",
-        "sha256": "a92e5f4c9ccc437acb64f1edfc64c2125e6a1ae0a6800b1d873ffe6cf9306548"
-      },
-      "sources": [
-        "tests/test_package_skills.py",
-        "tools/package_skills.py"
       ]
     },
     {
@@ -1526,8 +1514,6 @@
       "sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "included/improved/skills/azure-pipelines-generator/NOTICE.md",
         "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
         "included/improved/skills/azure-pipelines-generator/docs/provider-sources.md",
@@ -1540,7 +1526,21 @@
         "included/improved/skills/azure-pipelines-generator/provenance/original-yaml-schema.md",
         "tests/test_azure_pipeline_examples.py"
       ]
+    },
+    {
+      "id": "portable-package-name-contract",
+      "review": {
+        "path": "artifacts/research/2026-12-04/portable-package-name-contract/review.json",
+        "sha256": "ceecde0104f2accc166aaf9b60134229334a8d8d4b806e0ea2895be7c694b3e9"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "63b729c355ab301e300f01d463c5b39f9e77776fcf46971e425a991cd1a21121"
+  "history_sha256": "27fd2cc2f47f179e7e5908ef32410d8588039ff880b1dbf21e7a1541402a84f9"
 }

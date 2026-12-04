@@ -462,7 +462,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Export and recheck the updated Azure reference package and its installed provider routes. Finish remaining source ranges, then qualify platform behavior and independent confirmation where admitted.",
+      "next_action": "Use the verified Azure archive and client route. Review remaining source sections and qualify provider execution and independent confirmations in their applicable environments.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -691,6 +691,11 @@
           "path": "artifacts/research/2026-12-04/azure-pipelines-reference-contracts/review.json",
           "sha256": "4ec00eb7db3801f5bf726281a3c3b184bdada2f1d74fb87219f84408ba8dcc52",
           "scope": "Scoped Azure YAML reference examples, task contracts, template identifiers, and portable provider source links."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/portable-package-name-contract/review.json",
+          "sha256": "ceecde0104f2accc166aaf9b60134229334a8d8d4b806e0ea2895be7c694b3e9",
+          "scope": "Canonical caseless member and directory comparisons for portable ZIPs, with committed path and authored document audits."
         }
       ]
     },
@@ -1557,6 +1562,11 @@
           "path": "artifacts/research/2026-12-04/maintained-review-census/review.json",
           "sha256": "efc7536406970431a9ea613cd7408540b09dea17af101a1c03bd8d182564e071",
           "scope": "Committed Git source and review census, versioned qualification parsing, and detached Azure package delivery."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/portable-package-name-contract/review.json",
+          "sha256": "ceecde0104f2accc166aaf9b60134229334a8d8d4b806e0ea2895be7c694b3e9",
+          "scope": "Canonical caseless member and directory comparisons for portable ZIPs, with committed path and authored document audits."
         }
       ]
     },
