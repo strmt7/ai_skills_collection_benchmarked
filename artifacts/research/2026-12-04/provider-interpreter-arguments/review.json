@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "574e513a3c697567a69a452350f903544677cd5d",
+  "scope": "Keep isolated Python interpreter flags distinct from the user arguments forwarded by provider phases.",
+  "source_sha256": {
+    "docs/agent-tool-reference.md": "06bec64db5e555941b4bdb419bbcb93f89f09fad535e2cebfb1542b51d29f73a",
+    "docs/development-history.md": "5837532b1436ecb5fd5dacdaa2dfa15d5591986233f3c8ff994ecefcbd627a46",
+    "docs/development-status.md": "6ef03dbce296510adab4122ac00fa55442dcc6d13f51fb2c2f6613393d3b86cb",
+    "tests/test_crawl4ai_launcher.py": "97a59262fcf3ae33e8613e76571ef22505f65ed1c94cbb6998d0cac4af159234",
+    "tools/_agent_tool_runtime.py": "e2cf6e65d96fc84ccbfefec8da413a899cec30f4dbd3567a03cf720093c86539"
+  },
+  "artifacts": {
+    "controls.json": "11ae78675bb345e13107064415339c563b46c0ce6ef5471cbaf966d9d31916d0"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/_agent_tool_runtime.py",
+      "first_line": 1,
+      "last_line": 290,
+      "sha256": "e2cf6e65d96fc84ccbfefec8da413a899cec30f4dbd3567a03cf720093c86539"
+    },
+    {
+      "path": "tests/test_crawl4ai_launcher.py",
+      "first_line": 169,
+      "last_line": 193,
+      "sha256": "97a59262fcf3ae33e8613e76571ef22505f65ed1c94cbb6998d0cac4af159234"
+    }
+  ]
+}

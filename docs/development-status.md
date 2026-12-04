@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `b7ac22f048ca3c64837a33a988f4517cc47f095a` as its published code baseline. The current update verifies the developer lock from an explicit offline cache. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b7ac22f048ca3c64837a33a988f4517cc47f095a) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `574e513a3c697567a69a452350f903544677cd5d` as its published code baseline. The current update preserves provider interpreter flags and script arguments. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/574e513a3c697567a69a452350f903544677cd5d) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `b7ac22f048ca3c64837a33a988f4517cc47f095a` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The provider phase runner adds the interpreter bytecode flag before command text or script paths. Native child Python kept a literal `-B` argument in both modes and still reported bytecode writing disabled. [Interpreter controls](../artifacts/research/2026-12-04/provider-interpreter-arguments/controls.json) · [Provider reference](agent-tool-reference.md#source-bound-execution)
 
 The developer lock verifier reproduced the complete pinned graph from a primed uv cache with networking disabled. Two caches that could install locked packages lacked universal resolver metadata and reported the missing inputs. [Offline resolver controls](../artifacts/research/2026-12-04/offline-developer-lock-verification/controls.json) · [Setup guide](development.md#locked-python-setup)
 

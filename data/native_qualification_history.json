@@ -1849,6 +1849,7 @@
         "docs/documentation-guide.md",
         "tests/test_setup_cocoindex_linux.py",
         "tests/test_validate_source_lock.py",
+        "tools/_agent_tool_runtime.py",
         "tools/_bootstrap_paths.py",
         "tools/_catalog_publication.py",
         "tools/package_skills.py",
@@ -1929,9 +1930,11 @@
         "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513"
       },
       "superseded_sources": [
+        "docs/agent-tool-reference.md",
         "docs/agent-tools.md",
         "docs/development-history.md",
         "docs/development-status.md",
+        "tests/test_crawl4ai_launcher.py",
         "tools/validate_agent_tool_policy.py"
       ]
     },
@@ -2448,6 +2451,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/semantic-corpus-staging/review.json",
         "sha256": "5201458b773956022e140743a9466d21a3f1376aa63bb5efc984c122144ca305"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/offline-developer-lock-verification/review.json",
+        "sha256": "c08e8f491494512c241eed8e7aa7c3ab4e0168340991898870232d5580db1c1a"
       },
       "superseded_sources": [
         "docs/development-history.md",

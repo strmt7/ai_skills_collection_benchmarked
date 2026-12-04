@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "574e513a3c697567a69a452350f903544677cd5d",
+  "scope": "Keep isolated Python interpreter flags distinct from the user arguments forwarded by provider phases.",
+  "official_primary_source": {
+    "url": "https://docs.python.org/3/using/cmdline.html",
+    "native_sha256": "26454e558759edd636400632c6aec7d5fd1d08df2cc400ec8e520dde4fd6a0b0",
+    "native_provider": "0.9.6+catalog.portable1",
+    "http_status": 200,
+    "isolated_tls_capture": true,
+    "reviewed_statements": [
+      "-B",
+      "`.pyc` files on the import of source modules",
+      "-I",
+      "isolated mode",
+      "An interface option terminates the list of options consumed by the interpreter",
+      "sys.argv"
+    ]
+  },
+  "execution_policy": {
+    "ok": true,
+    "scoped_sources": 8,
+    "verified_matches": 12,
+    "source": {
+      "url": "https://docs.python.org/3/using/cmdline.html",
+      "native_sha256": "26454e558759edd636400632c6aec7d5fd1d08df2cc400ec8e520dde4fd6a0b0",
+      "native_provider": "0.9.6+catalog.portable1",
+      "http_status": 200,
+      "isolated_tls_capture": true,
+      "reviewed_statements": [
+        "-B",
+        "`.pyc` files on the import of source modules",
+        "-I",
+        "isolated mode",
+        "An interface option terminates the list of options consumed by the interpreter",
+        "sys.argv"
+      ]
+    }
+  },
+  "published_native_controls": {
+    "code_explicit_interpreter_flag": {
+      "interpreter_bytecode_flag_count": 1,
+      "oracle_output": [
+        true,
+        [
+          "-B",
+          "λ"
+        ]
+      ]
+    },
+    "code_literal_flag": {
+      "interpreter_bytecode_flag_count": 0,
+      "oracle_output": [
+        false,
+        [
+          "-B",
+          "λ"
+        ]
+      ]
+    },
+    "code_plain": {
+      "interpreter_bytecode_flag_count": 1,
+      "oracle_output": [
+        true,
+        [
+          "ordinary"
+        ]
+      ]
+    },
+    "script_literal_flag": {
+      "interpreter_bytecode_flag_count": 0,
+      "oracle_output": [
+        false,
+        [
+          "-B",
+          "λ"
+        ]
+      ]
+    }
+  },
+  "candidate_native_controls": {
+    "code_explicit_interpreter_flag": {
+      "interpreter_bytecode_flag_count": 1,
+      "oracle_output": [
+        true,
+        [
+          "-B",
+          "λ"
+        ]
+      ]
+    },
+    "code_literal_flag": {
+      "interpreter_bytecode_flag_count": 1,
+      "oracle_output": [
+        true,
+        [
+          "-B",
+          "λ"
+        ]
+      ]
+    },
+    "code_plain": {
+      "interpreter_bytecode_flag_count": 1,
+      "oracle_output": [
+        true,
+        [
+          "ordinary"
+        ]
+      ]
+    },
+    "script_literal_flag": {
+      "interpreter_bytecode_flag_count": 1,
+      "oracle_output": [
+        true,
+        [
+          "-B",
+          "λ"
+        ]
+      ]
+    }
+  },
+  "focused_tests_passed": 68,
+  "standardized_callable_docstrings": 2,
+  "previous_offline_lock_replay": {
+    "revision": "574e513a3c697567a69a452350f903544677cd5d",
+    "native_sha256": "4a9e63fdc85930a2353c1ad5d20c0790ec14e0d36d515630e8dce4c9a741af8e",
+    "identical_to_frozen_replay": true,
+    "errors": [],
+    "lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+    "minimum_python": "3.11.18",
+    "project_sha256": "c7bd185a7c8d9d396c86d68d34c0c28ea0e248a2198a00b59b75347e744c24d8",
+    "resolution": "offline-cache",
+    "uv_version": "0.13.12",
+    "valid": true
+  },
+  "earlier_semantic_corpus_hosted_coverage": {
+    "revision": "b7ac22f048ca3c64837a33a988f4517cc47f095a",
+    "workflow_runs": 14,
+    "verified_shards": 5,
+    "source_files": 189,
+    "coverage_job": 145382917570,
+    "verified_json_sha256": "91769e19a75c003b0bf834b408ef76fea0977d139cfa69702f2c63ef662a2bfe",
+    "earlier_held_native_archive_acquisition": {
+      "id": 145375915135,
+      "name": "native-controls",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Capture latest stable identity and download the pinned official archive"
+      ],
+      "workflow": "Native fuzzing contracts"
+    }
+  }
+}

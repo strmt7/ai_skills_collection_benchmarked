@@ -1254,6 +1254,11 @@
           "path": "artifacts/research/2026-12-04/offline-developer-lock-verification/review.json",
           "sha256": "c08e8f491494512c241eed8e7aa7c3ab4e0168340991898870232d5580db1c1a",
           "scope": "Verify the frozen universal developer lock from a caller-selected uv cache without network access."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/provider-interpreter-arguments/review.json",
+          "sha256": "72260c493cc324ae8c62a6dd2a3381689e01bb64cad2931efda3526268ec0912",
+          "scope": "Keep isolated Python interpreter flags distinct from the user arguments forwarded by provider phases."
         }
       ]
     },

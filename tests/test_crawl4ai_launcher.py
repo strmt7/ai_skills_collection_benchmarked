@@ -168,6 +168,31 @@ def test_failed_owned_phase_retains_native_output_and_cleanup_receipt(tmp_path, 
     assert receipts[0].with_name("stdout.log").read_bytes() == b"native failure retained"
 
 
+@pytest.mark.parametrize("options", [["-I"], ["-I", "-B"]])
+def test_owned_isolated_phase_distinguishes_argv_from_python_flags(tmp_path, monkeypatch, options):
+    forwarded = []
+
+    def run_child(interpreter, source, arguments, **kwargs):
+        forwarded.extend(arguments)
+        result = subprocess.run(
+            [interpreter, "-I", "-B", "-c", source, *arguments],
+            cwd=kwargs["cwd"],
+            stdout=kwargs["stdout"],
+            stderr=kwargs["stderr"],
+            timeout=kwargs["timeout"],
+            check=False,
+        )
+        return result.returncode, {"active_processes_after_cleanup": 0}
+
+    monkeypatch.setattr(launcher.owned, "run_python", run_child)
+    code = "import json,sys; print(json.dumps([sys.dont_write_bytecode, sys.argv[1:]]))"
+    arguments = [sys.executable, *options, "-c", code, "-B", "λ"]
+    result = launcher.owned.phase(tmp_path, tmp_path, "literal-arguments", arguments, environment={})
+    assert forwarded == [sys.executable, "-I", "-B", "-c", code, "-B", "λ"]
+    assert arguments == [sys.executable, *options, "-c", code, "-B", "λ"]
+    assert json.loads((Path(result["logs"]) / "stdout.log").read_bytes()) == [True, ["-B", "λ"]]
+
+
 def test_provider_environment_does_not_inherit_external_provider_configuration(tmp_path, monkeypatch):
     monkeypatch.setenv("PRIVATE_SERVICE_TOKEN", "private-context")
     monkeypatch.setenv("PYTHONPATH", str(tmp_path / "foreign-provider"))

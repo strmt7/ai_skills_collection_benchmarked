@@ -57,6 +57,9 @@ caches, with no preinstalled Python or browser required. Verification rejects
 changed package sources or browser payloads; automatic recovery preserves the
 previous profile and its diagnostics. See [installation and use](../toolchains/crawl4ai/README.md#install-and-use)
 for private profiles, qualified versions and native result destinations.
+The provider phase runner adds Python's `-B` flag to the interpreter options
+for isolated `-I` commands. It forwards script arguments verbatim, including
+an argument with the same spelling as an interpreter flag.
 The reviewed source preparation, full hashed
 dependency graphs, license and native CI controls are versioned. Preserve
 other tasks' existing providers. Strict browser research must request

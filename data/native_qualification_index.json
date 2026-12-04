@@ -1068,7 +1068,6 @@
       },
       "sources": [
         "tools/_lib_b/source_lock.py",
-        "tools/_agent_tool_runtime.py",
         "tools/_provider_launch.py",
         "tools/setup_cocoindex_linux.py",
         "tools/setup_crawl4ai_linux.py",
@@ -1184,10 +1183,8 @@
       "sources": [
         "artifacts/research/2026-11-13/publisher-build-scorer/reproducers/tests/test_swe_skills_build_result.py.txt",
         "artifacts/research/2026-11-13/publisher-build-scorer/reproducers/tools/verify_swe_skills_bench_build_result.py.txt",
-        "docs/agent-tool-reference.md",
         "docs/benchmark-build-results.md",
         "tests/test_agent_tool_policy.py",
-        "tests/test_crawl4ai_launcher.py",
         "tests/test_publisher_build_contract_artifacts.py",
         "tests/test_swe_skills_build_result.py",
         "tests/test_verify_swe_skills_bench_pytest_result.py",
@@ -1755,13 +1752,25 @@
         "sha256": "c08e8f491494512c241eed8e7aa7c3ab4e0168340991898870232d5580db1c1a"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/development.md",
         "tests/test_verify_dev_lock.py",
         "tools/verify_dev_lock.py"
       ]
+    },
+    {
+      "id": "provider-interpreter-arguments",
+      "review": {
+        "path": "artifacts/research/2026-12-04/provider-interpreter-arguments/review.json",
+        "sha256": "72260c493cc324ae8c62a6dd2a3381689e01bb64cad2931efda3526268ec0912"
+      },
+      "sources": [
+        "docs/agent-tool-reference.md",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_crawl4ai_launcher.py",
+        "tools/_agent_tool_runtime.py"
+      ]
     }
   ],
-  "history_sha256": "92d7b85d82e70829e90a671509863adb2134507ad433ab36fc6da6970aea2d15"
+  "history_sha256": "2c80974ad60c2a5a573006cd3d40f940cebc4d0706dc6c618b24437af2f38993"
 }

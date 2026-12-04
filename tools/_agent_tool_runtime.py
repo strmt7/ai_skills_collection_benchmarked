@@ -182,7 +182,37 @@ def profile_environment(home: Path, extra_paths: dict[str, str]) -> dict[str, st
 def phase(
     root: Path, home: Path, name: str, arguments: list[str | Path], *, environment: dict[str, str], timeout: int = 600
 ) -> dict[str, Any]:
-    if len(arguments) > 1 and arguments[1] == "-I" and "-B" not in arguments[2:]:
+    """Run one bounded provider command and retain its native diagnostics.
+
+    Parameters
+    ----------
+    root : Path
+        Working directory for the supervised process.
+    home : Path
+        Provider profile that owns the phase logs.
+    name : str
+        Phase label used in the log directory and process receipt.
+    arguments : list of str or Path
+        Executable and its arguments. Isolated Python commands launched with
+        a leading -I receive -B in the interpreter option prefix.
+    environment : dict of str to str
+        Explicit child environment.
+    timeout : int, default=600
+        Maximum process duration in seconds.
+
+    Returns
+    -------
+    dict
+        Native process receipt, phase name and log directory.
+
+    Raises
+    ------
+    ValueError
+        If the command fails or leaves processes running after cleanup.
+    OSError
+        If the phase logs or process receipt cannot be written.
+    """
+    if arguments[1:2] == ["-I"] and arguments[2:3] != ["-B"]:
         arguments = [*arguments[:2], "-B", *arguments[2:]]
     directory = checked_path(home, "logs/" + name + "-" + uuid.uuid4().hex)
     directory.mkdir(parents=True)
@@ -206,6 +236,27 @@ def phase(
 
 
 def download_archive(home: Path, pin: dict[str, Any]) -> Path:
+    """Download and verify the source archive admitted by a provider pin.
+
+    Parameters
+    ----------
+    home : Path
+        Provider profile that owns the response receipt and archive.
+    pin : dict
+        Declared archive_url, archive_bytes and archive_sha256 values.
+
+    Returns
+    -------
+    Path
+        Local path to the exact pinned archive.
+
+    Raises
+    ------
+    ValueError
+        If the source URL, response status, size or digest is invalid.
+    OSError
+        If the HTTPS transfer or writing its diagnostics fails.
+    """
     parts = urlsplit(pin["archive_url"])
     if (
         parts.scheme != "https"
