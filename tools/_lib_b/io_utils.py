@@ -31,16 +31,38 @@ def _replace_file(source: Path, target: Path) -> None:
 
 
 def _atomic_write_bytes(path: Path, data: bytes, *, mode: int | None = None) -> None:
-    """Write one complete artifact using a private staging file on the same filesystem."""
+    """Stage and replace one complete artifact on the same filesystem.
+
+    Parameters
+    ----------
+    path : Path
+        Destination, with missing parent directories created as needed.
+    data : bytes
+        Complete artifact bytes to stage.
+    mode : int or None
+        Explicit file permissions. None preserves an existing regular file's
+        permissions on POSIX and uses normal creation permissions otherwise.
+
+    Raises
+    ------
+    OSError
+        If staging, writing or replacing the destination fails.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
+    if mode is None and os.name != "nt":
+        with contextlib.suppress(FileNotFoundError):
+            existing = path.lstat().st_mode
+            if stat.S_ISREG(existing):
+                mode = existing & 0o777
     temporary = path.with_name(f".write-{uuid4().hex}.tmp")
     handle = temporary.open("xb")
     try:
         with handle:
-            handle.write(data)
-            handle.flush()
             if mode is not None:
                 temporary.chmod(mode)
+            if handle.write(data) != len(data):
+                raise OSError(f"Incomplete staged write for {path.name}")
+            handle.flush()
             # Some filesystems do not support fsync.
             with contextlib.suppress(OSError):
                 os.fsync(handle.fileno())
@@ -111,7 +133,8 @@ def write_json(path: Path, data: Any) -> None:
     Parameters
     ----------
     path : Path
-        Destination path. Missing parent directories are created.
+        Destination path. Missing parent directories are created and existing
+        regular file permissions are preserved on POSIX.
     data : object
         Value accepted by dumps_deterministic and encoded as UTF-8.
 
@@ -133,7 +156,8 @@ def write_text(path: Path, text: str) -> None:
     Parameters
     ----------
     path : Path
-        Destination path. Missing parent directories are created.
+        Destination path. Missing parent directories are created and existing
+        regular file permissions are preserved on POSIX.
     text : str
         File contents. CRLF and bare CR become LF.
 

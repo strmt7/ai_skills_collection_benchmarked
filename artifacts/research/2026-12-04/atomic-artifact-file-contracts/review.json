@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "72a3bcf5fa22558c00172c0de583411e7008e972",
+  "scope": "Preserve POSIX generated file permissions and reject incomplete staged writes before replacement.",
+  "source_sha256": {
+    "docs/development-history.md": "d0e7b571170ae08c72ec106a8c97446f0bbcc533912a4bd2a04931818dd79964",
+    "docs/development-status.md": "9e47d0b2f0d0dd77c4b9f1474e28ee4df8c42daf4fc638c4386ccb079470a686",
+    "tests/test_deterministic_writes.py": "891f56caa4f03ecbed31670a1b5a310ffcfc08f9deef79fe8fa4f7b7b2b7301d",
+    "tools/_lib_b/io_utils.py": "f8baf361b5695bd7c1458234ba4f74a307e56ee9d1fc69dc095118010e91e31c"
+  },
+  "artifacts": {
+    "controls.json": "619693d23de3332c5d6ab4f83da52ed01ef2424561e7344c995a8723b531a046"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/_lib_b/io_utils.py",
+      "first_line": 1,
+      "last_line": 220,
+      "sha256": "f8baf361b5695bd7c1458234ba4f74a307e56ee9d1fc69dc095118010e91e31c"
+    },
+    {
+      "path": "tests/test_deterministic_writes.py",
+      "first_line": 62,
+      "last_line": 122,
+      "sha256": "891f56caa4f03ecbed31670a1b5a310ffcfc08f9deef79fe8fa4f7b7b2b7301d"
+    }
+  ]
+}

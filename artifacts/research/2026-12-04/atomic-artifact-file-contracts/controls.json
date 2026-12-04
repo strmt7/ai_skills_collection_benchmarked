@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "72a3bcf5fa22558c00172c0de583411e7008e972",
+  "scope": "Preserve POSIX generated file permissions and reject incomplete staged writes before replacement.",
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/os.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.python.org/3/library/io.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "official_primary_sources": [
+    {
+      "url": "https://docs.python.org/3/library/os.html",
+      "sha256": "55bd7152636fed2570fc7e9b4987e22e9e71b83a6348ecab14180f8c4844e87e",
+      "http_status": 200,
+      "reviewed_statements": [
+        "os.replace",
+        "atomic",
+        "filesystem",
+        "os.chmod"
+      ]
+    },
+    {
+      "url": "https://docs.python.org/3/library/io.html",
+      "sha256": "c0f1307a0135a90258dc0b88fe3a918f6852cb1d665dd52c1c33745674487292",
+      "http_status": 200,
+      "reviewed_statements": [
+        "RawIOBase",
+        "number of bytes written",
+        "less than"
+      ]
+    }
+  ],
+  "published_mode_reproduction": {
+    "json": {
+      "before": "0600",
+      "after": "0644"
+    },
+    "text": {
+      "before": "0600",
+      "after": "0644"
+    }
+  },
+  "candidate_native_permissions": {
+    "regular_files": {
+      "json-0600": {
+        "before": "0600",
+        "while_staging": [
+          "0600"
+        ],
+        "after": "0600"
+      },
+      "json-0640": {
+        "before": "0640",
+        "while_staging": [
+          "0640"
+        ],
+        "after": "0640"
+      },
+      "text-0600": {
+        "before": "0600",
+        "while_staging": [
+          "0600"
+        ],
+        "after": "0600"
+      },
+      "text-0640": {
+        "before": "0640",
+        "while_staging": [
+          "0640"
+        ],
+        "after": "0640"
+      }
+    },
+    "new_file_permissions": "0644",
+    "destination_symlink_replaced_without_changing_target": true,
+    "owned_stages_cleaned": true
+  },
+  "old_short_write_regression_reproduced": true,
+  "matching_native_replays": [
+    "3.11.18",
+    "3.12.14",
+    "3.14.10"
+  ],
+  "focused_tests_passed": 80,
+  "previous_provider_cli_controls": {
+    "comparison_cases": 15,
+    "exact_cases": {
+      "check_crawl4ai_browser/help": {
+        "exit_code": 0,
+        "stdout_sha256": "c8ee55187695fa94c921b4bfc1a692c66b0bfcc1ae65dafb502ac46a2279f80a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "check_crawl4ai_browser/invalid": {
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "2ef0838434e342ffb4abe71dcdbcb0afb7e9fb931b5071cf9d0c3709cded81f0"
+      },
+      "check_crawl4ai_contracts/help": {
+        "exit_code": 0,
+        "stdout_sha256": "a24842fdf97a5291b2cc6e7ec89177c02ba34d0f3afe2ea696360f30f543c13d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "check_crawl4ai_contracts/invalid": {
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "353bf9246a39a47f363751f849c884b84b2ede6e99684800252eecd2f9d45059"
+      },
+      "verify_cocoindex_linux/help": {
+        "exit_code": 0,
+        "stdout_sha256": "68cbc9cafb2f0003a448b14da77fb4f35380e1ebce0c7cfc41d4c5805ac62d51",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_cocoindex_linux/invalid": {
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "c64a0af92dd08be8de1fd2c02059271c141a3945f07154a206b75d802dd8a118"
+      },
+      "verify_cocoindex_wheel/help": {
+        "exit_code": 0,
+        "stdout_sha256": "82f688eb7452fae1ae6ad6ce4b5df0db082d613723638e07a2a1470e3de17482",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_cocoindex_wheel/invalid": {
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e1a746eb1b09ad200d2b5a159b865137001dcfb7bb50c5855667f40a58aaf521"
+      },
+      "verify_crawl4ai_wheel/help": {
+        "exit_code": 0,
+        "stdout_sha256": "b0d25cac5ac37443073cbf0e7ead3d68f4e964e0fc5488110b4ec05e7310c16d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_crawl4ai_wheel/invalid": {
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9a15c4c170651f20200a8cd8656dd92e71e8161a78b19c4caca05d06807719e6"
+      },
+      "crawl4ai/linux-component-outcome": {
+        "exit_code": 1,
+        "stdout_sha256": "2d0003faa88dd06ebec24d9d4b971eabf36584f457cb2e934a1df0a6f9bb217f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receipt_sha256": "9d5e427fdd6bc90fef97ccf5ea49dc4e80c1719e18fe117a43eda712fa5e3465"
+      },
+      "cocoindex/linux-live-installed-files": {
+        "exit_code": 0,
+        "stdout_sha256": "dae46723f9d148889d31c0f971c402d6920bb20ec6947f9cd6b4ceec6cbf0ecb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_cocoindex_linux/missing-wheel": {
+        "exit_code": 1,
+        "stdout_sha256": "6fb471e9d82112dce879acee55f8d27bb9352b2ca37e91b8808ec4def0bd93ff",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_cocoindex_wheel/missing-wheel": {
+        "exit_code": 1,
+        "stdout_sha256": "b0a3a753687c9744947f3627ef978b8aad0fefb49553261dbb7dca26ab9a9c91",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verify_crawl4ai_wheel/missing-wheel": {
+        "exit_code": 1,
+        "stdout_sha256": "b0a3a753687c9744947f3627ef978b8aad0fefb49553261dbb7dca26ab9a9c91",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "native_cocoindex_distributions": 74,
+    "native_cocoindex_source_files": 126,
+    "model_invocations": 0,
+    "live_provider_requests": 0
+  }
+}

@@ -61,6 +61,67 @@ def test_failed_replace_preserves_existing_artifact(tmp_path: Path, monkeypatch:
     assert list(tmp_path.iterdir()) == [target]
 
 
+def test_incomplete_staged_write_preserves_existing_artifact(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    target = tmp_path / "receipt.json"
+    target.write_bytes(b"existing")
+    open_file = Path.open
+
+    class PartialWrite:
+        def __init__(self, handle: Any) -> None:
+            self.handle = handle
+
+        def __enter__(self) -> PartialWrite:
+            self.handle.__enter__()
+            return self
+
+        def __exit__(self, *error: object) -> None:
+            self.handle.__exit__(*error)
+
+        def __getattr__(self, name: str) -> Any:
+            return getattr(self.handle, name)
+
+        def write(self, data: bytes) -> int:
+            return self.handle.write(data[:2])
+
+    def open_short(path: Path, mode: str = "r", *args: Any, **kwargs: Any) -> Any:
+        handle = open_file(path, mode, *args, **kwargs)
+        if path.parent == tmp_path and path.name.startswith(".write-") and mode == "xb":
+            return PartialWrite(handle)
+        return handle
+
+    monkeypatch.setattr(Path, "open", open_short)
+    with pytest.raises(OSError, match="Incomplete staged write"):
+        io_utils.write_json(target, {"complete": True})
+    assert target.read_bytes() == b"existing" and list(tmp_path.iterdir()) == [target]
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX permissions")
+@pytest.mark.parametrize("mode", [0o600, 0o640])
+@pytest.mark.parametrize("kind", ["text", "json"])
+def test_generated_output_preserves_regular_file_permissions(tmp_path: Path, mode: int, kind: str) -> None:
+    target = tmp_path / "receipt"
+    target.write_bytes(b"existing")
+    target.chmod(mode)
+    if kind == "text":
+        io_utils.write_text(target, "updated\r\n")
+        assert target.read_bytes() == b"updated\n"
+    else:
+        io_utils.write_json(target, {"updated": True})
+        assert json.loads(target.read_bytes()) == {"updated": True}
+    assert stat.S_IMODE(target.stat().st_mode) == mode
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX link control")
+def test_json_replaces_the_destination_link_without_touching_its_target(tmp_path: Path) -> None:
+    target = tmp_path / "target.json"
+    target.write_bytes(b"existing target")
+    link = tmp_path / "report.json"
+    link.symlink_to(target.name)
+    io_utils.write_json(link, {"complete": True})
+    assert not link.is_symlink() and json.loads(link.read_bytes()) == {"complete": True}
+    assert target.read_bytes() == b"existing target"
+
+
 def test_transient_windows_sharing_failure_retains_the_staged_bytes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

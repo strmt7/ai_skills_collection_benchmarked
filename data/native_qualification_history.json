@@ -1974,7 +1974,9 @@
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_deterministic_writes.py",
+        "tools/_lib_b/io_utils.py"
       ]
     },
     {
@@ -2525,6 +2527,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/development-work-order-paths/review.json",
         "sha256": "fc862bc27fbb6e7144c16ba326b208962326f9ed68cdc01c07256b39d6f3a1c0"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/provider-validation-callable-contracts/review.json",
+        "sha256": "bd9683aeb4f5c363e1a954d51de23116b5765f2ca71db59111d68ae6f8f0641e"
       },
       "superseded_sources": [
         "docs/development-history.md",

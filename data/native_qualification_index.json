@@ -1249,11 +1249,9 @@
         "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f"
       },
       "sources": [
-        "tests/test_deterministic_writes.py",
         "tests/test_render_multi_task_chart.py",
         "tests/test_render_token_chart.py",
         "tests/test_summarize_multi_task_trials.py",
-        "tools/_lib_b/io_utils.py",
         "tools/_trial_summary.py",
         "tools/render_multi_task_chart.py",
         "tools/render_token_chart.py",
@@ -1810,15 +1808,26 @@
         "sha256": "bd9683aeb4f5c363e1a954d51de23116b5765f2ca71db59111d68ae6f8f0641e"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tools/check_crawl4ai_browser.py",
         "tools/check_crawl4ai_contracts.py",
         "tools/verify_cocoindex_linux.py",
         "tools/verify_cocoindex_wheel.py",
         "tools/verify_crawl4ai_wheel.py"
       ]
+    },
+    {
+      "id": "atomic-artifact-file-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/atomic-artifact-file-contracts/review.json",
+        "sha256": "d6dd381fc2925d9edd662d2afacb3f0e9175c2de40b52b6420beb1767a36dc75"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_deterministic_writes.py",
+        "tools/_lib_b/io_utils.py"
+      ]
     }
   ],
-  "history_sha256": "33083286b3bcb60bf23828e325e04415cb716d7c786dda4b77eb4368caf4309b"
+  "history_sha256": "5400f7ffe725032e5fe4fd71d0fc9b345e344ceac46992ff2417e205acc67615"
 }
