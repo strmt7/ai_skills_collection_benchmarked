@@ -14,7 +14,11 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+import _catalog_publication as publication
 import build_catalog
+
+AUDIT_DATA = "data/skill_risk_audit.json"
+AUDIT_REPORT = "docs/skill-risk-findings.md"
 
 SCRIPT_EXPECTED_CATEGORIES = {
     "DevOps, cloud & operations",
@@ -206,6 +210,34 @@ def run() -> dict[str, Any]:
     }
 
 
+def _publish_audit(results: dict[str, Any], rendered: str) -> None:
+    """Publish the two audit outputs through the recoverable staging journal.
+
+    Parameters
+    ----------
+    results : dict
+        Complete audit envelope for the generated JSON file.
+    rendered : str
+        Markdown report for the same envelope.
+
+    Raises
+    ------
+    OSError
+        If a destination is unsuitable or either report cannot be published.
+    ValueError
+        If a path is linked, uses an unsupported type or changed during staging.
+    """
+
+    def build(staged: Path) -> None:
+        write_json(staged / AUDIT_DATA, results)
+        report = staged / AUDIT_REPORT
+        report.parent.mkdir(parents=True, exist_ok=True)
+        report.write_text(rendered, encoding="utf-8", newline="\n")
+
+    transaction, journal = publication.prepare(ROOT, (AUDIT_DATA, AUDIT_REPORT), build, files_only=True)
+    publication.publish(ROOT, transaction, journal)
+
+
 def main(argv: list[str] | None = None) -> int:
     """Generate the mirrored-skill audit or check its recorded copies.
 
@@ -241,8 +273,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     results = run()
-    data_path = ROOT / "data" / "skill_risk_audit.json"
-    doc_path = ROOT / "docs" / "skill-risk-findings.md"
+    data_path = ROOT / AUDIT_DATA
+    doc_path = ROOT / AUDIT_REPORT
     rendered = render_report(results)
     if args.check:
         if load_json(data_path) != results:
@@ -250,8 +282,7 @@ def main(argv: list[str] | None = None) -> int:
         if doc_path.read_text(encoding="utf-8") != rendered:
             raise SystemExit("docs/skill-risk-findings.md is stale")
     else:
-        write_json(data_path, results)
-        doc_path.write_text(rendered, encoding="utf-8", newline="\n")
+        _publish_audit(results, rendered)
 
     if args.json:
         if args.severity != "any":

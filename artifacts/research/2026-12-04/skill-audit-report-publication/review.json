@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "c3abfef8bcb4a92bc930eb97418205e6fabe162c",
+  "scope": "Publish the generated skill audit JSON and Markdown through the existing recoverable transaction.",
+  "source_sha256": {
+    "docs/development-history.md": "1bf74f9ffaa232f4ab0454329e8d9647e7b652585fd6d5ba2172e2526962de36",
+    "docs/development-status.md": "b6df0f46dd7b3514f2e8505eaa3439c4363cce710f32cbca25ec452932968466",
+    "docs/development.md": "980ac68cad2ae8625d83ab7f70a846a5f957d5c3644c9e51e775204b98b4480d",
+    "tests/test_audit_skill_quality_publication.py": "dd119c8e10cc69202ced2965337bc1452776c3551f888b518d00bb1bd9cfb5f3",
+    "tools/_catalog_publication.py": "87ca1f419107acbfd82d1cfe0310999de4e5dc4865473fcf48df5fde33ad0d2b",
+    "tools/audit_skill_quality.py": "907614a4bdfeacdf6a3b86b4080ec4748a35af16e6ba99c39b7fac740da41629"
+  },
+  "artifacts": {
+    "controls.json": "e042c19f3bb19d7ab8752ccea25627064e190491db7f8b7d9f3c283fb3ecac58"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/audit_skill_quality.py",
+      "first_line": 17,
+      "last_line": 17,
+      "sha256": "907614a4bdfeacdf6a3b86b4080ec4748a35af16e6ba99c39b7fac740da41629"
+    },
+    {
+      "path": "tools/audit_skill_quality.py",
+      "first_line": 19,
+      "last_line": 21,
+      "sha256": "907614a4bdfeacdf6a3b86b4080ec4748a35af16e6ba99c39b7fac740da41629"
+    },
+    {
+      "path": "tools/audit_skill_quality.py",
+      "first_line": 213,
+      "last_line": 240,
+      "sha256": "907614a4bdfeacdf6a3b86b4080ec4748a35af16e6ba99c39b7fac740da41629"
+    },
+    {
+      "path": "tools/audit_skill_quality.py",
+      "first_line": 276,
+      "last_line": 277,
+      "sha256": "907614a4bdfeacdf6a3b86b4080ec4748a35af16e6ba99c39b7fac740da41629"
+    },
+    {
+      "path": "tools/audit_skill_quality.py",
+      "first_line": 285,
+      "last_line": 285,
+      "sha256": "907614a4bdfeacdf6a3b86b4080ec4748a35af16e6ba99c39b7fac740da41629"
+    },
+    {
+      "path": "tests/test_audit_skill_quality_publication.py",
+      "first_line": 1,
+      "last_line": 109,
+      "sha256": "dd119c8e10cc69202ced2965337bc1452776c3551f888b518d00bb1bd9cfb5f3"
+    },
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 9,
+      "last_line": 9,
+      "sha256": "87ca1f419107acbfd82d1cfe0310999de4e5dc4865473fcf48df5fde33ad0d2b"
+    },
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 35,
+      "last_line": 35,
+      "sha256": "87ca1f419107acbfd82d1cfe0310999de4e5dc4865473fcf48df5fde33ad0d2b"
+    },
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 43,
+      "last_line": 44,
+      "sha256": "87ca1f419107acbfd82d1cfe0310999de4e5dc4865473fcf48df5fde33ad0d2b"
+    },
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 67,
+      "last_line": 68,
+      "sha256": "87ca1f419107acbfd82d1cfe0310999de4e5dc4865473fcf48df5fde33ad0d2b"
+    },
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 103,
+      "last_line": 105,
+      "sha256": "87ca1f419107acbfd82d1cfe0310999de4e5dc4865473fcf48df5fde33ad0d2b"
+    },
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 116,
+      "last_line": 117,
+      "sha256": "87ca1f419107acbfd82d1cfe0310999de4e5dc4865473fcf48df5fde33ad0d2b"
+    },
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 128,
+      "last_line": 129,
+      "sha256": "87ca1f419107acbfd82d1cfe0310999de4e5dc4865473fcf48df5fde33ad0d2b"
+    },
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 145,
+      "last_line": 147,
+      "sha256": "87ca1f419107acbfd82d1cfe0310999de4e5dc4865473fcf48df5fde33ad0d2b"
+    },
+    {
+      "path": "tools/_catalog_publication.py",
+      "first_line": 155,
+      "last_line": 157,
+      "sha256": "87ca1f419107acbfd82d1cfe0310999de4e5dc4865473fcf48df5fde33ad0d2b"
+    }
+  ]
+}

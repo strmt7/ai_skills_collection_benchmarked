@@ -1823,6 +1823,7 @@
         "docs/development.md",
         "docs/documentation-guide.md",
         "tests/test_validate_source_lock.py",
+        "tools/_catalog_publication.py",
         "tools/package_skills.py",
         "tools/validate_source_lock.py"
       ]
@@ -2174,6 +2175,26 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/dependency-lock-inputs/review.json",
+        "sha256": "7aa357f5e25e4295af8311fbc45ad87f33c1ea6f00874a15afb388d8a8a281f7"
+      },
+      "superseded_sources": [
+        "docs/development.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/auditable-callable-documentation/review.json",
+        "sha256": "717b524a917d1eb70078757b27cf2f5c68f66fed47bf9ae4ee7d9c36bbd7c0e2"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tools/audit_skill_quality.py"
       ]
     }
   ]

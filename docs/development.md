@@ -305,6 +305,16 @@ python tools/build_catalog.py --recover-publication --json \
   --recover-output artifacts/research/example/publication.json
 ```
 
+The skill quality audit publishes its JSON and Markdown through the same
+transaction. After an interrupted audit publication, check the staging pointer
+and recover its two outputs in journal order.
+
+```bash
+python tools/build_catalog.py --recover-publication --json \
+  --recover-output data/skill_risk_audit.json \
+  --recover-output docs/skill-risk-findings.md
+```
+
 Recovery accepts a version-2 journal up to 1 MiB and a staging pointer up to
 64 KiB. When a journal fails validation, retain its directory and inspect it
 before attempting recovery again.

@@ -6,6 +6,7 @@ journal and a process-owned guard allow recovery after a writer exits.
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import os
@@ -31,7 +32,7 @@ def _is_link(metadata: os.stat_result) -> bool:
     )
 
 
-def signature(path: Path) -> str | None:
+def signature(path: Path, *, files_only: bool = False) -> str | None:
     """Fingerprint one generated file or directory and its portable modes.
 
     Parameters
@@ -39,6 +40,8 @@ def signature(path: Path) -> str | None:
     path : Path
         Publication item whose relative topology, kind, executable status and
         bytes bind recovery to its original or staged version.
+    files_only : bool, optional
+        Require an existing resource to be a regular file.
 
     Returns
     -------
@@ -61,6 +64,8 @@ def signature(path: Path) -> str | None:
     digest = hashlib.sha256()
     items = [path]
     if stat.S_ISDIR(root_metadata.st_mode):
+        if files_only:
+            raise IsADirectoryError(errno.EISDIR, os.strerror(errno.EISDIR), os.fspath(path))
 
         def fail(error: OSError) -> None:
             raise error
@@ -95,7 +100,9 @@ def signature(path: Path) -> str | None:
     return digest.hexdigest()
 
 
-def prepare(root: Path, outputs: Sequence[str], build: Callable[[Path], None]) -> tuple[Path, dict[str, Any]]:
+def prepare(
+    root: Path, outputs: Sequence[str], build: Callable[[Path], None], *, files_only: bool = False
+) -> tuple[Path, dict[str, Any]]:
     """Build and journal a complete catalog replacement under the writer guard.
 
     Parameters
@@ -106,6 +113,8 @@ def prepare(root: Path, outputs: Sequence[str], build: Callable[[Path], None]) -
         Exact ordered portable paths owned by this transaction.
     build : callable
         Function that writes replacement outputs below its supplied directory.
+    files_only : bool, optional
+        Accept regular files or absent paths in the original and staged outputs.
 
     Returns
     -------
@@ -116,6 +125,8 @@ def prepare(root: Path, outputs: Sequence[str], build: Callable[[Path], None]) -
     ------
     FileExistsError
         If another writer owns the guard or publication recovery is pending.
+    IsADirectoryError
+        If a file-only output is a directory during staging.
     ValueError
         If output scope or staged resources violate the publication contract.
     """
@@ -131,7 +142,9 @@ def prepare(root: Path, outputs: Sequence[str], build: Callable[[Path], None]) -
         if checked_path(staging, "publication.lock").exists():
             raise FileExistsError("catalog publication recovery is pending")
         _discard_build_in_progress(staging)
-        originals = {relative: signature(path) for relative, path in zip(outputs, paths, strict=True)}
+        originals = {
+            relative: signature(path, files_only=files_only) for relative, path in zip(outputs, paths, strict=True)
+        }
         building = checked_path(staging, "build-in-progress-v2")
         building.mkdir()
         transaction = checked_path(staging, "catalog-" + uuid.uuid4().hex)
@@ -139,7 +152,9 @@ def prepare(root: Path, outputs: Sequence[str], build: Callable[[Path], None]) -
             generated = building / "generated"
             generated.mkdir()
             build(generated)
-            replacements = {relative: signature(checked_path(generated, relative)) for relative in outputs}
+            replacements = {
+                relative: signature(checked_path(generated, relative), files_only=files_only) for relative in outputs
+            }
             unexpected = [
                 item.relative_to(generated).as_posix()
                 for item in generated.rglob("*")

@@ -1602,6 +1602,11 @@
           "path": "artifacts/research/2026-12-04/auditable-callable-documentation/review.json",
           "sha256": "717b524a917d1eb70078757b27cf2f5c68f66fed47bf9ae4ee7d9c36bbd7c0e2",
           "scope": "Document audit command contracts and make the committed callable census reproducible."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/skill-audit-report-publication/review.json",
+          "sha256": "2df6e3930cd2976c8204283d072695d69081b0ee9cb374266d97f08ca169f0c1",
+          "scope": "Publish the generated skill audit JSON and Markdown through the existing recoverable transaction."
         }
       ]
     },

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "c3abfef8bcb4a92bc930eb97418205e6fabe162c",
+  "scope": "Publish the generated skill audit JSON and Markdown through the existing recoverable transaction.",
+  "official_primary_sources": [
+    {
+      "source": "python-os",
+      "url": "https://docs.python.org/3/library/os.html",
+      "sha256": "55bd7152636fed2570fc7e9b4987e22e9e71b83a6348ecab14180f8c4844e87e",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "os.replace",
+        "atomic",
+        "filesystem"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/os.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "paired_output_write_failure": {
+    "original": {
+      "old_json_preserved": false,
+      "old_markdown_preserved": true
+    },
+    "staged": {
+      "old_json_preserved": true,
+      "old_markdown_preserved": true
+    }
+  },
+  "focused_tests_passed": 68,
+  "directory_created_before_snapshot": {
+    "original_accepted_directory": true,
+    "file_only_snapshot_rejected_directory": true
+  }
+}

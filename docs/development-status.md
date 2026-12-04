@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `1410f25a154cf72bca9f09d5eb75032ab15586ad` as its published code baseline. The current update makes the callable documentation census available through the normal source report and documents audit command contracts. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1410f25a154cf72bca9f09d5eb75032ab15586ad) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `c3abfef8bcb4a92bc930eb97418205e6fabe162c` as its published code baseline. The current update stages the two skill audit reports together and uses catalog recovery on interrupted publication. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/c3abfef8bcb4a92bc930eb97418205e6fabe162c) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -266,6 +266,8 @@ comparison reproduced all five synthetic cases with the pinned public input.
 [Comparison guide](research-skillsbench-simpo.md#separate-snapshot-comparison-control)
 
 ## Catalog recovery and package graphs
+
+The skill audit publishes its JSON and Markdown together through the catalog transaction. Failed writes and installs preserve the previous pair. The file-only snapshot rejects a directory at either output. [Audit publication controls](../artifacts/research/2026-12-04/skill-audit-report-publication/controls.json) · [Recovery commands](development.md)
 
 Catalog recovery now uses the same 1 MiB journal limit when reading a
 pending transaction and when discarding a check-only stage. A journal one

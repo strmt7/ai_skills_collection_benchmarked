@@ -1110,7 +1110,6 @@
       "sources": [
         "tools/_lib_b/source_lock.py",
         "tools/_bootstrap_paths.py",
-        "tools/_catalog_publication.py",
         "tools/_agent_tool_runtime.py",
         "tools/_provider_launch.py",
         "tools/setup_cocoindex_linux.py",
@@ -1454,7 +1453,6 @@
         "sha256": "7aa357f5e25e4295af8311fbc45ad87f33c1ea6f00874a15afb388d8a8a281f7"
       },
       "sources": [
-        "docs/development.md",
         "docs/repository-architecture-review.md",
         "tests/test_dependency_lock.py",
         "tools/verify_dependency_lock.py",
@@ -1606,17 +1604,29 @@
         "sha256": "717b524a917d1eb70078757b27cf2f5c68f66fed47bf9ae4ee7d9c36bbd7c0e2"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/documentation-guide.md",
         "tests/test_code_review_coverage.py",
-        "tools/audit_skill_quality.py",
         "tools/audit_trial_partitions.py",
         "tools/check_benchmark_artifact.py",
         "tools/report_code_review_coverage.py",
         "tools/verify_skillsbench_pytest_reports.py"
       ]
+    },
+    {
+      "id": "skill-audit-report-publication",
+      "review": {
+        "path": "artifacts/research/2026-12-04/skill-audit-report-publication/review.json",
+        "sha256": "2df6e3930cd2976c8204283d072695d69081b0ee9cb374266d97f08ca169f0c1"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/development.md",
+        "tests/test_audit_skill_quality_publication.py",
+        "tools/_catalog_publication.py",
+        "tools/audit_skill_quality.py"
+      ]
     }
   ],
-  "history_sha256": "881cad4d0c18b24591bae31b8a2e9d58a0e0a6d20e320c3fdbcadff1a630063a"
+  "history_sha256": "8345cb7d12b39c55d598bba2b65d14bb797f8904c97af26ad6edc62ac09cb80d"
 }
