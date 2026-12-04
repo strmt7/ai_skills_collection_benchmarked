@@ -1229,6 +1229,11 @@
           "path": "artifacts/research/2026-12-04/archived-coverage-replay/review.json",
           "sha256": "4e768b96f0bbdcd25fdb0420cb35debbc2c07460f7b137e90170010b37f2ee28",
           "scope": "Verify archived coverage reports from exact Git blobs while keeping the current checkout available for development."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/bootstrap-readiness-contracts/review.json",
+          "sha256": "ce924fa477c58ac4c82aeb5dcd683a9f53b56881deabc0a8f4757f2fb004c9c3",
+          "scope": "Verify the owned package directory and preserve Python command semantics in the managed launcher."
         }
       ]
     },

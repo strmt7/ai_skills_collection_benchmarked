@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "f16337a1432203ffe9f6c2eb82ab9a0f4a2bc55f",
+  "scope": "Verify the owned package directory and preserve Python command semantics in the managed launcher.",
+  "source_sha256": {
+    "docs/development-history.md": "6c9f0bfd72ab2d7cfb7d3a58db36fa6a8a3c740efdbf45f45bcc8ed61b5fb42f",
+    "docs/development-status.md": "dc9d4d6936f0679c8c38360728811c05f9e03c2519cf8c8ecede0bbe89e5bd2a",
+    "docs/development.md": "399b4f747d4cd88c10027ead60ae369ee0d6705b6d1450000ccbf2e4f6d88e5b",
+    "tests/test_bootstrap_runtime.py": "51a86498d123fcdb8325e452c15a6b1f29148ed4a52b32df4cb0576bccdd1100",
+    "tools/_bootstrap_doctor.py": "4f39a411cd162d00a2f344c60794943d48d888b35ba40fbda1ad7ae58160bde6",
+    "tools/_bootstrap_launch.py": "5bc8162f7fe222b7648a89b2665aea2d6a56adfda8b9f73fa1a4c8f4e18332db"
+  },
+  "artifacts": {
+    "controls.json": "5f9e5b8c483dbb4a3c4c784534b58faf1075f0b1aee96107bc5db0e251cd1f1a"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/_bootstrap_doctor.py",
+      "first_line": 1,
+      "last_line": 176,
+      "sha256": "4f39a411cd162d00a2f344c60794943d48d888b35ba40fbda1ad7ae58160bde6"
+    },
+    {
+      "path": "tools/_bootstrap_launch.py",
+      "first_line": 1,
+      "last_line": 110,
+      "sha256": "5bc8162f7fe222b7648a89b2665aea2d6a56adfda8b9f73fa1a4c8f4e18332db"
+    },
+    {
+      "path": "tests/test_bootstrap_runtime.py",
+      "first_line": 90,
+      "last_line": 119,
+      "sha256": "51a86498d123fcdb8325e452c15a6b1f29148ed4a52b32df4cb0576bccdd1100"
+    },
+    {
+      "path": "tests/test_bootstrap_runtime.py",
+      "first_line": 151,
+      "last_line": 192,
+      "sha256": "51a86498d123fcdb8325e452c15a6b1f29148ed4a52b32df4cb0576bccdd1100"
+    }
+  ]
+}

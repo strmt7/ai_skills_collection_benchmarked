@@ -30,6 +30,8 @@
         "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/requirements.txt",
         "tools/_bootstrap_archive.py",
+        "tools/_bootstrap_doctor.py",
+        "tools/_bootstrap_launch.py",
         "tools/_lib_b/__init__.py",
         "tools/_lib_b/determinism.py",
         "tools/_lib_b/frontmatter_utils.py",
@@ -214,6 +216,7 @@
       },
       "superseded_sources": [
         "dev.ps1",
+        "tests/test_bootstrap_runtime.py",
         "toolchains/bootstrap/README.md"
       ]
     },
@@ -2235,7 +2238,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/development.md"
       ]
     },
     {
@@ -2367,6 +2371,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/archived-coverage-replay/review.json",
         "sha256": "4e768b96f0bbdcd25fdb0420cb35debbc2c07460f7b137e90170010b37f2ee28"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/llms-txt-documentation-index/review.json",
+        "sha256": "0bc998d46c0008c2d737eb331f7f83a5974265c40394b2dec2e297a91fa2d2e7"
       },
       "superseded_sources": [
         "docs/development-history.md",

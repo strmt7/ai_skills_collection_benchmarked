@@ -14,6 +14,13 @@ from pathlib import Path
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Define inputs for the bootstrap readiness probe.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the package directory, locks and import checks.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--packages", type=Path, required=True)
     parser.add_argument("--requirements", type=Path, action="append", default=[])
@@ -25,7 +32,46 @@ def build_parser() -> argparse.ArgumentParser:
 def observation(
     packages: Path, requirements: list[Path], imports: list[str], *, require_package_imports: bool = False
 ) -> dict[str, object]:
-    sys.path.insert(0, str(packages))
+    """Inspect an owned package directory and its declared runtime graph.
+
+    Parameters
+    ----------
+    packages : Path
+        Existing directory containing the selected distributions.
+    requirements : list[Path]
+        Complete applicable lock files. An empty list requires an empty graph.
+    imports : list[str]
+        Modules to import as part of the readiness probe.
+    require_package_imports : bool
+        Require each imported module to originate inside the selected directory.
+
+    Returns
+    -------
+    dict[str, object]
+        Interpreter identity and installed versions, with origins in strict mode.
+
+    Raises
+    ------
+    ValueError
+        If the package directory, lock, graph or requested origin is invalid.
+    OSError
+        If a required input cannot be read.
+    ImportError
+        If a required module cannot be imported.
+    """
+    if not packages.is_dir():
+        raise ValueError(f"Owned package directory is missing or invalid: {packages}")
+    previous_path = sys.path
+    sys.path = [str(packages), *previous_path]
+    try:
+        return _observe_packages(packages, requirements, imports, require_package_imports=require_package_imports)
+    finally:
+        sys.path = previous_path
+
+
+def _observe_packages(
+    packages: Path, requirements: list[Path], imports: list[str], *, require_package_imports: bool
+) -> dict[str, object]:
     versions: dict[str, str] = {}
     distributions = list(importlib.metadata.distributions(path=[str(packages)]))
     for distribution in distributions:
@@ -93,6 +139,27 @@ def observation(
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Write the observed graph as JSON after the probe succeeds.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Arguments to parse. None reads the process argument list.
+
+    Returns
+    -------
+    int
+        Zero after emitting the readiness record.
+
+    Raises
+    ------
+    ValueError
+        If the owned graph fails a readiness check.
+    OSError
+        If a required input cannot be read.
+    ImportError
+        If a required module cannot be imported.
+    """
     args = build_parser().parse_args(argv)
     print(
         json.dumps(

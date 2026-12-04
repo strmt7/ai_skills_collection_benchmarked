@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "f16337a1432203ffe9f6c2eb82ab9a0f4a2bc55f",
+  "scope": "Verify the owned package directory and preserve Python command semantics in the managed launcher.",
+  "official_primary_sources": [
+    {
+      "url": "https://docs.python.org/3/library/importlib.metadata.html",
+      "sha256": "12702f1cf889c778eb2f1741d5b3b292d6af6709feb84b727fc9f4167243bb5a",
+      "http_status": 200,
+      "reviewed_statements": [
+        "Distribution",
+        "find_distributions",
+        "path"
+      ]
+    },
+    {
+      "url": "https://docs.python.org/3/library/sys.html",
+      "sha256": "299f59419453c703c097cb1c35755b8511e3ad9b439cafa948fd00db825ce95b",
+      "http_status": 200,
+      "reviewed_statements": [
+        "sys.path",
+        "list of strings",
+        "search path"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/importlib.metadata.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.python.org/3/library/sys.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "locked_native_import_graph": {
+    "python": "3.12.14",
+    "distributions": 29,
+    "strict_imports": [
+      "packaging",
+      "pytest"
+    ],
+    "native_graph_sha256": "a2e1b09fcb9bb7c7a5d641ee36c37f6414d81d83b8ac2123f43926f024e128ef",
+    "exact_baseline_graph_and_help": true,
+    "invalid_input_exit": 1,
+    "invalid_input_stdout_bytes": 0,
+    "code_mode_matches_native_main": true,
+    "native_code_mode_sha256": "96cb0a3e166d42c69a685c796d55b92e188d9806880463962e9c5b127eadb7c6",
+    "native_annotation_behavior_preserved": true
+  },
+  "native_code_modes": [
+    {
+      "exact_native_code_receipt": true,
+      "indented_command_exit_code": 1,
+      "native_code_mode_sha256": "96cb0a3e166d42c69a685c796d55b92e188d9806880463962e9c5b127eadb7c6",
+      "native_exit_code_preserved": 17,
+      "native_indentation_behavior_preserved": true,
+      "python": "3.12.14"
+    },
+    {
+      "exact_native_code_receipt": true,
+      "indented_command_exit_code": 1,
+      "native_code_mode_sha256": "96cb0a3e166d42c69a685c796d55b92e188d9806880463962e9c5b127eadb7c6",
+      "native_exit_code_preserved": 17,
+      "native_indentation_behavior_preserved": true,
+      "python": "3.13.18"
+    },
+    {
+      "exact_native_code_receipt": true,
+      "indented_command_exit_code": 0,
+      "native_code_mode_sha256": "96cb0a3e166d42c69a685c796d55b92e188d9806880463962e9c5b127eadb7c6",
+      "native_exit_code_preserved": 17,
+      "native_indentation_behavior_preserved": true,
+      "python": "3.14.10"
+    }
+  ],
+  "pinned_cpython_code_indentation": {
+    "tag": "v3.14.10",
+    "commit": "b703b2c5e704341d61e367b9b940b77ed11dded0",
+    "slices": [
+      {
+        "path": "Modules/main.c",
+        "git_blob": "d2c3b84f3e12cc6df789e278da5c96ad33f332ff",
+        "line": 259,
+        "url": "https://github.com/python/cpython/blob/b703b2c5e704341d61e367b9b940b77ed11dded0/Modules/main.c#L259",
+        "verified_behavior": "The native code-command path calls _PyUnicode_Dedent before compiling."
+      },
+      {
+        "path": "Objects/unicodeobject.c",
+        "git_blob": "d62ea36ed70d68ff30b297624daa4ecd37c29dfa",
+        "line": 14471,
+        "url": "https://github.com/python/cpython/blob/b703b2c5e704341d61e367b9b940b77ed11dded0/Objects/unicodeobject.c#L14471",
+        "verified_behavior": "The implementation documents an exact match to textwrap.dedent."
+      }
+    ]
+  },
+  "previous_published_package_replay": {
+    "collection_commit": "f16337a1432203ffe9f6c2eb82ab9a0f4a2bc55f",
+    "skills": 1,
+    "files": 74,
+    "sha256": "9b583a647ed44db95ff0caf9ab3a1334f3139f3bd65eefda6b7983f36a2f82b3",
+    "variant": "maintained",
+    "verified_maintained_files": 6,
+    "installed_formatter_replayed": true,
+    "activation_wrapper_link_resolved": true,
+    "entrypoint_link_resolved": true,
+    "raw_original_and_license_preserved": true
+  },
+  "focused_tests_passed": 16,
+  "host_specific_tests_skipped": 7,
+  "reproduced_previous_failures": 4,
+  "standardized_callable_docstrings": 6
+}

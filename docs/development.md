@@ -38,6 +38,14 @@ that separation to avoid finding the collection as a parent repository.
 .\dev.ps1 python --version
 ```
 
+The readiness probe requires the package directory created by setup, even for
+an empty graph. A failed probe exits without a JSON readiness record. When
+calling the Python probe in process, its temporary import path ends with the
+probe, including after a validation error. The `python -c` launcher exposes the
+command namespace as `__main__` and uses the interpreter's normal compilation
+flags for the command text. Python 3.14 and later also remove common indentation
+from that text before compiling it.
+
 The bootstrap verifies pinned inputs, supports long Git paths for child
 commands and retains previous profiles during recovery. Native setup
 qualification recompiles the tracked process supervisor twice and checks

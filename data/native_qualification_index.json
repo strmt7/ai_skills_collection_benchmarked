@@ -73,8 +73,7 @@
         "sha256": "5386596e9fda519f44eca8e890f79eb278a190216acbd5ee5758f0156203b5a0"
       },
       "sources": [
-        "toolchains/bootstrap/bootstrap.ps1",
-        "tests/test_bootstrap_runtime.py"
+        "toolchains/bootstrap/bootstrap.ps1"
       ]
     },
     {
@@ -1552,7 +1551,6 @@
         "sha256": "2df6e3930cd2976c8204283d072695d69081b0ee9cb374266d97f08ca169f0c1"
       },
       "sources": [
-        "docs/development.md",
         "tests/test_audit_skill_quality_publication.py",
         "tools/_catalog_publication.py",
         "tools/audit_skill_quality.py"
@@ -1703,8 +1701,6 @@
       "sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md.json",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "included/improved/skills/wiki-llms-index/LICENSE",
         "included/improved/skills/wiki-llms-index/NOTICE.md",
         "included/improved/skills/wiki-llms-index/SKILL.md",
@@ -1713,7 +1709,22 @@
         "included/improved/skills/wiki-llms-index/scripts/render_llms_txt.py",
         "tests/test_llms_txt_formatter.py"
       ]
+    },
+    {
+      "id": "bootstrap-readiness-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/bootstrap-readiness-contracts/review.json",
+        "sha256": "ce924fa477c58ac4c82aeb5dcd683a9f53b56881deabc0a8f4757f2fb004c9c3"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/development.md",
+        "tests/test_bootstrap_runtime.py",
+        "tools/_bootstrap_doctor.py",
+        "tools/_bootstrap_launch.py"
+      ]
     }
   ],
-  "history_sha256": "05d228d36b7317032fdcc0ba280ca77a2713b5d77e05ecf0bd247d405c285d40"
+  "history_sha256": "6f8af0d43c7e644398e9df082cd31f4659d29a093636d4a53756a5131b9dafb3"
 }

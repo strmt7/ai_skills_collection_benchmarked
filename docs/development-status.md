@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `dcdc37fc3d1e1cfbf573c918f93fd3121150e150` as its published code baseline. The current update qualifies a compact documentation index generator. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/dcdc37fc3d1e1cfbf573c918f93fd3121150e150) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `f16337a1432203ffe9f6c2eb82ab9a0f4a2bc55f` as its published code baseline. The current update repairs local bootstrap readiness checks. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/f16337a1432203ffe9f6c2eb82ab9a0f4a2bc55f) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `dcdc37fc3d1e1cfbf573c918f93fd3121150e150` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The bootstrap probe now requires the package directory created by setup and restores the import path after each check. The native 29-distribution graph produced the original JSON bytes, and the launcher matched the native namespace, annotation and indentation behavior on Python 3.12, 3.13 and 3.14. [Probe controls](../artifacts/research/2026-12-04/bootstrap-readiness-contracts/controls.json) · [Setup guide](development.md#windows-x64-managed-setup)
 
 The maintained documentation index entrypoint uses 265 pinned WordPiece tokens, down from 1,537 in the pinned vendor entrypoint. The optional schema guide adds 372 tokens. A local Markdown parser verified both link destinations, and the repository route fixture verified three real documents. [Formatter controls](../artifacts/research/2026-12-04/llms-txt-documentation-index/controls.json) · [Portable skill](../included/improved/skills/wiki-llms-index/SKILL.md)
 

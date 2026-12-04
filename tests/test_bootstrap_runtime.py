@@ -87,6 +87,36 @@ def test_doctor_checks_the_complete_dependency_graph(tmp_path: Path, monkeypatch
         doctor.observation(tmp_path, [lock], [])
 
 
+@pytest.mark.parametrize("create_file", [False, True])
+def test_doctor_requires_the_owned_package_directory(tmp_path: Path, create_file: bool) -> None:
+    packages = tmp_path / "packages"
+    if create_file:
+        packages.write_text("this is not a package directory", encoding="utf-8")
+    with pytest.raises(ValueError, match="Owned package directory"):
+        doctor.observation(packages, [], [])
+
+
+def test_doctor_restores_import_path_after_real_graph_checks(tmp_path: Path, isolated_imports: None) -> None:
+    packages = tmp_path / "packages"
+    packages.mkdir()
+    metadata = packages / "bootstrap_doctor_probe-1.0.dist-info"
+    metadata.mkdir()
+    (metadata / "METADATA").write_text(
+        "Metadata-Version: 2.4\nName: bootstrap-doctor-probe\nVersion: 1.0\n", encoding="utf-8"
+    )
+    lock = tmp_path / "requirements.txt"
+    lock.write_text("bootstrap-doctor-probe==1.0\n", encoding="utf-8")
+    original = sys.path
+    entries = original.copy()
+    result = doctor.observation(packages, [lock], ["json"])
+    assert result["packages"] == [("bootstrap-doctor-probe", "1.0")]
+    assert sys.path is original and sys.path == entries
+    lock.write_text("bootstrap-doctor-probe==2.0\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="inventory differs"):
+        doctor.observation(packages, [lock], [])
+    assert sys.path is original and sys.path == entries
+
+
 def test_strict_package_imports_reject_ambient_modules(tmp_path, monkeypatch, isolated_imports):
     monkeypatch.setattr(doctor.importlib.metadata, "distributions", lambda **kwargs: [])
     with pytest.raises(ValueError, match="owned packages"):
@@ -118,6 +148,48 @@ def test_module_mode_imports_the_selected_checkout(tmp_path: Path, isolated_impo
     (tmp_path / (name + ".py")).write_text("import json,sys\nprint(json.dumps(sys.argv[1:]))\n", encoding="utf-8")
     assert launch.main(["--packages", str(tmp_path), "--root", str(tmp_path), "--", "-m", name, "", 'a"b', "λ"]) == 0
     assert json.loads(capsys.readouterr().out) == ["", 'a"b', "λ"]
+
+
+def test_code_mode_matches_native_main_namespace(tmp_path: Path) -> None:
+    script = Path(launch.__file__).resolve()
+    code = (
+        "import __main__, json, sys\n"
+        "value: int = 1\n"
+        'print(json.dumps({"main_globals": __main__.__dict__ is globals(), "name": __name__, '
+        '"loader": __loader__.__name__, "spec": __spec__, "package": __package__, '
+        '"file": "__file__" in globals(), "native_annotation": __main__.__annotations__["value"] is int, '
+        '"argv": sys.argv}, sort_keys=True))'
+    )
+    runtime = [sys.executable, "-I", "-B"]
+    args = ["-c", code, "one argument", "λ"]
+    expected = subprocess.run([*runtime, *args], capture_output=True, check=True, timeout=15)
+    observed = subprocess.run(
+        [*runtime, str(script), "--packages", str(tmp_path), "--root", str(tmp_path), "--", *args],
+        capture_output=True,
+        check=False,
+        timeout=15,
+    )
+    assert observed.returncode == 0
+    assert observed.stdout == expected.stdout and observed.stderr == expected.stderr
+
+
+def test_code_mode_matches_native_indentation(tmp_path: Path) -> None:
+    script = Path(launch.__file__).resolve()
+    runtime = [sys.executable, "-I", "-B"]
+    arguments = ["-c", "    print('indented code')\n    print('tail')"]
+    native = subprocess.run([*runtime, *arguments], capture_output=True, check=False, timeout=15)
+    managed = subprocess.run(
+        [*runtime, str(script), "--packages", str(tmp_path), "--root", str(tmp_path), "--", *arguments],
+        capture_output=True,
+        check=False,
+        timeout=15,
+    )
+    assert managed.returncode == native.returncode and managed.stdout == native.stdout
+    if native.returncode:
+        assert b"IndentationError: unexpected indent" in native.stderr
+        assert b"IndentationError: unexpected indent" in managed.stderr
+    else:
+        assert managed.stderr == native.stderr == b""
 
 
 def test_script_mode_does_not_execute_outside_the_selected_checkout(tmp_path: Path, isolated_imports):
