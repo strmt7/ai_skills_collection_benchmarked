@@ -282,6 +282,49 @@ def test_verify_requires_exact_contents_and_runtime(published_source: Path, tmp_
     assert not destination.exists() and not list(tmp_path.glob(".skill-install-*"))
 
 
+@pytest.mark.parametrize("operation", ["verify", "extract"])
+def test_package_cli_reports_unsupported_zip_version(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], operation: str
+) -> None:
+    package = tmp_path / "newer-format.zip"
+    with zipfile.ZipFile(package, "x") as archive:
+        member = zipfile.ZipInfo("ordinary.txt")
+        member.extract_version = 99
+        archive.writestr(member, b"Plain text\n")
+    destination = tmp_path / "installation"
+    arguments = [operation, str(package)]
+    if operation == "extract":
+        arguments.extend(("--destination", str(destination)))
+    assert package_skills.main(arguments) == 1
+    streams = capsys.readouterr()
+    assert streams.out == ""
+    assert streams.err.startswith("Package error: ")
+    assert "zip file version" in streams.err
+    assert not destination.exists() and not list(tmp_path.glob(".skill-install-*"))
+
+
+def test_assembly_and_verification_use_the_same_manifest_byte_budget(
+    published_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    original = tmp_path / "original.zip"
+    report = package_skills.export(published_source, ["example-skill"], original)
+    with zipfile.ZipFile(original) as archive:
+        total = sum(member.file_size for member in archive.infolist())
+
+    exact = tmp_path / "exact.zip"
+    monkeypatch.setattr(package_skills, "MAX_BYTES", total)
+    package_skills.assemble(published_source, report["collection_commit"], ["example-skill"], exact)
+    assert package_skills.verify(exact) == report
+
+    monkeypatch.setattr(package_skills, "MAX_BYTES", total - 1)
+    with pytest.raises(ValueError, match="resource budget"):
+        package_skills.assemble(
+            published_source, report["collection_commit"], ["example-skill"], tmp_path / "staged.zip"
+        )
+    with pytest.raises(ValueError, match="resource budget"):
+        package_skills.verify(exact)
+
+
 @pytest.mark.parametrize(
     ("defect", "error"),
     [

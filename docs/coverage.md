@@ -28,8 +28,9 @@ outcome. [Trial protocol](agent-trial-protocol.md) · [Missing-data sensitivity 
 The producer checks raw Python source bytes against the committed Git blobs
 before and after pytest. A passing measurement writes `coverage.xml` and a
 receipt with the commit, matrix lane, report SHA-256 and source SHA-256 values.
-The collector checks committed source bytes independently and verifies each
-lane's report location, source identity, measured lines and declared totals.
+The collector verifies the committed sources once and reuses their hashes
+and line bounds across all lanes. Each report still has its own location,
+source, measured line and total checks.
 It stages the bundle receipt before replacing the output. It emits upload
 paths after validation and successful receipt handling.
 [Collector controls](../artifacts/research/2026-12-02/coverage-receipt-replacement/controls.json) · [Hosted evidence](development-history.md#integration-evidence)

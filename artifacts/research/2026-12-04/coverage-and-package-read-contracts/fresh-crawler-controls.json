@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "implementation_revision": "1338100b209d8424b62542b44d7ec8266f1fd0d9",
+  "fresh_setup_network_disabled": true,
+  "native_offline_browser_launch_passed": true,
+  "qualified_runtime_distributions": 97,
+  "qualified_provider_source_files": 87,
+  "qualified_browser_files": 289,
+  "official_document_url": "https://peps.python.org/pep-0008/",
+  "public_http_status": 200,
+  "strict_tls_verified": true,
+  "browser_and_provider_urls_match": true
+}

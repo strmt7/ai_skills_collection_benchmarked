@@ -1,0 +1,22 @@
+{
+  "source_revision": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+  "baseline_source_sha256": "c78aa9dd7cf83415e2fdf4d89c84dcb433dc40ae87d0c9571deb1d57df4688d3",
+  "candidate_source_sha256": {
+    "tools/create_source_proof_batch.py": "0e2ba6a6628560df0299d29ca7110fcfd27895ead14bed8531e871dd2618d1e9",
+    "tests/test_create_source_proof_batch.py": "ae1386b2d17242e9aaf10c69304852f945f3b1195910750edbf279842c190932",
+    "docs/benchmarks.md": "eb7aad44cf50f917bd1032be4d5a8dd75ce7301f56955074a2f74c3aa2b6948f"
+  },
+  "preserved_original_archive_files": 31,
+  "preserved_original_archive_digest": "501dadbe24efeec561e1cff8f43b4784d760582e2d178c7b17e19394b03715bd",
+  "source_proofs": 10,
+  "new_counted_model_attempts": 0,
+  "schema_version": 1,
+  "baseline_failing_regressions": 3,
+  "candidate_focused_tests_passed": 18,
+  "contract_counts": {
+    "public_callables": 14,
+    "parameter_sections": 13,
+    "return_sections": 13
+  },
+  "matching_output_summary_sha256": "08b9ce6dec3782df0d5c155899fea0985ed2aa8b5244b2bad00d46b7c3062530"
+}

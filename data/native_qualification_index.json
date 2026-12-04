@@ -1062,8 +1062,6 @@
         "tools/_lib_b/determinism.py",
         "tools/build_catalog.py",
         "tools/create_independent_runtime_batch.py",
-        "tools/create_repaired_skill_overlays.py",
-        "tools/create_source_proof_batch.py",
         "tests/test_deterministic_generation_inputs.py"
       ]
     },
@@ -1268,7 +1266,6 @@
       "sources": [
         "tools/manage_improvement_ledger.py",
         "tests/test_improvement_ledger.py",
-        "docs/skill-improvement-method.md",
         "tools/report_publisher_cohort.py",
         "tests/test_report_publisher_cohort.py",
         "tools/validate_native_qualification_index.py",
@@ -1298,14 +1295,8 @@
         "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf"
       },
       "sources": [
-        "tools/package_skills.py",
-        "tests/test_package_skills.py",
-        "docs/installation.md",
         "docs/improvement-plan.md",
-        "tools/record_coverage_shard.py",
-        "tools/validate_coverage_bundle.py",
-        "tests/test_coverage_bundle.py",
-        "docs/coverage.md"
+        "tools/record_coverage_shard.py"
       ]
     },
     {
@@ -1320,8 +1311,6 @@
         "docs/agent-tool-reference.md",
         "docs/agent-tools.md",
         "docs/benchmark-build-results.md",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_agent_tool_policy.py",
         "tests/test_crawl4ai_launcher.py",
         "tests/test_publisher_build_contract_artifacts.py",
@@ -1370,6 +1359,30 @@
         ".github/workflows/yarn-cache-install.yml",
         ".github/workflows/zarr-python-basics.yml",
         "tests/test_crawl4ai_source.py"
+      ]
+    },
+    {
+      "id": "coverage-and-package-read-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
+        "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18"
+      },
+      "sources": [
+        "docs/benchmarks.md",
+        "docs/coverage.md",
+        "docs/development-history.md",
+        "docs/development-implementation-guide.md",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "docs/skill-improvement-method.md",
+        "tests/test_coverage_bundle.py",
+        "tests/test_create_source_proof_batch.py",
+        "tests/test_package_skills.py",
+        "tests/test_repair_cleanup.py",
+        "tools/create_repaired_skill_overlays.py",
+        "tools/create_source_proof_batch.py",
+        "tools/package_skills.py",
+        "tools/validate_coverage_bundle.py"
       ]
     }
   ],
@@ -3028,6 +3041,8 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "tests/test_catalog_reference_validation.py",
+        "tools/create_repaired_skill_overlays.py",
+        "tools/create_source_proof_batch.py",
         "tools/validate_catalog.py"
       ]
     },
@@ -3204,13 +3219,30 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/skill-improvement-method.md"
       ]
     },
     {
       "review": {
         "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
         "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf"
+      },
+      "superseded_sources": [
+        "docs/coverage.md",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "tests/test_coverage_bundle.py",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py",
+        "tools/validate_coverage_bundle.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
+        "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513"
       },
       "superseded_sources": [
         "docs/development-history.md",

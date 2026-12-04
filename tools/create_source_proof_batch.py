@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a first batch of source-grounded runtime benchmark artifacts."""
+"""Record source provenance checks for a category-spread skill batch."""
 
 from __future__ import annotations
 
@@ -18,40 +18,124 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import build_catalog
 import check_benchmark_artifact
+from _bootstrap_paths import checked_path
 from _lib_b import determinism as _det
+from _trial_protocol import relative_path
+
+ARCHIVED_BATCH = "2026-04-17-first-source-proofs"
 
 
 def load_json(path: Path) -> Any:
+    """Read a UTF-8 JSON input.
+
+    Parameters
+    ----------
+    path : Path
+        Location of the JSON document.
+
+    Returns
+    -------
+    Any
+        Decoded JSON value.
+    """
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def write_json(path: Path, data: Any) -> None:
+    """Write repeatable UTF-8 JSON with sorted keys and a final newline.
+
+    Parameters
+    ----------
+    path : Path
+        Output path whose directories are created when necessary.
+    data : Any
+        JSON-serializable value to write.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def git_sha(ref: str = "HEAD") -> str:
+    """Resolve a Git reference in the collection checkout.
+
+    Parameters
+    ----------
+    ref : str
+        Git revision expression. The default resolves HEAD.
+
+    Returns
+    -------
+    str
+        Resolved object name without the command's trailing newline.
+    """
     return subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", ref], text=True).strip()
 
 
 def select_category_spread(catalog: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
+    """Select the first catalog entry in each category, up to the limit.
+
+    Parameters
+    ----------
+    catalog : list[dict]
+        Entries in their existing catalog order.
+    limit : int
+        Maximum number of selected entries. Zero selects an empty list.
+
+    Returns
+    -------
+    list[dict]
+        Selected entries in catalog order.
+
+    Raises
+    ------
+    ValueError
+        If the limit is negative.
+    """
+    if limit < 0:
+        raise ValueError("the skill limit must be non-negative")
     selected: list[dict[str, Any]] = []
     seen_categories: set[str] = set()
     for entry in catalog:
+        if len(selected) >= limit:
+            break
         if entry["category"] in seen_categories:
             continue
         selected.append(entry)
         seen_categories.add(entry["category"])
-        if len(selected) >= limit:
-            break
     return selected
 
 
 def sha256_text(text: str) -> str:
+    """Hash the UTF-8 representation of a string.
+
+    Parameters
+    ----------
+    text : str
+        Exact text to hash.
+
+    Returns
+    -------
+    str
+        Lowercase SHA-256 hexadecimal digest.
+    """
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def first_matching_line(lines: list[str], prefixes: tuple[str, ...]) -> str:
+    """Describe the first source line with a recognized prefix.
+
+    Parameters
+    ----------
+    lines : list[str]
+        Source lines in their original order.
+    prefixes : tuple[str, ...]
+        Lowercase prefixes matched after trimming each line.
+
+    Returns
+    -------
+    str
+        One-based line label. A missing match uses the original line 1 fallback.
+    """
     for index, line in enumerate(lines, 1):
         if line.strip().lower().startswith(prefixes):
             return f"line {index}"
@@ -59,6 +143,20 @@ def first_matching_line(lines: list[str], prefixes: tuple[str, ...]) -> str:
 
 
 def proof_for(entry: dict[str, Any], skill_text: str) -> dict[str, Any]:
+    """Extract provenance, activation and workflow observations from skill text.
+
+    Parameters
+    ----------
+    entry : dict
+        Catalog entry with its paths, source revision and resource flags.
+    skill_text : str
+        Exact mirrored instructions with frontmatter.
+
+    Returns
+    -------
+    dict
+        Source observations and evidence citations for the result.
+    """
     meta, body = build_catalog.parse_frontmatter(skill_text)
     headings = build_catalog.headings(body)
     activation = entry["description"].rstrip(".")
@@ -113,7 +211,22 @@ def proof_for(entry: dict[str, Any], skill_text: str) -> dict[str, Any]:
 
 
 def build_result(entry: dict[str, Any], scenario: dict[str, Any], skill_text: str) -> dict[str, Any]:
-    """Pure: construct the source-proof result payload (no I/O)."""
+    """Construct a source-proof result from the chosen entry and scenario.
+
+    Parameters
+    ----------
+    entry : dict
+        Catalog entry supplying source identity and checksums.
+    scenario : dict
+        Existing benchmark scenario with its declared ID.
+    skill_text : str
+        Exact mirrored instructions with frontmatter.
+
+    Returns
+    -------
+    dict
+        Deterministic result payload with source observations and identity.
+    """
     proof = proof_for(entry, skill_text)
     return proof | {
         "skill_id": entry["id"],
@@ -128,7 +241,26 @@ def build_result(entry: dict[str, Any], scenario: dict[str, Any], skill_text: st
 def build_transcript(
     *, batch_name: str, timestamp_utc: str, catalog_commit: str, entry: dict[str, Any], skill_text: str
 ) -> str:
-    """Pure: assemble the transcript.txt body (no I/O)."""
+    """Render the text transcript for a source-proof artifact.
+
+    Parameters
+    ----------
+    batch_name : str
+        Recorded source-proof batch name.
+    timestamp_utc : str
+        Resolved UTC timestamp for the run.
+    catalog_commit : str
+        Catalog revision recorded by the run.
+    entry : dict
+        Selected catalog entry with source provenance.
+    skill_text : str
+        Exact mirrored instructions for the line count.
+
+    Returns
+    -------
+    str
+        Deterministic transcript ending with a newline.
+    """
     return "\n".join(
         [
             f"batch: {batch_name}",
@@ -152,7 +284,18 @@ def build_transcript(
 
 
 def scenario_id_for(entry: dict[str, Any]) -> str:
-    """Pure: the conventional source-proof scenario id for an entry."""
+    """Derive the conventional source-proof scenario ID.
+
+    Parameters
+    ----------
+    entry : dict
+        Catalog entry containing the skill ID.
+
+    Returns
+    -------
+    str
+        Scenario ID prefixed with skill-proof-.
+    """
     return f"skill-proof-{entry['id']}"
 
 
@@ -166,7 +309,30 @@ def build_artifact(
     result: dict[str, Any],
     skill_text: str,
 ) -> dict[str, Any]:
-    """Pure: construct the artifact.json payload. Deterministic (no wall-clock)."""
+    """Construct repeatable source-proof artifact metadata.
+
+    Parameters
+    ----------
+    batch_name : str
+        Recorded batch name.
+    catalog_commit : str
+        Catalog revision recorded by the run.
+    entry : dict
+        Selected catalog entry and pinned source identity.
+    scenario : dict
+        Scenario with the evaluator path and objective checks.
+    timestamp_utc : str
+        Resolved UTC timestamp recorded by the run.
+    result : dict
+        Source-proof payload returned by build_result.
+    skill_text : str
+        Exact mirrored instructions for source metrics.
+
+    Returns
+    -------
+    dict
+        Artifact manifest with the original provenance classification and metrics.
+    """
     proof = {
         "observed_headings": result["observed_headings"],
         "proof_evidence": result["proof_evidence"],
@@ -245,11 +411,29 @@ def write_artifact(
     timestamp_utc: str,
     dry_run: bool = False,
 ) -> dict[str, Any]:
-    """Write the result/transcript/artifact triple for one skill. Idempotent.
+    """Write and validate a source-proof result, transcript and artifact.
 
-    With ``dry_run=True`` nothing is written; the returned dict still carries
-    the would-be paths and a synthetic ``"validation"`` entry so callers can
-    print a plan.
+    Parameters
+    ----------
+    batch_dir : Path
+        Batch directory inside the collection checkout.
+    batch_name : str
+        Recorded batch name.
+    catalog_commit : str
+        Catalog revision recorded by the run.
+    entry : dict
+        Selected catalog entry pointing to the mirrored skill.
+    scenario : dict
+        Scenario for the artifact and its validation.
+    timestamp_utc : str
+        Resolved UTC timestamp recorded by the run.
+    dry_run : bool
+        Return prospective paths and a dry-run verdict without writing.
+
+    Returns
+    -------
+    dict
+        Skill and scenario identifiers, artifact path and validation result.
     """
     run_dir = batch_dir / entry["id"] / scenario["id"]
     skill_path = ROOT / entry["mirrored_path"] / "SKILL.md"
@@ -293,11 +477,20 @@ def write_artifact(
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the public source-proof command arguments.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for source-proof previews and new output batches.
+    """
     parser = argparse.ArgumentParser(
-        description="Create source-grounded benchmark artifacts for a category-spread first batch.",
+        description="Record source provenance checks for a category-spread skill batch.",
     )
     parser.add_argument(
-        "--batch-name", default="2026-04-17-first-source-proofs", help="Calendar-qualified batch directory name."
+        "--batch-name",
+        default=ARCHIVED_BATCH,
+        help="Output batch directory name. Preview the archived batch with --dry-run.",
     )
     parser.add_argument("--limit", type=int, default=10, help="Maximum number of skills to include.")
     parser.add_argument(
@@ -318,11 +511,39 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    """Preview a source-proof batch or write it to a named directory.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Arguments excluding the program name. None reads the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for a complete batch or preview, and one for incomplete artifacts.
+
+    Raises
+    ------
+    SystemExit
+        Argparse exit for help or invalid arguments.
+    """
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.limit < 0:
+        parser.error("--limit must be non-negative")
+    try:
+        name = relative_path(args.batch_name)
+        if "/" in name:
+            raise ValueError("expected one portable directory name")
+        batch_dir = checked_path(ROOT, f"artifacts/benchmark-runs/{name}")
+    except ValueError as error:
+        parser.error(f"invalid --batch-name ({error})")
+    if not args.dry_run and name.casefold() == ARCHIVED_BATCH:
+        parser.error("the archived batch can only be previewed with --dry-run. Name a new batch with --batch-name")
 
     catalog = load_json(ROOT / "data" / "skills_catalog.json")
     scenarios = {item["id"]: item for item in load_json(ROOT / "data" / "benchmark_scenarios.json")}
-    batch_dir = ROOT / "artifacts" / "benchmark-runs" / args.batch_name
     # Determinism precedence:
     #   1. SOURCE_DATE_EPOCH env (https://reproducible-builds.org/docs/source-date-epoch/)
     #   2. Existing manifest's generated_at_utc (idempotent regeneration)

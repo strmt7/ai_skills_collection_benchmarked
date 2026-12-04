@@ -79,6 +79,14 @@ The inventory reads the manifest and package files from the same `HEAD` commit.
 It reports the source revision and provenance path, plus each file's raw SHA-256,
 Git blob and mode, and recorded normalized SHA-256.
 
+Use `python tools/create_repaired_skill_overlays.py --check` to validate the
+retained failure-derived repairs and their provenance. Regeneration reads the
+recorded failures once and resolves their scenario, dataset track, and original
+instructions before replacing the previous generated outputs. Cleanup verifies
+the recorded ownership and directory targets before removing generated files.
+Requalify a failure when its source revision is historical.
+[Repair generator](../tools/create_repaired_skill_overlays.py)
+
 ## Design from the work
 
 For each skill, establish intended users and tasks, supported versions,

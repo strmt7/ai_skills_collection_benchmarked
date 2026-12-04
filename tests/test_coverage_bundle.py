@@ -54,9 +54,13 @@ def bundle(tmp_path):
 def controlled_cli_bundle(bundle, monkeypatch):
     """Supply an exact fixture binding without a second real Git repository."""
     root, _ = bundle
-    sources = {"tools/example.py": hashlib.sha256((root / "tools/example.py").read_bytes()).hexdigest()}
+    path = root / "tools/example.py"
+
+    def fixture_sources(_root, _revision):
+        return [("tools/example.py", path, path.read_bytes())]
+
     monkeypatch.setattr(coverage, "source_revision", lambda _root: REVISION)
-    monkeypatch.setattr(coverage, "committed_tool_sources", lambda _root, _revision: sources)
+    monkeypatch.setattr(coverage, "_verified_tool_sources", fixture_sources)
     return bundle
 
 
@@ -489,6 +493,45 @@ def test_collector_rejects_raw_source_bytes_hidden_by_git_filters(
     result = json.loads(capsys.readouterr().out)
     assert "source bytes differ from the committed Git blob" in result["errors"][0]
     assert not receipt.exists()
+
+
+def test_collector_reuses_verified_commit_source_bytes(committed_tool_checkout, tmp_path, monkeypatch):
+    root = committed_tool_checkout
+    directory = tmp_path / "reports"
+    revision = coverage.source_revision(root)
+    for lane in (LINUX, WINDOWS):
+        report = directory / lane / "coverage.xml"
+        report.parent.mkdir(parents=True)
+        report.write_text(XML, encoding="utf-8")
+        observed = coverage.inspect_report(root, report, directory)
+        report.with_name(coverage.SHARD_RECEIPT).write_text(
+            json.dumps(coverage.shard_receipt(revision, lane, observed)), encoding="utf-8"
+        )
+    reads = []
+    ordinary_read = Path.read_bytes
+
+    def read_source(path):
+        if path.is_relative_to(root / "tools"):
+            reads.append(path.name)
+        return ordinary_read(path)
+
+    monkeypatch.setattr(Path, "read_bytes", read_source)
+    assert (
+        coverage.main(
+            [
+                "--root",
+                str(root),
+                "--directory",
+                str(directory),
+                "--expected-reports",
+                "2",
+                "--output",
+                str(tmp_path / "bundle.json"),
+            ]
+        )
+        == 0
+    )
+    assert sorted(reads) == ["__init__.py", "example.py"]
 
 
 def test_coverage_upload_keeps_oidc_out_of_test_jobs_and_requires_the_full_matrix():

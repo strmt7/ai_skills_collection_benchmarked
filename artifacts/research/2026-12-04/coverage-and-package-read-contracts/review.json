@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "e378f5860dfad2f6c5ffe9c9f6c3739fd759aa05",
+  "scope": "Coverage source reuse, ZIP and provenance CLI contracts, and a concise current handoff with detailed component procedures.",
+  "source_sha256": {
+    "docs/benchmarks.md": "eb7aad44cf50f917bd1032be4d5a8dd75ce7301f56955074a2f74c3aa2b6948f",
+    "docs/coverage.md": "2e7d2deaaf9b3aa56ecc5dda0411709c0e722b2da7c811c2e1099bb34155469b",
+    "docs/development-history.md": "1ad841f8f032124e2cfc4b87273fffe0d84becf06d82ae6ef01e57a63775d8b6",
+    "docs/development-implementation-guide.md": "86f61e6a63f943bcff89d14c046417060a6133914f2b2ba5c111498ed3f5c94f",
+    "docs/development-status.md": "d37910d88eb10763085f4976320882ea4c477dfdf963c836b817509d7e65b69c",
+    "docs/installation.md": "70ac216be8c993260d27f0acaa782d3bbc696a31fe9385c1ef83bc8205c9ba23",
+    "docs/skill-improvement-method.md": "a8bb7abf65c88549556e75695d53a0a5fc66949dac380b808dbee7a3da3457ce",
+    "tests/test_coverage_bundle.py": "1de48550c3e4297d7b24ff6cb7c85f2145bc1af867b5f7b3dc83ddb13eb782b2",
+    "tests/test_create_source_proof_batch.py": "ae1386b2d17242e9aaf10c69304852f945f3b1195910750edbf279842c190932",
+    "tests/test_package_skills.py": "b0af7751d28e7bccf63f9cb06f28eefe775d61122e08df3c4418bdeceefe83e7",
+    "tests/test_repair_cleanup.py": "c6505c0776222fcdbbcfd16f19696bc078521ea1efad722016cb80a1a50129f6",
+    "tools/create_repaired_skill_overlays.py": "3f4814c2a89466bced0ab811a492b7b8c960d2466288470b746facfc23a400fc",
+    "tools/create_source_proof_batch.py": "0e2ba6a6628560df0299d29ca7110fcfd27895ead14bed8531e871dd2618d1e9",
+    "tools/package_skills.py": "9290699b1f7932268b434481d6058b569c6fa3956ac2690104d75d5f31a6f82f",
+    "tools/validate_coverage_bundle.py": "979003e856e2f93cdd64a56735aa6db2b0db378e6ce1d5aab8bda7850dc5b1eb"
+  },
+  "artifacts": {
+    "collector-controls.json": "5795785ee1956942738761e569d090a778dec49cc494b7e64cf0239e50385c51",
+    "package-controls.json": "f7f346e538cc22aa147bef513bf63b4c1d62b3aae8747639bf98772feeaba958",
+    "source-proof-controls.json": "c0667c1159ed2334893fe4929c34481e835113122bd79f1583d0d2a72ccdf5b2",
+    "handoff-navigation-controls.json": "fc0ca33fca59178cb1245a7dcb2bc94fa80033a57e32100b23e5cf393197c3d9",
+    "repair-preflight-controls.json": "22fb1df6f75b47cb6ef3a3466594bdc3e66569a4a139ba2f98809665e1174add",
+    "fresh-crawler-controls.json": "65077c81a10ac5cfef64cce50822fb5c7a5ac9f10c48e2f3af895e2770e33eeb",
+    "setup-uv-cold-controls.json": "360df55fe1f935a8d67b40da70dda013947749b4e7d311b5dd6ffb743c620b2c"
+  },
+  "observations": [
+    "Collector output is byte-identical for five archived hosted reports after sharing one validated source snapshot.",
+    "The assembler and verifier include the manifest under the same uncompressed size budget.",
+    "Ordinary ZIP error status covers unsupported versions and features.",
+    "The two maintained and baseline sample archives reproduce their exact verification and extraction identities.",
+    "The source-proof CLI retains the original batch and produces byte-identical results for ten ordinary source proofs.",
+    "The handoff retains all 699 detailed component lines and both referenced compatibility anchors.",
+    "Repair preflight preserves earlier outputs on invalid input or invalid output directories and reproduces 282 retained-case outputs.",
+    "A fresh pinned Linux crawler profile qualified offline and verified an official public document over strict TLS.",
+    "The candidate setup-uv action passed a fresh public archive download with the project's configured version and official checksum.",
+    "PowerShell 7.6.9 verified exact public crawler summary fields and preserved missing partial results as null."
+  ]
+}

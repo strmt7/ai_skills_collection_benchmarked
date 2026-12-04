@@ -161,3 +161,20 @@ def test_main_dry_run_json_emits_envelope_and_writes_nothing(tmp_path, monkeypat
     assert payload["artifact_count"] == 2
     assert payload["incomplete_count"] == 0
     assert not (create_source_proof_batch.ROOT / "artifacts" / "benchmark-runs" / "pytest-fake-batch").exists()
+
+
+def test_zero_source_proof_limit_selects_no_skills(capsys):
+    assert create_source_proof_batch.main(["--dry-run", "--json", "--limit", "0"]) == 0
+    assert json.loads(capsys.readouterr().out)["artifact_count"] == 0
+
+
+@pytest.mark.parametrize("arguments", [[], ["--batch-name", "2026-04-17-first-source-proofs"]])
+def test_source_proof_cli_keeps_the_original_batch_read_only(arguments, capsys, monkeypatch):
+    def unexpected_input_read(path):
+        pytest.fail("A rejected write must stop before loading the catalog")
+
+    monkeypatch.setattr(create_source_proof_batch, "load_json", unexpected_input_read)
+    with pytest.raises(SystemExit) as error:
+        create_source_proof_batch.main(arguments)
+    assert error.value.code == 2
+    assert "archived batch can only be previewed" in capsys.readouterr().err

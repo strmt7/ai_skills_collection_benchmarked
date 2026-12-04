@@ -8,9 +8,9 @@ import json
 import math
 import re
 import subprocess
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from pathlib import Path, PurePosixPath
-from typing import Any, Protocol
+from typing import Any, NamedTuple, Protocol
 
 from _lib_b.io_utils import write_text
 from _trial_transcript import strict_json
@@ -103,9 +103,20 @@ def committed_tool_sources(root: Path, revision: str) -> dict[str, str]:
     subprocess.SubprocessError
         If Git cannot list the requested commit.
     """
+    return {name: hashlib.sha256(raw).hexdigest() for name, _, raw in _verified_tool_sources(root, revision)}
+
+
+class _Source(NamedTuple):
+    path: Path
+    sha256: str
+    lines: int
+
+
+def _verified_tool_sources(root: Path, revision: str) -> Iterator[tuple[str, Path, bytes]]:
+    """Yield each checked-out Python file after comparing its raw Git object ID."""
     algorithm = "sha1" if len(revision) == 40 else "sha256"
     files = git_output(root, "ls-tree", "-rz", revision, "--", "tools/")
-    digests: dict[str, str] = {}
+    found = False
     scope = root.resolve() / "tools"
     for entry in files.decode("utf-8").split("\0"):
         if not entry:
@@ -115,11 +126,12 @@ def committed_tool_sources(root: Path, revision: str) -> dict[str, str]:
             continue
         mode, kind, oid = metadata.split()
         source = root / name
+        resolved = source.resolve()
         if (
             kind != "blob"
             or mode not in {"100644", "100755"}
             or source.is_symlink()
-            or not source.resolve().is_relative_to(scope)
+            or not resolved.is_relative_to(scope)
         ):
             raise ValueError(f"coverage source must be a regular committed file: {name}")
         raw = source.read_bytes()
@@ -128,10 +140,10 @@ def committed_tool_sources(root: Path, revision: str) -> dict[str, str]:
         blob.update(raw)
         if blob.hexdigest() != oid:
             raise ValueError(f"coverage source bytes differ from the committed Git blob: {name}")
-        digests[name] = hashlib.sha256(raw).hexdigest()
-    if not digests:
+        found = True
+        yield name, resolved, raw
+    if not found:
         raise ValueError("no tracked Python tooling sources to measure")
-    return digests
 
 
 class CoverageElement(Protocol):
@@ -190,7 +202,9 @@ def _source_name(name: str) -> str:
     return name if name.startswith("tools/") else "tools/" + name
 
 
-def _observed_sources(root: Path, document: CoverageElement) -> tuple[dict[str, str], int, int]:
+def _observed_sources(
+    root: Path, document: CoverageElement, snapshot: dict[str, _Source] | None
+) -> tuple[dict[str, str], int, int]:
     """Bind each unique source and observed line to its actual file bytes."""
     classes = document.findall("./packages/package/classes/class")
     if not classes:
@@ -204,24 +218,30 @@ def _observed_sources(root: Path, document: CoverageElement) -> tuple[dict[str, 
         relative = _source_name(name)
         if relative in sources:
             raise ValueError(f"duplicate coverage source: {name}")
-        source = root / relative
-        resolved = source.resolve()
-        if not source.is_file() or not resolved.is_relative_to(source_scope):
-            raise ValueError(f"coverage source is absent or outside tools: {name}")
-        if resolved in resolved_sources:
+        if snapshot is None:
+            source = root / relative
+            resolved = source.resolve()
+            if not source.is_file() or not resolved.is_relative_to(source_scope):
+                raise ValueError(f"coverage source is absent or outside tools: {name}")
+            raw = source.read_bytes()
+            observed = _Source(resolved, hashlib.sha256(raw).hexdigest(), len(raw.splitlines()))
+        else:
+            cached = snapshot.get(relative)
+            if cached is None:
+                raise ValueError(f"coverage source is absent from the verified commit: {name}")
+            observed = cached
+        if observed.path in resolved_sources:
             raise ValueError(f"duplicate coverage source: {name}")
-        resolved_sources.add(resolved)
-        source_bytes = source.read_bytes()
-        line_count = len(source_bytes.splitlines())
+        resolved_sources.add(observed.path)
         seen: set[int] = set()
         for line in item.findall("./lines/line"):
             number, hits = int(line.attrib["number"]), int(line.attrib["hits"])
-            if not 1 <= number <= line_count or hits < 0 or number in seen:
+            if not 1 <= number <= observed.lines or hits < 0 or number in seen:
                 raise ValueError(f"invalid or duplicate observed line in {name}")
             seen.add(number)
             total += 1
             covered += hits > 0
-        sources[relative] = hashlib.sha256(source_bytes).hexdigest()
+        sources[relative] = observed.sha256
     return sources, total, covered
 
 
@@ -241,7 +261,9 @@ def _check_metrics(document: CoverageElement, total: int, covered: int) -> None:
         raise ValueError("declared coverage metrics disagree with observed lines")
 
 
-def inspect_report(root: Path, path: Path, directory: Path) -> dict[str, Any]:
+def inspect_report(
+    root: Path, path: Path, directory: Path, *, source_snapshot: dict[str, _Source] | None = None
+) -> dict[str, Any]:
     """Validate a native coverage report and identify its observed sources.
 
     Parameters
@@ -252,6 +274,8 @@ def inspect_report(root: Path, path: Path, directory: Path) -> dict[str, Any]:
         Cobertura XML report to inspect.
     directory : Path
         Directory containing the admitted report paths.
+    source_snapshot : dict or None
+        Verified source identities and line bounds shared by a report bundle.
 
     Returns
     -------
@@ -267,7 +291,7 @@ def inspect_report(root: Path, path: Path, directory: Path) -> dict[str, Any]:
         If the report or a measured source cannot be read.
     """
     raw, document = _report_document(path, directory)
-    sources, total, covered = _observed_sources(root, document)
+    sources, total, covered = _observed_sources(root, document, source_snapshot)
     _check_metrics(document, total, covered)
     return {
         "path": path.as_posix(),
@@ -333,6 +357,7 @@ def validate_bundle(
     revision: str,
     *,
     expected_lanes: Sequence[str] = (),
+    source_snapshot: dict[str, _Source] | None = None,
 ) -> tuple[dict[str, Any], list[str]]:
     """Verify report contents and producer receipts across a coverage bundle.
 
@@ -348,6 +373,8 @@ def validate_bundle(
         Exact commit expected in every producer receipt.
     expected_lanes : Sequence[str]
         Optional complete list of distinct matrix lanes.
+    source_snapshot : dict or None
+        Verified source identities reused by all reports in this bundle.
 
     Returns
     -------
@@ -367,7 +394,7 @@ def validate_bundle(
             errors.append("Coverage reports must match the declared matrix lanes")
     for path in paths:
         try:
-            record = inspect_report(root, path, directory)
+            record = inspect_report(root, path, directory, source_snapshot=source_snapshot)
             lane = path.parent.name
             record["producer_receipt_sha256"] = _verify_receipt(path, directory, shard_receipt(revision, lane, record))
             sources = record["source_sha256"]
@@ -434,16 +461,18 @@ def main(argv: list[str] | None = None) -> int:
     report: dict[str, Any] = {"reports": []}
     try:
         revision = source_revision(args.root)
-        sources = committed_tool_sources(args.root, revision)
+        snapshot = {
+            name: _Source(path, hashlib.sha256(raw).hexdigest(), len(raw.splitlines()))
+            for name, path, raw in _verified_tool_sources(args.root, revision)
+        }
         report, errors = validate_bundle(
-            args.root, args.directory, args.expected_reports, revision, expected_lanes=args.expected_lanes
+            args.root,
+            args.directory,
+            args.expected_reports,
+            revision,
+            expected_lanes=args.expected_lanes,
+            source_snapshot=snapshot,
         )
-        if not errors and any(
-            sources.get(name) != digest
-            for shard in report["reports"]
-            for name, digest in shard["source_sha256"].items()
-        ):
-            errors.append("Coverage reports reference sources outside the verified commit or sources changed")
         if not errors:
             if args.check:
                 if json.loads(args.output.read_text(encoding="utf-8")) != report:

@@ -1,0 +1,29 @@
+{
+  "base_git_object": "852aa4f0ad12d65a86e3ba2a51aaa2eff6366055",
+  "source_sha256": "1c35d42ca33fb78d3ac655aaa339838c317ec0d51a2c2212baa5a27135a02e8a",
+  "retained_component_text_sha256": "6fa8999ea9dee8a3133c12ef933b199ebd95526d65a211d98cb67409727ca17b",
+  "retained_component_lines": 699,
+  "original_lines": 972,
+  "current_handoff_lines": 302,
+  "reference_lines": 711,
+  "candidate_source_sha256": {
+    "docs/development-status.md": "532d2b9cf26941ac4dfa4326c16aa8477c49f0452834283b3fda252690fe0cf3",
+    "docs/development-implementation-guide.md": "df4b963283970f29c9959587119808cfa62e9a968cb5317500be39d367ebcca9"
+  },
+  "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+  "wordpiece_tokens": {
+    "original_handoff": 25455,
+    "candidate_handoff": 7548,
+    "detailed_reference": 18573,
+    "candidate_combined": 26121
+  },
+  "authored_fragment_checks": 64,
+  "root_guides_checked": 164,
+  "local_file_links_checked": {
+    "development-implementation-guide.md": 191,
+    "development-status.md": 95
+  },
+  "integrated_handoff_wordpiece_tokens": 7839,
+  "integrated_handoff_sha256": "d37910d88eb10763085f4976320882ea4c477dfdf963c836b817509d7e65b69c",
+  "integrated_reference_sha256": "86f61e6a63f943bcff89d14c046417060a6133914f2b2ba5c111498ed3f5c94f"
+}

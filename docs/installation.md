@@ -74,8 +74,9 @@ skill and file counts, and the archive `sha256`. Retain the SHA-256 from
 the original export and compare it with the `verify` report for any copy.
 The ZIP also contains a manifest with the recorded source identities and
 file digests. Verification checks the manifest, exact member sizes and
-digests before installing. A verification failure reports the error and
-returns status `1`.
+digests before installing. The 512 MiB uncompressed package limit includes
+the manifest. The CLI reports verification errors, including ZIP versions
+or features the current Python cannot read, and returns status `1`.
 
 `extract` verifies the archive and installs it at a fresh destination below
 an existing parent. POSIX extraction preserves executable permissions from

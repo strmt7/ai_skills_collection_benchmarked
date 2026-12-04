@@ -64,3 +64,86 @@ def test_artifact_parent_is_not_a_cleanup_target(monkeypatch, tmp_path):
     with pytest.raises(ValueError, match="artifact cleanup target escapes"):
         repairs.clean_generated_outputs()
     assert artifacts.is_dir()
+
+
+@pytest.mark.parametrize("kind", ["overlay-file", "artifact-file", "overlay-link"])
+def test_cleanup_rejects_invalid_output_types_before_deleting_other_outputs(monkeypatch, tmp_path, kind):
+    paths = ["included/repaired/skills/legacy", "included/repaired/skills/invalid"]
+    overlays, artifacts = prepare(monkeypatch, tmp_path, paths)
+    previous = overlays / "legacy" / "SKILL.md"
+    previous.parent.mkdir()
+    previous.write_bytes(b"earlier generated overlay\n")
+    invalid = overlays / "invalid"
+    if kind == "overlay-file":
+        invalid.write_bytes(b"ordinary file\n")
+    elif kind == "artifact-file":
+        artifacts.rmdir()
+        artifacts.write_bytes(b"ordinary file\n")
+    else:
+        unrelated = overlays / "maintained"
+        unrelated.mkdir()
+        (unrelated / "SKILL.md").write_bytes(b"separate maintained overlay\n")
+        try:
+            invalid.symlink_to(unrelated, target_is_directory=True)
+        except OSError:
+            pytest.skip("Directory symlinks are unavailable in this fixture")
+    with pytest.raises(ValueError, match="director|linked"):
+        repairs.clean_generated_outputs()
+    assert previous.read_bytes() == b"earlier generated overlay\n"
+    if kind == "overlay-link":
+        assert invalid.is_symlink()
+        assert (invalid / "SKILL.md").read_bytes() == b"separate maintained overlay\n"
+
+
+@pytest.mark.parametrize("missing", ["scenarios", "track", "original"])
+def test_regeneration_preflights_inputs_before_removing_outputs(monkeypatch, tmp_path, missing):
+    overlays, artifacts = prepare(monkeypatch, tmp_path, ["included/repaired/skills/legacy"])
+    legacy = overlays / "legacy"
+    legacy.mkdir()
+    previous = legacy / "SKILL.md"
+    previous.write_bytes(b"existing generated overlay\n")
+    retained = artifacts / "original-result.json"
+    retained.write_bytes(b"{}\n")
+    data = tmp_path / "data"
+    data.mkdir()
+    revision = "a" * 40
+    candidate = {"id": "example", "commit_sha": revision, "mirrored_path": "source/example"}
+    (data / "skills_catalog.json").write_text(json.dumps([candidate]), encoding="utf-8")
+    scenarios = [{"id": "scenario", "dataset_track_id": "track"}]
+    (data / "benchmark_scenarios.json").write_text(
+        "invalid JSON" if missing == "scenarios" else json.dumps(scenarios), encoding="utf-8"
+    )
+    (data / "benchmark_tracks.json").write_text(
+        json.dumps([] if missing == "track" else [{"id": "track"}]), encoding="utf-8"
+    )
+    artifact = {"skill_id": "example", "source_commit": revision, "scenario_id": "scenario"}
+    source_record = {"artifact_path": tmp_path / "input.json", "artifact": artifact, "result": {"inputs": {}}}
+    monkeypatch.setattr(repairs, "failed_runtime_artifacts", lambda: [source_record])
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1767000000")
+    monkeypatch.setenv("CATALOG_COMMIT", revision)
+    outcome = {"scenarios": json.JSONDecodeError, "track": KeyError, "original": FileNotFoundError}
+    with pytest.raises(outcome[missing]):
+        repairs.run()
+    assert previous.read_bytes() == b"existing generated overlay\n"
+    assert retained.read_bytes() == b"{}\n"
+
+
+def test_regeneration_uses_one_failed_artifact_scan(monkeypatch, tmp_path):
+    prepare(monkeypatch, tmp_path, [])
+    data = tmp_path / "data"
+    data.mkdir()
+    for name in ("skills_catalog.json", "benchmark_scenarios.json", "benchmark_tracks.json"):
+        (data / name).write_text("[]", encoding="utf-8")
+    scans = 0
+
+    def scan_failed_artifacts():
+        nonlocal scans
+        scans += 1
+        return []
+
+    monkeypatch.setattr(repairs, "failed_runtime_artifacts", scan_failed_artifacts)
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1767000000")
+    monkeypatch.setenv("CATALOG_COMMIT", "a" * 40)
+    manifest = repairs.run()
+    assert manifest["repairs"] == []
+    assert scans == 1

@@ -1,0 +1,29 @@
+{
+  "collection_source_revision": "87eef88b752987a5b61797facf583beb3cf84f2a",
+  "retained_failures_total": 34,
+  "current_source_failures_replayed": 32,
+  "historical_failures_not_regenerated": 2,
+  "matching_generated_file_count": 282,
+  "ordered_output_hash": "8292895b32c3237314496cfc36175c606f778aed267038777beafee1679a888a",
+  "new_counted_model_attempts": 0,
+  "dataset_fallback_invoked": false,
+  "schema_version": 1,
+  "baseline_regressions_reproduced": 7,
+  "focused_tests_passed": 31,
+  "type_targets_checked": [
+    "Linux Python 3.11",
+    "Windows Python 3.14"
+  ],
+  "archived_read_only_result_preserved": true,
+  "candidate_source_sha256": {
+    "tools/create_repaired_skill_overlays.py": "3f4814c2a89466bced0ab811a492b7b8c960d2466288470b746facfc23a400fc",
+    "tests/test_repair_cleanup.py": "c6505c0776222fcdbbcfd16f19696bc078521ea1efad722016cb80a1a50129f6",
+    "docs/skill-improvement-method.md": "a8bb7abf65c88549556e75695d53a0a5fc66949dac380b808dbee7a3da3457ce"
+  },
+  "cleanup_directory_regressions_reproduced": 3,
+  "callable_contracts": {
+    "public_callables": 21,
+    "parameter_sections": 15,
+    "return_sections": 16
+  }
+}

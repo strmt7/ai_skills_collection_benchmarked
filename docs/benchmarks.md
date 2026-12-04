@@ -10,10 +10,23 @@ A benchmark run must record the skill ID, scenario ID, source commit, dataset or
 
 ## Source skill repository proof
 
-- ID: `source-skill-repository`
-- URL: https://github.com/strmt7/ai_skills_collection_benchmarked
-- Workflow: Use the skill source repository itself as the proof fixture: inspect SKILL.md, companion resources, and source path to verify trigger, constraints, and expected artifacts.
-- Metrics: frontmatter valid, trigger derivable, proof artifact schema valid
+The `source-skill-repository` track records provenance from exact mirrored
+instructions, catalog resource declarations, and pinned upstream paths. Its
+artifacts record source citations, observed headings, activation conditions,
+and schema validation. Independent runs measure task execution.
+[Source track repository](https://github.com/strmt7/ai_skills_collection_benchmarked)
+
+Preview a new batch from the repository root with the locked Python environment.
+
+```sh
+python tools/create_source_proof_batch.py --dry-run --json \
+  --batch-name cpu-source-proof-review --limit 10
+```
+
+Remove `--dry-run` to write the named batch under `artifacts/benchmark-runs/`.
+The command selects the first skill in each catalog category up to the limit.
+A zero limit selects no entries. The archived first batch is available for
+preview only. [Artifact validator](../tools/check_benchmark_artifact.py) · [Original batch](../artifacts/benchmark-runs/2026-04-17-first-source-proofs/manifest.json)
 
 ## SWE-bench Lite
 

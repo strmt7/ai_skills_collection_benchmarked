@@ -431,6 +431,11 @@
           "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
           "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513",
           "scope": "Original result bytes reproduced across the four publisher tables and retained native controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
+          "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
+          "scope": "Source-proof generator keeps the original 31 archived files and reproduces ten source-proof results."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -641,6 +646,11 @@
           "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
           "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
           "scope": "Effective ledger operation isolation and gate eligibility at the exact UTC boundary."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
+          "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
+          "scope": "Repair preflight reads the failure inventory once and preserves the previous outputs when required inputs are invalid."
         }
       ]
     },
@@ -1064,6 +1074,11 @@
           "path": "artifacts/research/2026-12-04/setup-uv-action-refresh/review.json",
           "sha256": "c09b0e43a6e1de6eaa14d0d931f156c58f74ab08de2393b781d7b7b84a3b60b4",
           "scope": "Qualified setup-uv v10.4.2 and the public crawler summary upload in active workflows. The disabled Release definition has a pending pin."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
+          "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
+          "scope": "Coverage source reuse and fresh Linux crawler setup with a scope-verified public capture."
         }
       ]
     },
@@ -1372,6 +1387,11 @@
           "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
           "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513",
           "scope": "Current callable census and consistent documented input and output contracts for the revised verifiers."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
+          "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
+          "scope": "Consistent ZIP CLI and callable contracts, and a shorter handoff with complete component procedures."
         }
       ]
     },

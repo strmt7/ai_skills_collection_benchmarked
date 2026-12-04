@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "collection_source_revision": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+  "base_package_source_sha256": "5188ba7783a2bd83a4502a162fcb9773e2f4d5e5bbd700c9fc292d0d890760c9",
+  "candidate_package_source_sha256": "9290699b1f7932268b434481d6058b569c6fa3956ac2690104d75d5f31a6f82f",
+  "real_packages": {
+    "baseline": {
+      "collection_commit": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+      "skills": 2,
+      "files": 90,
+      "sha256": "ad740f06e96f8083d3d927c4d8198e3767e687ef4a392605fd6b54d8b0c14981",
+      "archive_bytes": 1055733,
+      "verified_and_extracted": true
+    },
+    "maintained": {
+      "collection_commit": "64ff3d3cca06992bdd40d374b7fa60f10ab984a0",
+      "skills": 2,
+      "files": 89,
+      "sha256": "4a6b735d3cbf0b0303c5de42c2c11ea65928b1e9279d4dd93b21f96abd9fa83c",
+      "variant": "maintained",
+      "archive_bytes": 1017330,
+      "verified_and_extracted": true
+    }
+  },
+  "prospective_base_tree": "59c145d81702cd8a2a10fbf639dedc115e7256a8",
+  "primary_reference": {
+    "url": "https://docs.python.org/3.14/library/zipfile.html#zipfile.ZipInfo.file_size",
+    "status_code": 200,
+    "native_result_sha256": "7fba26ebda8573046d0a7ebcc4b7467c4dd6b9dec42999ba012455ade0fa1caa",
+    "observed_statement": "Size of the uncompressed file.",
+    "matches": 5
+  },
+  "candidate_source_sha256": {
+    "tools/package_skills.py": "9290699b1f7932268b434481d6058b569c6fa3956ac2690104d75d5f31a6f82f",
+    "tests/test_package_skills.py": "b0af7751d28e7bccf63f9cb06f28eefe775d61122e08df3c4418bdeceefe83e7",
+    "docs/installation.md": "70ac216be8c993260d27f0acaa782d3bbc696a31fe9385c1ef83bc8205c9ba23"
+  },
+  "baseline_failing_regressions": 3,
+  "candidate_focused_tests_passed": 41,
+  "type_targets_checked": [
+    "Linux Python 3.11",
+    "Windows Python 3.14"
+  ],
+  "qualified_behavior": [
+    "The CLI reports unsupported ZIP versions through its ordinary error status and stream.",
+    "The assembler and verifier include package-manifest.json in the same uncompressed byte budget.",
+    "Both package variants reproduce their prior archive and extraction identities on the same commit."
+  ]
+}

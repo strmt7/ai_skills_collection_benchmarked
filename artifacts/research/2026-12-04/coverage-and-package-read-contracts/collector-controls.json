@@ -1,0 +1,16 @@
+{
+  "hosted_source_revision": "9a8727d16fc721ee66c3811a0ea8f95c6f8ef0e1",
+  "shards": 5,
+  "covered_sources": 187,
+  "exact_collector_output_sha256": "1956276e3820000e12ce4b57752cf13fd4ac85e8bfe57c19bae34fbbf0d9b1a7",
+  "baseline_failing_regressions": 1,
+  "candidate_focused_tests_passed": 52,
+  "type_targets_checked": [
+    "linux-3.11",
+    "win32-3.14"
+  ],
+  "source_file_opens": {
+    "baseline": 1124,
+    "candidate": 189
+  }
+}

@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import audit_skill_quality
 import build_catalog
 import create_independent_runtime_batch
+from _bootstrap_paths import checked_path
 from _lib_b import determinism as _det
 from _lib_b import io_utils as _io
 from _lib_b import logging_utils as _logging
@@ -42,10 +43,31 @@ LOCAL_LINK = re.compile(r"(?P<image>!)?\[(?P<label>[^\]]+)\]\((?P<target>[^)]+)\
 
 def load_json(path: Path) -> Any:
     # Kept for backward compat with any external importers.
+    """Read a UTF-8 JSON document.
+
+    Parameters
+    ----------
+    path : Path
+        Existing JSON source file.
+
+    Returns
+    -------
+    Any
+        Decoded document.
+    """
     return _io.read_json(path)
 
 
 def write_json(path: Path, data: Any) -> None:
+    """Write a deterministic JSON document.
+
+    Parameters
+    ----------
+    path : Path
+        Destination file.
+    data : Any
+        Serializable data.
+    """
     _io.write_json(path, data)
 
 
@@ -55,15 +77,53 @@ sha256_file = _sha256_file
 
 
 def yaml_scalar(value: Any) -> str:
+    """Quote a string for generated YAML frontmatter.
+
+    Parameters
+    ----------
+    value : Any
+        Source value. Falsey values render as an empty string.
+
+    Returns
+    -------
+    str
+        Quoted scalar with Unicode preserved.
+    """
     return json.dumps(str(value or ""), ensure_ascii=False)
 
 
 def is_external_link(target: str) -> bool:
+    """Identify scheme-qualified links and document fragments.
+
+    Parameters
+    ----------
+    target : str
+        Original Markdown link destination.
+
+    Returns
+    -------
+    bool
+        True for a URL scheme or a fragment-only target.
+    """
     parsed = urlparse(target)
     return bool(parsed.scheme) or target.startswith("#") or target.startswith("mailto:")
 
 
 def target_missing(skill_dir: Path, raw_target: str) -> bool:
+    """Check whether a local link resolves within the skill directory.
+
+    Parameters
+    ----------
+    skill_dir : Path
+        Original skill directory.
+    raw_target : str
+        Link destination, optionally followed by a fragment.
+
+    Returns
+    -------
+    bool
+        True when the local path is absent or resolves outside the skill directory.
+    """
     target = raw_target.split("#", 1)[0].strip()
     if not target or is_external_link(target):
         return False
@@ -76,6 +136,20 @@ def target_missing(skill_dir: Path, raw_target: str) -> bool:
 
 
 def repair_markdown_links(text: str, skill_dir: Path) -> tuple[str, list[dict[str, str]]]:
+    """Replace unresolved local links and images with explanatory text.
+
+    Parameters
+    ----------
+    text : str
+        Markdown source to inspect.
+    skill_dir : Path
+        Directory supplying its local link targets.
+
+    Returns
+    -------
+    tuple[str, list[dict]]
+        Updated Markdown and ordered repair actions.
+    """
     actions: list[dict[str, str]] = []
 
     def replace(match: re.Match[str]) -> str:
@@ -96,6 +170,20 @@ def repair_markdown_links(text: str, skill_dir: Path) -> tuple[str, list[dict[st
 
 
 def ensure_frontmatter(text: str, entry: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
+    """Provide the required skill name and description when absent.
+
+    Parameters
+    ----------
+    text : str
+        Original skill instructions.
+    entry : dict
+        Catalog entry supplying the install name and description.
+
+    Returns
+    -------
+    tuple[str, list[dict]]
+        Resulting text and any frontmatter repair action.
+    """
     if text.startswith("---\n"):
         meta, _ = build_catalog.parse_frontmatter(text)
         if meta.get("name") and meta.get("description"):
@@ -107,6 +195,13 @@ def ensure_frontmatter(text: str, entry: dict[str, Any]) -> tuple[str, list[dict
 
 
 def failed_runtime_artifacts() -> list[dict[str, Any]]:
+    """Read recorded failures from the independent runtime artifact tree.
+
+    Returns
+    -------
+    list[dict]
+        Failed artifact paths plus their original documents and result payloads.
+    """
     artifacts: list[dict[str, Any]] = []
     for artifact_path in sorted((ROOT / "artifacts" / "benchmark-runs").rglob("artifact.json")):
         artifact = load_json(artifact_path)
@@ -127,6 +222,24 @@ def failed_runtime_artifacts() -> list[dict[str, Any]]:
 
 
 def owned_overlay_target(name: str) -> Path:
+    """Resolve an owned generated overlay target from a manifest entry.
+
+    Parameters
+    ----------
+    name : str
+        Canonical repository-relative overlay directory.
+
+    Returns
+    -------
+    Path
+        Target path inside the owned overlay root.
+
+    Raises
+    ------
+    ValueError
+        If the name escapes the owned directory, identifies its root, or uses
+        a linked path or non-directory target.
+    """
     relative = PurePosixPath(name)
     target = ROOT / name
     base = REPAIRED_ROOT.resolve()
@@ -141,11 +254,27 @@ def owned_overlay_target(name: str) -> Path:
         or not resolved.is_relative_to(base)
     ):
         raise ValueError("repair cleanup target escapes the owned overlay directory")
+    target = checked_path(ROOT, name)
+    if target.exists() and not target.is_dir():
+        raise ValueError(f"repair cleanup target must be a directory: {name}")
     return target
 
 
 def generated_overlay_targets() -> set[Path]:
-    manifest_path = REPAIRED_ROOT / "manifest.json"
+    """Load the cleanup targets from this generator's ownership manifest.
+
+    Returns
+    -------
+    set[Path]
+        Previously generated overlay directories, or an empty set on first use.
+
+    Raises
+    ------
+    ValueError
+        If the manifest identifies another generator or lists an invalid target.
+    """
+    relative_manifest = (REPAIRED_ROOT / "manifest.json").relative_to(ROOT).as_posix()
+    manifest_path = checked_path(ROOT, relative_manifest)
     if not manifest_path.exists():
         return set()
     manifest = load_json(manifest_path)
@@ -155,24 +284,38 @@ def generated_overlay_targets() -> set[Path]:
 
 
 def clean_generated_outputs() -> None:
+    """Remove the validated previous generation and prepare its output roots."""
     # This generator owns only the overlays in its previous manifest. Other
     # maintained repairs share the parent and must survive regeneration.
     targets = generated_overlay_targets()
-    if ARTIFACT_ROOT.resolve() != (ROOT / "artifacts" / "repaired-skill-readiness" / RUN_NAME).resolve():
+    artifact_root = checked_path(ROOT, f"artifacts/repaired-skill-readiness/{RUN_NAME}")
+    if artifact_root != ARTIFACT_ROOT:
         raise ValueError("repair artifact cleanup target escapes its output directory")
-    if ARTIFACT_ROOT.exists() and not (REPAIRED_ROOT / "manifest.json").exists():
+    if artifact_root.exists() and not artifact_root.is_dir():
+        raise ValueError("repair artifact cleanup target must be a directory")
+    if artifact_root.exists() and not (REPAIRED_ROOT / "manifest.json").exists():
         raise ValueError("existing repair artifacts require an ownership manifest before cleanup")
     # Validate every target before deleting any of them.
     for target in targets:
         if target.exists():
             shutil.rmtree(target)
-    if ARTIFACT_ROOT.exists():
-        shutil.rmtree(ARTIFACT_ROOT)
+    if artifact_root.exists():
+        shutil.rmtree(artifact_root)
     REPAIRED_ROOT.mkdir(parents=True, exist_ok=True)
-    ARTIFACT_ROOT.mkdir(parents=True, exist_ok=True)
+    artifact_root.mkdir(parents=True, exist_ok=True)
 
 
 def copy_skill_tree(src: Path, dst: Path) -> None:
+    """Copy a resource directory while omitting Git metadata and Python caches.
+
+    Parameters
+    ----------
+    src : Path
+        Original directory to copy.
+    dst : Path
+        New destination directory.
+    """
+
     def ignore(_: str, names: list[str]) -> set[str]:
         return {name for name in names if name in {".git", "__pycache__"}}
 
@@ -180,6 +323,22 @@ def copy_skill_tree(src: Path, dst: Path) -> None:
 
 
 def copy_linked_local_targets(text: str, original_dir: Path, repaired_dir: Path) -> list[dict[str, str]]:
+    """Copy valid linked source resources into the repaired overlay.
+
+    Parameters
+    ----------
+    text : str
+        Repaired Markdown with its retained links.
+    original_dir : Path
+        Original skill root containing the local resources.
+    repaired_dir : Path
+        Destination overlay root.
+
+    Returns
+    -------
+    list[dict]
+        Recorded copy operations in link order.
+    """
     actions: list[dict[str, str]] = []
     for match in LOCAL_LINK.finditer(text):
         target = match.group("target").split("#", 1)[0].split("?", 1)[0].strip()
@@ -205,6 +364,18 @@ def copy_linked_local_targets(text: str, original_dir: Path, repaired_dir: Path)
 
 
 def repaired_path_for(entry: dict[str, Any]) -> Path:
+    """Build the owned overlay path for a catalog entry.
+
+    Parameters
+    ----------
+    entry : dict
+        Entry containing its category, subcategory and install name.
+
+    Returns
+    -------
+    Path
+        Destination under the maintained repair tree.
+    """
     return (
         REPAIRED_ROOT
         / "by-category"
@@ -223,6 +394,30 @@ def evaluate_repaired_skill(
     task_path: str,
     repair_record: dict[str, Any],
 ) -> dict[str, Any]:
+    """Evaluate the repaired package against the fixed readiness checks.
+
+    Parameters
+    ----------
+    entry : dict
+        Selected catalog entry and original source identity.
+    original : dict
+        Retained failure artifact and result.
+    repaired_dir : Path
+        Generated repair directory containing its provenance copy.
+    scenario : dict
+        Original benchmark scenario and dataset track.
+    dataset_snapshot : dict
+        Resolved dataset evidence reused for this check.
+    task_path : str
+        Original task fixture path.
+    repair_record : dict
+        Recorded source identities and applied repair actions.
+
+    Returns
+    -------
+    dict
+        Readiness inputs, outputs, metrics and citations.
+    """
     original_dir = ROOT / entry["mirrored_path"]
     original_skill = original_dir / "SKILL.md"
     repaired_skill = repaired_dir / "SKILL.md"
@@ -335,6 +530,21 @@ def write_transcript(
     repair_record: dict[str, Any],
     dataset_snapshot: dict[str, Any],
 ) -> None:
+    """Record the repair actions, dataset snapshot and readiness metrics.
+
+    Parameters
+    ----------
+    path : Path
+        Destination transcript path.
+    entry : dict
+        Catalog entry identifying the skill.
+    result : dict
+        Computed readiness result.
+    repair_record : dict
+        Detailed source and repair actions.
+    dataset_snapshot : dict
+        Retained dataset input evidence.
+    """
     lines = [
         f"Run: {RUN_NAME}",
         f"Runner: {RUNNER_ID}",
@@ -367,6 +577,32 @@ def write_artifact(
     timestamp: str,
     catalog_commit: str,
 ) -> dict[str, Any]:
+    """Write the generated readiness artifact referencing its retained evidence.
+
+    Parameters
+    ----------
+    entry : dict
+        Catalog entry for the repaired skill.
+    scenario : dict
+        Original scenario and evaluator contract.
+    original : dict
+        Retained failure artifact and result.
+    result : dict
+        Computed readiness result.
+    repair_record : dict
+        Source hashes and repair actions.
+    artifact_dir : Path
+        Destination directory for the artifact.
+    timestamp : str
+        Resolved UTC time recorded by the generator.
+    catalog_commit : str
+        Exact catalog revision recorded by the run.
+
+    Returns
+    -------
+    dict
+        Artifact metadata written to disk.
+    """
     result_path = artifact_dir / "result.json"
     repair_path = artifact_dir / "repair.json"
     artifact = {
@@ -425,6 +661,18 @@ def write_artifact(
 
 
 def render_manifest_doc(manifest: dict[str, Any]) -> str:
+    """Render the retained repair manifest as a Markdown guide.
+
+    Parameters
+    ----------
+    manifest : dict
+        Repair summary, artifact locations and individual repair records.
+
+    Returns
+    -------
+    str
+        Deterministic Markdown document.
+    """
     lines = [
         "# Repaired Skill Readiness",
         "",
@@ -491,24 +739,41 @@ def _preserve_original_provenance(*, original_skill: Path, repaired_dir: Path, s
 
 
 def run() -> dict[str, Any]:
+    """Regenerate the owned overlays from one recorded failure inventory.
+
+    Returns
+    -------
+    dict
+        Complete repair manifest shared by the overlays and readiness results.
+
+    Raises
+    ------
+    ValueError
+        If any failure applies to a historical source that needs reevaluation.
+
+    Notes
+    -----
+    Resolve the catalog, scenarios, dataset tracks, and original instructions
+    before cleaning the previous generation. Dataset fallback and generated
+    output writes run during regeneration.
+    """
     existing_manifest = REPAIRED_ROOT / "manifest.json"
     existing_timestamp = _det.existing_field(existing_manifest, "generated_at_utc")
     existing_commit = _det.existing_field(existing_manifest, "catalog_commit")
 
     catalog = {entry["id"]: entry for entry in load_json(ROOT / "data" / "skills_catalog.json")}
-    for item in failed_runtime_artifacts():
+    failed_artifacts = failed_runtime_artifacts()
+    for item in failed_artifacts:
         artifact = item["artifact"]
         entry = catalog.get(artifact["skill_id"])
         if entry is None or artifact["source_commit"] != entry["commit_sha"]:
             raise ValueError("historical runtime failure requires reevaluation before regenerating repairs")
-    clean_generated_outputs()
     scenarios = {item["id"]: item for item in load_json(ROOT / "data" / "benchmark_scenarios.json")}
     tracks = {item["id"]: item for item in load_json(ROOT / "data" / "benchmark_tracks.json")}
 
     # Deterministic timestamp & commit: prefer SOURCE_DATE_EPOCH / existing
     # manifest values; fall back to the latest commit that touched the input
     # artifact set so wall-clock noise cannot leak in.
-    failed_artifacts = failed_runtime_artifacts()
     timestamp = _det.resolve_timestamp(
         existing_manifest_value=existing_timestamp,
         fallback_epoch=lambda: _det.git_latest_commit_epoch_for(
@@ -530,6 +795,7 @@ def run() -> dict[str, Any]:
         key=lambda item: (item["artifact"]["skill_id"], item["artifact"]["scenario_id"]),
     )
 
+    repair_inputs: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any], Path, str]] = []
     for original in sorted_failed:
         skill_id = original["artifact"]["skill_id"]
         entry = catalog[skill_id]
@@ -537,6 +803,13 @@ def run() -> dict[str, Any]:
         track = tracks[scenario["dataset_track_id"]]
         original_dir = ROOT / entry["mirrored_path"]
         original_skill = original_dir / "SKILL.md"
+        original_text = original_skill.read_text(encoding="utf-8", errors="replace")
+        repair_inputs.append((original, entry, scenario, track, original_skill, original_text))
+
+    clean_generated_outputs()
+    for original, entry, scenario, track, original_skill, original_text in repair_inputs:
+        skill_id = entry["id"]
+        original_dir = original_skill.parent
         repaired_dir = repaired_path_for(entry)
         repaired_dir.mkdir(parents=True, exist_ok=True)
         _preserve_original_provenance(
@@ -545,7 +818,6 @@ def run() -> dict[str, Any]:
             skill_id=skill_id,
         )
 
-        original_text = original_skill.read_text(encoding="utf-8", errors="replace")
         text, actions = ensure_frontmatter(original_text, entry)
         text, link_actions = repair_markdown_links(text, original_dir)
         actions.extend(link_actions)
@@ -634,6 +906,7 @@ def run() -> dict[str, Any]:
 
 
 def check_outputs() -> None:
+    """Verify both retained manifests, their rendered guide, and overlay evidence."""
     manifest_path = REPAIRED_ROOT / "manifest.json"
     artifact_manifest_path = ARTIFACT_ROOT / "manifest.json"
     doc_path = ROOT / "docs" / "repaired-skill-readiness.md"
@@ -671,6 +944,13 @@ def check_outputs() -> None:
 
 
 def main() -> int:
+    """Run the requested repair regeneration or read-only verification.
+
+    Returns
+    -------
+    int
+        Zero after successful generation or verification.
+    """
     parser = argparse.ArgumentParser(
         description=(
             "Create repaired skill overlays for failed runtime-readiness "

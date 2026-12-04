@@ -766,6 +766,12 @@ def assemble(
         Include the committed maintained package for each selected ID when
         true. The default uses the source-mirror package variant.
 
+    Raises
+    ------
+    ValueError
+        If package inputs are inconsistent or the uncompressed members,
+        including the manifest, exceed the package budget.
+
     Notes
     -----
     This step writes a ZIP. `export` assembles into a private staging path,
@@ -900,6 +906,8 @@ def assemble(
         if linux_cocoindex:
             record["linux_cocoindex"] = True
         manifest = json_bytes(record)
+        if total_bytes + len(manifest) > MAX_BYTES:
+            raise ValueError("Package exceeds the resource budget")
         put(archive, MANIFEST, manifest, "100644")
 
 
@@ -1129,6 +1137,8 @@ def verify(path: Path) -> dict[str, Any]:
         If its inventory, recorded identities or resource limits are invalid.
     zipfile.BadZipFile
         If the input cannot be parsed as a ZIP.
+    NotImplementedError
+        If this Python runtime cannot read a required ZIP version or feature.
     """
     return _verify_package(path)
 
@@ -1156,6 +1166,8 @@ def extract(package: Path, destination: Path) -> dict[str, Any]:
         If the destination already exists or archive verification fails.
     zipfile.BadZipFile
         If the input cannot be parsed as a ZIP.
+    NotImplementedError
+        If this Python runtime cannot read a required ZIP version or feature.
 
     Notes
     -----
@@ -1296,6 +1308,7 @@ def main(argv: list[str] | None = None) -> int:
         ValueError,
         KeyError,
         TypeError,
+        NotImplementedError,
         zipfile.BadZipFile,
         subprocess.SubprocessError,
     ) as error:
