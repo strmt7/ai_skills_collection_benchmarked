@@ -183,13 +183,13 @@
       "license_source_sha": "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c",
       "original_path": "included/improved/skills/skill-authoring-current/provenance/original-SKILL.md",
       "overlay_path": "included/improved/skills/skill-authoring-current",
-      "overlay_sha256": "024b5254f8d75a828ba6b3f816a278b12d93089fdd6456096e43f3c0e955194b",
+      "overlay_sha256": "48c6cbe7a5e316b5f874722665ee3a600cea81bd5a67eb8f44f70211a8817ccf",
       "package_file_sha256": {
         "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
         "NOTICE.md": "b6ce94e2414e03c210def606301b71c45715e6096322022b8cf62dc4883b230d",
-        "SKILL.md": "024b5254f8d75a828ba6b3f816a278b12d93089fdd6456096e43f3c0e955194b",
+        "SKILL.md": "48c6cbe7a5e316b5f874722665ee3a600cea81bd5a67eb8f44f70211a8817ccf",
         "provenance/original-SKILL.md": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
-        "references/review-contract.md": "b94daaa2d0694b33b38bb294d6823f7b21c6e89387c63a8dc065c594124cc4ab",
+        "references/review-contract.md": "80762f8af5457168b83736f1794aad8600f98606c59a770344264a2def6f0302",
         "scripts/build_skill_review.py": "da180d53b8b422ff3562fbc8d6bc2c6247c94e1b0a14a8c83f4b77b75d39e793"
       },
       "performance_status": "unbenchmarked",

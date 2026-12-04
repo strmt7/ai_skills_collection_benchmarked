@@ -1,25 +1,30 @@
-# Offline text review
+# Review text outputs offline
 
-`scripts/build_skill_review.py` uses only Python's standard library. Input is a
-UTF-8 JSON array containing exactly `id`, `prompt`, `output_text` string fields
-per run. IDs must be unique and nonblank, at most 128 characters. Each field has
-a 65,536-character bound; the whole input is at most 2 MiB and 100 runs. Empty
-output text remains reviewable. Duplicate JSON keys are rejected.
+Save the input as a UTF-8 JSON array with exactly `id`, `prompt` and
+`output_text` string fields per record. Include one to 100 runs in a file up to
+2 MiB. IDs must be unique, nonblank and at most 128 characters. Each field can
+contain up to 65,536 characters. Empty output text is valid. Use unique JSON keys.
 
-The helper creates a new deterministic HTML file and refuses overwrites.
-`--check` compares an existing file with the same input without rewriting it.
-Candidate text is escaped, and the content security policy permits only the
-fixed script/style hashes. The page uses no remote dependencies, provider,
-server, automatic output execution or port/process manipulation.
+From the directory containing the skill's `SKILL.md`, run the bundled helper
+with Python 3.11 or newer. Use explicit input and output paths if the files
+live outside that directory.
 
-Verdicts start as `pending`; select `acceptable` or `needs_change` explicitly.
-Export downloads `feedback.json`. Each record retains the exact run ID and
-feedback, a verdict, and a `reviewed` boolean. Overall status becomes `complete`
-only when every run has an explicit verdict. This records human feedback, not
-automated correctness, token usage or benchmark scores.
+```sh
+python scripts/build_skill_review.py --input runs.json --output review.html
+python scripts/build_skill_review.py --input runs.json --output review.html --check
+```
 
-Actual Chromium controls verify hostile script-boundary text stays literal,
-quoted IDs and multiline feedback survive export, partial reviews stay pending,
-and all explicit verdicts enable completion. The helper has twelve Python tests
-covering input bounds, ambiguous JSON, active markup, collisions and freshness.
-These limited controls do not certify every browser or binary output viewer.
+The first command creates a new standalone HTML file and refuses overwrites.
+The second prints a JSON freshness result and exits `0` for a match or `1` for
+missing or different HTML. Freshness checks leave the page untouched.
+
+Open the HTML in a browser. The page displays text as data and uses only its
+bundled script and style. It runs offline without a server or external service.
+Select `acceptable` or `needs_change` for each run. Export saves `feedback.json`
+with the run IDs, verdicts, feedback and review status. A verdict remains
+pending until selected. The export becomes `complete` once every run has an
+explicit verdict.
+
+Chromium controls cover text display, quoted IDs, multiline feedback and both
+partial and completed exports. Use independent scoring for correctness and
+retain usage and timing evidence with the experiment.

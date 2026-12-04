@@ -1542,7 +1542,6 @@
         "sha256": "f5a99b028b5ed182711fa863dfe101aa289c9247024a76703d78a7e5296f65c4"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "docs/documentation-guide.md",
         "included/improved/skills/skill-authoring-current/scripts/build_skill_review.py",
         "tools/build_skill_review.py",
@@ -1558,12 +1557,24 @@
         "sha256": "3fbdf1221cff7a0b23af5aefcc4c245ee2f2af1f9b0e57c23eb70935c3617554"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "authoring-skill-progressive-disclosure",
+      "review": {
+        "path": "artifacts/research/2026-12-04/authoring-skill-progressive-disclosure/review.json",
+        "sha256": "46e72b5ffd3440739e15bc28a10c3bdf9055c84e9f1cbf91d062a0fe8eee2c9f"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "included/improved/skills/skill-authoring-current/SKILL.md",
+        "included/improved/skills/skill-authoring-current/references/review-contract.md"
+      ]
     }
   ],
-  "history_sha256": "37c1e55829e79dd5c50f1a20519b92ef69f1734278361e42fa76f8bc0e3f1c23"
+  "history_sha256": "a2cb417236a3b60080ef65d373f7455b6078b7924ee5c12f4de3c81d53d18c77"
 }

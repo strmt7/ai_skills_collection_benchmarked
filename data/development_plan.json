@@ -696,6 +696,11 @@
           "path": "artifacts/research/2026-12-04/portable-package-name-contract/review.json",
           "sha256": "ceecde0104f2accc166aaf9b60134229334a8d8d4b806e0ea2895be7c694b3e9",
           "scope": "Canonical caseless member and directory comparisons for portable ZIPs, with committed path and authored document audits."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/authoring-skill-progressive-disclosure/review.json",
+          "sha256": "46e72b5ffd3440739e15bc28a10c3bdf9055c84e9f1cbf91d062a0fe8eee2c9f",
+          "scope": "Reduce the authoring skill entrypoint and verify the optional offline review instructions."
         }
       ]
     },

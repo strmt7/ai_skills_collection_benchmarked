@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "cf090da110551a640b1f03b62b374bda556e3ca3",
+  "scope": "Reduce the authoring skill entrypoint and verify the optional offline review instructions.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "df57b46d789646a48948763166fe510ab57cc5ccf21324c452afa870f9abd66f",
+    "docs/development-history.md": "761354e84b28698bac0a7fcda51e1ac0df73c6a33e7ecbcbe916e5f6ad9b62c7",
+    "docs/development-status.md": "d1f02cd54f85e49100bb73bd6f5dbddd373f54ea8af691d74b329b09b304e367",
+    "included/improved/skills/skill-authoring-current/SKILL.md": "48c6cbe7a5e316b5f874722665ee3a600cea81bd5a67eb8f44f70211a8817ccf",
+    "included/improved/skills/skill-authoring-current/references/review-contract.md": "80762f8af5457168b83736f1794aad8600f98606c59a770344264a2def6f0302"
+  },
+  "artifacts": {
+    "controls.json": "9a4fafa5105eb915544ebde48afb39a317850fcb6596cdae91f2e17d12d0579e"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": []
+}

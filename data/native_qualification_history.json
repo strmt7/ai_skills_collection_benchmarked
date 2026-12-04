@@ -2117,6 +2117,17 @@
         "sha256": "f5a99b028b5ed182711fa863dfe101aa289c9247024a76703d78a7e5296f65c4"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/portable-package-revision-contract/review.json",
+        "sha256": "3fbdf1221cff7a0b23af5aefcc4c245ee2f2af1f9b0e57c23eb70935c3617554"
+      },
+      "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md"
       ]

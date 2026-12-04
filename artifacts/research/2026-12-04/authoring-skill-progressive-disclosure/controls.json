@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "cf090da110551a640b1f03b62b374bda556e3ca3",
+  "scope": "Reduce the authoring skill entrypoint and verify the optional offline review instructions.",
+  "official_primary_sources": [
+    {
+      "source": "agent-skills",
+      "url": "https://agentskills.io/specification",
+      "sha256": "7ee05b821f6c0e43e463ac1ac26efea6a68f72068a209401594ff59428f9ec41",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "Progressive disclosure",
+        "SKILL.md",
+        "references/"
+      ]
+    },
+    {
+      "source": "codex-skills",
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "sha256": "b00f785e5feb2b4ba17583cb01408f818c948c016069fd7c3e0524cde65efd5d",
+      "official_http_status": 200,
+      "strict_tls": true,
+      "crawler_version": "0.9.6+catalog.portable1",
+      "reviewed_statements": [
+        "SKILL.md",
+        ".agents/skills",
+        "description"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://agentskills.io/specification",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://learn.chatgpt.com/docs/build-skills",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "wordpiece_context": {
+    "base": "dcef75f0027bc019ee557e2afee508e6c01989d0",
+    "wordpiece_tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "padding": false,
+    "truncation": false,
+    "entrypoint": {
+      "before": 713,
+      "after": 450
+    },
+    "entrypoint_with_optional_review": {
+      "before": 1056,
+      "after": 818
+    }
+  },
+  "documented_command_example": {
+    "documented_commands_executed": 2,
+    "missing_page_check_status": 1,
+    "unchanged_page_check_status": 0,
+    "new_html_sha256": "405b5d63d96f61c64fd6408e99e8c3401c385621cad31a8fe5fcbb450c979101",
+    "updated_package_members": 2,
+    "unchanged_license_and_provenance_members": 3
+  },
+  "preceding_checkpoint_detached_package": {
+    "collection_commit": "cf090da110551a640b1f03b62b374bda556e3ca3",
+    "variant": "maintained",
+    "zip_sha256": "777653b3beee140b02ba4944dea40684621514defa7446bfbf7381727aceca69",
+    "manifest_files": 94,
+    "maintained_files_with_exact_mode_and_identity": 26,
+    "matching_provenance_files": 7,
+    "local_agent_entrypoint_present": true,
+    "local_provider_reference_links": 19,
+    "external_provider_sources": 15,
+    "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "unicode_installation": true
+  }
+}
