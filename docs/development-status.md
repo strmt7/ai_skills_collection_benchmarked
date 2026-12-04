@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `cf090da110551a640b1f03b62b374bda556e3ca3` as its published code baseline. The current update shortens the authoring skill and tests its optional offline review procedure. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/cf090da110551a640b1f03b62b374bda556e3ca3) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `cabe8d97a80cb27a952f19ab606642a2ecb94c75` as its published code baseline. The current update addresses Loki configuration retention and version compatibility. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/cabe8d97a80cb27a952f19ab606642a2ecb94c75) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -381,6 +381,8 @@ The source mode inventory describes the files at each pinned project tree. A mod
 4. Once the candidate passes its scoped development criteria, run confirmation on untouched tasks with the same independent score rules. Recompute comparisons and retained plots from source-bound native outcomes. [Improvement plan](improvement-plan.md)
 
 ### P3 and delivery
+
+The maintained Loki package writes `0s` for explicit zero retention across the supported profile matrix and retains the deployment defaults for omitted values. Loki 3.7.11 accepted 15 configurations and rejected a malformed duration. Both metadata database formats keep the selected object store. The scoped entrypoint uses 532 pinned WordPiece tokens. [Loki controls](../artifacts/research/2026-12-04/loki-storage-retention-contract/controls.json)
 
 The maintained authoring skill entrypoint dropped from 713 to 450 pinned WordPiece tokens. Reading the entrypoint and optional review instructions together dropped from 1,056 to 818 tokens. The documented commands generate the review and check both missing and current outputs. [Authoring controls](../artifacts/research/2026-12-04/authoring-skill-progressive-disclosure/controls.json)
 

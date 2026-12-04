@@ -689,6 +689,28 @@
       "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
       "source_file_sha256": "99e7ae998f87bb6a54ee543f84539efe8e1bc46a9da3bb7a8ed584d1f5c96428",
       "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/azure-pipelines-generator/SKILL.md"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "original_path": "included/improved/skills/loki-storage-config-current/provenance/original-SKILL.md",
+      "overlay_path": "included/improved/skills/loki-storage-config-current",
+      "overlay_sha256": "1e9b5614136daedbfd8f8a014892901dd5892f4ee1d9a297f071999ffb288075",
+      "package_file_sha256": {
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.md": "9321949416af12676d36827280af9e9a129088279f66f720e4a82f68a75696a8",
+        "SKILL.md": "1e9b5614136daedbfd8f8a014892901dd5892f4ee1d9a297f071999ffb288075",
+        "provenance/original-SKILL.md": "247b0e81a1e3815fc80fbbc2551a243d4042223d3ce46a84b3c548dff34ba8f4",
+        "provenance/original-generate_config.py": "12022ebefde4dab96fef4759d33372a6fdc9821adf59ae656e23bb4cb40addf8",
+        "scripts/generate_config.py": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e",
+        "tests/test_retention.py": "00f1398369c6adbf3f44b1c3563971c618c31affdb95d9f4b1979fe8cfab3b25"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md",
+      "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "source_file_sha256": "247b0e81a1e3815fc80fbbc2551a243d4042223d3ce46a84b3c548dff34ba8f4",
+      "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/loki-config-generator/SKILL.md"
     }
   ]
 }

@@ -1,0 +1,116 @@
+{
+  "base_phases_sha256": "cb15ec62b21d18424239264404114853d09ca7b24b9d1c91c2a0e9d15d239521",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "artifacts/research/2026-12-04/loki-storage-retention-contract/controls.json",
+          "sha256": "e95e3b350b132cd5cdba8348775f384b319044338002a5d14f6c4c91b306359c"
+        }
+      ],
+      "open_work": [
+        "Complete the remaining original resources and qualify optional storage and deployment settings separately."
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".gitignore": {
+          "sha256": "b53839a943dff8a718c517a3a0bfec2e560aafc0ddd1c5ea7e1db974eb166084",
+          "status": "pending"
+        },
+        "SKILL.md": {
+          "sha256": "247b0e81a1e3815fc80fbbc2551a243d4042223d3ce46a84b3c548dff34ba8f4",
+          "status": "pending"
+        },
+        "examples/grafana-alloy.yaml": {
+          "sha256": "8e111a0cd9b4769fd9a960bc62eb0324782f7ce411544487928a8539ed1375d5",
+          "status": "pending"
+        },
+        "examples/kubernetes-helm-values.yaml": {
+          "sha256": "76992cf0ae5a2faf8d88940403c4041a97c7ae4f5d19e97f2dbf68fcbeeafd04",
+          "status": "pending"
+        },
+        "examples/microservices-s3.yaml": {
+          "sha256": "a9683d135322e392c4fc1d84085ae2fa63b2d8c3ea2f7ae0bc3aefd001191325",
+          "status": "pending"
+        },
+        "examples/monolithic-filesystem.yaml": {
+          "review_scope": "Read the complete monolithic example and ran its exact bytes through the released Loki config checker. The enabled compactor requires a delete-request store on Loki 3.7.11.",
+          "sha256": "8eb56667ded0398f1d4419ef3e49460fd3134d6fec78f9e134b4f0e1b759cc77",
+          "status": "reviewed"
+        },
+        "examples/multi-tenant.yaml": {
+          "sha256": "e7ff26de9b055f9e2c393baab740c2519aa8c9bd4780e471e2a0565dd93f32dc",
+          "status": "pending"
+        },
+        "examples/production-tls.yaml": {
+          "sha256": "b8b56f9d93c834ae793fb1560d757ea0f20445aac9102ac4f3f2931dabe6ed22",
+          "status": "pending"
+        },
+        "examples/simple-scalable-gcs.yaml": {
+          "sha256": "8341b75a85bec641c0b2a020c7604e390a0f87d49377d2529c27118e972f7dcd",
+          "status": "pending"
+        },
+        "examples/simple-scalable-s3.yaml": {
+          "sha256": "85448ebbd753156fb789982e3d7729d95abc198f65edb0da588454d9757d1bb7",
+          "status": "pending"
+        },
+        "examples/thanos-storage-azure.yaml": {
+          "sha256": "1ca6977073fab21ca022d2cc9d8ffaed9616e8bc2b3aa06a043ba63aaace00b3",
+          "status": "pending"
+        },
+        "examples/thanos-storage-gcs.yaml": {
+          "sha256": "d8f6fe714d7800d1c7819002bb479dfbfd44cc5368351f8af976c5e5b2faaae2",
+          "status": "pending"
+        },
+        "examples/thanos-storage-s3.yaml": {
+          "sha256": "d062e3448c9b79ba3e2331cd05660ca5816f32acf9817b543e6ae660e6e76f39",
+          "status": "pending"
+        },
+        "examples/with-ruler.yaml": {
+          "sha256": "032f9534d2b067bb24176074288d1e37c49618bd79f26d8abec47816cfac85f1",
+          "status": "pending"
+        },
+        "references/best_practices.md": {
+          "sha256": "ed5cfaca8ab078fa68e82f8007da2e4a08a8b624ce1afe25dbd9eeb47aec3b1c",
+          "status": "pending"
+        },
+        "references/loki_config_reference.md": {
+          "sha256": "ff236c485b4f63585b82eb1c54ad63ff724fc8fb8bc8496ccb20195b3d689618",
+          "status": "pending"
+        },
+        "scripts/generate_config.py": {
+          "sha256": "12022ebefde4dab96fef4759d33372a6fdc9821adf59ae656e23bb4cb40addf8",
+          "status": "pending"
+        },
+        "scripts/test_generate_config.py": {
+          "sha256": "9b42e5a16317aca1a1d4b6cc4f435fba75a97c2338780d804c36b27a4321b584",
+          "status": "pending"
+        }
+      },
+      "scope": "Upstream source-tree observation only; skill quality, licensing, runtime behavior and agent efficacy remain unreviewed.",
+      "status": "in_progress"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-04/loki-storage-retention-contract/controls.json",
+          "sha256": "e95e3b350b132cd5cdba8348775f384b319044338002a5d14f6c4c91b306359c"
+        }
+      ],
+      "open_work": [
+        "Verify the detached maintained ZIP and run an independent comparison before judging agent outcomes."
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "5f7adcdf65fad4ea06986d426d1241de3a35a4c757bbbe14bb38dabb8ba4b410",
+    "skill_file_sha256": "247b0e81a1e3815fc80fbbc2551a243d4042223d3ce46a84b3c548dff34ba8f4"
+  }
+}

@@ -1568,13 +1568,30 @@
         "sha256": "46e72b5ffd3440739e15bc28a10c3bdf9055c84e9f1cbf91d062a0fe8eee2c9f"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "included/improved/skills/skill-authoring-current/SKILL.md",
         "included/improved/skills/skill-authoring-current/references/review-contract.md"
       ]
+    },
+    {
+      "id": "loki-storage-retention-contract",
+      "review": {
+        "path": "artifacts/research/2026-12-04/loki-storage-retention-contract/review.json",
+        "sha256": "38802f926c2fc97691b62664cf721f7a207e88bec7fe1dc4e149c0570780e510"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md.json",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "included/improved/skills/loki-storage-config-current/LICENSE",
+        "included/improved/skills/loki-storage-config-current/NOTICE.md",
+        "included/improved/skills/loki-storage-config-current/SKILL.md",
+        "included/improved/skills/loki-storage-config-current/provenance/original-SKILL.md",
+        "included/improved/skills/loki-storage-config-current/provenance/original-generate_config.py",
+        "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+        "included/improved/skills/loki-storage-config-current/tests/test_retention.py"
+      ]
     }
   ],
-  "history_sha256": "a2cb417236a3b60080ef65d373f7455b6078b7924ee5c12f4de3c81d53d18c77"
+  "history_sha256": "9f826e159fe8ce8ea755e8dfcaa55113a8363e44bd430e057a1f79572f02108b"
 }

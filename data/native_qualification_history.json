@@ -2131,6 +2131,17 @@
         "docs/development-history.md",
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/authoring-skill-progressive-disclosure/review.json",
+        "sha256": "46e72b5ffd3440739e15bc28a10c3bdf9055c84e9f1cbf91d062a0fe8eee2c9f"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
     }
   ]
 }

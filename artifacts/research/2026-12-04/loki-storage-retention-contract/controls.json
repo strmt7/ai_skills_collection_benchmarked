@@ -1,0 +1,251 @@
+{
+  "collection_source_revision": "cabe8d97a80cb27a952f19ab606642a2ecb94c75",
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "exact_execution_policy_passed": true,
+        "http_status": 200,
+        "source": "https://grafana.com/docs/loki/latest/configure/storage/"
+      },
+      {
+        "exact_execution_policy_passed": true,
+        "http_status": 200,
+        "source": "https://grafana.com/docs/loki/latest/operations/storage/retention/"
+      },
+      {
+        "exact_execution_policy_passed": true,
+        "http_status": 200,
+        "source": "https://grafana.com/docs/loki/latest/configure/examples/configuration-examples/"
+      }
+    ]
+  },
+  "generator_output_replay": {
+    "matching_native_config_inputs": [
+      {
+        "fixture": "loki37-monolithic-0.yaml",
+        "sha256": "144fb5fef03ca477c253674e9059abb1b339f07adcb4411e609856fe199cee06"
+      },
+      {
+        "fixture": "loki37-monolithic-default.yaml",
+        "sha256": "0b51b1201d8edd6e4a2674459d6966ae2920b5f3fcd116ac5aae31af720b98cb"
+      },
+      {
+        "fixture": "loki37-monolithic-17.yaml",
+        "sha256": "23d54bb382ee1a5233ad889033289b33e88c3e2b47c5b23fdc959a17a1dec8af"
+      },
+      {
+        "fixture": "loki37-option-monolithic-boltdb.yaml",
+        "sha256": "3c603cd75ce08b2290f7af83bacac59033e54190bf811737de6cbad2e64ad9f8"
+      },
+      {
+        "fixture": "loki37-option-monolithic-sqlite.yaml",
+        "sha256": "c280317d5a72a087fdbef12274c1fc3bd1f1d783c85fc83fe988ecd68c45a965"
+      },
+      {
+        "fixture": "loki37-simple-scalable-0.yaml",
+        "sha256": "5d9599a228ea52fd12eaefaaff7753a81968ea6790f4fed85626752ed713826a"
+      },
+      {
+        "fixture": "loki37-simple-scalable-default.yaml",
+        "sha256": "a1f546283147051e4a3f179c687af6c1cae031a731be0b23604dc4a98df032f0"
+      },
+      {
+        "fixture": "loki37-simple-scalable-17.yaml",
+        "sha256": "c1f61b50468daa2f9d0a6aa979b62d951c0f9d4e613b1bfbeaa112b330d7d36d"
+      },
+      {
+        "fixture": "loki37-option-simple-scalable-boltdb.yaml",
+        "sha256": "976d091663066914ce4236fb403be5321c3192de97071a7b4cd7d9f17ec91834"
+      },
+      {
+        "fixture": "loki37-option-simple-scalable-sqlite.yaml",
+        "sha256": "57db42019db8e8de5aff2f27edd21e43d75ecebaa24122dc7abf14fc40521bf3"
+      },
+      {
+        "fixture": "loki37-microservices-0.yaml",
+        "sha256": "0e5114d5e8ea29f02aa983e55b38f476181e87c1332b8fa29cd82921628c2b23"
+      },
+      {
+        "fixture": "loki37-microservices-default.yaml",
+        "sha256": "a4c646716329bc9cb512be45e8a6b0eb57c295790598ed9009169e243af82c38"
+      },
+      {
+        "fixture": "loki37-microservices-17.yaml",
+        "sha256": "7faf8833799dc3181da905584f3584d3c6f5ed1ee8e80db31941e65c60137163"
+      },
+      {
+        "fixture": "loki37-option-microservices-boltdb.yaml",
+        "sha256": "e855784c5f27abf627a98a8090d1a859068a3a66c101dc4cfd2ec79e547d6f3b"
+      },
+      {
+        "fixture": "loki37-option-microservices-sqlite.yaml",
+        "sha256": "dd014093ad9dc7a7bf292855acf6589d90c1af2a28641a26a27e743ce333dc6c"
+      }
+    ],
+    "qualified_generator_sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+  },
+  "maintained_generator_sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e",
+  "maintained_package_inventory": {
+    "license": "Apache-2.0",
+    "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "original_path": "included/improved/skills/loki-storage-config-current/provenance/original-SKILL.md",
+    "overlay_path": "included/improved/skills/loki-storage-config-current",
+    "overlay_sha256": "1e9b5614136daedbfd8f8a014892901dd5892f4ee1d9a297f071999ffb288075",
+    "package_file_sha256": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "NOTICE.md": "9321949416af12676d36827280af9e9a129088279f66f720e4a82f68a75696a8",
+      "SKILL.md": "1e9b5614136daedbfd8f8a014892901dd5892f4ee1d9a297f071999ffb288075",
+      "provenance/original-SKILL.md": "247b0e81a1e3815fc80fbbc2551a243d4042223d3ce46a84b3c548dff34ba8f4",
+      "provenance/original-generate_config.py": "12022ebefde4dab96fef4759d33372a6fdc9821adf59ae656e23bb4cb40addf8",
+      "scripts/generate_config.py": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e",
+      "tests/test_retention.py": "00f1398369c6adbf3f44b1c3563971c618c31affdb95d9f4b1979fe8cfab3b25"
+    },
+    "performance_status": "unbenchmarked",
+    "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md",
+    "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "source_file_sha256": "247b0e81a1e3815fc80fbbc2551a243d4042223d3ce46a84b3c548dff34ba8f4",
+    "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/loki-config-generator/SKILL.md"
+  },
+  "observed_on": "2026-12-04",
+  "official_code_sources": [
+    "https://github.com/grafana/loki/blob/v3.7.11/pkg/validation/limits.go",
+    "https://github.com/grafana/loki/blob/v3.7.11/pkg/compactor/config.go"
+  ],
+  "official_primary_sources": [
+    {
+      "crawler_version": "0.9.6+catalog.portable1",
+      "official_http_status": 200,
+      "reviewed_statements": [
+        "TSDB",
+        "Object Storage",
+        "filesystem"
+      ],
+      "sha256": "d78862176928e477f2a13436da4980497703b204422bdb960b5d586a9a96e7e7",
+      "source": "loki-storage",
+      "strict_tls": true,
+      "url": "https://grafana.com/docs/loki/latest/configure/storage/"
+    },
+    {
+      "crawler_version": "0.9.6+catalog.portable1",
+      "official_http_status": 200,
+      "reviewed_statements": [
+        "retention_enabled",
+        "delete_request_store",
+        "24h"
+      ],
+      "sha256": "c8188394c55b4fdba0adaec15a2025b8067be884b8cecf700a5bf4e78fe6955c",
+      "source": "loki-retention",
+      "strict_tls": true,
+      "url": "https://grafana.com/docs/loki/latest/operations/storage/retention/"
+    },
+    {
+      "crawler_version": "0.9.6+catalog.portable1",
+      "official_http_status": 200,
+      "reviewed_statements": [
+        "schema_config",
+        "filesystem",
+        "v13"
+      ],
+      "sha256": "b851d2aaf164de92b7e71819901d17b13a804ce6138c858d89cde763eee3297b",
+      "source": "loki-examples",
+      "strict_tls": true,
+      "url": "https://grafana.com/docs/loki/latest/configure/examples/configuration-examples/"
+    }
+  ],
+  "official_validation": {
+    "binary_sha256": "16b7d99cde375204912f33a3ab20b2e6e229128e8872e1693f12afc7e07bb67c",
+    "network_disabled_during_execution": true,
+    "release": "v3.7.11",
+    "result_by_input": {
+      "candidate/invalid-duration.yaml": {
+        "sha256": "7374c9e96c44839364631aa755fed2a1c39b5ca3688bb4d4c48b26a819a56952",
+        "status": 1
+      },
+      "candidate/loki37-microservices-0.yaml": {
+        "sha256": "0e5114d5e8ea29f02aa983e55b38f476181e87c1332b8fa29cd82921628c2b23",
+        "status": 0
+      },
+      "candidate/loki37-microservices-17.yaml": {
+        "sha256": "7faf8833799dc3181da905584f3584d3c6f5ed1ee8e80db31941e65c60137163",
+        "status": 0
+      },
+      "candidate/loki37-microservices-default.yaml": {
+        "sha256": "a4c646716329bc9cb512be45e8a6b0eb57c295790598ed9009169e243af82c38",
+        "status": 0
+      },
+      "candidate/loki37-monolithic-0.yaml": {
+        "sha256": "144fb5fef03ca477c253674e9059abb1b339f07adcb4411e609856fe199cee06",
+        "status": 0
+      },
+      "candidate/loki37-monolithic-17.yaml": {
+        "sha256": "23d54bb382ee1a5233ad889033289b33e88c3e2b47c5b23fdc959a17a1dec8af",
+        "status": 0
+      },
+      "candidate/loki37-monolithic-default.yaml": {
+        "sha256": "0b51b1201d8edd6e4a2674459d6966ae2920b5f3fcd116ac5aae31af720b98cb",
+        "status": 0
+      },
+      "candidate/loki37-option-microservices-boltdb.yaml": {
+        "sha256": "e855784c5f27abf627a98a8090d1a859068a3a66c101dc4cfd2ec79e547d6f3b",
+        "status": 0
+      },
+      "candidate/loki37-option-microservices-sqlite.yaml": {
+        "sha256": "dd014093ad9dc7a7bf292855acf6589d90c1af2a28641a26a27e743ce333dc6c",
+        "status": 0
+      },
+      "candidate/loki37-option-monolithic-boltdb.yaml": {
+        "sha256": "3c603cd75ce08b2290f7af83bacac59033e54190bf811737de6cbad2e64ad9f8",
+        "status": 0
+      },
+      "candidate/loki37-option-monolithic-sqlite.yaml": {
+        "sha256": "c280317d5a72a087fdbef12274c1fc3bd1f1d783c85fc83fe988ecd68c45a965",
+        "status": 0
+      },
+      "candidate/loki37-option-simple-scalable-boltdb.yaml": {
+        "sha256": "976d091663066914ce4236fb403be5321c3192de97071a7b4cd7d9f17ec91834",
+        "status": 0
+      },
+      "candidate/loki37-option-simple-scalable-sqlite.yaml": {
+        "sha256": "57db42019db8e8de5aff2f27edd21e43d75ecebaa24122dc7abf14fc40521bf3",
+        "status": 0
+      },
+      "candidate/loki37-simple-scalable-0.yaml": {
+        "sha256": "5d9599a228ea52fd12eaefaaff7753a81968ea6790f4fed85626752ed713826a",
+        "status": 0
+      },
+      "candidate/loki37-simple-scalable-17.yaml": {
+        "sha256": "c1f61b50468daa2f9d0a6aa979b62d951c0f9d4e613b1bfbeaa112b330d7d36d",
+        "status": 0
+      },
+      "candidate/loki37-simple-scalable-default.yaml": {
+        "sha256": "a1f546283147051e4a3f179c687af6c1cae031a731be0b23604dc4a98df032f0",
+        "status": 0
+      }
+    },
+    "zip_sha256": "85063c20203a7c1f24c2eaab3b057ae088a849118a1ee7828351785ce195af79"
+  },
+  "original_native_failure_diagnostics": {
+    "candidate/baseline-generated-filesystem.yaml": "level=error ts=2026-12-04T12:57:39.112028304Z caller=main.go:92 msg=\"validating config\" err=\"CONFIG ERROR: invalid compactor config: compactor.delete-request-store should be configured when retention is enabled\"\n",
+    "candidate/fixed-zero-microservices.yaml": "failed parsing config: fixed-zero-microservices.yaml: yaml: unmarshal errors:\n  line 73: field query_timeout not found in type querier.Config\n  line 75: field query_frontend not found in type loki.ConfigWrapper. ",
+    "candidate/fixed-zero-monolithic.yaml": "level=error ts=2026-12-04T12:57:39.301578597Z caller=main.go:92 msg=\"validating config\" err=\"CONFIG ERROR: invalid compactor config: compactor.delete-request-store should be configured when retention is enabled\"\n",
+    "candidate/fixed-zero-simple-scalable.yaml": "failed parsing config: fixed-zero-simple-scalable.yaml: yaml: unmarshal errors:\n  line 88: field query_timeout not found in type querier.Config\n  line 90: field query_frontend not found in type loki.ConfigWrapper. ",
+    "candidate/invalid-duration.yaml": "failed parsing config: invalid-duration.yaml: not a valid duration string: \"example-invalid-duration\". ",
+    "examples/monolithic-filesystem.yaml": "level=error ts=2026-12-04T12:57:38.831063812Z caller=main.go:92 msg=\"validating config\" err=\"CONFIG ERROR: invalid compactor config: compactor.delete-request-store should be configured when retention is enabled\"\n"
+  },
+  "original_zero_input_results": {
+    "microservices": "180d",
+    "monolithic": "30d",
+    "simple-scalable": "90d"
+  },
+  "schema_version": 1,
+  "scope": "Preserve explicit Loki retention durations and validate the generated storage profiles on Loki 3.7.11.",
+  "wordpiece_entrypoint_comparison": {
+    "maintained_entrypoint_tokens": 532,
+    "original_entrypoint_tokens": 5502,
+    "padding": false,
+    "truncation": false,
+    "wordpiece_tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+  }
+}

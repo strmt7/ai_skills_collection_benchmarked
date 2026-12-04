@@ -1,0 +1,301 @@
+{
+  "artifacts": {
+    "controls.json": "e95e3b350b132cd5cdba8348775f384b319044338002a5d14f6c4c91b306359c"
+  },
+  "code_read_ranges": [
+    {
+      "first_line": 11,
+      "last_line": 11,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 13,
+      "last_line": 41,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 62,
+      "last_line": 83,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 91,
+      "last_line": 91,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 109,
+      "last_line": 109,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 123,
+      "last_line": 123,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 129,
+      "last_line": 129,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 162,
+      "last_line": 162,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 184,
+      "last_line": 184,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 282,
+      "last_line": 282,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 318,
+      "last_line": 318,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 347,
+      "last_line": 347,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 382,
+      "last_line": 382,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 424,
+      "last_line": 424,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 426,
+      "last_line": 426,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 428,
+      "last_line": 440,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 450,
+      "last_line": 456,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 488,
+      "last_line": 488,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 505,
+      "last_line": 505,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 523,
+      "last_line": 523,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 610,
+      "last_line": 610,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 638,
+      "last_line": 638,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 663,
+      "last_line": 663,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 695,
+      "last_line": 695,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 700,
+      "last_line": 708,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 723,
+      "last_line": 723,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 726,
+      "last_line": 726,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 741,
+      "last_line": 741,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 752,
+      "last_line": 760,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 788,
+      "last_line": 789,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 802,
+      "last_line": 802,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 809,
+      "last_line": 809,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 845,
+      "last_line": 845,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 853,
+      "last_line": 861,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 904,
+      "last_line": 905,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 911,
+      "last_line": 911,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 921,
+      "last_line": 921,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 937,
+      "last_line": 937,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 1011,
+      "last_line": 1015,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 1083,
+      "last_line": 1084,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 1190,
+      "last_line": 1190,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 1195,
+      "last_line": 1198,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 1201,
+      "last_line": 1201,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 1203,
+      "last_line": 1203,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 1207,
+      "last_line": 1209,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    },
+    {
+      "first_line": 1213,
+      "last_line": 1216,
+      "path": "included/improved/skills/loki-storage-config-current/scripts/generate_config.py",
+      "sha256": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e"
+    }
+  ],
+  "collection_source_revision": "cabe8d97a80cb27a952f19ab606642a2ecb94c75",
+  "observed_on": "2026-12-04",
+  "original_code_read_ranges": [],
+  "schema_version": 1,
+  "scope": "Preserve explicit Loki retention durations and validate the generated storage profiles on Loki 3.7.11.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "178f7bc17641f20291fd195d0b6814a325324babc9fb39356a718b738c868e61",
+    "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md.json": "0052b04812e9a65bef7fd999c50c4f83f67b456a7e84a0f2589f03cde3ef4c02",
+    "docs/development-history.md": "9a5d8fc6e9306241ba8a29465f1f821b4187d9396cd3fd0f711dcd1b229ef6d9",
+    "docs/development-status.md": "54e0575e10203f4058faf1a7a157816c18ccfed5f84860096211731747a8b5da",
+    "included/improved/skills/loki-storage-config-current/LICENSE": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "included/improved/skills/loki-storage-config-current/NOTICE.md": "9321949416af12676d36827280af9e9a129088279f66f720e4a82f68a75696a8",
+    "included/improved/skills/loki-storage-config-current/SKILL.md": "1e9b5614136daedbfd8f8a014892901dd5892f4ee1d9a297f071999ffb288075",
+    "included/improved/skills/loki-storage-config-current/provenance/original-SKILL.md": "247b0e81a1e3815fc80fbbc2551a243d4042223d3ce46a84b3c548dff34ba8f4",
+    "included/improved/skills/loki-storage-config-current/provenance/original-generate_config.py": "12022ebefde4dab96fef4759d33372a6fdc9821adf59ae656e23bb4cb40addf8",
+    "included/improved/skills/loki-storage-config-current/scripts/generate_config.py": "f145b4ffbb186f5269633169ae13fafea6166004e93df950aa788e585d0bc80e",
+    "included/improved/skills/loki-storage-config-current/tests/test_retention.py": "00f1398369c6adbf3f44b1c3563971c618c31affdb95d9f4b1979fe8cfab3b25"
+  }
+}
