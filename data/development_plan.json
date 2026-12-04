@@ -1622,6 +1622,11 @@
           "path": "artifacts/research/2026-12-04/paired-reporting-contracts/review.json",
           "sha256": "05013c0e8b446dc06f5876dae6529df118b74acdad9fce9e94fed0560c7d6c5d",
           "scope": "Document paired reporting commands and preserve reports when a directory blocks a generated output."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/markdown-link-report-freshness/review.json",
+          "sha256": "75f244aa03dc390787764ac969e6108f76cb82cf24b105e5f35d9d6ec87799d0",
+          "scope": "Check exact Markdown report bytes and recognize the ordinary external URI schemes without case sensitivity."
         }
       ]
     },

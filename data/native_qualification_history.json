@@ -1948,6 +1948,8 @@
         "docs/improvement-plan.md",
         "docs/installation.md",
         "docs/repository-architecture-review.md",
+        "tests/test_benchmark_artifacts.py",
+        "tools/report_local_markdown_link_failures.py",
         "tools/validate_native_qualification_index.py",
         "tools/verify_dependency_lock.py",
         "tools/verify_dev_lock.py"
@@ -2200,6 +2202,7 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
+        "docs/documentation-guide.md",
         "tools/audit_skill_quality.py"
       ]
     },
@@ -2246,6 +2249,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/nextjs-turbopack-release-contract/review.json",
         "sha256": "638a0a85fa3b1633c26f6d15c9fb371c79bd072bd1b074dffe2863432d3b66d7"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/native-task-selection-commands/review.json",
+        "sha256": "2fc098ceeda6a2851e89c6594e5fc3e7b212b2b783a068b00b3f1ca9415d91ec"
       },
       "superseded_sources": [
         "docs/development-history.md",

@@ -74,11 +74,12 @@ def extract_local_links(text: str) -> list[str]:
     -------
     list[str]
         Local targets in source order, with queries and fragments removed.
+        HTTP, HTTPS and mailto schemes are matched without regard to case.
     """
     links: list[str] = []
     for raw_target in INLINE_LINK_PATTERN.findall(text):
         target = raw_target.strip().split("#", 1)[0].split("?", 1)[0]
-        if not target or target.startswith(("http://", "https://", "mailto:")):
+        if not target or target.lower().startswith(("http://", "https://", "mailto:")):
             continue
         links.append(target)
     return links
@@ -226,16 +227,33 @@ def main(argv: list[str] | None = None) -> int:
     -------
     int
         Zero on success and one when validation or publication fails.
+
+    Notes
+    -----
+    Check mode compares the recorded report bytes with the same UTF-8 output
+    used for publication. The stale diagnostic gives the first differing byte.
     """
     args = build_parser().parse_args(argv)
     try:
         rendered = render_report()
         if args.check:
-            on_disk = REPORT_PATH.read_text(encoding="utf-8") if REPORT_PATH.is_file() else ""
-            if on_disk != rendered:
+            expected = rendered.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8")
+            on_disk = b""
+            if REPORT_PATH.is_file():
+                with REPORT_PATH.open("rb") as stream:
+                    on_disk = stream.read(len(expected) + 1)
+            if on_disk != expected:
+                first_difference = next(
+                    (
+                        offset
+                        for offset, (actual, wanted) in enumerate(zip(on_disk, expected, strict=False), 1)
+                        if actual != wanted
+                    ),
+                    min(len(on_disk), len(expected)) + 1,
+                )
                 print(
                     f"FAIL: {REPORT_PATH.relative_to(ROOT).as_posix()} is stale "
-                    f"(diff: {abs(len(on_disk) - len(rendered))} bytes)",
+                    f"(first differing byte: {first_difference})",
                     file=sys.stderr,
                 )
                 return 1

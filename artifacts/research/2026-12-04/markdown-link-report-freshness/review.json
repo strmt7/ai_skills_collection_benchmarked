@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "2afa26791d1312606c2ad240b1a3f2cca504b027",
+  "scope": "Check exact Markdown report bytes and recognize the ordinary external URI schemes without case sensitivity.",
+  "source_sha256": {
+    "docs/development-history.md": "70a69cac820c44df70798bda9d007053d7c05cb75343742b93e6d46c4d46e75a",
+    "docs/development-status.md": "b10a6003b59abf33eb71953a31a22faed6b355f8dde84289c4bf89f71df01a8b",
+    "docs/documentation-guide.md": "f9e79f93bfc67c4da7b5e8536b730abae04413be7c3d44d7c7d17fc251a3eb9b",
+    "tests/test_benchmark_artifacts.py": "915f3e8178e9bc4f74e9792c919b8e0a76b1c7c237e2d3eff406d3c67c16f2fc",
+    "tools/report_local_markdown_link_failures.py": "c2d740e35e903d91ba80db869a3a54351eaf53f92734449cb6676873ed7f7d00"
+  },
+  "artifacts": {
+    "controls.json": "56aecf8e9294d1a11a2411a4640a9816bd8a255fa22697d285babc41e2a9a6f3"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/report_local_markdown_link_failures.py",
+      "first_line": 77,
+      "last_line": 77,
+      "sha256": "c2d740e35e903d91ba80db869a3a54351eaf53f92734449cb6676873ed7f7d00"
+    },
+    {
+      "path": "tools/report_local_markdown_link_failures.py",
+      "first_line": 82,
+      "last_line": 82,
+      "sha256": "c2d740e35e903d91ba80db869a3a54351eaf53f92734449cb6676873ed7f7d00"
+    },
+    {
+      "path": "tools/report_local_markdown_link_failures.py",
+      "first_line": 230,
+      "last_line": 234,
+      "sha256": "c2d740e35e903d91ba80db869a3a54351eaf53f92734449cb6676873ed7f7d00"
+    },
+    {
+      "path": "tools/report_local_markdown_link_failures.py",
+      "first_line": 240,
+      "last_line": 253,
+      "sha256": "c2d740e35e903d91ba80db869a3a54351eaf53f92734449cb6676873ed7f7d00"
+    },
+    {
+      "path": "tools/report_local_markdown_link_failures.py",
+      "first_line": 256,
+      "last_line": 256,
+      "sha256": "c2d740e35e903d91ba80db869a3a54351eaf53f92734449cb6676873ed7f7d00"
+    },
+    {
+      "path": "tests/test_benchmark_artifacts.py",
+      "first_line": 412,
+      "last_line": 433,
+      "sha256": "915f3e8178e9bc4f74e9792c919b8e0a76b1c7c237e2d3eff406d3c67c16f2fc"
+    }
+  ]
+}

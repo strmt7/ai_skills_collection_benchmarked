@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `4e9d21bdddff7461de2792099df81a5eb2c0d145` as its published code baseline. The current update verifies full TestEval receipts and reuses the last finish event per Flink job. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/4e9d21bdddff7461de2792099df81a5eb2c0d145) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `2afa26791d1312606c2ad240b1a3f2cca504b027` as its published code baseline. The current update checks exact Markdown report bytes and treats external URI scheme casing consistently. Use one development worker on `main`. The work order tracks package dependencies and owner holds. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/2afa26791d1312606c2ad240b1a3f2cca504b027) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -240,6 +240,8 @@ registry-dependent lock re-resolution step and the cached package setup path.
 [Development setup](development.md#set-up-validation-from-a-fresh-clone)
 
 ## Reporting and command examples
+
+The Markdown link report now checks exact UTF-8 bytes and names the first differing byte. Mixed-case HTTP and mail links stay outside the local target list. The 70-target retained report reproduced byte for byte. [Link report controls](../artifacts/research/2026-12-04/markdown-link-report-freshness/controls.json)
 
 The Flink comparator streams UTF-8 input files into job ID and count records. With 300,000 rows per file on Python 3.12.14, median peak memory fell from 88,444 KiB to 75,284 KiB across three runs per implementation. The commands reported identical stdout, stderr and status on the large fixture and six smaller cases. The TF-IDF loader rejects JSON exponents that overflow a finite float. [Comparison controls](../artifacts/research/2026-12-04/benchmark-comparison-input-contracts/controls.json)
 

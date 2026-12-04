@@ -63,6 +63,13 @@ list to choose code to read and test. [Python AST reference](https://docs.python
 5. Label planned checks, component qualification and counted model results
    by their actual scope. Report what the evidence measures. [Improvement plan](improvement-plan.md)
 
+The retained Markdown link report uses canonical UTF-8 bytes with LF line
+endings. Run `python tools/report_local_markdown_link_failures.py --check` to
+compare it with the output generated from recorded runtime artifacts. A stale
+report identifies the first differing byte. Run the same command without
+`--check` to regenerate the report.
+[Retained link report](local-markdown-link-failures.md)
+
 ## Reviewed public documentation patterns
 
 | Project | User entrypoint | Contributor and evidence placement |

@@ -1316,12 +1316,10 @@
       },
       "sources": [
         "docs/development-handoff.md",
-        "tests/test_benchmark_artifacts.py",
         "tests/test_native_qualification_index.py",
         "tools/archive_catalog_source.py",
         "tools/build_catalog.py",
         "tools/evaluate_external_benchmark_methods.py",
-        "tools/report_local_markdown_link_failures.py",
         "tools/run_static_benchmarks.py",
         "tools/validate_agent_tool_policy.py",
         "tools/validate_source_lock.py"
@@ -1596,7 +1594,6 @@
         "sha256": "717b524a917d1eb70078757b27cf2f5c68f66fed47bf9ae4ee7d9c36bbd7c0e2"
       },
       "sources": [
-        "docs/documentation-guide.md",
         "tests/test_code_review_coverage.py",
         "tools/audit_trial_partitions.py",
         "tools/check_benchmark_artifact.py",
@@ -1656,8 +1653,6 @@
       },
       "sources": [
         "docs/benchmark-execution-plan.md",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/research-skillsbench-flink.md",
         "tests/test_reconstruct_skillsbench_flink.py",
         "tests/test_select_testeval_tasks.py",
@@ -1665,7 +1660,21 @@
         "tools/select_swe_skills_tasks.py",
         "tools/select_testeval_tasks.py"
       ]
+    },
+    {
+      "id": "markdown-link-report-freshness",
+      "review": {
+        "path": "artifacts/research/2026-12-04/markdown-link-report-freshness/review.json",
+        "sha256": "75f244aa03dc390787764ac969e6108f76cb82cf24b105e5f35d9d6ec87799d0"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/documentation-guide.md",
+        "tests/test_benchmark_artifacts.py",
+        "tools/report_local_markdown_link_failures.py"
+      ]
     }
   ],
-  "history_sha256": "1a85bb5a6e99c40621ceb1bd8a41018ea3091bce7d1bfe331c520d72c8c514f3"
+  "history_sha256": "694817769c12b35f7a34edee739f204cbe7346413a644ad6f43eb55c916c12f6"
 }

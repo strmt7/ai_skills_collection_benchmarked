@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "2afa26791d1312606c2ad240b1a3f2cca504b027",
+  "scope": "Check exact Markdown report bytes and recognize the ordinary external URI schemes without case sensitivity.",
+  "official_primary_sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc3986.html",
+      "sha256": "30f66419b091485146013c59715fe93ea86a0132a95de119b99805ad9f40a916",
+      "http_status": 200,
+      "reviewed_statements": [
+        "scheme names",
+        "lowercase",
+        "case-insensitive"
+      ]
+    },
+    {
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "sha256": "b9f55f0c0696d88167087128f2412bb56168d289f6680618794ddbc674fef5db",
+      "http_status": 200,
+      "reviewed_statements": [
+        "Path.read_bytes",
+        "Path.read_text",
+        "binary"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://www.rfc-editor.org/rfc/rfc3986.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "recorded_report": {
+    "identical_command_cases": 4,
+    "rendered_report_sha256": "04e6c64b6b3f87d4bb4bb9f6cb248cb995432eed76b4ff6a0ecc78f8c6597a23",
+    "rendered_report_bytes": 32989
+  },
+  "byte_contract": {
+    "before": {
+      "mode": "original",
+      "reported_targets": [
+        "hTTps://example.com/guide",
+        "mAiLtO:operator@example.com",
+        "docs/guide.md"
+      ],
+      "freshness": {
+        "same_size_edit": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "FAIL: report.md is stale (diff: 0 bytes)"
+        },
+        "crlf": {
+          "exit": 0,
+          "stdout": "OK: report.md is current",
+          "stderr": ""
+        },
+        "identical": {
+          "exit": 0,
+          "stdout": "OK: report.md is current",
+          "stderr": ""
+        }
+      }
+    },
+    "after": {
+      "mode": "candidate",
+      "reported_targets": [
+        "docs/guide.md"
+      ],
+      "freshness": {
+        "same_size_edit": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "FAIL: report.md is stale (first differing byte: 1)"
+        },
+        "crlf": {
+          "exit": 1,
+          "stdout": "",
+          "stderr": "FAIL: report.md is stale (first differing byte: 6)"
+        },
+        "identical": {
+          "exit": 0,
+          "stdout": "OK: report.md is current",
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "repository_file_attributes": {
+    "path": "docs/local-markdown-link-failures.md",
+    "text": true,
+    "eol": "lf"
+  },
+  "focused_tests_passed": 70
+}

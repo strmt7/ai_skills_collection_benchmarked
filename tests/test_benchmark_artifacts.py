@@ -409,6 +409,28 @@ def test_extract_local_links_ignores_urls_images_and_mailto():
     assert report_local_markdown_link_failures.extract_local_links(text) == ["docs/ok.md"]
 
 
+def test_local_links_ignore_case_in_external_schemes():
+    text = "[guide](hTTps://example.com/guide) [mail](mAiLtO:operator@example.com) [local](Docs/Guide.md#start)"
+    assert report_local_markdown_link_failures.extract_local_links(text) == ["Docs/Guide.md"]
+
+
+@pytest.mark.parametrize(
+    ("contents", "offset"),
+    [(b"daf\xc3\xa9\nsecond\n", 1), (b"caf\xc3\xa9\r\nsecond\r\n", 6), (b"caf\xc3\xa9\nsecond\n+", 14)],
+)
+def test_link_report_check_identifies_the_first_differing_byte(tmp_path, monkeypatch, capsys, contents, offset):
+    module = report_local_markdown_link_failures
+    output = tmp_path / "report.md"
+    output.write_bytes(contents)
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "REPORT_PATH", output)
+    monkeypatch.setattr(module, "render_report", lambda: "café\nsecond\n")
+
+    assert module.main(["--check"]) == 1
+    assert capsys.readouterr().err == f"FAIL: report.md is stale (first differing byte: {offset})\n"
+    assert output.read_bytes() == contents
+
+
 def test_extract_local_links_is_idempotent_and_deterministic():
     text = "[one](a.md) [two](b.md) [one-again](a.md)"
     first = report_local_markdown_link_failures.extract_local_links(text)
