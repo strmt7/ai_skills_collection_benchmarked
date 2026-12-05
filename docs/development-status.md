@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `28c481b05f60a3b3fe58aaf9e056cd4565a8126a` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/28c481b05f60a3b3fe58aaf9e056cd4565a8126a) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [CPU continuation sequence](improvement-plan.md#cpu-continuation-sequence)
+This handoff uses `3bdf494b8cc004487730fd3b91d43dfe9ee76fe8` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/3bdf494b8cc004487730fd3b91d43dfe9ee76fe8) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [CPU continuation sequence](improvement-plan.md#cpu-continuation-sequence)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `28c481b05f60a3b3fe58aaf9e056cd4565a8126a` as its published ba
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+Maintained-overlay direct calls reject ambiguous selected records and malformed or duplicated current catalog identities. All 16 metadata regressions and 40 existing overlay tests passed. The exact 673-entry catalog and 35-record overlay manifest remained unchanged; five valid and existing diagnostic outcomes matched, including a repeated selection of the wiki-changelog package. No provenance, package admission, or evaluation result changed. [Overlay metadata controls](../artifacts/research/2026-12-05/overlay-metadata-contracts/controls.json)
 
 Complete upstream skill snapshots now reuse directory path ranges and same-named entrypoint indexes. A 200-skill synthetic comparison over 1,623 captured entries reduced full entry enumeration from 417,484 to 1,623. All comparison records and direct captured-order inventories matched; the incomplete-tree fallback stays unchanged. All 24 focused comparison tests passed without network or model execution. [Upstream snapshot controls](../artifacts/research/2026-12-05/upstream-skill-snapshot-index/controls.json)
 
@@ -61,11 +63,11 @@ The effective ledger and the work order distinguish research, implementation, an
 
 ## Callable and documentation review
 
-The static import inventory parsed 56,472 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/upstream-skill-snapshot-index/controls.json)
+The static import inventory parsed 56,670 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/overlay-metadata-contracts/controls.json)
 
-The syntax audit inspected 1,411 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 549,401 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. This is parse-only coverage, not manual review or runtime validation. [Syntax controls](../artifacts/research/2026-12-05/upstream-skill-snapshot-index/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
+The syntax audit inspected 1,412 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 549,673 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. This is parse-only coverage, not manual review or runtime validation. [Syntax controls](../artifacts/research/2026-12-05/overlay-metadata-contracts/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
 
-At `28c481b0`, 750 of 1,221 public Python callables had docstrings, 437 had parameter sections, and 481 had return or yield sections. 78 command entry points were missing an applicable section. The source review matched 31,667 of 553,888 tracked source lines across 179 of 2,021 recognized source files, with 126 files fully covered. An additional 1,534 reviewed lines in 19 other text files are reported separately. Within recognized source, tools have 20,845/56,472 reviewed lines; immutable mirrors have 858/392,499. Mirrors remain read-only and the whole-source and callable review remains incomplete. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
+At `3bdf494b`, 758 of 1,221 public Python callables had docstrings, 447 had parameter sections, and 491 had return or yield sections. 78 command entry points were missing an applicable section. The source review matched 32,393 of 554,160 tracked source lines across 180 of 2,022 recognized source files, with 128 files fully covered. An additional 1,534 reviewed lines in 19 other text files are reported separately. Within recognized source, tools have 21,497/56,670 reviewed lines; immutable mirrors have 858/392,499. Mirrors remain read-only and the whole-source and callable review remains incomplete. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
 
 ## Installation and developer setup review
 

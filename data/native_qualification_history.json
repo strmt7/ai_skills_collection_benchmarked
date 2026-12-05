@@ -1934,6 +1934,7 @@
         "tests/test_report_publisher_cohort.py",
         "tools/manage_improvement_ledger.py",
         "tools/report_publisher_cohort.py",
+        "tools/validate_improved_skills.py",
         "tools/validate_native_qualification_index.py"
       ]
     },
@@ -2855,6 +2856,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/chart-input-streaming-contracts/review.json",
         "sha256": "7abf2a140f9d0cfc8ed0c5c39adb4f590c78f89ee8afec1423fc46d80af9da90"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/upstream-skill-snapshot-index/review.json",
+        "sha256": "1c76d8fd4c72ab5cc368221393d755455677dab3bf7e0f1a12f8f27239f70a6e"
       },
       "superseded_sources": [
         "docs/development-history.md",

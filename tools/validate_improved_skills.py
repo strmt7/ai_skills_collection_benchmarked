@@ -70,7 +70,8 @@ def refresh_packages(manifest: Any, skill_ids: list[str], root: Path) -> dict[st
     manifest : Any
         Parsed overlay manifest containing the selected skill records.
     skill_ids : list[str]
-        Exact catalog IDs to refresh. Repeated IDs are processed once.
+        Exact nonempty catalog IDs to refresh. Repeated selections are processed
+        once; each selected ID must identify a single manifest record.
     root : Path
         Collection checkout containing the selected packages.
 
@@ -88,6 +89,10 @@ def refresh_packages(manifest: Any, skill_ids: list[str], root: Path) -> dict[st
     """
     if not isinstance(manifest, dict) or not isinstance(manifest.get("skills"), list):
         raise ValueError("Overlay manifest must contain a skills list")
+    if not isinstance(skill_ids, list) or not skill_ids:
+        raise ValueError("select at least one overlay skill ID")
+    if any(not isinstance(skill_id, str) or not skill_id.strip() for skill_id in skill_ids):
+        raise ValueError("overlay skill IDs must be nonempty strings")
     candidate = copy.deepcopy(manifest)
     selected = set(skill_ids)
     records = [
@@ -95,11 +100,12 @@ def refresh_packages(manifest: Any, skill_ids: list[str], root: Path) -> dict[st
         for item in candidate["skills"]
         if isinstance(item, dict) and isinstance(item.get("skill_id"), str) and item["skill_id"] in selected
     ]
-    missing = selected - {item["skill_id"] for item in records}
+    record_ids = [item["skill_id"] for item in records]
+    missing = selected - set(record_ids)
     if missing:
         raise ValueError("unknown overlay skill IDs: " + ", ".join(sorted(missing)))
-    if not selected:
-        raise ValueError("select at least one overlay skill ID")
+    if len(record_ids) != len(set(record_ids)):
+        raise ValueError("selected overlay skill IDs must identify unique manifest records")
     for item in records:
         skill_id = item["skill_id"]
         overlay = checked_path(root, item["overlay_path"])
@@ -183,7 +189,8 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
     manifest : Any
         Decoded overlay manifest with the current package records.
     catalog : list[dict[str, Any]]
-        Catalog entries identifying original sources and immutable mirrors.
+        Catalog entries identifying unique current source IDs, commit identities
+        and immutable mirrors.
     root : Path
         Collection checkout for repository-relative source and package paths.
 
@@ -197,7 +204,21 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
         return ["overlay manifest must be an object"]
     if not has_supported_manifest_version(manifest):
         errors.append("unsupported manifest_version")
-    by_id = {entry["id"]: entry for entry in catalog}
+    if not isinstance(catalog, list):
+        return [*errors, "catalog must be a list of source records"]
+    by_id: dict[str, dict[str, Any]] = {}
+    for entry in catalog:
+        if (
+            not isinstance(entry, dict)
+            or not isinstance(entry.get("id"), str)
+            or not entry["id"].strip()
+            or not isinstance(entry.get("commit_sha"), str)
+            or not entry["commit_sha"].strip()
+        ):
+            return [*errors, "catalog records must have nonempty id and commit_sha strings"]
+        if entry["id"] in by_id:
+            return [*errors, f"duplicate catalog skill: {entry['id']}"]
+        by_id[entry["id"]] = entry
     try:
         by_version = {(entry["id"], entry["commit_sha"]): entry for entry in historical_entries(root)}
     except (OSError, ValueError) as exc:
@@ -211,7 +232,7 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
         if not isinstance(item, dict) or not isinstance(item.get("skill_id"), str):
             errors.append("each overlay record must be an object with a string skill_id")
             continue
-        skill_id = item.get("skill_id")
+        skill_id: str = item["skill_id"]
         if skill_id in seen:
             errors.append(f"duplicate overlay: {skill_id}")
         seen.add(skill_id)

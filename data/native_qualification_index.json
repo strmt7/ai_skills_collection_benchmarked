@@ -1085,7 +1085,6 @@
       "sources": [
         "tools/validate_catalog.py",
         "tests/test_catalog_reference_validation.py",
-        "tools/validate_improved_skills.py",
         "tests/test_improved_skills.py"
       ]
     },
@@ -1938,12 +1937,23 @@
         "sha256": "1c76d8fd4c72ab5cc368221393d755455677dab3bf7e0f1a12f8f27239f70a6e"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_upstream_skill_snapshot_index.py",
         "tools/compare_upstream_skill_trees.py"
       ]
+    },
+    {
+      "id": "overlay-metadata-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/overlay-metadata-contracts/review.json",
+        "sha256": "c951e48e77da90e5e296f7b02659812fd605c7f05df01527c3de9d3124ce8247"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_overlay_metadata_contracts.py",
+        "tools/validate_improved_skills.py"
+      ]
     }
   ],
-  "history_sha256": "08ee3691e65b25db13ea5cc8171b748f6649f8020425486ef5e2bf86e191b2cc"
+  "history_sha256": "ba46cbdf15a34ec7176fd9d03ab51bb6cd6fccdfce8f2fbe9c62813927dd4682"
 }

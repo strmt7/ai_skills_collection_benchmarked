@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "3bdf494b8cc004487730fd3b91d43dfe9ee76fe8",
+  "scope": "Reject ambiguous maintained-overlay selections and malformed current catalog identities while preserving validated package and provenance results.",
+  "source_sha256": {
+    "docs/development-history.md": "721196cf41b76a8c116b12358ee9387e3ad1ef17415661b5f16247f06d0116a8",
+    "docs/development-status.md": "09db7a60da88b66df1bb5b14ef758870558237b7dd63987653ba789bb45b068c",
+    "tests/test_overlay_metadata_contracts.py": "d0d6739223c1ddc01448a019700db595a0d258b4bf5ef68b2b8bcef432d8f49c",
+    "tools/validate_improved_skills.py": "d620c90d2b868d246daffbc759dc446c9bddf3e1328f4df12c411cc7207421fd"
+  },
+  "artifacts": {
+    "controls.json": "6c359cc33182a515bc4f8e2032439fd9c5504c3fed0977251f1ab0ed788f712a"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/validate_improved_skills.py",
+      "first_line": 1,
+      "last_line": 370,
+      "sha256": "ae7eabffbfa846fa3f78db265bccf938e2492ea3238334c5e52c74566a6ad21c"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/validate_improved_skills.py",
+      "first_line": 1,
+      "last_line": 391,
+      "sha256": "d620c90d2b868d246daffbc759dc446c9bddf3e1328f4df12c411cc7207421fd"
+    },
+    {
+      "path": "tests/test_overlay_metadata_contracts.py",
+      "first_line": 1,
+      "last_line": 44,
+      "sha256": "d0d6739223c1ddc01448a019700db595a0d258b4bf5ef68b2b8bcef432d8f49c"
+    }
+  ]
+}
