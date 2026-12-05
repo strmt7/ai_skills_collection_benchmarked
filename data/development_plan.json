@@ -1842,6 +1842,11 @@
           "path": "artifacts/research/2026-12-05/review-report-scope-contracts/review.json",
           "sha256": "e2c83507c26337590040bbb589bd63d0b1959a6757738c3ec5bf96d96a2ca64f",
           "scope": "Separate review denominators, validate gap cursors and independent work-order records, and retain exact prior doc-only source ranges."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/paired-outcome-numerical-contracts/review.json",
+          "sha256": "079098b9f173836c94fca2c987d8fec8259fc37d43df4c9e75c54263112e45dd",
+          "scope": "Reuse exact binomial tails and confidence bounds while validating direct paired report inputs without changing scoring."
         }
       ]
     },

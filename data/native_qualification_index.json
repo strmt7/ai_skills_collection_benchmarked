@@ -1422,7 +1422,6 @@
         "docs/research-eval-harness-sampling.md",
         "tests/test_eval_harness_sampling_receipt.py",
         "tests/test_summarize_agent_trials.py",
-        "tools/analyze_paired_task_outcomes.py",
         "tools/summarize_agent_trials.py",
         "tools/summarize_best_of_k.py"
       ]
@@ -1904,8 +1903,6 @@
         "sha256": "e2c83507c26337590040bbb589bd63d0b1959a6757738c3ec5bf96d96a2ca64f"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/improvement-plan.md",
         "tests/test_code_review_coverage.py",
         "tests/test_development_plan_report.py",
@@ -1914,7 +1911,20 @@
         "tools/report_code_review_coverage.py",
         "tools/report_development_plan.py"
       ]
+    },
+    {
+      "id": "paired-outcome-numerical-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/paired-outcome-numerical-contracts/review.json",
+        "sha256": "079098b9f173836c94fca2c987d8fec8259fc37d43df4c9e75c54263112e45dd"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tools/analyze_paired_task_outcomes.py"
+      ]
     }
   ],
-  "history_sha256": "da7b3dca3554bb04fc1756bc699f518868dc8e3735e07755ee3db04bb6fd67cc"
+  "history_sha256": "779dac78ce8e12e2a6948680132bdc8c7c9106f80d368b63c4681e09bc5d39d6"
 }

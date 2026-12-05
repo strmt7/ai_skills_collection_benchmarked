@@ -318,3 +318,61 @@ def test_interval_matches_independent_beta_quantile_reference(
     assert float(upper) >= reference_upper - 1e-12
     assert float(lower) == pytest.approx(reference_lower, abs=5e-10)
     assert float(upper) == pytest.approx(reference_upper, abs=5e-10)
+
+
+@pytest.mark.parametrize("wins, losses", [(0, 1000), (1, 999), (499, 501), (500, 500), (999, 1), (1000, 0)])
+def test_exact_large_tails_match_independent_integer_sums(wins, losses):
+    n = wins + losses
+    denominator = 1 << n
+    upper = sum(math.comb(n, k) for k in range(wins, n + 1))
+    lower = sum(math.comb(n, k) for k in range(min(wins, losses) + 1))
+    assert target.exact_p_value(wins, losses, "greater") == Fraction(upper, denominator)
+    assert target.exact_p_value(wins, losses, "two-sided") == min(Fraction(1), Fraction(2 * lower, denominator))
+
+
+def test_interval_reuses_identical_exact_bounds(monkeypatch):
+    original = target._binomial_upper
+    seen = []
+
+    def bound(successes, n, tail):
+        seen.append(successes)
+        return original(successes, n, tail)
+
+    monkeypatch.setattr(target, "_binomial_upper", bound)
+    lower, upper = target.paired_difference_interval(3, 3, 10, Fraction(1, 20), 2)
+    assert lower == -upper
+    assert seen == [3, 7]
+
+
+@pytest.mark.parametrize("task_count", [True, 1.0])
+def test_analysis_rejects_noninteger_task_counts(task_count):
+    report = task_report([("task_passed", "task_passed")])
+    report["task_count"] = task_count
+    with pytest.raises(ValueError, match="verified tasks"):
+        target.analyze(report, analysis_plan())
+
+
+@pytest.mark.parametrize("repetition", [True, 1.0])
+def test_analysis_rejects_noninteger_repetition(repetition):
+    report = task_report([("task_passed", "task_passed")])
+    report["tasks"][0]["attempts"][0]["repetition"] = repetition
+    with pytest.raises(ValueError, match="exactly one matched"):
+        target.analyze(report, analysis_plan())
+
+
+def test_analysis_rejects_invalid_direct_condition_definitions():
+    report = task_report([("task_passed", "task_passed")])
+    report["condition_definitions"] = ["default", "candidate"]
+    with pytest.raises(ValueError, match="not both"):
+        target.analyze(report, analysis_plan())
+
+
+def test_analysis_rejects_whitespace_only_identities():
+    report = task_report([("task_passed", "task_passed")])
+    report["tasks"][0]["task_id"] = " "
+    with pytest.raises(ValueError, match="unique"):
+        target.analyze(report, analysis_plan())
+    report["tasks"][0]["task_id"] = "task"
+    report["tasks"][0]["attempts"][0]["provider_model_snapshot"] = " "
+    with pytest.raises(ValueError, match="snapshot identifier"):
+        target.analyze(report, analysis_plan())

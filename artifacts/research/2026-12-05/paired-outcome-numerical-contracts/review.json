@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "02bacc6ccf5a23c96621c6cd1958d3aa1204a116",
+  "scope": "Reuse exact binomial tails and confidence bounds while validating direct paired report inputs without changing scoring.",
+  "source_sha256": {
+    "docs/development-history.md": "6904bd4e75e510e90c5632b5f5e5abce06e5822d726918661e36ebdd2a18bfea",
+    "docs/development-status.md": "4a381fffedb5636133a454956ee8ddcb30efb62623341ce9a921b7a23bfcd4b3",
+    "tests/test_analyze_paired_task_outcomes.py": "ae66dc19e4d1c6acd49415fb42edc6b8f716864cbe3c2f8696fcbe3b1edee95f",
+    "tools/analyze_paired_task_outcomes.py": "033a0f46554abf98bfcc152c9b967978d4a06debc84e377f48284d107fcf3f13"
+  },
+  "artifacts": {
+    "controls.json": "bcffd7ae1357ba20a8abaa36d25bdb1694b8ac1a1c41b24fbcb82f9a359d9e9e"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "first_line": 1,
+      "last_line": 374,
+      "sha256": "f31d69c1bd9b05523f140cca70885ce3afbaa70e7ad59f2dfe433df35e22760d"
+    },
+    {
+      "path": "tests/test_analyze_paired_task_outcomes.py",
+      "first_line": 1,
+      "last_line": 320,
+      "sha256": "6b833b47eaa7fed2c89571b26822deb5a094e5a29f8245cfc7aaf1f23f81265b"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "first_line": 1,
+      "last_line": 401,
+      "sha256": "033a0f46554abf98bfcc152c9b967978d4a06debc84e377f48284d107fcf3f13"
+    },
+    {
+      "path": "tests/test_analyze_paired_task_outcomes.py",
+      "first_line": 1,
+      "last_line": 378,
+      "sha256": "ae66dc19e4d1c6acd49415fb42edc6b8f716864cbe3c2f8696fcbe3b1edee95f"
+    }
+  ]
+}

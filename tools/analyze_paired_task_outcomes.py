@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 from collections import Counter
 from fractions import Fraction
 from pathlib import Path
@@ -76,6 +75,17 @@ def parse_plan(data: Any) -> dict[str, Any]:
     return data
 
 
+def _binomial_prefix(n: int, maximum: int) -> int:
+    """Sum exact binomial coefficients from zero through the requested index."""
+    if maximum < 0:
+        return 0
+    coefficient = total = 1
+    for k in range(1, maximum + 1):
+        coefficient = coefficient * (n - k + 1) // k
+        total += coefficient
+    return total
+
+
 def exact_p_value(candidate_only: int, baseline_only: int, alternative: str) -> Fraction:
     """Compute the exact conditional tail under equal discordant probabilities.
 
@@ -105,11 +115,16 @@ def exact_p_value(candidate_only: int, baseline_only: int, alternative: str) -> 
         raise ValueError("Unsupported discordance count or alternative")
     if not n:
         return Fraction(1)
+    denominator = 1 << n
     if alternative == "greater":
-        numerator = sum(math.comb(n, k) for k in range(candidate_only, n + 1))
+        # Symmetry and the exact complement choose the shorter integer sum.
+        if candidate_only <= baseline_only:
+            numerator = denominator - _binomial_prefix(n, candidate_only - 1)
+        else:
+            numerator = _binomial_prefix(n, baseline_only)
     else:
-        numerator = min(1 << n, 2 * sum(math.comb(n, k) for k in range(min(candidate_only, baseline_only) + 1)))
-    return Fraction(numerator, 1 << n)
+        numerator = min(denominator, 2 * _binomial_prefix(n, min(candidate_only, baseline_only)))
+    return Fraction(numerator, denominator)
 
 
 # Fixed dyadic grid makes the exact binomial-tail comparisons reproducible.
@@ -188,10 +203,11 @@ def paired_difference_interval(
     # Four one-sided binomial bounds per comparison; the union bound controls
     # the full declared family without requiring win/loss independence.
     tail = family_alpha / (4 * family_size)
-    win_upper = _binomial_upper(wins, n, tail)
-    loss_upper = _binomial_upper(losses, n, tail)
-    win_lower = 1 - _binomial_upper(n - wins, n, tail)
-    loss_lower = 1 - _binomial_upper(n - losses, n, tail)
+    bounds = {count: _binomial_upper(count, n, tail) for count in dict.fromkeys((wins, losses, n - wins, n - losses))}
+    win_upper = bounds[wins]
+    loss_upper = bounds[losses]
+    win_lower = 1 - bounds[n - wins]
+    loss_lower = 1 - bounds[n - losses]
     return win_lower - loss_upper, win_upper - loss_lower
 
 
@@ -222,13 +238,18 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("Analysis plan does not bind the verified trial plan and partition")
     baseline, candidate = plan["baseline"], plan["candidate"]
     definitions = report["condition_definitions"]
-    if baseline not in definitions or candidate not in definitions:
+    if not isinstance(definitions, dict) or baseline not in definitions or candidate not in definitions:
         raise ValueError("Analysis conditions are not both in the verified trial plan")
     tasks = report["tasks"]
-    if not isinstance(tasks, list) or not 1 <= len(tasks) <= 1000 or report["task_count"] != len(tasks):
+    if (
+        not isinstance(tasks, list)
+        or not 1 <= len(tasks) <= 1000
+        or type(report["task_count"]) is not int
+        or report["task_count"] != len(tasks)
+    ):
         raise ValueError("One to 1000 verified tasks are required")
     ids = [task["task_id"] for task in tasks]
-    if any(not isinstance(task_id, str) or not task_id for task_id in ids) or len(set(ids)) != len(ids):
+    if any(not isinstance(task_id, str) or not task_id.strip() for task_id in ids) or len(set(ids)) != len(ids):
         raise ValueError("Task identities must be unique nonempty strings")
     outcomes: Counter[str] = Counter()
     snapshots: Counter[str] = Counter()
@@ -237,7 +258,13 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
         attempts = task["attempts"]
         left = [row for row in attempts if row["condition"] == baseline]
         right = [row for row in attempts if row["condition"] == candidate]
-        if len(left) != 1 or len(right) != 1 or left[0]["repetition"] != right[0]["repetition"]:
+        if (
+            len(left) != 1
+            or len(right) != 1
+            or type(left[0]["repetition"]) is not int
+            or type(right[0]["repetition"]) is not int
+            or left[0]["repetition"] != right[0]["repetition"]
+        ):
             raise ValueError("Each task requires exactly one matched attempt per compared condition")
         first, second = left[0], right[0]
         if first["status"] not in {"task_passed", "task_failed"} or second["status"] not in {
@@ -260,7 +287,7 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
         first_snapshot = first.get("provider_model_snapshot")
         second_snapshot = second.get("provider_model_snapshot")
         if any(
-            value is not None and (not isinstance(value, str) or not value)
+            value is not None and (not isinstance(value, str) or not value.strip())
             for value in (first_snapshot, second_snapshot)
         ):
             raise ValueError("Invalid reported snapshot identifier")

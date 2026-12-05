@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `a3896e459e3b7998921c54a00866cd8f0d6d9b8e` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/a3896e459e3b7998921c54a00866cd8f0d6d9b8e) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [CPU continuation sequence](improvement-plan.md#cpu-continuation-sequence)
+This handoff uses `02bacc6ccf5a23c96621c6cd1958d3aa1204a116` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/02bacc6ccf5a23c96621c6cd1958d3aa1204a116) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [CPU continuation sequence](improvement-plan.md#cpu-continuation-sequence)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `a3896e459e3b7998921c54a00866cd8f0d6d9b8e` as its published ba
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The paired outcome report reuses exact binomial coefficient sums and identical confidence bounds. All 1,772 tail cases, 290 interval cases, five independent beta references and ten analysis outputs matched. In the 1,000-task candidate-only-one case, the exact upper tail uses one prefix term instead of 1,000 combination terms. A symmetric interval reuses two instead of four bound calls. Direct report identities and integer counts are validated; no score threshold changed. [Paired outcome controls](../artifacts/research/2026-12-05/paired-outcome-numerical-contracts/controls.json)
 
 The source review report now offers a separate recognized-source and other-text breakdown without changing default output. Gap cursors must identify an exact uncovered committed source, and work-order summaries own independent requirement lists. Nine existing CLI outputs and two valid gap pages matched. Two previously fully reviewed provider files retain their exact unchanged line ranges after docstring insertion. The continuation guide documents the distinct denominators. The provider checkpoint also retains its extra out-of-scope native archive qualification failure without changing or rerunning that workflow. [Review report controls](../artifacts/research/2026-12-05/review-report-scope-contracts/controls.json)
 
@@ -61,11 +63,11 @@ The effective ledger and the work order distinguish research, implementation, an
 
 ## Callable and documentation review
 
-The static import inventory parsed 56,328 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/review-report-scope-contracts/controls.json)
+The static import inventory parsed 56,380 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/paired-outcome-numerical-contracts/controls.json)
 
-The syntax audit inspected 1,411 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 548,769 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. This is parse-only coverage, not manual review or runtime validation. [Syntax controls](../artifacts/research/2026-12-05/provider-setup-callable-contracts/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
+The syntax audit inspected 1,411 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 549,201 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. This is parse-only coverage, not manual review or runtime validation. [Syntax controls](../artifacts/research/2026-12-05/paired-outcome-numerical-contracts/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
 
-At `a3896e45`, 749 of 1,220 public Python callables had docstrings, 436 had parameter sections, and 480 had return or yield sections. 78 command entry points were missing an applicable section. The source review matched 28,918 of 553,567 tracked source lines across 174 of 2,021 recognized source files, with 117 files fully covered. An additional 1,534 reviewed lines in 19 other text files are reported separately. Earlier all-text totals included those lines; the whole-source and callable review remains incomplete. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
+At `02bacc6c`, 749 of 1,220 public Python callables had docstrings, 436 had parameter sections, and 480 had return or yield sections. 78 command entry points were missing an applicable section. The source review matched 29,305 of 553,688 tracked source lines across 174 of 2,021 recognized source files, with 120 files fully covered. An additional 1,534 reviewed lines in 19 other text files are reported separately. Earlier all-text totals included those lines; the whole-source and callable review remains incomplete. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
 
 ## Installation and developer setup review
 
