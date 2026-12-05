@@ -1188,7 +1188,6 @@
         "docs/development-handoff.md",
         "tests/test_native_qualification_index.py",
         "tools/archive_catalog_source.py",
-        "tools/build_catalog.py",
         "tools/evaluate_external_benchmark_methods.py",
         "tools/run_static_benchmarks.py",
         "tools/validate_agent_tool_policy.py"
@@ -1958,11 +1957,22 @@
         "sha256": "ec249c6abd9a69a619524d0186322e5aec4e3edaa3ee2dc23d126aefb6d10d75"
       },
       "sources": [
+        "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "id": "catalog-name-projection-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/catalog-name-projection-contracts/review.json",
+        "sha256": "18a040e7c753d83b309482934baf618bd86bb883e917f46ae99dfa99cb4ada4a"
+      },
+      "sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/improvement-plan.md"
+        "tests/test_catalog_metadata_contracts.py",
+        "tools/build_catalog.py"
       ]
     }
   ],
-  "history_sha256": "19506f2e953ecd309293f271d2e723074a972ebd3bcdffecd1cb7e495a08ce8e"
+  "history_sha256": "22c6e12a61dbf86bedadedc9752ff43fe191d78de4daeaae5ccc81a8603cd96b"
 }

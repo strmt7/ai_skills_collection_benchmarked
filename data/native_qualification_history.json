@@ -2020,6 +2020,7 @@
         "docs/installation.md",
         "docs/repository-architecture-review.md",
         "tests/test_benchmark_artifacts.py",
+        "tools/build_catalog.py",
         "tools/report_local_markdown_link_failures.py",
         "tools/validate_native_qualification_index.py",
         "tools/validate_source_lock.py",
@@ -2877,6 +2878,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/overlay-metadata-contracts/review.json",
         "sha256": "c951e48e77da90e5e296f7b02659812fd605c7f05df01527c3de9d3124ce8247"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/final-cpu-continuation/review.json",
+        "sha256": "ec249c6abd9a69a619524d0186322e5aec4e3edaa3ee2dc23d126aefb6d10d75"
       },
       "superseded_sources": [
         "docs/development-history.md",

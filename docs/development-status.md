@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `80aeb1782161ab2885defedec43171bf6289b8db` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/80aeb1782161ab2885defedec43171bf6289b8db) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [CPU continuation sequence](improvement-plan.md#cpu-continuation-sequence)
+This handoff uses `644bb1607a30b4c078df73da9c30cb43e38bb7a8` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/644bb1607a30b4c078df73da9c30cb43e38bb7a8) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [CPU continuation sequence](improvement-plan.md#cpu-continuation-sequence)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `80aeb1782161ab2885defedec43171bf6289b8db` as its published ba
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+Catalog naming and conflict maps now require distinct nonempty skill identities. Installation names and generated paths are planned before any record update. Sixteen regression cases and eleven existing naming/projection tests passed. The exact 673 catalog entries, 76 conflict members, 80 selected entries and all three generated manifests replayed byte for byte; neither mirror nor source lock changed. [Catalog naming controls](../artifacts/research/2026-12-05/catalog-name-projection-contracts/controls.json)
 
 Maintained-overlay direct calls reject ambiguous selected records and malformed or duplicated current catalog identities. All 16 metadata regressions and 40 existing overlay tests passed. The exact 673-entry catalog and 35-record overlay manifest remained unchanged; five valid and existing diagnostic outcomes matched, including a repeated selection of the wiki-changelog package. No provenance, package admission, or evaluation result changed. [Overlay metadata controls](../artifacts/research/2026-12-05/overlay-metadata-contracts/controls.json)
 
@@ -57,11 +59,11 @@ The effective ledger and the work order distinguish research, implementation, an
 
 ## Callable and documentation review
 
-The static import inventory parsed 56,691 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/final-cpu-continuation/controls.json)
+The static import inventory parsed 56,691 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/catalog-name-projection-contracts/controls.json)
 
-The syntax audit inspected 1,413 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 549,738 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. This is parse-only coverage, not manual review or runtime validation. [Syntax controls](../artifacts/research/2026-12-05/final-cpu-continuation/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
+The syntax audit inspected 1,413 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 549,738 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. This is parse-only coverage, not manual review or runtime validation. [Syntax controls](../artifacts/research/2026-12-05/catalog-name-projection-contracts/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
 
-At `80aeb178`, 758 of 1,221 public Python callables had docstrings, 447 had parameter sections, and 491 had return or yield sections. 78 command entry points were missing an applicable section. The source review matched 32,828 of 554,225 tracked source lines across 182 of 2,023 recognized source files, with 130 files fully covered. An additional 1,534 reviewed lines in 19 other text files are reported separately. Within recognized source, tools have 21,888/56,691 reviewed lines; immutable mirrors have 858/392,499. Mirrors remain read-only and the whole-source and callable review remains incomplete. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
+At `644bb160`, 758 of 1,221 public Python callables had docstrings, 447 had parameter sections, and 491 had return or yield sections. 78 command entry points were missing an applicable section. The source review matched 32,828 of 554,225 tracked source lines across 182 of 2,023 recognized source files, with 130 files fully covered. An additional 1,534 reviewed lines in 19 other text files are reported separately. Within recognized source, tools have 21,888/56,691 reviewed lines; immutable mirrors have 858/392,499. Mirrors remain read-only and the whole-source and callable review remains incomplete. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
 
 ## Installation and developer setup review
 

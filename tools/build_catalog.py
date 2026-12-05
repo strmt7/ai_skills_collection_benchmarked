@@ -781,6 +781,18 @@ def run_git(path: Path, *args: str) -> str:
 
 
 def slug(text: str) -> str:
+    """Normalize a label to lowercase ASCII alphanumerics and dashes.
+
+    Parameters
+    ----------
+    text : str
+        Original name or label.
+
+    Returns
+    -------
+    str
+        Canonical slug, or "item" when no alphanumeric characters remain.
+    """
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "item"
 
 
@@ -802,6 +814,18 @@ INSTALL_NAME_MAX_LENGTH = 80
 
 
 def repo_identity_slug(source_repo: str) -> str:
+    """Derive a disambiguating repository label.
+
+    Parameters
+    ----------
+    source_repo : str
+        Source repository in owner/name form.
+
+    Returns
+    -------
+    str
+        Repository slug, or owner slug for generic repository names.
+    """
     owner, _, repo = source_repo.partition("/")
     repo_value = slug(repo or source_repo)
     if repo_value in GENERIC_REPO_NAMES:
@@ -810,12 +834,38 @@ def repo_identity_slug(source_repo: str) -> str:
 
 
 def source_path_slug(source_path: str) -> str:
-    parts = [slug(part) for part in Path(source_path).parts[:-1]]
+    """Derive a name from the meaningful parent components of a source path.
+
+    Parameters
+    ----------
+    source_path : str
+        Repository-relative POSIX path to the skill entrypoint.
+
+    Returns
+    -------
+    str
+        Slug of up to three meaningful parent components, with a fallback.
+    """
+    parts = [slug(part) for part in PurePosixPath(source_path).parts[:-1]]
     meaningful = [part for part in parts if part and part not in GENERIC_SKILL_PATH_PARTS]
     return slug("-".join(meaningful[-3:] or parts[-1:] or ["skill"]))
 
 
 def base_install_name(skill_name: str, source_path: str) -> str:
+    """Choose the preferred installation name before collision resolution.
+
+    Parameters
+    ----------
+    skill_name : str
+        Declared skill name.
+    source_path : str
+        Repository-relative POSIX entrypoint path.
+
+    Returns
+    -------
+    str
+        Preferred name slug or directory-derived fallback.
+    """
     name_slug = slug(skill_name)
     if name_slug != "item" and name_slug not in GENERIC_SKILL_PATH_PARTS:
         return name_slug
@@ -831,6 +881,27 @@ def _shorten_slug(value: str, max_length: int) -> str:
 
 
 def unique_install_name(entry: dict[str, Any], used_names: set[str], base_counts: dict[str, int]) -> str:
+    """Allocate one distinct, bounded installation name.
+
+    Parameters
+    ----------
+    entry : dict[str, Any]
+        Skill identity, declared name, repository and source path.
+    used_names : set[str]
+        Previously reserved names; the allocated name is added on success.
+    base_counts : dict[str, int]
+        Occurrence counts for every preferred base name in the collection.
+
+    Returns
+    -------
+    str
+        First available canonical candidate in deterministic order.
+
+    Raises
+    ------
+    ValueError
+        If every candidate is already reserved.
+    """
     base = base_install_name(entry["name"], entry["source_path"])
     source_identity = repo_identity_slug(entry["source_repo"])
     path_identity = source_path_slug(entry["source_path"])
@@ -857,6 +928,23 @@ def unique_install_name(entry: dict[str, Any], used_names: set[str], base_counts
 
 
 def locked_skill_records(root: Path) -> dict[str, dict[str, Any]]:
+    """Index retained source-lock records by their skill identities.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing the source lock.
+
+    Returns
+    -------
+    dict[str, dict[str, Any]]
+        Source-lock records, or an empty mapping before the first complete build.
+
+    Raises
+    ------
+    ValueError
+        If the lock envelope or a repeated skill identity is invalid.
+    """
     path = root / "data/source_lock.json"
     if not path.is_file():
         return {}
@@ -875,10 +963,58 @@ def locked_skill_records(root: Path) -> dict[str, dict[str, Any]]:
 
 
 def locked_install_names(root: Path) -> dict[str, str]:
+    """Read the installation names preserved in the source lock.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing the source lock.
+
+    Returns
+    -------
+    dict[str, str]
+        Mapping of locked skill IDs to installation names.
+    """
     return {skill_id: entry["install_name"] for skill_id, entry in locked_skill_records(root).items()}
 
 
+def _require_unique_skill_ids(entries: list[dict[str, Any]]) -> None:
+    """Require a distinct nonempty string identity for every catalog entry."""
+    seen: set[str] = set()
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not entry["id"].strip():
+            raise ValueError("catalog records require nonempty string skill IDs")
+        skill_id = entry["id"]
+        if skill_id in seen:
+            raise ValueError(f"duplicate catalog skill identity: {skill_id}")
+        seen.add(skill_id)
+
+
 def assign_install_names(entries: list[dict[str, Any]], *, preserved_names: dict[str, str] | None = None) -> None:
+    """Assign installation names and generated paths after planning all entries.
+
+    Parameters
+    ----------
+    entries : list[dict[str, Any]]
+        Catalog records with distinct nonempty IDs, name, repository, source
+        path, category and subcategory.
+    preserved_names : dict[str, str] or None, optional
+        Existing locked names to retain for matching IDs.
+
+    Returns
+    -------
+    None
+        Updates each record only after the entire assignment succeeds.
+
+    Raises
+    ------
+    ValueError
+        If skill identities or preserved names are invalid, or no name can
+        be allocated.
+    KeyError
+        If required catalog metadata is absent.
+    """
+    _require_unique_skill_ids(entries)
     base_counts: dict[str, int] = {}
     for entry in entries:
         base = base_install_name(entry["name"], entry["source_path"])
@@ -897,20 +1033,54 @@ def assign_install_names(entries: list[dict[str, Any]], *, preserved_names: dict
     used_names = set(preserved.values())
     if len(used_names) != len(preserved):
         raise ValueError("duplicate source-lock installation name")
+    assignments = []
     for entry in sorted(entries, key=lambda item: item["id"]):
         entry_install_name = preserved.get(entry["id"]) or unique_install_name(entry, used_names, base_counts)
-        entry["install_name"] = entry_install_name
-        entry["mirrored_path"] = skill_mirror_path(entry["category"], entry["subcategory"], entry_install_name)
-        entry["agent_ready_path"] = skill_agent_ready_path(entry["category"], entry["subcategory"], entry_install_name)
+        assignments.append(
+            (
+                entry,
+                {
+                    "install_name": entry_install_name,
+                    "mirrored_path": skill_mirror_path(entry["category"], entry["subcategory"], entry_install_name),
+                    "agent_ready_path": skill_agent_ready_path(
+                        entry["category"], entry["subcategory"], entry_install_name
+                    ),
+                },
+            )
+        )
+    for entry, fields in assignments:
+        entry.update(fields)
 
 
 def install_name(
     entry_or_repo: dict[str, Any] | str, source_path: str | None = None, skill_name: str | None = None
 ) -> str:
+    """Resolve a preferred name using the record or legacy repository signature.
+
+    Parameters
+    ----------
+    entry_or_repo : dict[str, Any] or str
+        Catalog record, or repository name in the legacy signature.
+    source_path : str or None, optional
+        POSIX entrypoint path, required with a repository name.
+    skill_name : str or None, optional
+        Declared name with the legacy signature; defaults to the parent name.
+
+    Returns
+    -------
+    str
+        Preferred installation name, before collision allocation.
+
+    Raises
+    ------
+    ValueError
+        If the legacy source path is missing.
+    """
     if isinstance(entry_or_repo, dict):
         return base_install_name(entry_or_repo["name"], entry_or_repo["source_path"])
-    assert source_path is not None
-    return base_install_name(skill_name or Path(source_path).parent.name, source_path)
+    if source_path is None:
+        raise ValueError("source path is required with a repository name")
+    return base_install_name(skill_name or PurePosixPath(source_path).parent.name, source_path)
 
 
 def validate_credential_policy(credential_policy: int) -> None:
@@ -1302,17 +1472,61 @@ def category_scenario_id(category: str, track_id: str) -> str:
 
 
 def skill_mirror_path(category: str, source_tier: str, entry_install_name: str) -> str:
+    """Project an installation name into the generated mirror layout.
+
+    Parameters
+    ----------
+    category, source_tier : str
+        Catalog grouping labels.
+    entry_install_name : str
+        Canonical allocated installation name.
+
+    Returns
+    -------
+    str
+        Repository-relative mirror directory.
+    """
     return f"included/skills/by-category/{slug(category)}/{slug(source_tier)}/{entry_install_name}"
 
 
 def agent_ready_name(install_name: str) -> str:
-    """Derive the client-facing alias while preserving the locked mirror name."""
+    """Derive the client-facing alias while preserving the locked mirror name.
+
+    Parameters
+    ----------
+    install_name : str
+        Canonical allocated installation name.
+
+    Returns
+    -------
+    str
+        Canonical alias bounded to 64 characters.
+
+    Raises
+    ------
+    ValueError
+        If the installation name is not canonical.
+    """
     if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", install_name) is None:
         raise ValueError("agent-ready name requires a canonical installation name")
     return _shorten_slug(install_name, 64)
 
 
 def skill_agent_ready_path(category: str, source_tier: str, entry_install_name: str) -> str:
+    """Project the compact agent-ready entrypoint path.
+
+    Parameters
+    ----------
+    category, source_tier : str
+        Catalog grouping labels.
+    entry_install_name : str
+        Canonical allocated installation name.
+
+    Returns
+    -------
+    str
+        Repository-relative generated SKILL.md path using the bounded alias.
+    """
     name = agent_ready_name(entry_install_name)
     return f"included/agent-ready/by-category/{slug(category)}/{slug(source_tier)}/{name}/SKILL.md"
 
@@ -1637,6 +1851,24 @@ def skill_manifest_entry(entry: dict[str, Any], name_conflict_group: str | None)
 
 
 def name_conflict_groups(entries: list[dict[str, Any]]) -> dict[str, str | None]:
+    """Identify records sharing an exact declared name.
+
+    Parameters
+    ----------
+    entries : list[dict[str, Any]]
+        Catalog records with distinct nonempty IDs and declared names.
+
+    Returns
+    -------
+    dict[str, str or None]
+        Mapping from skill ID to its conflicting name, or None when unique.
+
+    Raises
+    ------
+    ValueError
+        If an identity is missing, invalid or repeated.
+    """
+    _require_unique_skill_ids(entries)
     name_counts: dict[str, int] = {}
     for entry in entries:
         name_counts[entry["name"]] = name_counts.get(entry["name"], 0) + 1

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "644bb1607a30b4c078df73da9c30cb43e38bb7a8",
+  "scope": "Validate distinct catalog identities and plan all installation names and routes before updates, preserving the exact catalog and three generated manifests.",
+  "source_sha256": {
+    "docs/development-history.md": "2d36f43f32a24b3b5bcbc79c8ba1f38de80919c77e31408054d69afb6a6225bd",
+    "docs/development-status.md": "931a8a76d62cc8b5934af9f288195463e8d664c0eac421a6b7f68d6d8dcbc4fc",
+    "tests/test_catalog_metadata_contracts.py": "f2e498ad0d2528fc676b5c7809ac43a23b89e0fb8c26effa7f4ed37928a99797",
+    "tools/build_catalog.py": "e0a68014dd77b607b5be03ecb0868ac6bd09d17ecce0d29bb5ec7032a61f15f6"
+  },
+  "artifacts": {
+    "controls.json": "346862851e9a5d2f63d3ce699dcea597b88e96e68db31d46a03b630a1fef0ea0"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 783,
+      "last_line": 913,
+      "sha256": "1acd1bc2ae26050e4647483db6b89a9ee687c199f48decc6c704e1f454778845"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1304,
+      "last_line": 1317,
+      "sha256": "1acd1bc2ae26050e4647483db6b89a9ee687c199f48decc6c704e1f454778845"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1639,
+      "last_line": 1643,
+      "sha256": "1acd1bc2ae26050e4647483db6b89a9ee687c199f48decc6c704e1f454778845"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 783,
+      "last_line": 1083,
+      "sha256": "e0a68014dd77b607b5be03ecb0868ac6bd09d17ecce0d29bb5ec7032a61f15f6"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1474,
+      "last_line": 1531,
+      "sha256": "e0a68014dd77b607b5be03ecb0868ac6bd09d17ecce0d29bb5ec7032a61f15f6"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1853,
+      "last_line": 1875,
+      "sha256": "e0a68014dd77b607b5be03ecb0868ac6bd09d17ecce0d29bb5ec7032a61f15f6"
+    },
+    {
+      "path": "tests/test_catalog_metadata_contracts.py",
+      "first_line": 1,
+      "last_line": 72,
+      "sha256": "f2e498ad0d2528fc676b5c7809ac43a23b89e0fb8c26effa7f4ed37928a99797"
+    }
+  ]
+}
