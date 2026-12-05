@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `e262ad9d3f48ac55999b3b754d6c14a2cb279c77` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e262ad9d3f48ac55999b3b754d6c14a2cb279c77) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `e935b4b54012b091127e8b5130b4351f45869538` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e935b4b54012b091127e8b5130b4351f45869538) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -18,7 +18,9 @@ The checkpoint record lists each commit and its verification results. [Developme
 
 ## Integration evidence
 
-The presentation fixture evaluator requires complete slide and notes heading lines. It parses each relevant table section once. Twenty existing semantic checks and three CLI outcomes matched. Fourteen callable contracts now describe their inputs and outputs. The native converter was not rerun locally, and historical results retain their original controller identities. [Presentation controls](../artifacts/research/2026-12-05/presentation-heading-retention-contracts/controls.json)
+Source lock structural validation now requires canonical 40-character Git object IDs and 64-character skill digests. Nine malformed metadata cases fail before any mirror read. All 673 committed mirrors retain the exact prior offline result and the original renamed-origin binding. [Source lock controls](../artifacts/research/2026-12-05/source-lock-identity-contracts/controls.json)
+
+The presentation fixture evaluator requires complete slide and notes heading lines. It parses each relevant table section once. Twenty existing semantic checks and three CLI outcomes matched. Fourteen callable contracts now describe their inputs and outputs. The native converter was not rerun locally, and historical results retain their original controller identities. The subsequent Windows native run passed, and the exact retained artifact independently verified 10/11 baseline and 11/11 candidate controls. [Hosted artifact controls](../artifacts/research/2026-12-05/source-lock-identity-contracts/controls.json) [Presentation controls](../artifacts/research/2026-12-05/presentation-heading-retention-contracts/controls.json)
 
 Progress reports now stream unsized iterators without buffering and validate options before consuming input. The independent JSON schema subset distinguishes booleans from numbers, including nested constants, and applies supported constraints when the type declaration is unsupported. The complete Batch C utility package now has source-bound review dispositions. JSON/text serialization and logging are unchanged. [Utility regression controls](../artifacts/research/2026-12-05/streamed-progress-schema-contracts/controls.json)
 
@@ -59,11 +61,11 @@ The effective ledger and the work order distinguish research, implementation, an
 
 ## Callable and documentation review
 
-The static import inventory parsed 55,395 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/presentation-heading-retention-contracts/controls.json)
+The static import inventory parsed 55,622 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/source-lock-identity-contracts/controls.json)
 
 The syntax audit inspected 1,409 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 547,369 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. [Syntax controls](../artifacts/research/2026-12-05/cpu-release-handoff-census/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
 
-At `e262ad9d`, 705 of 1,220 public Python callables had docstrings and 99 command entry points were missing an applicable section. The source review matched 24,487 of 552,158 tracked source lines across 169 files, with 114 files fully covered. Page through exact uncovered source and review authored guides against their entry points. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
+At `e935b4b5`, 713 of 1,220 public Python callables had docstrings and 97 command entry points were missing an applicable section. The source review matched 25,505 of 552,415 tracked source lines across 172 files, with 116 files fully covered. Page through exact uncovered source and review authored guides against their entry points. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
 
 ## Installation and developer setup review
 

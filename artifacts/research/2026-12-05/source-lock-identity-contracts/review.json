@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "e935b4b54012b091127e8b5130b4351f45869538",
+  "scope": "Reject malformed canonical source and skill identities before mirror or checkout validation.",
+  "source_sha256": {
+    "docs/development-history.md": "93eef3084eee869683dabe7055f4bbf28be61425261a1139b4ede9f0a9e2a169",
+    "docs/development-status.md": "aad1b38de102062136adf1775488147ad3ae1b1c31a340603a63c1634bf7e101",
+    "tests/test_validate_source_lock.py": "298e0deeffc34b7a866d4ff34c3efd469b53b48d56f46ab1f48596bb6a6243b0",
+    "tools/_lib_b/__init__.py": "b4919932818ddea16dd8695b282e3c8e0708bb0c89f5ab4d41adacf3e83878f9",
+    "tools/_lib_b/source_lock.py": "e6d0f89418ccb40276572ee6cd74f366d4aa397c44d51c49362b2d187aed319a",
+    "tools/validate_source_lock.py": "f6ee56ef257b0bd8c0b6194526c5fddf7d0c3c0118e88677fb550b2daeb607ac"
+  },
+  "artifacts": {
+    "controls.json": "ede4198105151064115d65ab59ee9188cfd7dc5a425ab6e099096bd639c08107"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/_lib_b/__init__.py",
+      "first_line": 1,
+      "last_line": 5,
+      "sha256": "b4919932818ddea16dd8695b282e3c8e0708bb0c89f5ab4d41adacf3e83878f9"
+    },
+    {
+      "path": "tools/_lib_b/source_lock.py",
+      "first_line": 1,
+      "last_line": 190,
+      "sha256": "fd9d68471f50b8bdc48cad1f0ba9074f1452f5e1eed982cd5541aecb307b58ca"
+    },
+    {
+      "path": "tools/validate_source_lock.py",
+      "first_line": 1,
+      "last_line": 482,
+      "sha256": "3537e5491f30f8522879c7424606afdd9409aa13c50c48c25568a6e028e4553f"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/_lib_b/__init__.py",
+      "first_line": 1,
+      "last_line": 5,
+      "sha256": "b4919932818ddea16dd8695b282e3c8e0708bb0c89f5ab4d41adacf3e83878f9"
+    },
+    {
+      "path": "tools/_lib_b/source_lock.py",
+      "first_line": 1,
+      "last_line": 192,
+      "sha256": "e6d0f89418ccb40276572ee6cd74f366d4aa397c44d51c49362b2d187aed319a"
+    },
+    {
+      "path": "tools/validate_source_lock.py",
+      "first_line": 1,
+      "last_line": 508,
+      "sha256": "f6ee56ef257b0bd8c0b6194526c5fddf7d0c3c0118e88677fb550b2daeb607ac"
+    },
+    {
+      "path": "tests/test_validate_source_lock.py",
+      "first_line": 408,
+      "last_line": 479,
+      "sha256": "298e0deeffc34b7a866d4ff34c3efd469b53b48d56f46ab1f48596bb6a6243b0"
+    }
+  ]
+}

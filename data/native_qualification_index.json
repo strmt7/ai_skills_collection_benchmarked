@@ -108,8 +108,7 @@
         "sha256": "eaa6134464b67177f06fccb9f896d92e54164db9e1295af132896bf97a859f9c"
       },
       "sources": [
-        "docs/benchmark-subject-policy.md",
-        "tools/_lib_b/__init__.py"
+        "docs/benchmark-subject-policy.md"
       ]
     },
     {
@@ -1030,7 +1029,6 @@
         "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a"
       },
       "sources": [
-        "tools/_lib_b/source_lock.py",
         "tools/_provider_launch.py",
         "tools/setup_cocoindex_linux.py",
         "tools/setup_crawl4ai_linux.py",
@@ -1066,16 +1064,6 @@
       },
       "sources": [
         "tests/test_documentation_contracts.py"
-      ]
-    },
-    {
-      "id": "source-lock-windows-diagnostic",
-      "review": {
-        "path": "artifacts/research/2026-12-03/source-lock-windows-diagnostic/review.json",
-        "sha256": "980bef0fcdcf13b824d17abef447df80b9b20d835a3805d78b5b5b40edafe088"
-      },
-      "sources": [
-        "tests/test_validate_source_lock.py"
       ]
     },
     {
@@ -1219,8 +1207,7 @@
         "tools/build_catalog.py",
         "tools/evaluate_external_benchmark_methods.py",
         "tools/run_static_benchmarks.py",
-        "tools/validate_agent_tool_policy.py",
-        "tools/validate_source_lock.py"
+        "tools/validate_agent_tool_policy.py"
       ]
     },
     {
@@ -1877,13 +1864,26 @@
         "sha256": "e3a83058cc8409e69f7b549e7616feadaaafcc35469512168472f3d90bacbd70"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_pptx_retention.py",
         "tools/_pptx_retention.py",
         "tools/run_pptx_retention_controls.py"
       ]
+    },
+    {
+      "id": "source-lock-identity-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/source-lock-identity-contracts/review.json",
+        "sha256": "b4247948939ebd57173629241dd4b91a3eccb96a0cc41587631f5458e19e6328"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_validate_source_lock.py",
+        "tools/_lib_b/__init__.py",
+        "tools/_lib_b/source_lock.py",
+        "tools/validate_source_lock.py"
+      ]
     }
   ],
-  "history_sha256": "c2c427218686d914879f7cd1a0b3ee73e3a084e405a6a4eff852735b322c6342"
+  "history_sha256": "5db3ac0c3e7876d7c88dac7533a1a0f2f155530a9798ad98a284b5a8812ccf6b"
 }

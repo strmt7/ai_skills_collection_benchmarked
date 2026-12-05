@@ -11,6 +11,8 @@ from typing import Any, TypeGuard
 LEGACY_VERSION = 1
 LOCK_VERSION = 2
 HASH_ALGORITHM = "sha256"
+GIT_OBJECT_ID = re.compile(r"[0-9a-f]{40}")
+SKILL_SHA256 = re.compile(r"[0-9a-f]{64}")
 ENV_SOURCE_ROOT = "AI_SKILL_SOURCE_ROOT"
 LOCAL_CONTEXT_FIELDS = ("source_root", "unused_staged_source_dirs")
 GITHUB_HTTPS = "https://github.com/"

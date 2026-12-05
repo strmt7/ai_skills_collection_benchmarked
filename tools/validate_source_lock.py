@@ -34,15 +34,31 @@ _GIT_TIMEOUT_SECONDS = 60
 
 @dataclass
 class Report:
+    """Accumulate source-lock errors and completed inventory checks."""
+
     errors: list[str] = field(default_factory=list)
     checked_sources: int = 0
     checked_source_skills: int = 0
     checked_mirror_skills: int = 0
 
     def fail(self, message: str) -> None:
+        """Append one error in validation order.
+
+        Parameters
+        ----------
+        message : str
+            Human-readable validation error.
+        """
         self.errors.append(message)
 
     def ok(self) -> bool:
+        """Check whether validation recorded any errors.
+
+        Returns
+        -------
+        bool
+            True when no error has been recorded.
+        """
         return not self.errors
 
 
@@ -138,8 +154,13 @@ def validate_sources_structure(lock: dict[str, Any], report: Report) -> None:
             continue
         repo = source.get("repo", f"source row {row_number}")
         for field_name in source_fields:
-            if not isinstance(source.get(field_name), str):
+            value = source.get(field_name)
+            if not isinstance(value, str) or (field_name == "repo" and not value.strip()):
                 report.fail(f"{repo}: missing field {field_name!r} or invalid text")
+        for field_name in ("commit_sha", "tree_sha"):
+            value = source.get(field_name)
+            if isinstance(value, str) and lock_format.GIT_OBJECT_ID.fullmatch(value) is None:
+                report.fail(f"{repo}: {field_name} must be a lowercase 40-character Git object ID")
         directory = source.get("local_dir")
         if not lock_format.is_checkout_name(directory):
             report.fail(f"{repo}: local_dir must be a portable checkout directory name")
@@ -173,8 +194,13 @@ def validate_sources_structure(lock: dict[str, Any], report: Report) -> None:
             except ValueError as exc:
                 report.fail(f"{repo}, skill {sid!r}: {exc}")
             for field_name in skill_fields:
-                if not isinstance(skill.get(field_name), str):
+                value = skill.get(field_name)
+                if not isinstance(value, str) or (field_name in {"id", "source_path"} and not value.strip()):
                     report.fail(f"{repo}, skill {sid!r}: missing field {field_name!r} or invalid text")
+            for field_name in ("skill_file_sha256", "skill_dir_sha256"):
+                value = skill.get(field_name)
+                if isinstance(value, str) and lock_format.SKILL_SHA256.fullmatch(value) is None:
+                    report.fail(f"{repo}, skill {sid!r}: {field_name} must be a lowercase 64-character SHA-256 digest")
 
 
 def validate_mirrors(lock: dict[str, Any], report: Report) -> None:

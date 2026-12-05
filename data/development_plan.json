@@ -1787,6 +1787,11 @@
           "path": "artifacts/research/2026-12-05/presentation-heading-retention-contracts/review.json",
           "sha256": "e3a83058cc8409e69f7b549e7616feadaaafcc35469512168472f3d90bacbd70",
           "scope": "Require line-local slide and notes headings, reuse parsed fixture tables, and document native callable contracts."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/source-lock-identity-contracts/review.json",
+          "sha256": "b4247948939ebd57173629241dd4b91a3eccb96a0cc41587631f5458e19e6328",
+          "scope": "Reject malformed canonical source and skill identities before mirror or checkout validation."
         }
       ]
     },

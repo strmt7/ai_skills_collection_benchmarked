@@ -405,3 +405,75 @@ def test_mirror_hash_check_is_stable_across_runs():
     rc2, body2 = capture()
     assert rc1 == rc2 == 0
     assert body1 == body2
+
+
+def _standalone_lock():
+    """Create a structurally valid lock without a local catalog or source checkout."""
+    return {
+        "lock_version": 2,
+        "hash_algorithm": "sha256",
+        "sources": [
+            {
+                "repo": "example/previous-name",
+                "origin_url": "https://github.com/example/current-name.git",
+                "local_dir": "example",
+                "commit_sha": "a" * 40,
+                "tree_sha": "b" * 40,
+                "skill_count": 1,
+                "skills": [
+                    {
+                        "id": "example",
+                        "source_path": "skills/example/SKILL.md",
+                        "skill_file_sha256": "c" * 64,
+                        "skill_dir_sha256": "d" * 64,
+                    }
+                ],
+            }
+        ],
+    }
+
+
+def test_standalone_lock_accepts_exact_hashes_and_renamed_origin(monkeypatch, tmp_path, capsys):
+    lock = tmp_path / "source_lock.json"
+    lock.write_text(json.dumps(_standalone_lock()), encoding="utf-8")
+    monkeypatch.setattr(validate_source_lock, "ROOT", tmp_path)
+    monkeypatch.delenv("AI_SKILL_SOURCE_ROOT", raising=False)
+    assert validate_source_lock.main(["--lock", str(lock), "--json"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["ok"] and result["errors"] == [] and result["checked_mirror_skills"] == 0
+
+
+@pytest.mark.parametrize(
+    ("container", "field", "value", "message"),
+    [
+        ("source", "commit_sha", "a" * 39, "40-character Git object ID"),
+        ("source", "tree_sha", "b" * 39 + "z", "40-character Git object ID"),
+        ("source", "commit_sha", "A" * 40, "40-character Git object ID"),
+        ("skill", "skill_file_sha256", "c" * 63, "64-character SHA-256 digest"),
+        ("skill", "skill_dir_sha256", "d" * 63 + "z", "64-character SHA-256 digest"),
+        ("skill", "skill_file_sha256", "C" * 64, "64-character SHA-256 digest"),
+        ("source", "repo", "", "missing field"),
+        ("skill", "id", " ", "missing field"),
+        ("skill", "source_path", "", "missing field"),
+    ],
+)
+def test_standalone_lock_rejects_malformed_identity_before_mirror_checks(
+    monkeypatch, tmp_path, capsys, container, field, value, message
+):
+    data = _standalone_lock()
+    source = data["sources"][0]
+    row = source if container == "source" else source["skills"][0]
+    row[field] = value
+    lock = tmp_path / "source_lock.json"
+    lock.write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(validate_source_lock, "ROOT", tmp_path)
+    monkeypatch.delenv("AI_SKILL_SOURCE_ROOT", raising=False)
+
+    def unexpected_mirror_check(*_args):
+        pytest.fail("structurally invalid lock reached mirror validation")
+
+    monkeypatch.setattr(validate_source_lock, "validate_mirrors", unexpected_mirror_check)
+    assert validate_source_lock.main(["--lock", str(lock), "--json"]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert not result["ok"] and result["checked_mirror_skills"] == 0
+    assert len(result["errors"]) == 1 and field in result["errors"][0] and message in result["errors"][0]

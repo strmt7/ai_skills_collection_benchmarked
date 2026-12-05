@@ -1866,6 +1866,7 @@
         "tools/_agent_tool_runtime.py",
         "tools/_bootstrap_paths.py",
         "tools/_catalog_publication.py",
+        "tools/_lib_b/source_lock.py",
         "tools/cocoindex_linux_search.py",
         "tools/cocoindex_runtime.py",
         "tools/package_skills.py",
@@ -2005,6 +2006,7 @@
         "tests/test_benchmark_artifacts.py",
         "tools/report_local_markdown_link_failures.py",
         "tools/validate_native_qualification_index.py",
+        "tools/validate_source_lock.py",
         "tools/verify_dependency_lock.py",
         "tools/verify_dev_lock.py"
       ]
@@ -2668,6 +2670,25 @@
       "review": {
         "path": "artifacts/research/2026-12-05/streamed-progress-schema-contracts/review.json",
         "sha256": "8beaba64fa9a89df9b6a053ad06ca0d9a462586fc72cebb06afb1479ec50aa69"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/source-lock-windows-diagnostic/review.json",
+        "sha256": "980bef0fcdcf13b824d17abef447df80b9b20d835a3805d78b5b5b40edafe088"
+      },
+      "superseded_sources": [
+        "tests/test_validate_source_lock.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/presentation-heading-retention-contracts/review.json",
+        "sha256": "e3a83058cc8409e69f7b549e7616feadaaafcc35469512168472f3d90bacbd70"
       },
       "superseded_sources": [
         "docs/development-history.md",
