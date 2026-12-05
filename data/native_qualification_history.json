@@ -2034,7 +2034,10 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/skill-improvement-method.md",
+        "tests/test_improvement_ledger.py",
+        "tools/manage_improvement_ledger.py"
       ]
     },
     {
@@ -2712,6 +2715,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/upstream-resource-index-contracts/review.json",
         "sha256": "a3431764da9b5bbec110a1c6668473a926f70854c331253bb41067b8b88014f6"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json",
+        "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa"
       },
       "superseded_sources": [
         "docs/development-history.md",

@@ -4,6 +4,7 @@ import hashlib
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import manage_improvement_ledger as ledger
 import pytest
@@ -654,3 +655,54 @@ def test_review_inventory_updates_one_record_and_serializes_writers(review_works
     assert ledger.main([*args, "--inventory-skill", "one", "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["resource_inventories_added"] == 0
     assert review_path.read_bytes() == after
+
+
+def test_review_record_is_independent_of_mutated_inputs():
+    base = ledger.synchronize([entry()], {})["skills"]["one"]
+    replacement: dict[str, Any] = {
+        "revision": {"status": "in_progress", "evidence": [{"path": "evidence.json", "sha256": "a" * 64}]}
+    }
+    record = ledger.review_record(base, replacement)
+    expected = json.loads(json.dumps(record))
+    base["source_signature"]["commit_sha"] = "b" * 40
+    replacement["revision"]["evidence"][0]["sha256"] = "c" * 64
+    assert record == expected
+
+
+def test_synchronize_rejects_overlapping_active_and_retired_ids(tmp_path):
+    data = ledger.synchronize([entry()], {})
+    data["retired_skills"]["one"] = json.loads(json.dumps(data["skills"]["one"]))
+    before = json.loads(json.dumps(data))
+    with pytest.raises(ValueError, match="active and retired skill IDs must be disjoint"):
+        ledger.synchronize([entry()], data)
+    assert data == before
+    assert "active and retired skill IDs must be disjoint" in ledger.validate(data, tmp_path)
+
+
+def test_apply_reviews_requires_object_even_when_no_overlays():
+    with pytest.raises(ValueError, match="ledger root must be an object"):
+        ledger.apply_reviews(json.loads("[]"), {})
+
+
+@pytest.mark.parametrize("version", [True, 1.0, "1"])
+def test_validate_requires_exact_integer_ledger_version(tmp_path, version):
+    assert ledger.validate({"ledger_version": version, "skills": {}, "time_gates": []}, tmp_path) == [
+        "unsupported ledger_version"
+    ]
+
+
+@pytest.mark.parametrize(
+    "phase,category,offset,limit",
+    [
+        ("unknown", None, 0, 1),
+        ("research", None, -1, 1),
+        ("research", None, 0, 0),
+        ("research", None, True, 1),
+        ("research", None, 0, True),
+        ("research", 4, 0, 1),
+    ],
+)
+def test_direct_open_reviews_rejects_invalid_page_contract(phase, category, offset, limit):
+    data = ledger.synchronize([entry()], {})
+    with pytest.raises(ValueError):
+        ledger.open_reviews(data, phase, category, offset, limit)

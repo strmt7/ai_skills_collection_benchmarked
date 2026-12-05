@@ -1220,18 +1220,6 @@
       ]
     },
     {
-      "id": "ledger-navigation",
-      "review": {
-        "path": "artifacts/research/2026-12-04/ledger-navigation/review.json",
-        "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c"
-      },
-      "sources": [
-        "docs/skill-improvement-method.md",
-        "tests/test_improvement_ledger.py",
-        "tools/manage_improvement_ledger.py"
-      ]
-    },
-    {
       "id": "windows-uv-candidate",
       "review": {
         "path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json",
@@ -1898,12 +1886,24 @@
         "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_plan_paired_task_power.py",
         "tools/plan_paired_task_power.py"
       ]
+    },
+    {
+      "id": "ledger-state-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/ledger-state-contracts/review.json",
+        "sha256": "9f3f58c6d8228573ef20d3484df44bd7e65526a6c26a1ec0eb8aa572989d41a6"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/skill-improvement-method.md",
+        "tests/test_improvement_ledger.py",
+        "tools/manage_improvement_ledger.py"
+      ]
     }
   ],
-  "history_sha256": "11c1a02b886c6d9cb33cd9b68caa8110a43fb392fe378c2efbad53f6023fc761"
+  "history_sha256": "d1d0cf12017c708bbee137717c7de20b1593abf460ffdce9df4f81e6cbe60f1c"
 }

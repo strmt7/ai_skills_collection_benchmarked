@@ -56,7 +56,9 @@ the base ledger and prints a JSON eligibility result. It exits 0 when open or
 
 Run the ledger command without a mode after updating catalog pins. It keeps
 superseded or retired reviews in the ledger's history and validates the current
-reviews against their own source revisions.
+reviews against their own source revisions. Active and retired skill IDs must
+be disjoint. Restoring a retired skill moves its record back to active state
+without silently discarding review history.
 
 After editing declared files in a maintained overlay, refresh its package
 hashes with its exact catalog ID. Repeat `--refresh-package` to include multiple

@@ -118,13 +118,14 @@ def review_record(base: dict[str, Any], phases: dict[str, Any]) -> dict[str, Any
     Returns
     -------
     dict[str, Any]
-        Versioned review record containing the source signature, phase digest and replacements.
+        Independent versioned review record containing the source signature,
+        phase digest and copies of the replacements.
     """
     return {
         "schema_version": 1,
-        "source_signature": base["source_signature"],
+        "source_signature": copy.deepcopy(base["source_signature"]),
         "base_phases_sha256": phase_digest(base),
-        "phases": phases,
+        "phases": copy.deepcopy(phases),
     }
 
 
@@ -171,10 +172,10 @@ def apply_reviews(base: dict[str, Any], reviews: dict[str, dict[str, Any]]) -> d
     ValueError
         If a review conflicts with changed baseline phases or matches no source state.
     """
-    if not reviews:
-        return base
     if not isinstance(base, dict):
         raise ValueError("ledger root must be an object")
+    if not reviews:
+        return base
     result = copy.deepcopy(base)
     skills, retired = result.get("skills", {}), result.get("retired_skills", {})
     history = result.get("superseded_reviews", [])
@@ -314,6 +315,8 @@ def synchronize(catalog: list[dict[str, Any]], previous: dict[str, Any]) -> dict
     old, retired = previous.get("skills", {}), previous.get("retired_skills", {})
     if not isinstance(old, dict) or not isinstance(retired, dict):
         raise ValueError("skills and retired_skills must be ID-indexed objects")
+    if old.keys() & retired.keys():
+        raise ValueError("active and retired skill IDs must be disjoint")
     result = copy.deepcopy(
         {name: value for name, value in previous.items() if name not in {"skills", "retired_skills"}}
     )
@@ -325,7 +328,7 @@ def synchronize(catalog: list[dict[str, Any]], previous: dict[str, Any]) -> dict
     skills = {}
     for entry in sorted(catalog, key=lambda item: item["id"]):
         skill_id = entry["id"]
-        state = copy.deepcopy(old.get(skill_id, retired.pop(skill_id, {})))
+        state = copy.deepcopy(old[skill_id] if skill_id in old else retired.pop(skill_id, {}))
         if not isinstance(state, dict):
             raise ValueError(f"{skill_id}: review state must be an object")
         signature = {key: entry[key] for key in ("commit_sha", "skill_dir_sha256", "skill_file_sha256")}
@@ -366,11 +369,16 @@ def validate(ledger: dict[str, Any], root: Path, *, file_modes: dict[str, dict[s
     errors = []
     if not isinstance(ledger, dict):
         return ["ledger root must be an object"]
-    if ledger.get("ledger_version") != 1:
+    if type(ledger.get("ledger_version")) is not int or ledger["ledger_version"] != 1:
         errors.append("unsupported ledger_version")
     skills = ledger.get("skills", {})
     if not isinstance(skills, dict):
         return [*errors, "skills must be an ID-indexed object"]
+    retired = ledger.get("retired_skills", {})
+    if not isinstance(retired, dict):
+        errors.append("retired_skills must be an ID-indexed object")
+    elif skills.keys() & retired.keys():
+        errors.append("active and retired skill IDs must be disjoint")
     modes = file_modes or {}
     evidence_digests: dict[Path, str | None] = {}
     evidence_root = root.resolve()
@@ -803,8 +811,14 @@ def open_reviews(
     Raises
     ------
     ValueError
-        If a supplied category has no skills.
+        If the phase, page bounds or supplied category are invalid.
     """
+    if phase not in PHASES:
+        raise ValueError("Unknown ledger phase")
+    if type(offset) is not int or offset < 0 or type(limit) is not int or limit < 1:
+        raise ValueError("Review offset must be nonnegative and limit must be positive")
+    if category is not None and not isinstance(category, str):
+        raise ValueError("Category must be text or None")
     skills = ledger["skills"]
     if category is not None and not any(state["category"] == category for state in skills.values()):
         raise ValueError("Unknown or empty category")

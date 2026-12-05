@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "60b1a83f8d1f282c5455faea811b3ca836cd3cab",
+  "scope": "Preserve independent review records, reject overlapping active and retired IDs, and validate direct pagination domains.",
+  "source_sha256": {
+    "docs/development-history.md": "87414c5fe2efef64c9ebe91cfca4cd41158c98f2782892e20472c3ff8a063749",
+    "docs/development-status.md": "5365e48a9b4060d58c720037bbb3b2bae06cec11df5a07c25ba9c6a8c848f148",
+    "docs/skill-improvement-method.md": "b663f0cf839479cf7aa5008ccc284e099eecfa56f497198aed7370c30ebda47b",
+    "tests/test_improvement_ledger.py": "fd91cc5bf5e3c9563e914e566eff4b879cbd1ef07227c078e784b9fe886ccdbc",
+    "tools/manage_improvement_ledger.py": "95bf8754b03293af62f985630c23095b4888ffc8062cb15df2d7032161f4b691"
+  },
+  "artifacts": {
+    "controls.json": "7bdd8348d3f771bca97edc0f08931e0736e642d74b48313adf2e52e8dad63752"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/manage_improvement_ledger.py",
+      "first_line": 1,
+      "last_line": 1010,
+      "sha256": "778f24c901b22c94ac616ccf372eb09da9c1cc6f2bf0edddcd5698ceae44eae4"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/manage_improvement_ledger.py",
+      "first_line": 1,
+      "last_line": 1024,
+      "sha256": "95bf8754b03293af62f985630c23095b4888ffc8062cb15df2d7032161f4b691"
+    },
+    {
+      "path": "tests/test_improvement_ledger.py",
+      "first_line": 7,
+      "last_line": 7,
+      "sha256": "fd91cc5bf5e3c9563e914e566eff4b879cbd1ef07227c078e784b9fe886ccdbc"
+    },
+    {
+      "path": "tests/test_improvement_ledger.py",
+      "first_line": 658,
+      "last_line": 708,
+      "sha256": "fd91cc5bf5e3c9563e914e566eff4b879cbd1ef07227c078e784b9fe886ccdbc"
+    }
+  ]
+}
