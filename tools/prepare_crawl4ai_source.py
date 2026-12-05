@@ -187,6 +187,31 @@ def inputs(root: Path, archive: Path) -> tuple[dict[str, Any], dict[str, bytes]]
 
 
 def prepare(root: Path, archive: Path, stage: Path, *, check: bool = False) -> dict[str, Any]:
+    """Prepare or verify the pinned crawler source adaptation.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing the source pin.
+    archive : Path
+        Exact upstream source archive.
+    stage : Path
+        Dedicated source stage under the checkout workspace.
+    check : bool, optional
+        Verify an existing stage without replacing it.
+
+    Returns
+    -------
+    dict[str, Any]
+        Successful adaptation provenance, archive identity and prepared file digests.
+
+    Raises
+    ------
+    ValueError
+        If the stage or prepared inventory differs from the pinned adaptation.
+    OSError
+        If the archive or stage cannot be accessed.
+    """
     root, stage = root.resolve(), stage.absolute()
     # Only an explicit disposable workspace stage; never a mirror or provider.
     if stage == root / ".venv" or not stage.is_relative_to(root / ".venv"):
@@ -217,6 +242,13 @@ def prepare(root: Path, archive: Path, stage: Path, *, check: bool = False) -> d
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the pinned crawler source preparation command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the following inputs: Upstream archive, stage, verification mode and output format.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True, help="Exact pinned upstream sdist; no source execution")
     parser.add_argument("--stage", type=Path, required=True, help="New workspace .venv directory")
@@ -226,6 +258,24 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Prepare or verify the exact staged crawler source.
+
+    Parameters
+    ----------
+    argv : list[str] or None, optional
+        Command arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for successful preparation or verification; one for a handled failure.
+        The command prints the result as JSON when requested, otherwise as a Python mapping.
+
+    Raises
+    ------
+    SystemExit
+        If argparse displays help or rejects the normal command arguments.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = prepare(ROOT, args.archive, args.stage, check=args.check)

@@ -807,7 +807,6 @@
         "sha256": "7306161e5c31f9564920010a25bc935792bef4cb0546ebd75d9e665a9234f5c7"
       },
       "sources": [
-        "tools/build_crawl4ai_wheel_linux.py",
         "artifacts/research/2026-12-02/provider-import-architecture/inventory.py",
         "artifacts/research/2026-12-02/provider-import-architecture/measure_startup.py"
       ]
@@ -934,7 +933,6 @@
       "sources": [
         "tools/_native_trial_plan.py",
         "tests/test_native_trial_plan.py",
-        "tools/_bootstrap_archive.py",
         "tests/test_bootstrap_archive.py"
       ]
     },
@@ -1028,13 +1026,6 @@
       },
       "sources": [
         "tools/_provider_launch.py",
-        "tools/setup_cocoindex_linux.py",
-        "tools/setup_crawl4ai_linux.py",
-        "tools/crawl4ai_runtime.py",
-        "tools/cocoindex_tool.py",
-        "tools/crawl4ai_tool.py",
-        "tools/prepare_cocoindex_source.py",
-        "tools/prepare_crawl4ai_source.py",
         "tools/grade_validator_appcontainer_modern.py",
         "tests/test_appcontainer_modern_grader.py"
       ]
@@ -1206,17 +1197,6 @@
         "tools/evaluate_external_benchmark_methods.py",
         "tools/run_static_benchmarks.py",
         "tools/validate_agent_tool_policy.py"
-      ]
-    },
-    {
-      "id": "package-diagnostics-and-build",
-      "review": {
-        "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
-        "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993"
-      },
-      "sources": [
-        "tests/test_normalize_release_sdist.py",
-        "tools/normalize_release_sdist.py"
       ]
     },
     {
@@ -1925,14 +1905,34 @@
         "sha256": "9d398ab3381f018d5ee34be5e75dda8d16f924d6bad75c9fb4d407f24eee03c2"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_compare_flink_outputs.py",
         "tests/test_tfidf_comparison.py",
         "tools/compare_flink_outputs.py",
         "tools/compare_tfidf_outputs.py"
       ]
+    },
+    {
+      "id": "provider-setup-callable-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/provider-setup-callable-contracts/review.json",
+        "sha256": "419a285da0f16c299857b8da485949bf2d628c4c69fc0a0e6b0c35d0f3d8be60"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_normalize_release_sdist.py",
+        "tools/_bootstrap_archive.py",
+        "tools/build_crawl4ai_wheel_linux.py",
+        "tools/cocoindex_tool.py",
+        "tools/crawl4ai_runtime.py",
+        "tools/crawl4ai_tool.py",
+        "tools/normalize_release_sdist.py",
+        "tools/prepare_cocoindex_source.py",
+        "tools/prepare_crawl4ai_source.py",
+        "tools/setup_cocoindex_linux.py",
+        "tools/setup_crawl4ai_linux.py"
+      ]
     }
   ],
-  "history_sha256": "a168c2021f4ebe0fec4d4b49dd5bf2cded7b3b4b2647254b03ad952f4e34c599"
+  "history_sha256": "b1cbaac9bded3dae5a5b590d01f31b26b60b24404ad09374f055ace1ed340ce3"
 }

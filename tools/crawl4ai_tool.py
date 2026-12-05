@@ -352,6 +352,13 @@ def setup(home: Path) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the isolated crawler operations.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the following inputs: Managed provider directory and the selected setup, check or public-document operation.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--home", type=Path, help="Dedicated provider directory under this checkout's .venv")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -395,6 +402,24 @@ def execute(args: argparse.Namespace, home: Path, result: dict[str, Any]) -> dic
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Dispatch the selected managed Windows crawler operation.
+
+    Parameters
+    ----------
+    argv : list[str] or None, optional
+        Command arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for success; one for a handled provider or operation failure.
+        The command prints the operation result as JSON.
+
+    Raises
+    ------
+    SystemExit
+        If argparse displays help or rejects the normal command arguments.
+    """
     args = build_parser().parse_args(argv)
     try:
         require_interpreter()

@@ -466,6 +466,24 @@ def worker(args: list[str]) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Set up or verify the checkout-owned Linux CPU provider.
+
+    Parameters
+    ----------
+    argv : list[str] or None, optional
+        Command arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for successful setup or verification; one for a handled failure. The private worker returns its own status.
+        The normal setup or check command prints the result as JSON.
+
+    Raises
+    ------
+    SystemExit
+        If argparse displays help or rejects the normal command arguments.
+    """
     arguments = sys.argv[1:] if argv is None else argv
     if arguments[:1] == ["_worker"]:
         return worker(arguments[1:])

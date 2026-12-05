@@ -115,6 +115,13 @@ def extract(archive: Path, pin: dict[str, Any], output: Path) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the pinned interpreter archive admission command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the following inputs: Archive, interpreter manifest, selected interpreter and private output directory.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
@@ -124,6 +131,24 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Admit the selected pinned interpreter archive.
+
+    Parameters
+    ----------
+    argv : list[str] or None, optional
+        Command arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for admission; one for a handled input or extraction failure.
+        The command prints the operation result as JSON.
+
+    Raises
+    ------
+    SystemExit
+        If argparse displays help or rejects the normal command arguments.
+    """
     args = build_parser().parse_args(argv)
     try:
         pin = json.loads(args.manifest.read_bytes())["pythons"][args.python]

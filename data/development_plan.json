@@ -1832,6 +1832,11 @@
           "path": "artifacts/research/2026-12-05/numeric-comparator-traversal-contracts/review.json",
           "sha256": "9d398ab3381f018d5ee34be5e75dda8d16f924d6bad75c9fb4d407f24eee03c2",
           "scope": "Reject invalid TF-IDF reference envelopes, stop value reads at the existing diagnostic cap, and sort only differing Flink job IDs."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/provider-setup-callable-contracts/review.json",
+          "sha256": "419a285da0f16c299857b8da485949bf2d628c4c69fc0a0e6b0c35d0f3d8be60",
+          "scope": "Standardize the input, return and error descriptions of 20 provider callables and review the unchanged local source normalizer."
         }
       ]
     },

@@ -15,6 +15,25 @@ from typing import Any
 
 
 def build(args: argparse.Namespace) -> dict[str, Any]:
+    """Build and admit one pinned wheel in a new local stage.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Source archive, new stage, trusted uv, optional cache and offline mode.
+
+    Returns
+    -------
+    dict[str, Any]
+        Successful wheel, source and lock identities, file count and diagnostics path.
+
+    Raises
+    ------
+    ValueError
+        If the selected platform, interpreter, inputs or built payload differ from the pins.
+    OSError
+        If an input, stage or build output cannot be accessed.
+    """
     if sys.platform != "linux" or platform.machine() != "x86_64":
         raise ValueError("Crawl4AI wheel preparation requires Linux x86_64")
     import prepare_crawl4ai_source as source
@@ -114,6 +133,24 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Build and verify the pinned Linux crawler wheel.
+
+    Parameters
+    ----------
+    argv : list[str] or None, optional
+        Command arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for a successful build; one for a handled build or input failure.
+        The command prints the operation result as JSON.
+
+    Raises
+    ------
+    SystemExit
+        If argparse displays help or rejects the normal command arguments.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", required=True, type=Path, help="Exact pinned upstream source archive")
     parser.add_argument("--stage", required=True, type=Path, help="A new stage under the checkout's .venv directory")

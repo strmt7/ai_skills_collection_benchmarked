@@ -21,6 +21,25 @@ from prepare_crawl4ai_source import ROOT, digest
 
 
 def check_runtime(home: Path, *, linux_x86_64: bool = False) -> dict[str, Any]:
+    """Verify the owned provider interpreter and installed graph.
+
+    Parameters
+    ----------
+    home : Path
+        Owned crawler profile containing the runtime and admitted requirements.
+    linux_x86_64 : bool, optional
+        Select the qualified Linux profile instead of the Windows profile.
+
+    Returns
+    -------
+    dict[str, Any]
+        Number of admitted source files and installed runtime distributions.
+
+    Raises
+    ------
+    ValueError
+        If the observed interpreter, runtime or lock differs from the qualified profile.
+    """
     runtime = checked_path(home, "runtime").resolve()
     if Path(sys.prefix).resolve() != runtime:
         raise ValueError("Run this worker only in its owned crawler runtime")
@@ -77,6 +96,25 @@ def browser_inventory(directory: Path) -> dict[str, tuple[str, int, bool]]:
 
 
 def check_browser(home: Path, *, linux_x86_64: bool = False) -> dict[str, Any]:
+    """Verify the installed browser payload against its selected pin.
+
+    Parameters
+    ----------
+    home : Path
+        Owned crawler profile containing its browser files.
+    linux_x86_64 : bool, optional
+        Select the qualified Linux browser profile instead of the Windows profile.
+
+    Returns
+    -------
+    dict[str, Any]
+        Admitted file count, browser version and exact pin digest.
+
+    Raises
+    ------
+    ValueError
+        If the driver, browser inventory or file identities differ from the pin.
+    """
     if linux_x86_64:
         profile, data = wheel.linux_profile(ROOT)
         pin = profile["browser"]
@@ -121,6 +159,13 @@ def check_browser(home: Path, *, linux_x86_64: bool = False) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the crawler runtime and browser inventory checks.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the following inputs: Owned provider directory, platform profile and check operation.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--home", type=Path, required=True)
     parser.add_argument("--linux-x86-64", action="store_true", help="Check the qualified Linux x86_64 profile")
@@ -129,6 +174,24 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the requested crawler runtime or browser check.
+
+    Parameters
+    ----------
+    argv : list[str] or None, optional
+        Command arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero after a successful check. Check failures propagate to the caller.
+        The command prints the operation result as JSON.
+
+    Raises
+    ------
+    SystemExit
+        If argparse displays help or rejects the normal command arguments.
+    """
     args = build_parser().parse_args(argv)
     operation = check_runtime if args.command == "check-runtime" else check_browser
     print(json.dumps(operation(args.home, linux_x86_64=args.linux_x86_64), indent=2))

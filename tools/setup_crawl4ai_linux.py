@@ -363,6 +363,24 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Dispatch the selected Linux crawler profile operation.
+
+    Parameters
+    ----------
+    argv : list[str] or None, optional
+        Command arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for success; one for a handled setup, verification or capture failure.
+        The command prints the operation result as JSON.
+
+    Raises
+    ------
+    SystemExit
+        If argparse displays help or rejects the normal command arguments.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--home", type=Path, default=ROOT / ".venv/agent-tools/crawl4ai-linux")
     operations = parser.add_subparsers(dest="operation", required=True)

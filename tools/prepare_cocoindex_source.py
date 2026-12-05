@@ -80,6 +80,31 @@ def inputs(root: Path, archive: Path) -> tuple[dict[str, Any], dict[str, bytes]]
 
 
 def prepare(root: Path, archive: Path, stage: Path, *, check: bool = False) -> dict[str, Any]:
+    """Prepare or verify the exact local-only source inventory.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing the source pin.
+    archive : Path
+        Pinned upstream source archive.
+    stage : Path
+        Dedicated source stage under the checkout workspace.
+    check : bool, optional
+        Verify an existing stage without creating source files.
+
+    Returns
+    -------
+    dict[str, Any]
+        Successful source identity, original and prepared file counts, and capability limits.
+
+    Raises
+    ------
+    ValueError
+        If the source stage or inventory differs from the admitted inputs.
+    OSError
+        If the archive or stage cannot be accessed.
+    """
     root = root.resolve(strict=True)
     stage = checked_output(root, stage)
     if stage == root / ".venv":
@@ -107,6 +132,13 @@ def prepare(root: Path, archive: Path, stage: Path, *, check: bool = False) -> d
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the local provider source preparation command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the following inputs: Archive, stage, verification mode and output format.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--stage", type=Path, required=True)
@@ -116,6 +148,24 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Prepare or verify the exact staged CocoIndex source.
+
+    Parameters
+    ----------
+    argv : list[str] or None, optional
+        Command arguments excluding the executable name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for successful preparation or verification; one for a handled failure.
+        The command prints the result as JSON when requested, otherwise as a Python mapping.
+
+    Raises
+    ------
+    SystemExit
+        If argparse displays help or rejects the normal command arguments.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = prepare(ROOT, args.archive, args.stage, check=args.check)

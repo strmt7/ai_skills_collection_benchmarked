@@ -1546,7 +1546,8 @@
         "sha256": "7306161e5c31f9564920010a25bc935792bef4cb0546ebd75d9e665a9234f5c7"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/build_crawl4ai_wheel_linux.py"
       ]
     },
     {
@@ -1701,7 +1702,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/_bootstrap_archive.py"
       ]
     },
     {
@@ -1871,8 +1873,15 @@
         "tools/_lib_b/source_lock.py",
         "tools/cocoindex_linux_search.py",
         "tools/cocoindex_runtime.py",
+        "tools/cocoindex_tool.py",
+        "tools/crawl4ai_runtime.py",
+        "tools/crawl4ai_tool.py",
         "tools/package_skills.py",
+        "tools/prepare_cocoindex_source.py",
+        "tools/prepare_crawl4ai_source.py",
         "tools/search_semantic_corpus.py",
+        "tools/setup_cocoindex_linux.py",
+        "tools/setup_crawl4ai_linux.py",
         "tools/validate_source_lock.py",
         "tools/verify_crawl4ai_wheel.py"
       ]
@@ -2092,6 +2101,8 @@
         "docs/development-history.md",
         "docs/development-implementation-guide.md",
         "docs/development-status.md",
+        "tools/setup_cocoindex_linux.py",
+        "tools/setup_crawl4ai_linux.py",
         "tools/verify_dev_lock.py"
       ]
     },
@@ -2773,6 +2784,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/cpu-continuation-handoff/review.json",
         "sha256": "75c959e028be5f732aaa3f4c7fd6946aae539971f27e931ffdbf70affaeb41b6"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/numeric-comparator-traversal-contracts/review.json",
+        "sha256": "9d398ab3381f018d5ee34be5e75dda8d16f924d6bad75c9fb4d407f24eee03c2"
       },
       "superseded_sources": [
         "docs/development-history.md",

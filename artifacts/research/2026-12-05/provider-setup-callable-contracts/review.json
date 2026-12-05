@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "1ddfdd9e94dbc790d6163840c3522568ff580265",
+  "scope": "Standardize the input, return and error descriptions of 20 provider callables and review the unchanged local source normalizer.",
+  "source_sha256": {
+    "docs/development-history.md": "c7de3d36c77e544a7fa6ddefd3deced802afe53734b72d8428635b92293683fa",
+    "docs/development-status.md": "8ea6c411ede88b4d6560dc434b1c15d54217e993e2fa09e9267964047a8ba4e6",
+    "tests/test_normalize_release_sdist.py": "56206edf9cb4a9baac2bf5be4ec57676dbd196a765ce4b57ec05e84f3a3ffc72",
+    "tools/_bootstrap_archive.py": "95e3c6ee00e0a5d0bc4b88f9170fe55273aa5bc85643cb09c931a578f20f97eb",
+    "tools/build_crawl4ai_wheel_linux.py": "d58272f12d8742aa8bab99d2cb4aad9cfa643a9ace3597d3c63907212277060a",
+    "tools/cocoindex_tool.py": "f4f1080b3d102a12b97151576c37b4d63a911f14ddce28b5cb6bf621639547df",
+    "tools/crawl4ai_runtime.py": "e97708e5bf735e450051d7b430914d376edf3e6b009180c2c73b6687a8f99e98",
+    "tools/crawl4ai_tool.py": "5e5ca832190f11c5b3f84cc82c07d0ee607ca65466fe354d26a1274af2423716",
+    "tools/normalize_release_sdist.py": "81d43068841b5100406842fb079d61e3d62a629c2ee623769e5b1b91ff1e747d",
+    "tools/prepare_cocoindex_source.py": "7ee273eca3f66fe62058066b605b7f960592b1955d82f61d1ff87bd3b9b3a035",
+    "tools/prepare_crawl4ai_source.py": "3c0fd2cdb80f12345382eef56abfecd19c6a678ba2bebcb37213ea52b4e9047f",
+    "tools/setup_cocoindex_linux.py": "1ab235640e6b1f5ed5bf16de696a6759a91da87a3bdd37048a86b6e711076670",
+    "tools/setup_crawl4ai_linux.py": "5da1dbf1c85bf026aa1ea61853df5a5fb5886db0456bc175daa9db94103f4a8a"
+  },
+  "artifacts": {
+    "controls.json": "187d8bd5364bc363586a96932d9149c79a25cc203cd7a5def93f85d47085dbcd"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/_bootstrap_archive.py",
+      "first_line": 117,
+      "last_line": 123,
+      "sha256": "3aa5f381f82eb006f3dba5e2f8bdf89a0f97425c5d8145d5b67de10e2b585814"
+    },
+    {
+      "path": "tools/_bootstrap_archive.py",
+      "first_line": 126,
+      "last_line": 136,
+      "sha256": "3aa5f381f82eb006f3dba5e2f8bdf89a0f97425c5d8145d5b67de10e2b585814"
+    },
+    {
+      "path": "tools/build_crawl4ai_wheel_linux.py",
+      "first_line": 17,
+      "last_line": 113,
+      "sha256": "fa04d864f0a04f89c5ad2ba01a4aa7b85165e0ef5f842fcfffc0b3a6f34d5101"
+    },
+    {
+      "path": "tools/build_crawl4ai_wheel_linux.py",
+      "first_line": 116,
+      "last_line": 136,
+      "sha256": "fa04d864f0a04f89c5ad2ba01a4aa7b85165e0ef5f842fcfffc0b3a6f34d5101"
+    },
+    {
+      "path": "tools/prepare_cocoindex_source.py",
+      "first_line": 109,
+      "last_line": 115,
+      "sha256": "400c89f32a8905791ddcd3407a3387473a1dcae7b95f53a689979cc18b905fb1"
+    },
+    {
+      "path": "tools/prepare_cocoindex_source.py",
+      "first_line": 118,
+      "last_line": 125,
+      "sha256": "400c89f32a8905791ddcd3407a3387473a1dcae7b95f53a689979cc18b905fb1"
+    },
+    {
+      "path": "tools/prepare_cocoindex_source.py",
+      "first_line": 82,
+      "last_line": 106,
+      "sha256": "400c89f32a8905791ddcd3407a3387473a1dcae7b95f53a689979cc18b905fb1"
+    },
+    {
+      "path": "tools/prepare_crawl4ai_source.py",
+      "first_line": 219,
+      "last_line": 225,
+      "sha256": "145ddc89f2234a66e486f9a57b72cf38538b49b52e520fb20c4c389b32c255a4"
+    },
+    {
+      "path": "tools/prepare_crawl4ai_source.py",
+      "first_line": 228,
+      "last_line": 235,
+      "sha256": "145ddc89f2234a66e486f9a57b72cf38538b49b52e520fb20c4c389b32c255a4"
+    },
+    {
+      "path": "tools/prepare_crawl4ai_source.py",
+      "first_line": 189,
+      "last_line": 216,
+      "sha256": "145ddc89f2234a66e486f9a57b72cf38538b49b52e520fb20c4c389b32c255a4"
+    },
+    {
+      "path": "tools/setup_cocoindex_linux.py",
+      "first_line": 468,
+      "last_line": 486,
+      "sha256": "9e64a4f2bffd17209e14097a596a2ed1e1c4556da56422e5d6e8cc00ed5802a1"
+    },
+    {
+      "path": "tools/setup_crawl4ai_linux.py",
+      "first_line": 365,
+      "last_line": 386,
+      "sha256": "a7f4c480a15e33bed34c27adf1898f0667cb6737a61ee15f5ea3fca681535149"
+    },
+    {
+      "path": "tools/crawl4ai_runtime.py",
+      "first_line": 123,
+      "last_line": 128,
+      "sha256": "03bb14dbdd1abda32186805efd152d389fac7f17b09de3a9f69cae187b719ffc"
+    },
+    {
+      "path": "tools/crawl4ai_runtime.py",
+      "first_line": 79,
+      "last_line": 120,
+      "sha256": "03bb14dbdd1abda32186805efd152d389fac7f17b09de3a9f69cae187b719ffc"
+    },
+    {
+      "path": "tools/crawl4ai_runtime.py",
+      "first_line": 23,
+      "last_line": 54,
+      "sha256": "03bb14dbdd1abda32186805efd152d389fac7f17b09de3a9f69cae187b719ffc"
+    },
+    {
+      "path": "tools/crawl4ai_runtime.py",
+      "first_line": 131,
+      "last_line": 135,
+      "sha256": "03bb14dbdd1abda32186805efd152d389fac7f17b09de3a9f69cae187b719ffc"
+    },
+    {
+      "path": "tools/crawl4ai_tool.py",
+      "first_line": 354,
+      "last_line": 364,
+      "sha256": "56540faab76b62415f08ab982e55cbbf5781965cc20a2bb8b3521df2c59102f2"
+    },
+    {
+      "path": "tools/crawl4ai_tool.py",
+      "first_line": 397,
+      "last_line": 409,
+      "sha256": "56540faab76b62415f08ab982e55cbbf5781965cc20a2bb8b3521df2c59102f2"
+    },
+    {
+      "path": "tools/cocoindex_tool.py",
+      "first_line": 211,
+      "last_line": 229,
+      "sha256": "71f123636504baf3dc6425ee8df567be3485e28b67e338ff29217d9004edb1f5"
+    },
+    {
+      "path": "tools/cocoindex_tool.py",
+      "first_line": 261,
+      "last_line": 271,
+      "sha256": "71f123636504baf3dc6425ee8df567be3485e28b67e338ff29217d9004edb1f5"
+    },
+    {
+      "path": "tools/normalize_release_sdist.py",
+      "first_line": 1,
+      "last_line": 163,
+      "sha256": "81d43068841b5100406842fb079d61e3d62a629c2ee623769e5b1b91ff1e747d"
+    },
+    {
+      "path": "tests/test_normalize_release_sdist.py",
+      "first_line": 1,
+      "last_line": 129,
+      "sha256": "56206edf9cb4a9baac2bf5be4ec57676dbd196a765ce4b57ec05e84f3a3ffc72"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/_bootstrap_archive.py",
+      "first_line": 117,
+      "last_line": 130,
+      "sha256": "95e3c6ee00e0a5d0bc4b88f9170fe55273aa5bc85643cb09c931a578f20f97eb"
+    },
+    {
+      "path": "tools/_bootstrap_archive.py",
+      "first_line": 133,
+      "last_line": 161,
+      "sha256": "95e3c6ee00e0a5d0bc4b88f9170fe55273aa5bc85643cb09c931a578f20f97eb"
+    },
+    {
+      "path": "tools/build_crawl4ai_wheel_linux.py",
+      "first_line": 17,
+      "last_line": 132,
+      "sha256": "d58272f12d8742aa8bab99d2cb4aad9cfa643a9ace3597d3c63907212277060a"
+    },
+    {
+      "path": "tools/build_crawl4ai_wheel_linux.py",
+      "first_line": 135,
+      "last_line": 173,
+      "sha256": "d58272f12d8742aa8bab99d2cb4aad9cfa643a9ace3597d3c63907212277060a"
+    },
+    {
+      "path": "tools/prepare_cocoindex_source.py",
+      "first_line": 134,
+      "last_line": 147,
+      "sha256": "7ee273eca3f66fe62058066b605b7f960592b1955d82f61d1ff87bd3b9b3a035"
+    },
+    {
+      "path": "tools/prepare_cocoindex_source.py",
+      "first_line": 150,
+      "last_line": 175,
+      "sha256": "7ee273eca3f66fe62058066b605b7f960592b1955d82f61d1ff87bd3b9b3a035"
+    },
+    {
+      "path": "tools/prepare_cocoindex_source.py",
+      "first_line": 82,
+      "last_line": 131,
+      "sha256": "7ee273eca3f66fe62058066b605b7f960592b1955d82f61d1ff87bd3b9b3a035"
+    },
+    {
+      "path": "tools/prepare_crawl4ai_source.py",
+      "first_line": 244,
+      "last_line": 257,
+      "sha256": "3c0fd2cdb80f12345382eef56abfecd19c6a678ba2bebcb37213ea52b4e9047f"
+    },
+    {
+      "path": "tools/prepare_crawl4ai_source.py",
+      "first_line": 260,
+      "last_line": 285,
+      "sha256": "3c0fd2cdb80f12345382eef56abfecd19c6a678ba2bebcb37213ea52b4e9047f"
+    },
+    {
+      "path": "tools/prepare_crawl4ai_source.py",
+      "first_line": 189,
+      "last_line": 241,
+      "sha256": "3c0fd2cdb80f12345382eef56abfecd19c6a678ba2bebcb37213ea52b4e9047f"
+    },
+    {
+      "path": "tools/setup_cocoindex_linux.py",
+      "first_line": 468,
+      "last_line": 504,
+      "sha256": "1ab235640e6b1f5ed5bf16de696a6759a91da87a3bdd37048a86b6e711076670"
+    },
+    {
+      "path": "tools/setup_crawl4ai_linux.py",
+      "first_line": 365,
+      "last_line": 404,
+      "sha256": "5da1dbf1c85bf026aa1ea61853df5a5fb5886db0456bc175daa9db94103f4a8a"
+    },
+    {
+      "path": "tools/crawl4ai_runtime.py",
+      "first_line": 161,
+      "last_line": 173,
+      "sha256": "e97708e5bf735e450051d7b430914d376edf3e6b009180c2c73b6687a8f99e98"
+    },
+    {
+      "path": "tools/crawl4ai_runtime.py",
+      "first_line": 98,
+      "last_line": 158,
+      "sha256": "e97708e5bf735e450051d7b430914d376edf3e6b009180c2c73b6687a8f99e98"
+    },
+    {
+      "path": "tools/crawl4ai_runtime.py",
+      "first_line": 23,
+      "last_line": 73,
+      "sha256": "e97708e5bf735e450051d7b430914d376edf3e6b009180c2c73b6687a8f99e98"
+    },
+    {
+      "path": "tools/crawl4ai_runtime.py",
+      "first_line": 176,
+      "last_line": 198,
+      "sha256": "e97708e5bf735e450051d7b430914d376edf3e6b009180c2c73b6687a8f99e98"
+    },
+    {
+      "path": "tools/crawl4ai_tool.py",
+      "first_line": 354,
+      "last_line": 371,
+      "sha256": "5e5ca832190f11c5b3f84cc82c07d0ee607ca65466fe354d26a1274af2423716"
+    },
+    {
+      "path": "tools/crawl4ai_tool.py",
+      "first_line": 404,
+      "last_line": 434,
+      "sha256": "5e5ca832190f11c5b3f84cc82c07d0ee607ca65466fe354d26a1274af2423716"
+    },
+    {
+      "path": "tools/cocoindex_tool.py",
+      "first_line": 211,
+      "last_line": 236,
+      "sha256": "f4f1080b3d102a12b97151576c37b4d63a911f14ddce28b5cb6bf621639547df"
+    },
+    {
+      "path": "tools/cocoindex_tool.py",
+      "first_line": 268,
+      "last_line": 296,
+      "sha256": "f4f1080b3d102a12b97151576c37b4d63a911f14ddce28b5cb6bf621639547df"
+    },
+    {
+      "path": "tools/normalize_release_sdist.py",
+      "first_line": 1,
+      "last_line": 163,
+      "sha256": "81d43068841b5100406842fb079d61e3d62a629c2ee623769e5b1b91ff1e747d"
+    },
+    {
+      "path": "tests/test_normalize_release_sdist.py",
+      "first_line": 1,
+      "last_line": 129,
+      "sha256": "56206edf9cb4a9baac2bf5be4ec57676dbd196a765ce4b57ec05e84f3a3ffc72"
+    }
+  ]
+}
