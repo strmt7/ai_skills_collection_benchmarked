@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "56b9de0ab3a7350aa26573b655f3d16fef1530a2",
+  "scope": "Standardize the native transcript diagnostics and TestEval calibration callable contracts with exact CLI parity.",
+  "source_sha256": {
+    "docs/development-history.md": "2fc529c45e0b07d307ab7436486b8c24a5eb5c938b2ae740e20f8644f7131195",
+    "docs/development-status.md": "b7f49a9169a5480654e8186eca3b184b24f0544aec77885efa89c7e78cf2b30e",
+    "tools/analyze_native_trial_commands.py": "b83c617a8f49e268a9cca4cfc5a5fcc41aef40ef6b099f0ff1422c748679796b",
+    "tools/validate_testeval_calibration.py": "6b1d138086bed7eb4d314d006b1882bfec66946768fffd881695a40c2d6ef89f"
+  },
+  "artifacts": {
+    "controls.json": "1048ae316c44ff1d7fae7e281309211256b12a3212bcaf2c6ae2b23d99200efd"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/analyze_native_trial_commands.py",
+      "first_line": 1,
+      "last_line": 242,
+      "sha256": "b83c617a8f49e268a9cca4cfc5a5fcc41aef40ef6b099f0ff1422c748679796b"
+    },
+    {
+      "path": "tools/validate_testeval_calibration.py",
+      "first_line": 1,
+      "last_line": 324,
+      "sha256": "6b1d138086bed7eb4d314d006b1882bfec66946768fffd881695a40c2d6ef89f"
+    }
+  ]
+}

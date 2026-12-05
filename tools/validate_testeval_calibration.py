@@ -25,7 +25,25 @@ OUTCOMES = {"failure": "failures", "error": "errors", "skipped": "skipped"}
 
 
 def read_evidence(path: Path) -> bytes:
-    """Read a bounded, nonempty native evidence file."""
+    """Read a bounded, nonempty native evidence file.
+
+    Parameters
+    ----------
+    path : Path
+        Evidence file to open in binary mode.
+
+    Returns
+    -------
+    bytes
+        Raw native evidence bytes.
+
+    Raises
+    ------
+    OSError
+        If the evidence file cannot be read.
+    ValueError
+        If it is empty or exceeds the evidence byte budget.
+    """
     with path.open("rb") as stream:
         content = stream.read(LIMIT + 1)
     if not content or len(content) > LIMIT:
@@ -34,7 +52,29 @@ def read_evidence(path: Path) -> bytes:
 
 
 def evidence_stream(root: Path, spec: dict[str, str], streams: dict[str, str] | None = None) -> bytes:
-    """Read and verify an individual native or archived report."""
+    """Read and verify an individual native or archived report.
+
+    Parameters
+    ----------
+    root : Path
+        Resolved local directory for evidence files.
+    spec : dict[str, str]
+        Local filename and its expected SHA-256 digest.
+    streams : dict[str, str] or None
+        Archived UTF-8 streams by filename. None reads local files from root.
+
+    Returns
+    -------
+    bytes
+        Report bytes matching the recorded digest.
+
+    Raises
+    ------
+    ValueError
+        If a filename, stream, file location, or digest is invalid.
+    OSError
+        If required local evidence cannot be read.
+    """
     name, expected = spec["file"], spec["sha256"]
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", name) or DIGEST.fullmatch(expected) is None:
         raise ValueError("Evidence requires a local filename and a SHA-256 digest")
@@ -54,7 +94,23 @@ def evidence_stream(root: Path, spec: dict[str, str], streams: dict[str, str] | 
 
 
 def publisher_metrics(content: bytes) -> dict[str, float]:
-    """Parse one complete native metric set without changing the publisher's scale."""
+    """Parse one complete native metric set at the publisher's original scale.
+
+    Parameters
+    ----------
+    content : bytes
+        UTF-8 publisher stdout containing the correctness and coverage metrics.
+
+    Returns
+    -------
+    dict[str, float]
+        Syntax, executable, line, and branch measurements as finite fractions.
+
+    Raises
+    ------
+    ValueError
+        If metrics are missing, repeated, or outside the original fraction scale.
+    """
     text = content.decode("utf-8").replace("\r\n", "\n")
     syntax = re.findall(r"^Syntax Correctness: ([^\n]+)$", text, re.MULTILINE)
     executable = re.findall(r"^Executable Correctness: ([^\n]+)$", text, re.MULTILINE)
@@ -69,7 +125,29 @@ def publisher_metrics(content: bytes) -> dict[str, float]:
 
 
 def pytest_report(content: bytes, status_text: bytes) -> tuple[dict[str, int], set[str]]:
-    """Reconcile native case outcomes, suite counts and process exit."""
+    """Reconcile native case outcomes, suite counts, and process exit.
+
+    Parameters
+    ----------
+    content : bytes
+        UTF-8 independent pytest JUnit evidence.
+    status_text : bytes
+        ASCII text recording the process exit status.
+
+    Returns
+    -------
+    tuple of dict and set
+        Counts and exit status followed by the unique module and test identifiers.
+
+    Raises
+    ------
+    ValueError
+        If the case inventory, suite counts, or exit status disagree.
+    ElementTree.ParseError
+        If the JUnit report contains invalid XML.
+    DefusedXmlException
+        If the XML includes a forbidden declaration.
+    """
     text = content.decode("utf-8")
     document = SafeXML.fromstring(text, forbid_dtd=True, forbid_entities=True, forbid_external=True)
     if document.tag not in {"testsuite", "testsuites"}:
@@ -107,7 +185,27 @@ def pytest_report(content: bytes, status_text: bytes) -> tuple[dict[str, int], s
 
 
 def independent_pytest(content: bytes, status_text: bytes, expected: list[str]) -> dict[str, int]:
-    """Verify an authored case inventory against the native report."""
+    """Verify an authored case inventory against the native report.
+
+    Parameters
+    ----------
+    content : bytes
+        UTF-8 native pytest JUnit evidence.
+    status_text : bytes
+        ASCII process exit evidence.
+    expected : list[str]
+        Nonempty, unique case identifiers in ``module::name`` form.
+
+    Returns
+    -------
+    dict[str, int]
+        Verified outcome counts and exit status.
+
+    Raises
+    ------
+    ValueError
+        If the expected case inventory is invalid or differs from the native report.
+    """
     if not expected or len(expected) != len(set(expected)):
         raise ValueError("The contract requires distinct expected independent tests")
     counts, seen = pytest_report(content, status_text)
@@ -117,7 +215,25 @@ def independent_pytest(content: bytes, status_text: bytes, expected: list[str]) 
 
 
 def inspect(directory: Path, manifest: dict[str, Any]) -> dict[str, Any]:
-    """Recompute the documented calibration from the complete pinned receipts."""
+    """Recompute the documented calibration from the complete pinned receipts.
+
+    Parameters
+    ----------
+    directory : Path
+        Calibration directory containing the local evidence directory.
+    manifest : dict[str, Any]
+        Versioned manifest with exact evidence filenames, digests, and case IDs.
+
+    Returns
+    -------
+    dict[str, Any]
+        Versioned case metrics and independent outcomes for the model-free calibration.
+
+    Raises
+    ------
+    ValueError
+        If the evidence directory, declared streams, or recorded outcomes disagree.
+    """
     root = (directory / "evidence").resolve(strict=True)
     if root.parent != directory.resolve(strict=True):
         raise ValueError("Evidence directory is outside the calibration")
@@ -155,6 +271,13 @@ def inspect(directory: Path, manifest: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build arguments for inspecting or checking the TestEval calibration.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the calibration directory, check mode, and output format.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--directory", type=Path, default=DEFAULT, help="Calibration directory containing manifest.json"
@@ -165,6 +288,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Validate the recorded calibration and print its inspection or check result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Arguments excluding the script name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero when the calibration validates or one when the evidence fails.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = inspect(args.directory, strict_json(read_evidence(args.directory / "manifest.json").decode("utf-8")))

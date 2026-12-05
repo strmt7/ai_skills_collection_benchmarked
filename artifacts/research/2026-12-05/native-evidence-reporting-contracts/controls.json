@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "56b9de0ab3a7350aa26573b655f3d16fef1530a2",
+  "scope": "Standardize the native transcript diagnostics and TestEval calibration callable contracts with exact CLI parity.",
+  "execution_policy": {
+    "ok": true,
+    "revision": "761ce8a70e0ee3b20f98af401c81c15190990d45",
+    "indexed_files": 4,
+    "source_scopes": [
+      {
+        "path": "tools/analyze_native_trial_commands.py",
+        "verified_matches": 8,
+        "source_manifest_sha256": "8149f45309acc5eae0c9f6e1a47c12b0075f0a34e27fead6ad404238a7a9cf0a"
+      },
+      {
+        "path": "tools/validate_testeval_calibration.py",
+        "verified_matches": 12,
+        "source_manifest_sha256": "8149f45309acc5eae0c9f6e1a47c12b0075f0a34e27fead6ad404238a7a9cf0a"
+      }
+    ],
+    "official_primary_sources": [
+      {
+        "url": "https://docs.python.org/3/library/argparse.html",
+        "http_status": 200,
+        "native_sha256": "c9caf52b2ee148a6a8ab5687318cf96907c1ce3ad311d861e2ec5905b1703a67"
+      },
+      {
+        "url": "https://numpydoc.readthedocs.io/en/latest/format.html",
+        "http_status": 200,
+        "native_sha256": "1774fa369072e0612f5f7b9e42209e9448b0f81db177df08716e18ffe19c4ede"
+      }
+    ]
+  },
+  "native_evaluator_cli_parity": {
+    "runtime_ast_identical": true,
+    "native_cli_cases": {
+      "analyze_native_trial_commands/help": {
+        "exit_status": 0,
+        "stdout_sha256": "be9661720b2c391ff89fa1d5993a795c846a7f416c997a6b2f22181d356fb7d9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "analyze_native_trial_commands/invalid_option": {
+        "exit_status": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "2e04f1949e90a9b535dbf668c1845eda8ec037331de5ffad00275cbedf32d4ca"
+      },
+      "validate_testeval_calibration/help": {
+        "exit_status": 0,
+        "stdout_sha256": "c113d31390634703433873e44b611f7d6752142f60b68198b3f7a9164fb01478",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "validate_testeval_calibration/invalid_option": {
+        "exit_status": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "765397c011d99ca17e371892f544fa1dcbd752f30f7f37de20d36fb7e8054b39"
+      },
+      "analyze/missing_result": {
+        "exit_status": 2,
+        "stdout_sha256": "5914967b6f715fea763117d135c5e1dac131ff5a9a5e0e16c1c5e6a98931236b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "analyze/verified_commands": {
+        "exit_status": 0,
+        "stdout_sha256": "9c8e7eab6c2f4aa6e72f9378de7187f8c19c2ec81d9158b627ccb2cc826dc577",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "analyze/changed_transcript": {
+        "exit_status": 2,
+        "stdout_sha256": "3c288ef2dc31dab61e457913c148d8286d82f3f55ceed719f7fa3e4ea0a6d9c8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-grader-calibration/check_json": {
+        "exit_status": 0,
+        "stdout_sha256": "2eff29efbe5b481f15ad168fbdf85efbd258b6a6023d159ae8e2d451f6b5554d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-grader-calibration/inspect": {
+        "exit_status": 0,
+        "stdout_sha256": "2eff29efbe5b481f15ad168fbdf85efbd258b6a6023d159ae8e2d451f6b5554d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-grader-calibration/check_text": {
+        "exit_status": 0,
+        "stdout_sha256": "613fee94881cdc6b60657d4b5a34f2c89e836739a8d0e93ef5bc21fea49389e5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-public-controls/check_json": {
+        "exit_status": 0,
+        "stdout_sha256": "e3d78deba71bf320fc3acd14655d0fff5edbaa3a054abaf9be595555e87c1cf6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-public-controls/inspect": {
+        "exit_status": 0,
+        "stdout_sha256": "e3d78deba71bf320fc3acd14655d0fff5edbaa3a054abaf9be595555e87c1cf6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-public-controls/check_text": {
+        "exit_status": 0,
+        "stdout_sha256": "b43154ec275994d8ad03b74778569e02d969c98b6450bbfb6aa14a766ecbbf0e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "callable_contracts": {
+      "tools/analyze_native_trial_commands.py": {
+        "baseline_sha256": "77cfa8a51e505637bbc8d6b6515dbee3ac51ee6988a94d2f121dc8c98d604c91",
+        "candidate_sha256": "b83c617a8f49e268a9cca4cfc5a5fcc41aef40ef6b099f0ff1422c748679796b",
+        "documented_callables": [
+          "read_limited",
+          "command_timeline",
+          "command_counts",
+          "analyze",
+          "build_parser",
+          "main"
+        ]
+      },
+      "tools/validate_testeval_calibration.py": {
+        "baseline_sha256": "24052e16bc379c8e4c41db01f966c1e50b60131fb22888a4efdceede347d35c1",
+        "candidate_sha256": "6b1d138086bed7eb4d314d006b1882bfec66946768fffd881695a40c2d6ef89f",
+        "documented_callables": [
+          "read_evidence",
+          "evidence_stream",
+          "publisher_metrics",
+          "pytest_report",
+          "independent_pytest",
+          "inspect",
+          "build_parser",
+          "main"
+        ]
+      }
+    },
+    "verified_archived_calibrations": {
+      "testeval-grader-calibration": {
+        "verified_calibration_cases": 3,
+        "result_sha256": "887bac4262afb5d482c2987117ff5c91441fb179e5f83e7c10050eac60c2acac"
+      },
+      "testeval-public-controls": {
+        "verified_calibration_cases": 15,
+        "result_sha256": "56a83dd83f98fb7463258fa9a10b9ace474d30f1694b424c2ba5b8944b99b983"
+      }
+    },
+    "benchmark_model_attempts": 0
+  },
+  "focused_tests_passed": 18,
+  "previous_dependency_graph_cli": {
+    "unchanged_native_outcomes": {
+      "help": {
+        "exit_status": 0,
+        "stdout_sha256": "6d3592a14e136a762d23cde722e81faf0c2e892df9a80cafad9c8622e4598f5d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "missing_arguments": {
+        "exit_status": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "dd24aba265cfaf1ab570e79c676d8e4dca72e7a7a38f727e94798d85faa327a3"
+      },
+      "invalid_receipt": {
+        "exit_status": 2,
+        "stdout_sha256": "d216332860a32971bc1838abbb2fa8ca302364726e7c0dd58855fdb8bb1da6ae",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "callable_contracts": [
+      "_select_locked_metadata",
+      "_qualify_source",
+      "_update_metadata",
+      "_refresh_receipt",
+      "prepare",
+      "build_parser",
+      "main"
+    ]
+  }
+}

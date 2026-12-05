@@ -1757,6 +1757,11 @@
           "path": "artifacts/research/2026-12-05/dependency-graph-registration-recheck/review.json",
           "sha256": "ce6079a41029c22213438162a5ae235116db1e4f3f01f634edd416203447353f",
           "scope": "Recheck the graph registry while preparing a dependency refresh and document the dispatcher contracts."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/native-evidence-reporting-contracts/review.json",
+          "sha256": "b09687710df30ff407364ef3390000808fa72671f9c77a8e17fdeeb2fb745ae2",
+          "scope": "Standardize the native transcript diagnostics and TestEval calibration callable contracts with exact CLI parity."
         }
       ]
     },

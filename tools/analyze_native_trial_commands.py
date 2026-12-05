@@ -20,6 +20,8 @@ NON_TOOL_ITEMS = {"agent_message", "reasoning", "error", "todo_list"}
 
 @dataclass(slots=True)
 class CommandItem:
+    """Bind one command to the event positions and exit outcome in its transcript."""
+
     command: str
     first_event: int
     completed_at: int = -1
@@ -27,6 +29,27 @@ class CommandItem:
 
 
 def read_limited(path: Path, limit: int) -> bytes:
+    """Read a native diagnostics file within its byte budget.
+
+    Parameters
+    ----------
+    path : Path
+        File to open in binary mode.
+    limit : int
+        Maximum number of accepted bytes.
+
+    Returns
+    -------
+    bytes
+        Raw evidence, including an empty file when present.
+
+    Raises
+    ------
+    OSError
+        If the file cannot be read.
+    ValueError
+        If the file exceeds the byte budget.
+    """
     with path.open("rb") as stream:
         raw = stream.read(limit + 1)
     if len(raw) > limit:
@@ -35,6 +58,24 @@ def read_limited(path: Path, limit: int) -> bytes:
 
 
 def command_timeline(events: list[dict[str, Any]]) -> tuple[list[CommandItem], list[CommandItem | None]]:
+    """Reconcile command items and interruption boundaries in transcript order.
+
+    Parameters
+    ----------
+    events : list[dict[str, Any]]
+        Parsed native events in their recorded order.
+
+    Returns
+    -------
+    tuple of list
+        Unique command items and the timeline of first observations. A None
+        timeline entry marks a turn or another tool that interrupts a streak.
+
+    Raises
+    ------
+    ValueError
+        If command identities, lifecycles, or exit codes conflict.
+    """
     commands: dict[str, CommandItem] = {}
     timeline: list[CommandItem | None] = []
     for position, event in enumerate(events):
@@ -69,6 +110,19 @@ def command_timeline(events: list[dict[str, Any]]) -> tuple[list[CommandItem], l
 
 
 def command_counts(events: list[dict[str, Any]]) -> dict[str, int]:
+    """Count observed commands, their outcomes, and repeated failures.
+
+    Parameters
+    ----------
+    events : list[dict[str, Any]]
+        Parsed events in native transcript order.
+
+    Returns
+    -------
+    dict[str, int]
+        Counts for completed, incomplete, and failed commands, including
+        consecutive identical failures that completed before the next start.
+    """
     commands, timeline = command_timeline(events)
     previous = None
     streak = longest = repeated = 0
@@ -96,6 +150,26 @@ def command_counts(events: list[dict[str, Any]]) -> dict[str, int]:
 
 
 def analyze(attempt: Path) -> dict[str, Any]:
+    """Verify the attempt evidence and summarize its recorded command outcomes.
+
+    Parameters
+    ----------
+    attempt : Path
+        Directory containing ``result.json`` and its bound ``transcript.jsonl``.
+
+    Returns
+    -------
+    dict[str, Any]
+        Versioned attempt status, evidence digests, turn completion, and command counts.
+
+    Raises
+    ------
+    OSError
+        If an evidence file cannot be read.
+    ValueError
+        If the result, transcript digest, or command lifecycle is invalid, or a
+        scored attempt lacks a complete turn.
+    """
     result_bytes = read_limited(attempt / "result.json", RESULT_LIMIT)
     result = strict_json(result_bytes.decode("utf-8"))
     if (
@@ -126,12 +200,31 @@ def analyze(attempt: Path) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the parser for a native attempt directory.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser requiring the path supplied with ``--attempt``.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--attempt", type=Path, required=True, help="Directory containing the native attempt evidence")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Print one JSON diagnostic report for the selected native attempt.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Arguments excluding the script name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero after printing valid evidence or two after printing a read or validation error.
+    """
     args = build_parser().parse_args(argv)
     try:
         result = analyze(args.attempt)

@@ -461,7 +461,8 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
-        "included/improved/skills/verification-loop-shell-status/SKILL.md"
+        "included/improved/skills/verification-loop-shell-status/SKILL.md",
+        "tools/analyze_native_trial_commands.py"
       ]
     },
     {
@@ -2310,7 +2311,8 @@
         "docs/benchmark-execution-plan.md",
         "tests/test_collect_testeval_submission.py",
         "tools/collect_testeval_submission.py",
-        "tools/grade_testeval_submission.py"
+        "tools/grade_testeval_submission.py",
+        "tools/validate_testeval_calibration.py"
       ]
     },
     {
@@ -2615,6 +2617,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/workflow-inventory-projection/review.json",
         "sha256": "d1218a590de3878d90e387b32d8e0238980296542a63294b0a14f57c917bebb9"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/dependency-graph-registration-recheck/review.json",
+        "sha256": "ce6079a41029c22213438162a5ae235116db1e4f3f01f634edd416203447353f"
       },
       "superseded_sources": [
         "docs/development-history.md",

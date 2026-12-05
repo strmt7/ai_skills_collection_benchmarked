@@ -160,8 +160,7 @@
         "sha256": "c55c9261d4f23a1cae0c8293b7a945653960847fd34bdb392e02859938991c31"
       },
       "sources": [
-        "tests/test_analyze_native_trial_commands.py",
-        "tools/analyze_native_trial_commands.py"
+        "tests/test_analyze_native_trial_commands.py"
       ]
     },
     {
@@ -398,16 +397,6 @@
       },
       "sources": [
         "tests/test_testeval_collector_archive.py"
-      ]
-    },
-    {
-      "id": "testeval-sealed-submission-handoff",
-      "review": {
-        "path": "artifacts/research/2026-11-26/testeval-sealed-handoff/review.json",
-        "sha256": "ec4c054b2f62b93ceec10b97046ef3fa8559e4779aa39dc17b80d6f919cc73e2"
-      },
-      "sources": [
-        "tools/validate_testeval_calibration.py"
       ]
     },
     {
@@ -1850,13 +1839,24 @@
       },
       "sources": [
         "docs/dependency-graph-updates.md",
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_dependency_graph_refresh.py",
         "tools/_lib_b/dependency_graphs.py",
         "tools/refresh_dependency_graph.py"
       ]
+    },
+    {
+      "id": "native-evidence-reporting-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/native-evidence-reporting-contracts/review.json",
+        "sha256": "b09687710df30ff407364ef3390000808fa72671f9c77a8e17fdeeb2fb745ae2"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tools/analyze_native_trial_commands.py",
+        "tools/validate_testeval_calibration.py"
+      ]
     }
   ],
-  "history_sha256": "d9387ec6863752ed0722c2c4ab77584ebce4bfd361a3cf72931587a96935b0d4"
+  "history_sha256": "c69e7a181a9251e095e5e94d91f85b3030c97c4c3b959b85e80ae2c531f1bf61"
 }
