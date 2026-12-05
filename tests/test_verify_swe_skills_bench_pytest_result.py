@@ -285,6 +285,16 @@ def test_skip_requires_exact_rule_and_absent_candidate_file(change: str) -> None
         verify_result(**arguments)
 
 
+@pytest.mark.parametrize("captured_path", ["SCRIPTS/demo.py", "SCRIPTS"])
+def test_skip_rejects_a_case_equivalent_captured_path(captured_path: str) -> None:
+    arguments = _skip_arguments(has_demo=True)
+    profile = json.loads(arguments["inventory"])
+    profile["candidate_skips"][XML_SECOND]["missing_file"] = captured_path
+    arguments["inventory"] = _bytes(profile)
+    with pytest.raises(ValueError, match="declared candidate evidence"):
+        verify_result(**arguments)
+
+
 @pytest.mark.parametrize("change", ["missing_manifest", "missing_handoff", "wrong_hash", "incomplete_capture"])
 def test_skip_evidence_requires_the_reconstructed_complete_capture(change: str) -> None:
     arguments = _skip_arguments()

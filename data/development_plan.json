@@ -456,6 +456,11 @@
           "path": "artifacts/research/2026-12-04/testeval-cli-callable-contracts/review.json",
           "sha256": "d47b9c27f2b99d9ac3f926c01ff4b76dd2a84234762430e99720fb27f860e59a",
           "scope": "Document the preparation, inspection and replay interfaces used by the frozen public TestEval cohort."
+        },
+        {
+          "path": "artifacts/research/2026-12-04/swe-skills-verifier-contracts/review.json",
+          "sha256": "b0bf65daad3030fd8870051d2f64131e7df83edd8e65f00a70787068fafb840e",
+          "scope": "Reuse one captured-path set per pytest report and document the native build, pytest and aggregate verification contracts."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."

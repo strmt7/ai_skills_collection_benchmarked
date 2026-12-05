@@ -1,0 +1,88 @@
+"""Replay the three normal CLI entrypoints and the retained independent controls."""
+
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+root = Path.cwd()
+archive = root/'artifacts/research/2026-12-01/publisher-aggregate/native-controls.json'
+sys.path[:0] = [str(root/'tools'),str(root/'tests')]
+from test_swe_skills_bench_aggregate import TASK, control, write_record
+from verify_swe_skills_bench_aggregate import verify
+
+work = Path('/tmp/swe-verifier-controls')
+work.mkdir(mode=0o700)
+preserved = work/'preserved'
+preserved.mkdir()
+retained = json.loads(archive.read_bytes())
+assert retained['model_invocations'] == 0
+sample = retained['replay']
+for filename, text in sample['files'].items():
+    destination = preserved/filename
+    assert destination.parent.resolve().is_relative_to(preserved)
+    destination.parent.mkdir(exist_ok=True,parents=True)
+    destination.write_bytes(text.encode())
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+observations = []
+
+
+def run(name, stage, args, expected, status=None):
+    script=root/'tools'/f'verify_swe_skills_bench_{stage}.py'
+    result=subprocess.run([sys.executable,'-B',str(script),*map(str,args)],capture_output=True,timeout=30,check=False)
+    assert result.returncode==expected, (name,result.returncode,result.stdout,result.stderr)
+    value=None
+    if status is not None:
+        value=json.loads(result.stdout)
+        assert value['status']==status, (name,value)
+    observations.append({'scenario':name,'exit_code':result.returncode,'stdout_sha256':sha(result.stdout),
+                        'stderr_sha256':sha(result.stderr)})
+    return value
+
+
+for verifier in ('aggregate','build_result','pytest_result'):
+    run(verifier+'_help',verifier,['--help'],0)
+    run(verifier+'_missing_arguments',verifier,[],2)
+
+build = preserved/'stage-1'
+build_args = ['--inventory',build/'inventory.json','--execution',build/'execution.json','--publisher',
+              build/'publisher.json','--stdout',build/'stdout.native','--stderr',build/'stderr.native','--json']
+expected_build = json.loads((build/'admission.json').read_bytes())
+assert run('build_retained_native','build_result',build_args,0,expected_build['status'])==expected_build
+wrong_output=work/'changed-artifact.log'
+wrong_output.write_bytes(b'changed artifact\n')
+wrong_build=build_args[:]
+wrong_build[wrong_build.index('--stdout')+1]=wrong_output
+assert 'score' not in run('build_mismatched_stdout','build_result',wrong_build,1,'unscored')
+
+unit=preserved/'stage-2'
+unit_args=['--inventory',unit/'inventory.json','--console',unit/'console.native','--junit',unit/'pytest.xml.native',
+           '--publisher-result',unit/'publisher.json','--exit-code',sample['pytest_exit_code'],
+           '--submission-manifest',preserved/'submission.json','--handoff-result',preserved/'reconstruction.json']
+expected_unit = json.loads((unit/'admission.json').read_bytes())
+assert run('pytest_retained_native','pytest_result',unit_args,0,'native_pytest_result_verified') == expected_unit
+assert run('pytest_missing_reconstruction','pytest_result',unit_args[:-2],2,'native_pytest_result_unverified')['score'] is None
+
+fixture = work/'declared-cohort'
+fixture.mkdir()
+_, receipt, fixture_summary = control(fixture,build_passed=False)
+digest=write_record(fixture/'receipt.json',receipt)
+aggregate_args=['--evidence',fixture,'--task',TASK,'--receipt-sha256',digest]
+summary=run('aggregate_default','aggregate',aggregate_args,0,'publisher_aggregate_verified')['summary']
+assert 'details' not in summary and summary['overall_status']=='failed'
+assert run('aggregate_with_details','aggregate',aggregate_args+['--details'],0,'publisher_aggregate_verified')['summary']==fixture_summary
+assert run('aggregate_invalid_external_digest','aggregate',aggregate_args[:-1]+['0'*64],1,'publisher_aggregate_unverified')
+
+expected_digest=next(row['receipt_sha256'] for row in retained['controls'] if row['case']==sample['case'])
+verified=verify(preserved,sample['scope'],sample['scope']['tasks'][0]['task_id'],expected_digest)
+assert verified['summary']==json.loads((preserved/'publisher-aggregate.json').read_bytes())
+assert verified['summary']['overall_score']==0.833
+assert len(observations)==13
+print(json.dumps({'cases':observations,'retained_native_aggregate_score':verified['summary']['overall_score'],
+                  'native_model_attempts':retained['model_invocations'],'retained_archive_sha256':sha(archive.read_bytes())},sort_keys=True))

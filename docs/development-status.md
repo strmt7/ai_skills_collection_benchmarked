@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `63f8336236f43529b347bfac10ce84e96b619965` as its published code baseline. The current update batches Git review evidence. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/63f8336236f43529b347bfac10ce84e96b619965) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `e11844014bed8504343922517f0e35bdc24b39f9` as its published code baseline. The current update improves native benchmark result verification. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e11844014bed8504343922517f0e35bdc24b39f9) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `63f8336236f43529b347bfac10ce84e96b619965` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The SWE-Skills-Bench pytest verifier normalizes captured paths once per report. The 25-case native control made 180 path normalizations, down from 4,320, and retained the exact result bytes and two rejections. Thirteen CLI outcomes matched. [Verifier controls](../artifacts/research/2026-12-04/swe-skills-verifier-contracts/controls.json)
 
 The source-review commands reuse one Git process to read the committed qualification records. Nine CLI outcomes matched byte for byte on two Git versions. The current review commands launched four Git processes, down from 210 in the matching controls. [Review evidence controls](../artifacts/research/2026-12-04/review-evidence-batch/controls.json)
 

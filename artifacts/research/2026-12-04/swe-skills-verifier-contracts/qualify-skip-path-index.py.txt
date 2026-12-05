@@ -1,0 +1,93 @@
+"""Exercise valid native result formats and count real captured path normalization."""
+
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+sys.path.insert(0,str(Path.cwd()/'tools'))
+from _trial_collection_policy import default_collection_policy
+import verify_swe_skills_bench_pytest_result as verifier
+
+
+def encode(record):
+    return json.dumps(record,sort_keys=True).encode()
+
+
+skip_count = 24
+file_count, directory_count = 160, 20
+reason = 'Declared optional resource absent'
+case_class = 'tests.test_verified'
+paths = [f'item_{number:03}.py' for number in range(file_count)]
+dirs = [f'empty_{number:03}' for number in range(directory_count)]
+identities = {f'tests/test_verified.py::test_{number:03}':f'{case_class}::test_{number:03}'
+              for number in range(skip_count + 1)}
+policy = default_collection_policy()
+profile = {'schema_version':2,'pytest_version':'9.0.2','rootdir':'/workspace','min_pass_rate':1.0,'cases':identities,
+           'collection_policy':policy,'candidate_skips':{identity:{'missing_file':f'optional_{i:03}.py','message':reason}
+               for i,identity in enumerate(list(identities.values())[1:])}}
+manifest = encode({'collection_version':1,'status':'collected','policy':policy,
+                   'files':{name:{'sha256':hashlib.sha256(b'x').hexdigest(),'bytes':1} for name in paths},
+                   'directories':dirs,'directory_count':directory_count,'excluded':[],'file_count':file_count,
+                   'total_bytes':file_count,'post_inventory_matches':True,'atomic_snapshot':False,
+                   'precondition':'All subject execution must be stopped before capture.'})
+handoff = encode({'status':'grader_tree_rebuilt','submission_manifest_sha256':hashlib.sha256(manifest).hexdigest(),
+                  'file_count':file_count,'directory_count':directory_count,'total_bytes':file_count})
+console = ('platform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0\nrootdir: /workspace\n'
+           f'collecting ... collected {len(identities)} items\n')
+console += ''.join(f'{name} {"SKIPPED" if number else "PASSED"} [ {int((number+1)*100/len(identities))}%]\n'
+                   for number,name in enumerate(identities))
+console += f'================ 1 passed, {skip_count} skipped in 0.05s ================\n'
+junit = (f'<testsuites><testsuite tests="{len(identities)}" failures="0" skipped="{skip_count}" errors="0">'
+         f'<testcase classname="{case_class}" name="test_000"/>')
+junit += ''.join(f'<testcase classname="{case_class}" name="test_{number:03}">'
+                 f'<skipped type="pytest.skip" message="{reason}"/></testcase>' for number in range(1,skip_count+1))
+junit += '</testsuite></testsuites>'
+publisher = encode({'level':'L2','method':'unit_test','status':'failed','score':1/len(identities),
+                    'details':{'passed':1,'failed':0,'total':len(identities),'errors':0,'skipped':skip_count,
+                               'min_pass_rate':1.0}})
+arguments = {'inventory':encode(profile),'console':console.encode(),'junit':junit.encode(),'publisher':publisher,
+             'exit_code':0,'submission_manifest':manifest,'handoff_result':handoff}
+actual = verifier.verify_result(**arguments)
+assert actual['status']=='native_pytest_result_verified' and actual['score']==1/len(identities)
+assert actual['skipped']==skip_count and actual['total']==skip_count+1
+assert actual['candidate_skip_evidence']==profile['candidate_skips']
+
+folded = 0
+
+
+class CountedPath(str):
+    def casefold(self):
+        global folded
+        folded += 1
+        return super().casefold()
+
+
+original_submission = verifier._submission
+
+
+def record_path_normalization(*args):
+    capture = original_submission(*args)
+    if capture is not None:
+        return {**capture,'files':{CountedPath(name):value for name,value in capture['files'].items()},
+                'directories':[CountedPath(name) for name in capture['directories']]}
+    return capture
+
+
+verifier._submission = record_path_normalization
+assert verifier.verify_result(**arguments)==actual
+observed = folded
+negatives = {}
+first_skip = next(iter(profile['candidate_skips']))
+for name,path in [('casefolded_file',paths[0].upper()),('casefolded_directory',dirs[0].upper())]:
+    profile['candidate_skips'][first_skip]['missing_file']=path
+    try:
+        verifier.verify_result(**{**arguments,'inventory':encode(profile)})
+    except ValueError as error:
+        assert str(error)=='Skipped testcase lacks its declared candidate evidence'
+        negatives[name]=str(error)
+    else:
+        raise AssertionError(f'Accepted a skip for a present path {path}')
+print(json.dumps({'passed':actual['passed'],'skipped':skip_count,'total':actual['total'],'score':actual['score'],
+    'captured_files':file_count,'captured_directories':directory_count,'casefold_calls':observed,
+    'result_sha256':hashlib.sha256(encode(actual)).hexdigest(),'negative_cases':negatives},sort_keys=True))

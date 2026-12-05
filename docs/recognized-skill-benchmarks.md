@@ -60,6 +60,15 @@ terms. The 49 rows, the original paper's task counts, and the later archive's
 matched comparisons refer to different populations. Results for this
 collection require a new matched experiment.
 
+A build admission verifies the declared command, its complete native output,
+and the original build verdict. The pytest verifier reconciles console and
+JUnit outcomes for every frozen case. A version-two inventory requires the
+submitted-tree manifest and reconstruction receipt, including runs with no
+skips. A declared candidate skip stays in the pass-rate denominator. The
+aggregate verifier reads the sealed receipt and checks each admitted stage in
+the publisher’s declared order. Its `--details` option includes the original
+stage verdicts in stdout. [Native receipt formats](research-swe-skills-bench-archive.md)
+
 ## TestEval for Python test generation
 
 TestEval measures whether generated Python tests execute and what code they

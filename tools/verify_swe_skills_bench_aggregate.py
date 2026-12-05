@@ -90,7 +90,8 @@ def verify(root: Path, cohort: dict[str, Any], task_id: str, receipt_sha256: str
     root : Path
         Controller-sealed evidence directory for one reconstruction.
     cohort : dict
-        Frozen publisher revision, configuration and ordered evaluator declarations.
+        Cohort report with the frozen publisher revision, configuration digest
+        and exact ordered evaluator declarations for each task.
     task_id : str
         Exact frozen task identifier.
     receipt_sha256 : str
@@ -105,6 +106,8 @@ def verify(root: Path, cohort: dict[str, Any], task_id: str, receipt_sha256: str
     ------
     ValueError
         If any evidence identity, stage or original aggregate differs.
+    KeyError
+        If a required field is absent from the cohort or evidence object.
     OSError
         If a required evidence file cannot be read.
     """
@@ -210,6 +213,11 @@ def main(argv: list[str] | None = None) -> int:
     -------
     int
         Zero for a verified aggregate or one for reported evidence errors.
+
+    Notes
+    -----
+    Standard output contains the verification envelope. The summary includes
+    ordered stage verdicts only when ``--details`` is supplied.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True, help="Directory sealed by the native controller.")

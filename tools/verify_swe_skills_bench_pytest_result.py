@@ -25,6 +25,8 @@ TERMINAL = re.compile(r"=+ (.+?) in \d+(?:\.\d+)?s(?: \([0-9:]+\))? =+")
 
 @dataclass(frozen=True, slots=True)
 class Inventory:
+    """Frozen runtime and console-to-JUnit case identities for one task."""
+
     pytest_version: str
     rootdir: str
     min_pass_rate: float
@@ -44,6 +46,7 @@ def _rate(value: Any) -> bool:
 
 
 def _inventory(raw: bytes) -> Inventory:
+    """Load either supported inventory and validate its exact skip rules."""
     value = strict_json(_text(raw))
     fields = {
         "schema_version",
@@ -113,6 +116,7 @@ def _case_identity(value: Any) -> bool:
 
 
 def _console(raw: bytes, inventory: Inventory) -> dict[str, str]:
+    """Convert a complete native terminal run to JUnit case identities."""
     lines = _text(raw).splitlines()
     platform = [line for line in lines if line.startswith("platform ")]
     if (
@@ -156,6 +160,7 @@ def _console(raw: bytes, inventory: Inventory) -> dict[str, str]:
 
 
 def _junit(raw: bytes) -> tuple[dict[str, str], dict[str, str]]:
+    """Recover individual JUnit outcomes and their native skip messages."""
     xml = _text(raw)
     if "<!DOCTYPE" in xml or "<!ENTITY" in xml:
         raise ValueError("JUnit evidence contains an unexpected XML declaration")
@@ -196,6 +201,7 @@ def _junit(raw: bytes) -> tuple[dict[str, str], dict[str, str]]:
 
 
 def _submission(profile: Inventory, manifest: bytes | None, handoff: bytes | None) -> dict[str, Any] | None:
+    """Bind the submitted tree to its reconstruction when the profile requires it."""
     if profile.collection_policy is None:
         if manifest is not None or handoff is not None:
             raise ValueError("Submission evidence requires a frozen collection policy")
@@ -244,19 +250,23 @@ def verify_result(
     timed_out : bool
         Whether the controller ended the run at its deadline.
     submission_manifest : bytes or None
-        Exact submitted-tree manifest when conditional skips are used.
+        Exact submitted-tree manifest for a schema-version-two inventory.
     handoff_result : bytes or None
-        Exact reconstruction receipt for that manifest.
+        Exact reconstruction receipt for that manifest. Supply both inputs
+        for a schema-version-two inventory, including when no tests skip.
 
     Returns
     -------
     dict
-        Verified score, individual outcomes, counts and evidence digests.
+        Verified fraction, individual outcomes, counts and evidence digests.
+        Declared candidate skips remain in the denominator.
 
     Raises
     ------
     ValueError
         If the completed run, case identities or original verdict disagree.
+    xml.etree.ElementTree.ParseError
+        If the native JUnit report contains malformed XML.
     """
     if type(exit_code) is not int or exit_code not in (0, 1) or timed_out is not False:
         raise ValueError("Native pytest did not exit with an ordinary test verdict")
@@ -266,14 +276,18 @@ def verify_result(
     xml_cases, skips = _junit(junit)
     if cases != xml_cases:
         raise ValueError("Console and JUnit individual outcomes disagree")
+    submitted_paths = (
+        {name.casefold() for group in ("files", "directories") for name in submission[group]}
+        if skips and submission is not None
+        else set()
+    )
     for identity, message in skips.items():
         rule = profile.candidate_skips.get(identity)
         if (
             rule is None
             or submission is None
             or message != rule["message"]
-            or rule["missing_file"].casefold()
-            in {name.casefold() for name in [*submission["files"], *submission["directories"]]}
+            or rule["missing_file"].casefold() in submitted_paths
         ):
             raise ValueError("Skipped testcase lacks its declared candidate evidence")
     counts = Counter(cases.values())
@@ -358,6 +372,11 @@ def main(argv: list[str] | None = None) -> int:
     -------
     int
         Zero for a verified result or two when the evidence fails verification.
+
+    Notes
+    -----
+    Standard output contains either the scored verification envelope or an
+    unverified envelope with a null score. The process does not run pytest.
     """
     args = build_parser().parse_args(argv)
     try:

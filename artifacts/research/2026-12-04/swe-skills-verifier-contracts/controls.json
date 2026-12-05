@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "e11844014bed8504343922517f0e35bdc24b39f9",
+  "scope": "Reuse one captured-path set per pytest report and document the native build, pytest and aggregate verification contracts.",
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/argparse.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://numpydoc.readthedocs.io/en/latest/format.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "official_primary_sources": [
+    {
+      "url": "https://docs.python.org/3/library/argparse.html",
+      "sha256": "c9caf52b2ee148a6a8ab5687318cf96907c1ce3ad311d861e2ec5905b1703a67",
+      "http_status": 200,
+      "reviewed_statements": [
+        "ArgumentParser",
+        "parse_args",
+        "exit"
+      ]
+    },
+    {
+      "url": "https://numpydoc.readthedocs.io/en/latest/format.html",
+      "sha256": "1774fa369072e0612f5f7b9e42209e9448b0f81db177df08716e18ffe19c4ede",
+      "http_status": 200,
+      "reviewed_statements": [
+        "Parameters",
+        "Returns",
+        "Raises"
+      ]
+    }
+  ],
+  "verified_source_shapes": {
+    "tools/verify_swe_skills_bench_aggregate.py": {
+      "published_sha256": "754787b8aa5c23ce479c5a02549fa316402943c9d6b6d6d7c8bd25eadf772758",
+      "candidate_sha256": "fbc7656b41e1cabf306122d24e9ef8d3f5c3683ea4da120d24a273851ae32ff8",
+      "docstrings_updated": [
+        "verify",
+        "main"
+      ],
+      "runtime_functions_changed": []
+    },
+    "tools/verify_swe_skills_bench_build_result.py": {
+      "published_sha256": "a59b433a9d733411affb5ab21e2972f8b1b1e261dee55c83b0f68862fd9714e1",
+      "candidate_sha256": "63730569f2ea84fbe48b0223b04fb1484dc3d0942fb1f0b2d90585d3bf36f884",
+      "docstrings_updated": [
+        "verify_result",
+        "main"
+      ],
+      "runtime_functions_changed": []
+    },
+    "tools/verify_swe_skills_bench_pytest_result.py": {
+      "published_sha256": "3eace0535f39b5550b0412d413663c2c7370839f5818952d9e05d2a1cf069f2e",
+      "candidate_sha256": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899",
+      "docstrings_updated": [
+        "Inventory",
+        "_inventory",
+        "_console",
+        "_junit",
+        "_submission",
+        "verify_result",
+        "main"
+      ],
+      "runtime_functions_changed": [
+        "verify_result"
+      ]
+    }
+  },
+  "native_captured_path_baseline": {
+    "captured_directories": 20,
+    "captured_files": 160,
+    "casefold_calls": 4320,
+    "negative_cases": {
+      "casefolded_directory": "Skipped testcase lacks its declared candidate evidence",
+      "casefolded_file": "Skipped testcase lacks its declared candidate evidence"
+    },
+    "passed": 1,
+    "result_sha256": "193558b9c130843d640c701d8dc4e608864be8159da01f980b914c811575c79c",
+    "score": 0.04,
+    "skipped": 24,
+    "total": 25
+  },
+  "native_captured_path_candidate": {
+    "captured_directories": 20,
+    "captured_files": 160,
+    "casefold_calls": 180,
+    "negative_cases": {
+      "casefolded_directory": "Skipped testcase lacks its declared candidate evidence",
+      "casefolded_file": "Skipped testcase lacks its declared candidate evidence"
+    },
+    "passed": 1,
+    "result_sha256": "193558b9c130843d640c701d8dc4e608864be8159da01f980b914c811575c79c",
+    "score": 0.04,
+    "skipped": 24,
+    "total": 25
+  },
+  "native_cli_parity": {
+    "cases": [
+      {
+        "exit_code": 0,
+        "scenario": "aggregate_help",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "14c355f69d37a8ba8287399b0634021d6cdf0980e1d9ebd902dcfa7e668a07cb"
+      },
+      {
+        "exit_code": 2,
+        "scenario": "aggregate_missing_arguments",
+        "stderr_sha256": "5719a5a88a90cd8b2e3d486f129686d2befd4c4de022391cdcf30d4176f4c45f",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exit_code": 0,
+        "scenario": "build_result_help",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "71da795b2fe70c925ae3181a1c01ae501bca2e9f0099f96ea61a4924222af7c2"
+      },
+      {
+        "exit_code": 2,
+        "scenario": "build_result_missing_arguments",
+        "stderr_sha256": "a8bffe256ff419e852f0eba971843b25fd1a74f206a5e7f03765623f9f6a133c",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exit_code": 0,
+        "scenario": "pytest_result_help",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "1a51f3a941a2f99d27569adc7a7927ed9fdafab30d80e4fa78a2cdd683f4103e"
+      },
+      {
+        "exit_code": 2,
+        "scenario": "pytest_result_missing_arguments",
+        "stderr_sha256": "87736dd11cb349fc493eb7b5839ccea15acf007b3f0a93a84a6182c62d9f7298",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exit_code": 0,
+        "scenario": "build_retained_native",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "2db7d1dca36b9d93e751203b4a318cb9df7e2570435f8634dc3c1090bd9f1905"
+      },
+      {
+        "exit_code": 1,
+        "scenario": "build_mismatched_stdout",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "9eae33bcac558457c8e369a2684e89ee28b78de138441522f2898b2ecd20c6c0"
+      },
+      {
+        "exit_code": 0,
+        "scenario": "pytest_retained_native",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "ae6b461811305086beb00e7583f736d92a1124092b6d2ce29d3d6d5f7948fbe3"
+      },
+      {
+        "exit_code": 2,
+        "scenario": "pytest_missing_reconstruction",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "0f6524a08efee1e377ab7f6c2441875f07c03c3471ed23be026f0fe6eec2a52f"
+      },
+      {
+        "exit_code": 0,
+        "scenario": "aggregate_default",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "714a4005d3a7a0d353a7944fa8896887b25b8a548f898dad93deab3392f64da4"
+      },
+      {
+        "exit_code": 0,
+        "scenario": "aggregate_with_details",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "52f7df222d0ba8d400c624c2631d27091e152fa4f5b2771912854e12f02e0bc6"
+      },
+      {
+        "exit_code": 1,
+        "scenario": "aggregate_invalid_external_digest",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "ad5aeb5365830c3a7764d58a8eef530d21fdd9e8d0ef2135b2efd851942e5d25"
+      }
+    ],
+    "native_model_attempts": 0,
+    "retained_archive_sha256": "8f5a3e336f609933f34e459a76f2294446835dbce34bd4bb6a9f22445a961383",
+    "retained_native_aggregate_score": 0.833
+  },
+  "focused_tests_passed": 142,
+  "reproducer_sha256": {
+    "qualify-skip-path-index.py.txt": "8973d58bb4446cc54d39ff5c5d6be7eac394e4fdb64936a37d1783070fb642bf",
+    "replay-swe-verifier-contracts.py.txt": "2f116242fde38931528e1009b36386bbb33b0f357aa5bf90cc2dbe4c27fe6369"
+  },
+  "previous_review_census_controls": {
+    "identical_cases": 9,
+    "source_sha256": "47516dc485f81e147e48d2e21e4549a466a1f861783531b9d9b4376b551d9159",
+    "reference_sha256": "1b4de2c9157ce29e1565683e9eef937d70b380edd69b9c5ce1c563b94dcc1137"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "e11844014bed8504343922517f0e35bdc24b39f9",
+  "scope": "Reuse one captured-path set per pytest report and document the native build, pytest and aggregate verification contracts.",
+  "source_sha256": {
+    "docs/development-history.md": "d6a5ec62e449d53d7ee3319d2def308e911b4804a8e87f369c75e82add45d9cc",
+    "docs/development-status.md": "85a2af594901b4f59cff31ecbf2496a78c8a7a5ccd422838f404ad8629b1d76c",
+    "docs/recognized-skill-benchmarks.md": "96cfca2de661b76f2a1f7dbee4ddd001180134271ac891e82ba5eef7b5bfdb8b",
+    "tests/test_verify_swe_skills_bench_pytest_result.py": "fbe188f5b6ee3737db93bd1aa5254185b7c432923081653fd69ee1c3a1276102",
+    "tools/verify_swe_skills_bench_aggregate.py": "fbc7656b41e1cabf306122d24e9ef8d3f5c3683ea4da120d24a273851ae32ff8",
+    "tools/verify_swe_skills_bench_build_result.py": "63730569f2ea84fbe48b0223b04fb1484dc3d0942fb1f0b2d90585d3bf36f884",
+    "tools/verify_swe_skills_bench_pytest_result.py": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899"
+  },
+  "artifacts": {
+    "controls.json": "b75e6a9dd8887a7d8c883fb16b97142ad89b80a106f2f7504ad225b30d1b750a",
+    "qualify-skip-path-index.py.txt": "8973d58bb4446cc54d39ff5c5d6be7eac394e4fdb64936a37d1783070fb642bf",
+    "replay-swe-verifier-contracts.py.txt": "2f116242fde38931528e1009b36386bbb33b0f357aa5bf90cc2dbe4c27fe6369"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/verify_swe_skills_bench_aggregate.py",
+      "first_line": 1,
+      "last_line": 240,
+      "sha256": "fbc7656b41e1cabf306122d24e9ef8d3f5c3683ea4da120d24a273851ae32ff8"
+    },
+    {
+      "path": "tools/verify_swe_skills_bench_build_result.py",
+      "first_line": 1,
+      "last_line": 260,
+      "sha256": "63730569f2ea84fbe48b0223b04fb1484dc3d0942fb1f0b2d90585d3bf36f884"
+    },
+    {
+      "path": "tools/verify_swe_skills_bench_pytest_result.py",
+      "first_line": 1,
+      "last_line": 403,
+      "sha256": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899"
+    }
+  ]
+}

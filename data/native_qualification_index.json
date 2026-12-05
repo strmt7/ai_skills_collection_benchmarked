@@ -1183,11 +1183,7 @@
         "tests/test_agent_tool_policy.py",
         "tests/test_publisher_build_contract_artifacts.py",
         "tests/test_swe_skills_build_result.py",
-        "tests/test_verify_swe_skills_bench_pytest_result.py",
         "tools/crawl4ai_capture.py",
-        "tools/verify_swe_skills_bench_aggregate.py",
-        "tools/verify_swe_skills_bench_build_result.py",
-        "tools/verify_swe_skills_bench_pytest_result.py",
         "tools/verify_swe_skills_bench_results.py"
       ]
     },
@@ -1703,7 +1699,6 @@
         "sha256": "d47b9c27f2b99d9ac3f926c01ff4b76dd2a84234762430e99720fb27f860e59a"
       },
       "sources": [
-        "docs/recognized-skill-benchmarks.md",
         "tools/grade_testeval_submission.py",
         "tools/inspect_testeval_reply.py",
         "tools/prepare_testeval_inputs.py"
@@ -1821,13 +1816,27 @@
         "sha256": "315062291dce64e1316a7377dbe79941dd8978243e9a5efaff56fd52b1d57e52"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/documentation-guide.md",
         "tests/test_code_review_coverage.py",
         "tools/report_code_review_coverage.py"
       ]
+    },
+    {
+      "id": "swe-skills-verifier-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-04/swe-skills-verifier-contracts/review.json",
+        "sha256": "b0bf65daad3030fd8870051d2f64131e7df83edd8e65f00a70787068fafb840e"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/recognized-skill-benchmarks.md",
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/verify_swe_skills_bench_aggregate.py",
+        "tools/verify_swe_skills_bench_build_result.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
+      ]
     }
   ],
-  "history_sha256": "82aade30693f6f098aaa5648eb40576810fc17e884e160378d6a560d25fde322"
+  "history_sha256": "f7fd05e2304e940da0961a84f83ab69cfb70515a8cb55e3c8cde8ae252031c00"
 }

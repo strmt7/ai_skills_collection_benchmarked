@@ -41,7 +41,9 @@ def verify_result(
     Returns
     -------
     dict
-        Native admission with the preserved publisher score or unscored diagnostics.
+        Native admission with the preserved publisher score, including a valid
+        failing or timed-out result. Unscored evidence carries diagnostics and
+        omits the score.
     """
     errors: list[str] = []
 
@@ -232,7 +234,13 @@ def main(argv: list[str] | None = None) -> int:
     Returns
     -------
     int
-        Zero for an admitted outcome or one for unscored evidence.
+        Zero for an admitted outcome, including a verified failure, or one
+        for unscored evidence.
+
+    Notes
+    -----
+    Standard output contains a one-line disposition unless ``--json``
+    requests the complete evidence envelope.
     """
     args = build_parser().parse_args(argv)
     try:
