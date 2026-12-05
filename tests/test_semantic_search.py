@@ -68,6 +68,33 @@ def test_exact_source_and_one_based_coordinates(bound):
     assert search.verify_response(response, base, manifest, [], 3)
 
 
+def test_repeated_spans_share_source_bytes_only_within_one_response(bound, monkeypatch):
+    _, base, manifest, response = bound
+    response["results"].append({**response["results"][0], "start_line": 3, "end_line": 3, "content": "last"})
+    response["total_returned"] = 2
+    reads = []
+    read_file = corpus.regular_file
+
+    def record(path, name):
+        reads.append(name)
+        return read_file(path, name)
+
+    monkeypatch.setattr(corpus, "regular_file", record)
+    checks = search.verify_response(response, base, manifest, [], 3)
+    assert len(checks) == 2
+    assert reads == ["skills/source.md"]
+
+    response["results"][1]["content"] = "missing from line three"
+    with pytest.raises(ValueError, match="differs from its source span"):
+        search.verify_response(response, base, manifest, [], 3)
+    assert reads == ["skills/source.md"] * 2
+
+    (base / "tree/skills/source.md").write_bytes(b"changed between queries")
+    with pytest.raises(ValueError, match="source binding"):
+        search.verify_response(response, base, manifest, [], 3)
+    assert reads == ["skills/source.md"] * 3
+
+
 def test_unicode_separator_stays_inside_the_provider_line_span(bound):
     root, base, _, response = bound
     text = "precise\u2028evidence"

@@ -36,6 +36,34 @@ INDEX = "from cocoindex_code.cli import app; app()"
 
 @contextmanager
 def foreground_daemon(tree: Path, runtime: Path, env: dict[str, str]) -> Iterator[subprocess.Popen[bytes]]:
+    """Start, supervise and reap the private CPU search daemon.
+
+    Parameters
+    ----------
+    tree : Path
+        Prepared corpus tree used as the daemon’s working directory.
+    runtime : Path
+        Owned runtime directory for its Unix socket and process record.
+    env : dict[str, str]
+        Admitted provider environment passed to the child process.
+
+    Yields
+    ------
+    subprocess.Popen[bytes]
+        Owned daemon process after its private listener opens.
+
+    Raises
+    ------
+    ValueError
+        If the private listener cannot become ready.
+    RuntimeError
+        If shutdown fails after an otherwise successful operation.
+
+    Notes
+    -----
+    The worker waits for the daemon to exit and checks that the socket and PID file
+    were removed. An operation error keeps priority over any shutdown error.
+    """
     listener = runtime / "daemon.sock"
     pid_file = runtime / "daemon.pid"
     daemon = subprocess.Popen([sys.executable, "-P", "-B", "-c", DAEMON], cwd=tree, env=env, stdin=subprocess.DEVNULL)
@@ -70,6 +98,23 @@ def foreground_daemon(tree: Path, runtime: Path, env: dict[str, str]) -> Iterato
 
 
 def worker(arguments: list[str]) -> int:
+    """Run one owned index or search operation inside the admitted runtime.
+
+    Parameters
+    ----------
+    arguments : list[str]
+        Launcher-supplied action, project path, corpus path, provider profile,
+        operation identity, runtime directory and optional query arguments.
+
+    Returns
+    -------
+    int
+        Zero for success or one for a recorded native operation failure.
+
+    Notes
+    -----
+    The worker writes the native operation result under its diagnostics directory.
+    """
     import search_semantic_corpus as adapter
 
     action, source_root, selected, profile, operation, runtime_name, *query = arguments
@@ -133,6 +178,29 @@ def worker(arguments: list[str]) -> int:
 
 
 def prepared_corpus(root: Path, base: Path, home: Path, args: argparse.Namespace) -> tuple[dict[str, Any], list[str]]:
+    """Prepare a new corpus or verify the existing corpus and its settings.
+
+    Parameters
+    ----------
+    root : Path
+        Git checkout providing the source files.
+    base : Path
+        Corpus directory inside the source checkout’s local workspace.
+    home : Path
+        Admitted provider profile that supplies the model and runtime configuration.
+    args : argparse.Namespace
+        Parsed index or search request. An index supplies its explicit source prefixes.
+
+    Returns
+    -------
+    tuple[dict[str, Any], list[str]]
+        Corpus preparation result and the exact selected prefixes.
+
+    Raises
+    ------
+    ValueError
+        If a search has no prepared corpus or the corpus binding is stale.
+    """
     existing = base.exists()
     if args.command == "index":
         prefixes = args.prefix
@@ -150,6 +218,33 @@ def prepared_corpus(root: Path, base: Path, home: Path, args: argparse.Namespace
 def operate(
     root: Path, base: Path, home: Path, args: argparse.Namespace, env: dict[str, str], guard: int
 ) -> dict[str, Any]:
+    """Execute a source-bound native index or search under the controller lock.
+
+    Parameters
+    ----------
+    root : Path
+        Git checkout supplying current source bytes.
+    base : Path
+        Prepared corpus location, or the location to create for a fresh index.
+    home : Path
+        Admitted provider profile containing the Linux CPU runtime.
+    args : argparse.Namespace
+        Validated command options, including any query and path scope.
+    env : dict[str, str]
+        Verified provider environment for the supervised process.
+    guard : int
+        Open descriptor for the controller lock held across the operation.
+
+    Returns
+    -------
+    dict[str, Any]
+        Native report, source binding, manifest digest and diagnostics location.
+
+    Raises
+    ------
+    ValueError
+        If the owned worker fails or the source binding changes during the operation.
+    """
     prepared, prefixes = prepared_corpus(root, base, home, args)
     manifest = corpus.regular_file(base, "manifest.json").read_bytes()
     operation = uuid.uuid4().hex[:12]
@@ -204,6 +299,23 @@ def operate(
 
 
 def execute(args: argparse.Namespace) -> dict[str, Any]:
+    """Admit and run the selected Linux index or search command.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Parsed command, source checkout, corpus, provider and optional receipt path.
+
+    Returns
+    -------
+    dict[str, Any]
+        Complete verified operation report.
+
+    Notes
+    -----
+    The operation holds the corpus lock while running and while writing an optional
+    full receipt to a new path outside the corpus and provider cache.
+    """
     provider.require_linux()
     uv = args.uv or shutil.which("uv")
     if not uv:
@@ -234,6 +346,18 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def search_summary(report: dict[str, Any]) -> dict[str, Any]:
+    """Project a successful search report to source locations and its receipt.
+
+    Parameters
+    ----------
+    report : dict[str, Any]
+        Complete verified report with manifest digest, diagnostics and ordered hits.
+
+    Returns
+    -------
+    dict[str, Any]
+        Source root, manifest identity, native receipt path and one-based hit spans.
+    """
     return {
         "ok": True,
         "source_root": report["source_root"],
@@ -247,6 +371,24 @@ def search_summary(report: dict[str, Any]) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run local CPU indexing or source-verified search and print the result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for success or one for a reported operation failure.
+
+    Notes
+    -----
+    The public command prints a JSON report. A successful search with ``--summary``
+    prints source locations and the full receipt path. The controller’s worker
+    entry point writes its separate diagnostics report.
+    """
     arguments = sys.argv[1:] if argv is None else argv
     if arguments[:1] == ["_worker"]:
         return worker(arguments[1:])

@@ -947,7 +947,6 @@
       },
       "sources": [
         "tests/test_cocoindex_provider.py",
-        "tests/test_semantic_search.py",
         "docs/semantic-navigation.md"
       ]
     },
@@ -1074,8 +1073,6 @@
         "tools/crawl4ai_tool.py",
         "tools/prepare_cocoindex_source.py",
         "tools/prepare_crawl4ai_source.py",
-        "tools/search_semantic_corpus.py",
-        "tools/cocoindex_linux_search.py",
         "tools/grade_validator_appcontainer_modern.py",
         "tests/test_appcontainer_modern_grader.py"
       ]
@@ -1712,10 +1709,8 @@
       },
       "sources": [
         "tests/test_semantic_corpus.py",
-        "toolchains/cocoindex-code/linux.md",
         "tools/_bootstrap_paths.py",
-        "tools/package_skills.py",
-        "tools/prepare_semantic_corpus.py"
+        "tools/package_skills.py"
       ]
     },
     {
@@ -1828,15 +1823,29 @@
         "sha256": "b0bf65daad3030fd8870051d2f64131e7df83edd8e65f00a70787068fafb840e"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/recognized-skill-benchmarks.md",
         "tests/test_verify_swe_skills_bench_pytest_result.py",
         "tools/verify_swe_skills_bench_aggregate.py",
         "tools/verify_swe_skills_bench_build_result.py",
         "tools/verify_swe_skills_bench_pytest_result.py"
       ]
+    },
+    {
+      "id": "semantic-hit-source-reuse",
+      "review": {
+        "path": "artifacts/research/2026-12-04/semantic-hit-source-reuse/review.json",
+        "sha256": "76cf18a08d4230f4d6bbc7e1859a116390b48e9ff2a321532e511c14c9464edb"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_semantic_search.py",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/cocoindex_linux_search.py",
+        "tools/prepare_semantic_corpus.py",
+        "tools/search_semantic_corpus.py"
+      ]
     }
   ],
-  "history_sha256": "f7fd05e2304e940da0961a84f83ab69cfb70515a8cb55e3c8cde8ae252031c00"
+  "history_sha256": "4f8317fbe386b96990be8d5fed14f4fe949f62c27a6da341c2f20e91f7f05946"
 }

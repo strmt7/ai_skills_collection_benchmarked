@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "761ce8a70e0ee3b20f98af401c81c15190990d45",
+  "scope": "Reuse verified source bytes across repeated search hits and document the local corpus and search contracts.",
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/pathlib.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "official_primary_sources": [
+    {
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "sha256": "b9f55f0c0696d88167087128f2412bb56168d289f6680618794ddbc674fef5db",
+      "http_status": 200,
+      "reviewed_statements": [
+        "Path.read_bytes",
+        "binary",
+        "contents"
+      ]
+    }
+  ],
+  "archived_native_baseline": {
+    "distinct_sources": 7,
+    "file_reads": 12,
+    "manifest_sha256": "8935d58d7bf91b5b128a730d3282ee2196bfb69b077a2c10d3092dd4248402f0",
+    "original_receipt_sha256": "b22ba7e7ca9a16ef2db536260b8aeb4fcacdff01fbeba2d7d8153117015b1c52",
+    "reads_per_path": {
+      "tests/test_semantic_corpus.py": 1,
+      "toolchains/cocoindex-code/linux.md": 1,
+      "tools/_bootstrap_paths.py": 1,
+      "tools/cocoindex_linux_search.py": 2,
+      "tools/package_skills.py": 2,
+      "tools/prepare_semantic_corpus.py": 2,
+      "tools/search_semantic_corpus.py": 3
+    },
+    "source_archive_sha256": "ecfd7bddb06e871b49dff47cd69b1f37e4233a0ff6d9fa534713c6da3e685d88",
+    "source_checks_sha256": "e6e50d4b824cb8be5c88a510ac804933c7c8d9568e19070d7057d80e920c2779",
+    "uncached_file_reads": 12,
+    "verified_hits": 12
+  },
+  "archived_native_candidate": {
+    "distinct_sources": 7,
+    "file_reads": 7,
+    "manifest_sha256": "8935d58d7bf91b5b128a730d3282ee2196bfb69b077a2c10d3092dd4248402f0",
+    "original_receipt_sha256": "b22ba7e7ca9a16ef2db536260b8aeb4fcacdff01fbeba2d7d8153117015b1c52",
+    "reads_per_path": {
+      "tests/test_semantic_corpus.py": 1,
+      "toolchains/cocoindex-code/linux.md": 1,
+      "tools/_bootstrap_paths.py": 1,
+      "tools/cocoindex_linux_search.py": 1,
+      "tools/package_skills.py": 1,
+      "tools/prepare_semantic_corpus.py": 1,
+      "tools/search_semantic_corpus.py": 1
+    },
+    "source_archive_sha256": "ecfd7bddb06e871b49dff47cd69b1f37e4233a0ff6d9fa534713c6da3e685d88",
+    "source_checks_sha256": "e6e50d4b824cb8be5c88a510ac804933c7c8d9568e19070d7057d80e920c2779",
+    "uncached_file_reads": 12,
+    "verified_hits": 12
+  },
+  "same_source_span_outputs": true,
+  "per_response_cache_maximum_bytes": 4194304,
+  "reads_when_cache_disabled": 12,
+  "standardized_callable_docstrings": 20,
+  "corpus_and_linux_search_cli_parity": {
+    "cases": [
+      {
+        "case": "prepare_help",
+        "exit_code": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "02b17c9508b4869770fecd66ba5fb5a8a1b0c398f32291712268d849c035be2a"
+      },
+      {
+        "case": "prepare_missing_arguments",
+        "exit_code": 2,
+        "stderr_sha256": "6b8e9af7fa79bea9d0f28544335958ac972da7d299915511ed6296ba7770e082",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "prepare_verified_source",
+        "exit_code": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "7d84b1876afc5aac4b5a968d0cca3b78c20a0c7fb68ed83d173eb8debeba7182"
+      },
+      {
+        "case": "check_verified_source",
+        "exit_code": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "7d84b1876afc5aac4b5a968d0cca3b78c20a0c7fb68ed83d173eb8debeba7182"
+      },
+      {
+        "case": "prepare_existing_destination",
+        "exit_code": 1,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "330377969ab864da4278f50d38beb00450ebd5dac21f85fb42d7df55752c389f"
+      },
+      {
+        "case": "check_stale_source",
+        "exit_code": 1,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "394e13874020e8bdfe190343cdd299ad61a077803a5b3ece9327fc31bc49f7d3"
+      },
+      {
+        "case": "search_wrapper_help",
+        "exit_code": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "fea83b9a91b477e004adbf60693c38efd5b27c96f7fc0fd2eed235343cfba9fe"
+      },
+      {
+        "case": "index_subcommand_help",
+        "exit_code": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "5c980e09cd4dfc4623a3c2259238db418c9a66c119670e351aa3aa573454927f"
+      },
+      {
+        "case": "search_subcommand_help",
+        "exit_code": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "40e6acdb0126b428614debe78b33439736420d50c4b7f30998f1213ec231dd4c"
+      },
+      {
+        "case": "search_scope_invalid_limit",
+        "exit_code": 2,
+        "stderr_sha256": "6676ddeea33e74078c42a760c8a6764011dd49f92b225c2a4323fab16a9cb2ad",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "model_attempts": 0,
+    "native_index_or_search_attempts": 0,
+    "verified_manifest_sha256": "85788116126b5b47fa99bf864a034f1d05e375f176269682bcd49ff1616a9042"
+  },
+  "corpus_and_linux_search_runtime_shapes": {
+    "tools/prepare_semantic_corpus.py": {
+      "published_sha256": "a4a6a7ef2dfa935922acd13373ba0aca5dbb020e6b36eb2794b025c7a2b05248",
+      "candidate_sha256": "20c688f577e3559c05b7926b6f837a980f9cb8e6fe3c08b3093b51c8d6f687d6",
+      "callable_contracts_updated": [
+        "canonical_name",
+        "regular_file",
+        "fingerprint",
+        "git_files",
+        "inventory",
+        "checked_output",
+        "corpus_errors",
+        "main"
+      ],
+      "whole_runtime_ast_identical": true
+    },
+    "tools/cocoindex_linux_search.py": {
+      "published_sha256": "6e8f967bb4cb8bde2f591e7aacd90a5c6aea968739cb6e8be24ee5d4cd7ea58a",
+      "candidate_sha256": "a2bcf4e62042f437531fd26612d9d769d466e8932c41a24cb5951d8d232afd0f",
+      "callable_contracts_updated": [
+        "foreground_daemon",
+        "worker",
+        "prepared_corpus",
+        "operate",
+        "execute",
+        "search_summary",
+        "main"
+      ],
+      "whole_runtime_ast_identical": true
+    }
+  },
+  "focused_tests_passed": 129,
+  "publishing_baseline_reproduced_repeated_reads": true,
+  "previous_native_pytest_skip_controls": {
+    "captured_directories": 20,
+    "captured_files": 160,
+    "casefold_calls": 180,
+    "negative_cases": {
+      "casefolded_directory": "Skipped testcase lacks its declared candidate evidence",
+      "casefolded_file": "Skipped testcase lacks its declared candidate evidence"
+    },
+    "passed": 1,
+    "result_sha256": "193558b9c130843d640c701d8dc4e608864be8159da01f980b914c811575c79c",
+    "score": 0.04,
+    "skipped": 24,
+    "total": 25
+  },
+  "previous_native_verifier_cli_cases": 13
+}

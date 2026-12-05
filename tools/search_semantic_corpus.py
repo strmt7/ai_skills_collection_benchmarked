@@ -12,6 +12,8 @@ import re
 import sqlite3
 import subprocess
 import sys
+from collections import Counter
+from collections.abc import Callable
 from contextlib import closing
 from pathlib import Path
 from typing import Any
@@ -47,7 +49,11 @@ def _verify_source_span(hit: dict[str, Any], raw: bytes) -> None:
 
 
 def _verify_hit(
-    hit: Any, base: Path, manifest: dict[str, Any], paths: list[str], matcher: sqlite3.Connection
+    hit: Any,
+    manifest: dict[str, Any],
+    paths: list[str],
+    matcher: sqlite3.Connection,
+    source: Callable[[str], bytes],
 ) -> dict[str, Any]:
     if (
         not isinstance(hit, dict)
@@ -60,20 +66,42 @@ def _verify_hit(
         raise ValueError("result is outside the selected text corpus")
     if paths and not any(matcher.execute("SELECT ? GLOB ?", (name, pattern)).fetchone()[0] for pattern in paths):
         raise ValueError("result is outside the requested path scope")
-    raw = corpus.regular_file(base / "tree", name).read_bytes()
-    digest = hashlib.sha256(raw).hexdigest()
-    if digest != manifest["files"][name]["sha256"]:
-        raise ValueError("retrieved file differs from its source binding")
-    _verify_source_span(hit, raw)
+    _verify_source_span(hit, source(name))
     if type(hit["score"]) not in (float, int) or not math.isfinite(hit["score"]):
         raise ValueError("nonfinite or invalid similarity score")
-    return {"path": name, "sha256": digest, "source_span_verified": True}
+    return {"path": name, "sha256": manifest["files"][name]["sha256"], "source_span_verified": True}
 
 
 def verify_response(
     response: dict[str, Any], base: Path, manifest: dict[str, Any], paths: list[str], limit: int
 ) -> list[dict[str, Any]]:
-    """Validate provider data independently against the exact indexed source."""
+    """Validate each provider hit against the exact indexed source.
+
+    Parameters
+    ----------
+    response : dict
+        One successful provider result page with hit data and an offset of zero.
+    base : Path
+        Prepared corpus directory containing the indexed ``tree``.
+    manifest : dict
+        Admitted corpus manifest with selected paths and their byte digests.
+    paths : list[str]
+        SQLite GLOB path filters. An empty list allows the full selected corpus.
+    limit : int
+        Maximum number of hits allowed in this response.
+
+    Returns
+    -------
+    list[dict]
+        Verified path, SHA-256 and span confirmation for each hit, in provider order.
+
+    Raises
+    ------
+    ValueError
+        If counts, scope, source bytes, coordinates or similarity scores disagree.
+    OSError
+        If a required corpus file cannot be read.
+    """
     hits = response.get("results")
     if response.get("success") is not True or not isinstance(hits, list) or not hits or len(hits) > limit:
         raise ValueError("search failed, returned no hits, or exceeded the limit")
@@ -84,12 +112,50 @@ def verify_response(
         or response["offset"] != 0
     ):
         raise ValueError("inconsistent search counts or offset")
+    path_counts = Counter(
+        hit["file_path"] for hit in hits if isinstance(hit, dict) and isinstance(hit.get("file_path"), str)
+    )
+    cached_sources: dict[str, bytes] = {}
+    remaining_cache_bytes = corpus.MAX_FILE_BYTES
+
+    def source(name: str) -> bytes:
+        nonlocal remaining_cache_bytes
+        cached = cached_sources.get(name)
+        if cached is not None:
+            return cached
+        raw = corpus.regular_file(base / "tree", name).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != manifest["files"][name]["sha256"]:
+            raise ValueError("retrieved file differs from its source binding")
+        if path_counts[name] > 1 and len(raw) <= remaining_cache_bytes:
+            cached_sources[name] = raw
+            remaining_cache_bytes -= len(raw)
+        return raw
+
     with closing(sqlite3.connect(":memory:")) as matcher:
-        return [_verify_hit(hit, base, manifest, paths, matcher) for hit in hits]
+        return [_verify_hit(hit, manifest, paths, matcher, source) for hit in hits]
 
 
 def local_environment(root: Path, base: Path, python: Path, providers: Path, proof: Path) -> dict[str, str]:
-    """Bind an explicitly selected CPU provider and local model without installation."""
+    """Bind an explicitly selected CPU provider and its pinned local model.
+
+    Parameters
+    ----------
+    root : Path
+        Qualified provider checkout containing the runtime and model proof.
+    base : Path
+        Prepared corpus containing the provider model and runtime settings.
+    python : Path
+        Exact interpreter executable inside the provider checkout.
+    providers : Path
+        Directory of the admitted provider distributions.
+    proof : Path
+        Local model inventory and digest record.
+
+    Returns
+    -------
+    dict[str, str]
+        Environment for the offline search child, with the exact runtime and CPU settings.
+    """
     for path in (python, providers):
         corpus.checked_output(root, path)
     corpus.regular_file(root, python.relative_to(root).as_posix())
@@ -134,6 +200,25 @@ def local_environment(root: Path, base: Path, python: Path, providers: Path, pro
 
 
 def relative_linux_runtime(base: Path, name: str) -> str:
+    """Resolve a short socket directory for an owned Linux daemon.
+
+    Parameters
+    ----------
+    base : Path
+        Corpus directory containing the existing daemon runtime directory.
+    name : str
+        Runtime directory name with a twelve-digit lowercase hexadecimal suffix.
+
+    Returns
+    -------
+    str
+        Path relative to the indexed corpus tree.
+
+    Raises
+    ------
+    ValueError
+        If the platform or the runtime directory identity is unsupported.
+    """
     if (
         sys.platform != "linux"
         or not re.fullmatch(r"runtime-[a-f0-9]{12}", name)
@@ -146,6 +231,13 @@ def relative_linux_runtime(base: Path, name: str) -> str:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the exact local runtime, corpus and query arguments.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for a source-verified local CPU search.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--provider-root", type=Path, help="Qualified tool checkout; defaults to the source root")
@@ -163,6 +255,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run a qualified local search and print its source verification result.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for verified hits or one for a reported retrieval or binding failure.
+
+    Notes
+    -----
+    Standard output contains a short disposition or the full report with ``--json``.
+    The corpus is checked before and after retrieving results.
+    """
     args = build_parser().parse_args(argv)
     try:
         if args.linux_runtime_dir is not None and not args.supervised_daemon:

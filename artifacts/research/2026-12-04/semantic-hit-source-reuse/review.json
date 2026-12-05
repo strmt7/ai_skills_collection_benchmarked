@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "761ce8a70e0ee3b20f98af401c81c15190990d45",
+  "scope": "Reuse verified source bytes across repeated search hits and document the local corpus and search contracts.",
+  "source_sha256": {
+    "docs/development-history.md": "226c99728ce39bb0b7ccc693e9c2ce2b8542ba3af3662468cd441cfef7534ca9",
+    "docs/development-status.md": "1089c1e90d7714963c07cf886377fb6d6a501c6a719fc0e01e01546e6a499a78",
+    "tests/test_semantic_search.py": "f089d74a8890a0774dfadbff46d8170984b5ebe39721a3231816087e0bb10380",
+    "toolchains/cocoindex-code/linux.md": "b133182946b17ca6f20006ef5061fee5b28d0f204a93f7b3619ebe1e0625cb45",
+    "tools/cocoindex_linux_search.py": "a2bcf4e62042f437531fd26612d9d769d466e8932c41a24cb5951d8d232afd0f",
+    "tools/prepare_semantic_corpus.py": "20c688f577e3559c05b7926b6f837a980f9cb8e6fe3c08b3093b51c8d6f687d6",
+    "tools/search_semantic_corpus.py": "4c29233c78cfecddb89ad3ee4fef4969f4d6bf87f68a2bfac3f448f7ac967ebf"
+  },
+  "artifacts": {
+    "controls.json": "0c20658cbcf592984fc2f25b19ce8463afaa09ff8352b1d4dea32c8268126525"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/search_semantic_corpus.py",
+      "first_line": 1,
+      "last_line": 350,
+      "sha256": "4c29233c78cfecddb89ad3ee4fef4969f4d6bf87f68a2bfac3f448f7ac967ebf"
+    },
+    {
+      "path": "tools/prepare_semantic_corpus.py",
+      "first_line": 1,
+      "last_line": 425,
+      "sha256": "20c688f577e3559c05b7926b6f837a980f9cb8e6fe3c08b3093b51c8d6f687d6"
+    },
+    {
+      "path": "tools/cocoindex_linux_search.py",
+      "first_line": 1,
+      "last_line": 421,
+      "sha256": "a2bcf4e62042f437531fd26612d9d769d466e8932c41a24cb5951d8d232afd0f"
+    },
+    {
+      "path": "tests/test_semantic_search.py",
+      "first_line": 1,
+      "last_line": 405,
+      "sha256": "f089d74a8890a0774dfadbff46d8170984b5ebe39721a3231816087e0bb10380"
+    }
+  ]
+}

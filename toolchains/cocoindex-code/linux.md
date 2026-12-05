@@ -42,7 +42,9 @@ python3 tools/cocoindex_linux_search.py search --corpus .venv/semantic/task-a \
 
 Each command checks the provider offline, starts a private daemon, and closes
 its listener when the operation completes. The complete report names the corpus
-and diagnostic directory. Search verifies hits against exact source bytes. Supply a
+and diagnostic directory. Search verifies each hit against exact source bytes.
+Hits from the same file can share one verified read within a response. The
+cache is limited to 4 MiB and ends with that response. Supply a
 new receipt path when using `--output`. Source changes after a successful index
 require a new corpus to preserve the earlier binding. Failed corpus preparation
 leaves the destination available for a retry.

@@ -20,6 +20,23 @@ MAX_FILE_BYTES = 4 * 1024 * 1024
 
 
 def canonical_name(name: str) -> str:
+    """Require a canonical repository-relative path.
+
+    Parameters
+    ----------
+    name : str
+        Path written with POSIX separators and without a drive or parent component.
+
+    Returns
+    -------
+    str
+        The admitted path, with its spelling preserved.
+
+    Raises
+    ------
+    ValueError
+        If the path is empty, absolute or requires normalization.
+    """
     path = PurePosixPath(name)
     if (
         not name
@@ -35,6 +52,27 @@ def canonical_name(name: str) -> str:
 
 
 def regular_file(root: Path, name: str) -> Path:
+    """Locate an ordinary source file inside its verified root.
+
+    Parameters
+    ----------
+    root : Path
+        Resolved root of the source checkout or staged corpus tree.
+    name : str
+        Canonical repository-relative file path.
+
+    Returns
+    -------
+    Path
+        File path inside the root with link and reparse-point traversal checked.
+
+    Raises
+    ------
+    ValueError
+        If the name or file identity is invalid.
+    OSError
+        If the file or an ancestor cannot be inspected.
+    """
     path = root / canonical_name(name)
     for part in (path, *path.parents):
         if part == root:
@@ -48,6 +86,18 @@ def regular_file(root: Path, name: str) -> Path:
 
 
 def fingerprint(path: Path) -> tuple[str, int]:
+    """Stream a file to measure its exact byte identity.
+
+    Parameters
+    ----------
+    path : Path
+        File to read in binary mode.
+
+    Returns
+    -------
+    tuple[str, int]
+        Hexadecimal SHA-256 and the byte count measured by the same read.
+    """
     digest = hashlib.sha256()
     size = 0
     with path.open("rb") as stream:
@@ -58,6 +108,25 @@ def fingerprint(path: Path) -> tuple[str, int]:
 
 
 def git_files(root: Path) -> list[str]:
+    """Read the present source paths selected by the checkout’s Git rules.
+
+    Parameters
+    ----------
+    root : Path
+        Git checkout supplying tracked files and unignored untracked files.
+
+    Returns
+    -------
+    list[str]
+        Sorted canonical file paths with deleted entries removed.
+
+    Raises
+    ------
+    ValueError
+        If Git reports diagnostics or an incomplete path record.
+    subprocess.SubprocessError
+        If the Git inventory command fails or times out.
+    """
     result = subprocess.run(
         [
             "git",
@@ -93,6 +162,25 @@ def git_files(root: Path) -> list[str]:
 
 
 def inventory(root: Path, prefixes: list[str]) -> dict[str, Any]:
+    """Fingerprint the complete explicitly selected corpus inputs.
+
+    Parameters
+    ----------
+    root : Path
+        Resolved Git checkout whose current file bytes supply the corpus.
+    prefixes : list[str]
+        Repository-relative files or directories to include. Select at least one.
+
+    Returns
+    -------
+    dict[str, Any]
+        Manifest with admitted prefixes, file hashes, sizes and exclusion reasons.
+
+    Raises
+    ------
+    ValueError
+        If a source changes while reading or there is no indexable UTF-8 text.
+    """
     prefixes = sorted({canonical_name(prefix) for prefix in prefixes})
     if not prefixes:
         raise ValueError("select at least one explicit input prefix")
@@ -128,6 +216,25 @@ def inventory(root: Path, prefixes: list[str]) -> dict[str, Any]:
 def checked_output(root: Path, output: Path) -> Path:
     # Corpus state is local and deliberately outside the selected source inputs.
     # Restrict it to the repository's ignored workspace, never a home/global index.
+    """Resolve an allowed destination inside the checkout’s local workspace.
+
+    Parameters
+    ----------
+    root : Path
+        Resolved source checkout containing the ignored ``.venv`` workspace.
+    output : Path
+        Candidate corpus or receipt path, including its destination filename if needed.
+
+    Returns
+    -------
+    Path
+        Resolved path strictly below the checkout’s ``.venv`` directory.
+
+    Raises
+    ------
+    ValueError
+        If the destination is outside the workspace or an existing component is linked.
+    """
     destination = output.resolve()
     state_root = root / ".venv"
     if not destination.is_relative_to(state_root) or destination == state_root:
@@ -141,6 +248,24 @@ def checked_output(root: Path, output: Path) -> Path:
 
 
 def corpus_errors(output: Path, expected: dict[str, Any]) -> list[str]:
+    """Compare a copied corpus tree with a verified input manifest.
+
+    Parameters
+    ----------
+    output : Path
+        Directory containing the staged or published ``tree``.
+    expected : dict[str, Any]
+        Input manifest with exact byte fingerprints and excluded entries.
+
+    Returns
+    -------
+    list[str]
+        Missing, unexpected, changed and invalid resource diagnostics.
+
+    Notes
+    -----
+    The provider’s top-level ``.cocoindex_code`` directory is ignored.
+    """
     errors = []
     tree = output / "tree"
     names: set[str] = set()
@@ -277,6 +402,11 @@ def main(argv: list[str] | None = None) -> int:
     -------
     int
         Zero for a verified corpus or one after reporting a failure.
+
+    Notes
+    -----
+    Standard output contains a short disposition or the complete result with
+    ``--json``. The command prepares source files for a separate index operation.
     """
     args = build_parser().parse_args(argv)
     try:

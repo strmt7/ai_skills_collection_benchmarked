@@ -1682,6 +1682,7 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "tests/test_semantic_corpus.py",
+        "tests/test_semantic_search.py",
         "tools/cocoindex_runtime.py",
         "tools/prepare_crawl4ai_source.py",
         "tools/prepare_semantic_corpus.py",
@@ -1861,7 +1862,9 @@
         "tools/_agent_tool_runtime.py",
         "tools/_bootstrap_paths.py",
         "tools/_catalog_publication.py",
+        "tools/cocoindex_linux_search.py",
         "tools/package_skills.py",
+        "tools/search_semantic_corpus.py",
         "tools/validate_source_lock.py",
         "tools/verify_crawl4ai_wheel.py"
       ]
@@ -2478,7 +2481,9 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/prepare_semantic_corpus.py"
       ]
     },
     {
@@ -2565,6 +2570,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/review-evidence-batch/review.json",
         "sha256": "315062291dce64e1316a7377dbe79941dd8978243e9a5efaff56fd52b1d57e52"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/swe-skills-verifier-contracts/review.json",
+        "sha256": "b0bf65daad3030fd8870051d2f64131e7df83edd8e65f00a70787068fafb840e"
       },
       "superseded_sources": [
         "docs/development-history.md",

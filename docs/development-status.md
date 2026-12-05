@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `e11844014bed8504343922517f0e35bdc24b39f9` as its published code baseline. The current update improves native benchmark result verification. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e11844014bed8504343922517f0e35bdc24b39f9) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `761ce8a70e0ee3b20f98af401c81c15190990d45` as its published code baseline. The current update reuses verified source bytes for repeated search hits. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/761ce8a70e0ee3b20f98af401c81c15190990d45) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `e11844014bed8504343922517f0e35bdc24b39f9` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The source-verifying search adapter reuses file bytes within each response. The 12-hit native replay read seven files and retained identical verification results. [Search verification controls](../artifacts/research/2026-12-04/semantic-hit-source-reuse/controls.json)
 
 The SWE-Skills-Bench pytest verifier normalizes captured paths once per report. The 25-case native control made 180 path normalizations, down from 4,320, and retained the exact result bytes and two rejections. Thirteen CLI outcomes matched. [Verifier controls](../artifacts/research/2026-12-04/swe-skills-verifier-contracts/controls.json)
 
