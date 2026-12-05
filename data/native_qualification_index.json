@@ -1083,7 +1083,6 @@
         "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc"
       },
       "sources": [
-        "tools/validate_catalog.py",
         "tests/test_catalog_reference_validation.py",
         "tests/test_improved_skills.py"
       ]
@@ -1967,12 +1966,23 @@
         "sha256": "18a040e7c753d83b309482934baf618bd86bb883e917f46ae99dfa99cb4ada4a"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_catalog_metadata_contracts.py",
         "tools/build_catalog.py"
       ]
+    },
+    {
+      "id": "catalog-validator-metadata-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/catalog-validator-metadata-contracts/review.json",
+        "sha256": "7af83053273872392ef40d66898c5e452760aaf3075dce93805e612fccadfa79"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_catalog_validator_contracts.py",
+        "tools/validate_catalog.py"
+      ]
     }
   ],
-  "history_sha256": "22c6e12a61dbf86bedadedc9752ff43fe191d78de4daeaae5ccc81a8603cd96b"
+  "history_sha256": "b160e7680730173bf7152d07336c3f6cc8f4ed9660c90b71ad160c766c897015"
 }

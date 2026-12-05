@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "06863201d7b89032855b01db532ccda196a18ed5",
+  "scope": "Reject blank catalog identities, required text and assignment references, and ambiguous README snapshot rows while preserving exact valid catalog diagnostics.",
+  "source_sha256": {
+    "docs/development-history.md": "885554c3169c6f0497484f93469a2307e386761007c6bbe0bd557f877fb0cab0",
+    "docs/development-status.md": "24721df83801833cc857a603a6167795c929496b7f49b029ed6e29bb6c2fa2fc",
+    "tests/test_catalog_validator_contracts.py": "2aa6127df6bc5591fcded9eeec1705da6e89d1d6b58a063868c422e18b6d58be",
+    "tools/validate_catalog.py": "c3d4d833cf45fd1141074331af0f648b876173f7b1fcab347ac4e883cd49821c"
+  },
+  "artifacts": {
+    "controls.json": "74295ba2f0e33551bd2187d78fd2fb26c7e3389a60a33d5a7de6082426a59ffe"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 72,
+      "last_line": 147,
+      "sha256": "891e7e880db98d7b63c587d32d7312233be8a6c72bad8b7b801cb594a55e0fad"
+    },
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 178,
+      "last_line": 220,
+      "sha256": "891e7e880db98d7b63c587d32d7312233be8a6c72bad8b7b801cb594a55e0fad"
+    },
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 223,
+      "last_line": 266,
+      "sha256": "891e7e880db98d7b63c587d32d7312233be8a6c72bad8b7b801cb594a55e0fad"
+    },
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 702,
+      "last_line": 784,
+      "sha256": "891e7e880db98d7b63c587d32d7312233be8a6c72bad8b7b801cb594a55e0fad"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 72,
+      "last_line": 202,
+      "sha256": "c3d4d833cf45fd1141074331af0f648b876173f7b1fcab347ac4e883cd49821c"
+    },
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 233,
+      "last_line": 287,
+      "sha256": "c3d4d833cf45fd1141074331af0f648b876173f7b1fcab347ac4e883cd49821c"
+    },
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 290,
+      "last_line": 338,
+      "sha256": "c3d4d833cf45fd1141074331af0f648b876173f7b1fcab347ac4e883cd49821c"
+    },
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 774,
+      "last_line": 856,
+      "sha256": "c3d4d833cf45fd1141074331af0f648b876173f7b1fcab347ac4e883cd49821c"
+    },
+    {
+      "path": "tests/test_catalog_validator_contracts.py",
+      "first_line": 1,
+      "last_line": 88,
+      "sha256": "2aa6127df6bc5591fcded9eeec1705da6e89d1d6b58a063868c422e18b6d58be"
+    }
+  ]
+}

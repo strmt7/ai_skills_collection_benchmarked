@@ -79,16 +79,36 @@ class Report:
     scenarios: int = 0
 
     def require(self, condition: bool, message: str) -> None:
-        """Record the diagnostic when the condition is false."""
+        """Record the diagnostic when the condition is false.
+
+        Parameters
+        ----------
+        condition : bool
+            Result of the validation condition.
+        message : str
+            Diagnostic to append when the condition fails.
+        """
         if not condition:
             self.errors.append(message)
 
     def fail(self, message: str) -> None:
-        """Append a validation diagnostic."""
+        """Append a validation diagnostic.
+
+        Parameters
+        ----------
+        message : str
+            Diagnostic to record in observation order.
+        """
         self.errors.append(message)
 
     def ok(self) -> bool:
-        """Return True when validation succeeds."""
+        """Report whether validation succeeded.
+
+        Returns
+        -------
+        bool
+            True when no diagnostics have been recorded.
+        """
         return not self.errors
 
 
@@ -118,13 +138,29 @@ def load(path: str | Path) -> Any:
 
 
 def _index_rows(report: Report, items: Any, key: str, label: str) -> dict[str, dict[str, Any]]:
+    """Index valid text identities while collecting malformed and duplicate rows.
+
+    Parameters
+    ----------
+    report : Report
+        Diagnostic collector.
+    items : Any
+        Decoded list of records.
+    key, label : str
+        Identity field and diagnostic label.
+
+    Returns
+    -------
+    dict[str, dict[str, Any]]
+        First record for each distinct nonblank identity, in input order.
+    """
     if not isinstance(items, list):
         report.fail(f"{label} must contain a list of records")
         return {}
     rows: dict[str, dict[str, Any]] = {}
     for number, item in enumerate(items, 1):
         identity = item.get(key) if isinstance(item, dict) else None
-        if not isinstance(identity, str) or not identity:
+        if not isinstance(identity, str) or not identity.strip():
             report.fail(f"{label} row {number} requires a nonempty {key}")
         elif identity in rows:
             report.fail(f"duplicate {label} id {identity}")
@@ -134,6 +170,7 @@ def _index_rows(report: Report, items: Any, key: str, label: str) -> dict[str, d
 
 
 def _compare_membership(report: Report, observed: set[str], expected: set[str], label: str) -> None:
+    """Record missing and unexpected identities in deterministic order."""
     for identity in sorted(expected - observed):
         report.fail(f"{label} is missing {identity}")
     for identity in sorted(observed - expected):
@@ -141,7 +178,25 @@ def _compare_membership(report: Report, observed: set[str], expected: set[str], 
 
 
 def _required_text_fields(report: Report, row: dict[str, Any], fields: tuple[str, ...], label: str) -> bool:
-    missing = [name for name in fields if not isinstance(row.get(name), str) or not row[name]]
+    """Report required fields that are missing, nontext, or blank.
+
+    Parameters
+    ----------
+    report : Report
+        Diagnostic collector.
+    row : dict[str, Any]
+        Decoded record.
+    fields : tuple[str, ...]
+        Required text field names in diagnostic order.
+    label : str
+        Record label used in diagnostics.
+
+    Returns
+    -------
+    bool
+        True when each required field contains nonblank text.
+    """
+    missing = [name for name in fields if not isinstance(row.get(name), str) or not row[name].strip()]
     for name in missing:
         report.fail(f"{label} requires nonempty text in {name}")
     return not missing
@@ -188,10 +243,21 @@ def validate_readme(report: Report, readme: str, catalog: list[dict[str, Any]], 
         Current catalog entries used to calculate snapshot values.
     scenario_count : int
         Number of current benchmark scenario templates.
+
+    Returns
+    -------
+    None
+        Appends snapshot and public-link diagnostics to the report.
     """
-    _, _, table = readme.partition("| Collection snapshot | Count |\n")
+    headings = list(re.finditer(r"^\| Collection snapshot \| Count \|\n", readme, flags=re.MULTILINE))
+    report.require(len(headings) <= 1, "README contains multiple collection snapshot headings")
+    table = readme[headings[0].end() :] if headings else ""
     snapshot = table.split("\n\n", 1)[0]
-    reported = dict(re.findall(r"^\| ([^|\n]+?) \| (\d+(?: each)?) \|$", snapshot, flags=re.MULTILINE))
+    rows = re.findall(r"^\| ([^|\n]+?) \| ([^|\n]*?) \|$", snapshot, flags=re.MULTILINE)
+    reported = dict(rows)
+    row_counts: dict[str, int] = {}
+    for label, _ in rows:
+        row_counts[label] = row_counts.get(label, 0) + 1
     expected = {
         "Source-backed skills, mirrors and compact entrypoints": f"{len(catalog)} each",
         "Skill categories": str(
@@ -202,6 +268,7 @@ def validate_readme(report: Report, readme: str, catalog: list[dict[str, Any]], 
         "Minimum scenarios per covered skill": str(MIN_SCENARIOS),
     }
     for label, count in expected.items():
+        report.require(row_counts.get(label, 0) <= 1, f"README {label} is duplicated")
         report.require(reported.get(label) == count, f"README {label} is stale")
 
     report.require("Early alpha" in readme, "README missing early alpha note")
@@ -227,6 +294,11 @@ def validate_catalog(report: Report) -> None:
     ----------
     report : Report
         Report that receives the observed counts and validation diagnostics.
+
+    Returns
+    -------
+    None
+        Updates the report counts and appends diagnostics.
 
     Raises
     ------
@@ -259,7 +331,7 @@ def validate_catalog(report: Report) -> None:
     assignments = {}
     for identity, item in assignment_rows.items():
         assigned = item.get("scenario_ids")
-        if not isinstance(assigned, list) or any(not isinstance(value, str) or not value for value in assigned):
+        if not isinstance(assigned, list) or any(not isinstance(value, str) or not value.strip() for value in assigned):
             report.fail(f"assignment {identity} requires a list of nonempty scenario IDs")
             continue
         assignments[identity] = assigned

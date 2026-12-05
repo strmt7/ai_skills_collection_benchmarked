@@ -1934,6 +1934,7 @@
         "tests/test_report_publisher_cohort.py",
         "tools/manage_improvement_ledger.py",
         "tools/report_publisher_cohort.py",
+        "tools/validate_catalog.py",
         "tools/validate_improved_skills.py",
         "tools/validate_native_qualification_index.py"
       ]
@@ -2888,6 +2889,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/final-cpu-continuation/review.json",
         "sha256": "ec249c6abd9a69a619524d0186322e5aec4e3edaa3ee2dc23d126aefb6d10d75"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/catalog-name-projection-contracts/review.json",
+        "sha256": "18a040e7c753d83b309482934baf618bd86bb883e917f46ae99dfa99cb4ada4a"
       },
       "superseded_sources": [
         "docs/development-history.md",
