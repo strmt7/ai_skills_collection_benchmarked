@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `60b1a83f8d1f282c5455faea811b3ca836cd3cab` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/60b1a83f8d1f282c5455faea811b3ca836cd3cab) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `a760903571e38f3c2e2ce32fd307885aa4a569cf` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/a760903571e38f3c2e2ce32fd307885aa4a569cf) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `60b1a83f8d1f282c5455faea811b3ca836cd3cab` as its published ba
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The recorded local Markdown link report keeps carriage returns, embedded backticks and edge spaces inside single-line code cells. Its display modes are mutually exclusive. The existing report and two valid CLI outcomes matched byte for byte, and the native parser recovered all five table columns and exact synthetic cell text. [Markdown report controls](../artifacts/research/2026-12-05/markdown-report-cell-contracts/controls.json)
 
 Ledger synchronization rejects overlapping active and retired IDs rather than discarding history. Review records own independent source and phase copies, and direct page calls validate their domains. The exact effective 673-skill ledger, 67 historical reviews, 22 overlays and eight read-only outcomes matched. Owner time gates and write functions are unchanged. [Ledger controls](../artifacts/research/2026-12-05/ledger-state-contracts/controls.json)
 
@@ -67,11 +69,11 @@ The effective ledger and the work order distinguish research, implementation, an
 
 ## Callable and documentation review
 
-The static import inventory parsed 55,942 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/ledger-state-contracts/controls.json)
+The static import inventory parsed 55,956 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/markdown-report-cell-contracts/controls.json)
 
 The syntax audit inspected 1,409 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 547,369 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. [Syntax controls](../artifacts/research/2026-12-05/cpu-release-handoff-census/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
 
-At `60b1a83f`, 727 of 1,220 public Python callables had docstrings and 93 command entry points were missing an applicable section. The source review matched 27,445 of 552,920 tracked source lines across 180 files, with 123 files fully covered. Page through exact uncovered source and review authored guides against their entry points. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
+At `a7609035`, 727 of 1,220 public Python callables had docstrings and 93 command entry points were missing an applicable section. The source review matched 28,521 of 552,986 tracked source lines across 182 files, with 124 files fully covered. Page through exact uncovered source and review authored guides against their entry points. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
 
 ## Installation and developer setup review
 

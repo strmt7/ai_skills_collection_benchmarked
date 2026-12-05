@@ -54,7 +54,22 @@ def table_cell(value: Any) -> str:
     str
         Cell text with escaped separators and single-line content.
     """
-    return str(value).replace("|", "\\|").replace("\n", " ")
+    text = str(value).replace("\r\n", "\n").replace("\r", "\n")
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+def _code_cell(value: Any) -> str:
+    """Preserve a nonempty cell in a code span, or leave an empty cell blank."""
+    cell = table_cell(value)
+    if not cell:
+        return ""
+    longest = max((len(match) for match in re.findall(r"`+", cell)), default=0)
+    fence = "`" * (longest + 1)
+    # CommonMark removes a surrounding space pair unless the content is all spaces.
+    has_edge_spaces = cell.startswith(" ") and cell.endswith(" ") and bool(cell.strip(" "))
+    if longest or has_edge_spaces:
+        return f"{fence} {cell} {fence}"
+    return f"{fence}{cell}{fence}"
 
 
 # ---------------------------------------------------------------------------
@@ -174,11 +189,11 @@ def render_report() -> str:
 
     for target, entries in sorted(groups.items(), key=lambda item: (-len(item[1]), item[0].lower())):
         batches = ", ".join(sorted({entry["batch_name"] for entry in entries}))
-        skills = "<br>".join(sorted({f"`{entry['skill_id']}`" for entry in entries}))
+        skills = "<br>".join(sorted({_code_cell(entry["skill_id"]) for entry in entries}))
         artifacts = "<br>".join(
-            f"`{entry['artifact_path']}`" for entry in sorted(entries, key=lambda entry: entry["artifact_path"])
+            _code_cell(entry["artifact_path"]) for entry in sorted(entries, key=lambda entry: entry["artifact_path"])
         )
-        lines.append(f"| `{table_cell(target)}` | {len(entries)} | {table_cell(batches)} | {skills} | {artifacts} |")
+        lines.append(f"| {_code_cell(target)} | {len(entries)} | {table_cell(batches)} | {skills} | {artifacts} |")
 
     return "\n".join(lines) + "\n"
 
@@ -199,7 +214,8 @@ def build_parser() -> argparse.ArgumentParser:
             "default; does not modify any mirrored skill."
         ),
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--check",
         action="store_true",
         help=(
@@ -207,7 +223,7 @@ def build_parser() -> argparse.ArgumentParser:
             "differs from the freshly-rendered output (CI freshness guard)."
         ),
     )
-    parser.add_argument(
+    mode.add_argument(
         "--stdout",
         action="store_true",
         help="Print the rendered report to stdout instead of writing the file.",

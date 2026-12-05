@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "a760903571e38f3c2e2ce32fd307885aa4a569cf",
+  "scope": "Keep Markdown report rows single-line, preserve embedded backticks and edge spaces in code cells and reject ambiguous display modes.",
+  "source_sha256": {
+    "docs/development-history.md": "febfddb5ce137967c978646ac7f386117260b2b86b6e63e4ba4cc5cfa6828c5a",
+    "docs/development-status.md": "ab34df66a45f4e77f64a7f0f7171467a48dfdd802ef67009a903867cc87aafbc",
+    "docs/documentation-guide.md": "884c462c922633e6c4d9ce31ec726a4551e9e37da8b328bd8d762dbf538c5a18",
+    "tests/test_markdown_link_report_contracts.py": "d5ab6572ec8eea14004506d82c54c5d1e371f980bb1396935376b1c4b6fbf08e",
+    "tools/report_local_markdown_link_failures.py": "9e1ca3579156073d914d63f8cd272aa9491db7d79ba4197084709a0dc76f23e3"
+  },
+  "artifacts": {
+    "controls.json": "915a16e43db5143bfb85468fc59ffc489fc7d6914ea8df4464156fc552aeffe0"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/report_local_markdown_link_failures.py",
+      "first_line": 1,
+      "last_line": 273,
+      "sha256": "c2d740e35e903d91ba80db869a3a54351eaf53f92734449cb6676873ed7f7d00"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/report_local_markdown_link_failures.py",
+      "first_line": 1,
+      "last_line": 289,
+      "sha256": "9e1ca3579156073d914d63f8cd272aa9491db7d79ba4197084709a0dc76f23e3"
+    },
+    {
+      "path": "tests/test_markdown_link_report_contracts.py",
+      "first_line": 1,
+      "last_line": 48,
+      "sha256": "d5ab6572ec8eea14004506d82c54c5d1e371f980bb1396935376b1c4b6fbf08e"
+    }
+  ]
+}

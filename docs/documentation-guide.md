@@ -87,7 +87,8 @@ The retained Markdown link report uses canonical UTF-8 bytes with LF line
 endings. Run `python tools/report_local_markdown_link_failures.py --check` to
 compare it with the output generated from recorded runtime artifacts. A stale
 report identifies the first differing byte. Run the same command without
-`--check` to regenerate the report.
+`--check` to regenerate the report, or use `--stdout` to print without writing.
+Select only one of `--check` and `--stdout` per invocation.
 [Retained link report](local-markdown-link-failures.md)
 
 ## Reviewed public documentation patterns

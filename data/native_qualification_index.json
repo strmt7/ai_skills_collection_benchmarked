@@ -1497,8 +1497,7 @@
         "sha256": "75f244aa03dc390787764ac969e6108f76cb82cf24b105e5f35d9d6ec87799d0"
       },
       "sources": [
-        "tests/test_benchmark_artifacts.py",
-        "tools/report_local_markdown_link_failures.py"
+        "tests/test_benchmark_artifacts.py"
       ]
     },
     {
@@ -1737,7 +1736,6 @@
         "sha256": "315062291dce64e1316a7377dbe79941dd8978243e9a5efaff56fd52b1d57e52"
       },
       "sources": [
-        "docs/documentation-guide.md",
         "tests/test_code_review_coverage.py",
         "tools/report_code_review_coverage.py"
       ]
@@ -1897,13 +1895,25 @@
         "sha256": "9f3f58c6d8228573ef20d3484df44bd7e65526a6c26a1ec0eb8aa572989d41a6"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/skill-improvement-method.md",
         "tests/test_improvement_ledger.py",
         "tools/manage_improvement_ledger.py"
       ]
+    },
+    {
+      "id": "markdown-report-cell-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/markdown-report-cell-contracts/review.json",
+        "sha256": "22f31a47a7dfba1daebefe25df7690ab7623d54b43a279aa4ccf1a40f905d27f"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/documentation-guide.md",
+        "tests/test_markdown_link_report_contracts.py",
+        "tools/report_local_markdown_link_failures.py"
+      ]
     }
   ],
-  "history_sha256": "d1d0cf12017c708bbee137717c7de20b1593abf460ffdce9df4f81e6cbe60f1c"
+  "history_sha256": "742840e04481f94d4184fd252a5b15a1dfe7ad40bee6d5130d0d0c08b69d06b5"
 }

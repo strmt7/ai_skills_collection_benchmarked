@@ -1812,6 +1812,11 @@
           "path": "artifacts/research/2026-12-05/ledger-state-contracts/review.json",
           "sha256": "9f3f58c6d8228573ef20d3484df44bd7e65526a6c26a1ec0eb8aa572989d41a6",
           "scope": "Preserve independent review records, reject overlapping active and retired IDs, and validate direct pagination domains."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/markdown-report-cell-contracts/review.json",
+          "sha256": "22f31a47a7dfba1daebefe25df7690ab7623d54b43a279aa4ccf1a40f905d27f",
+          "scope": "Keep Markdown report rows single-line, preserve embedded backticks and edge spaces in code cells and reject ambiguous display modes."
         }
       ]
     },

@@ -2363,7 +2363,8 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/documentation-guide.md"
+        "docs/documentation-guide.md",
+        "tools/report_local_markdown_link_failures.py"
       ]
     },
     {
@@ -2590,7 +2591,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/documentation-guide.md"
       ]
     },
     {
@@ -2725,6 +2727,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json",
         "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/ledger-state-contracts/review.json",
+        "sha256": "9f3f58c6d8228573ef20d3484df44bd7e65526a6c26a1ec0eb8aa572989d41a6"
       },
       "superseded_sources": [
         "docs/development-history.md",
