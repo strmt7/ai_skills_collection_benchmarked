@@ -36,6 +36,7 @@
         "tools/_lib_b/determinism.py",
         "tools/_lib_b/frontmatter_utils.py",
         "tools/_lib_b/io_utils.py",
+        "tools/_lib_b/logging_utils.py",
         "tools/_native_benchmark_runtime.py",
         "tools/_native_image_archive.py",
         "tools/_trial_account_readiness.py",
@@ -69,6 +70,7 @@
         "tools/_lib_b/determinism.py",
         "tools/_lib_b/frontmatter_utils.py",
         "tools/_lib_b/io_utils.py",
+        "tools/_lib_b/logging_utils.py",
         "tools/_native_benchmark_runtime.py",
         "tools/_native_image_archive.py",
         "tools/_trial_account_readiness.py",
@@ -2646,6 +2648,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/native-evidence-reporting-contracts/review.json",
         "sha256": "b09687710df30ff407364ef3390000808fa72671f9c77a8e17fdeeb2fb745ae2"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json",
+        "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d"
       },
       "superseded_sources": [
         "docs/development-history.md",

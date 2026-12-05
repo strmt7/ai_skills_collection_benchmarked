@@ -1108,7 +1108,6 @@
       "sources": [
         "tools/validate_catalog.py",
         "tests/test_catalog_reference_validation.py",
-        "tools/_overlay_inventory.py",
         "tools/validate_improved_skills.py",
         "tests/test_improved_skills.py"
       ]
@@ -1852,11 +1851,27 @@
         "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d"
       },
       "sources": [
+        "docs/research-black-publisher-runtime.md"
+      ]
+    },
+    {
+      "id": "streamed-progress-schema-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/streamed-progress-schema-contracts/review.json",
+        "sha256": "8beaba64fa9a89df9b6a053ad06ca0d9a462586fc72cebb06afb1479ec50aa69"
+      },
+      "sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/research-black-publisher-runtime.md"
+        "tests/test_batch_c_utility_contracts.py",
+        "tools/_lib_b/logging_utils.py",
+        "tools/_lib_c/__init__.py",
+        "tools/_lib_c/_io.py",
+        "tools/_lib_c/_progress.py",
+        "tools/_lib_c/_schema.py",
+        "tools/_overlay_inventory.py"
       ]
     }
   ],
-  "history_sha256": "8a3d7f615ccada3467c05b18fabdcf4df9cd26922342c5fd7339a7ad25b68630"
+  "history_sha256": "de41da1136c8174e4278750e377fd8199a80f02794b6e38aef2a896ddedcff57"
 }

@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `d9b9cf1a08997e3775e873f0f75e7c4d9369190c` as its published code baseline. Continue serial CPU development on `main`. Use the exact release work order and source review census to choose the next slice. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/d9b9cf1a08997e3775e873f0f75e7c4d9369190c) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `126bd9c2393b97ed6db8f3c55426b632566b1597` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/126bd9c2393b97ed6db8f3c55426b632566b1597) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `d9b9cf1a08997e3775e873f0f75e7c4d9369190c` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+Progress reports now stream unsized iterators without buffering and validate options before consuming input. The independent JSON schema subset distinguishes booleans from numbers, including nested constants, and applies supported constraints when the type declaration is unsupported. The complete Batch C utility package now has source-bound review dispositions. JSON/text serialization and logging are unchanged. [Utility regression controls](../artifacts/research/2026-12-05/streamed-progress-schema-contracts/controls.json)
 
 The published evidence reporting checkpoint passed the serial CPU suite and all five hosted coverage lanes. Two offline source builds matched, and the metadata-only wheel rebuilt and installed with the locked dependencies. [Readiness handoff controls](../artifacts/research/2026-12-05/cpu-release-handoff-census/controls.json)
 
@@ -191,7 +193,7 @@ results, or dependency decisions for a specific change.
 ### P7 dependency and workflow maintenance
 
 Use exact official artifacts and run the compatibility controls for each
-affected platform before changing dependency pins. The uv 0.13.12 checkpoint passed Windows setup, both provider controls, and all five validation lanes in the retained retry. Repeat a cold crawler setup on a separate supported Linux host and capture the browser prerequisites and live result. The current hosted freshness check also reports setup-uv v10.4.2 in the disabled Release workflow. Qualify the pin separately without enabling publication. [Windows setup](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47304897857) · [Coverage retry](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47304897856/job/144975839763)
+affected platform before changing dependency pins. The uv 0.13.12 checkpoint passed Windows setup, both provider controls, and all five validation lanes in the retained retry. Repeat a cold crawler setup on a separate supported Linux host and capture the browser prerequisites and live result. The hosted freshness check still reports the already-qualified setup-uv v10.4.2 pin in the disabled Release workflow. Its pin-only publication was previously denied. Preserve the existing workflow without retrying the change, dispatching, or enabling it. A separate owner decision remains necessary. [Windows setup](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47304897857) · [Coverage retry](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47304897856/job/144975839763)
 The LLVM 23.1.7 Windows AMD64 archive passed inspection on Linux. The
 Windows native-fuzzing qualification follows the held cybersecurity scope.
 [Dependency steps](development-implementation-guide.md#p7-dependency-and-workflow-maintenance) · [LLVM steps](development-implementation-guide.md#pending-llvm-windows-qualification)

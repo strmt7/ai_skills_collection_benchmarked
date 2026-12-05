@@ -17,10 +17,19 @@ _DEFAULT_FORMAT = "%(asctime)s %(levelname)s %(name)s: %(message)s"
 def setup_cli_logging(tool_name: str, *, verbose: bool = False) -> logging.Logger:
     """Configure root logging for a CLI tool and return a named logger.
 
-    Level resolution:
-        - verbose=True           -> DEBUG
-        - LOG_LEVEL env var      -> that level (case-insensitive)
-        - default                -> INFO
+    Parameters
+    ----------
+    tool_name : str
+        Name of the returned logger.
+    verbose : bool, default=False
+        Use DEBUG instead of the case-insensitive LOG_LEVEL environment value.
+        Absent or invalid values default to INFO.
+
+    Returns
+    -------
+    logging.Logger
+        Named logger using the configured root level and existing root
+        handlers, or a new stderr handler if none is installed.
     """
     level = logging.INFO
     if verbose:

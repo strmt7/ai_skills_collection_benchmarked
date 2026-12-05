@@ -1,9 +1,8 @@
 """Shared helpers for Batch C evaluator/audit tools.
 
 This package is owned by the Batch C (evaluators) workstream. Other batches
-must not import from here to avoid cross-batch coupling. Everything here is
-stdlib-only, deterministic, and network-free unless a caller explicitly opts
-in via an allow-network flag.
+must not import from here to avoid cross-batch coupling. These helpers use the standard library and perform no network requests.
+Data serialization is deterministic; progress timing reflects elapsed time.
 """
 
 from ._catalog import load_catalog, load_manifest, load_scenarios

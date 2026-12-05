@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "126bd9c2393b97ed6db8f3c55426b632566b1597",
+  "scope": "Stream progress without buffering and preserve JSON boolean versus number constant identity.",
+  "source_sha256": {
+    "docs/development-history.md": "0fdff6dd9adf33b1fbd071f4d6bcb6f5f30a202845a253759cd6e38c322e5304",
+    "docs/development-status.md": "cc3428f1f53911c92bb5313e09988bf3cdf2a21cc510c6a7210d53536675a8c6",
+    "tests/test_batch_c_utility_contracts.py": "c9b644af9d7b74ff934d6cd2acd209d759b07351a3556b06c57e166f0bcee467",
+    "tools/_lib_b/logging_utils.py": "03247282704a9c4cd6d022d5e04c14af513a60ff5822c99be900378790b92596",
+    "tools/_lib_c/__init__.py": "e08fb49c403b9d3a74130ebf61ae0b8b0f6da6fba85ba4ff80e943dfbfdadcbd",
+    "tools/_lib_c/_io.py": "77fe34a8aff28f69ebbaa394f77bd508f14f63e1fed3b72197070220ecbb9775",
+    "tools/_lib_c/_progress.py": "c3b4baf39dbe6a87ce79e500ec8f98b80dbabb564769214ab99dbdaec05c7c0c",
+    "tools/_lib_c/_schema.py": "e25a098960ed0b0c1acc7a17a3c59850500573313ba2bc5c9ae0b6277430779e",
+    "tools/_overlay_inventory.py": "1838053074227f618a8158bad83eb5581e8ed487b365f4b4b2074c7bd1813529"
+  },
+  "artifacts": {
+    "controls.json": "e92f223fa523a7cad5205354dbdd4ad14b8f47b229d33cd778f3767c3ca56531"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/_lib_b/logging_utils.py",
+      "first_line": 1,
+      "last_line": 42,
+      "sha256": "e20db684564c57d2a4a0922e7797c5a4661fc74434b159bfd98f090cf41aea83"
+    },
+    {
+      "path": "tools/_lib_c/__init__.py",
+      "first_line": 1,
+      "last_line": 30,
+      "sha256": "af24adb56b0c1af752a819a6518217e1342ead6c4d5fb13ef818a33bf99c302a"
+    },
+    {
+      "path": "tools/_lib_c/_io.py",
+      "first_line": 1,
+      "last_line": 41,
+      "sha256": "4f31aa08e81867d8b52c9ce17a95dcaffaeb53f2b3516bb391b3d2c2c139ea63"
+    },
+    {
+      "path": "tools/_lib_c/_progress.py",
+      "first_line": 1,
+      "last_line": 61,
+      "sha256": "66510e32c81a683a964db8294c9f6e5ce017f94c05378031479b441df0a2d14f"
+    },
+    {
+      "path": "tools/_lib_c/_schema.py",
+      "first_line": 1,
+      "last_line": 84,
+      "sha256": "caebbd0a87986fd3a761cf7843e198b0a428c3f4767276f6a0af4eaf271b7960"
+    },
+    {
+      "path": "tools/_overlay_inventory.py",
+      "first_line": 1,
+      "last_line": 139,
+      "sha256": "1838053074227f618a8158bad83eb5581e8ed487b365f4b4b2074c7bd1813529"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/_lib_b/logging_utils.py",
+      "first_line": 1,
+      "last_line": 51,
+      "sha256": "03247282704a9c4cd6d022d5e04c14af513a60ff5822c99be900378790b92596"
+    },
+    {
+      "path": "tools/_lib_c/__init__.py",
+      "first_line": 1,
+      "last_line": 29,
+      "sha256": "e08fb49c403b9d3a74130ebf61ae0b8b0f6da6fba85ba4ff80e943dfbfdadcbd"
+    },
+    {
+      "path": "tools/_lib_c/_io.py",
+      "first_line": 1,
+      "last_line": 112,
+      "sha256": "77fe34a8aff28f69ebbaa394f77bd508f14f63e1fed3b72197070220ecbb9775"
+    },
+    {
+      "path": "tools/_lib_c/_progress.py",
+      "first_line": 1,
+      "last_line": 93,
+      "sha256": "c3b4baf39dbe6a87ce79e500ec8f98b80dbabb564769214ab99dbdaec05c7c0c"
+    },
+    {
+      "path": "tools/_lib_c/_schema.py",
+      "first_line": 1,
+      "last_line": 108,
+      "sha256": "e25a098960ed0b0c1acc7a17a3c59850500573313ba2bc5c9ae0b6277430779e"
+    },
+    {
+      "path": "tools/_overlay_inventory.py",
+      "first_line": 1,
+      "last_line": 139,
+      "sha256": "1838053074227f618a8158bad83eb5581e8ed487b365f4b4b2074c7bd1813529"
+    },
+    {
+      "path": "tests/test_batch_c_utility_contracts.py",
+      "first_line": 1,
+      "last_line": 167,
+      "sha256": "c9b644af9d7b74ff934d6cd2acd209d759b07351a3556b06c57e166f0bcee467"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "126bd9c2393b97ed6db8f3c55426b632566b1597",
+  "scope": "Stream progress without buffering and preserve JSON boolean versus number constant identity.",
+  "execution_policy": {
+    "ok": true,
+    "source_revision": "126bd9c2393b97ed6db8f3c55426b632566b1597",
+    "scoped_sources": [
+      {
+        "path": "tools/_lib_b/logging_utils.py",
+        "source_sha256": "e20db684564c57d2a4a0922e7797c5a4661fc74434b159bfd98f090cf41aea83",
+        "verified_matches": 2,
+        "source_manifest_sha256": "96a12206e9a4f221df9f0b416296381e38cd895e3629dfcc88359938df33dab9"
+      },
+      {
+        "path": "tools/_lib_c/__init__.py",
+        "source_sha256": "af24adb56b0c1af752a819a6518217e1342ead6c4d5fb13ef818a33bf99c302a",
+        "verified_matches": 1,
+        "source_manifest_sha256": "96a12206e9a4f221df9f0b416296381e38cd895e3629dfcc88359938df33dab9"
+      },
+      {
+        "path": "tools/_lib_c/_io.py",
+        "source_sha256": "4f31aa08e81867d8b52c9ce17a95dcaffaeb53f2b3516bb391b3d2c2c139ea63",
+        "verified_matches": 2,
+        "source_manifest_sha256": "96a12206e9a4f221df9f0b416296381e38cd895e3629dfcc88359938df33dab9"
+      },
+      {
+        "path": "tools/_lib_c/_progress.py",
+        "source_sha256": "66510e32c81a683a964db8294c9f6e5ce017f94c05378031479b441df0a2d14f",
+        "verified_matches": 3,
+        "source_manifest_sha256": "96a12206e9a4f221df9f0b416296381e38cd895e3629dfcc88359938df33dab9"
+      },
+      {
+        "path": "tools/_lib_c/_schema.py",
+        "source_sha256": "caebbd0a87986fd3a761cf7843e198b0a428c3f4767276f6a0af4eaf271b7960",
+        "verified_matches": 5,
+        "source_manifest_sha256": "96a12206e9a4f221df9f0b416296381e38cd895e3629dfcc88359938df33dab9"
+      },
+      {
+        "path": "tools/_overlay_inventory.py",
+        "source_sha256": "1838053074227f618a8158bad83eb5581e8ed487b365f4b4b2074c7bd1813529",
+        "verified_matches": 6,
+        "source_manifest_sha256": "96a12206e9a4f221df9f0b416296381e38cd895e3629dfcc88359938df33dab9"
+      }
+    ],
+    "official_primary_sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+        "http_status": 200,
+        "native_sha256": "b9fb0a46962ef748effda376cdadc864cfc671f60902e3e8e1e28cad2fe3627f",
+        "reviewed_statements": [
+          "number, or string",
+          "literal names",
+          "false",
+          "true"
+        ]
+      },
+      {
+        "url": "https://docs.python.org/3/library/json.html",
+        "http_status": 200,
+        "native_sha256": "693f4632632619a6af79a46c55c1ccac50e25d73e5f91579837445f00f9f176b",
+        "reviewed_statements": [
+          "JSON",
+          "Python",
+          "false",
+          "true"
+        ]
+      }
+    ]
+  },
+  "native_contracts": {
+    "schema_version": 1,
+    "lazy_progress": true,
+    "stderr_progress_lines": {
+      "None": [
+        "[native] 2 (0.0s)",
+        "[native] 4 (0.0s)",
+        "[native] 5 (0.0s)"
+      ],
+      "5": [
+        "[native] 2/5 (0.0s)",
+        "[native] 4/5 (0.0s)",
+        "[native] 5/5 (0.0s)"
+      ]
+    },
+    "json_constant_matches": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+    ],
+    "unknown_type_preserves_const": true,
+    "existing_logging_handlers_preserved": true,
+    "valid_overlay_paths": 2,
+    "io_serialization_sha256": "f1c38f1de877e99549881ac95768f451722de544806f58be5acfc06448c2f74c",
+    "source_sha256": {
+      "tools/_lib_b/logging_utils.py": "03247282704a9c4cd6d022d5e04c14af513a60ff5822c99be900378790b92596",
+      "tools/_lib_c/__init__.py": "e08fb49c403b9d3a74130ebf61ae0b8b0f6da6fba85ba4ff80e943dfbfdadcbd",
+      "tools/_lib_c/_io.py": "77fe34a8aff28f69ebbaa394f77bd508f14f63e1fed3b72197070220ecbb9775",
+      "tools/_lib_c/_progress.py": "c3b4baf39dbe6a87ce79e500ec8f98b80dbabb564769214ab99dbdaec05c7c0c",
+      "tools/_lib_c/_schema.py": "e25a098960ed0b0c1acc7a17a3c59850500573313ba2bc5c9ae0b6277430779e",
+      "tools/_overlay_inventory.py": "1838053074227f618a8158bad83eb5581e8ed487b365f4b4b2074c7bd1813529"
+    }
+  },
+  "doc_only_runtime_parity": {
+    "runtime_ast_identical": [
+      "tools/_lib_b/logging_utils.py",
+      "tools/_lib_c/__init__.py",
+      "tools/_lib_c/_io.py"
+    ]
+  },
+  "native_runtime_parity": {
+    "versions": [
+      "3.11.18",
+      "3.12.14",
+      "3.14.10"
+    ],
+    "identical_contracts": true,
+    "observed": {
+      "progress_lines": [
+        "[native] 500 (0.0s)",
+        "[native] 1000 (0.0s)"
+      ],
+      "constant_identity": true,
+      "source_sha256": {
+        "tools/_lib_c/_progress.py": "c3b4baf39dbe6a87ce79e500ec8f98b80dbabb564769214ab99dbdaec05c7c0c",
+        "tools/_lib_c/_schema.py": "e25a098960ed0b0c1acc7a17a3c59850500573313ba2bc5c9ae0b6277430779e",
+        "tools/_lib_c/_io.py": "77fe34a8aff28f69ebbaa394f77bd508f14f63e1fed3b72197070220ecbb9775",
+        "tools/_lib_b/logging_utils.py": "03247282704a9c4cd6d022d5e04c14af513a60ff5822c99be900378790b92596"
+      }
+    }
+  },
+  "pristine_test_failures": 13,
+  "pristine_test_passes": 15,
+  "candidate_test_passes": 28,
+  "original_source_sha256": {
+    "tools/_lib_b/logging_utils.py": "e20db684564c57d2a4a0922e7797c5a4661fc74434b159bfd98f090cf41aea83",
+    "tools/_lib_c/__init__.py": "af24adb56b0c1af752a819a6518217e1342ead6c4d5fb13ef818a33bf99c302a",
+    "tools/_lib_c/_io.py": "4f31aa08e81867d8b52c9ce17a95dcaffaeb53f2b3516bb391b3d2c2c139ea63",
+    "tools/_lib_c/_progress.py": "66510e32c81a683a964db8294c9f6e5ce017f94c05378031479b441df0a2d14f",
+    "tools/_lib_c/_schema.py": "caebbd0a87986fd3a761cf7843e198b0a428c3f4767276f6a0af4eaf271b7960",
+    "tools/_overlay_inventory.py": "1838053074227f618a8158bad83eb5581e8ed487b365f4b4b2074c7bd1813529"
+  },
+  "candidate_source_sha256": {
+    "tools/_lib_b/logging_utils.py": "03247282704a9c4cd6d022d5e04c14af513a60ff5822c99be900378790b92596",
+    "tools/_lib_c/__init__.py": "e08fb49c403b9d3a74130ebf61ae0b8b0f6da6fba85ba4ff80e943dfbfdadcbd",
+    "tools/_lib_c/_io.py": "77fe34a8aff28f69ebbaa394f77bd508f14f63e1fed3b72197070220ecbb9775",
+    "tools/_lib_c/_progress.py": "c3b4baf39dbe6a87ce79e500ec8f98b80dbabb564769214ab99dbdaec05c7c0c",
+    "tools/_lib_c/_schema.py": "e25a098960ed0b0c1acc7a17a3c59850500573313ba2bc5c9ae0b6277430779e",
+    "tools/_overlay_inventory.py": "1838053074227f618a8158bad83eb5581e8ed487b365f4b4b2074c7bd1813529",
+    "tests/test_batch_c_utility_contracts.py": "c9b644af9d7b74ff934d6cd2acd209d759b07351a3556b06c57e166f0bcee467"
+  },
+  "source_reviewed": [
+    "tools/_lib_b/logging_utils.py",
+    "tools/_lib_c/__init__.py",
+    "tools/_lib_c/_io.py",
+    "tools/_lib_c/_progress.py",
+    "tools/_lib_c/_schema.py",
+    "tools/_overlay_inventory.py"
+  ],
+  "regression_contracts": [
+    "lazy unsized iterator",
+    "known total format parity",
+    "stderr only and TTY refresh",
+    "argument validation before consumption",
+    "JSON recursive constant equality",
+    "unknown type does not disable supported keywords",
+    "logging root handler preservation",
+    "exact existing JSON/text serialization"
+  ],
+  "previous_hosted_coverage": {
+    "revision": "126bd9c2393b97ed6db8f3c55426b632566b1597",
+    "verified_shards": 5,
+    "source_files": 189
+  },
+  "previous_initial_windows_observation": {
+    "revision": "126bd9c2393b97ed6db8f3c55426b632566b1597",
+    "workflow_run": 47495175690,
+    "initial_job": 145596562806,
+    "job": "Native component controls (Windows)",
+    "failed_step": "Rerun API and backend component controls",
+    "observed_error": "ValueError: source: one observation per Go contract required",
+    "source_path": "benchmarks/component-controls/backend/prepare_backend.py",
+    "initial_observed_result": "failure",
+    "retry_failed_jobs_requested": true,
+    "release_not_dispatched": true,
+    "retry_job": 145600328159,
+    "retry_result": "success"
+  },
+  "release_pin_publication_hold": {
+    "workflow": ".github/workflows/release.yml",
+    "version": "v10.4.2",
+    "unchanged_bytes_sha256": "2aca43e019f9cd845e5f4d03f183892abded5802e20f2d1f794cc4a91e649164",
+    "publication_previously_denied": true,
+    "no_workflow_change_or_dispatch": true
+  }
+}

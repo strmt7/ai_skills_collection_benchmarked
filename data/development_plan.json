@@ -924,7 +924,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Repeat cold managed crawler setup on a separate supported Linux host with the documented browser prerequisites and a live capture. Qualify the complete affected platform graphs for each subsequent dependency update. Qualify the observed setup-uv v10.4.2 Release workflow pin drift without reactivating publication.",
+      "next_action": "Repeat cold managed crawler setup on a separate supported Linux host with the documented browser prerequisites and a live capture. Qualify the complete affected platform graphs for each subsequent dependency update. Retain the already-qualified setup-uv v10.4.2 disabled Release pin drift. Its publication was denied earlier; preserve the existing workflow and do not retry or reactivate publication.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -1777,6 +1777,11 @@
           "path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json",
           "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d",
           "scope": "Refresh the exact committed review and callable census, release work order, and compact CPU qualification summary."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/streamed-progress-schema-contracts/review.json",
+          "sha256": "8beaba64fa9a89df9b6a053ad06ca0d9a462586fc72cebb06afb1479ec50aa69",
+          "scope": "Stream progress without buffering and preserve JSON boolean versus number constant identity."
         }
       ]
     },
