@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "12c5f949d2695f72eddbb6562fc10f954f81e71c",
+  "scope": "Reject ambiguous generated markers and invalid templates, preserve complete legacy branch names, and publish README bytes atomically.",
+  "source_sha256": {
+    "docs/development-history.md": "73e518fb41b1b89eb7c1b8f4a086ce36101dcaac0e7680ca88c696034e180249",
+    "docs/development-status.md": "1279f86e82b1ff79113996d53f65452fe963e370374b6bdf8f1d2cfc25ae1a81",
+    "tests/test_readme_badges.py": "97a1e95e3f8bb775076250ae2160e4a2e9c5d6e504ac92df426dcce175538398",
+    "tools/update_readme_badges.py": "9476562f3ebffe598b301cb80a85c0864df628fad64a6d2ca8672961edfde4d4"
+  },
+  "artifacts": {
+    "controls.json": "0826e8aab6299a57f04c6b6638b64c2d2eaa730d6f206858b22612c96480c12a"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/update_readme_badges.py",
+      "first_line": 1,
+      "last_line": 370,
+      "sha256": "a76b9f4becb31a585de50c9bb4853d9690cddf259a86154f8553687494953f78"
+    },
+    {
+      "path": "tests/test_readme_badges.py",
+      "first_line": 1,
+      "last_line": 87,
+      "sha256": "30ce656a7cfb5c89951034be0681339f00e30ea49bff02369150b4277a894260"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/update_readme_badges.py",
+      "first_line": 1,
+      "last_line": 401,
+      "sha256": "9476562f3ebffe598b301cb80a85c0864df628fad64a6d2ca8672961edfde4d4"
+    },
+    {
+      "path": "tests/test_readme_badges.py",
+      "first_line": 1,
+      "last_line": 169,
+      "sha256": "97a1e95e3f8bb775076250ae2160e4a2e9c5d6e504ac92df426dcce175538398"
+    }
+  ]
+}

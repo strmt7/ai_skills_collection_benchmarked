@@ -1377,7 +1377,6 @@
         "included/improved/skills/skill-authoring-current/scripts/build_skill_review.py",
         "tools/build_skill_review.py",
         "tools/compare_upstream_skill_trees.py",
-        "tools/update_readme_badges.py",
         "tools/verify_upstream_skill_inventory.py"
       ]
     },
@@ -1907,13 +1906,24 @@
         "sha256": "22f31a47a7dfba1daebefe25df7690ab7623d54b43a279aa4ccf1a40f905d27f"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/documentation-guide.md",
         "tests/test_markdown_link_report_contracts.py",
         "tools/report_local_markdown_link_failures.py"
       ]
+    },
+    {
+      "id": "readme-badge-generation-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/readme-badge-generation-contracts/review.json",
+        "sha256": "8aa0647f9afc328945156dfcc76454ff6efc33eddad593a21702a52d2992c9de"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_readme_badges.py",
+        "tools/update_readme_badges.py"
+      ]
     }
   ],
-  "history_sha256": "742840e04481f94d4184fd252a5b15a1dfe7ad40bee6d5130d0d0c08b69d06b5"
+  "history_sha256": "39904058d1c70ddaf53c1d42725aaba6531ed946825641f3e7e55d69772f347a"
 }

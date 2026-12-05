@@ -2198,7 +2198,8 @@
         "data/improved_skills_manifest.json",
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/documentation-guide.md"
+        "docs/documentation-guide.md",
+        "tools/update_readme_badges.py"
       ]
     },
     {
@@ -2737,6 +2738,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/ledger-state-contracts/review.json",
         "sha256": "9f3f58c6d8228573ef20d3484df44bd7e65526a6c26a1ec0eb8aa572989d41a6"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/markdown-report-cell-contracts/review.json",
+        "sha256": "22f31a47a7dfba1daebefe25df7690ab7623d54b43a279aa4ccf1a40f905d27f"
       },
       "superseded_sources": [
         "docs/development-history.md",

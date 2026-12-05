@@ -11,6 +11,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
+from _lib_b.io_utils import write_bytes
+
 BADGE_BLOCK_BEGIN = "<!-- BEGIN GENERATED BADGES -->"
 BADGE_BLOCK_END = "<!-- END GENERATED BADGES -->"
 README_PATH = Path("README.md")
@@ -29,10 +31,24 @@ class RepoMetadata:
 
     @property
     def github_path(self) -> str:
+        """Return the repository identity for badge URL templates.
+
+        Returns
+        -------
+        str
+            Owner and repository separated by a slash.
+        """
         return f"{self.owner}/{self.repo}"
 
     @property
     def branch_query_value(self) -> str:
+        """Return the encoded complete branch name for a URL query.
+
+        Returns
+        -------
+        str
+            Percent-encoded branch name.
+        """
         return quote(self.branch_name, safe="")
 
 
@@ -137,6 +153,7 @@ def _run_git(repo_root: Path, *args: str) -> str:
         check=True,
         capture_output=True,
         text=True,
+        timeout=60,
     )
     return completed.stdout.strip()
 
@@ -177,14 +194,17 @@ def _resolve_branch_name(repo_root: Path, remote_name: str) -> str:
         symbolic_ref = _run_git(repo_root, "symbolic-ref", head_ref)
     except subprocess.CalledProcessError:
         symbolic_ref = ""
-    if symbolic_ref.startswith(f"refs/remotes/{remote_name}/"):
-        return symbolic_ref.rsplit("/", 1)[-1]
+    prefix = f"refs/remotes/{remote_name}/"
+    if symbolic_ref.startswith(prefix):
+        return symbolic_ref.removeprefix(prefix)
 
-    remote_description = _run_git(repo_root, "remote", "show", remote_name)
+    remote_description = _run_git(repo_root, "remote", "show", "-n", remote_name)
     for line in remote_description.splitlines():
         stripped = line.strip()
         if stripped.startswith("HEAD branch: "):
-            return stripped.removeprefix("HEAD branch: ").strip()
+            branch = stripped.removeprefix("HEAD branch: ").strip()
+            if branch and branch not in {"(not queried)", "(unknown)"}:
+                return branch
     return _run_git(repo_root, "rev-parse", "--abbrev-ref", "HEAD")
 
 
@@ -247,17 +267,20 @@ def render_badge_block(metadata: BadgeMetadata) -> str:
     -------
     str
         Generated Markdown surrounded by the opening and closing markers.
+
+    Raises
+    ------
+    RuntimeError
+        If a badge template has an invalid format expression.
     """
     lines = [BADGE_BLOCK_BEGIN]
+    values = {"repo_path": metadata.repo.github_path, "branch": metadata.repo.branch_query_value}
     for badge in metadata.badges:
-        image = badge.image.format(
-            repo_path=metadata.repo.github_path,
-            branch=metadata.repo.branch_query_value,
-        )
-        target = badge.target.format(
-            repo_path=metadata.repo.github_path,
-            branch=metadata.repo.branch_query_value,
-        )
+        try:
+            image = badge.image.format(**values)
+            target = badge.target.format(**values)
+        except (AttributeError, IndexError, KeyError, ValueError) as error:
+            raise RuntimeError(f"Invalid badge template for {badge.alt}: {error}") from error
         lines.append(f"[![{badge.alt}]({image})]({target})")
     lines.append(BADGE_BLOCK_END)
     return "\n".join(lines)
@@ -279,12 +302,14 @@ def extract_badge_block(readme_text: str) -> str:
     Raises
     ------
     RuntimeError
-        If a generated block marker is missing.
+        If the generated block markers are missing, duplicated or reversed.
     """
-    start = readme_text.find(BADGE_BLOCK_BEGIN)
-    end = readme_text.find(BADGE_BLOCK_END)
-    if start == -1 or end == -1:
-        raise RuntimeError("README.md is missing the generated badge markers.")
+    if readme_text.count(BADGE_BLOCK_BEGIN) != 1 or readme_text.count(BADGE_BLOCK_END) != 1:
+        raise RuntimeError("README.md requires exactly one opening and closing generated badge marker.")
+    start = readme_text.index(BADGE_BLOCK_BEGIN)
+    end = readme_text.index(BADGE_BLOCK_END)
+    if end < start:
+        raise RuntimeError("README.md generated badge markers are reversed.")
     end += len(BADGE_BLOCK_END)
     return readme_text[start:end]
 
@@ -306,17 +331,19 @@ def update_readme(repo_root: Path, write: bool) -> int:
         in check mode.
     """
     readme_path = repo_root / README_PATH
-    original_text = readme_path.read_text(encoding="utf-8")
+    original_bytes = readme_path.read_bytes()
+    original_text = original_bytes.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    existing_block = extract_badge_block(original_text)
     badge_block = render_badge_block(load_metadata(repo_root))
-    updated_text = original_text.replace(extract_badge_block(original_text), badge_block)
+    updated_text = original_text.replace(existing_block, badge_block, 1)
     updated_bytes = (updated_text + ("" if updated_text.endswith("\n") else "\n")).encode("utf-8")
 
-    if updated_bytes == readme_path.read_bytes():
+    if updated_bytes == original_bytes:
         return 0
     if not write:
         sys.stderr.write("README.md badge block is out of date. Run `python3 tools/update_readme_badges.py --write`.\n")
         return 1
-    readme_path.write_bytes(updated_bytes)
+    write_bytes(readme_path, updated_bytes)
     return 0
 
 
@@ -359,11 +386,15 @@ def main(argv: list[str] | None = None) -> int:
     Returns
     -------
     int
-        Zero if the README matches or is updated. One if the default check mode
-        finds stale badges.
+        Zero if the README matches or is updated. One for stale badges or
+        invalid metadata, markers or Git input.
     """
     args = build_parser().parse_args(argv)
-    return update_readme(Path(args.repo_root).resolve(), write=args.write)
+    try:
+        return update_readme(Path(args.repo_root).resolve(), write=args.write)
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+        print(f"Could not update README badges: {error}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

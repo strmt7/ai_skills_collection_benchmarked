@@ -6,6 +6,7 @@ import sys
 import tomllib
 from pathlib import Path
 
+import pytest
 import update_readme_badges as badges
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,3 +86,84 @@ def test_badge_writer_normalizes_crlf_without_changing_document_text(tmp_path: P
     assert badges.update_readme(tmp_path, write=True) == 0
     assert readme.read_bytes() == text.encode("utf-8")
     assert badges.update_readme(tmp_path, write=False) == 0
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        badges.BADGE_BLOCK_BEGIN,
+        badges.BADGE_BLOCK_END + "\n" + badges.BADGE_BLOCK_BEGIN,
+        badges.BADGE_BLOCK_BEGIN + "\n" + badges.BADGE_BLOCK_BEGIN + "\n" + badges.BADGE_BLOCK_END,
+        badges.BADGE_BLOCK_BEGIN + "\n" + badges.BADGE_BLOCK_END + "\n" + badges.BADGE_BLOCK_END,
+    ],
+)
+def test_badge_block_rejects_ambiguous_markers(text):
+    with pytest.raises(RuntimeError):
+        badges.extract_badge_block(text)
+
+
+def test_badge_writer_leaves_reversed_marker_document_unchanged(tmp_path):
+    metadata = tmp_path / badges.CANONICAL_METADATA_PATH
+    metadata.parent.mkdir()
+    metadata.write_bytes((ROOT / badges.CANONICAL_METADATA_PATH).read_bytes())
+    readme = tmp_path / badges.README_PATH
+    original = (badges.BADGE_BLOCK_END + "\nUser content.\n" + badges.BADGE_BLOCK_BEGIN + "\n").encode()
+    readme.write_bytes(original)
+    with pytest.raises(RuntimeError, match="reversed"):
+        badges.update_readme(tmp_path, write=True)
+    assert readme.read_bytes() == original
+
+
+def test_legacy_branch_keeps_complete_remote_reference(monkeypatch, tmp_path):
+    monkeypatch.setattr(badges, "_run_git", lambda *_args: "refs/remotes/origin/release/stable")
+    assert badges._resolve_branch_name(tmp_path, "origin") == "release/stable"
+
+
+def test_legacy_branch_fallback_uses_cached_remote_metadata(monkeypatch, tmp_path):
+    observed = []
+
+    def git(_root, *args):
+        observed.append(args)
+        if args[0] == "symbolic-ref":
+            raise subprocess.CalledProcessError(1, args)
+        if args[0] == "remote":
+            return "HEAD branch: (not queried)"
+        return "main"
+
+    monkeypatch.setattr(badges, "_run_git", git)
+    assert badges._resolve_branch_name(tmp_path, "origin") == "main"
+    assert ("remote", "show", "-n", "origin") in observed
+
+
+def test_legacy_git_reads_have_a_timeout(monkeypatch, tmp_path):
+    def run(command, **kwargs):
+        assert kwargs["timeout"] == 60
+        return subprocess.CompletedProcess(command, 0, "main\n", "")
+
+    monkeypatch.setattr(badges, "_git_executable", lambda: "git")
+    monkeypatch.setattr(badges.subprocess, "run", run)
+    assert badges._run_git(tmp_path, "rev-parse", "HEAD") == "main"
+
+
+def test_badge_cli_reports_malformed_markers_without_writing(tmp_path, capsys):
+    readme = tmp_path / badges.README_PATH
+    original = (badges.BADGE_BLOCK_END + "\nUser content.\n" + badges.BADGE_BLOCK_BEGIN + "\n").encode()
+    readme.write_bytes(original)
+    assert badges.main(["--repo-root", str(tmp_path), "--write"]) == 1
+    assert "generated badge markers are reversed" in capsys.readouterr().err
+    assert readme.read_bytes() == original
+
+
+@pytest.mark.parametrize("template", ["{unknown}", "{}", "{repo_path.missing}", "{"])
+def test_badge_cli_reports_invalid_template_without_writing(tmp_path, capsys, template):
+    metadata = tmp_path / badges.CANONICAL_METADATA_PATH
+    metadata.parent.mkdir()
+    value = json.loads((ROOT / badges.CANONICAL_METADATA_PATH).read_bytes())
+    value["badges"][0]["image"] = template
+    metadata.write_text(json.dumps(value), encoding="utf-8")
+    readme = tmp_path / badges.README_PATH
+    original = (badges.BADGE_BLOCK_BEGIN + "\nstale\n" + badges.BADGE_BLOCK_END + "\nUser content.\n").encode()
+    readme.write_bytes(original)
+    assert badges.main(["--repo-root", str(tmp_path), "--write"]) == 1
+    assert "Invalid badge template" in capsys.readouterr().err
+    assert readme.read_bytes() == original

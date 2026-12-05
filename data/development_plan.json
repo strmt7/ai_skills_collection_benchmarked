@@ -1817,6 +1817,11 @@
           "path": "artifacts/research/2026-12-05/markdown-report-cell-contracts/review.json",
           "sha256": "22f31a47a7dfba1daebefe25df7690ab7623d54b43a279aa4ccf1a40f905d27f",
           "scope": "Keep Markdown report rows single-line, preserve embedded backticks and edge spaces in code cells and reject ambiguous display modes."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/readme-badge-generation-contracts/review.json",
+          "sha256": "8aa0647f9afc328945156dfcc76454ff6efc33eddad593a21702a52d2992c9de",
+          "scope": "Reject ambiguous generated markers and invalid templates, preserve complete legacy branch names, and publish README bytes atomically."
         }
       ]
     },
