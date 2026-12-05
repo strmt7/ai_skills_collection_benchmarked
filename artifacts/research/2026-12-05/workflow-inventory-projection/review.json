@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "1f5f656a014d67886533ea0a9d4460f2e460dc44",
+  "scope": "Project one declared workflow from the validated full inventory with the existing report schema.",
+  "source_sha256": {
+    "docs/development-history.md": "d51c2adf6444d4394e8bf347bef2587046b733b060def2e7d487ebaa9d908ee4",
+    "docs/development-status.md": "5939cce7bf5b05078a7f35d8ba9d156f134899593739ef9791ce17f9649cd039",
+    "docs/workflow-contracts.md": "e1e5c0e5f3a06b56b0993fd68f8e0a0a217a99f442794fa3c27314cd870ee819",
+    "tests/test_workflow_contracts.py": "b18e7c625d71a03661038a9b7581fdbb6b1df6d2e5986eb9a4dd7536eca66d71",
+    "tools/report_workflow_contracts.py": "c72b5dd838128b46efbacb384bfa58a684ecba00c736f978e73d594e30ab6e0c"
+  },
+  "artifacts": {
+    "controls.json": "9fc42bb9bfd8e52682f31ecb4e3898759c5a1d915a2243bbc2ddc29f5613f271"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/report_workflow_contracts.py",
+      "first_line": 1,
+      "last_line": 265,
+      "sha256": "c72b5dd838128b46efbacb384bfa58a684ecba00c736f978e73d594e30ab6e0c"
+    },
+    {
+      "path": "tests/test_workflow_contracts.py",
+      "first_line": 1,
+      "last_line": 145,
+      "sha256": "b18e7c625d71a03661038a9b7581fdbb6b1df6d2e5986eb9a4dd7536eca66d71"
+    }
+  ]
+}

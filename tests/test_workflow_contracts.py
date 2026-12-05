@@ -119,3 +119,27 @@ def test_reports_empty_checkout_as_an_error(tmp_path: Path, capsys: pytest.Captu
     output = capsys.readouterr()
     assert output.out == ""
     assert json.loads(output.err) == {"errors": ["No GitHub workflow definitions found"]}
+
+
+def test_selects_one_workflow_in_the_existing_report_format(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    selected = write_workflow(tmp_path, "name: Sample\non: workflow_dispatch\njobs: {}\n")
+    selected.with_name("other.yaml").write_text("name: Other\non: push\njobs: {}\n", encoding="utf-8")
+    relative = selected.relative_to(tmp_path).as_posix()
+    inventory = contracts.report(tmp_path)
+    assert len(inventory["workflows"]) == 2
+    assert contracts.main(["--root", str(tmp_path), "--workflow", relative]) == 0
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert json.loads(output.out) == {
+        "schema_version": inventory["schema_version"],
+        "workflows": {relative: inventory["workflows"][relative]},
+    }
+
+
+def test_rejects_unknown_workflow_path(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    write_workflow(tmp_path, "on: push\njobs: {}\n")
+    unknown = ".github/workflows/missing.yml"
+    assert contracts.main(["--root", str(tmp_path), "--workflow", unknown]) == 1
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert json.loads(output.err) == {"errors": [f"Unknown workflow path: {unknown}"]}

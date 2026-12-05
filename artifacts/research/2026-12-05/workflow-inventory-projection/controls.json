@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "1f5f656a014d67886533ea0a9d4460f2e460dc44",
+  "scope": "Project one declared workflow from the validated full inventory with the existing report schema.",
+  "execution_policy": {
+    "ok": true,
+    "revision": "da6884c98893ed5b050a27194403268a9f0d03c0",
+    "verified_matches": 12,
+    "indexed_files": 4,
+    "official_reference": {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "http_status": 200,
+      "native_sha256": "db2ab36345e499984e50c7e672d64d333fd4506a2741d180d72e994433635cac",
+      "reviewed_statements": [
+        "jobs.<job_id>.steps",
+        "jobs.<job_id>.needs",
+        "jobs.<job_id>.uses",
+        "on.<event_name>.types",
+        "jobs.<job_id>.runs-on"
+      ]
+    }
+  },
+  "native_workflow_projection": {
+    "default_byte_identical": true,
+    "default_workflows": 47,
+    "selected_path": ".github/workflows/offline-validation.yml",
+    "selected_entry_equal": true,
+    "default_bytes": 183415,
+    "selected_bytes": 22239,
+    "default_sha256": "e9f47552312347ba7e61526de4a24cbf1abdc8151bbd2b4c1aa7e55e33491ab2",
+    "selected_sha256": "795162b64bc65fe15a6808aac98157619ed36ecb556db133cb86b6d74bc21d17",
+    "unknown_exit_status": 1,
+    "unknown_stderr_json": true,
+    "default_wordpiece_tokens": 60070,
+    "selected_wordpiece_tokens": 7482,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+  },
+  "focused_tests_passed": 7,
+  "baseline_regressions_reproduced": 2,
+  "previous_native_runtime_cli_cases": 11
+}

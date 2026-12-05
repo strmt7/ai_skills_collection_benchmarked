@@ -1747,6 +1747,11 @@
           "path": "artifacts/research/2026-12-05/cocoindex-runtime-contracts/review.json",
           "sha256": "a3f1ddbcecd4ef81fa0e8956d343c35a0552dc77ef8cdc205d537ff90b9bec53",
           "scope": "Document CocoIndex runtime and model admission, corpus configuration, local indexing and verified query receipts."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/workflow-inventory-projection/review.json",
+          "sha256": "d1218a590de3878d90e387b32d8e0238980296542a63294b0a14f57c917bebb9",
+          "scope": "Project one declared workflow from the validated full inventory with the existing report schema."
         }
       ]
     },

@@ -238,18 +238,26 @@ def main(argv: list[str] | None = None) -> int:
     Returns
     -------
     int
-        Zero after printing the inventory. Validation and read errors return
-        one and write JSON diagnostics to standard error.
+        Zero after printing the inventory or the selected workflow. Validation,
+        unknown workflow paths, and read errors return one and write JSON
+        diagnostics to standard error.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--workflow", metavar="PATH", help="emit one repository-relative workflow path")
     args = parser.parse_args(argv)
     try:
-        result = json.dumps(report(args.root.resolve()), indent=2, sort_keys=True)
+        result = report(args.root.resolve())
+        if args.workflow is not None:
+            workflows = result["workflows"]
+            if args.workflow not in workflows:
+                raise ValueError(f"Unknown workflow path: {args.workflow}")
+            result["workflows"] = {args.workflow: workflows[args.workflow]}
+        output = json.dumps(result, indent=2, sort_keys=True)
     except (OSError, ValueError, TypeError, yaml.YAMLError) as exc:
         print(json.dumps({"errors": [str(exc)]}), file=sys.stderr)
         return 1
-    print(result)
+    print(output)
     return 0
 
 

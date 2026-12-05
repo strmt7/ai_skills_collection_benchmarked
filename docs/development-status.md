@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `ef0905a4de097032f83c237c54bb8b82caae9031` as its published code baseline. The current update documents CocoIndex runtime contracts. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/ef0905a4de097032f83c237c54bb8b82caae9031) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `1f5f656a014d67886533ea0a9d4460f2e460dc44` as its published code baseline. The current update adds a targeted workflow inventory view. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1f5f656a014d67886533ea0a9d4460f2e460dc44) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `ef0905a4de097032f83c237c54bb8b82caae9031` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The workflow inventory can emit one validated workflow in its existing JSON schema. The Offline Validation example uses 7,482 of the full inventory's 60,070 pinned WordPiece tokens. Default output matched byte for byte. [Workflow inventory](workflow-contracts.md) · [Native projection controls](../artifacts/research/2026-12-05/workflow-inventory-projection/controls.json)
 
 Fifteen CocoIndex runtime callable contracts now describe their inputs and results. Eleven CLI outcomes matched, and the shared model checker verified all eleven pinned model files offline. [Runtime contract controls](../artifacts/research/2026-12-05/cocoindex-runtime-contracts/controls.json)
 

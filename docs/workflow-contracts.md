@@ -18,6 +18,14 @@ Source hashes use the same normalized UTF-8 line endings as the pin auditor.
 
 Run the same command against another checkout with `--root /path/to/checkout`.
 Diff the reports to review changes to triggers, inputs, and artifact paths.
+Use `--workflow` with an exact repository-relative workflow path when you need
+one entry. The command validates the inventory and emits the same JSON schema
+with only the selected workflow. An unknown path exits with status 1 and a JSON
+diagnostic on standard error.
+
+```sh
+python tools/report_workflow_contracts.py --workflow .github/workflows/offline-validation.yml
+```
 
 Use the [stable-action audit](../tools/audit_workflow_versions.py) for upstream
 release resolution. For run outcomes, effective permissions, required checks, and

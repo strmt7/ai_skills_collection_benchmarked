@@ -556,17 +556,6 @@
       ]
     },
     {
-      "id": "workflow-contract-report",
-      "review": {
-        "path": "artifacts/research/2026-12-01/workflow-contract-map/review.json",
-        "sha256": "67c317c4c3cae384a63724cacea724771a82957506469d5eb27d6c7df8ec9568"
-      },
-      "sources": [
-        "docs/workflow-contracts.md",
-        "tests/test_workflow_contracts.py"
-      ]
-    },
-    {
       "id": "detached-frontend-guide-revisions",
       "review": {
         "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
@@ -1341,8 +1330,7 @@
         "sha256": "4d599af4c392d0a76f0a69a6959eaad02de1cfef2c0358e0316af58e1c22e538"
       },
       "sources": [
-        "tools/audit_workflow_versions.py",
-        "tools/report_workflow_contracts.py"
+        "tools/audit_workflow_versions.py"
       ]
     },
     {
@@ -1850,11 +1838,23 @@
         "sha256": "a3f1ddbcecd4ef81fa0e8956d343c35a0552dc77ef8cdc205d537ff90b9bec53"
       },
       "sources": [
+        "tools/cocoindex_runtime.py"
+      ]
+    },
+    {
+      "id": "workflow-inventory-projection",
+      "review": {
+        "path": "artifacts/research/2026-12-05/workflow-inventory-projection/review.json",
+        "sha256": "d1218a590de3878d90e387b32d8e0238980296542a63294b0a14f57c917bebb9"
+      },
+      "sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "tools/cocoindex_runtime.py"
+        "docs/workflow-contracts.md",
+        "tests/test_workflow_contracts.py",
+        "tools/report_workflow_contracts.py"
       ]
     }
   ],
-  "history_sha256": "794afa7f62820f74f61b59892a89f9c668863dd56caa61fe5395f0376faddfa3"
+  "history_sha256": "7d2bacd53507749b50248b1229aae7f30d9ff974ce30d8a293a6bde976ed687b"
 }
