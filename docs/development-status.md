@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `761ce8a70e0ee3b20f98af401c81c15190990d45` as its published code baseline. The current update reuses verified source bytes for repeated search hits. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/761ce8a70e0ee3b20f98af401c81c15190990d45) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `ef0905a4de097032f83c237c54bb8b82caae9031` as its published code baseline. The current update documents CocoIndex runtime contracts. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/ef0905a4de097032f83c237c54bb8b82caae9031) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `761ce8a70e0ee3b20f98af401c81c15190990d45` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+Fifteen CocoIndex runtime callable contracts now describe their inputs and results. Eleven CLI outcomes matched, and the shared model checker verified all eleven pinned model files offline. [Runtime contract controls](../artifacts/research/2026-12-05/cocoindex-runtime-contracts/controls.json)
 
 The source-verifying search adapter reuses file bytes within each response. The 12-hit native replay read seven files and retained identical verification results. [Search verification controls](../artifacts/research/2026-12-04/semantic-hit-source-reuse/controls.json)
 

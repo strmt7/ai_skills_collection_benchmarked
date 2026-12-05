@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "ef0905a4de097032f83c237c54bb8b82caae9031",
+  "scope": "Document CocoIndex runtime and model admission, corpus configuration, local indexing and verified query receipts.",
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://docs.python.org/3/library/argparse.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      },
+      {
+        "source": "https://numpydoc.readthedocs.io/en/latest/format.html",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "official_primary_sources": [
+    {
+      "url": "https://docs.python.org/3/library/argparse.html",
+      "sha256": "c9caf52b2ee148a6a8ab5687318cf96907c1ce3ad311d861e2ec5905b1703a67",
+      "http_status": 200,
+      "reviewed_statements": [
+        "ArgumentParser",
+        "parse_args",
+        "exit"
+      ]
+    },
+    {
+      "url": "https://numpydoc.readthedocs.io/en/latest/format.html",
+      "sha256": "1774fa369072e0612f5f7b9e42209e9448b0f81db177df08716e18ffe19c4ede",
+      "http_status": 200,
+      "reviewed_statements": [
+        "Parameters",
+        "Returns",
+        "Raises"
+      ]
+    }
+  ],
+  "exact_source_shape": {
+    "unchanged_runtime_ast": true,
+    "callable_contracts": [
+      "write_json",
+      "admit_runtime",
+      "model_proof",
+      "check_model",
+      "check_model_directory",
+      "install_model",
+      "corpus_path",
+      "configurations",
+      "configure",
+      "local_environment",
+      "wait_for_index",
+      "index",
+      "query",
+      "build_parser",
+      "main"
+    ],
+    "original_sha256": "e8ad24a5838d321b2d137391d31ad6b7c29c67f66d5591d49856aa67ec300966",
+    "candidate_sha256": "63319f9929ac7a9e261916b96143ef89edda00b1ff4b84d63a3f00546aaa29fe"
+  },
+  "native_cli_parity": {
+    "cases": [
+      {
+        "exit_code": 0,
+        "scenario": "check-runtime_help",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "51a558489e5a497a25a2c6ec9d1d71f74f60be8c6254b337a1fbffcbcf7248df"
+      },
+      {
+        "exit_code": 0,
+        "scenario": "install-model_help",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "14e1615159cc80eac50d35236667f9cd5636f9503fc10bfb4efaca176db9baed"
+      },
+      {
+        "exit_code": 0,
+        "scenario": "check-model_help",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "cc975b162cdbbb94d288bc98ff171dac3aab6805ab4d7a8f09aa49e16e399fce"
+      },
+      {
+        "exit_code": 0,
+        "scenario": "index_help",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "5221e82cf6fe2278b6b6820ee31a165b899e91d802601ecc71dd834077ac9245"
+      },
+      {
+        "exit_code": 0,
+        "scenario": "query_help",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "9be10d0f704b0d4587f55a1f53b75d1f8eaa320c8316df0e2e3687b67e4630a1"
+      },
+      {
+        "exit_code": 0,
+        "scenario": "top_level_help",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "167e089a265dcf1e5ee88f5ff8a451e3689d7e6e691a99d595964b25aef1dc2a"
+      },
+      {
+        "exit_code": 2,
+        "scenario": "required_home",
+        "stderr_sha256": "8d8215602545d24f727597ba912049e265725627007a561ad452bbbaae1218e5",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exit_code": 2,
+        "scenario": "invalid_path_limit",
+        "stderr_sha256": "7b38eceea4d4d0d48ed0c31b7eca1b2f536ea47560375eac089c972778593e10",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exit_code": 1,
+        "scenario": "outside_provider_home",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "f7f5208234a735d79fb6ff3921323fae2e3256db4ed543c6c2a0e9298f94befd"
+      },
+      {
+        "exit_code": 1,
+        "scenario": "wrong_interpreter",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "5418da10a25b42fea0e88c440a22ee7493a840625cd0e05a2a596a9309c961f6"
+      },
+      {
+        "exit_code": 1,
+        "scenario": "windows_worker_does_not_admit_linux_graph",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "727aec8c6650bd07e5a63f898c30ed7dc249a55e2dc6427991aaf7a9d71fc87b"
+      }
+    ],
+    "inference_attempts": 0,
+    "linux_model_check_stdout_sha256": "a2d931811a909e227d587ce4b02195c9ccfb927a4bf40e8e035c82bf1b63aa6f",
+    "linux_model_inventory": {
+      "model_files_admitted": 11,
+      "model_revision": "d8c86521100d3556476a063fc2342036d45c106f"
+    }
+  },
+  "focused_tests_passed": 98,
+  "previous_native_hit_reads": {
+    "distinct_sources": 7,
+    "file_reads": 7,
+    "manifest_sha256": "8935d58d7bf91b5b128a730d3282ee2196bfb69b077a2c10d3092dd4248402f0",
+    "original_receipt_sha256": "b22ba7e7ca9a16ef2db536260b8aeb4fcacdff01fbeba2d7d8153117015b1c52",
+    "reads_per_path": {
+      "tests/test_semantic_corpus.py": 1,
+      "toolchains/cocoindex-code/linux.md": 1,
+      "tools/_bootstrap_paths.py": 1,
+      "tools/cocoindex_linux_search.py": 1,
+      "tools/package_skills.py": 1,
+      "tools/prepare_semantic_corpus.py": 1,
+      "tools/search_semantic_corpus.py": 1
+    },
+    "source_archive_sha256": "ecfd7bddb06e871b49dff47cd69b1f37e4233a0ff6d9fa534713c6da3e685d88",
+    "source_checks_sha256": "e6e50d4b824cb8be5c88a510ac804933c7c8d9568e19070d7057d80e920c2779",
+    "uncached_file_reads": 12,
+    "verified_hits": 12
+  },
+  "previous_corpus_cli_comparison_cases": 10
+}

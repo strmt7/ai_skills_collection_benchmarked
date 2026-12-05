@@ -23,11 +23,44 @@ from prepare_crawl4ai_source import digest, files, runtime_sources
 
 
 def write_json(path: Path, value: Any, *, new: bool = False) -> None:
+    """Write a UTF-8 receipt with LF line endings.
+
+    Parameters
+    ----------
+    path : Path
+        Receipt path under its caller-owned directory.
+    value : Any
+        JSON-serializable data to write.
+    new : bool
+        Require a fresh file when true. Otherwise replace the existing file content.
+
+    Returns
+    -------
+    None
+        The receipt is written to disk.
+    """
     with path.open("x" if new else "w", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(value, indent=2) + "\n")
 
 
 def admit_runtime(home: Path) -> dict[str, Any]:
+    """Check the active Windows interpreter and pinned provider files.
+
+    Parameters
+    ----------
+    home : Path
+        Owned provider directory under the collection checkout’s local workspace.
+
+    Returns
+    -------
+    dict[str, Any]
+        Provider version and count of admitted installed source files.
+
+    Raises
+    ------
+    ValueError
+        If the worker is outside the provider runtime or source admission fails.
+    """
     home = corpus.checked_output(ROOT, home)
     if Path(sys.prefix).resolve() != checked_path(home, "runtime").resolve():
         raise ValueError("Run this worker only in its owned provider runtime")
@@ -37,6 +70,18 @@ def admit_runtime(home: Path) -> dict[str, Any]:
 
 
 def model_proof() -> dict[str, Any]:
+    """Load the pinned local model declaration.
+
+    Returns
+    -------
+    dict[str, Any]
+        Model revision, file digests and sizes, and ordered built-in module declarations.
+
+    Raises
+    ------
+    ValueError
+        If the proof includes custom code, unexpected modules or executable files.
+    """
     proof = json.loads((ROOT / INPUTS / "model.json").read_bytes())
     if isinstance(proof["files"], list):
         proof["files"] = runtime_sources({"runtime_files": proof["files"]})
@@ -58,10 +103,39 @@ def model_proof() -> dict[str, Any]:
 
 
 def check_model(home: Path) -> dict[str, Any]:
+    """Verify the model staged under the admitted provider home.
+
+    Parameters
+    ----------
+    home : Path
+        Provider directory containing the local ``model`` subdirectory.
+
+    Returns
+    -------
+    dict[str, Any]
+        Verified model revision and admitted file count.
+    """
     return check_model_directory(checked_path(home, "model"))
 
 
 def check_model_directory(model: Path) -> dict[str, Any]:
+    """Verify the complete local model against its source declaration.
+
+    Parameters
+    ----------
+    model : Path
+        Existing model directory inside the collection checkout’s ignored workspace.
+
+    Returns
+    -------
+    dict[str, Any]
+        Model revision and number of files that match their pinned hashes and sizes.
+
+    Raises
+    ------
+    ValueError
+        If the inventory, file bytes, sizes or module declarations differ.
+    """
     proof = model_proof()
     model = corpus.checked_output(ROOT, model)
     actual = files(model)
@@ -83,6 +157,23 @@ def check_model_directory(model: Path) -> dict[str, Any]:
 
 
 def install_model(home: Path) -> dict[str, Any]:
+    """Download and admit the public pinned model files.
+
+    Parameters
+    ----------
+    home : Path
+        Owned provider directory with an available destination for a new model.
+
+    Returns
+    -------
+    dict[str, Any]
+        Verified model revision and admitted file count.
+
+    Notes
+    -----
+    Downloads use the pinned revision without a personal token. The receipt records
+    completed files as their metadata, sizes and exact bytes are checked.
+    """
     from huggingface_hub import get_hf_file_metadata, hf_hub_download, hf_hub_url
 
     proof = model_proof()
@@ -132,6 +223,27 @@ def install_model(home: Path) -> dict[str, Any]:
 
 
 def corpus_path(home: Path, base: Path, root: Path | None = None) -> Path:
+    """Resolve a corpus location separate from the provider profile.
+
+    Parameters
+    ----------
+    home : Path
+        Resolved provider directory.
+    base : Path
+        Corpus path interpreted within the selected source checkout.
+    root : Path or None
+        Source checkout. None selects the collection checkout.
+
+    Returns
+    -------
+    Path
+        Admitted path in the source checkout’s local workspace.
+
+    Raises
+    ------
+    ValueError
+        If the corpus and provider locations overlap.
+    """
     root = (root or ROOT).resolve(strict=True)
     base = corpus.checked_output(root, root / base)
     if base.is_relative_to(home) or home.is_relative_to(base):
@@ -140,6 +252,18 @@ def corpus_path(home: Path, base: Path, root: Path | None = None) -> Path:
 
 
 def configurations(home: Path) -> dict[str, dict[str, Any]]:
+    """Build the pinned CPU settings for a new corpus.
+
+    Parameters
+    ----------
+    home : Path
+        Provider directory containing the admitted model.
+
+    Returns
+    -------
+    dict[str, dict[str, Any]]
+        Relative configuration paths mapped to their complete settings.
+    """
     return {
         "config/global_settings.yml": {
             "daemon": {"idle_timeout_minutes": 1, "keep_alive_with_mcp": False},
@@ -164,6 +288,27 @@ def configurations(home: Path) -> dict[str, dict[str, Any]]:
 
 
 def configure(home: Path, base: Path, *, check: bool) -> None:
+    """Write settings for a new corpus or verify retained settings.
+
+    Parameters
+    ----------
+    home : Path
+        Provider directory supplying the model for a fresh corpus.
+    base : Path
+        Prepared corpus directory containing controller and source-tree settings.
+    check : bool
+        Verify existing settings without writes when true.
+
+    Returns
+    -------
+    None
+        Required configuration is written or verified.
+
+    Notes
+    -----
+    Verification preserves an earlier pinned model location after checking its
+    files. It also supports older settings that omit language overrides.
+    """
     for name, value in configurations(home).items():
         path = checked_path(base, name)
         if not check:
@@ -186,6 +331,20 @@ def configure(home: Path, base: Path, *, check: bool) -> None:
 
 
 def local_environment(home: Path, base: Path) -> dict[str, str]:
+    """Build the offline environment for the Windows provider runtime.
+
+    Parameters
+    ----------
+    home : Path
+        Admitted provider directory containing ``runtime/Lib/site-packages``.
+    base : Path
+        Prepared corpus directory and its local runtime settings.
+
+    Returns
+    -------
+    dict[str, str]
+        Child environment bound to the installed provider, corpus and checked model.
+    """
     import search_semantic_corpus as search
 
     providers = checked_path(home, "runtime/Lib/site-packages")
@@ -194,6 +353,27 @@ def local_environment(home: Path, base: Path) -> dict[str, str]:
 
 
 def wait_for_index(project_root: Path, *, timeout: float = 500) -> dict[str, Any]:
+    """Wait for the admitted local project’s indexing to complete.
+
+    Parameters
+    ----------
+    project_root : Path
+        Prepared source tree known to the local provider process.
+    timeout : float
+        Maximum wait in seconds while indexing is active.
+
+    Returns
+    -------
+    dict[str, Any]
+        Completed native index status.
+
+    Raises
+    ------
+    TimeoutError
+        If indexing stays active beyond the deadline.
+    ValueError
+        If no completed index exists or the provider reports indexing errors.
+    """
     import msgspec
     from cocoindex_code.client import project_status
 
@@ -211,6 +391,30 @@ def wait_for_index(project_root: Path, *, timeout: float = 500) -> dict[str, Any
 
 
 def index(home: Path, base: Path, prefixes: list[str], *, check: bool, root: Path | None = None) -> dict[str, Any]:
+    """Build or verify a source-bound local index.
+
+    Parameters
+    ----------
+    home : Path
+        Admitted provider directory containing the runtime and pinned model.
+    base : Path
+        Requested corpus location in the selected source checkout.
+    prefixes : list[str]
+        Explicit repository-relative source files or directory prefixes.
+    check : bool
+        Verify an existing corpus and its native index when true.
+    root : Path or None
+        Source checkout. None selects the collection checkout.
+
+    Returns
+    -------
+    dict[str, Any]
+        Corpus binding and manifest digest, plus native index status for a check.
+
+    Notes
+    -----
+    A successful build checks the source bytes again before writing its index receipt.
+    """
     root = (root or ROOT).resolve(strict=True)
     base = corpus_path(home, base, root)
     existing = base.exists()
@@ -253,6 +457,25 @@ def index(home: Path, base: Path, prefixes: list[str], *, check: bool, root: Pat
 
 
 def query(home: Path, args: argparse.Namespace) -> int:
+    """Run a source-verified local search and keep its native receipt.
+
+    Parameters
+    ----------
+    home : Path
+        Admitted provider directory containing the runtime and pinned model.
+    args : argparse.Namespace
+        Parsed source checkout, corpus, query, scope, limit and new output path.
+
+    Returns
+    -------
+    int
+        Search adapter exit status.
+
+    Notes
+    -----
+    The new receipt contains the adapter’s complete output. Standard output names
+    that file and reports its digest and success flag.
+    """
     import search_semantic_corpus as search
 
     root = args.root.resolve(strict=True)
@@ -294,6 +517,13 @@ def query(home: Path, args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the owned-runtime model, index and query commands.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the provider home and operation-specific arguments.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--home", type=Path, required=True)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -316,6 +546,24 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Execute the admitted CocoIndex worker command.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for success or one for a reported failure.
+
+    Notes
+    -----
+    The Windows controller invokes this worker in its pinned runtime. Linux
+    uses its separate controller. Standard output contains the operation report
+    or the query receipt summary.
+    """
     args = build_parser().parse_args(argv)
     try:
         home = corpus.checked_output(ROOT, args.home)

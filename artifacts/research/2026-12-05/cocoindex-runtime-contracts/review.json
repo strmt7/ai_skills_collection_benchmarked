@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "ef0905a4de097032f83c237c54bb8b82caae9031",
+  "scope": "Document CocoIndex runtime and model admission, corpus configuration, local indexing and verified query receipts.",
+  "source_sha256": {
+    "docs/development-history.md": "9ba7e4fb716588be83be32d7fe0cdbe69568d1e790c80f863ad19ec9bf0b91a0",
+    "docs/development-status.md": "400ae8ac80020390a0bdb11a0284b510796d27225dceeeb87d59e030f1110526",
+    "tools/cocoindex_runtime.py": "63319f9929ac7a9e261916b96143ef89edda00b1ff4b84d63a3f00546aaa29fe"
+  },
+  "artifacts": {
+    "controls.json": "68054ab344e74cfdfa26f3cf4bad127684fedccc349bdb109a032ebb7617797f"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/cocoindex_runtime.py",
+      "first_line": 1,
+      "last_line": 595,
+      "sha256": "63319f9929ac7a9e261916b96143ef89edda00b1ff4b84d63a3f00546aaa29fe"
+    }
+  ]
+}

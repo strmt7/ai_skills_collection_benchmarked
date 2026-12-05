@@ -1067,7 +1067,6 @@
         "tools/_provider_launch.py",
         "tools/setup_cocoindex_linux.py",
         "tools/setup_crawl4ai_linux.py",
-        "tools/cocoindex_runtime.py",
         "tools/crawl4ai_runtime.py",
         "tools/cocoindex_tool.py",
         "tools/crawl4ai_tool.py",
@@ -1837,15 +1836,25 @@
         "sha256": "76cf18a08d4230f4d6bbc7e1859a116390b48e9ff2a321532e511c14c9464edb"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_semantic_search.py",
         "toolchains/cocoindex-code/linux.md",
         "tools/cocoindex_linux_search.py",
         "tools/prepare_semantic_corpus.py",
         "tools/search_semantic_corpus.py"
       ]
+    },
+    {
+      "id": "cocoindex-runtime-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/cocoindex-runtime-contracts/review.json",
+        "sha256": "a3f1ddbcecd4ef81fa0e8956d343c35a0552dc77ef8cdc205d537ff90b9bec53"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tools/cocoindex_runtime.py"
+      ]
     }
   ],
-  "history_sha256": "4f8317fbe386b96990be8d5fed14f4fe949f62c27a6da341c2f20e91f7f05946"
+  "history_sha256": "794afa7f62820f74f61b59892a89f9c668863dd56caa61fe5395f0376faddfa3"
 }

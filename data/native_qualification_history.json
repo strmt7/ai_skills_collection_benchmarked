@@ -1863,6 +1863,7 @@
         "tools/_bootstrap_paths.py",
         "tools/_catalog_publication.py",
         "tools/cocoindex_linux_search.py",
+        "tools/cocoindex_runtime.py",
         "tools/package_skills.py",
         "tools/search_semantic_corpus.py",
         "tools/validate_source_lock.py",
@@ -2580,6 +2581,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/swe-skills-verifier-contracts/review.json",
         "sha256": "b0bf65daad3030fd8870051d2f64131e7df83edd8e65f00a70787068fafb840e"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/semantic-hit-source-reuse/review.json",
+        "sha256": "76cf18a08d4230f4d6bbc7e1859a116390b48e9ff2a321532e511c14c9464edb"
       },
       "superseded_sources": [
         "docs/development-history.md",
