@@ -1352,7 +1352,6 @@
       "sources": [
         "included/improved/skills/skill-authoring-current/scripts/build_skill_review.py",
         "tools/build_skill_review.py",
-        "tools/compare_upstream_skill_trees.py",
         "tools/verify_upstream_skill_inventory.py"
       ]
     },
@@ -1926,14 +1925,25 @@
         "sha256": "7abf2a140f9d0cfc8ed0c5c39adb4f590c78f89ee8afec1423fc46d80af9da90"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_render_multi_task_chart.py",
         "tests/test_render_token_chart.py",
         "tools/render_multi_task_chart.py",
         "tools/render_token_chart.py"
       ]
+    },
+    {
+      "id": "upstream-skill-snapshot-index",
+      "review": {
+        "path": "artifacts/research/2026-12-05/upstream-skill-snapshot-index/review.json",
+        "sha256": "1c76d8fd4c72ab5cc368221393d755455677dab3bf7e0f1a12f8f27239f70a6e"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_upstream_skill_snapshot_index.py",
+        "tools/compare_upstream_skill_trees.py"
+      ]
     }
   ],
-  "history_sha256": "200092574a6ec86296eba91b11dfc47813b8d8afc9358a8ede3e5e236289438d"
+  "history_sha256": "08ee3691e65b25db13ea5cc8171b748f6649f8020425486ef5e2bf86e191b2cc"
 }

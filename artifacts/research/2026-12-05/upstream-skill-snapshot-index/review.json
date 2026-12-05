@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "28c481b05f60a3b3fe58aaf9e056cd4565a8126a",
+  "scope": "Reuse complete upstream skill snapshot indexes for directory and entrypoint lookup, preserving captured order, incomplete-tree handling and comparison output.",
+  "source_sha256": {
+    "docs/development-history.md": "c8bbb3a8ba65a69336f5728e5823213d277e4a9506ee743074585cd44ba5edb2",
+    "docs/development-status.md": "0bb6d7f3922c71599287bd07aa17216671226d4ebd4d6dfca8ff2881f0198e62",
+    "tests/test_upstream_skill_snapshot_index.py": "4e41c0eaf2561c229f5616fb4c058505647695ab8d995d732c18cf9d2f0ec4ac",
+    "tools/compare_upstream_skill_trees.py": "ff0a4ad835b385892df24f01e5050344486b2f852f82ab31a9ce658fddc79ed6"
+  },
+  "artifacts": {
+    "controls.json": "90ff002dcaadc3534b3d5cf513b5a0166dce258ea9b65cb3e7d557569d3f7276"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/compare_upstream_skill_trees.py",
+      "first_line": 1,
+      "last_line": 489,
+      "sha256": "bc23231e25a7f3d2253e29254c48ab8084dcc857588208f20a779bda6993f484"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/compare_upstream_skill_trees.py",
+      "first_line": 1,
+      "last_line": 687,
+      "sha256": "ff0a4ad835b385892df24f01e5050344486b2f852f82ab31a9ce658fddc79ed6"
+    },
+    {
+      "path": "tests/test_upstream_skill_snapshot_index.py",
+      "first_line": 1,
+      "last_line": 74,
+      "sha256": "4e41c0eaf2561c229f5616fb4c058505647695ab8d995d732c18cf9d2f0ec4ac"
+    }
+  ]
+}

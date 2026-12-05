@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import subprocess
+from bisect import bisect_left
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -16,13 +17,47 @@ SHA = re.compile(r"[0-9a-f]{40}\Z")
 
 
 def valid_sha(value: Any) -> bool:
+    """Identify a canonical Git object identity.
+
+    Parameters
+    ----------
+    value : Any
+        Candidate identity.
+
+    Returns
+    -------
+    bool
+        Whether the input is a 40-character lowercase hexadecimal string.
+    """
     return isinstance(value, str) and SHA.fullmatch(value) is not None
 
 
 def parse_tree(
     payload: dict[str, Any], expected: str, *, recursive: bool
 ) -> tuple[bool, dict[str, tuple[str, str, str]]]:
-    """Verify tree identity and entries; a truncated response is not complete evidence."""
+    """Interpret a captured Git tree response.
+
+    Parameters
+    ----------
+    payload : dict
+        Decoded tree response including its identity, entries and truncation flag.
+    expected : str
+        Requested tree identity.
+    recursive : bool
+        Whether captured paths may include nested components.
+
+    Returns
+    -------
+    tuple
+        Completeness flag followed by a mapping of captured paths to object records.
+
+    Raises
+    ------
+    ValueError
+        If identities, entries or the truncation flag are invalid.
+    TypeError
+        If the tree array or an entry has an invalid container type.
+    """
     if not isinstance(payload, dict) or payload.get("sha") != expected or type(payload.get("truncated")) is not bool:
         raise ValueError("Git tree identity or truncation flag is invalid")
     items = payload.get("tree")
@@ -54,7 +89,18 @@ def parse_tree(
 
 
 class Snapshot:
-    """Read complete root trees, falling back to targeted nonrecursive traversal."""
+    """Read immutable root trees, indexing complete captures for repeated lookups.
+
+    Parameters
+    ----------
+    repo : str
+        Repository name used in tree endpoints.
+    tree_sha : str
+        Captured root tree identity.
+    fetch : callable
+        Resolve a tree endpoint to its decoded response. Truncated roots use
+        targeted nonrecursive traversal instead of the complete-tree indexes.
+    """
 
     def __init__(self, repo: str, tree_sha: str, fetch: Any):
         if not valid_sha(tree_sha):
@@ -62,8 +108,34 @@ class Snapshot:
         self.repo, self.root, self.fetch = repo, tree_sha, fetch
         self.cache: dict[tuple[str, bool], tuple[bool, dict[str, tuple[str, str, str]]]] = {}
         self.complete, self.root_entries = self.tree(tree_sha, True)
+        self._leaf_order: dict[str, int] | None = None
+        self._leaf_paths: list[str] | None = None
+        self._named_paths: dict[tuple[str, str], list[str]] | None = None
+
+    def _complete_leaf_index(self) -> tuple[dict[str, int], list[str]]:
+        if self._leaf_order is None or self._leaf_paths is None:
+            self._leaf_order = {
+                path: index for index, (path, value) in enumerate(self.root_entries.items()) if value[0] != "tree"
+            }
+            self._leaf_paths = sorted(self._leaf_order)
+        return self._leaf_order, self._leaf_paths
 
     def tree(self, sha: str, recursive: bool) -> tuple[bool, dict[str, tuple[str, str, str]]]:
+        """Retrieve or reuse a captured tree.
+
+        Parameters
+        ----------
+        sha : str
+            Requested tree identity.
+        recursive : bool
+            Whether to request nested paths.
+
+        Returns
+        -------
+        tuple
+            Completeness flag and the snapshot-owned entry mapping. The mapping
+            is reused for that identity and traversal mode.
+        """
         key = sha, recursive
         if key not in self.cache:
             endpoint = f"repos/{self.repo}/git/trees/{sha}" + ("?recursive=1" if recursive else "")
@@ -86,12 +158,29 @@ class Snapshot:
         return found
 
     def directory(self, directory: str) -> dict[str, tuple[str, str, str]]:
+        """Return a fresh inventory of a directory in the immutable snapshot.
+
+        Parameters
+        ----------
+        directory : str
+            Repository-relative POSIX directory, or "." for the root.
+
+        Returns
+        -------
+        dict
+            Relative non-tree paths mapped to kind, mode and object identity.
+            An absent directory has no entries.
+        """
         prefix = "" if directory == "." else directory + "/"
         if self.complete:
+            order, paths = self._complete_leaf_index()
+            if not prefix:
+                return {path: self.root_entries[path] for path in order}
+            start = bisect_left(paths, prefix)
+            # '/' is immediately followed by '0' in code-point order.
+            end = bisect_left(paths, directory + "0")
             return {
-                path[len(prefix) :]: value
-                for path, value in self.root_entries.items()
-                if path.startswith(prefix) and value[0] != "tree"
+                path[len(prefix) :]: self.root_entries[path] for path in sorted(paths[start:end], key=order.__getitem__)
             }
         current = self.root
         if directory != ".":
@@ -109,21 +198,47 @@ class Snapshot:
         return self._walk(current, "", frozenset())
 
     def same_named_entrypoints(self, path: PurePosixPath) -> list[str] | None:
-        """Find exact folder and entrypoint names only when the root tree is complete."""
+        """Find exact folder and entrypoint names in a complete root tree.
+
+        Parameters
+        ----------
+        path : PurePosixPath
+            Original entrypoint path whose final folder and filename are compared.
+
+        Returns
+        -------
+        list of str or None
+            Sorted independent candidate paths, or None if the root
+            capture is incomplete. Candidates do not confirm relocations.
+        """
         if not self.complete:
             return None
-        return sorted(
-            name
-            for name, value in self.root_entries.items()
-            if value[0] == "blob"
-            and PurePosixPath(name).name == path.name
-            and PurePosixPath(name).parent.name == path.parent.name
-        )
+        if self._named_paths is None:
+            _, paths = self._complete_leaf_index()
+            named: dict[tuple[str, str], list[str]] = {}
+            for name in paths:
+                if self.root_entries[name][0] == "blob":
+                    parent, _, filename = name.rpartition("/")
+                    named.setdefault((parent.rpartition("/")[2], filename), []).append(name)
+            self._named_paths = named
+        return list(self._named_paths.get((path.parent.name, path.name), ()))
 
 
 def changed_paths(
     before: dict[str, tuple[str, str, str]], after: dict[str, tuple[str, str, str]]
 ) -> list[dict[str, Any]]:
+    """Compare relative inventories in deterministic path order.
+
+    Parameters
+    ----------
+    before, after : dict
+        Relative file inventories from the pinned and observed snapshots.
+
+    Returns
+    -------
+    list of dict
+        Changed paths with their pinned and observed object records.
+    """
     return [
         {"path": name, "pinned": before.get(name), "observed": after.get(name)}
         for name in sorted(before.keys() | after.keys())
@@ -132,6 +247,20 @@ def changed_paths(
 
 
 def compare_skill(skill: dict[str, Any], pinned: Snapshot, observed: Snapshot) -> dict[str, Any]:
+    """Compare a selected skill against two immutable snapshots.
+
+    Parameters
+    ----------
+    skill : dict
+        Selected skill identity and original relative entrypoint path.
+    pinned, observed : Snapshot
+        Captured trees used to compare resources and possible relocations.
+
+    Returns
+    -------
+    dict
+        Entrypoint state, changed resources and same-named candidate paths.
+    """
     source_path = skill["source_path"]
     path = PurePosixPath(source_path)
     if (
@@ -181,13 +310,21 @@ def compare_skill(skill: dict[str, Any], pinned: Snapshot, observed: Snapshot) -
 
 
 class GitHubApiError(RuntimeError):
+    """Report a captured endpoint failure and its HTTP status, when known."""
+
     def __init__(self, endpoint: str, capture: str, status: int | None):
         super().__init__(f"GitHub API failed for {endpoint}; retained capture {capture}")
         self.status = status
 
 
 class Capture:
-    """Retain native GitHub API response bytes and a digest for every request."""
+    """Retain native response bytes and a digest for every request.
+
+    Parameters
+    ----------
+    directory : Path
+        Existing directory used for numbered response streams and receipts.
+    """
 
     def __init__(self, directory: Path):
         self.directory = directory
@@ -210,6 +347,22 @@ class Capture:
         return self.cache[endpoint]
 
     def record(self, endpoint: str, stdout: bytes, stderr: bytes, exit_code: int | None) -> None:
+        """Store an observed response and register its receipt.
+
+        Parameters
+        ----------
+        endpoint : str
+            Captured endpoint identity.
+        stdout, stderr : bytes
+            Original process streams.
+        exit_code : int or None
+            Process exit code, or None for a timeout.
+
+        Returns
+        -------
+        None
+            Stores streams and their digests, and caches decoded successful responses.
+        """
         stem = f"{len(self.receipts):04d}"
         (self.directory / f"{stem}.stdout").write_bytes(stdout)
         (self.directory / f"{stem}.stderr").write_bytes(stderr)
@@ -231,7 +384,17 @@ class Capture:
 
 
 class ReplayCapture(Capture):
-    """Replay retained responses only after verifying each native stream digest."""
+    """Replay previously captured responses without live requests.
+
+    Parameters
+    ----------
+    directory : Path
+        Existing destination directory for replayed receipts.
+    source : Path
+        Original capture directory.
+    manifest : dict
+        Recorded endpoint identities, statuses and stream digests.
+    """
 
     def __init__(self, directory: Path, source: Path, manifest: dict[str, Any]):
         super().__init__(directory)
@@ -265,6 +428,22 @@ class ReplayCapture(Capture):
 
 
 def commit_tree(repo: str, commit: str, fetch: Any) -> str:
+    """Resolve the tree identity recorded by an immutable commit.
+
+    Parameters
+    ----------
+    repo : str
+        Repository name used in the commit endpoint.
+    commit : str
+        Requested commit identity.
+    fetch : callable
+        Resolve the endpoint to its decoded response.
+
+    Returns
+    -------
+    str
+        Tree identity associated with the requested commit.
+    """
     if not valid_sha(commit):
         raise ValueError("Invalid commit SHA")
     obj = fetch(f"repos/{repo}/git/commits/{commit}")
@@ -274,6 +453,25 @@ def commit_tree(repo: str, commit: str, fetch: Any) -> str:
 
 
 def inspect(repo: str, source: dict[str, Any], selected: list[dict[str, Any]], fetch: Any) -> dict[str, Any]:
+    """Compare selected skills with captured head and release trees.
+
+    Parameters
+    ----------
+    repo : str
+        Repository identity.
+    source : dict
+        Locked source metadata containing its pinned commit.
+    selected : list of dict
+        Skill identities and original entrypoint paths.
+    fetch : callable
+        Resolve metadata and tree endpoints to decoded responses.
+
+    Returns
+    -------
+    dict
+        Pinned and observed identities, per-skill comparisons, aggregate counts,
+        and optional latest stable release comparison.
+    """
     meta = fetch(f"repos/{repo}")
     canonical, branch = meta["full_name"], meta["default_branch"]
     if not isinstance(canonical, str) or canonical.lower() != repo.lower() or not isinstance(branch, str) or not branch:

@@ -2214,6 +2214,7 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/documentation-guide.md",
+        "tools/compare_upstream_skill_trees.py",
         "tools/update_readme_badges.py"
       ]
     },
@@ -2844,6 +2845,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/compact-work-order-handoff/review.json",
         "sha256": "6a31932ddf62958a4b3a4e995d5c385097a85c0d611b6ce9bb615c98f12168aa"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/chart-input-streaming-contracts/review.json",
+        "sha256": "7abf2a140f9d0cfc8ed0c5c39adb4f590c78f89ee8afec1423fc46d80af9da90"
       },
       "superseded_sources": [
         "docs/development-history.md",
