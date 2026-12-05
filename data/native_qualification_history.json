@@ -2825,6 +2825,16 @@
         "docs/development-history.md",
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/paired-outcome-numerical-contracts/review.json",
+        "sha256": "079098b9f173836c94fca2c987d8fec8259fc37d43df4c9e75c54263112e45dd"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
     }
   ]
 }

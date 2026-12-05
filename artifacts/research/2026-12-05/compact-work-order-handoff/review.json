@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "879c46daf1bb993b52a8b3ef39555200a1881608",
+  "scope": "Compact the active continuation and work-order presentation while preserving exact reviewed evidence and current release prerequisites.",
+  "source_sha256": {
+    "docs/development-history.md": "3ab40609bf3dfa9e1a60c9904f7082126d9ed4b4de75b44c63ae1fa0d95dbb15",
+    "docs/development-status.md": "b3dbf787f5d7c01752be37308524069bc7eb0229194537acd808b4088ca0415e"
+  },
+  "artifacts": {
+    "controls.json": "95ac09c9a93a96e7f3f55781321f1468b732372975a0902953d1f882c09af7cd"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": []
+}

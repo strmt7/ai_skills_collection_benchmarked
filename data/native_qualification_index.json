@@ -1919,12 +1919,21 @@
         "sha256": "079098b9f173836c94fca2c987d8fec8259fc37d43df4c9e75c54263112e45dd"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tools/analyze_paired_task_outcomes.py"
       ]
+    },
+    {
+      "id": "compact-work-order-handoff",
+      "review": {
+        "path": "artifacts/research/2026-12-05/compact-work-order-handoff/review.json",
+        "sha256": "6a31932ddf62958a4b3a4e995d5c385097a85c0d611b6ce9bb615c98f12168aa"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
     }
   ],
-  "history_sha256": "779dac78ce8e12e2a6948680132bdc8c7c9106f80d368b63c4681e09bc5d39d6"
+  "history_sha256": "7f33e1cb97f8b56bfcba680d4a40148045423faac7bdb03e453f5e0c1be6fa32"
 }

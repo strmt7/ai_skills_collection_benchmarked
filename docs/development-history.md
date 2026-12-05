@@ -139,6 +139,7 @@
 | `1ddfdd9e` | Bound comparator traversal and sort only differing job IDs. | The serial suite passed 4,068 tests with 203 skips and 6 subtests. All five hosted reports verified. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1ddfdd9e94dbc790d6163840c3522568ff580265) |
 | `a3896e45` | Standardize provider setup callable input and output contracts. | The serial suite passed 4,068 tests with 203 skips and 6 subtests. All five hosted reports verified; ten ordinary workflows succeeded, and the three held checks plus one out-of-scope native qualification remain recorded. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/a3896e459e3b7998921c54a00866cd8f0d6d9b8e) |
 | `02bacc6c` | Separate recognized source review counts and validate report contracts. | The serial suite passed 4,075 tests with 203 skips and 6 subtests. All five hosted reports verified. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/02bacc6ccf5a23c96621c6cd1958d3aa1204a116) |
+| `879c46da` | Reuse exact paired binomial tails and confidence bounds. | The serial suite passed 4,088 tests with 203 skips and 6 subtests. All five hosted coverage reports verified. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/879c46daf1bb993b52a8b3ef39555200a1881608) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -432,6 +433,14 @@ The reporting checkpoint also reproduced the Python distribution offline.
 [Build and install evidence](development-status.md#locked-release-build-and-source-archive)
 
 ## Additional integration controls
+
+The recorded local Markdown link report keeps carriage returns, embedded backticks and edge spaces inside single-line code cells. Its display modes are mutually exclusive. The existing report and two valid CLI outcomes matched byte for byte, and the native parser recovered all five table columns and exact synthetic cell text. [Markdown report controls](../artifacts/research/2026-12-05/markdown-report-cell-contracts/controls.json)
+
+Ledger synchronization rejects overlapping active and retired IDs rather than discarding history. Review records own independent source and phase copies, and direct page calls validate their domains. The exact effective 673-skill ledger, 67 historical reviews, 22 overlays and eight read-only outcomes matched. Owner time gates and write functions are unchanged. [Ledger controls](../artifacts/research/2026-12-05/ledger-state-contracts/controls.json)
+
+The prospective paired-power planner now validates direct-call inputs and reuses constant binomial log terms. Thirteen valid numerical scenarios, 4,004 exact rejection cutoffs, five independent rational checks and eight CLI outputs matched. The 1,000-task control reduced log calls from 460,171 to 996. No study threshold, historical result or model attempt changed. [Paired power controls](../artifacts/research/2026-12-05/paired-power-numerical-contracts/controls.json)
+
+Verified upstream tree comparisons now reuse sorted path ranges. A 200-skill synthetic Git control reduced enumeration from 1,120,800 rows to 5,604 with 2,000 direct lookups and an identical report. The comparison rejects a mismatched declared locked tree, and fourteen callable contracts describe their inputs and outputs. No network or model execution was used. [Upstream inventory controls](../artifacts/research/2026-12-05/upstream-resource-index-contracts/controls.json)
 
 Source lock structural validation now requires canonical 40-character Git object IDs and 64-character skill digests. Nine malformed metadata cases fail before any mirror read. All 673 committed mirrors retain the exact prior offline result and the original renamed-origin binding. [Source lock controls](../artifacts/research/2026-12-05/source-lock-identity-contracts/controls.json)
 

@@ -55,18 +55,9 @@
         "Preserve prior audits and the previous plan/work-order identities"
       ],
       "evidence": [
-        {
-          "path": "artifacts/research/2026-11-11/repository-state/audit.json",
-          "sha256": "59398cdf891f764e4b613165b9da45499b1a48a7cd27ae697cd6c24c634cf1c2"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/publisher-build-scorer/review.json",
-          "sha256": "bb017b9b141a3bf3cb9c0692b9f3c10b148799d991a8c01cc84b589ce7af4c74"
-        },
-        {
-          "path": "artifacts/research/2026-11-17/repository-state/audit.json",
-          "sha256": "dbcae1592610e6924c839e375f80117d3b9bb5b9fe0588e12f37fd891cbdfd0a"
-        }
+        {"path": "artifacts/research/2026-11-11/repository-state/audit.json", "sha256": "59398cdf891f764e4b613165b9da45499b1a48a7cd27ae697cd6c24c634cf1c2"},
+        {"path": "artifacts/research/2026-11-13/publisher-build-scorer/review.json", "sha256": "bb017b9b141a3bf3cb9c0692b9f3c10b148799d991a8c01cc84b589ce7af4c74"},
+        {"path": "artifacts/research/2026-11-17/repository-state/audit.json", "sha256": "dbcae1592610e6924c839e375f80117d3b9bb5b9fe0588e12f37fd891cbdfd0a"}
       ]
     },
     {
@@ -101,117 +92,29 @@
       "policy": "Use only the official harness or app with existing sign-in for the requested GPT-6.2 Sol max target; no OpenAI API key or substitute direct-API route. Local models are supplementary; never silently replace that target.",
       "expansion_rule": "Add runtime features only for an observed blocking requirement; stop broad infrastructure expansion when this gate passes.",
       "evidence": [
-        {
-          "path": "artifacts/research/2026-11-11/native-provider-authentication/review.json",
-          "sha256": "9a1ce442a3511eafdffbec0802f07ce71a676d28895bbd475d2f5fc0d294bb54",
-          "scope": "Four deterministic native authentication controls, 338 focused tests and 2941 full-suite tests; not real-model transport, fresh-install or complete boundary qualification."
-        },
-        {
-          "path": "artifacts/research/2026-11-11/official-harness-signin/review.json",
-          "sha256": "815c9683946775ad73f120463a595dc4e5e272b977ee29d52a6d3772aa742063",
-          "scope": "Three official documentation captures, pinned exec source and three supported model-free help controls identify the keyless harness route; integration and live qualification remain incomplete."
-        },
-        {
-          "path": "artifacts/research/2026-11-11/native-signin-controller/review.json",
-          "sha256": "681e116402c3a685ee50ebf3667ae5f0af4f5c40b1b0e0700d3e45177418f9a1",
-          "scope": "417 focused tests, six synthetic native controls, retained deliberate config-leak payloads and 2994 full-suite tests with 18 skips. Global instructions are rejected without modifying profiles; real account refresh, shared-profile stability, model identity and complete boundary qualification remain open."
-        },
-        {
-          "path": "artifacts/research/2026-11-11/native-signin-lifecycle/review.json",
-          "sha256": "c81b51ee29c4e336f05fc3af095beebbda550fe3f66410d2935633b829e86292",
-          "scope": "Four serial native synthetic lifecycle controls cover refresh, generation conflict, rejection and cancellation. Earlier full-suite functional sources remained unchanged at that checkpoint. A failed first fixture is explicitly invalidated; real-account preflight, shared-profile stability and whole-boundary qualification remain open."
-        },
-        {
-          "path": "artifacts/research/2026-11-11/native-account-readiness/review.json",
-          "sha256": "faa5e0f33041a67d7740ae4ddd018e4ef48e74e49fb831a567bdbad790f6007e",
-          "scope": "Maintained model-free account/quota/model metadata entrypoint, 11 serial native cases, 470 focused tests and 3048 full-suite tests with 18 skips. Network/device profile aliases are rejected before I/O. Raw production account responses stay in memory. Profile/exec configuration concordance and complete launch qualification remain unproved; the public guard stays closed."
-        },
-        {
-          "path": "artifacts/research/2026-11-11/native-configuration-readiness/review.json",
-          "sha256": "51a7a1a8cbbe7438a5f301defd6854c15f51be2bf910f67aefec12f6ed6315c5"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/native-vendor-catalog/review.json",
-          "sha256": "30ca21e1bab6a188c74310f56007593561ca83f73ec882a387a870ed3fce5595",
-          "scope": "Observed native shared-cache channel repaired using source-pinned vendor metadata; synthetic controls and full validation only. Real profile global instructions remain an explicit launch limitation; no measured model gain."
-        },
-        {
-          "path": "artifacts/research/2026-11-13/native-profile-isolation/review.json",
-          "sha256": "2e1f6af04ee19943141a0c80387e822b7cb968c920fe6fbbe39023c41cf094c2"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/native-signin-user-presence/review.json",
-          "sha256": "098c34d24bded8828a6ef613dd2e73613c2b70ebdbc2c8bb65c30bd0ede3014c"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json",
-          "sha256": "41960c5ab8e23b98f0706864a2b7df185db023407ed58a44e9d298b31b62ed11",
-          "scope": "Stable CLI/installer admission only. Real account/model and experimental isolation configuration remain unqualified."
-        },
-        {
-          "path": "artifacts/research/2026-11-13/qualification-claim-audit/review.json",
-          "sha256": "5af4a41c74c0442ce013c54ccb738e18b0f60b2daaac12b282d285f7503b30c5"
-        },
-        {
-          "path": "artifacts/research/2026-11-14/native-anonymous-boundary/review.json",
-          "sha256": "2ba2e57364cdec108d7df894cd9c351e1c10bc11a2a3cadc7b53d40cfe11cc7f",
-          "scope": "Scoped anonymous native boundary, explicit evidence closure, observed tool cancellation, bounded job-memory controls and one uncounted local tool-transport control. No model/skill efficacy claim."
-        },
-        {
-          "path": "artifacts/research/2026-11-14/local-model-catalog/review.json",
-          "sha256": "428e35bfb1366f30772c0c7768986cefe4da3b8e7ff9f9188bf6b8b91bbec836",
-          "scope": "Eleven current-source native fault controls and seventeen context controls; no counted model or efficacy trial."
-        },
-        {
-          "path": "artifacts/research/2026-11-14/bootstrap-command-resources/review.json",
-          "sha256": "5386596e9fda519f44eca8e890f79eb278a190216acbd5ee5758f0156203b5a0",
-          "scope": "190 focused tests; paired source-bound enclosing-limit controls; refreshed eleven native and seventeen context controls. Metadata-only backend check passed; corrected-enclosure generation and comparative efficacy remain unverified."
-        },
-        {
-          "path": "artifacts/research/2026-11-26/testeval-native-subject/review.json",
-          "sha256": "2355cd7a40ab0fb9eb13be17c834e8c0218cd94906de72e5601f349784c814aa",
-          "scope": "Seven source-bound native CLI controls, one sealed publisher and companion grade, six ungraded outcomes, and zero model attempts."
-        },
-        {
-          "path": "artifacts/research/2026-11-26/local-model-calibration/review.json",
-          "sha256": "41eb8627ec3e150c92db6b4dfd692de2812805d0e686a31d6d17ddc21bc81e51",
-          "scope": "Unscored local model tool control passed with an exact retained artifact. The initial output-removal failure, cold memory stop and public TestEval admission stop are retained."
-        },
-        {
-          "path": "artifacts/research/2026-11-26/testeval-delivery-routes/observations.json",
-          "sha256": "6e2c7d286704e4d8d263177cabbc34266dc9bea0d0bbf23f4cd651f08fef0660",
-          "scope": "Two real local runs produced no workspace submission. Byte-exact native final-message delivery passed an authored fixture, the original grader, and two independent defect checks. No model comparison was scored."
-        },
-        {
-          "path": "artifacts/research/2026-11-26/testeval-native-reply/review.json",
-          "sha256": "4564c347044848d717e1c1bc302362b9474ba9a5bec4b13e3a1b033b986bc8c4",
-          "scope": "Byte-exact native final-message sealing, seventeen context controls, nine matched wire controls, an original publisher positive and tamper control, and descriptive local three-arm TestEval results."
-        },
-        {
-          "path": "artifacts/research/2026-11-26/native-output-budget/review.json",
-          "sha256": "05b19ee7c1ccd3e223b1d5188edf53246ce6534d35b16b8e9ab4f9d9074afe15",
-          "scope": "Measured local generation limits, native TestEval missing-reply classification, byte-verified independent model staging, and bounded process/profile closure. These controls include zero comparative tasks."
-        },
-        {
-          "path": "artifacts/research/2026-11-26/trial-scratch-lifecycle/review.json",
-          "sha256": "d5df23eff962f481ac29192e662721c043f330975b1236b7b997c31a7c3732a5",
-          "scope": "447 scoped tests, native cleanup and long Windows evidence-path controls, and signed GPT-6.2 Sol max metadata. The independent signed-in benchmark context and model trials remain open."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/native-attempt-cleanup-review/review.json",
-          "sha256": "8b4d5acff537bc7ea36f161383f31e04bfc6c1d7ba6a86515989e4bb561fe9ae",
-          "scope": "Synthetic controller failure accounting and the new source-bound native qualification prerequisite."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/native-receipt-write-review/review.json",
-          "sha256": "70266cf8c4c93e424561974a8e550c4aef770171d26c2248672684d9a2600969",
-          "scope": "Native evidence write and destination failure controls with zero model calls."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/native-packet-budget-review/review.json",
-          "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6",
-          "scope": "Grader packet limit and isolated content-tree validation with synthetic CPU controls."
-        }
+        {"path": "artifacts/research/2026-11-11/native-provider-authentication/review.json", "sha256": "9a1ce442a3511eafdffbec0802f07ce71a676d28895bbd475d2f5fc0d294bb54", "scope": "Four deterministic native authentication controls, 338 focused tests and 2941 full-suite tests; not real-model transport, fresh-install or complete boundary qualification."},
+        {"path": "artifacts/research/2026-11-11/official-harness-signin/review.json", "sha256": "815c9683946775ad73f120463a595dc4e5e272b977ee29d52a6d3772aa742063", "scope": "Three official documentation captures, pinned exec source and three supported model-free help controls identify the keyless harness route; integration and live qualification remain incomplete."},
+        {"path": "artifacts/research/2026-11-11/native-signin-controller/review.json", "sha256": "681e116402c3a685ee50ebf3667ae5f0af4f5c40b1b0e0700d3e45177418f9a1", "scope": "417 focused tests, six synthetic native controls, retained deliberate config-leak payloads and 2994 full-suite tests with 18 skips. Global instructions are rejected without modifying profiles; real account refresh, shared-profile stability, model identity and complete boundary qualification remain open."},
+        {"path": "artifacts/research/2026-11-11/native-signin-lifecycle/review.json", "sha256": "c81b51ee29c4e336f05fc3af095beebbda550fe3f66410d2935633b829e86292", "scope": "Four serial native synthetic lifecycle controls cover refresh, generation conflict, rejection and cancellation. Earlier full-suite functional sources remained unchanged at that checkpoint. A failed first fixture is explicitly invalidated; real-account preflight, shared-profile stability and whole-boundary qualification remain open."},
+        {"path": "artifacts/research/2026-11-11/native-account-readiness/review.json", "sha256": "faa5e0f33041a67d7740ae4ddd018e4ef48e74e49fb831a567bdbad790f6007e", "scope": "Maintained model-free account/quota/model metadata entrypoint, 11 serial native cases, 470 focused tests and 3048 full-suite tests with 18 skips. Network/device profile aliases are rejected before I/O. Raw production account responses stay in memory. Profile/exec configuration concordance and complete launch qualification remain unproved; the public guard stays closed."},
+        {"path": "artifacts/research/2026-11-11/native-configuration-readiness/review.json", "sha256": "51a7a1a8cbbe7438a5f301defd6854c15f51be2bf910f67aefec12f6ed6315c5"},
+        {"path": "artifacts/research/2026-11-13/native-vendor-catalog/review.json", "sha256": "30ca21e1bab6a188c74310f56007593561ca83f73ec882a387a870ed3fce5595", "scope": "Observed native shared-cache channel repaired using source-pinned vendor metadata; synthetic controls and full validation only. Real profile global instructions remain an explicit launch limitation; no measured model gain."},
+        {"path": "artifacts/research/2026-11-13/native-profile-isolation/review.json", "sha256": "2e1f6af04ee19943141a0c80387e822b7cb968c920fe6fbbe39023c41cf094c2"},
+        {"path": "artifacts/research/2026-11-13/native-signin-user-presence/review.json", "sha256": "098c34d24bded8828a6ef613dd2e73613c2b70ebdbc2c8bb65c30bd0ede3014c"},
+        {"path": "artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json", "sha256": "41960c5ab8e23b98f0706864a2b7df185db023407ed58a44e9d298b31b62ed11", "scope": "Stable CLI/installer admission only. Real account/model and experimental isolation configuration remain unqualified."},
+        {"path": "artifacts/research/2026-11-13/qualification-claim-audit/review.json", "sha256": "5af4a41c74c0442ce013c54ccb738e18b0f60b2daaac12b282d285f7503b30c5"},
+        {"path": "artifacts/research/2026-11-14/native-anonymous-boundary/review.json", "sha256": "2ba2e57364cdec108d7df894cd9c351e1c10bc11a2a3cadc7b53d40cfe11cc7f", "scope": "Scoped anonymous native boundary, explicit evidence closure, observed tool cancellation, bounded job-memory controls and one uncounted local tool-transport control. No model/skill efficacy claim."},
+        {"path": "artifacts/research/2026-11-14/local-model-catalog/review.json", "sha256": "428e35bfb1366f30772c0c7768986cefe4da3b8e7ff9f9188bf6b8b91bbec836", "scope": "Eleven current-source native fault controls and seventeen context controls; no counted model or efficacy trial."},
+        {"path": "artifacts/research/2026-11-14/bootstrap-command-resources/review.json", "sha256": "5386596e9fda519f44eca8e890f79eb278a190216acbd5ee5758f0156203b5a0", "scope": "190 focused tests; paired source-bound enclosing-limit controls; refreshed eleven native and seventeen context controls. Metadata-only backend check passed; corrected-enclosure generation and comparative efficacy remain unverified."},
+        {"path": "artifacts/research/2026-11-26/testeval-native-subject/review.json", "sha256": "2355cd7a40ab0fb9eb13be17c834e8c0218cd94906de72e5601f349784c814aa", "scope": "Seven source-bound native CLI controls, one sealed publisher and companion grade, six ungraded outcomes, and zero model attempts."},
+        {"path": "artifacts/research/2026-11-26/local-model-calibration/review.json", "sha256": "41eb8627ec3e150c92db6b4dfd692de2812805d0e686a31d6d17ddc21bc81e51", "scope": "Unscored local model tool control passed with an exact retained artifact. The initial output-removal failure, cold memory stop and public TestEval admission stop are retained."},
+        {"path": "artifacts/research/2026-11-26/testeval-delivery-routes/observations.json", "sha256": "6e2c7d286704e4d8d263177cabbc34266dc9bea0d0bbf23f4cd651f08fef0660", "scope": "Two real local runs produced no workspace submission. Byte-exact native final-message delivery passed an authored fixture, the original grader, and two independent defect checks. No model comparison was scored."},
+        {"path": "artifacts/research/2026-11-26/testeval-native-reply/review.json", "sha256": "4564c347044848d717e1c1bc302362b9474ba9a5bec4b13e3a1b033b986bc8c4", "scope": "Byte-exact native final-message sealing, seventeen context controls, nine matched wire controls, an original publisher positive and tamper control, and descriptive local three-arm TestEval results."},
+        {"path": "artifacts/research/2026-11-26/native-output-budget/review.json", "sha256": "05b19ee7c1ccd3e223b1d5188edf53246ce6534d35b16b8e9ab4f9d9074afe15", "scope": "Measured local generation limits, native TestEval missing-reply classification, byte-verified independent model staging, and bounded process/profile closure. These controls include zero comparative tasks."},
+        {"path": "artifacts/research/2026-11-26/trial-scratch-lifecycle/review.json", "sha256": "d5df23eff962f481ac29192e662721c043f330975b1236b7b997c31a7c3732a5", "scope": "447 scoped tests, native cleanup and long Windows evidence-path controls, and signed GPT-6.2 Sol max metadata. The independent signed-in benchmark context and model trials remain open."},
+        {"path": "artifacts/research/2026-12-02/native-attempt-cleanup-review/review.json", "sha256": "8b4d5acff537bc7ea36f161383f31e04bfc6c1d7ba6a86515989e4bb561fe9ae", "scope": "Synthetic controller failure accounting and the new source-bound native qualification prerequisite."},
+        {"path": "artifacts/research/2026-12-02/native-receipt-write-review/review.json", "sha256": "70266cf8c4c93e424561974a8e550c4aef770171d26c2248672684d9a2600969", "scope": "Native evidence write and destination failure controls with zero model calls."},
+        {"path": "artifacts/research/2026-12-02/native-packet-budget-review/review.json", "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6", "scope": "Grader packet limit and isolated content-tree validation with synthetic CPU controls."}
       ]
     },
     {
@@ -243,235 +146,54 @@
         "Each separately admitted study has a complete frozen population and scoped evidence. Its results are never pooled with or reported as completion of the fixed 12-task pilot."
       ],
       "evidence": [
-        {
-          "path": "artifacts/research/2026-11-13/swe-skills-pilot-selection/review.json",
-          "sha256": "b039206c63e8c68ffd800653379103f2848d213c9eaaa22f76205ebd81bb8039",
-          "scope": "Metadata-only public development selection and independently tested selector; no model runs or efficacy evidence."
-        },
-        {
-          "path": "artifacts/research/2026-11-13/swe-environment-feasibility/review.json",
-          "sha256": "c8bf154086f3fc4ddd00012c05ddc249974bf8927ad4f469639debcbd653c191"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/swe-toolchain-capsule/review.json",
-          "sha256": "a1a8944e458b0525d1d03662fe6bfc08c49aeb25ea61f4f3131af60b833722a7"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/pydicom-task-integration/review.json",
-          "sha256": "d3e322aa0a520c358f3cf2921a7083eaf17d8d5742229a832eaa63f186b1d230"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/native-grader-dependencies/review.json",
-          "sha256": "cd6c5fe266e9885058c40203a00315f753f1607d12e41cfef0df52e0562dd51e",
-          "scope": "Maintained grader component and original scorer qualification only; no model outcomes or complete task admission."
-        },
-        {
-          "path": "artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json",
-          "sha256": "41960c5ab8e23b98f0706864a2b7df185db023407ed58a44e9d298b31b62ed11",
-          "scope": "Latest-tool setup and actual Windows source/pytest/original native grader handoff; includes two explicit revoked claims. No model outcome."
-        },
-        {
-          "path": "artifacts/research/2026-11-13/pydicom-task-success-controls/review.json",
-          "sha256": "064534c3e4848bff441784623dd33d3d6c5c72aef64f834a558da0e0ca59a920"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/qualification-claim-audit/review.json",
-          "sha256": "5af4a41c74c0442ce013c54ccb738e18b0f60b2daaac12b282d285f7503b30c5"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/cohort-execution-preflight/review.json",
-          "sha256": "87d615c0179301fd709f842f809008c4061896d9d4820f7d857bee2eb692eb3c"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/anonymous-registry-client/review.json",
-          "sha256": "d5d37a5483a344503f9500fd914e05bbf51721c4fa4f2882ac7aad2df685436d"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/node-local-replay/review.json",
-          "sha256": "341111d13896b548c3e857c40ddb11e06be853c5745feb997c7e0db74d8187e6",
-          "scope": "Current-source local archive loading and modern Node runtime probes; original publisher requests remain denied and model outcomes remain absent."
-        },
-        {
-          "path": "artifacts/research/2026-11-13/maintained-node-replay-setup/review.json",
-          "sha256": "19147ccc73bd844a679c776f294532526d9983c32175897a1bf6339e51f2afdf",
-          "scope": "Maintained private dependency installation, current-source CLI rejection controls and source-versioned same-host byte reproducibility; no model outcome."
-        },
-        {
-          "path": "artifacts/research/2026-11-13/windows-bootstrap-runtime/history/initial-qualified/review.json",
-          "sha256": "bdeee32a2a0ab8dc0e5998875cc7d6df1d2e2c6a688772e46485005ae0931893"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/windows-bootstrap-runtime/review.json",
-          "sha256": "b863bbb96c44462a876908e8394aaf94d62fe03c295db103668518b32744a997"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/publisher-build-scorer/review.json",
-          "sha256": "bb017b9b141a3bf3cb9c0692b9f3c10b148799d991a8c01cc84b589ce7af4c74"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/native-project-resources/review.json",
-          "sha256": "43722091a64a46feb6ec40b079106da0c37ea367bd7306b0f7d944e58d5f8072"
-        },
-        {
-          "path": "artifacts/research/2026-11-26/testeval-native-reply/review.json",
-          "sha256": "4564c347044848d717e1c1bc302362b9474ba9a5bec4b13e3a1b033b986bc8c4",
-          "scope": "Byte-exact native final-message sealing, seventeen context controls, nine matched wire controls, an original publisher positive and tamper control, and descriptive local three-arm TestEval results."
-        },
-        {
-          "path": "artifacts/research/2026-11-30/go-monads-publisher-components/review.json",
-          "sha256": "087a1acab994f9798e37cbad9a946ed88ee1b1d468680f3cb82078670a62f3d8",
-          "scope": "Original publisher Go runtime, source build, dependency graph with recoverable metadata failure, and unchanged-tree scorer baseline."
-        },
-        {
-          "path": "artifacts/research/2026-11-30/prometheus-publisher-components/review.json",
-          "sha256": "93348fafa904a5fb473790491ffcba311c85916ce45c4ac434b22c43c38f50de",
-          "scope": "Exact Prometheus publisher compiler floor, supplemental staged Go SDK, and original 19-case unchanged-tree scorer baseline with prior resource failures retained."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/nx-publisher-components/review.json",
-          "sha256": "4d3641cd20e750b326e304ce384b9910104df46bffcc42f70f1f2078962fcdbc",
-          "scope": "Nx lock graph and exact SDK provenance, offline workspace install and Gradle configuration, remaining full build prerequisites and original 47-case pristine starting-tree scorer baseline."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/nx-offline-build-prerequisites/review.json",
-          "sha256": "1504c6a0a4dc30d630efb8e225553c48f2dadaae1754e7b3a8fe2b2cc03bec47",
-          "scope": "Offline Cargo graph and the three pinned Git revisions, verified Maven distribution and private wrapper cache replay."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/nx-java-offline-components/review.json",
-          "sha256": "77c1da599d73b2113f85d4095d859c89e8f1cfa21bb4e30d639d70c40d4f8526",
-          "scope": "Verified Java 17, offline Gradle Kotlin compilation and a seven-module original offline Maven reactor."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/nx-dotnet-analyzer-component/review.json",
-          "sha256": "06d9fd5f13f6e8c6d76872b8d8a14f3028b441f9b99d738f754c172af3217308",
-          "scope": "Original net8.0 analyzer publish and two-project native graph control with verified archived SDK and bounded heap."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/nx-rust-cpu-library/review.json",
-          "sha256": "1a02e6fdcf4fda61c085995871896f506d77dbaa83b340c2ea6933b744604f85",
-          "scope": "Offline CPU Rust library check for the frozen Nx source with its exact dependency locks."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/tanstack-query-cpu-components/review.json",
-          "sha256": "99bbaeb0bb60e52019ed23a88d8cc86f651c2de02975dca1d90ecf301b968d88",
-          "scope": "Offline Query Core dependency rehydration, 70 passing upstream Vitest cases, and the original 14-case starting-tree grader."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/apollo-server-cpu-graph/review.json",
-          "sha256": "83ccb5f3d38bc01cf400188ce1a568be38967e9e8ecd44a1ac2dd151744e4f3e",
-          "scope": "Apollo peer-conflict diagnosis, replayable CPU dependency correction, offline native build and original scorer baseline."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/native-oci-archive-recovery/review.json",
-          "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf",
-          "scope": "Seven frozen publisher references, one exact cached image and the preserved 14-layer Go archive."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
-          "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
-          "scope": "Publisher Bats positive-control blocker and native filesystem and evaluator composition evidence."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
-          "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
-          "scope": "All 12 pinned source tree inventories, the 36 scheduled slots, the original evaluator order, and capture ceiling comparisons."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/publisher-aggregate/review.json",
-          "sha256": "c5ad7981bb03138c048611606fa6c98d47209b114021a9ed8d35ab0844f34d82",
-          "scope": "Original publisher modular aggregation matched four CPU controls. Pinned Bats source restoration passed with exact tracked modes and bytes."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/native-source-topology/review.json",
-          "sha256": "0bf69937f85c2f2b3b242aa6275b4ea417864838f8d5d7cebecfa3528798df03",
-          "scope": "Pinned Bats source modes and exact links survived the v1 byte transfer and native POSIX replay."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/native-large-files/review.json",
-          "sha256": "411e1895c732be424877dcf00507b6089fc5315333be1569670e87b3fec78353",
-          "scope": "Complete TanStack native file handoff, scoped Prometheus and Nx oversized blobs, and exact legacy Bats receipts."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/review.json",
-          "sha256": "55b89e16c5e82082066f4fda28ad73edca051b924bc5d752fa0dd99a642bf25c",
-          "scope": "Five complete v1 publisher source handoffs covering 1,606 blobs, plus a repeatable local pydicom build and synthetic DICOM round trip."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/native-image-layer-identities/review.json",
-          "sha256": "3c49a953541bd7a6e9777e8f24dfe395b4e58b9135c9cd13f8c117df0de07822",
-          "scope": "Ordered uncompressed layer validation, exact pinned Go archive and SDK verification, and measured local engine capacity."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/large-source-collection-policy/review.json",
-          "sha256": "830d60b430fc6b6a39e8586ee9d4b538f775b16d52afe8f1a4a467d27941aac4",
-          "scope": "Opt-in larger collection policy, 17,897-blob exact Metabase source reconstruction and isolated publisher SDK qualification."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/gitlab-source-handoff/review.json",
-          "sha256": "b97887bcce831a03655f2bc1597a9075b675a78f85954a36cf62de55a9222925",
-          "scope": "Complete GitLab Linux handoff, capture contract and offline Ruby and Black components."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/black-publisher-runtime/review.json",
-          "sha256": "a4e482de15ee5d8b3c43bea43306e05e53cbaf80f40719b08397ac05beb218a9",
-          "scope": "Pristine Black publisher runtime, locked Mypy variation, and original verifier method controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
-          "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
-          "scope": "Exact cohort report identity and count validation with unchanged frozen outputs."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
-          "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf",
-          "scope": "Exact GitLab lockfile and local gemspec identities, with verified counts of runtime dependencies still missing."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
-          "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513",
-          "scope": "Original result bytes reproduced across the four publisher tables and retained native controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
-          "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
-          "scope": "Source-proof generator keeps the original 31 archived files and reproduces ten source-proof results."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json",
-          "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693",
-          "scope": "Exact publisher task metadata and frozen report validation."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/native-task-selection-commands/review.json",
-          "sha256": "2fc098ceeda6a2851e89c6594e5fc3e7b212b2b783a068b00b3f1ca9415d91ec",
-          "scope": "Verify complete TestEval receipts and reuse each Flink job end timestamp while documenting the three development commands."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/testeval-collector-incomplete-results/review.json",
-          "sha256": "5af966e7c6a493dfa47eabc0c9907c5b469b6c70a13fffadb7ab3cb92c0b8148",
-          "scope": "Retain incomplete TestEval grades with a nonzero command exit and support nested capture paths after input verification."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/testeval-cli-callable-contracts/review.json",
-          "sha256": "d47b9c27f2b99d9ac3f926c01ff4b76dd2a84234762430e99720fb27f860e59a",
-          "scope": "Document the preparation, inspection and replay interfaces used by the frozen public TestEval cohort."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/swe-skills-verifier-contracts/review.json",
-          "sha256": "b0bf65daad3030fd8870051d2f64131e7df83edd8e65f00a70787068fafb840e",
-          "scope": "Reuse one captured-path set per pytest report and document the native build, pytest and aggregate verification contracts."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json",
-          "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d",
-          "scope": "Original Black Pytest baseline inventory and exact source preservation in two CPU runtime variants."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json",
-          "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa",
-          "scope": "Exact prospective power calculation parity; no study admission or model attempts."
-        }
+        {"path": "artifacts/research/2026-11-13/swe-skills-pilot-selection/review.json", "sha256": "b039206c63e8c68ffd800653379103f2848d213c9eaaa22f76205ebd81bb8039", "scope": "Metadata-only public development selection and independently tested selector; no model runs or efficacy evidence."},
+        {"path": "artifacts/research/2026-11-13/swe-environment-feasibility/review.json", "sha256": "c8bf154086f3fc4ddd00012c05ddc249974bf8927ad4f469639debcbd653c191"},
+        {"path": "artifacts/research/2026-11-13/swe-toolchain-capsule/review.json", "sha256": "a1a8944e458b0525d1d03662fe6bfc08c49aeb25ea61f4f3131af60b833722a7"},
+        {"path": "artifacts/research/2026-11-13/pydicom-task-integration/review.json", "sha256": "d3e322aa0a520c358f3cf2921a7083eaf17d8d5742229a832eaa63f186b1d230"},
+        {"path": "artifacts/research/2026-11-13/native-grader-dependencies/review.json", "sha256": "cd6c5fe266e9885058c40203a00315f753f1607d12e41cfef0df52e0562dd51e", "scope": "Maintained grader component and original scorer qualification only; no model outcomes or complete task admission."},
+        {"path": "artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json", "sha256": "41960c5ab8e23b98f0706864a2b7df185db023407ed58a44e9d298b31b62ed11", "scope": "Latest-tool setup and actual Windows source/pytest/original native grader handoff; includes two explicit revoked claims. No model outcome."},
+        {"path": "artifacts/research/2026-11-13/pydicom-task-success-controls/review.json", "sha256": "064534c3e4848bff441784623dd33d3d6c5c72aef64f834a558da0e0ca59a920"},
+        {"path": "artifacts/research/2026-11-13/qualification-claim-audit/review.json", "sha256": "5af4a41c74c0442ce013c54ccb738e18b0f60b2daaac12b282d285f7503b30c5"},
+        {"path": "artifacts/research/2026-11-13/cohort-execution-preflight/review.json", "sha256": "87d615c0179301fd709f842f809008c4061896d9d4820f7d857bee2eb692eb3c"},
+        {"path": "artifacts/research/2026-11-13/anonymous-registry-client/review.json", "sha256": "d5d37a5483a344503f9500fd914e05bbf51721c4fa4f2882ac7aad2df685436d"},
+        {"path": "artifacts/research/2026-11-13/node-local-replay/review.json", "sha256": "341111d13896b548c3e857c40ddb11e06be853c5745feb997c7e0db74d8187e6", "scope": "Current-source local archive loading and modern Node runtime probes; original publisher requests remain denied and model outcomes remain absent."},
+        {"path": "artifacts/research/2026-11-13/maintained-node-replay-setup/review.json", "sha256": "19147ccc73bd844a679c776f294532526d9983c32175897a1bf6339e51f2afdf", "scope": "Maintained private dependency installation, current-source CLI rejection controls and source-versioned same-host byte reproducibility; no model outcome."},
+        {"path": "artifacts/research/2026-11-13/windows-bootstrap-runtime/history/initial-qualified/review.json", "sha256": "bdeee32a2a0ab8dc0e5998875cc7d6df1d2e2c6a688772e46485005ae0931893"},
+        {"path": "artifacts/research/2026-11-13/windows-bootstrap-runtime/review.json", "sha256": "b863bbb96c44462a876908e8394aaf94d62fe03c295db103668518b32744a997"},
+        {"path": "artifacts/research/2026-11-13/publisher-build-scorer/review.json", "sha256": "bb017b9b141a3bf3cb9c0692b9f3c10b148799d991a8c01cc84b589ce7af4c74"},
+        {"path": "artifacts/research/2026-11-13/native-project-resources/review.json", "sha256": "43722091a64a46feb6ec40b079106da0c37ea367bd7306b0f7d944e58d5f8072"},
+        {"path": "artifacts/research/2026-11-26/testeval-native-reply/review.json", "sha256": "4564c347044848d717e1c1bc302362b9474ba9a5bec4b13e3a1b033b986bc8c4", "scope": "Byte-exact native final-message sealing, seventeen context controls, nine matched wire controls, an original publisher positive and tamper control, and descriptive local three-arm TestEval results."},
+        {"path": "artifacts/research/2026-11-30/go-monads-publisher-components/review.json", "sha256": "087a1acab994f9798e37cbad9a946ed88ee1b1d468680f3cb82078670a62f3d8", "scope": "Original publisher Go runtime, source build, dependency graph with recoverable metadata failure, and unchanged-tree scorer baseline."},
+        {"path": "artifacts/research/2026-11-30/prometheus-publisher-components/review.json", "sha256": "93348fafa904a5fb473790491ffcba311c85916ce45c4ac434b22c43c38f50de", "scope": "Exact Prometheus publisher compiler floor, supplemental staged Go SDK, and original 19-case unchanged-tree scorer baseline with prior resource failures retained."},
+        {"path": "artifacts/research/2026-12-01/nx-publisher-components/review.json", "sha256": "4d3641cd20e750b326e304ce384b9910104df46bffcc42f70f1f2078962fcdbc", "scope": "Nx lock graph and exact SDK provenance, offline workspace install and Gradle configuration, remaining full build prerequisites and original 47-case pristine starting-tree scorer baseline."},
+        {"path": "artifacts/research/2026-12-01/nx-offline-build-prerequisites/review.json", "sha256": "1504c6a0a4dc30d630efb8e225553c48f2dadaae1754e7b3a8fe2b2cc03bec47", "scope": "Offline Cargo graph and the three pinned Git revisions, verified Maven distribution and private wrapper cache replay."},
+        {"path": "artifacts/research/2026-12-01/nx-java-offline-components/review.json", "sha256": "77c1da599d73b2113f85d4095d859c89e8f1cfa21bb4e30d639d70c40d4f8526", "scope": "Verified Java 17, offline Gradle Kotlin compilation and a seven-module original offline Maven reactor."},
+        {"path": "artifacts/research/2026-12-01/nx-dotnet-analyzer-component/review.json", "sha256": "06d9fd5f13f6e8c6d76872b8d8a14f3028b441f9b99d738f754c172af3217308", "scope": "Original net8.0 analyzer publish and two-project native graph control with verified archived SDK and bounded heap."},
+        {"path": "artifacts/research/2026-12-01/nx-rust-cpu-library/review.json", "sha256": "1a02e6fdcf4fda61c085995871896f506d77dbaa83b340c2ea6933b744604f85", "scope": "Offline CPU Rust library check for the frozen Nx source with its exact dependency locks."},
+        {"path": "artifacts/research/2026-12-01/tanstack-query-cpu-components/review.json", "sha256": "99bbaeb0bb60e52019ed23a88d8cc86f651c2de02975dca1d90ecf301b968d88", "scope": "Offline Query Core dependency rehydration, 70 passing upstream Vitest cases, and the original 14-case starting-tree grader."},
+        {"path": "artifacts/research/2026-12-01/apollo-server-cpu-graph/review.json", "sha256": "83ccb5f3d38bc01cf400188ce1a568be38967e9e8ecd44a1ac2dd151744e4f3e", "scope": "Apollo peer-conflict diagnosis, replayable CPU dependency correction, offline native build and original scorer baseline."},
+        {"path": "artifacts/research/2026-12-01/native-oci-archive-recovery/review.json", "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf", "scope": "Seven frozen publisher references, one exact cached image and the preserved 14-layer Go archive."},
+        {"path": "artifacts/research/2026-12-01/repository-architecture-review/review.json", "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126", "scope": "Publisher Bats positive-control blocker and native filesystem and evaluator composition evidence."},
+        {"path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json", "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91", "scope": "All 12 pinned source tree inventories, the 36 scheduled slots, the original evaluator order, and capture ceiling comparisons."},
+        {"path": "artifacts/research/2026-12-01/publisher-aggregate/review.json", "sha256": "c5ad7981bb03138c048611606fa6c98d47209b114021a9ed8d35ab0844f34d82", "scope": "Original publisher modular aggregation matched four CPU controls. Pinned Bats source restoration passed with exact tracked modes and bytes."},
+        {"path": "artifacts/research/2026-12-02/native-source-topology/review.json", "sha256": "0bf69937f85c2f2b3b242aa6275b4ea417864838f8d5d7cebecfa3528798df03", "scope": "Pinned Bats source modes and exact links survived the v1 byte transfer and native POSIX replay."},
+        {"path": "artifacts/research/2026-12-02/native-large-files/review.json", "sha256": "411e1895c732be424877dcf00507b6089fc5315333be1569670e87b3fec78353", "scope": "Complete TanStack native file handoff, scoped Prometheus and Nx oversized blobs, and exact legacy Bats receipts."},
+        {"path": "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/review.json", "sha256": "55b89e16c5e82082066f4fda28ad73edca051b924bc5d752fa0dd99a642bf25c", "scope": "Five complete v1 publisher source handoffs covering 1,606 blobs, plus a repeatable local pydicom build and synthetic DICOM round trip."},
+        {"path": "artifacts/research/2026-12-03/native-image-layer-identities/review.json", "sha256": "3c49a953541bd7a6e9777e8f24dfe395b4e58b9135c9cd13f8c117df0de07822", "scope": "Ordered uncompressed layer validation, exact pinned Go archive and SDK verification, and measured local engine capacity."},
+        {"path": "artifacts/research/2026-12-03/large-source-collection-policy/review.json", "sha256": "830d60b430fc6b6a39e8586ee9d4b538f775b16d52afe8f1a4a467d27941aac4", "scope": "Opt-in larger collection policy, 17,897-blob exact Metabase source reconstruction and isolated publisher SDK qualification."},
+        {"path": "artifacts/research/2026-12-03/gitlab-source-handoff/review.json", "sha256": "b97887bcce831a03655f2bc1597a9075b675a78f85954a36cf62de55a9222925", "scope": "Complete GitLab Linux handoff, capture contract and offline Ruby and Black components."},
+        {"path": "artifacts/research/2026-12-03/black-publisher-runtime/review.json", "sha256": "a4e482de15ee5d8b3c43bea43306e05e53cbaf80f40719b08397ac05beb218a9", "scope": "Pristine Black publisher runtime, locked Mypy variation, and original verifier method controls."},
+        {"path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json", "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc", "scope": "Exact cohort report identity and count validation with unchanged frozen outputs."},
+        {"path": "artifacts/research/2026-12-03/portable-package-verification/review.json", "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf", "scope": "Exact GitLab lockfile and local gemspec identities, with verified counts of runtime dependencies still missing."},
+        {"path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json", "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513", "scope": "Original result bytes reproduced across the four publisher tables and retained native controls."},
+        {"path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json", "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18", "scope": "Source-proof generator keeps the original 31 archived files and reproduces ten source-proof results."},
+        {"path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json", "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693", "scope": "Exact publisher task metadata and frozen report validation."},
+        {"path": "artifacts/research/2026-12-04/native-task-selection-commands/review.json", "sha256": "2fc098ceeda6a2851e89c6594e5fc3e7b212b2b783a068b00b3f1ca9415d91ec", "scope": "Verify complete TestEval receipts and reuse each Flink job end timestamp while documenting the three development commands."},
+        {"path": "artifacts/research/2026-12-04/testeval-collector-incomplete-results/review.json", "sha256": "5af966e7c6a493dfa47eabc0c9907c5b469b6c70a13fffadb7ab3cb92c0b8148", "scope": "Retain incomplete TestEval grades with a nonzero command exit and support nested capture paths after input verification."},
+        {"path": "artifacts/research/2026-12-04/testeval-cli-callable-contracts/review.json", "sha256": "d47b9c27f2b99d9ac3f926c01ff4b76dd2a84234762430e99720fb27f860e59a", "scope": "Document the preparation, inspection and replay interfaces used by the frozen public TestEval cohort."},
+        {"path": "artifacts/research/2026-12-04/swe-skills-verifier-contracts/review.json", "sha256": "b0bf65daad3030fd8870051d2f64131e7df83edd8e65f00a70787068fafb840e", "scope": "Reuse one captured-path set per pytest report and document the native build, pytest and aggregate verification contracts."},
+        {"path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json", "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d", "scope": "Original Black Pytest baseline inventory and exact source preservation in two CPU runtime variants."},
+        {"path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json", "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa", "scope": "Exact prospective power calculation parity; no study admission or model attempts."}
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
     },
@@ -513,255 +235,57 @@
       ],
       "held_subscope": "Security/compliance/risk entries and security-specific manual work remain held under P8.",
       "evidence": [
-        {
-          "path": "artifacts/research/2026-11-13/makefile-cpp/review.json",
-          "sha256": "df1db4d4b9e86347a8e20d615146036956b17cbf4cb3dd81e2eed63423100cf3",
-          "scope": "C++ overlay and source/current-upstream component review; other source resources and model benchmarks remain incomplete."
-        },
-        {
-          "path": "artifacts/research/2026-11-13/makefile-standard-targets/review.json",
-          "sha256": "67040e5a809f9baa77fefd0623b1f91953e2b97eb0c7f13386da9756700cbe3b"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/e2e-readiness/review.json",
-          "sha256": "720f19fcd7a1cc3b075b930e835e2a6337027c74f453338493c7e36a6a6a7ea8"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/makefile-optimization/review.json",
-          "sha256": "8652d340315d1e10c6e09b27ad7d92c208c3fa1193648e070baba3b79fdee8ae"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/makefile-guide-contracts/review.json",
-          "sha256": "6ee4fe76b6776d6775503351471a5e4ad7726b54e846695a24a42cc3ee36635d"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/makefile-go/review.json",
-          "sha256": "02e8aa2b038e20e5d99047a9080d1315c995b561404bcdf906f1f8a6b4f28eb0"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/makefile-project-wrappers/review.json",
-          "sha256": "5a7522ca9714acda243949731007f39a1b8da516cc46feb744a0220487fc371b"
-        },
-        {
-          "path": "artifacts/research/2026-11-25/ecc-testing-requalification/review.json",
-          "sha256": "d7be0e096565bfc9122823d9a4e28c68877b63551f6d7364fd9df93abb966050",
-          "scope": "Four current source packages, a late-response browser control and a completed-research inventory regression."
-        },
-        {
-          "path": "artifacts/research/2026-11-26/mutation-campaign-controls/review.json",
-          "sha256": "5ece64cbacfd4ccc48a4591eb49cee78dfe9aabecbdb9176e9d539d2e037d2b5",
-          "scope": "Source-preserving mutation-testing instruction overlay and actual Windows StrykerJS controls covering survivor, detection, and rejected baseline. This qualifies one provider workflow."
-        },
-        {
-          "path": "artifacts/research/2026-11-30/strategic-compact-linux/review.json",
-          "sha256": "8930fe8a03e97721cc474b07c640c1dcee3fd14f7eda3a647c73d888802ea010",
-          "scope": "Pinned Strategic Compact resource inventory, current upstream comparison and Linux process-resumption controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/strategic-compact-ledger-disposition/review.json",
-          "sha256": "cc7b45dbf1d5e105b0db127748de2012f955fbe7bb5ff5fa5a75dcc4bf9f6758",
-          "scope": "Exact Strategic Compact patch and full-catalog check of the prospective ledger."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/per-skill-ledger-reviews/review.json",
-          "sha256": "2dec90fe25be6afcbd825d17c63031cee3faa3cfc4ce04838f32162150571c7f",
-          "scope": "Per-skill review storage, validated Strategic Compact promotion into the effective ledger and preserved source history."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/trailofbits-skill-source-reviews/review.json",
-          "sha256": "352f972f22f016d144035da8d8c0be5a08125a21b1ba593577b0269220e9a1ae",
-          "scope": "Two complete pinned one-file source reviews and a verified Linux-capable archive."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json",
-          "sha256": "fbd00fb9dc9b59f68695f3d8244deee50ec8fb8e02d7c009d295287be863cc5f",
-          "scope": "Three documentation-lookup source packages, detached baseline resolution, and a version-aware skill with native Python controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/skill-review-queue/review.json",
-          "sha256": "5c174066b72b4a0a11fa7f7f1353e58eaa20be1bffda1119a0e8065b57ed3336",
-          "scope": "Read-only, source-bound phase and category worklists against all 673 catalog entries."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
-          "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844",
-          "scope": "Nine source resources, detached guide links, Linux React controls, Chromium viewport controls and current Next.js configuration."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/overlay-manifest-refresh/review.json",
-          "sha256": "6973b60879988ec1be810077224af626dd6d9bf4b77b29fff70cd002153b658b",
-          "scope": "Scoped overlay package hash refresh with unchanged provenance and exact matching published manifest bytes."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/explain-pr-source-research/review.json",
-          "sha256": "a38e59510e25107cc63fbe7e472e67f7046c1ad9c7039fac70929bb970ad5451",
-          "scope": "Complete pinned three-resource Explain This PR source review with hosted pagination, binary and historical snapshot controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/makefile-source-hold/review.json",
-          "sha256": "8e6271b8e1cf835e61b05c29764d8bb835c85bea3bc7ed2d43ab17a3048c57af",
-          "scope": "Makefile source verification and native C VPATH, header-search and incremental rebuild controls with the scoped security resource hold retained."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
-          "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
-          "scope": "Exact committed raw and recorded normalized digests, Git modes and provenance for the maintained overlay inventory."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/compact-agent-ready-entrypoints/review.json",
-          "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e",
-          "scope": "All 673 compact generated entrypoints, exact source routing and measured pinned-tokenizer context savings."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/release-distribution-scope/review.json",
-          "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2",
-          "scope": "Exact raw and normalized notices for 30 maintained overlays and conventional package notice paths for locked mirrors."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/azure-eventhubs-references/review.json",
-          "sha256": "cbf0078b6c3850befad3a799c18c6447fde89dabbf7378cd6f983db31ebe7522",
-          "scope": "Four Event Hubs TypeScript source resources, exact current publisher comparison and seven native checkpoint controls. The maintained guidance drops 112 pinned-tokenizer tokens."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/azure-cosmos-container-review/review.json",
-          "sha256": "083e3b1f12c9d43e3f16627d05a55d3862985b1a17fc69c7c0db8dfb637cb0c7",
-          "scope": "Same pinned Cosmos source with preserved MIT notice, corrected native SDK payloads, and compact container-only instructions."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/maintained-package-delivery/review.json",
-          "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea",
-          "scope": "Three selected maintained skills retain their package files and licenses through a detached export and native relocation controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/stable-client-discovery/review.json",
-          "sha256": "0bca755d1441e05d64b5eb35efc472c8cf55b89e98a0307540166f37e6d49327",
-          "scope": "Offline stable-client discovery for maintained and baseline installed skills, with prospective model evaluation tracked separately."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/maintained-example-audit/review.json",
-          "sha256": "bead3e813c2db555245fdf18e67bf763949ba30c364c2be1603c36f9d2cb7b52",
-          "scope": "Exact Markdown block inventory for 19 maintained packages, compile-only results, and native verification of the documented async fragment."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/ledger-inventory-source/review.json",
-          "sha256": "a1cd8cefa260a0a9918f075e6f01fbc5555645e4729d0079f35c213b7e5dcd4d",
-          "scope": "Research inventory CLI source binding, stale-source rejection controls, and replay of all 673 catalog identities."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/claude-md-shared-instructions/review.json",
-          "sha256": "a3622d2176cab41897bd948b3669cae261a09613504c02cf9d4695c587536a9e",
-          "scope": "All five pinned OpenDirectory instruction-generator resources, documented shared instruction routing and native offline path and command controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/review.json",
-          "sha256": "6be0c779dbf8d959ac5dfd590a372e0aa924ff7708eacdb555d0c377ab919c66",
-          "scope": "Pinned TypeScript and Python MCP local stdio controls with two explicit protocol eras, exact maintained package sources, shorter entrypoint, and scoped upstream helper review."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
-          "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897",
-          "scope": "Exact published MCP package export, extraction and offline SDK and client discovery controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/ledger-resource-revalidation/review.json",
-          "sha256": "d8dc387e3f9fffe8a23025bab1d199076a36d0a298d94b6e11fc618b1a8e8f77",
-          "scope": "Canonical resource inventory revalidation and deterministic research-ledger synchronization."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/show-hn-readiness/controls.json",
-          "sha256": "2193194a0fb5351bb6f22ce9424af45b3dc8b1978b52de9eb77d4bf92c9577cd",
-          "scope": "Six pinned source resources, official policy captures, original guide token count and offline client discovery."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/gitlab-pipeline-events/review.json",
-          "sha256": "28408156b88282c91af905dadc9ce0a945965aa225549375545e9a36ab48ace6",
-          "scope": "Scoped GitLab pipeline event research, job selection checks, and discovery of the experimental guide."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
-          "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
-          "scope": "Effective ledger operation isolation and gate eligibility at the exact UTC boundary."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
-          "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
-          "scope": "Repair preflight reads the failure inventory once and preserves the previous outputs when required inputs are invalid."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/mcp-builder-source-review/review.json",
-          "sha256": "d1e83a396cdc410f949d624b4dcbd06ccd27b57e7f149497c31e30925a84df5e",
-          "scope": "Complete ten-resource original MCP Builder review, current SDK diagnostics and protocol evidence."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/repository-conventions-delivery/review.json",
-          "sha256": "be559d94bc1abab49309e3d7975b41d7e4a26562d689a93c1dd71eac45942d5f",
-          "scope": "Canonical and raw metadata preservation in both repository-conventions packages."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json",
-          "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31",
-          "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json",
-          "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a",
-          "scope": "Complete Makefile publication and retry after interrupted output."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/azure-pipelines-guide/review.json",
-          "sha256": "f394cd639102447b8134c687124866fb3dcecaf6553390d0de6f827e04afb989",
-          "scope": "Repository-aware Azure Pipelines guidance, exact provenance, reliable Go test reporting, and stage prerequisite behavior."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/maintained-review-census/review.json",
-          "sha256": "efc7536406970431a9ea613cd7408540b09dea17af101a1c03bd8d182564e071",
-          "scope": "Committed Git source and review census, versioned qualification parsing, and detached Azure package delivery."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/azure-pipelines-reference-contracts/review.json",
-          "sha256": "4ec00eb7db3801f5bf726281a3c3b184bdada2f1d74fb87219f84408ba8dcc52",
-          "scope": "Scoped Azure YAML reference examples, task contracts, template identifiers, and portable provider source links."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/portable-package-name-contract/review.json",
-          "sha256": "ceecde0104f2accc166aaf9b60134229334a8d8d4b806e0ea2895be7c694b3e9",
-          "scope": "Canonical caseless member and directory comparisons for portable ZIPs, with committed path and authored document audits."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/authoring-skill-progressive-disclosure/review.json",
-          "sha256": "46e72b5ffd3440739e15bc28a10c3bdf9055c84e9f1cbf91d062a0fe8eee2c9f",
-          "scope": "Reduce the authoring skill entrypoint and verify the optional offline review instructions."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/loki-storage-retention-contract/review.json",
-          "scope": "Preserve explicit Loki retention durations and validate the generated storage profiles on Loki 3.7.11.",
-          "sha256": "38802f926c2fc97691b62664cf721f7a207e88bec7fe1dc4e149c0570780e510"
-        },
-        {
-          "path": "artifacts/research/2026-12-04/nextjs-turbopack-release-contract/review.json",
-          "sha256": "638a0a85fa3b1633c26f6d15c9fb371c79bd072bd1b074dffe2863432d3b66d7",
-          "scope": "Reverify the maintained Next.js skill against the pinned Next.js 16.5.0 package and a native offline build fixture."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/mcp-streamable-http-loopback/review.json",
-          "sha256": "a92c26c99ed2b0ff7e86331818ebad5b1a9c3ffc7614bccc393878af33a68a67",
-          "scope": "Qualify the maintained Python MCP package through an isolated Streamable HTTP loopback session."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/strategic-compact-handoff-and-tokens/review.json",
-          "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec",
-          "scope": "Reduce default checkpoint context and document how to trace source review and release readiness."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/llms-txt-documentation-index/review.json",
-          "sha256": "0bc998d46c0008c2d737eb331f7f83a5974265c40394b2dec2e297a91fa2d2e7",
-          "scope": "Qualify an offline llms.txt formatter and a smaller portable documentation navigation entrypoint."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/wiki-changelog-evidence/review.json",
-          "sha256": "5a18feebfa490bd1a2685a8ace44adc1bc3063da6fc4204b2703467ea0bccf44",
-          "scope": "Qualify a compact changelog skill with bounded local Git evidence, exact commit links and retained source attribution."
-        }
+        {"path": "artifacts/research/2026-11-13/makefile-cpp/review.json", "sha256": "df1db4d4b9e86347a8e20d615146036956b17cbf4cb3dd81e2eed63423100cf3", "scope": "C++ overlay and source/current-upstream component review; other source resources and model benchmarks remain incomplete."},
+        {"path": "artifacts/research/2026-11-13/makefile-standard-targets/review.json", "sha256": "67040e5a809f9baa77fefd0623b1f91953e2b97eb0c7f13386da9756700cbe3b"},
+        {"path": "artifacts/research/2026-11-13/e2e-readiness/review.json", "sha256": "720f19fcd7a1cc3b075b930e835e2a6337027c74f453338493c7e36a6a6a7ea8"},
+        {"path": "artifacts/research/2026-11-13/makefile-optimization/review.json", "sha256": "8652d340315d1e10c6e09b27ad7d92c208c3fa1193648e070baba3b79fdee8ae"},
+        {"path": "artifacts/research/2026-11-13/makefile-guide-contracts/review.json", "sha256": "6ee4fe76b6776d6775503351471a5e4ad7726b54e846695a24a42cc3ee36635d"},
+        {"path": "artifacts/research/2026-11-13/makefile-go/review.json", "sha256": "02e8aa2b038e20e5d99047a9080d1315c995b561404bcdf906f1f8a6b4f28eb0"},
+        {"path": "artifacts/research/2026-11-13/makefile-project-wrappers/review.json", "sha256": "5a7522ca9714acda243949731007f39a1b8da516cc46feb744a0220487fc371b"},
+        {"path": "artifacts/research/2026-11-25/ecc-testing-requalification/review.json", "sha256": "d7be0e096565bfc9122823d9a4e28c68877b63551f6d7364fd9df93abb966050", "scope": "Four current source packages, a late-response browser control and a completed-research inventory regression."},
+        {"path": "artifacts/research/2026-11-26/mutation-campaign-controls/review.json", "sha256": "5ece64cbacfd4ccc48a4591eb49cee78dfe9aabecbdb9176e9d539d2e037d2b5", "scope": "Source-preserving mutation-testing instruction overlay and actual Windows StrykerJS controls covering survivor, detection, and rejected baseline. This qualifies one provider workflow."},
+        {"path": "artifacts/research/2026-11-30/strategic-compact-linux/review.json", "sha256": "8930fe8a03e97721cc474b07c640c1dcee3fd14f7eda3a647c73d888802ea010", "scope": "Pinned Strategic Compact resource inventory, current upstream comparison and Linux process-resumption controls."},
+        {"path": "artifacts/research/2026-12-01/strategic-compact-ledger-disposition/review.json", "sha256": "cc7b45dbf1d5e105b0db127748de2012f955fbe7bb5ff5fa5a75dcc4bf9f6758", "scope": "Exact Strategic Compact patch and full-catalog check of the prospective ledger."},
+        {"path": "artifacts/research/2026-12-01/per-skill-ledger-reviews/review.json", "sha256": "2dec90fe25be6afcbd825d17c63031cee3faa3cfc4ce04838f32162150571c7f", "scope": "Per-skill review storage, validated Strategic Compact promotion into the effective ledger and preserved source history."},
+        {"path": "artifacts/research/2026-12-01/trailofbits-skill-source-reviews/review.json", "sha256": "352f972f22f016d144035da8d8c0be5a08125a21b1ba593577b0269220e9a1ae", "scope": "Two complete pinned one-file source reviews and a verified Linux-capable archive."},
+        {"path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json", "sha256": "fbd00fb9dc9b59f68695f3d8244deee50ec8fb8e02d7c009d295287be863cc5f", "scope": "Three documentation-lookup source packages, detached baseline resolution, and a version-aware skill with native Python controls."},
+        {"path": "artifacts/research/2026-12-01/skill-review-queue/review.json", "sha256": "5c174066b72b4a0a11fa7f7f1353e58eaa20be1bffda1119a0e8065b57ed3336", "scope": "Read-only, source-bound phase and category worklists against all 673 catalog entries."},
+        {"path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json", "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844", "scope": "Nine source resources, detached guide links, Linux React controls, Chromium viewport controls and current Next.js configuration."},
+        {"path": "artifacts/research/2026-12-01/overlay-manifest-refresh/review.json", "sha256": "6973b60879988ec1be810077224af626dd6d9bf4b77b29fff70cd002153b658b", "scope": "Scoped overlay package hash refresh with unchanged provenance and exact matching published manifest bytes."},
+        {"path": "artifacts/research/2026-12-01/explain-pr-source-research/review.json", "sha256": "a38e59510e25107cc63fbe7e472e67f7046c1ad9c7039fac70929bb970ad5451", "scope": "Complete pinned three-resource Explain This PR source review with hosted pagination, binary and historical snapshot controls."},
+        {"path": "artifacts/research/2026-12-01/makefile-source-hold/review.json", "sha256": "8e6271b8e1cf835e61b05c29764d8bb835c85bea3bc7ed2d43ab17a3048c57af", "scope": "Makefile source verification and native C VPATH, header-search and incremental rebuild controls with the scoped security resource hold retained."},
+        {"path": "artifacts/research/2026-12-01/repository-architecture-review/review.json", "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126", "scope": "Exact committed raw and recorded normalized digests, Git modes and provenance for the maintained overlay inventory."},
+        {"path": "artifacts/research/2026-12-01/compact-agent-ready-entrypoints/review.json", "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e", "scope": "All 673 compact generated entrypoints, exact source routing and measured pinned-tokenizer context savings."},
+        {"path": "artifacts/research/2026-12-01/release-distribution-scope/review.json", "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2", "scope": "Exact raw and normalized notices for 30 maintained overlays and conventional package notice paths for locked mirrors."},
+        {"path": "artifacts/research/2026-12-02/azure-eventhubs-references/review.json", "sha256": "cbf0078b6c3850befad3a799c18c6447fde89dabbf7378cd6f983db31ebe7522", "scope": "Four Event Hubs TypeScript source resources, exact current publisher comparison and seven native checkpoint controls. The maintained guidance drops 112 pinned-tokenizer tokens."},
+        {"path": "artifacts/research/2026-12-02/azure-cosmos-container-review/review.json", "sha256": "083e3b1f12c9d43e3f16627d05a55d3862985b1a17fc69c7c0db8dfb637cb0c7", "scope": "Same pinned Cosmos source with preserved MIT notice, corrected native SDK payloads, and compact container-only instructions."},
+        {"path": "artifacts/research/2026-12-02/maintained-package-delivery/review.json", "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea", "scope": "Three selected maintained skills retain their package files and licenses through a detached export and native relocation controls."},
+        {"path": "artifacts/research/2026-12-02/stable-client-discovery/review.json", "sha256": "0bca755d1441e05d64b5eb35efc472c8cf55b89e98a0307540166f37e6d49327", "scope": "Offline stable-client discovery for maintained and baseline installed skills, with prospective model evaluation tracked separately."},
+        {"path": "artifacts/research/2026-12-02/maintained-example-audit/review.json", "sha256": "bead3e813c2db555245fdf18e67bf763949ba30c364c2be1603c36f9d2cb7b52", "scope": "Exact Markdown block inventory for 19 maintained packages, compile-only results, and native verification of the documented async fragment."},
+        {"path": "artifacts/research/2026-12-02/ledger-inventory-source/review.json", "sha256": "a1cd8cefa260a0a9918f075e6f01fbc5555645e4729d0079f35c213b7e5dcd4d", "scope": "Research inventory CLI source binding, stale-source rejection controls, and replay of all 673 catalog identities."},
+        {"path": "artifacts/research/2026-12-02/claude-md-shared-instructions/review.json", "sha256": "a3622d2176cab41897bd948b3669cae261a09613504c02cf9d4695c587536a9e", "scope": "All five pinned OpenDirectory instruction-generator resources, documented shared instruction routing and native offline path and command controls."},
+        {"path": "artifacts/research/2026-12-03/mcp-stdio-sdk-contracts/review.json", "sha256": "6be0c779dbf8d959ac5dfd590a372e0aa924ff7708eacdb555d0c377ab919c66", "scope": "Pinned TypeScript and Python MCP local stdio controls with two explicit protocol eras, exact maintained package sources, shorter entrypoint, and scoped upstream helper review."},
+        {"path": "artifacts/research/2026-12-03/compact-development-handoff/review.json", "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897", "scope": "Exact published MCP package export, extraction and offline SDK and client discovery controls."},
+        {"path": "artifacts/research/2026-12-03/ledger-resource-revalidation/review.json", "sha256": "d8dc387e3f9fffe8a23025bab1d199076a36d0a298d94b6e11fc618b1a8e8f77", "scope": "Canonical resource inventory revalidation and deterministic research-ledger synchronization."},
+        {"path": "artifacts/research/2026-12-03/show-hn-readiness/controls.json", "sha256": "2193194a0fb5351bb6f22ce9424af45b3dc8b1978b52de9eb77d4bf92c9577cd", "scope": "Six pinned source resources, official policy captures, original guide token count and offline client discovery."},
+        {"path": "artifacts/research/2026-12-03/gitlab-pipeline-events/review.json", "sha256": "28408156b88282c91af905dadc9ce0a945965aa225549375545e9a36ab48ace6", "scope": "Scoped GitLab pipeline event research, job selection checks, and discovery of the experimental guide."},
+        {"path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json", "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc", "scope": "Effective ledger operation isolation and gate eligibility at the exact UTC boundary."},
+        {"path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json", "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18", "scope": "Repair preflight reads the failure inventory once and preserves the previous outputs when required inputs are invalid."},
+        {"path": "artifacts/research/2026-12-04/mcp-builder-source-review/review.json", "sha256": "d1e83a396cdc410f949d624b4dcbd06ccd27b57e7f149497c31e30925a84df5e", "scope": "Complete ten-resource original MCP Builder review, current SDK diagnostics and protocol evidence."},
+        {"path": "artifacts/research/2026-12-04/repository-conventions-delivery/review.json", "sha256": "be559d94bc1abab49309e3d7975b41d7e4a26562d689a93c1dd71eac45942d5f", "scope": "Canonical and raw metadata preservation in both repository-conventions packages."},
+        {"path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json", "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31", "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."},
+        {"path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json", "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a", "scope": "Complete Makefile publication and retry after interrupted output."},
+        {"path": "artifacts/research/2026-12-04/azure-pipelines-guide/review.json", "sha256": "f394cd639102447b8134c687124866fb3dcecaf6553390d0de6f827e04afb989", "scope": "Repository-aware Azure Pipelines guidance, exact provenance, reliable Go test reporting, and stage prerequisite behavior."},
+        {"path": "artifacts/research/2026-12-04/maintained-review-census/review.json", "sha256": "efc7536406970431a9ea613cd7408540b09dea17af101a1c03bd8d182564e071", "scope": "Committed Git source and review census, versioned qualification parsing, and detached Azure package delivery."},
+        {"path": "artifacts/research/2026-12-04/azure-pipelines-reference-contracts/review.json", "sha256": "4ec00eb7db3801f5bf726281a3c3b184bdada2f1d74fb87219f84408ba8dcc52", "scope": "Scoped Azure YAML reference examples, task contracts, template identifiers, and portable provider source links."},
+        {"path": "artifacts/research/2026-12-04/portable-package-name-contract/review.json", "sha256": "ceecde0104f2accc166aaf9b60134229334a8d8d4b806e0ea2895be7c694b3e9", "scope": "Canonical caseless member and directory comparisons for portable ZIPs, with committed path and authored document audits."},
+        {"path": "artifacts/research/2026-12-04/authoring-skill-progressive-disclosure/review.json", "sha256": "46e72b5ffd3440739e15bc28a10c3bdf9055c84e9f1cbf91d062a0fe8eee2c9f", "scope": "Reduce the authoring skill entrypoint and verify the optional offline review instructions."},
+        {"path": "artifacts/research/2026-12-04/loki-storage-retention-contract/review.json", "scope": "Preserve explicit Loki retention durations and validate the generated storage profiles on Loki 3.7.11.", "sha256": "38802f926c2fc97691b62664cf721f7a207e88bec7fe1dc4e149c0570780e510"},
+        {"path": "artifacts/research/2026-12-04/nextjs-turbopack-release-contract/review.json", "sha256": "638a0a85fa3b1633c26f6d15c9fb371c79bd072bd1b074dffe2863432d3b66d7", "scope": "Reverify the maintained Next.js skill against the pinned Next.js 16.5.0 package and a native offline build fixture."},
+        {"path": "artifacts/research/2026-12-04/mcp-streamable-http-loopback/review.json", "sha256": "a92c26c99ed2b0ff7e86331818ebad5b1a9c3ffc7614bccc393878af33a68a67", "scope": "Qualify the maintained Python MCP package through an isolated Streamable HTTP loopback session."},
+        {"path": "artifacts/research/2026-12-04/strategic-compact-handoff-and-tokens/review.json", "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec", "scope": "Reduce default checkpoint context and document how to trace source review and release readiness."},
+        {"path": "artifacts/research/2026-12-04/llms-txt-documentation-index/review.json", "sha256": "0bc998d46c0008c2d737eb331f7f83a5974265c40394b2dec2e297a91fa2d2e7", "scope": "Qualify an offline llms.txt formatter and a smaller portable documentation navigation entrypoint."},
+        {"path": "artifacts/research/2026-12-04/wiki-changelog-evidence/review.json", "sha256": "5a18feebfa490bd1a2685a8ace44adc1bc3063da6fc4204b2703467ea0bccf44", "scope": "Qualify a compact changelog skill with bounded local Git evidence, exact commit links and retained source attribution."}
       ]
     },
     {
@@ -793,51 +317,15 @@
         "A ceiling, floor, low-power or infrastructure result is preserved and diagnosed rather than reclassified as superiority"
       ],
       "evidence": [
-        {
-          "path": "artifacts/research/2026-11-17/packaging-development/observations.json",
-          "sha256": "7b0de2d5702f61b855c55be3745e82203cb69baa918940df55df41411c9a1bb7",
-          "scope": "Three valid native scores on the single public packaging task, all at the floor. The original 12-task frame and new GPT-6.2 Sol max comparison retain separate scope."
-        },
-        {
-          "path": "artifacts/research/2026-11-25/go-development-comparison/completed-block.json",
-          "sha256": "cb3b619b8fccbb530519b8a92e3528aa1e9f48b550bf281aba7a332f1faaaa3f",
-          "scope": "One matched local Qwen3 8B Go block; all conditions matched the unchanged control."
-        },
-        {
-          "path": "artifacts/research/2026-11-25/swt-bench-calibration/review.json",
-          "sha256": "c935b137990030308319bd4d16480c8206cc84ad8d48a5605ccd643672b44ff6",
-          "scope": "Native SWT-Bench model-free control pair and source-bound reporting review."
-        },
-        {
-          "path": "artifacts/research/2026-11-26/testeval-native-reply/review.json",
-          "sha256": "4564c347044848d717e1c1bc302362b9474ba9a5bec4b13e3a1b033b986bc8c4",
-          "scope": "Byte-exact native final-message sealing, seventeen context controls, nine matched wire controls, an original publisher positive and tamper control, and descriptive local three-arm TestEval results."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/testeval-pilot-reconciliation/review.json",
-          "sha256": "f4a984964de40409dc34484d44052a36406bb49308b8e54fd318baf924a089d8",
-          "scope": "Five final messages and four timeouts across three matched tasks, zero exposures in nine separate setup-only failures, and the outstanding native Windows cleanup reproduction."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/windows-trial-profile-handle-control/review.json",
-          "sha256": "e26eb87d47566433751fa781c58aed59f452786547899dcb806fda7843ba4a21",
-          "scope": "Hosted native Windows handle control covering timeout cleanup, WinError 32 after job closure and profile removal after handle release."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry/review.json",
-          "sha256": "1798848a071da05b6b1d33ac623877693649f9cdc29536b65c3eda5805b99c6d",
-          "scope": "Portable bounded-sharing-retry checks for both maintained trial entrypoints."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry-hosted/review.json",
-          "sha256": "096ad7953d0ee906a9b63e916df55d4cf116dbdcd156c88711f1c8fea9137148",
-          "scope": "Hosted Windows native recovery from a transient sharing violation and retained persistent-lock failure."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/matched-trial-report-publication/review.json",
-          "sha256": "677c093f1ca759749560e205a2046284877db0678e3d8c4005f75694127b6ef3",
-          "scope": "Report result snapshot binding, complete output preparation, and exact frozen report and chart reconstruction."
-        }
+        {"path": "artifacts/research/2026-11-17/packaging-development/observations.json", "sha256": "7b0de2d5702f61b855c55be3745e82203cb69baa918940df55df41411c9a1bb7", "scope": "Three valid native scores on the single public packaging task, all at the floor. The original 12-task frame and new GPT-6.2 Sol max comparison retain separate scope."},
+        {"path": "artifacts/research/2026-11-25/go-development-comparison/completed-block.json", "sha256": "cb3b619b8fccbb530519b8a92e3528aa1e9f48b550bf281aba7a332f1faaaa3f", "scope": "One matched local Qwen3 8B Go block; all conditions matched the unchanged control."},
+        {"path": "artifacts/research/2026-11-25/swt-bench-calibration/review.json", "sha256": "c935b137990030308319bd4d16480c8206cc84ad8d48a5605ccd643672b44ff6", "scope": "Native SWT-Bench model-free control pair and source-bound reporting review."},
+        {"path": "artifacts/research/2026-11-26/testeval-native-reply/review.json", "sha256": "4564c347044848d717e1c1bc302362b9474ba9a5bec4b13e3a1b033b986bc8c4", "scope": "Byte-exact native final-message sealing, seventeen context controls, nine matched wire controls, an original publisher positive and tamper control, and descriptive local three-arm TestEval results."},
+        {"path": "artifacts/research/2026-12-01/testeval-pilot-reconciliation/review.json", "sha256": "f4a984964de40409dc34484d44052a36406bb49308b8e54fd318baf924a089d8", "scope": "Five final messages and four timeouts across three matched tasks, zero exposures in nine separate setup-only failures, and the outstanding native Windows cleanup reproduction."},
+        {"path": "artifacts/research/2026-12-01/windows-trial-profile-handle-control/review.json", "sha256": "e26eb87d47566433751fa781c58aed59f452786547899dcb806fda7843ba4a21", "scope": "Hosted native Windows handle control covering timeout cleanup, WinError 32 after job closure and profile removal after handle release."},
+        {"path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry/review.json", "sha256": "1798848a071da05b6b1d33ac623877693649f9cdc29536b65c3eda5805b99c6d", "scope": "Portable bounded-sharing-retry checks for both maintained trial entrypoints."},
+        {"path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry-hosted/review.json", "sha256": "096ad7953d0ee906a9b63e916df55d4cf116dbdcd156c88711f1c8fea9137148", "scope": "Hosted Windows native recovery from a transient sharing violation and retained persistent-lock failure."},
+        {"path": "artifacts/research/2026-12-03/matched-trial-report-publication/review.json", "sha256": "677c093f1ca759749560e205a2046284877db0678e3d8c4005f75694127b6ef3", "scope": "Report result snapshot binding, complete output preparation, and exact frozen report and chart reconstruction."}
       ],
       "dependency_scope": "Per study"
     },
@@ -872,16 +360,8 @@
         "Selection prioritizes useful quality gains and reliability; noise, a favorable seed or lower tokens alone cannot satisfy efficacy"
       ],
       "evidence": [
-        {
-          "path": "artifacts/research/2026-11-17/fixture-lifecycle/review-v2.json",
-          "sha256": "3e3df833247abccf8ddbf98e70d400336b285745e57edcb4d19c8b7c50621753",
-          "scope": "Independent functional runner and fixture checks qualify the instructions before new model tests. Current revision efficacy remains unmeasured."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/trial-report-chart-contracts/review.json",
-          "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f",
-          "scope": "Replayed report and chart evidence preserves benchmark contracts and recorded outcomes."
-        }
+        {"path": "artifacts/research/2026-11-17/fixture-lifecycle/review-v2.json", "sha256": "3e3df833247abccf8ddbf98e70d400336b285745e57edcb4d19c8b7c50621753", "scope": "Independent functional runner and fixture checks qualify the instructions before new model tests. Current revision efficacy remains unmeasured."},
+        {"path": "artifacts/research/2026-12-04/trial-report-chart-contracts/review.json", "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f", "scope": "Replayed report and chart evidence preserves benchmark contracts and recorded outcomes."}
       ],
       "dependency_scope": "Per study"
     },
@@ -948,343 +428,75 @@
       ],
       "scope": "Dependency maintenance is authorized. Security/scanner/history remediation remains held under P8.",
       "evidence": [
-        {
-          "path": "artifacts/research/2026-11-13/anonymous-registry-client/review.json",
-          "sha256": "d5d37a5483a344503f9500fd914e05bbf51721c4fa4f2882ac7aad2df685436d"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/windows-bootstrap-runtime/history/initial-qualified/review.json",
-          "sha256": "bdeee32a2a0ab8dc0e5998875cc7d6df1d2e2c6a688772e46485005ae0931893"
-        },
-        {
-          "path": "artifacts/research/2026-11-13/windows-bootstrap-runtime/review.json",
-          "sha256": "b863bbb96c44462a876908e8394aaf94d62fe03c295db103668518b32744a997"
-        },
-        {
-          "path": "artifacts/research/2026-11-14/cocoindex-project-roots/review.json",
-          "sha256": "15d0e9a8c2d3e2d9b40a9f6da74f65eba42744801527a71277a720d2234deb8c"
-        },
-        {
-          "path": "artifacts/research/2026-11-14/publication-byte-retention-v3/review.json",
-          "sha256": "2862e244fe2f070cfbc1c50c6304e261d6f4e9307cfd3732d244d52fb5e8ec4e"
-        },
-        {
-          "path": "artifacts/research/2026-11-14/pnpm-action-update/review.json",
-          "sha256": "4aa778691e078fd66d2ea76f46f0e6125155a1d31e424d8c4c0033a83276eac0"
-        },
-        {
-          "path": "artifacts/research/2026-11-14/hosted-validation-b475adde/review.json",
-          "sha256": "23588598db8b8cca442ea4a3e82e2d60758f3d2974f66fa384b782c97be79d32"
-        },
-        {
-          "path": "artifacts/research/2026-11-14/bootstrap-command-resources/review.json",
-          "sha256": "5386596e9fda519f44eca8e890f79eb278a190216acbd5ee5758f0156203b5a0",
-          "scope": "Optional bounded command memory propagates through both launch layers; normal defaults remain 4/6 GiB. Invalid arguments are rejected before setup and actual commit behavior is measured separately from declarations."
-        },
-        {
-          "path": "artifacts/research/2026-11-17/uv-shared-pin/observations.json",
-          "sha256": "45da77c64c4f65f5b8d99e5c454ae873b46384ec3da1954033b055ed4c063a48",
-          "scope": "Installed and verified uv 0.13.9 on Windows and replayed the pinned setup action against the same version file. Verified the updated locked dependency graph."
-        },
-        {
-          "path": "artifacts/research/2026-11-25/portable-crawl4ai-096/review.json",
-          "sha256": "3ac7964ff7cc41f66d803e1cff785cb037f67888652e703011a3751cf4a7f77b",
-          "scope": "Exact portable provider source, compatible graph, browser payloads, fresh automatic setup, interruption and recovery."
-        },
-        {
-          "path": "artifacts/research/2026-11-25/dependency-consumer-controls/review.json",
-          "sha256": "86105ef6edb788548a19d807229c0e4a4e002d7d5545959c2f5c534b89d767cc"
-        },
-        {
-          "path": "artifacts/research/2026-11-26/cocoindex-0244-managed-native/review.json",
-          "sha256": "8ac0ca60d596119579d6e8ac65efad5a55424bafaf817c84f449b593d7dcef63",
-          "scope": "Windows x64 reproduction, automatic installation, live cross-root search, stale source rejection and preserved earlier provider."
-        },
-        {
-          "path": "artifacts/research/2026-11-26/crawl4ai-public-page-policy/review.json",
-          "sha256": "9c1214617d96045515507a5cf775316464242d0335f5ba206e9c11d81cb383f9",
-          "scope": "Native public HTTPS captures through the Windows frontend and an owned browser fixture for robots advice and HTTP 403."
-        },
-        {
-          "path": "artifacts/research/2026-11-30/detached-skill-package-verification/review.json",
-          "sha256": "f1123566df132ef2cf7fa78b985e21f32f91af25a58b797bde8ae0dcbdc5d20d",
-          "scope": "Linux detached ZIP verification, recovery of the original archive bytes and extraction at paths with spaces and Unicode."
-        },
-        {
-          "path": "artifacts/research/2026-11-30/cocoindex-linux-admission/review.json",
-          "sha256": "0ed7ac109dd429acd12065fb4a907a33955acc58f4231c29ddd609cf92fbc209",
-          "scope": "Offline fresh Linux CPU runtime admission and native supervised retrieval, including the stopped-daemon control."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/linux-cocoindex-managed-setup/review.json",
-          "sha256": "df54a94c560ea17f031f70353b12129d7ce04e8a571a504b8f26f2f817603231",
-          "scope": "Automatic Linux CPU setup, one profile under concurrent cold callers, offline reuse, failed and successful recovery, source export and relocated path binding, and native source verification."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/linux-cocoindex-supervised-search/review.json",
-          "sha256": "999dff4abb8320c128f167ae6ffeefd3d25cbb65f25c43e19af8115dcc873a2c",
-          "scope": "Bound public Linux search and indexing to a verified provider and exact source across long external paths, stale-source rejection, concurrent calls, shutdown and interruption recovery."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/linux-detached-skill-package/review.json",
-          "sha256": "92e21f5f24502461b77cbeeb2da7329589aa73f5ccfbd30d60631f837d4f4428",
-          "scope": "Optional Linux runtime in a detached three-skill archive, deterministic rebuild, compatibility with existing archives, and fresh native setup with offline reuse and verified source spanning a separate checkout."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/review.json",
-          "sha256": "7e67b337b54b3fbdddf6aec42626e678d3b7964bdc50791cd821347c44520b93",
-          "scope": "New Linux hosted qualification job with exact locally replayed setup, offline reuse, bound source retrieval and daemon cleanup."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-result/review.json",
-          "sha256": "bbc221ce44fce6470db669f82c00599c09aae9d62a5e63c890499e3425bbc8a6",
-          "scope": "First successful native Linux and Windows CocoIndex job pair. The downloaded Linux artifact was verified against its exact commit, corpus, receipt hashes and five source spans."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/modern-grader-staged-import/review.json",
-          "sha256": "f82883273903f8bb1b6d95834742058e691843578f7c9f09820d8c1a08655432",
-          "scope": "Native pre-fix failure, reproduced staged import and post-fix portable replay for all 17 validator contracts."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/modern-grader-hosted-repair/review.json",
-          "sha256": "3a1fdc325c8bcc60380b2dd9f38ad4c1aa3855e01bfb95bb4ffaba136e32cd54",
-          "scope": "Hosted current and reference 17-case controls, exact staged source-lock identity, and successful isolation and dependency integrity gates."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/portable-skill-package-extraction/review.json",
-          "sha256": "3af9d0524b2744dc7ef0dae0555ce5c1d3303b4f846081dcd6f10a5620d4469d",
-          "scope": "Verified staging, Unix permission fidelity, and concurrent installation refusal for portable skill ZIPs."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/linux-provider-phase-reaping/review.json",
-          "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab",
-          "scope": "Offline CocoIndex profile rebuild, native indexed retrieval, exact exit status, private worker reaping and cache-lock release."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/disabled-release-action-pin/review.json",
-          "sha256": "400f04d673c15b9f4745c24fc433ca6c21f61a4cde64a88f45e251ea66efa43a",
-          "scope": "Disabled release workflow, exact stable action tag, and local Node 24 bundle controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/workflow-contract-map/review.json",
-          "sha256": "67c317c4c3cae384a63724cacea724771a82957506469d5eb27d6c7df8ec9568",
-          "scope": "All 46 checked-in workflows, 64 jobs, their declared dependencies and artifacts, and the public workflow states."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/setup-uv-action-pin/review.json",
-          "sha256": "0fbc116ab157cbd354fac467b8addc509bc78ede7b1c8e62cea2b103c9397942",
-          "scope": "Stable setup-uv v10.4.1 across 27 definitions, exact bundle checks and pinned uv 0.13.9 native controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/native-oci-archive-recovery/review.json",
-          "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf",
-          "scope": "Streaming Docker OCI validation, grader and trial source bindings, and two native image-load and cleanup controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/dependency-lock-alignment/review.json",
-          "sha256": "4aaf62e3dc72d10b8f2a043b80cdc22fa3a130b048582e2146bc1f7cd6dc3f5b",
-          "scope": "Co-install pin checks, two qualified dependency updates, and separate Offline validation cancellation groups by trigger."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
-          "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
-          "scope": "Stable audit-lock bytes with Windows-style Git checkout settings and bounded native Linux search with the full receipt retained."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/setup-node-action/review.json",
-          "sha256": "08b2b2ab6be36b529825e04b79d667ab54e9d4a7f056934c697ca89a4603f562",
-          "scope": "Thirteen exact setup-node action pins in nine workflows, released Node 24 bundle, and configured Node 26 cache hit."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/portable-report-lock/review.json",
-          "sha256": "997dce1d5c1bdcd97bfdd526c694152cbcc03f31bc3029d21dcadf199a8e5a4f",
-          "scope": "Report-lock compatibility across Python 3.11 through 3.14, two native Linux report environments, and the Linux uv 0.13.12 graph comparison."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/linux-crawler-admission/review.json",
-          "sha256": "86549e46aeb66da816698432d794a4acfc6d872a63a458c9e9bcc44f43e198fc",
-          "scope": "Linux source and wheel admission, shared lock, 289 exact browser files, and native public-page research."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/linux-crawler-setup/review.json",
-          "sha256": "d7d72eca35f17abb4b835f662e49c52f1842254b8edbe9370473bad5b3c8e2ad",
-          "scope": "Native offline installation and reuse, failed relocation repair with pointer preservation, fresh download, and a public capture from the recreated Linux profile."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/linux-wheel-builder/review.json",
-          "sha256": "8a00baaadca2e8bc36db7a0722719c1ea2a97e1d7e6325b990472852a5a6aef9",
-          "scope": "Two byte-identical Linux source builds with networking disabled, the complete hashed build lock, and exact installer wheel admission."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/uv-01312-cocoindex/review.json",
-          "sha256": "381ab9a3bdf504d1d0129d78e1935f3e281682cdca655166d8ff7a6e3b7a448e",
-          "scope": "Linux CocoIndex cold setup and compatible graph on uv 0.13.12, real source index and search, and preserved primary and cleanup errors in the native command."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/provider-import-architecture/review.json",
-          "sha256": "7306161e5c31f9564920010a25bc935792bef4cb0546ebd75d9e665a9234f5c7",
-          "scope": "Tool import inventory, reproducible argument handling, measured wheel-builder startup improvement, and exact offline wheel reconstruction."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/bounded-qualification-reader/review.json",
-          "sha256": "2ed821fd8d15c205bf5dfbefe18143363ec436da12fdf793966882f412e058ba",
-          "scope": "Exact review-byte verification and bounded qualification document and artifact reads on Python 3.11, 3.12 and 3.14."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/local-search-runtime-contracts/review.json",
-          "sha256": "809e7a273f3af53550129cbcb94466c7d2fe0e01b3a0b2722ae4d08661a18b49",
-          "scope": "Correct language and physical line selection, bounded CPU model admission and byte-identical corpus inventory."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/bounded-native-runtime-inputs/review.json",
-          "sha256": "ffb4c5259308381a37d0b273f8ec2db21847913d9d232b33cf25e2d3db97a4f3",
-          "scope": "Bounded native runtime admission and full byte-for-byte reconstruction of the pinned Windows Python archive."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/llvm-publisher-archive/observations.json",
-          "sha256": "fef87663a79dd290ee36ad5cf660624dc4dcdc35ab509fb457495abbddba7ca5",
-          "scope": "Exact official LLVM 23.1.7 archive and Windows executable identities verified on Linux. Native Windows qualification pending."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/reporting-and-cli-contracts/review.json",
-          "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a",
-          "scope": "Documented local coverage measurement, exact hosted collector replay and duplicate lane validation."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/review.json",
-          "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133",
-          "scope": "Exact revised catalog recovery commands, process-exit replay and registered package-pair validation."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/source-lock-cli-contracts/review.json",
-          "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a",
-          "scope": "Stable offline source-lock reports, strict linked checkout validation and structured CLI errors."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/source-lock-windows-diagnostic/review.json",
-          "sha256": "980bef0fcdcf13b824d17abef447df80b9b20d835a3805d78b5b5b40edafe088",
-          "scope": "Official hosted Windows diagnostic failure and platform-aware source-lock assertion."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/ledger-review-byte-transport/review.json",
-          "sha256": "41e9453655cc01c3e2d0ab243d36509dc3836ae88cf91ab115e5c7f97eac2e86",
-          "scope": "Native Windows checkout failure and exact Git byte transport for generated review records."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
-          "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
-          "scope": "Shared qualification review reads, stable catalog diagnostics, and canonical maintained package inputs."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
-          "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf",
-          "scope": "Exact portable ZIP provenance and coverage source checks against committed Git objects."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
-          "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513",
-          "scope": "Exact browser destination and digest binding for classified public-page evidence."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/setup-uv-action-refresh/review.json",
-          "sha256": "c09b0e43a6e1de6eaa14d0d931f156c58f74ab08de2393b781d7b7b84a3b60b4",
-          "scope": "Qualified setup-uv v10.4.2 and the public crawler summary upload in active workflows. The disabled Release definition has a pending pin."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
-          "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
-          "scope": "Coverage source reuse and fresh Linux crawler setup with a scope-verified public capture."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/evidence-index-and-link-report/review.json",
-          "sha256": "ea2249a1470663736f31b577c4b22126ca487693f6ab2e9957b5f894b5a6a30b",
-          "scope": "Digest-linked qualification history and byte-exact benchmark evidence reporting."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
-          "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993",
-          "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/ledger-navigation/review.json",
-          "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c",
-          "scope": "Compact review navigation, consistent evidence reads and exact published offline distribution controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/windows-package-diagnostic/review.json",
-          "sha256": "a92e5f4c9ccc437acb64f1edfc64c2125e6a1ae0a6800b1d873ffe6cf9306548",
-          "scope": "Portable staging diagnostics and the four independently verified Linux reports from the incomplete hosted run."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json",
-          "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e",
-          "scope": "Official Windows uv archive qualification and isolated native validation route."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json",
-          "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31",
-          "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/workflow-callable-contracts/review.json",
-          "sha256": "4d599af4c392d0a76f0a69a6959eaad02de1cfef2c0358e0316af58e1c22e538",
-          "scope": "Documented workflow and action inventory interfaces."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json",
-          "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a",
-          "scope": "Complete Makefile publication and retry after interrupted output."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/uv-shared-pin/review.json",
-          "sha256": "e7a0e8321f77cb5543f7df9c82645013841d5dc6737dba661176f99586273200",
-          "scope": "Shared uv 0.13.12 bootstrap pin, native Windows qualification, and offline Linux lock, CocoIndex, and Crawl4AI qualification."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/dependency-lock-inputs/review.json",
-          "sha256": "7aa357f5e25e4295af8311fbc45ad87f33c1ea6f00874a15afb388d8a8a281f7",
-          "scope": "Seeded dependency-lock verification, stable report projections, and shared uv version input."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/release-validation-inputs/review.json",
-          "sha256": "4a5951645906e7d8f1dc33512aba2ddc2dd979261ae160f3043146e91960e3ad",
-          "scope": "Reuse the committed package test fixture and reject ambiguous release work-order fields before resolving prerequisite state."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/archived-coverage-replay/review.json",
-          "sha256": "4e768b96f0bbdcd25fdb0420cb35debbc2c07460f7b137e90170010b37f2ee28",
-          "scope": "Verify archived coverage reports from exact Git blobs while keeping the current checkout available for development."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/bootstrap-readiness-contracts/review.json",
-          "sha256": "ce924fa477c58ac4c82aeb5dcd683a9f53b56881deabc0a8f4757f2fb004c9c3",
-          "scope": "Verify the owned package directory and preserve Python command semantics in the managed launcher."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/linux-provider-log-contracts/review.json",
-          "sha256": "5183eba0c3e730d05f5a96c7502c388071d30a7f2e7c7cfa162a10c09d7f8145",
-          "scope": "Fail a Linux provider phase if its retained log is incomplete and verify cleanup before reporting the failure."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/semantic-corpus-staging/review.json",
-          "sha256": "5201458b773956022e140743a9466d21a3f1376aa63bb5efc984c122144ca305",
-          "scope": "Verify semantic corpora before installing them and share the portable directory publication primitive with skill packages."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/offline-developer-lock-verification/review.json",
-          "sha256": "c08e8f491494512c241eed8e7aa7c3ab4e0168340991898870232d5580db1c1a",
-          "scope": "Verify the frozen universal developer lock from a caller-selected uv cache without network access."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/provider-interpreter-arguments/review.json",
-          "sha256": "72260c493cc324ae8c62a6dd2a3381689e01bb64cad2931efda3526268ec0912",
-          "scope": "Keep isolated Python interpreter flags distinct from the user arguments forwarded by provider phases."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json",
-          "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d",
-          "scope": "Exact hosted setup, provider, and five-lane validation for uv 0.13.12."
-        }
+        {"path": "artifacts/research/2026-11-13/anonymous-registry-client/review.json", "sha256": "d5d37a5483a344503f9500fd914e05bbf51721c4fa4f2882ac7aad2df685436d"},
+        {"path": "artifacts/research/2026-11-13/windows-bootstrap-runtime/history/initial-qualified/review.json", "sha256": "bdeee32a2a0ab8dc0e5998875cc7d6df1d2e2c6a688772e46485005ae0931893"},
+        {"path": "artifacts/research/2026-11-13/windows-bootstrap-runtime/review.json", "sha256": "b863bbb96c44462a876908e8394aaf94d62fe03c295db103668518b32744a997"},
+        {"path": "artifacts/research/2026-11-14/cocoindex-project-roots/review.json", "sha256": "15d0e9a8c2d3e2d9b40a9f6da74f65eba42744801527a71277a720d2234deb8c"},
+        {"path": "artifacts/research/2026-11-14/publication-byte-retention-v3/review.json", "sha256": "2862e244fe2f070cfbc1c50c6304e261d6f4e9307cfd3732d244d52fb5e8ec4e"},
+        {"path": "artifacts/research/2026-11-14/pnpm-action-update/review.json", "sha256": "4aa778691e078fd66d2ea76f46f0e6125155a1d31e424d8c4c0033a83276eac0"},
+        {"path": "artifacts/research/2026-11-14/hosted-validation-b475adde/review.json", "sha256": "23588598db8b8cca442ea4a3e82e2d60758f3d2974f66fa384b782c97be79d32"},
+        {"path": "artifacts/research/2026-11-14/bootstrap-command-resources/review.json", "sha256": "5386596e9fda519f44eca8e890f79eb278a190216acbd5ee5758f0156203b5a0", "scope": "Optional bounded command memory propagates through both launch layers; normal defaults remain 4/6 GiB. Invalid arguments are rejected before setup and actual commit behavior is measured separately from declarations."},
+        {"path": "artifacts/research/2026-11-17/uv-shared-pin/observations.json", "sha256": "45da77c64c4f65f5b8d99e5c454ae873b46384ec3da1954033b055ed4c063a48", "scope": "Installed and verified uv 0.13.9 on Windows and replayed the pinned setup action against the same version file. Verified the updated locked dependency graph."},
+        {"path": "artifacts/research/2026-11-25/portable-crawl4ai-096/review.json", "sha256": "3ac7964ff7cc41f66d803e1cff785cb037f67888652e703011a3751cf4a7f77b", "scope": "Exact portable provider source, compatible graph, browser payloads, fresh automatic setup, interruption and recovery."},
+        {"path": "artifacts/research/2026-11-25/dependency-consumer-controls/review.json", "sha256": "86105ef6edb788548a19d807229c0e4a4e002d7d5545959c2f5c534b89d767cc"},
+        {"path": "artifacts/research/2026-11-26/cocoindex-0244-managed-native/review.json", "sha256": "8ac0ca60d596119579d6e8ac65efad5a55424bafaf817c84f449b593d7dcef63", "scope": "Windows x64 reproduction, automatic installation, live cross-root search, stale source rejection and preserved earlier provider."},
+        {"path": "artifacts/research/2026-11-26/crawl4ai-public-page-policy/review.json", "sha256": "9c1214617d96045515507a5cf775316464242d0335f5ba206e9c11d81cb383f9", "scope": "Native public HTTPS captures through the Windows frontend and an owned browser fixture for robots advice and HTTP 403."},
+        {"path": "artifacts/research/2026-11-30/detached-skill-package-verification/review.json", "sha256": "f1123566df132ef2cf7fa78b985e21f32f91af25a58b797bde8ae0dcbdc5d20d", "scope": "Linux detached ZIP verification, recovery of the original archive bytes and extraction at paths with spaces and Unicode."},
+        {"path": "artifacts/research/2026-11-30/cocoindex-linux-admission/review.json", "sha256": "0ed7ac109dd429acd12065fb4a907a33955acc58f4231c29ddd609cf92fbc209", "scope": "Offline fresh Linux CPU runtime admission and native supervised retrieval, including the stopped-daemon control."},
+        {"path": "artifacts/research/2026-12-01/linux-cocoindex-managed-setup/review.json", "sha256": "df54a94c560ea17f031f70353b12129d7ce04e8a571a504b8f26f2f817603231", "scope": "Automatic Linux CPU setup, one profile under concurrent cold callers, offline reuse, failed and successful recovery, source export and relocated path binding, and native source verification."},
+        {"path": "artifacts/research/2026-12-01/linux-cocoindex-supervised-search/review.json", "sha256": "999dff4abb8320c128f167ae6ffeefd3d25cbb65f25c43e19af8115dcc873a2c", "scope": "Bound public Linux search and indexing to a verified provider and exact source across long external paths, stale-source rejection, concurrent calls, shutdown and interruption recovery."},
+        {"path": "artifacts/research/2026-12-01/linux-detached-skill-package/review.json", "sha256": "92e21f5f24502461b77cbeeb2da7329589aa73f5ccfbd30d60631f837d4f4428", "scope": "Optional Linux runtime in a detached three-skill archive, deterministic rebuild, compatibility with existing archives, and fresh native setup with offline reuse and verified source spanning a separate checkout."},
+        {"path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/review.json", "sha256": "7e67b337b54b3fbdddf6aec42626e678d3b7964bdc50791cd821347c44520b93", "scope": "New Linux hosted qualification job with exact locally replayed setup, offline reuse, bound source retrieval and daemon cleanup."},
+        {"path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-result/review.json", "sha256": "bbc221ce44fce6470db669f82c00599c09aae9d62a5e63c890499e3425bbc8a6", "scope": "First successful native Linux and Windows CocoIndex job pair. The downloaded Linux artifact was verified against its exact commit, corpus, receipt hashes and five source spans."},
+        {"path": "artifacts/research/2026-12-01/modern-grader-staged-import/review.json", "sha256": "f82883273903f8bb1b6d95834742058e691843578f7c9f09820d8c1a08655432", "scope": "Native pre-fix failure, reproduced staged import and post-fix portable replay for all 17 validator contracts."},
+        {"path": "artifacts/research/2026-12-01/modern-grader-hosted-repair/review.json", "sha256": "3a1fdc325c8bcc60380b2dd9f38ad4c1aa3855e01bfb95bb4ffaba136e32cd54", "scope": "Hosted current and reference 17-case controls, exact staged source-lock identity, and successful isolation and dependency integrity gates."},
+        {"path": "artifacts/research/2026-12-01/portable-skill-package-extraction/review.json", "sha256": "3af9d0524b2744dc7ef0dae0555ce5c1d3303b4f846081dcd6f10a5620d4469d", "scope": "Verified staging, Unix permission fidelity, and concurrent installation refusal for portable skill ZIPs."},
+        {"path": "artifacts/research/2026-12-01/linux-provider-phase-reaping/review.json", "sha256": "eec1361d00e61ddce9476a33d83906b5ee43abc1663cf13e585d951a03a3c8ab", "scope": "Offline CocoIndex profile rebuild, native indexed retrieval, exact exit status, private worker reaping and cache-lock release."},
+        {"path": "artifacts/research/2026-12-01/disabled-release-action-pin/review.json", "sha256": "400f04d673c15b9f4745c24fc433ca6c21f61a4cde64a88f45e251ea66efa43a", "scope": "Disabled release workflow, exact stable action tag, and local Node 24 bundle controls."},
+        {"path": "artifacts/research/2026-12-01/workflow-contract-map/review.json", "sha256": "67c317c4c3cae384a63724cacea724771a82957506469d5eb27d6c7df8ec9568", "scope": "All 46 checked-in workflows, 64 jobs, their declared dependencies and artifacts, and the public workflow states."},
+        {"path": "artifacts/research/2026-12-01/setup-uv-action-pin/review.json", "sha256": "0fbc116ab157cbd354fac467b8addc509bc78ede7b1c8e62cea2b103c9397942", "scope": "Stable setup-uv v10.4.1 across 27 definitions, exact bundle checks and pinned uv 0.13.9 native controls."},
+        {"path": "artifacts/research/2026-12-01/native-oci-archive-recovery/review.json", "sha256": "9395012325f050cef7320328cae488d4c0659da921dbabc810f0cdf703dbb3bf", "scope": "Streaming Docker OCI validation, grader and trial source bindings, and two native image-load and cleanup controls."},
+        {"path": "artifacts/research/2026-12-01/dependency-lock-alignment/review.json", "sha256": "4aaf62e3dc72d10b8f2a043b80cdc22fa3a130b048582e2146bc1f7cd6dc3f5b", "scope": "Co-install pin checks, two qualified dependency updates, and separate Offline validation cancellation groups by trigger."},
+        {"path": "artifacts/research/2026-12-01/repository-architecture-review/review.json", "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126", "scope": "Stable audit-lock bytes with Windows-style Git checkout settings and bounded native Linux search with the full receipt retained."},
+        {"path": "artifacts/research/2026-12-02/setup-node-action/review.json", "sha256": "08b2b2ab6be36b529825e04b79d667ab54e9d4a7f056934c697ca89a4603f562", "scope": "Thirteen exact setup-node action pins in nine workflows, released Node 24 bundle, and configured Node 26 cache hit."},
+        {"path": "artifacts/research/2026-12-02/portable-report-lock/review.json", "sha256": "997dce1d5c1bdcd97bfdd526c694152cbcc03f31bc3029d21dcadf199a8e5a4f", "scope": "Report-lock compatibility across Python 3.11 through 3.14, two native Linux report environments, and the Linux uv 0.13.12 graph comparison."},
+        {"path": "artifacts/research/2026-12-02/linux-crawler-admission/review.json", "sha256": "86549e46aeb66da816698432d794a4acfc6d872a63a458c9e9bcc44f43e198fc", "scope": "Linux source and wheel admission, shared lock, 289 exact browser files, and native public-page research."},
+        {"path": "artifacts/research/2026-12-02/linux-crawler-setup/review.json", "sha256": "d7d72eca35f17abb4b835f662e49c52f1842254b8edbe9370473bad5b3c8e2ad", "scope": "Native offline installation and reuse, failed relocation repair with pointer preservation, fresh download, and a public capture from the recreated Linux profile."},
+        {"path": "artifacts/research/2026-12-02/linux-wheel-builder/review.json", "sha256": "8a00baaadca2e8bc36db7a0722719c1ea2a97e1d7e6325b990472852a5a6aef9", "scope": "Two byte-identical Linux source builds with networking disabled, the complete hashed build lock, and exact installer wheel admission."},
+        {"path": "artifacts/research/2026-12-02/uv-01312-cocoindex/review.json", "sha256": "381ab9a3bdf504d1d0129d78e1935f3e281682cdca655166d8ff7a6e3b7a448e", "scope": "Linux CocoIndex cold setup and compatible graph on uv 0.13.12, real source index and search, and preserved primary and cleanup errors in the native command."},
+        {"path": "artifacts/research/2026-12-02/provider-import-architecture/review.json", "sha256": "7306161e5c31f9564920010a25bc935792bef4cb0546ebd75d9e665a9234f5c7", "scope": "Tool import inventory, reproducible argument handling, measured wheel-builder startup improvement, and exact offline wheel reconstruction."},
+        {"path": "artifacts/research/2026-12-03/bounded-qualification-reader/review.json", "sha256": "2ed821fd8d15c205bf5dfbefe18143363ec436da12fdf793966882f412e058ba", "scope": "Exact review-byte verification and bounded qualification document and artifact reads on Python 3.11, 3.12 and 3.14."},
+        {"path": "artifacts/research/2026-12-03/local-search-runtime-contracts/review.json", "sha256": "809e7a273f3af53550129cbcb94466c7d2fe0e01b3a0b2722ae4d08661a18b49", "scope": "Correct language and physical line selection, bounded CPU model admission and byte-identical corpus inventory."},
+        {"path": "artifacts/research/2026-12-03/bounded-native-runtime-inputs/review.json", "sha256": "ffb4c5259308381a37d0b273f8ec2db21847913d9d232b33cf25e2d3db97a4f3", "scope": "Bounded native runtime admission and full byte-for-byte reconstruction of the pinned Windows Python archive."},
+        {"path": "artifacts/research/2026-12-03/llvm-publisher-archive/observations.json", "sha256": "fef87663a79dd290ee36ad5cf660624dc4dcdc35ab509fb457495abbddba7ca5", "scope": "Exact official LLVM 23.1.7 archive and Windows executable identities verified on Linux. Native Windows qualification pending."},
+        {"path": "artifacts/research/2026-12-03/reporting-and-cli-contracts/review.json", "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a", "scope": "Documented local coverage measurement, exact hosted collector replay and duplicate lane validation."},
+        {"path": "artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/review.json", "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133", "scope": "Exact revised catalog recovery commands, process-exit replay and registered package-pair validation."},
+        {"path": "artifacts/research/2026-12-03/source-lock-cli-contracts/review.json", "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a", "scope": "Stable offline source-lock reports, strict linked checkout validation and structured CLI errors."},
+        {"path": "artifacts/research/2026-12-03/source-lock-windows-diagnostic/review.json", "sha256": "980bef0fcdcf13b824d17abef447df80b9b20d835a3805d78b5b5b40edafe088", "scope": "Official hosted Windows diagnostic failure and platform-aware source-lock assertion."},
+        {"path": "artifacts/research/2026-12-03/ledger-review-byte-transport/review.json", "sha256": "41e9453655cc01c3e2d0ab243d36509dc3836ae88cf91ab115e5c7f97eac2e86", "scope": "Native Windows checkout failure and exact Git byte transport for generated review records."},
+        {"path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json", "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc", "scope": "Shared qualification review reads, stable catalog diagnostics, and canonical maintained package inputs."},
+        {"path": "artifacts/research/2026-12-03/portable-package-verification/review.json", "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf", "scope": "Exact portable ZIP provenance and coverage source checks against committed Git objects."},
+        {"path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json", "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513", "scope": "Exact browser destination and digest binding for classified public-page evidence."},
+        {"path": "artifacts/research/2026-12-04/setup-uv-action-refresh/review.json", "sha256": "c09b0e43a6e1de6eaa14d0d931f156c58f74ab08de2393b781d7b7b84a3b60b4", "scope": "Qualified setup-uv v10.4.2 and the public crawler summary upload in active workflows. The disabled Release definition has a pending pin."},
+        {"path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json", "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18", "scope": "Coverage source reuse and fresh Linux crawler setup with a scope-verified public capture."},
+        {"path": "artifacts/research/2026-12-04/evidence-index-and-link-report/review.json", "sha256": "ea2249a1470663736f31b577c4b22126ca487693f6ab2e9957b5f894b5a6a30b", "scope": "Digest-linked qualification history and byte-exact benchmark evidence reporting."},
+        {"path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json", "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993", "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."},
+        {"path": "artifacts/research/2026-12-04/ledger-navigation/review.json", "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c", "scope": "Compact review navigation, consistent evidence reads and exact published offline distribution controls."},
+        {"path": "artifacts/research/2026-12-04/windows-package-diagnostic/review.json", "sha256": "a92e5f4c9ccc437acb64f1edfc64c2125e6a1ae0a6800b1d873ffe6cf9306548", "scope": "Portable staging diagnostics and the four independently verified Linux reports from the incomplete hosted run."},
+        {"path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json", "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e", "scope": "Official Windows uv archive qualification and isolated native validation route."},
+        {"path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json", "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31", "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."},
+        {"path": "artifacts/research/2026-12-04/workflow-callable-contracts/review.json", "sha256": "4d599af4c392d0a76f0a69a6959eaad02de1cfef2c0358e0316af58e1c22e538", "scope": "Documented workflow and action inventory interfaces."},
+        {"path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json", "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a", "scope": "Complete Makefile publication and retry after interrupted output."},
+        {"path": "artifacts/research/2026-12-04/uv-shared-pin/review.json", "sha256": "e7a0e8321f77cb5543f7df9c82645013841d5dc6737dba661176f99586273200", "scope": "Shared uv 0.13.12 bootstrap pin, native Windows qualification, and offline Linux lock, CocoIndex, and Crawl4AI qualification."},
+        {"path": "artifacts/research/2026-12-04/dependency-lock-inputs/review.json", "sha256": "7aa357f5e25e4295af8311fbc45ad87f33c1ea6f00874a15afb388d8a8a281f7", "scope": "Seeded dependency-lock verification, stable report projections, and shared uv version input."},
+        {"path": "artifacts/research/2026-12-04/release-validation-inputs/review.json", "sha256": "4a5951645906e7d8f1dc33512aba2ddc2dd979261ae160f3043146e91960e3ad", "scope": "Reuse the committed package test fixture and reject ambiguous release work-order fields before resolving prerequisite state."},
+        {"path": "artifacts/research/2026-12-04/archived-coverage-replay/review.json", "sha256": "4e768b96f0bbdcd25fdb0420cb35debbc2c07460f7b137e90170010b37f2ee28", "scope": "Verify archived coverage reports from exact Git blobs while keeping the current checkout available for development."},
+        {"path": "artifacts/research/2026-12-04/bootstrap-readiness-contracts/review.json", "sha256": "ce924fa477c58ac4c82aeb5dcd683a9f53b56881deabc0a8f4757f2fb004c9c3", "scope": "Verify the owned package directory and preserve Python command semantics in the managed launcher."},
+        {"path": "artifacts/research/2026-12-04/linux-provider-log-contracts/review.json", "sha256": "5183eba0c3e730d05f5a96c7502c388071d30a7f2e7c7cfa162a10c09d7f8145", "scope": "Fail a Linux provider phase if its retained log is incomplete and verify cleanup before reporting the failure."},
+        {"path": "artifacts/research/2026-12-04/semantic-corpus-staging/review.json", "sha256": "5201458b773956022e140743a9466d21a3f1376aa63bb5efc984c122144ca305", "scope": "Verify semantic corpora before installing them and share the portable directory publication primitive with skill packages."},
+        {"path": "artifacts/research/2026-12-04/offline-developer-lock-verification/review.json", "sha256": "c08e8f491494512c241eed8e7aa7c3ab4e0168340991898870232d5580db1c1a", "scope": "Verify the frozen universal developer lock from a caller-selected uv cache without network access."},
+        {"path": "artifacts/research/2026-12-04/provider-interpreter-arguments/review.json", "sha256": "72260c493cc324ae8c62a6dd2a3381689e01bb64cad2931efda3526268ec0912", "scope": "Keep isolated Python interpreter flags distinct from the user arguments forwarded by provider phases."},
+        {"path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json", "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d", "scope": "Exact hosted setup, provider, and five-lane validation for uv 0.13.12."}
       ]
     },
     {
@@ -1349,75 +561,20 @@
       "repeatable": true,
       "scope": "Publish independently verified non-held development checkpoints while P7 continues. P8 remains required for final readiness; its explicit hold does not block ordinary authorized development commits or permit suppressing failed checks.",
       "evidence": [
-        {
-          "path": "artifacts/research/2026-11-14/development-checkpoint/hosted-runs.json",
-          "sha256": "73a88f88da49a371d614409d23f5067185cad4680b2c3f7da1b9aca6898ee7ff",
-          "scope": "All 42 workflows terminal on the published checkpoint; 39 succeeded and three failed. This is not hosted acceptance."
-        },
-        {
-          "path": "artifacts/research/2026-11-14/hosted-validation-b475adde/review.json",
-          "sha256": "23588598db8b8cca442ea4a3e82e2d60758f3d2974f66fa384b782c97be79d32"
-        },
-        {
-          "path": "artifacts/research/2026-11-30/cloud-intake/hosted-runs.json",
-          "sha256": "27c00430802e2b2a10ee53b5c9f9c3e4fce6c63eb1d5dee8e48f26313d616b05",
-          "scope": "Exact cloud intake revision, push-triggered workflow conclusions, offline validation jobs and stable action drift."
-        },
-        {
-          "path": "artifacts/research/2026-11-30/detached-skill-package-verification/hosted-runs.json",
-          "sha256": "6fef918d605b8bb0c77f401e2598e1b24292a1da85aefde3065d7f4086d0c16b",
-          "scope": "Terminal push runs and offline validation jobs for the verified archive checkpoint."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/linux-cocoindex-supervised-search/previous-hosted.json",
-          "sha256": "95946a804da4516940c7eccdad8096a9e79ba675596d951b70760e74400fea42",
-          "scope": "Terminal outcomes for all eleven push runs at d4cdaa8, including successful validation and coverage jobs and the three failed workflows."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/previous-hosted.json",
-          "sha256": "58e2b214853b0c5d1c8d44a43ce9a744371591df66081efda26ae2a082133952",
-          "scope": "Terminal outcomes for all eleven push runs at 86d2eb8, including successful validation and coverage and the three failed workflows."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-result/hosted-runs.json",
-          "sha256": "d51dff30cf14051e6c16f61101cb0de8e599f541aa8e896f66442bf7b5ccfeca",
-          "scope": "Terminal outcomes for all eleven push runs at 03936b8, including both native CocoIndex jobs, the validation matrix and coverage."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/dependency-lock-alignment/setup-uv-hosted.json",
-          "sha256": "c29c0247a282d79e2b4e59e402aa68c5b65c0bd11dd4b4d39ac79a67dd578ef4",
-          "scope": "Setup-uv checkpoint with 32 terminal workflows, five validated coverage reports and both verified native CocoIndex artifacts."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/repository-architecture-review/hosted-oci.json",
-          "sha256": "75bdd30957297191851deb3801494197a27bfe4c5cda3fb194a9829c95ec0d7e",
-          "scope": "Exact terminal OCI checkpoint workflow, held gate and coverage summary."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
-          "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
-          "scope": "Exact compact-wrapper push job outcomes, five hosted Offline lanes, and six digest-identified coverage artifacts."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/release-distribution-scope/review.json",
-          "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2",
-          "scope": "Exact terminal cohort push evidence and source-bound single-worker development and coverage commands."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/coverage-receipt-replacement/review.json",
-          "sha256": "7d62e7966029e0da7af2205c2f869282424ee6fbe5415f6a6d271b1029e6c761",
-          "scope": "Native coverage producer and collector on a relocated linked worktree and preservation of the prior verified receipt during a failed write."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/windows-package-diagnostic/review.json",
-          "sha256": "a92e5f4c9ccc437acb64f1edfc64c2125e6a1ae0a6800b1d873ffe6cf9306548",
-          "scope": "Portable staging diagnostics and the four independently verified Linux reports from the incomplete hosted run."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/work-order-report/review.json",
-          "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e",
-          "scope": "Read-only development work-order report, prerequisite topology, and focused release-readiness context."
-        }
+        {"path": "artifacts/research/2026-11-14/development-checkpoint/hosted-runs.json", "sha256": "73a88f88da49a371d614409d23f5067185cad4680b2c3f7da1b9aca6898ee7ff", "scope": "All 42 workflows terminal on the published checkpoint; 39 succeeded and three failed. This is not hosted acceptance."},
+        {"path": "artifacts/research/2026-11-14/hosted-validation-b475adde/review.json", "sha256": "23588598db8b8cca442ea4a3e82e2d60758f3d2974f66fa384b782c97be79d32"},
+        {"path": "artifacts/research/2026-11-30/cloud-intake/hosted-runs.json", "sha256": "27c00430802e2b2a10ee53b5c9f9c3e4fce6c63eb1d5dee8e48f26313d616b05", "scope": "Exact cloud intake revision, push-triggered workflow conclusions, offline validation jobs and stable action drift."},
+        {"path": "artifacts/research/2026-11-30/detached-skill-package-verification/hosted-runs.json", "sha256": "6fef918d605b8bb0c77f401e2598e1b24292a1da85aefde3065d7f4086d0c16b", "scope": "Terminal push runs and offline validation jobs for the verified archive checkpoint."},
+        {"path": "artifacts/research/2026-12-01/linux-cocoindex-supervised-search/previous-hosted.json", "sha256": "95946a804da4516940c7eccdad8096a9e79ba675596d951b70760e74400fea42", "scope": "Terminal outcomes for all eleven push runs at d4cdaa8, including successful validation and coverage jobs and the three failed workflows."},
+        {"path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-qualification/previous-hosted.json", "sha256": "58e2b214853b0c5d1c8d44a43ce9a744371591df66081efda26ae2a082133952", "scope": "Terminal outcomes for all eleven push runs at 86d2eb8, including successful validation and coverage and the three failed workflows."},
+        {"path": "artifacts/research/2026-12-01/linux-cocoindex-hosted-result/hosted-runs.json", "sha256": "d51dff30cf14051e6c16f61101cb0de8e599f541aa8e896f66442bf7b5ccfeca", "scope": "Terminal outcomes for all eleven push runs at 03936b8, including both native CocoIndex jobs, the validation matrix and coverage."},
+        {"path": "artifacts/research/2026-12-01/dependency-lock-alignment/setup-uv-hosted.json", "sha256": "c29c0247a282d79e2b4e59e402aa68c5b65c0bd11dd4b4d39ac79a67dd578ef4", "scope": "Setup-uv checkpoint with 32 terminal workflows, five validated coverage reports and both verified native CocoIndex artifacts."},
+        {"path": "artifacts/research/2026-12-01/repository-architecture-review/hosted-oci.json", "sha256": "75bdd30957297191851deb3801494197a27bfe4c5cda3fb194a9829c95ec0d7e", "scope": "Exact terminal OCI checkpoint workflow, held gate and coverage summary."},
+        {"path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json", "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91", "scope": "Exact compact-wrapper push job outcomes, five hosted Offline lanes, and six digest-identified coverage artifacts."},
+        {"path": "artifacts/research/2026-12-01/release-distribution-scope/review.json", "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2", "scope": "Exact terminal cohort push evidence and source-bound single-worker development and coverage commands."},
+        {"path": "artifacts/research/2026-12-02/coverage-receipt-replacement/review.json", "sha256": "7d62e7966029e0da7af2205c2f869282424ee6fbe5415f6a6d271b1029e6c761", "scope": "Native coverage producer and collector on a relocated linked worktree and preservation of the prior verified receipt during a failed write."},
+        {"path": "artifacts/research/2026-12-04/windows-package-diagnostic/review.json", "sha256": "a92e5f4c9ccc437acb64f1edfc64c2125e6a1ae0a6800b1d873ffe6cf9306548", "scope": "Portable staging diagnostics and the four independently verified Linux reports from the incomplete hosted run."},
+        {"path": "artifacts/research/2026-12-04/work-order-report/review.json", "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e", "scope": "Read-only development work-order report, prerequisite topology, and focused release-readiness context."}
       ]
     },
     {
@@ -1453,401 +610,86 @@
         "All affected consumer/install/generator/native/full local and hosted checks accept the final layout"
       ],
       "evidence": [
-        {
-          "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
-          "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
-          "scope": "Source-backed redesign order and measured context changes for delivery, tool routing, native trial admission and hosted evidence."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/compact-agent-ready-entrypoints/review.json",
-          "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e",
-          "scope": "All 673 compact generated entrypoints, exact source routing and measured pinned-tokenizer context savings."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
-          "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
-          "scope": "Current implementation handoff with source-bound architecture, portability, and continuation steps."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/publisher-aggregate/review.json",
-          "sha256": "c5ad7981bb03138c048611606fa6c98d47209b114021a9ed8d35ab0844f34d82",
-          "scope": "Second source-bound CPU handoff checks the ordered aggregate and Linux source topology before the controller and client migrations."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/publisher-report-review/review.json",
-          "sha256": "2ce74cc46b61a8e3f519c924a31a362c7f456fdb87bf963b45c81f2af7b19547",
-          "scope": "Exact repository source inventory, publisher report input and compatibility controls, and primary research for progressive loading and evaluator identity."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/catalog-generation-boundaries/review.json",
-          "sha256": "067db89d1fb885712ebcd65b41e5ef7a6f7a3121f526becf3e548eabff32feda",
-          "scope": "Native catalog source replay, explicit staging and dependency input roots, and byte-identical detached delivery."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/native-attempt-cleanup-review/review.json",
-          "sha256": "8b4d5acff537bc7ea36f161383f31e04bfc6c1d7ba6a86515989e4bb561fe9ae",
-          "scope": "Native controller lifecycle review, cleanup failure evidence and comparison with published benchmark harness reuse."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/native-receipt-write-review/review.json",
-          "sha256": "70266cf8c4c93e424561974a8e550c4aef770171d26c2248672684d9a2600969",
-          "scope": "Complete file ranges for native grading, transfer and receipt code plus controlled write retries and disjoint output paths."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/native-packet-budget-review/review.json",
-          "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6",
-          "scope": "Complete native receipt and grading source ranges, bounded packet allocation and unchanged accepted TAR bytes."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/catalog-review-boundaries/review.json",
-          "sha256": "16a100499849714b683a480287b95c7b6ca4ccb71176a36a295f9966c5da905b",
-          "scope": "Reproducible source line coverage, exact frontmatter boundary and native scoped publication recovery."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/compact-category-discovery/review.json",
-          "sha256": "ed9f6fac2f83d1d344671659e1a61d9b06f106dd2c655391fffd74771afc511e",
-          "scope": "Measured category compaction, CommonMark route checks and byte-identical replay of all 673 detailed guides."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/catalog-source-identity/review.json",
-          "sha256": "131d5385f503203692b562391e7b6072e472249220847b681bc2a98b94627c0c",
-          "scope": "Exact checkout identity, unambiguous locked mirror routes and native recovery across every fixture publication step."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/detached-package-boundaries/review.json",
-          "sha256": "a8dd66b6ff0c50b298d0bbbf77c503240e72a8dbc5bc812c8339b45fa7599806",
-          "scope": "Bounded snapshot memory and installation diagnostics, exact historical ZIP replay, managed citation closure and Python distribution research."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/committed-overlay-admission/review.json",
-          "sha256": "c7960111fae40f059b0eb208f924eb1b9717be92489d9c2dbaba21805ba8b7eb",
-          "scope": "Verified committed overlay normalization, portable private delivery and exact four-language syntax census."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/maintained-package-delivery/review.json",
-          "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea",
-          "scope": "Versioned maintained delivery, shared normalized inventory, exact baseline compatibility and native execution after relocation."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/stable-client-discovery/review.json",
-          "sha256": "0bca755d1441e05d64b5eb35efc472c8cf55b89e98a0307540166f37e6d49327",
-          "scope": "Native client discovery, Unicode relocation, original archive compatibility and measured entrypoint context."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/mandatory-tool-context/review.json",
-          "sha256": "7e822df47d4d992895f785df0f3038c71ecfd999267910f46bdbffd682dc18e7",
-          "scope": "Measured mandatory tool context reduction with exact recovery of the prior text, rendered link controls and all catalog entrypoint routes verified."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/canonical-text-normalization/review.json",
-          "sha256": "86e2830feb50aa3b12965d02d9a6a6210d26a1c1eba88005e02afd499786a310",
-          "scope": "Canonical text normalization equivalence, the 673-mirror native report and measured bounded ledger lookup improvement."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
-          "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897",
-          "scope": "Shorter current handoff with its original links and anchors and preserved checkpoint history."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/readme-entrypoints/review.json",
-          "sha256": "cfa94d48fb9713094a8c18a3e6cf5f19c37c337ebbf744d388629f3bc9348171",
-          "scope": "Repository introduction, user documentation routes, preserved references and measured prompt cost."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/deterministic-generation-inputs/review.json",
-          "sha256": "8560cb921e9b83b2331a7f62bc92cc300523034d6d080becb2ef917535c0798f",
-          "scope": "Exact generated document line endings, frontmatter parsing and deterministic Git timestamp and commit inputs."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/source-handoff-contracts/review.json",
-          "sha256": "0028d35d4f4f6e21376aa4a7ffb43afb777579feabae23f83f97a4f49c16f752",
-          "scope": "Preparatory callable and documentation baseline, complete native CLI example and policy size boundary."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/installation-contracts/review.json",
-          "sha256": "67e4987a287efc62ac27e72826e33120b10950af818a93a1b111a8a7f12d4977",
-          "scope": "Authored installation and developer setup guides, package callable contracts, exact archive checks and an offline developer replay."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/reporting-and-cli-contracts/review.json",
-          "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a",
-          "scope": "Offline archived report replay, bounded bytecode publication, callable contracts and documented CLI audit."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/review.json",
-          "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133",
-          "scope": "Catalog recovery, generated file I/O and package graph callable contracts and contributor usage."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/source-lock-cli-contracts/review.json",
-          "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a",
-          "scope": "Source-lock callable contracts, verified developer commands and exact signature inventory."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/authored-guide-links/review.json",
-          "sha256": "6e91bc47343eca274db1a0e4612c8b8ee39f93149354bf754f4115bfdacd0ff6",
-          "scope": "Exact authored GitHub Markdown section-link audit and installation URL compatibility."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
-          "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc",
-          "scope": "Consistent callable contracts for ledger, cohort, qualification, catalog and maintained package functions."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
-          "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf",
-          "scope": "Source-bound implementation plan inventory, shorter work sequence, and current authored section link audit."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
-          "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513",
-          "scope": "Current callable census and consistent documented input and output contracts for the revised verifiers."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json",
-          "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18",
-          "scope": "Consistent ZIP CLI and callable contracts, and a shorter handoff with complete component procedures."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/trial-report-chart-contracts/review.json",
-          "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f",
-          "scope": "Twenty-nine reporting functions document parameters and outputs with exact retained byte checks."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/evidence-index-and-link-report/review.json",
-          "sha256": "ea2249a1470663736f31b577c4b22126ca487693f6ab2e9957b5f894b5a6a30b",
-          "scope": "Digest-linked qualification history and byte-exact benchmark evidence reporting."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
-          "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993",
-          "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/ledger-navigation/review.json",
-          "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c",
-          "scope": "Compact review navigation, consistent evidence reads and exact published offline distribution controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json",
-          "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e",
-          "scope": "Official Windows uv archive qualification and isolated native validation route."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/repository-conventions-delivery/review.json",
-          "sha256": "be559d94bc1abab49309e3d7975b41d7e4a26562d689a93c1dd71eac45942d5f",
-          "scope": "Canonical and raw metadata preservation in both repository-conventions packages."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json",
-          "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31",
-          "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json",
-          "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693",
-          "scope": "Exact publisher task metadata and frozen report validation."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/workflow-callable-contracts/review.json",
-          "sha256": "4d599af4c392d0a76f0a69a6959eaad02de1cfef2c0358e0316af58e1c22e538",
-          "scope": "Documented workflow and action inventory interfaces."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json",
-          "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a",
-          "scope": "Complete Makefile publication and retry after interrupted output."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/work-order-report/review.json",
-          "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e",
-          "scope": "Read-only development work-order report, prerequisite topology, and focused release-readiness context."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/maintained-review-census/review.json",
-          "sha256": "efc7536406970431a9ea613cd7408540b09dea17af101a1c03bd8d182564e071",
-          "scope": "Committed Git source and review census, versioned qualification parsing, and detached Azure package delivery."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/portable-package-name-contract/review.json",
-          "sha256": "ceecde0104f2accc166aaf9b60134229334a8d8d4b806e0ea2895be7c694b3e9",
-          "scope": "Canonical caseless member and directory comparisons for portable ZIPs, with committed path and authored document audits."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/portable-package-snapshot-contract/review.json",
-          "sha256": "f31083c0fffd18b3b8a6e19c741a8b192c2125b64972c750bac1846dba40a924",
-          "scope": "Detect ordinary changes to an open ZIP during verification and staged extraction."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/offline-cli-docstring-contracts/review.json",
-          "sha256": "f5a99b028b5ed182711fa863dfe101aa289c9247024a76703d78a7e5296f65c4",
-          "scope": "Document offline review, badge and upstream inventory command inputs, outputs and exit status."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/portable-package-revision-contract/review.json",
-          "sha256": "3fbdf1221cff7a0b23af5aefcc4c245ee2f2af1f9b0e57c23eb70935c3617554",
-          "scope": "Resolve a direct ZIP assembly input to the committed revision stored in its manifest."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/benchmark-comparison-input-contracts/review.json",
-          "sha256": "4457db60d4810ed068040dc89915b0fc699afba67c3ca8ed3454fa3e4885853c",
-          "scope": "Stream Flink result files and reject nonfinite TF-IDF JSON decimals."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/auditable-callable-documentation/review.json",
-          "sha256": "717b524a917d1eb70078757b27cf2f5c68f66fed47bf9ae4ee7d9c36bbd7c0e2",
-          "scope": "Document audit command contracts and make the committed callable census reproducible."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/skill-audit-report-publication/review.json",
-          "sha256": "2df6e3930cd2976c8204283d072695d69081b0ee9cb374266d97f08ca169f0c1",
-          "scope": "Publish the generated skill audit JSON and Markdown through the existing recoverable transaction."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/paired-reporting-contracts/review.json",
-          "sha256": "05013c0e8b446dc06f5876dae6529df118b74acdad9fce9e94fed0560c7d6c5d",
-          "scope": "Document paired reporting commands and preserve reports when a directory blocks a generated output."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/markdown-link-report-freshness/review.json",
-          "sha256": "75f244aa03dc390787764ac969e6108f76cb82cf24b105e5f35d9d6ec87799d0",
-          "scope": "Check exact Markdown report bytes and recognize the ordinary external URI schemes without case sensitivity."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/source-review-gap-navigation/review.json",
-          "sha256": "cc69eb3ded22c8b02c896becac2039c1c0a39081134b50a2f9513d41a8ddafe1",
-          "scope": "Query a bounded page of source lines without review evidence matching the exact committed file bytes."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/catalog-prepared-journal-check/review.json",
-          "sha256": "2edead9e5448052296034c76ab217b5e1d9d49d5d52fd1faf9a6c59034ba2c94",
-          "scope": "Verify the retained prepared catalog journal before beginning any publication operations."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/active-status-and-review-history/review.json",
-          "sha256": "fe836f9edd8a6c9b4be1a3d995f49ea7992692feb8d2f5861d70756f94c314c3",
-          "scope": "Compact the active status routes while preserving exact earlier review and delivery evidence."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/native-readiness-summary/review.json",
-          "sha256": "1bf4b00b91a69adf3e6cd672e87864c2ca76ca2941d5d98f5ef7284ebda42ec7",
-          "scope": "Offer compact readiness console output while preserving the original decisions, exit statuses and complete evidence."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/development-work-order-paths/review.json",
-          "sha256": "fc862bc27fbb6e7144c16ba326b208962326f9ed68cdc01c07256b39d6f3a1c0",
-          "scope": "Show one shortest route to each incomplete prerequisite of the selected work package."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/provider-validation-callable-contracts/review.json",
-          "sha256": "bd9683aeb4f5c363e1a954d51de23116b5765f2ca71db59111d68ae6f8f0641e",
-          "scope": "Standardize provider validation callables and preserve native command outcomes."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/atomic-artifact-file-contracts/review.json",
-          "sha256": "d6dd381fc2925d9edd662d2afacb3f0e9175c2de40b52b6420beb1767a36dc75",
-          "scope": "Preserve POSIX generated file permissions and reject incomplete staged writes before replacement."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/review-evidence-batch/review.json",
-          "sha256": "315062291dce64e1316a7377dbe79941dd8978243e9a5efaff56fd52b1d57e52",
-          "scope": "Load qualification evidence with one Git process per inventory and preserve the reports for both exact index layouts."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/semantic-hit-source-reuse/review.json",
-          "sha256": "76cf18a08d4230f4d6bbc7e1859a116390b48e9ff2a321532e511c14c9464edb",
-          "scope": "Reuse verified source bytes across repeated search hits and document the local corpus and search contracts."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/cocoindex-runtime-contracts/review.json",
-          "sha256": "a3f1ddbcecd4ef81fa0e8956d343c35a0552dc77ef8cdc205d537ff90b9bec53",
-          "scope": "Document CocoIndex runtime and model admission, corpus configuration, local indexing and verified query receipts."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/workflow-inventory-projection/review.json",
-          "sha256": "d1218a590de3878d90e387b32d8e0238980296542a63294b0a14f57c917bebb9",
-          "scope": "Project one declared workflow from the validated full inventory with the existing report schema."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/dependency-graph-registration-recheck/review.json",
-          "sha256": "ce6079a41029c22213438162a5ae235116db1e4f3f01f634edd416203447353f",
-          "scope": "Recheck the graph registry while preparing a dependency refresh and document the dispatcher contracts."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/native-evidence-reporting-contracts/review.json",
-          "sha256": "b09687710df30ff407364ef3390000808fa72671f9c77a8e17fdeeb2fb745ae2",
-          "scope": "Standardize the native transcript diagnostics and TestEval calibration callable contracts with exact CLI parity."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json",
-          "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d",
-          "scope": "Refresh the exact committed review and callable census, release work order, and compact CPU qualification summary."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/streamed-progress-schema-contracts/review.json",
-          "sha256": "8beaba64fa9a89df9b6a053ad06ca0d9a462586fc72cebb06afb1479ec50aa69",
-          "scope": "Stream progress without buffering and preserve JSON boolean versus number constant identity."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/presentation-heading-retention-contracts/review.json",
-          "sha256": "e3a83058cc8409e69f7b549e7616feadaaafcc35469512168472f3d90bacbd70",
-          "scope": "Require line-local slide and notes headings, reuse parsed fixture tables, and document native callable contracts."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/source-lock-identity-contracts/review.json",
-          "sha256": "b4247948939ebd57173629241dd4b91a3eccb96a0cc41587631f5458e19e6328",
-          "scope": "Reject malformed canonical source and skill identities before mirror or checkout validation."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/upstream-resource-index-contracts/review.json",
-          "sha256": "a3431764da9b5bbec110a1c6668473a926f70854c331253bb41067b8b88014f6",
-          "scope": "Reuse sorted verified Git resource path ranges and enforce a declared locked tree identity."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json",
-          "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa",
-          "scope": "Validate direct statistical inputs and reuse invariant binomial log terms without changing rejection regions or results."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/ledger-state-contracts/review.json",
-          "sha256": "9f3f58c6d8228573ef20d3484df44bd7e65526a6c26a1ec0eb8aa572989d41a6",
-          "scope": "Preserve independent review records, reject overlapping active and retired IDs, and validate direct pagination domains."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/markdown-report-cell-contracts/review.json",
-          "sha256": "22f31a47a7dfba1daebefe25df7690ab7623d54b43a279aa4ccf1a40f905d27f",
-          "scope": "Keep Markdown report rows single-line, preserve embedded backticks and edge spaces in code cells and reject ambiguous display modes."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/readme-badge-generation-contracts/review.json",
-          "sha256": "8aa0647f9afc328945156dfcc76454ff6efc33eddad593a21702a52d2992c9de",
-          "scope": "Reject ambiguous generated markers and invalid templates, preserve complete legacy branch names, and publish README bytes atomically."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/cpu-continuation-handoff/review.json",
-          "sha256": "75c959e028be5f732aaa3f4c7fd6946aae539971f27e931ffdbf70affaeb41b6",
-          "scope": "Refresh exact published CPU and source-review counts, archive completed integration records, and prioritize bounded continuation steps."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/numeric-comparator-traversal-contracts/review.json",
-          "sha256": "9d398ab3381f018d5ee34be5e75dda8d16f924d6bad75c9fb4d407f24eee03c2",
-          "scope": "Reject invalid TF-IDF reference envelopes, stop value reads at the existing diagnostic cap, and sort only differing Flink job IDs."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/provider-setup-callable-contracts/review.json",
-          "sha256": "419a285da0f16c299857b8da485949bf2d628c4c69fc0a0e6b0c35d0f3d8be60",
-          "scope": "Standardize the input, return and error descriptions of 20 provider callables and review the unchanged local source normalizer."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/review-report-scope-contracts/review.json",
-          "sha256": "e2c83507c26337590040bbb589bd63d0b1959a6757738c3ec5bf96d96a2ca64f",
-          "scope": "Separate review denominators, validate gap cursors and independent work-order records, and retain exact prior doc-only source ranges."
-        },
-        {
-          "path": "artifacts/research/2026-12-05/paired-outcome-numerical-contracts/review.json",
-          "sha256": "079098b9f173836c94fca2c987d8fec8259fc37d43df4c9e75c54263112e45dd",
-          "scope": "Reuse exact binomial tails and confidence bounds while validating direct paired report inputs without changing scoring."
-        }
+        {"path": "artifacts/research/2026-12-01/repository-architecture-review/review.json", "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126", "scope": "Source-backed redesign order and measured context changes for delivery, tool routing, native trial admission and hosted evidence."},
+        {"path": "artifacts/research/2026-12-01/compact-agent-ready-entrypoints/review.json", "sha256": "34601fef2129704f574854951bbef7b8bc2c32bf976782a6cc44607d75bc265e", "scope": "All 673 compact generated entrypoints, exact source routing and measured pinned-tokenizer context savings."},
+        {"path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json", "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91", "scope": "Current implementation handoff with source-bound architecture, portability, and continuation steps."},
+        {"path": "artifacts/research/2026-12-01/publisher-aggregate/review.json", "sha256": "c5ad7981bb03138c048611606fa6c98d47209b114021a9ed8d35ab0844f34d82", "scope": "Second source-bound CPU handoff checks the ordered aggregate and Linux source topology before the controller and client migrations."},
+        {"path": "artifacts/research/2026-12-02/publisher-report-review/review.json", "sha256": "2ce74cc46b61a8e3f519c924a31a362c7f456fdb87bf963b45c81f2af7b19547", "scope": "Exact repository source inventory, publisher report input and compatibility controls, and primary research for progressive loading and evaluator identity."},
+        {"path": "artifacts/research/2026-12-02/catalog-generation-boundaries/review.json", "sha256": "067db89d1fb885712ebcd65b41e5ef7a6f7a3121f526becf3e548eabff32feda", "scope": "Native catalog source replay, explicit staging and dependency input roots, and byte-identical detached delivery."},
+        {"path": "artifacts/research/2026-12-02/native-attempt-cleanup-review/review.json", "sha256": "8b4d5acff537bc7ea36f161383f31e04bfc6c1d7ba6a86515989e4bb561fe9ae", "scope": "Native controller lifecycle review, cleanup failure evidence and comparison with published benchmark harness reuse."},
+        {"path": "artifacts/research/2026-12-02/native-receipt-write-review/review.json", "sha256": "70266cf8c4c93e424561974a8e550c4aef770171d26c2248672684d9a2600969", "scope": "Complete file ranges for native grading, transfer and receipt code plus controlled write retries and disjoint output paths."},
+        {"path": "artifacts/research/2026-12-02/native-packet-budget-review/review.json", "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6", "scope": "Complete native receipt and grading source ranges, bounded packet allocation and unchanged accepted TAR bytes."},
+        {"path": "artifacts/research/2026-12-02/catalog-review-boundaries/review.json", "sha256": "16a100499849714b683a480287b95c7b6ca4ccb71176a36a295f9966c5da905b", "scope": "Reproducible source line coverage, exact frontmatter boundary and native scoped publication recovery."},
+        {"path": "artifacts/research/2026-12-02/compact-category-discovery/review.json", "sha256": "ed9f6fac2f83d1d344671659e1a61d9b06f106dd2c655391fffd74771afc511e", "scope": "Measured category compaction, CommonMark route checks and byte-identical replay of all 673 detailed guides."},
+        {"path": "artifacts/research/2026-12-02/catalog-source-identity/review.json", "sha256": "131d5385f503203692b562391e7b6072e472249220847b681bc2a98b94627c0c", "scope": "Exact checkout identity, unambiguous locked mirror routes and native recovery across every fixture publication step."},
+        {"path": "artifacts/research/2026-12-02/detached-package-boundaries/review.json", "sha256": "a8dd66b6ff0c50b298d0bbbf77c503240e72a8dbc5bc812c8339b45fa7599806", "scope": "Bounded snapshot memory and installation diagnostics, exact historical ZIP replay, managed citation closure and Python distribution research."},
+        {"path": "artifacts/research/2026-12-02/committed-overlay-admission/review.json", "sha256": "c7960111fae40f059b0eb208f924eb1b9717be92489d9c2dbaba21805ba8b7eb", "scope": "Verified committed overlay normalization, portable private delivery and exact four-language syntax census."},
+        {"path": "artifacts/research/2026-12-02/maintained-package-delivery/review.json", "sha256": "2ba13e4b3e446472d19539326b91b96dad19f3c8f82d3475a2b7459c4c2c5cea", "scope": "Versioned maintained delivery, shared normalized inventory, exact baseline compatibility and native execution after relocation."},
+        {"path": "artifacts/research/2026-12-02/stable-client-discovery/review.json", "sha256": "0bca755d1441e05d64b5eb35efc472c8cf55b89e98a0307540166f37e6d49327", "scope": "Native client discovery, Unicode relocation, original archive compatibility and measured entrypoint context."},
+        {"path": "artifacts/research/2026-12-02/mandatory-tool-context/review.json", "sha256": "7e822df47d4d992895f785df0f3038c71ecfd999267910f46bdbffd682dc18e7", "scope": "Measured mandatory tool context reduction with exact recovery of the prior text, rendered link controls and all catalog entrypoint routes verified."},
+        {"path": "artifacts/research/2026-12-02/canonical-text-normalization/review.json", "sha256": "86e2830feb50aa3b12965d02d9a6a6210d26a1c1eba88005e02afd499786a310", "scope": "Canonical text normalization equivalence, the 673-mirror native report and measured bounded ledger lookup improvement."},
+        {"path": "artifacts/research/2026-12-03/compact-development-handoff/review.json", "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897", "scope": "Shorter current handoff with its original links and anchors and preserved checkpoint history."},
+        {"path": "artifacts/research/2026-12-03/readme-entrypoints/review.json", "sha256": "cfa94d48fb9713094a8c18a3e6cf5f19c37c337ebbf744d388629f3bc9348171", "scope": "Repository introduction, user documentation routes, preserved references and measured prompt cost."},
+        {"path": "artifacts/research/2026-12-03/deterministic-generation-inputs/review.json", "sha256": "8560cb921e9b83b2331a7f62bc92cc300523034d6d080becb2ef917535c0798f", "scope": "Exact generated document line endings, frontmatter parsing and deterministic Git timestamp and commit inputs."},
+        {"path": "artifacts/research/2026-12-03/source-handoff-contracts/review.json", "sha256": "0028d35d4f4f6e21376aa4a7ffb43afb777579feabae23f83f97a4f49c16f752", "scope": "Preparatory callable and documentation baseline, complete native CLI example and policy size boundary."},
+        {"path": "artifacts/research/2026-12-03/installation-contracts/review.json", "sha256": "67e4987a287efc62ac27e72826e33120b10950af818a93a1b111a8a7f12d4977", "scope": "Authored installation and developer setup guides, package callable contracts, exact archive checks and an offline developer replay."},
+        {"path": "artifacts/research/2026-12-03/reporting-and-cli-contracts/review.json", "sha256": "cae038a22464eaec4d4481d41c34f0e93d7d516ab49b5b38880af29772766f7a", "scope": "Offline archived report replay, bounded bytecode publication, callable contracts and documented CLI audit."},
+        {"path": "artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/review.json", "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133", "scope": "Catalog recovery, generated file I/O and package graph callable contracts and contributor usage."},
+        {"path": "artifacts/research/2026-12-03/source-lock-cli-contracts/review.json", "sha256": "e7ef05e0314fac4ee317d2b57d8324e0fe3d595cbb7d70eb388b01a7505bee4a", "scope": "Source-lock callable contracts, verified developer commands and exact signature inventory."},
+        {"path": "artifacts/research/2026-12-03/authored-guide-links/review.json", "sha256": "6e91bc47343eca274db1a0e4612c8b8ee39f93149354bf754f4115bfdacd0ff6", "scope": "Exact authored GitHub Markdown section-link audit and installation URL compatibility."},
+        {"path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json", "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc", "scope": "Consistent callable contracts for ledger, cohort, qualification, catalog and maintained package functions."},
+        {"path": "artifacts/research/2026-12-03/portable-package-verification/review.json", "sha256": "52ef3adc5ee2c793661d3412850c34f78451a8246dc5ae151e1b2e61ffda0fcf", "scope": "Source-bound implementation plan inventory, shorter work sequence, and current authored section link audit."},
+        {"path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json", "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513", "scope": "Current callable census and consistent documented input and output contracts for the revised verifiers."},
+        {"path": "artifacts/research/2026-12-04/coverage-and-package-read-contracts/review.json", "sha256": "c039a580a9175197418522320aa71d26af811e539a7fd603555191a27987de18", "scope": "Consistent ZIP CLI and callable contracts, and a shorter handoff with complete component procedures."},
+        {"path": "artifacts/research/2026-12-04/trial-report-chart-contracts/review.json", "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f", "scope": "Twenty-nine reporting functions document parameters and outputs with exact retained byte checks."},
+        {"path": "artifacts/research/2026-12-04/evidence-index-and-link-report/review.json", "sha256": "ea2249a1470663736f31b577c4b22126ca487693f6ab2e9957b5f894b5a6a30b", "scope": "Digest-linked qualification history and byte-exact benchmark evidence reporting."},
+        {"path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json", "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993", "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."},
+        {"path": "artifacts/research/2026-12-04/ledger-navigation/review.json", "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c", "scope": "Compact review navigation, consistent evidence reads and exact published offline distribution controls."},
+        {"path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json", "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e", "scope": "Official Windows uv archive qualification and isolated native validation route."},
+        {"path": "artifacts/research/2026-12-04/repository-conventions-delivery/review.json", "sha256": "be559d94bc1abab49309e3d7975b41d7e4a26562d689a93c1dd71eac45942d5f", "scope": "Canonical and raw metadata preservation in both repository-conventions packages."},
+        {"path": "artifacts/research/2026-12-04/cosmos-composite-index-contract/review.json", "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31", "scope": "Early Cosmos composite index diagnostics and locked SDK fixture compatibility."},
+        {"path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json", "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693", "scope": "Exact publisher task metadata and frozen report validation."},
+        {"path": "artifacts/research/2026-12-04/workflow-callable-contracts/review.json", "sha256": "4d599af4c392d0a76f0a69a6959eaad02de1cfef2c0358e0316af58e1c22e538", "scope": "Documented workflow and action inventory interfaces."},
+        {"path": "artifacts/research/2026-12-04/makefile-scaffold-write/review.json", "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a", "scope": "Complete Makefile publication and retry after interrupted output."},
+        {"path": "artifacts/research/2026-12-04/work-order-report/review.json", "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e", "scope": "Read-only development work-order report, prerequisite topology, and focused release-readiness context."},
+        {"path": "artifacts/research/2026-12-04/maintained-review-census/review.json", "sha256": "efc7536406970431a9ea613cd7408540b09dea17af101a1c03bd8d182564e071", "scope": "Committed Git source and review census, versioned qualification parsing, and detached Azure package delivery."},
+        {"path": "artifacts/research/2026-12-04/portable-package-name-contract/review.json", "sha256": "ceecde0104f2accc166aaf9b60134229334a8d8d4b806e0ea2895be7c694b3e9", "scope": "Canonical caseless member and directory comparisons for portable ZIPs, with committed path and authored document audits."},
+        {"path": "artifacts/research/2026-12-04/portable-package-snapshot-contract/review.json", "sha256": "f31083c0fffd18b3b8a6e19c741a8b192c2125b64972c750bac1846dba40a924", "scope": "Detect ordinary changes to an open ZIP during verification and staged extraction."},
+        {"path": "artifacts/research/2026-12-04/offline-cli-docstring-contracts/review.json", "sha256": "f5a99b028b5ed182711fa863dfe101aa289c9247024a76703d78a7e5296f65c4", "scope": "Document offline review, badge and upstream inventory command inputs, outputs and exit status."},
+        {"path": "artifacts/research/2026-12-04/portable-package-revision-contract/review.json", "sha256": "3fbdf1221cff7a0b23af5aefcc4c245ee2f2af1f9b0e57c23eb70935c3617554", "scope": "Resolve a direct ZIP assembly input to the committed revision stored in its manifest."},
+        {"path": "artifacts/research/2026-12-04/benchmark-comparison-input-contracts/review.json", "sha256": "4457db60d4810ed068040dc89915b0fc699afba67c3ca8ed3454fa3e4885853c", "scope": "Stream Flink result files and reject nonfinite TF-IDF JSON decimals."},
+        {"path": "artifacts/research/2026-12-04/auditable-callable-documentation/review.json", "sha256": "717b524a917d1eb70078757b27cf2f5c68f66fed47bf9ae4ee7d9c36bbd7c0e2", "scope": "Document audit command contracts and make the committed callable census reproducible."},
+        {"path": "artifacts/research/2026-12-04/skill-audit-report-publication/review.json", "sha256": "2df6e3930cd2976c8204283d072695d69081b0ee9cb374266d97f08ca169f0c1", "scope": "Publish the generated skill audit JSON and Markdown through the existing recoverable transaction."},
+        {"path": "artifacts/research/2026-12-04/paired-reporting-contracts/review.json", "sha256": "05013c0e8b446dc06f5876dae6529df118b74acdad9fce9e94fed0560c7d6c5d", "scope": "Document paired reporting commands and preserve reports when a directory blocks a generated output."},
+        {"path": "artifacts/research/2026-12-04/markdown-link-report-freshness/review.json", "sha256": "75f244aa03dc390787764ac969e6108f76cb82cf24b105e5f35d9d6ec87799d0", "scope": "Check exact Markdown report bytes and recognize the ordinary external URI schemes without case sensitivity."},
+        {"path": "artifacts/research/2026-12-04/source-review-gap-navigation/review.json", "sha256": "cc69eb3ded22c8b02c896becac2039c1c0a39081134b50a2f9513d41a8ddafe1", "scope": "Query a bounded page of source lines without review evidence matching the exact committed file bytes."},
+        {"path": "artifacts/research/2026-12-04/catalog-prepared-journal-check/review.json", "sha256": "2edead9e5448052296034c76ab217b5e1d9d49d5d52fd1faf9a6c59034ba2c94", "scope": "Verify the retained prepared catalog journal before beginning any publication operations."},
+        {"path": "artifacts/research/2026-12-04/active-status-and-review-history/review.json", "sha256": "fe836f9edd8a6c9b4be1a3d995f49ea7992692feb8d2f5861d70756f94c314c3", "scope": "Compact the active status routes while preserving exact earlier review and delivery evidence."},
+        {"path": "artifacts/research/2026-12-04/native-readiness-summary/review.json", "sha256": "1bf4b00b91a69adf3e6cd672e87864c2ca76ca2941d5d98f5ef7284ebda42ec7", "scope": "Offer compact readiness console output while preserving the original decisions, exit statuses and complete evidence."},
+        {"path": "artifacts/research/2026-12-04/development-work-order-paths/review.json", "sha256": "fc862bc27fbb6e7144c16ba326b208962326f9ed68cdc01c07256b39d6f3a1c0", "scope": "Show one shortest route to each incomplete prerequisite of the selected work package."},
+        {"path": "artifacts/research/2026-12-04/provider-validation-callable-contracts/review.json", "sha256": "bd9683aeb4f5c363e1a954d51de23116b5765f2ca71db59111d68ae6f8f0641e", "scope": "Standardize provider validation callables and preserve native command outcomes."},
+        {"path": "artifacts/research/2026-12-04/atomic-artifact-file-contracts/review.json", "sha256": "d6dd381fc2925d9edd662d2afacb3f0e9175c2de40b52b6420beb1767a36dc75", "scope": "Preserve POSIX generated file permissions and reject incomplete staged writes before replacement."},
+        {"path": "artifacts/research/2026-12-04/review-evidence-batch/review.json", "sha256": "315062291dce64e1316a7377dbe79941dd8978243e9a5efaff56fd52b1d57e52", "scope": "Load qualification evidence with one Git process per inventory and preserve the reports for both exact index layouts."},
+        {"path": "artifacts/research/2026-12-04/semantic-hit-source-reuse/review.json", "sha256": "76cf18a08d4230f4d6bbc7e1859a116390b48e9ff2a321532e511c14c9464edb", "scope": "Reuse verified source bytes across repeated search hits and document the local corpus and search contracts."},
+        {"path": "artifacts/research/2026-12-05/cocoindex-runtime-contracts/review.json", "sha256": "a3f1ddbcecd4ef81fa0e8956d343c35a0552dc77ef8cdc205d537ff90b9bec53", "scope": "Document CocoIndex runtime and model admission, corpus configuration, local indexing and verified query receipts."},
+        {"path": "artifacts/research/2026-12-05/workflow-inventory-projection/review.json", "sha256": "d1218a590de3878d90e387b32d8e0238980296542a63294b0a14f57c917bebb9", "scope": "Project one declared workflow from the validated full inventory with the existing report schema."},
+        {"path": "artifacts/research/2026-12-05/dependency-graph-registration-recheck/review.json", "sha256": "ce6079a41029c22213438162a5ae235116db1e4f3f01f634edd416203447353f", "scope": "Recheck the graph registry while preparing a dependency refresh and document the dispatcher contracts."},
+        {"path": "artifacts/research/2026-12-05/native-evidence-reporting-contracts/review.json", "sha256": "b09687710df30ff407364ef3390000808fa72671f9c77a8e17fdeeb2fb745ae2", "scope": "Standardize the native transcript diagnostics and TestEval calibration callable contracts with exact CLI parity."},
+        {"path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json", "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d", "scope": "Refresh the exact committed review and callable census, release work order, and compact CPU qualification summary."},
+        {"path": "artifacts/research/2026-12-05/streamed-progress-schema-contracts/review.json", "sha256": "8beaba64fa9a89df9b6a053ad06ca0d9a462586fc72cebb06afb1479ec50aa69", "scope": "Stream progress without buffering and preserve JSON boolean versus number constant identity."},
+        {"path": "artifacts/research/2026-12-05/presentation-heading-retention-contracts/review.json", "sha256": "e3a83058cc8409e69f7b549e7616feadaaafcc35469512168472f3d90bacbd70", "scope": "Require line-local slide and notes headings, reuse parsed fixture tables, and document native callable contracts."},
+        {"path": "artifacts/research/2026-12-05/source-lock-identity-contracts/review.json", "sha256": "b4247948939ebd57173629241dd4b91a3eccb96a0cc41587631f5458e19e6328", "scope": "Reject malformed canonical source and skill identities before mirror or checkout validation."},
+        {"path": "artifacts/research/2026-12-05/upstream-resource-index-contracts/review.json", "sha256": "a3431764da9b5bbec110a1c6668473a926f70854c331253bb41067b8b88014f6", "scope": "Reuse sorted verified Git resource path ranges and enforce a declared locked tree identity."},
+        {"path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json", "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa", "scope": "Validate direct statistical inputs and reuse invariant binomial log terms without changing rejection regions or results."},
+        {"path": "artifacts/research/2026-12-05/ledger-state-contracts/review.json", "sha256": "9f3f58c6d8228573ef20d3484df44bd7e65526a6c26a1ec0eb8aa572989d41a6", "scope": "Preserve independent review records, reject overlapping active and retired IDs, and validate direct pagination domains."},
+        {"path": "artifacts/research/2026-12-05/markdown-report-cell-contracts/review.json", "sha256": "22f31a47a7dfba1daebefe25df7690ab7623d54b43a279aa4ccf1a40f905d27f", "scope": "Keep Markdown report rows single-line, preserve embedded backticks and edge spaces in code cells and reject ambiguous display modes."},
+        {"path": "artifacts/research/2026-12-05/readme-badge-generation-contracts/review.json", "sha256": "8aa0647f9afc328945156dfcc76454ff6efc33eddad593a21702a52d2992c9de", "scope": "Reject ambiguous generated markers and invalid templates, preserve complete legacy branch names, and publish README bytes atomically."},
+        {"path": "artifacts/research/2026-12-05/cpu-continuation-handoff/review.json", "sha256": "75c959e028be5f732aaa3f4c7fd6946aae539971f27e931ffdbf70affaeb41b6", "scope": "Refresh exact published CPU and source-review counts, archive completed integration records, and prioritize bounded continuation steps."},
+        {"path": "artifacts/research/2026-12-05/numeric-comparator-traversal-contracts/review.json", "sha256": "9d398ab3381f018d5ee34be5e75dda8d16f924d6bad75c9fb4d407f24eee03c2", "scope": "Reject invalid TF-IDF reference envelopes, stop value reads at the existing diagnostic cap, and sort only differing Flink job IDs."},
+        {"path": "artifacts/research/2026-12-05/provider-setup-callable-contracts/review.json", "sha256": "419a285da0f16c299857b8da485949bf2d628c4c69fc0a0e6b0c35d0f3d8be60", "scope": "Standardize the input, return and error descriptions of 20 provider callables and review the unchanged local source normalizer."},
+        {"path": "artifacts/research/2026-12-05/review-report-scope-contracts/review.json", "sha256": "e2c83507c26337590040bbb589bd63d0b1959a6757738c3ec5bf96d96a2ca64f", "scope": "Separate review denominators, validate gap cursors and independent work-order records, and retain exact prior doc-only source ranges."},
+        {"path": "artifacts/research/2026-12-05/paired-outcome-numerical-contracts/review.json", "sha256": "079098b9f173836c94fca2c987d8fec8259fc37d43df4c9e75c54263112e45dd", "scope": "Reuse exact binomial tails and confidence bounds while validating direct paired report inputs without changing scoring."},
+        {"path": "artifacts/research/2026-12-05/compact-work-order-handoff/review.json", "sha256": "6a31932ddf62958a4b3a4e995d5c385097a85c0d611b6ce9bb615c98f12168aa", "scope": "Compact the active continuation and work-order presentation while preserving exact reviewed evidence and current release prerequisites."}
       ]
     },
     {
@@ -1891,76 +733,20 @@
         "The owner receives a candid readiness assessment; no release/tag/package publication occurs without separate explicit instruction"
       ],
       "evidence": [
-        {
-          "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
-          "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126",
-          "scope": "Offline source and wheel inventory, relocated locked-skill ZIP delivery and exact disabled-workflow changelog controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json",
-          "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91",
-          "scope": "Detailed work-order status and acceptance sequence for the owner-controlled readiness audit."
-        },
-        {
-          "path": "artifacts/research/2026-12-01/release-distribution-scope/review.json",
-          "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2",
-          "scope": "Notice inventory of all 31 pinned source scopes, current Python distribution declarations, and the owner-controlled release decision steps."
-        },
-        {
-          "path": "artifacts/research/2026-12-02/locked-release-build/review.json",
-          "sha256": "9f0ec77de15e3b3f53db94d9d258a5b02b36cdf7b765c24b2712f893f70f02df",
-          "scope": "Locked local release build, byte-identical Python artifacts, source payload inventory and offline wheel reconstruction."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/release-archive-pax-order/review.json",
-          "sha256": "a75c84f461c6ff24e640a33e39df9bde501d73278cc080afe8bd507b35f7b8db",
-          "scope": "Canonical PAX header ordering and two exact offline source and wheel builds with wheel reconstruction on the pinned Python and dependency graph."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/compact-development-handoff/review.json",
-          "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897",
-          "scope": "Exact published revision offline source and wheel build and reconstruction."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/exact-catalog-release-build/controls.json",
-          "sha256": "aa97ff9cd14348cf48b39975aff613612f21382b14a60807ab62ddd918de9066",
-          "scope": "Two matching exact-revision offline builds, source Git member comparison, and metadata-only wheel installation."
-        },
-        {
-          "path": "artifacts/research/2026-12-03/release-archive-permissions/review.json",
-          "sha256": "997a9e3eeaac7f63e3005adb1c237a9f5eaaab6b9107072e09ab2ab56d8eebe2",
-          "scope": "Network-disabled package reproducibility across checkout permission settings and exact archived wheel installation on the supported Python floor and build version."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json",
-          "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513",
-          "scope": "Exact video root and MIT notice provenance, with the unavailable music tree kept explicit."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json",
-          "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993",
-          "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/ledger-navigation/review.json",
-          "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c",
-          "scope": "Compact review navigation, consistent evidence reads and exact published offline distribution controls."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json",
-          "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e",
-          "scope": "Official Windows uv archive qualification and isolated native validation route."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json",
-          "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693",
-          "scope": "Exact publisher task metadata and frozen report validation."
-        },
-        {
-          "path": "artifacts/research/2026-12-04/work-order-report/review.json",
-          "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e",
-          "scope": "Read-only development work-order report, prerequisite topology, and focused release-readiness context."
-        }
+        {"path": "artifacts/research/2026-12-01/repository-architecture-review/review.json", "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126", "scope": "Offline source and wheel inventory, relocated locked-skill ZIP delivery and exact disabled-workflow changelog controls."},
+        {"path": "artifacts/research/2026-12-01/publisher-cohort-status/review.json", "sha256": "2b6fba4375022c3e2dd65fc557eec78d328c7fe7167864f4c4d098825273fb91", "scope": "Detailed work-order status and acceptance sequence for the owner-controlled readiness audit."},
+        {"path": "artifacts/research/2026-12-01/release-distribution-scope/review.json", "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2", "scope": "Notice inventory of all 31 pinned source scopes, current Python distribution declarations, and the owner-controlled release decision steps."},
+        {"path": "artifacts/research/2026-12-02/locked-release-build/review.json", "sha256": "9f0ec77de15e3b3f53db94d9d258a5b02b36cdf7b765c24b2712f893f70f02df", "scope": "Locked local release build, byte-identical Python artifacts, source payload inventory and offline wheel reconstruction."},
+        {"path": "artifacts/research/2026-12-03/release-archive-pax-order/review.json", "sha256": "a75c84f461c6ff24e640a33e39df9bde501d73278cc080afe8bd507b35f7b8db", "scope": "Canonical PAX header ordering and two exact offline source and wheel builds with wheel reconstruction on the pinned Python and dependency graph."},
+        {"path": "artifacts/research/2026-12-03/compact-development-handoff/review.json", "sha256": "ec027b610788a8d44d59251480dda93edb91cf1d234f0d808f70954a58430897", "scope": "Exact published revision offline source and wheel build and reconstruction."},
+        {"path": "artifacts/research/2026-12-03/exact-catalog-release-build/controls.json", "sha256": "aa97ff9cd14348cf48b39975aff613612f21382b14a60807ab62ddd918de9066", "scope": "Two matching exact-revision offline builds, source Git member comparison, and metadata-only wheel installation."},
+        {"path": "artifacts/research/2026-12-03/release-archive-permissions/review.json", "sha256": "997a9e3eeaac7f63e3005adb1c237a9f5eaaab6b9107072e09ab2ab56d8eebe2", "scope": "Network-disabled package reproducibility across checkout permission settings and exact archived wheel installation on the supported Python floor and build version."},
+        {"path": "artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/review.json", "sha256": "1eded97aa8e111e9d1a3d64d2ba6f87336076d62821a3c211ba387eae391a513", "scope": "Exact video root and MIT notice provenance, with the unavailable music tree kept explicit."},
+        {"path": "artifacts/research/2026-12-04/package-diagnostics-and-build/review.json", "sha256": "c34255c8c90ccb8da9f30f2ad0bb22445dcd58746b352d6529c843de6488d993", "scope": "Byte-compatible package diagnostics and exact locked build, reconstruction, and install controls."},
+        {"path": "artifacts/research/2026-12-04/ledger-navigation/review.json", "sha256": "73b894a0e4f0a817ba1b9dde42d86f6a6bcf322b1a918007790be783c075bd7c", "scope": "Compact review navigation, consistent evidence reads and exact published offline distribution controls."},
+        {"path": "artifacts/research/2026-12-04/windows-uv-candidate/review.json", "sha256": "afbe7bf95a34c28e182c0610724193ee0f6ec9dab14bc9fcf0ac9e68a0ace35e", "scope": "Official Windows uv archive qualification and isolated native validation route."},
+        {"path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json", "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693", "scope": "Exact publisher task metadata and frozen report validation."},
+        {"path": "artifacts/research/2026-12-04/work-order-report/review.json", "sha256": "6f72df3dd4e21dc400d4de8b582eb0610a7f4305253ec2540ce493c82b98067e", "scope": "Read-only development work-order report, prerequisite topology, and focused release-readiness context."}
       ]
     }
   ],
