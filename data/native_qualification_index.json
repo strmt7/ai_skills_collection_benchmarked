@@ -1035,17 +1035,6 @@
       ]
     },
     {
-      "id": "catalog-recovery-and-graph-contracts",
-      "review": {
-        "path": "artifacts/research/2026-12-03/catalog-recovery-and-graph-contracts/review.json",
-        "sha256": "0608d7899e915120a6eb7af143f3d040f25452ec6a22755bfa99a519cdef9133"
-      },
-      "sources": [
-        "tools/_lib_b/dependency_graphs.py",
-        "tests/test_dependency_graph_refresh.py"
-      ]
-    },
-    {
       "id": "source-lock-cli-contracts",
       "review": {
         "path": "artifacts/research/2026-12-03/source-lock-cli-contracts/review.json",
@@ -1848,13 +1837,26 @@
         "sha256": "d1218a590de3878d90e387b32d8e0238980296542a63294b0a14f57c917bebb9"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "docs/workflow-contracts.md",
         "tests/test_workflow_contracts.py",
         "tools/report_workflow_contracts.py"
       ]
+    },
+    {
+      "id": "dependency-graph-registration-recheck",
+      "review": {
+        "path": "artifacts/research/2026-12-05/dependency-graph-registration-recheck/review.json",
+        "sha256": "ce6079a41029c22213438162a5ae235116db1e4f3f01f634edd416203447353f"
+      },
+      "sources": [
+        "docs/dependency-graph-updates.md",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_dependency_graph_refresh.py",
+        "tools/_lib_b/dependency_graphs.py",
+        "tools/refresh_dependency_graph.py"
+      ]
     }
   ],
-  "history_sha256": "7d2bacd53507749b50248b1229aae7f30d9ff974ce30d8a293a6bde976ed687b"
+  "history_sha256": "d9387ec6863752ed0722c2c4ab77584ebce4bfd361a3cf72931587a96935b0d4"
 }

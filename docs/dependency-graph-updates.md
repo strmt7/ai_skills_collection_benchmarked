@@ -15,6 +15,12 @@ complete declaration/lock pair and every nondependency resource retain their
 existing verification requirements. Replaying a completed publication remains
 idempotent.
 
+The refresh command re-reads the selected graph registration after staging the
+new pair and checking the catalog inputs. A changed or removed registration
+aborts preparation. The next run selects the current registration from the same
+locked source identity. The registered pair binds the declaration and the exact
+tree described by the npm lockfile. [npm lockfile format](https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json/)
+
 The [qualification record](../artifacts/research/2026-10-25/image-cli-fast-uri-qualification.json)
 links the two new graph results. Exact prior fixture bytes are retained in the
 [historical bundle](../artifacts/research/2026-10-25/image-cli-prior-graph-bytes.json),

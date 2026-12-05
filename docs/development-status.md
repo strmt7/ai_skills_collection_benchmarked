@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `1f5f656a014d67886533ea0a9d4460f2e460dc44` as its published code baseline. The current update adds a targeted workflow inventory view. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1f5f656a014d67886533ea0a9d4460f2e460dc44) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `228022f474d666f8b1621e5bde83f8a243914205` as its published code baseline. The current update checks that the registry still admits a dependency graph after staging. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/228022f474d666f8b1621e5bde83f8a243914205) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `1f5f656a014d67886533ea0a9d4460f2e460dc44` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+A graph registration changed or removed during staging now aborts preparation. Two native fixture controls preserved the catalog, mirror, and edited registry, then published a valid retry at the same receipt path. Seven callables document their contracts, and three existing CLI outcomes matched byte for byte. [Graph refresh controls](../artifacts/research/2026-12-05/dependency-graph-registration-recheck/controls.json) · [Refresh guide](dependency-graph-updates.md)
 
 The workflow inventory can emit one validated workflow in its existing JSON schema. The Offline Validation example uses 7,482 of the full inventory's 60,070 pinned WordPiece tokens. Default output matched byte for byte. [Workflow inventory](workflow-contracts.md) · [Native projection controls](../artifacts/research/2026-12-05/workflow-inventory-projection/controls.json)
 

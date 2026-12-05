@@ -21,7 +21,25 @@ ROOT = Path(__file__).resolve().parents[1]
 def _select_locked_metadata(
     documents: dict[str, Any], skill_id: str
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    """Require a unique catalog entry and matching locked source identity."""
+    """Require a unique catalog entry and matching locked source identity.
+
+    Parameters
+    ----------
+    documents : dict[str, Any]
+        Loaded catalog, source lock, and derived metadata keyed by path.
+    skill_id : str
+        Catalog identifier selected for refresh.
+
+    Returns
+    -------
+    tuple of dict
+        The catalog entry, source-lock repository, and source-lock skill.
+
+    Raises
+    ------
+    ValueError
+        If the selected records are missing, ambiguous, or inconsistent.
+    """
     entries = documents[METADATA[0]]
     matches = [record for record in entries if record["id"] == skill_id]
     if len(matches) != 1:
@@ -47,7 +65,30 @@ def _select_locked_metadata(
 def _qualify_source(
     root: Path, source_root: Path, entry: dict[str, Any], source: dict[str, Any]
 ) -> tuple[dict[str, Any], Path, dict[str, str], dict[str, bytes], str, Path, bool]:
-    """Verify original and mirrored resources before preparing a graph update."""
+    """Verify original and mirrored resources before preparing a graph update.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing the installed mirror and graph registry.
+    source_root : Path
+        Parent directory containing the pinned upstream checkout.
+    entry : dict[str, Any]
+        Selected catalog entry with the current mirror identity.
+    source : dict[str, Any]
+        Source-lock record identifying the original repository, commit, and tree.
+
+    Returns
+    -------
+    tuple
+        The admitted graph, original skill directory, verified modes, replacement
+        bytes, updated tree digest, mirror directory, and whether it is current.
+
+    Raises
+    ------
+    ValueError
+        If the graph, source, mirror, or baseline fails validation.
+    """
     graph = dependency_graphs.graph_for(source["repo"], source["commit_sha"], entry["source_path"], root=root)
     if graph is None:
         raise ValueError("no declared dependency graph for this exact public pin")
@@ -82,7 +123,26 @@ def _qualify_source(
 def _update_metadata(
     documents: dict[str, Any], skill_id: str, entry: dict[str, Any], locked: dict[str, Any], updated: dict[str, Any]
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Update matching records while retaining their prior values for validation."""
+    """Update matching records while retaining their prior values for validation.
+
+    Parameters
+    ----------
+    documents : dict[str, Any]
+        Loaded catalog and metadata, updated in place.
+    skill_id : str
+        Catalog identifier used to update derived metadata records.
+    entry : dict[str, Any]
+        Selected catalog entry in ``documents``.
+    locked : dict[str, Any]
+        Matching source-lock skill in ``documents``.
+    updated : dict[str, Any]
+        New graph ID, mirrored tree digest, and verified modes.
+
+    Returns
+    -------
+    tuple of dict
+        A deep copy of the original documents and the selected entry's prior graph fields.
+    """
     originals = copy.deepcopy(documents)
     previous = {key: entry.get(key) for key in ("dependency_graph", "skill_dir_sha256", "file_modes")}
     entry.update(updated)
@@ -102,7 +162,28 @@ def _refresh_receipt(
     mirror: Path,
     replacements: dict[str, bytes],
 ) -> dict[str, Any]:
-    """Record the graph transition and its original input digests."""
+    """Record the graph transition and its original input digests.
+
+    Parameters
+    ----------
+    skill_id : str
+        Catalog identifier affected by the transition.
+    graph : dict[str, Any]
+        Admitted dependency graph registration.
+    previous : dict[str, Any]
+        Former catalog graph, mirror digest, and mode fields.
+    updated : dict[str, Any]
+        Qualified replacement values for those fields.
+    mirror : Path
+        Directory whose current dependency pair is recorded.
+    replacements : dict[str, bytes]
+        Qualified replacement files keyed by filename.
+
+    Returns
+    -------
+    dict[str, Any]
+        Versioned transition receipt with original mirror digests.
+    """
     receipt = {
         "schema_version": 1,
         "evidence_class": "locked-public-source-complete-dependency-graph-refresh",
@@ -124,6 +205,32 @@ def _refresh_receipt(
 
 
 def prepare(root: Path, source_root: Path, skill_id: str, receipt_path: str) -> tuple[Path, dict[str, Any], int]:
+    """Prepare an exact source-bound graph and metadata update.
+
+    Parameters
+    ----------
+    root : Path
+        Collection checkout containing the catalog and current mirror.
+    source_root : Path
+        Parent directory of the locked upstream checkout.
+    skill_id : str
+        Unique catalog identifier to refresh.
+    receipt_path : str
+        New repository-relative JSON receipt under ``artifacts/``.
+
+    Returns
+    -------
+    tuple of Path, dict, int
+        Transaction directory, prepared journal, and one pending update. A
+        current mirror returns the root, an empty journal, and zero updates.
+
+    Raises
+    ------
+    ValueError
+        If inputs or staged resources disagree with the admitted graph or catalog.
+    OSError
+        If input reads or staging writes fail.
+    """
     if not receipt_path.startswith("artifacts/") or not receipt_path.endswith(".json"):
         raise ValueError("receipt must be new JSON under artifacts/")
     receipt_target = publication.checked_path(root, receipt_path)
@@ -156,6 +263,11 @@ def prepare(root: Path, source_root: Path, skill_id: str, receipt_path: str) -> 
         for relative, value in originals.items():
             if json.loads((root / relative).read_bytes()) != value:
                 raise ValueError("catalog input changed while staging")
+        registered = dependency_graphs.graph_for(
+            entry["source_repo"], entry["commit_sha"], entry["source_path"], root=root
+        )
+        if registered != graph:
+            raise ValueError("dependency graph registration changed while staging")
         catalog.write_json(stage / receipt_path, receipt)
 
     transaction, journal = publication.prepare(root, (*METADATA, entry["mirrored_path"], receipt_path), build)
@@ -163,6 +275,13 @@ def prepare(root: Path, source_root: Path, skill_id: str, receipt_path: str) -> 
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the argument parser for the graph refresh command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the selected skill, source root, receipt, and output mode.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, required=True)
     parser.add_argument("--skill-id", required=True)
@@ -173,6 +292,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Check or publish a qualified dependency graph refresh.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments excluding the script name. None uses the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for a published or current graph, one when check mode finds a
+        pending update, and two when validation or publication fails.
+    """
     args = build_parser().parse_args(argv)
     try:
         transaction, journal, count = prepare(ROOT, args.source_root.resolve(), args.skill_id, args.receipt)

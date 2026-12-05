@@ -1842,6 +1842,7 @@
         "docs/development-status.md",
         "docs/development.md",
         "tests/test_catalog_publication.py",
+        "tests/test_dependency_graph_refresh.py",
         "tools/_catalog_publication.py",
         "tools/_lib_b/io_utils.py"
       ]
@@ -2604,6 +2605,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/cocoindex-runtime-contracts/review.json",
         "sha256": "a3f1ddbcecd4ef81fa0e8956d343c35a0552dc77ef8cdc205d537ff90b9bec53"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/workflow-inventory-projection/review.json",
+        "sha256": "d1218a590de3878d90e387b32d8e0238980296542a63294b0a14f57c917bebb9"
       },
       "superseded_sources": [
         "docs/development-history.md",

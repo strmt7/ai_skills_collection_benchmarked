@@ -291,3 +291,34 @@ def test_dependency_graph_change_during_staging_fails_without_publishing(fixture
     assert calls == 2
     assert publication.signature(root / entry["mirrored_path"]) == before
     assert not (root / "artifacts/refresh.json").exists()
+
+
+@pytest.mark.parametrize("remove_registration", [False, True])
+def test_graph_registration_change_during_staging_preserves_current_catalog(fixture, monkeypatch, remove_registration):
+    """A graph registration change invalidates the staged dependency update."""
+    root, sources, _, _, entry, graph = fixture
+    before = {path: publication.signature(root / path) for path in (*METADATA, entry["mirrored_path"])}
+    registry = root / "data/dependency_graphs.json"
+    updated = {"graphs": [] if remove_registration else [{**graph, "id": "replacement-registration"}]}
+    original_copy = catalog.copy_sanitized_tree
+
+    def copy_then_change(*args, **kwargs):
+        original_copy(*args, **kwargs)
+        catalog.write_json(registry, updated)
+
+    monkeypatch.setattr(catalog, "copy_sanitized_tree", copy_then_change)
+    with pytest.raises(ValueError, match="dependency graph registration changed while staging"):
+        refresh.prepare(root, sources, "fixture", "artifacts/refresh.json")
+    assert {path: publication.signature(root / path) for path in before} == before
+    assert json.loads(registry.read_bytes()) == updated
+    assert not (root / "artifacts/refresh.json").exists()
+
+    monkeypatch.undo()
+    selected = graph if remove_registration else updated["graphs"][0]
+    catalog.write_json(registry, {"graphs": [selected]})
+    stage, journal, count = refresh.prepare(root, sources, "fixture", "artifacts/refresh.json")
+    assert count == 1
+    publication.publish(root, stage, journal)
+    records = json.loads((root / METADATA[0]).read_bytes())
+    assert records[0]["dependency_graph"] == selected["id"]
+    assert json.loads((root / "artifacts/refresh.json").read_bytes())["graph"] == selected

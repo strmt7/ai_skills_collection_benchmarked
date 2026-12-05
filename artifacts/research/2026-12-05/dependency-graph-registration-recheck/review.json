@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "228022f474d666f8b1621e5bde83f8a243914205",
+  "scope": "Recheck the graph registry while preparing a dependency refresh and document the dispatcher contracts.",
+  "source_sha256": {
+    "docs/dependency-graph-updates.md": "96905a793816fe36ed00c4f89d0eb914ba6ccfe8dbfc54b75178b1f53f6f6f43",
+    "docs/development-history.md": "fd7de34da04612b23bffe15c6c6eeed05f318419898d36e7ebff9332fd514c47",
+    "docs/development-status.md": "1022b41827f264863db6d96b8414f5e688284399628276f33ecd5364823bf6cc",
+    "tests/test_dependency_graph_refresh.py": "fa409f2361bca22c5eeb64812d31dbebb8cb860691a7c6ae0a592fb79a552d5d",
+    "tools/_lib_b/dependency_graphs.py": "580198c60ac74afc1dec7db3a97703c6f4b092f808ca230104ac8fcb51c91d72",
+    "tools/refresh_dependency_graph.py": "223d33e11f216f5974f7dab59f3221a344e78cb2b351cc4802aa679278c37574"
+  },
+  "artifacts": {
+    "controls.json": "f6165d0884e8986326e73ed20f2429848af8f03643822c99e6c4ad3d2daa41a7"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/refresh_dependency_graph.py",
+      "first_line": 1,
+      "last_line": 327,
+      "sha256": "223d33e11f216f5974f7dab59f3221a344e78cb2b351cc4802aa679278c37574"
+    },
+    {
+      "path": "tests/test_dependency_graph_refresh.py",
+      "first_line": 1,
+      "last_line": 324,
+      "sha256": "fa409f2361bca22c5eeb64812d31dbebb8cb860691a7c6ae0a592fb79a552d5d"
+    },
+    {
+      "path": "tools/_lib_b/dependency_graphs.py",
+      "first_line": 1,
+      "last_line": 165,
+      "sha256": "580198c60ac74afc1dec7db3a97703c6f4b092f808ca230104ac8fcb51c91d72"
+    }
+  ]
+}
