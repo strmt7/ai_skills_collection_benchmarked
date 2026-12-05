@@ -27,7 +27,8 @@ MAX_PACKAGE_DEPTH = 1
 MAX_CORE_XML_BYTES = 64 * 1024
 MAX_CORE_XML_NODES = 4096
 MAX_CORE_XML_DEPTH = 64
-SLIDE_HEADING = re.compile(r"^## Slide\s+(\d+)\s*$", re.MULTILINE)
+SLIDE_HEADING = re.compile(r"^## Slide[ \t]+([0-9]+)[ \t]*\r?$", re.MULTILINE)
+SPEAKER_NOTES_HEADING = re.compile(r"^### Speaker Notes[ \t]*\r?$", re.MULTILINE)
 
 
 @dataclass
@@ -105,8 +106,8 @@ def _tables(text: str) -> list[list[list[str]]]:
     return tables
 
 
-def _table(text: str, header: list[str]) -> list[list[str]] | None:
-    matching = [rows[1:] for rows in _tables(text) if rows and rows[0] == header]
+def _table(tables: list[list[list[str]]], header: list[str]) -> list[list[str]] | None:
+    matching = [rows[1:] for rows in tables if rows and rows[0] == header]
     return matching[0] if len(matching) == 1 else None
 
 
@@ -118,8 +119,8 @@ def _number(value: str, expected: str) -> bool:
     return actual.is_finite() and actual == Decimal(expected)
 
 
-def _category_values(text: str) -> bool:
-    rows = _table(text, ["Category", "Bar_series"])
+def _category_values(tables: list[list[list[str]]]) -> bool:
+    rows = _table(tables, ["Category", "Bar_series"])
     if rows is None or len(rows) != 2 or any(len(row) != 2 for row in rows):
         return False
     return (
@@ -130,8 +131,8 @@ def _category_values(text: str) -> bool:
     )
 
 
-def _xy_values(text: str) -> bool:
-    rows = _table(text, ["Series", "Point", "X", "Y"])
+def _xy_values(tables: list[list[list[str]]]) -> bool:
+    rows = _table(tables, ["Series", "Point", "X", "Y"])
     if rows is None or len(rows) != 2 or any(len(row) != 4 for row in rows):
         return False
     expected = [("1", "1.25", "-2.5"), ("2", "2.75", "0")]
@@ -143,32 +144,70 @@ def _xy_values(text: str) -> bool:
 
 
 def evaluate_markdown(text: str) -> dict[str, bool]:
-    """Compare slide-local content and numeric associations with authored facts."""
+    """Compare slide-local content and numeric associations with authored facts.
+
+    Parameters
+    ----------
+    text : str
+        Markdown emitted for the fixed three-slide retention fixture. Slide
+        labels and the speaker notes marker must occupy separate lines.
+
+    Returns
+    -------
+    dict[str, bool]
+        Independent content, numeric association and slide-order checks.
+
+    Raises
+    ------
+    ValueError
+        If the UTF-8 encoded Markdown exceeds the one MiB fixture budget.
+    """
     if len(text.encode("utf-8")) > MAX_MARKDOWN_BYTES:
         raise ValueError("retention Markdown exceeds the one MiB evaluation budget")
     headings = list(SLIDE_HEADING.finditer(text))
-    ids = [int(match.group(1)) for match in headings]
+    ids = [match.group(1).lstrip("0") or "0" for match in headings]
     slides = {}
-    for index, match in enumerate(headings):
+    for index, (identifier, match) in enumerate(zip(ids, headings, strict=True)):
         end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
-        slides[int(match.group(1))] = text[match.end() : end]
-    first, second, third = (slides.get(index, "") for index in (1, 2, 3))
-    body, marker, notes = first.partition("### Speaker Notes")
+        slides[identifier] = text[match.end() : end]
+    first, second, third = (slides.get(identifier, "") for identifier in ("1", "2", "3"))
+    notes_marker = SPEAKER_NOTES_HEADING.search(first)
+    body = first[: notes_marker.start()] if notes_marker else first
+    notes = first[notes_marker.end() :] if notes_marker else ""
+    body_tables, second_tables = _tables(body), _tables(second)
     return {
         "unicode_text": "Unicode control Alpha β Omega Ω" in body,
-        "table_cells": _table(body, ["Table_header_A", "Table_header_B"]) == [["Table_body_C", "Table_body_D"]],
-        "speaker_notes": bool(marker) and "Speaker_note_control_K26" in notes,
+        "table_cells": _table(body_tables, ["Table_header_A", "Table_header_B"]) == [["Table_body_C", "Table_body_D"]],
+        "speaker_notes": notes_marker is not None and "Speaker_note_control_K26" in notes,
         "grouped_text": "Grouped_text_control_δ" in second,
         "hyperlink": "[Reference_link_control](https://example.invalid/evidence)" in body,
-        "category_numeric_value": _category_values(second),
-        "xy_coordinates": _xy_values(second),
+        "category_numeric_value": _category_values(second_tables),
+        "xy_coordinates": _xy_values(second_tables),
         "office14_choice_text": "Office14_choice_text_control" in third,
-        "slide_heading_count": ids == [1, 2, 3],
+        "slide_heading_count": ids == ["1", "2", "3"],
     }
 
 
 def normalize_package(raw: bytes) -> bytes:
-    """Freeze outer and embedded workbook ZIP dates and core property dates."""
+    """Freeze outer and embedded workbook ZIP dates and core property dates.
+
+    Parameters
+    ----------
+    raw : bytes
+        SDK-generated fixture ZIP bytes.
+
+    Returns
+    -------
+    bytes
+        Normalized archive with deterministic member ordering and dates.
+
+    Raises
+    ------
+    ValueError
+        If the fixture exceeds archive limits or uses an unsupported member.
+    zipfile.BadZipFile
+        If the archive cannot be decoded.
+    """
     return _normalize_package(raw, _ArchiveBudget(), 0)
 
 
@@ -207,7 +246,24 @@ def _normalize_package(raw: bytes, budget: _ArchiveBudget, depth: int) -> bytes:
 
 
 def create_fixture(directory: Path) -> tuple[Path, dict[str, Any]]:
-    """Create the SDK-authored fixture; optional consumer packages load here only."""
+    """Create the SDK-authored fixture and its independent task definition.
+
+    Parameters
+    ----------
+    directory : Path
+        New destination directory for raw and normalized fixture files.
+
+    Returns
+    -------
+    tuple[Path, dict[str, Any]]
+        Normalized presentation path and the frozen authored facts with its
+        SHA-256 identity. Optional SDK dependencies load only here.
+
+    Raises
+    ------
+    OSError
+        If the destination cannot be created or written.
+    """
     from lxml import etree
     from pptx import Presentation
     from pptx.chart.data import CategoryChartData, XyChartData

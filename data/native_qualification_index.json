@@ -1861,8 +1861,6 @@
         "sha256": "8beaba64fa9a89df9b6a053ad06ca0d9a462586fc72cebb06afb1479ec50aa69"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_batch_c_utility_contracts.py",
         "tools/_lib_b/logging_utils.py",
         "tools/_lib_c/__init__.py",
@@ -1871,7 +1869,21 @@
         "tools/_lib_c/_schema.py",
         "tools/_overlay_inventory.py"
       ]
+    },
+    {
+      "id": "presentation-heading-retention-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/presentation-heading-retention-contracts/review.json",
+        "sha256": "e3a83058cc8409e69f7b549e7616feadaaafcc35469512168472f3d90bacbd70"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_pptx_retention.py",
+        "tools/_pptx_retention.py",
+        "tools/run_pptx_retention_controls.py"
+      ]
     }
   ],
-  "history_sha256": "de41da1136c8174e4278750e377fd8199a80f02794b6e38aef2a896ddedcff57"
+  "history_sha256": "c2c427218686d914879f7cd1a0b3ee73e3a084e405a6a4eff852735b322c6342"
 }

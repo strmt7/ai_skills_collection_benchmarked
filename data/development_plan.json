@@ -1782,6 +1782,11 @@
           "path": "artifacts/research/2026-12-05/streamed-progress-schema-contracts/review.json",
           "sha256": "8beaba64fa9a89df9b6a053ad06ca0d9a462586fc72cebb06afb1479ec50aa69",
           "scope": "Stream progress without buffering and preserve JSON boolean versus number constant identity."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/presentation-heading-retention-contracts/review.json",
+          "sha256": "e3a83058cc8409e69f7b549e7616feadaaafcc35469512168472f3d90bacbd70",
+          "scope": "Require line-local slide and notes headings, reuse parsed fixture tables, and document native callable contracts."
         }
       ]
     },

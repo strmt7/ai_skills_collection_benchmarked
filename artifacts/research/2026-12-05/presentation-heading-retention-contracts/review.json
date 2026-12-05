@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "e262ad9d3f48ac55999b3b754d6c14a2cb279c77",
+  "scope": "Require line-local slide and notes headings, reuse parsed fixture tables, and document native callable contracts.",
+  "source_sha256": {
+    "docs/development-history.md": "1e6f7bbad63524937c1579d962241ee7abcccf599916cba14b4cb4c2951968dc",
+    "docs/development-status.md": "f55fd7be5c98ce3ec5a3d167ceac573a90c3d1a6e1e6347ff4c87a1e09616174",
+    "tests/test_pptx_retention.py": "9bfbd34e279fddd70098700b7338074b2310f5ef2e5130946441f0448bb19409",
+    "tools/_pptx_retention.py": "953f137711bc71dae44125f2cccfa2003cd82e1e9d1a8f0f29678ccf2ba91193",
+    "tools/run_pptx_retention_controls.py": "a5c759d475bdcfd8472867c3148010924e6d98d9f53d661cd066d908d0a77969"
+  },
+  "artifacts": {
+    "controls.json": "fff605054e47ed3dcdffe0565ff68caf589cba683081b1b9e8cd1c65598c9dc6"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/_pptx_retention.py",
+      "first_line": 1,
+      "last_line": 292,
+      "sha256": "b5eefd484ec723d56f24dca4559ff6a8a3c937ab10f822fec97485648bcbff2b"
+    },
+    {
+      "path": "tools/run_pptx_retention_controls.py",
+      "first_line": 1,
+      "last_line": 469,
+      "sha256": "e3e92cca6cc73674f8d6ae1f2a56b5c682897d2ef2b3e1fe6871fdef267bc55d"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/_pptx_retention.py",
+      "first_line": 1,
+      "last_line": 348,
+      "sha256": "953f137711bc71dae44125f2cccfa2003cd82e1e9d1a8f0f29678ccf2ba91193"
+    },
+    {
+      "path": "tools/run_pptx_retention_controls.py",
+      "first_line": 1,
+      "last_line": 640,
+      "sha256": "a5c759d475bdcfd8472867c3148010924e6d98d9f53d661cd066d908d0a77969"
+    },
+    {
+      "path": "tests/test_pptx_retention.py",
+      "first_line": 256,
+      "last_line": 285,
+      "sha256": "9bfbd34e279fddd70098700b7338074b2310f5ef2e5130946441f0448bb19409"
+    }
+  ]
+}

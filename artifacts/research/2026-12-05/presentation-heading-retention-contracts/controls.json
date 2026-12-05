@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "e262ad9d3f48ac55999b3b754d6c14a2cb279c77",
+  "scope": "Require line-local slide and notes headings, reuse parsed fixture tables, and document native callable contracts.",
+  "execution_policy": {
+    "ok": true,
+    "source_revision": "e262ad9d3f48ac55999b3b754d6c14a2cb279c77",
+    "scoped_sources": [
+      {
+        "path": "tools/_pptx_retention.py",
+        "source_sha256": "b5eefd484ec723d56f24dca4559ff6a8a3c937ab10f822fec97485648bcbff2b",
+        "verified_matches": 12,
+        "source_manifest_sha256": "64414c3ffe789bcd43d39a8a6ea1d0060532128c831416b9ed4f98106ba5e848"
+      },
+      {
+        "path": "tools/run_pptx_retention_controls.py",
+        "source_sha256": "e3e92cca6cc73674f8d6ae1f2a56b5c682897d2ef2b3e1fe6871fdef267bc55d",
+        "verified_matches": 12,
+        "source_manifest_sha256": "64414c3ffe789bcd43d39a8a6ea1d0060532128c831416b9ed4f98106ba5e848"
+      },
+      {
+        "path": "tests/test_pptx_retention.py",
+        "source_sha256": "10483a89b040d8afa9e1a0154e8b28d6cef9ef87d1ad1d6dcdc496894a7d3ca9",
+        "verified_matches": 12,
+        "source_manifest_sha256": "64414c3ffe789bcd43d39a8a6ea1d0060532128c831416b9ed4f98106ba5e848"
+      },
+      {
+        "path": "tests/test_pptx_retention_runner.py",
+        "source_sha256": "21e246159d35415c484f49f7afa7ab9932432af64e7d1062a6b595a780ac1f15",
+        "verified_matches": 12,
+        "source_manifest_sha256": "64414c3ffe789bcd43d39a8a6ea1d0060532128c831416b9ed4f98106ba5e848"
+      }
+    ],
+    "official_primary_sources": [
+      {
+        "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+        "http_status": 200,
+        "native_sha256": "3facf6f9601c208a77d21f9b08e5e2b35e71d629ead47aa47dcd5f9230ccebba",
+        "reviewed_statements": [
+          "Office Open XML",
+          "Open Packaging Conventions"
+        ]
+      },
+      {
+        "url": "https://commonmark.org/help/",
+        "http_status": 200,
+        "native_sha256": "fd4692c806a0e8f46332ca2ee2dcf7a3e3ac4b01de1e3af84cbeb19749e428e0",
+        "reviewed_statements": [
+          "heading",
+          "link",
+          "blockquote"
+        ]
+      }
+    ],
+    "unqualified_source": {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/working-with-presentation-slides",
+      "http_status": 200,
+      "scope_eligible": false,
+      "used_for_claims": false
+    }
+  },
+  "native_semantic_replay": {
+    "schema_version": 1,
+    "preserved_semantic_cases": [
+      {
+        "case": "authored",
+        "output_sha256": "79d34002dc584c4630bfcb049fff5b53a86a4c5b99756d9fbaa90628ca5a7cb6"
+      },
+      {
+        "case": "numeric-equivalence",
+        "output_sha256": "79d34002dc584c4630bfcb049fff5b53a86a4c5b99756d9fbaa90628ca5a7cb6"
+      },
+      {
+        "case": "crlf",
+        "output_sha256": "79d34002dc584c4630bfcb049fff5b53a86a4c5b99756d9fbaa90628ca5a7cb6"
+      },
+      {
+        "case": "leading-zero",
+        "output_sha256": "79d34002dc584c4630bfcb049fff5b53a86a4c5b99756d9fbaa90628ca5a7cb6"
+      },
+      {
+        "case": "association-1",
+        "output_sha256": "3d3cf34b0dc080ffbd61d21b9e94f974989b316c5d287ad0fce6de0965054a5e"
+      },
+      {
+        "case": "association-2",
+        "output_sha256": "3d3cf34b0dc080ffbd61d21b9e94f974989b316c5d287ad0fce6de0965054a5e"
+      },
+      {
+        "case": "association-3",
+        "output_sha256": "18e62692a547f826bffd90e055099066152166ee89ff90cd33882484b4b8c9f0"
+      },
+      {
+        "case": "association-4",
+        "output_sha256": "18e62692a547f826bffd90e055099066152166ee89ff90cd33882484b4b8c9f0"
+      },
+      {
+        "case": "association-5",
+        "output_sha256": "18e62692a547f826bffd90e055099066152166ee89ff90cd33882484b4b8c9f0"
+      },
+      {
+        "case": "association-6",
+        "output_sha256": "3d3cf34b0dc080ffbd61d21b9e94f974989b316c5d287ad0fce6de0965054a5e"
+      },
+      {
+        "case": "association-7",
+        "output_sha256": "3d3cf34b0dc080ffbd61d21b9e94f974989b316c5d287ad0fce6de0965054a5e"
+      },
+      {
+        "case": "association-8",
+        "output_sha256": "1bdb575394b98f8d923fdfd7a1fd710ab32590a4f6a7284bb2e10575cdff634c"
+      },
+      {
+        "case": "association-9",
+        "output_sha256": "340ea26eb7b3bfbadbbd5ceae38a314bca36a8df0f356c4378690775646f9343"
+      },
+      {
+        "case": "association-10",
+        "output_sha256": "1147ba7f831a411b67d77af1fb0d2eb9baf6b72428ef8266cd2cce4f1d04cbea"
+      },
+      {
+        "case": "metadata-1",
+        "output_sha256": "2e63dbb7791751c51c3bbad468812e8d912a27749deec9cedd58b6ffdb4ffd8e"
+      },
+      {
+        "case": "metadata-2",
+        "output_sha256": "4b6e56c5d9d9259f992d3a11a1a1fc2484f92f64368503ab9f8213aefba4df09"
+      },
+      {
+        "case": "metadata-3",
+        "output_sha256": "8e716c9bce315c8f3e59daf8334e3af817173a755cd0ebb3c8c423a63b71719e"
+      },
+      {
+        "case": "metadata-4",
+        "output_sha256": "1c4b4bd3c3c2382161665238a61c34d3f3ffb6b0fc758d9b0fd9efb19ea4ea46"
+      },
+      {
+        "case": "metadata-5",
+        "output_sha256": "991c02aadbbf01e7c0d2fc0d4f9b298fc76927ca2e2f3f29acc9f15345e3aa15"
+      },
+      {
+        "case": "duplicate-tables",
+        "output_sha256": "1bdb575394b98f8d923fdfd7a1fd710ab32590a4f6a7284bb2e10575cdff634c"
+      }
+    ],
+    "newly_detected_heading_errors": [
+      "slide_heading_count",
+      "slide_heading_count",
+      "slide_heading_count",
+      "speaker_notes",
+      "speaker_notes"
+    ],
+    "table_parse_calls_before_after": [
+      3,
+      2
+    ],
+    "runner_runtime_ast_identical": true,
+    "unchanged_fixture_runtime_functions": [
+      "normalize_package",
+      "_normalize_package",
+      "create_fixture"
+    ],
+    "documented_callable_contracts": [
+      "tools/_pptx_retention.py:evaluate_markdown",
+      "tools/_pptx_retention.py:normalize_package",
+      "tools/_pptx_retention.py:create_fixture",
+      "tools/run_pptx_retention_controls.py:sha256",
+      "tools/run_pptx_retention_controls.py:regular_file",
+      "tools/run_pptx_retention_controls.py:write_json",
+      "tools/run_pptx_retention_controls.py:verify_source",
+      "tools/run_pptx_retention_controls.py:environment_versions",
+      "tools/run_pptx_retention_controls.py:invoke",
+      "tools/run_pptx_retention_controls.py:run_controls",
+      "tools/run_pptx_retention_controls.py:read_markdown",
+      "tools/run_pptx_retention_controls.py:check_result",
+      "tools/run_pptx_retention_controls.py:build_parser",
+      "tools/run_pptx_retention_controls.py:main"
+    ],
+    "cli_outcome_parity": [
+      {
+        "case": 0,
+        "exit_status": 0
+      },
+      {
+        "case": 1,
+        "exit_status": 2
+      },
+      {
+        "case": 2,
+        "exit_status": 2
+      }
+    ],
+    "model_attempts": 0,
+    "converter_executions": 0
+  },
+  "pristine_regression_failures": 6,
+  "pristine_regression_passes": 1,
+  "candidate_regression_passes": 7,
+  "historical_evidence_policy": "Prior results retain original controller and evaluator identities. No historical score was recomputed or replaced.",
+  "previous_cpu_distribution": {
+    "revision": "e262ad9d3f48ac55999b3b754d6c14a2cb279c77",
+    "build_python": "3.14.10",
+    "uv": "0.13.12",
+    "source_sha256": "48185c8aa85c49d6eaa07393b9ba0239be2d79e938be4865f5f35244ef294851",
+    "wheel_sha256": "5af7660da5bef256f98d13e0416746dbabcef981edd3ed02ce61fcd85a93efc9",
+    "exact_committed_source_members": 228,
+    "generated_source_members": 7,
+    "source_file_modes": {
+      "0o644": 235
+    },
+    "wheel_metadata_members": 4,
+    "offline_reproduced": true,
+    "wheel_matches_sdist_rebuild": true,
+    "offline_runtime_dependency_counts": {
+      "3.11.18": 7,
+      "3.14.10": 6
+    },
+    "locked_build_distributions": 29
+  },
+  "previous_cpu_syntax_audit": {
+    "collection_commit": "e262ad9d3f48ac55999b3b754d6c14a2cb279c77",
+    "python_versions": [
+      "3.12.14",
+      "3.14.10"
+    ],
+    "compiled_without_execution": true,
+    "raw_python_files": 1410,
+    "tracked_python_lines": 470500,
+    "raw_files_compiled": 1407,
+    "raw_templates_rendered_and_compiled": [
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/fastapi-router-py/assets/template.py",
+        "template_sha256": "e0bedb61bcf5174b986b92f8f57ff96ac1cdda49c1f3d6e4d198d1861571e1ed",
+        "rendered_sha256": "2790c92aeb18b94dcf81b32f91ff659bc101e31045ac637d107deacdc1d7fcba",
+        "compiled": true
+      },
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/pydantic-models-py/assets/template.py",
+        "template_sha256": "d4bc3052ee85670e5e6b63c56a1c282dc3d361021607b93b815cf2467f0b5e28",
+        "rendered_sha256": "6bb3feec8df58158f0fd24829a8f1370e4752d6eea8ffb6c5fb38ee09645af42",
+        "compiled": true
+      }
+    ],
+    "retained_upstream_syntax_errors": [
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py",
+        "scope": "mirrored_skills",
+        "line": 68,
+        "error_type": "SyntaxError"
+      }
+    ],
+    "scopes": {
+      "artifacts": {
+        "files": 157,
+        "inventory_lines": 25746,
+        "compiled": 157,
+        "warning_count": 0
+      },
+      "benchmarks": {
+        "files": 58,
+        "inventory_lines": 8816,
+        "compiled": 58,
+        "warning_count": 0
+      },
+      "maintained_skills": {
+        "files": 30,
+        "inventory_lines": 9590,
+        "compiled": 30,
+        "warning_count": 0
+      },
+      "mirrored_skills": {
+        "files": 745,
+        "inventory_lines": 327557,
+        "compiled": 742,
+        "warning_count": 0
+      },
+      "tests": {
+        "files": 228,
+        "inventory_lines": 43300,
+        "compiled": 228,
+        "warning_count": 0
+      },
+      "toolchains": {
+        "files": 1,
+        "inventory_lines": 96,
+        "compiled": 1,
+        "warning_count": 0
+      },
+      "tools": {
+        "files": 191,
+        "inventory_lines": 55395,
+        "compiled": 191,
+        "warning_count": 0
+      }
+    },
+    "source_inventory_sha256": "c58c652b73ca58bd658d133d8d7abedd56042bce4c313118840a9d00980c0908",
+    "other_source_formats": {
+      "node": "v26.13.1",
+      "pyyaml": "6.0.4",
+      "families": {
+        "javascript": {
+          "files": 63,
+          "inventory_lines": 15912,
+          "parsed": 61
+        },
+        "shell": {
+          "files": 121,
+          "inventory_lines": 30086,
+          "parsed": 119
+        },
+        "toml": {
+          "files": 7,
+          "inventory_lines": 231,
+          "parsed": 7
+        },
+        "typescript": {
+          "files": 12,
+          "inventory_lines": 859,
+          "parsed": 10
+        },
+        "yaml": {
+          "files": 338,
+          "inventory_lines": 30083,
+          "parsed": 323
+        }
+      },
+      "syntax_file_count": 541,
+      "syntax_line_count": 77171,
+      "diagnostic_counts": {
+        "javascript": 2,
+        "shell": 2,
+        "toml": 0,
+        "typescript": 2,
+        "yaml": 15
+      },
+      "report_sha256": "d44e9034230c1c365ad6ef4470fc46ebe05e675c0b2bee209472a0da8e279a11"
+    },
+    "exact_compiler_reports": {
+      "312": "81b3c1e8bd167031fcfc9e5f3e50ea85fff5888fd3f5ca8895b1e2b7fd78bd2f",
+      "314": "450079b06f6636b6b5f7f73ac5f4c51b7a534ee244288c1a91e500713e6bc915"
+    }
+  },
+  "previous_exact_source_census": {
+    "revision": "e262ad9d3f48ac55999b3b754d6c14a2cb279c77",
+    "reviewed": {
+      "matching_files": 169,
+      "matching_lines": 24487,
+      "fully_reviewed_files": 114
+    },
+    "source_files": 2020,
+    "source_lines": 552158,
+    "callables": {
+      "public_callables": 1220,
+      "with_docstrings": 705,
+      "with_parameter_section": 396,
+      "with_return_or_yield_section": 430
+    },
+    "entrypoints_missing_applicable_sections": 99,
+    "release_hold": true,
+    "incomplete_release_prerequisites": 10,
+    "tool_modules_parsed": 191,
+    "tool_module_lines_parsed": 55395,
+    "eager_import_cycles": [],
+    "native_report_sha256": {
+      "reviewed": "60718f56f56fde7cdbb168d40b45f43f6afa935b5e22e49fa206d7ab8add6ef4",
+      "callables": "ad63a3bf5fecc622f42a75c6dc7cbc70ee89cefb90217af94c5efa67e2170d5e",
+      "work-order": "16043dc15b0d37ce00989ea64f3cd694700dfc9b405b389f3f88911d891f3dfb",
+      "import-inventory": "b626d370ee89134c7d04b05c7fc6b8d262ece98b2ccc32dbc5300095e1164fef"
+    }
+  },
+  "previous_hosted_coverage": {
+    "revision": "e262ad9d3f48ac55999b3b754d6c14a2cb279c77",
+    "verified_shards": 5,
+    "source_files": 189
+  }
+}

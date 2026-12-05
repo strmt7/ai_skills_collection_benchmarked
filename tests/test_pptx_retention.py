@@ -253,3 +253,33 @@ def test_uppercase_workbook_extension_is_normalized():
     raw = normalize_package(_zip([("workbook.XLSX", _zip([("ok", b"x")]))]))
     with zipfile.ZipFile(io.BytesIO(raw)) as outer, zipfile.ZipFile(io.BytesIO(outer.read("workbook.XLSX"))) as inner:
         assert inner.getinfo("ok").date_time == (2026, 1, 1, 0, 0, 0)
+
+
+@pytest.mark.parametrize("replacement", ["## Slide\n1", "## Slide \n1", "## Slide\v1"])
+def test_slide_heading_must_be_on_one_line(replacement):
+    assert not evaluate_markdown(MARKDOWN.replace("## Slide 1", replacement))["slide_heading_count"]
+
+
+@pytest.mark.parametrize("replacement", ["text ### Speaker Notes", "### Speaker Notes suffix"])
+def test_speaker_notes_marker_must_be_a_complete_heading(replacement):
+    assert not evaluate_markdown(MARKDOWN.replace("### Speaker Notes", replacement))["speaker_notes"]
+
+
+def test_heading_line_endings_and_numeric_labels():
+    assert all(evaluate_markdown(MARKDOWN.replace("\n", "\r\n")).values())
+    assert all(evaluate_markdown(MARKDOWN.replace("## Slide 1", "## Slide 01")).values())
+    extra = MARKDOWN + "## Slide " + "9" * 30 + "\n"
+    assert not evaluate_markdown(extra)["slide_heading_count"]
+
+
+def test_table_parser_runs_once_per_relevant_section(monkeypatch):
+    original = retention._tables
+    calls = []
+
+    def observed(text):
+        calls.append(text)
+        return original(text)
+
+    monkeypatch.setattr(retention, "_tables", observed)
+    assert all(evaluate_markdown(MARKDOWN).values())
+    assert len(calls) == 2

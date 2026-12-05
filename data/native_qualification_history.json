@@ -2663,6 +2663,16 @@
         "docs/development-history.md",
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/streamed-progress-schema-contracts/review.json",
+        "sha256": "8beaba64fa9a89df9b6a053ad06ca0d9a462586fc72cebb06afb1479ec50aa69"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
     }
   ]
 }

@@ -57,11 +57,45 @@ runpy.run_path(str(script),run_name='__main__')
 
 
 def sha256(path: Path) -> str:
+    """Hash one retained fixture file.
+
+    Parameters
+    ----------
+    path : Path
+        Existing file to read.
+
+    Returns
+    -------
+    str
+        Lowercase SHA-256 hexadecimal digest.
+    """
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def regular_file(root: Path, name: str, checked_directories: set[Path] | None = None) -> Path:
-    """Check canonical paths and reject links; reuse parent checks within one scan."""
+    """Check canonical paths and reject linked resources.
+
+    Parameters
+    ----------
+    root : Path
+        Exact checkout or retained output root.
+    name : str
+        Canonical relative POSIX file path.
+    checked_directories : set[Path] or None
+        Optional parent-directory cache scoped to one inventory scan.
+
+    Returns
+    -------
+    Path
+        Existing regular file within the declared root.
+
+    Raises
+    ------
+    ValueError
+        If the location is noncanonical or contains linked or nonregular paths.
+    OSError
+        If required file metadata cannot be read.
+    """
     relative = PurePosixPath(name)
     if (
         not relative.parts
@@ -93,6 +127,15 @@ def regular_file(root: Path, name: str, checked_directories: set[Path] | None = 
 
 
 def write_json(path: Path, value: Any) -> None:
+    """Write the existing sorted-key JSON result format.
+
+    Parameters
+    ----------
+    path : Path
+        Destination within an existing owned directory.
+    value : Any
+        JSON-serializable fixture, manifest or result value.
+    """
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
@@ -116,7 +159,26 @@ def _git(root: Path, *args: str) -> bytes:
 
 
 def verify_source(root: Path, commit: str) -> dict[str, Any]:
-    """Verify all selected working files against an exact committed Git tree."""
+    """Verify all selected working files against an exact committed Git tree.
+
+    Parameters
+    ----------
+    root : Path
+        Source checkout root containing the fixed PPT Master package.
+    commit : str
+        Immutable 40-character Git commit at HEAD.
+
+    Returns
+    -------
+    dict[str, Any]
+        Selected commit, package tree, exact file identities and byte counts.
+
+    Raises
+    ------
+    ValueError
+        If the checkout, package inventory or working bytes differ from the
+        requested commit or exceed the declared limits.
+    """
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("source commit must be an immutable 40-character Git SHA")
     root = root.resolve()
@@ -175,6 +237,25 @@ def verify_source(root: Path, commit: str) -> dict[str, Any]:
 
 
 def environment_versions(lock: Path) -> dict[str, str]:
+    """Verify installed versions against the declared consumer cohort.
+
+    Parameters
+    ----------
+    lock : Path
+        Exact hashed consumer requirements file.
+
+    Returns
+    -------
+    dict[str, str]
+        Six required installed distribution names and versions.
+
+    Raises
+    ------
+    ValueError
+        If the declarations or installed versions differ from the cohort.
+    importlib.metadata.PackageNotFoundError
+        If a required distribution is absent.
+    """
     packages = {}
     for line in lock.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
@@ -192,7 +273,24 @@ def environment_versions(lock: Path) -> dict[str, str]:
 
 
 def invoke(command: list[str], workspace: Path, prefix: str, environment: dict[str, str]) -> tuple[int, dict[str, Any]]:
-    """Retain native output, including unsuccessful and timed-out invocations."""
+    """Retain native output, including unsuccessful and timed-out invocations.
+
+    Parameters
+    ----------
+    command : list[str]
+        Reviewed isolated Python invocation and its explicit arguments.
+    workspace : Path
+        Owned execution and log directory.
+    prefix : str
+        Unique prefix for stdout and stderr log filenames.
+    environment : dict[str, str]
+        Environment passed to the owned native process.
+
+    Returns
+    -------
+    tuple[int, dict[str, Any]]
+        Native exit status and process cleanup evidence.
+    """
     with (
         (workspace / f"{prefix}.stdout.log").open("xb") as stdout,
         (workspace / f"{prefix}.stderr.log").open("xb") as stderr,
@@ -205,6 +303,20 @@ def invoke(command: list[str], workspace: Path, prefix: str, environment: dict[s
 
 
 def run_controls(args: argparse.Namespace) -> dict[str, Any]:
+    """Run both declared converter versions on the same independent fixture.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Explicit baseline and candidate sources, commits, consumer lock and
+        new owned output directory.
+
+    Returns
+    -------
+    dict[str, Any]
+        Frozen input identities, native outcomes and per-component checks.
+        No model evaluation is performed.
+    """
     sources = [
         ("old", args.baseline_source.resolve(), args.baseline_commit),
         ("new", args.candidate_source.resolve(), args.candidate_commit),
@@ -312,6 +424,27 @@ def run_controls(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def read_markdown(output: Path, label: str) -> str:
+    """Read a retained conversion output within the fixture budget.
+
+    Parameters
+    ----------
+    output : Path
+        Owned result root.
+    label : str
+        Declared baseline or candidate result directory.
+
+    Returns
+    -------
+    str
+        UTF-8 Markdown, or an empty string when no output exists.
+
+    Raises
+    ------
+    ValueError
+        If the retained file exceeds the Markdown budget or fails file checks.
+    OSError
+        If the retained output cannot be read.
+    """
     path = output / label / "retention.md"
     if not path.exists():
         return ""
@@ -322,6 +455,23 @@ def read_markdown(output: Path, label: str) -> str:
 
 
 def check_result(output: Path) -> dict[str, Any]:
+    """Recompute component checks from retained exact inputs and outputs.
+
+    Parameters
+    ----------
+    output : Path
+        Result directory produced by this exact controller and evaluator.
+
+    Returns
+    -------
+    dict[str, Any]
+        Verified result containing both source versions.
+
+    Raises
+    ------
+    ValueError
+        If retained hashes, process receipts or semantic checks differ.
+    """
     result = json.loads((output / "result.json").read_text(encoding="utf-8"))
     if (
         not isinstance(result, dict)
@@ -408,6 +558,13 @@ def check_result(output: Path) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Declare the native fixture execution and retained-result check options.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for explicit sources, output and optional check-only mode.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline-source", type=Path)
     parser.add_argument("--baseline-commit")
@@ -425,6 +582,20 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run or verify a native fixture comparison and print its summary.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero when both executions complete and the candidate passes, one
+        for incomplete or failing controls, and two for invalid input.
+    """
     args = build_parser().parse_args(argv)
     try:
         if args.check:
