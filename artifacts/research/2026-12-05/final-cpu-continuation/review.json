@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "80aeb1782161ab2885defedec43171bf6289b8db",
+  "scope": "Refresh the exact CPU continuation inventory, bounded product-critical review queue and owner readiness requirements while preserving all historical and work-order evidence.",
+  "source_sha256": {
+    "docs/development-history.md": "08ccf1e6688589df05ace1e9a242ad413c2f830bdbf17d1f4fcb5f682f1a27cc",
+    "docs/development-status.md": "195313bebc67c9bdd3b2e9e6ee334c6e9dd6c94dc88cf6134b260d2785aed62b",
+    "docs/improvement-plan.md": "a6f2ca11a4a3cf8b2260eec71a8acb3b9e4490d7de23983399654c0be41ac40a"
+  },
+  "artifacts": {
+    "controls.json": "f26c0490bd71449ee52af6e135298298ed935407a7fbd4de781b61907c86e322"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": []
+}

@@ -1897,7 +1897,6 @@
         "sha256": "e2c83507c26337590040bbb589bd63d0b1959a6757738c3ec5bf96d96a2ca64f"
       },
       "sources": [
-        "docs/improvement-plan.md",
         "tests/test_code_review_coverage.py",
         "tests/test_development_plan_report.py",
         "tools/_bootstrap_archive.py",
@@ -1948,12 +1947,22 @@
         "sha256": "c951e48e77da90e5e296f7b02659812fd605c7f05df01527c3de9d3124ce8247"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_overlay_metadata_contracts.py",
         "tools/validate_improved_skills.py"
       ]
+    },
+    {
+      "id": "final-cpu-continuation",
+      "review": {
+        "path": "artifacts/research/2026-12-05/final-cpu-continuation/review.json",
+        "sha256": "ec249c6abd9a69a619524d0186322e5aec4e3edaa3ee2dc23d126aefb6d10d75"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md"
+      ]
     }
   ],
-  "history_sha256": "ba46cbdf15a34ec7176fd9d03ab51bb6cd6fccdfce8f2fbe9c62813927dd4682"
+  "history_sha256": "19506f2e953ecd309293f271d2e723074a972ebd3bcdffecd1cb7e495a08ce8e"
 }

@@ -2829,7 +2829,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/improvement-plan.md"
       ]
     },
     {
@@ -2866,6 +2867,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/upstream-skill-snapshot-index/review.json",
         "sha256": "1c76d8fd4c72ab5cc368221393d755455677dab3bf7e0f1a12f8f27239f70a6e"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/overlay-metadata-contracts/review.json",
+        "sha256": "c951e48e77da90e5e296f7b02659812fd605c7f05df01527c3de9d3124ce8247"
       },
       "superseded_sources": [
         "docs/development-history.md",

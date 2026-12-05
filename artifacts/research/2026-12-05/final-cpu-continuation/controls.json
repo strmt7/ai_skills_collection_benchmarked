@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "80aeb1782161ab2885defedec43171bf6289b8db",
+  "scope": "Refresh the exact CPU continuation inventory, bounded product-critical review queue and owner readiness requirements while preserving all historical and work-order evidence.",
+  "execution_policy": {
+    "ok": true,
+    "source_revision": "80aeb1782161ab2885defedec43171bf6289b8db",
+    "scoped_sources": [
+      {
+        "path": "docs/development-status.md",
+        "source_sha256": "09db7a60da88b66df1bb5b14ef758870558237b7dd63987653ba789bb45b068c",
+        "verified_matches": 12,
+        "source_manifest_sha256": "756fdebbf435a0ce7bd64f3fdd521b6d17a4ffd119ef3a1023e6a826fd4df4dd"
+      },
+      {
+        "path": "docs/development-history.md",
+        "source_sha256": "721196cf41b76a8c116b12358ee9387e3ad1ef17415661b5f16247f06d0116a8",
+        "verified_matches": 12,
+        "source_manifest_sha256": "756fdebbf435a0ce7bd64f3fdd521b6d17a4ffd119ef3a1023e6a826fd4df4dd"
+      },
+      {
+        "path": "docs/improvement-plan.md",
+        "source_sha256": "ae03fea398677275867629da58f79b41c0480a9aa0e5535f1f2096cb1e661515",
+        "verified_matches": 12,
+        "source_manifest_sha256": "756fdebbf435a0ce7bd64f3fdd521b6d17a4ffd119ef3a1023e6a826fd4df4dd"
+      },
+      {
+        "path": "data/development_plan.json",
+        "source_sha256": "7ad11ff2a7387537decbc92a9291695069f2ad147f58a99fe2d279b2125c0809",
+        "verified_matches": 12,
+        "source_manifest_sha256": "756fdebbf435a0ce7bd64f3fdd521b6d17a4ffd119ef3a1023e6a826fd4df4dd"
+      },
+      {
+        "path": "tools/report_development_plan.py",
+        "source_sha256": "b4cd83590b4842d247cf367794e07f7dce58c68493c24fb2e1f86e4cca5f5c3e",
+        "verified_matches": 12,
+        "source_manifest_sha256": "756fdebbf435a0ce7bd64f3fdd521b6d17a4ffd119ef3a1023e6a826fd4df4dd"
+      },
+      {
+        "path": "tools/report_code_review_coverage.py",
+        "source_sha256": "6ad0249a7a2ee82d55ed78a90e52732d8b344a77af3d5ced65a128ae046146f2",
+        "verified_matches": 12,
+        "source_manifest_sha256": "756fdebbf435a0ce7bd64f3fdd521b6d17a4ffd119ef3a1023e6a826fd4df4dd"
+      }
+    ]
+  },
+  "handoff_compaction": {
+    "moved_paragraphs": 3,
+    "preserved_link_occurrences": 3,
+    "original_moved_sha256": "cb0c54c91c5682521360ab5573f6bcd22a6305cc73c621723b5019b6aca42029",
+    "archive_prefix_sha256": "cb0c54c91c5682521360ab5573f6bcd22a6305cc73c621723b5019b6aca42029",
+    "previous_archive_sha256": "ceee9d3d920c05312d24769b2ef563305f155ccf55b8a637a957c27344f10ef7",
+    "kept_recent_paragraphs": 5,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "wordpiece_tokens_before": 8501,
+    "wordpiece_tokens_after": 8140
+  },
+  "work_order_formatting": {
+    "preserved_evidence_records": 316,
+    "semantic_sha256": "5a5ec74c8626c0839bb3e03ecce7d10c93d8fbb522573c37cf3f4f56d5f2e947",
+    "original_sha256": "7ad11ff2a7387537decbc92a9291695069f2ad147f58a99fe2d279b2125c0809",
+    "bytes_before": 116026
+  },
+  "exact_product_inventory": {
+    "catalog_skills": 673,
+    "categories": 15,
+    "contributing_repositories": 30,
+    "selected_entries": 80,
+    "locked_sources": 31,
+    "maintained_records": 35,
+    "maintained_declared_files": 230,
+    "repair_records": 34,
+    "scenario_templates": 718,
+    "dataset_tracks": 19,
+    "benchmark_registry_methods": 18,
+    "source_sha256": {
+      "data/skills_catalog.json": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+      "data/source_lock.json": "1b3a8c2615f839fbc8d1af9fbc115e6bdd15c050d90c2ceec3111c76efaf74e1",
+      "data/improved_skills_manifest.json": "d2181d82c1d2031d97127be597c8c6de06e04d02dc35a55874dd92feeceba45b",
+      "included/repaired/skills/manifest.json": "338c39e14d6a901aa2734752ecda78a28692993daa74924848de045ccee15c8f",
+      "data/benchmark_scenarios.json": "65189485147d0c24e66d2aad3f3dba948624650dc6b041bb8421aed7b6ecb5d3",
+      "data/external_benchmark_methods.json": "16576a7d28ee6c9d2bfe730a7c514a3a19b67578548c4773ed1582f450404326"
+    }
+  },
+  "bounded_cpu_review_queue": [
+    {
+      "path": "tools/build_catalog.py",
+      "lines": 2516,
+      "unreviewed_lines": 2516,
+      "report_sha256": "d6c6cc27f4222a8ed55d522da96c6302ed1520370dacc75cb33fb67d54d5e6a6"
+    },
+    {
+      "path": "tools/validate_catalog.py",
+      "lines": 788,
+      "unreviewed_lines": 788,
+      "report_sha256": "9a7bb5061d4dd9297b729d15c7bd5966c799a01e8a1464437a710fb9436b0c73"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "lines": 1431,
+      "unreviewed_lines": 1429,
+      "report_sha256": "176c23d2ef6fcd5a957beab5bdea97505981ffcda6c44866e7c5b0c0600c82f0"
+    },
+    {
+      "path": "tools/audit_skill_quality.py",
+      "lines": 309,
+      "unreviewed_lines": 274,
+      "report_sha256": "ee60075ede0345db5138c33ace94be274f3fec8f111cb8ff1011b9af6f61444c"
+    }
+  ],
+  "incomplete_release_prerequisites": [
+    {
+      "path": [
+        "P11",
+        "P3"
+      ],
+      "status": "active"
+    },
+    {
+      "path": [
+        "P11",
+        "P6"
+      ],
+      "status": "pending"
+    },
+    {
+      "path": [
+        "P11",
+        "P7"
+      ],
+      "status": "active"
+    },
+    {
+      "path": [
+        "P11",
+        "P8"
+      ],
+      "status": "held"
+    },
+    {
+      "path": [
+        "P11",
+        "P9"
+      ],
+      "status": "active"
+    },
+    {
+      "path": [
+        "P11",
+        "P10"
+      ],
+      "status": "pending"
+    },
+    {
+      "path": [
+        "P11",
+        "P6",
+        "P5"
+      ],
+      "status": "active"
+    },
+    {
+      "path": [
+        "P11",
+        "P6",
+        "P5",
+        "P4"
+      ],
+      "status": "active"
+    },
+    {
+      "path": [
+        "P11",
+        "P6",
+        "P5",
+        "P4",
+        "P1"
+      ],
+      "status": "active"
+    },
+    {
+      "path": [
+        "P11",
+        "P6",
+        "P5",
+        "P4",
+        "P2"
+      ],
+      "status": "active"
+    }
+  ],
+  "blocking_report_sha256": "8970bdaa4929c6ff5e602fb9fe986d92ef429a06e88a09af5318fa9b673e0695",
+  "exact_source_census": {
+    "revision": "80aeb1782161ab2885defedec43171bf6289b8db",
+    "reviewed": {
+      "matching_files": 201,
+      "matching_lines": 34362,
+      "fully_reviewed_files": 145
+    },
+    "source_files": 2023,
+    "source_lines": 554225,
+    "callables": {
+      "public_callables": 1221,
+      "with_docstrings": 758,
+      "with_parameter_section": 447,
+      "with_return_or_yield_section": 491
+    },
+    "entrypoints_missing_applicable_sections": 78,
+    "release_hold": true,
+    "incomplete_release_prerequisites": 10,
+    "tool_modules_parsed": 191,
+    "tool_module_lines_parsed": 56691,
+    "eager_import_cycles": [],
+    "native_report_sha256": {
+      "reviewed": "2cc4a3d9181a25158dde0000544566968b47f99ced5f98b0f9467b56c8762915",
+      "callables": "3cec57d30d124c33dc53612e90b92c72c84b134521e206dc1074856a85f54e5c",
+      "work-order": "8970bdaa4929c6ff5e602fb9fe986d92ef429a06e88a09af5318fa9b673e0695",
+      "import-inventory": "57098aefab3b2dd7de8fef0efc0aa8fb8d41acaba2be3a8496865522d3616869"
+    }
+  },
+  "exact_review_scope_breakdown": {
+    "revision": "80aeb1782161ab2885defedec43171bf6289b8db",
+    "recognized_source": {
+      "matching_files": 182,
+      "matching_lines": 32828,
+      "fully_reviewed_files": 130
+    },
+    "other_text": {
+      "matching_files": 19,
+      "matching_lines": 1534,
+      "fully_reviewed_files": 15
+    },
+    "all_reviewed_text": {
+      "matching_files": 201,
+      "matching_lines": 34362,
+      "fully_reviewed_files": 145
+    },
+    "source_inventory": {
+      "source_files": 2023,
+      "source_lines": 554225
+    },
+    "exact_inventory_report_sha256": "e97e66eb5915a9921c0d7ba67aeb210b6492d458ebdb5b6a7c466ac2cc7b0697"
+  },
+  "exact_review_by_directory": {
+    "revision": "80aeb1782161ab2885defedec43171bf6289b8db",
+    "by_directory": {
+      "(root)": {
+        "source_files": 4,
+        "source_lines": 320,
+        "matching_files": 1,
+        "matching_lines": 163,
+        "fully_reviewed_files": 1
+      },
+      ".github": {
+        "source_files": 51,
+        "source_lines": 4855,
+        "matching_files": 1,
+        "matching_lines": 108,
+        "fully_reviewed_files": 1
+      },
+      "artifacts": {
+        "source_files": 180,
+        "source_lines": 27495,
+        "matching_files": 21,
+        "matching_lines": 2616,
+        "fully_reviewed_files": 21
+      },
+      "benchmarks": {
+        "source_files": 77,
+        "source_lines": 10407,
+        "matching_files": 1,
+        "matching_lines": 191,
+        "fully_reviewed_files": 1
+      },
+      "included/improved": {
+        "source_files": 43,
+        "source_lines": 7502,
+        "matching_files": 8,
+        "matching_lines": 1506,
+        "fully_reviewed_files": 6
+      },
+      "included/repaired": {
+        "source_files": 40,
+        "source_lines": 8922,
+        "matching_files": 0,
+        "matching_lines": 0,
+        "fully_reviewed_files": 0
+      },
+      "included/skills": {
+        "source_files": 1197,
+        "source_lines": 392499,
+        "matching_files": 3,
+        "matching_lines": 858,
+        "fully_reviewed_files": 3
+      },
+      "tests": {
+        "source_files": 232,
+        "source_lines": 44420,
+        "matching_files": 47,
+        "matching_lines": 5498,
+        "fully_reviewed_files": 25
+      },
+      "toolchains": {
+        "source_files": 8,
+        "source_lines": 1114,
+        "matching_files": 0,
+        "matching_lines": 0,
+        "fully_reviewed_files": 0
+      },
+      "tools": {
+        "source_files": 191,
+        "source_lines": 56691,
+        "matching_files": 100,
+        "matching_lines": 21888,
+        "fully_reviewed_files": 72
+      }
+    },
+    "exact_inventory_report_sha256": "e97e66eb5915a9921c0d7ba67aeb210b6492d458ebdb5b6a7c466ac2cc7b0697"
+  },
+  "native_review_breakdown_sha256": "e757e1d6b6166b7a44b4495132993dcc46d2521d20c5781e5fc4de23449cdae3",
+  "previous_cpu_distribution": {
+    "revision": "80aeb1782161ab2885defedec43171bf6289b8db",
+    "build_python": "3.14.10",
+    "uv": "0.13.12",
+    "source_sha256": "9470a8844307ce4b1005281788c88d2de1e1c5cdbfca365710e20532e7e1e6fe",
+    "wheel_sha256": "90a8d9f06555d64d948969932e33419977c1b51c80e6296476a24379f95af855",
+    "exact_committed_source_members": 231,
+    "generated_source_members": 7,
+    "source_file_modes": {
+      "0o644": 238
+    },
+    "wheel_metadata_members": 4,
+    "offline_reproduced": true,
+    "wheel_matches_sdist_rebuild": true,
+    "offline_runtime_dependency_counts": {
+      "3.11.18": 7,
+      "3.14.10": 6
+    },
+    "locked_build_distributions": 29
+  },
+  "previous_cpu_syntax_audit": {
+    "collection_commit": "80aeb1782161ab2885defedec43171bf6289b8db",
+    "python_versions": [
+      "3.12.14",
+      "3.14.10"
+    ],
+    "compiled_without_execution": true,
+    "raw_python_files": 1413,
+    "tracked_python_lines": 472567,
+    "raw_files_compiled": 1410,
+    "raw_templates_rendered_and_compiled": [
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/fastapi-router-py/assets/template.py",
+        "template_sha256": "e0bedb61bcf5174b986b92f8f57ff96ac1cdda49c1f3d6e4d198d1861571e1ed",
+        "rendered_sha256": "2790c92aeb18b94dcf81b32f91ff659bc101e31045ac637d107deacdc1d7fcba",
+        "compiled": true
+      },
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/pydantic-models-py/assets/template.py",
+        "template_sha256": "d4bc3052ee85670e5e6b63c56a1c282dc3d361021607b93b815cf2467f0b5e28",
+        "rendered_sha256": "6bb3feec8df58158f0fd24829a8f1370e4752d6eea8ffb6c5fb38ee09645af42",
+        "compiled": true
+      }
+    ],
+    "retained_upstream_syntax_errors": [
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py",
+        "scope": "mirrored_skills",
+        "line": 68,
+        "error_type": "SyntaxError"
+      }
+    ],
+    "scopes": {
+      "artifacts": {
+        "files": 157,
+        "inventory_lines": 25746,
+        "compiled": 157,
+        "warning_count": 0
+      },
+      "benchmarks": {
+        "files": 58,
+        "inventory_lines": 8816,
+        "compiled": 58,
+        "warning_count": 0
+      },
+      "maintained_skills": {
+        "files": 30,
+        "inventory_lines": 9590,
+        "compiled": 30,
+        "warning_count": 0
+      },
+      "mirrored_skills": {
+        "files": 745,
+        "inventory_lines": 327557,
+        "compiled": 742,
+        "warning_count": 0
+      },
+      "tests": {
+        "files": 231,
+        "inventory_lines": 44071,
+        "compiled": 231,
+        "warning_count": 0
+      },
+      "toolchains": {
+        "files": 1,
+        "inventory_lines": 96,
+        "compiled": 1,
+        "warning_count": 0
+      },
+      "tools": {
+        "files": 191,
+        "inventory_lines": 56691,
+        "compiled": 191,
+        "warning_count": 0
+      }
+    },
+    "source_inventory_sha256": "9a655344589cf9243f0113c809864c282d1a739ce7c6448b13afb70cba00ad7a",
+    "other_source_formats": {
+      "node": "v26.13.1",
+      "pyyaml": "6.0.4",
+      "families": {
+        "javascript": {
+          "files": 63,
+          "inventory_lines": 15912,
+          "parsed": 61
+        },
+        "shell": {
+          "files": 121,
+          "inventory_lines": 30086,
+          "parsed": 119
+        },
+        "toml": {
+          "files": 7,
+          "inventory_lines": 231,
+          "parsed": 7
+        },
+        "typescript": {
+          "files": 12,
+          "inventory_lines": 859,
+          "parsed": 10
+        },
+        "yaml": {
+          "files": 338,
+          "inventory_lines": 30083,
+          "parsed": 323
+        }
+      },
+      "syntax_file_count": 541,
+      "syntax_line_count": 77171,
+      "diagnostic_counts": {
+        "javascript": 2,
+        "shell": 2,
+        "toml": 0,
+        "typescript": 2,
+        "yaml": 15
+      },
+      "report_sha256": "4115283d907095bd7ae12d82aec2c9d6d88cc7b099af4bda08d190bd39ad27c6"
+    },
+    "exact_compiler_reports": {
+      "312": "91c3b8ecf9f3fc640f5af2ae8b8faa7e666bce24fbfc3bc8cdfa90dca62b9812",
+      "314": "54f525de348a5f7ed52fdc891505fff5a892d6270d8189e32aa45091430928c0"
+    }
+  },
+  "previous_serial_cpu": {
+    "passed": 4112,
+    "skipped": 203,
+    "subtests": 6,
+    "coverage": {
+      "raw_bytes": 1233506,
+      "raw_sha256": "938aa2a86ff88b46ca96edad1010039d29f1fb51789f61cea3d69dc38d685e31",
+      "archive_sha256": "ddcb8a7a0fbe35ed4acffd2a93cc9d9e9762a760a65d0166a08c4a9ca0675e1c"
+    }
+  },
+  "previous_hosted_coverage": {
+    "revision": "80aeb1782161ab2885defedec43171bf6289b8db",
+    "verified_shards": 5,
+    "source_files": 189,
+    "verified_json_sha256": "20a6a241d298dbd1743cef59d6452f368f11be198d4bf8fea59e6cb9f202f7a9",
+    "coverage_job": 145760567369,
+    "workflow_runs": 10,
+    "ordinary_workflow_successes": 7,
+    "held_checks": 3,
+    "out_of_scope_native_qualification": []
+  },
+  "release_hold": true
+}

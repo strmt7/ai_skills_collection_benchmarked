@@ -16,8 +16,8 @@ preserves its original findings. Development uses one worker on `main`.
 
 ### Product, evidence and architecture
 
-Inventory refreshed on **3 December 2026** from published
-[`64ff3d3c`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/64ff3d3cca06992bdd40d374b7fa60f10ab984a0).
+Inventory counts refreshed on **5 December 2026** from published
+[`80aeb178`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/80aeb1782161ab2885defedec43171bf6289b8db).
 
 The useful product is a searchable collection of task-focused skill packages,
 with source provenance, explicit maintained overlays and evidence about their
@@ -29,7 +29,7 @@ and evaluates artifacts. These functions must remain distinguishable to users.
 | --- | --- | --- |
 | Catalog | 673 skills, 15 categories, 30 contributing repositories, 80 selected entries | Complete source, resource, currentness and supported-scope dispositions for every entry |
 | Locked sources | 31 locked sources with original mirrors and deterministic generation | Review all upstream changes; inclusion does not certify quality or safety |
-| Maintained candidates | 31 records and 182 declared files in the maintained-overlay manifest | Whole-skill readiness and independent model benefit; an overlay record is not a measured improvement |
+| Maintained candidates | 35 records and 230 declared files in the maintained-overlay manifest | Whole-skill readiness and independent model benefit; an overlay record is not a measured improvement |
 | Packaging repairs | 34 repair-manifest records plus two separate native-testing experiments | Keep packaging repair, functional correctness and model efficacy separate |
 | Scenario definitions | 718 templates across 19 dataset tracks | Independent executable tasks, original evaluators and actual runs |
 | Benchmark discovery | 18 registry methods at declared-source-probe stage | Qualified adapters and suite executions; historical smoke results are not suite scores |
@@ -828,6 +828,23 @@ independent change sets and keep release publication disabled.
    dispositions for P10, and the distribution and owner decisions for P11.
    Do not infer release readiness from local CPU checks. Record the actual
    artifact contents and applicable notices before any owner release decision.
+
+### Next bounded CPU review queue
+
+The exact gaps at [`80aeb178`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/80aeb1782161ab2885defedec43171bf6289b8db) prioritize product-critical maintained code. They are not evidence of defects or proof that all lines are in scope.
+
+| Source | Uncovered recognized lines | Next acceptance |
+| --- | ---: | --- |
+| `tools/build_catalog.py` | 2,516/2,516 | Review one responsibility and its consumer graph at a time; preserve the byte-identical catalog and generated routes. |
+| `tools/validate_catalog.py` | 788/788 | Review ordinary catalog diagnostics and public contracts; retain the independent source and overlay checks. |
+| `tools/package_skills.py` | 1,429/1,431 | Review ordinary package assembly and supported formats; retain the exact source and native consumer parity. |
+| `tools/audit_skill_quality.py` | 274/309 | Review ordinary quality-report metadata and stable outputs; leave held scanner and admission responsibilities outside scope. |
+
+Review one bounded unit after its source-bound retrieval. Add only reproduced corrections, preserve valid outputs, and bind exact reviewed ranges to results. Do not convert immutable mirrors into maintained code or reopen held cybersecurity work.
+
+After hardware access returns, first complete P1 and P2: qualify an instruction-clean, sanctioned signed-in runtime, then freeze the independent task and scoring contracts. Complete resource and revision dispositions in P3; perform development comparisons in P4, generalize in P5, and confirm on untouched tasks in P6. Keep P7 fresh-host and distribution requirements, P8 held work, P9 exact hosted acceptance and P10 whole-layout review distinct. P11 remains an owner readiness decision, not a release operation.
+
+[Exact continuation controls](../artifacts/research/2026-12-05/final-cpu-continuation/controls.json) retain all ten incomplete prerequisite paths alongside the source, runtime and review counts.
 
 ## P11 — exact-revision readiness evaluation, without releasing
 
