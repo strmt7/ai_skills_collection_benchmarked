@@ -16,6 +16,7 @@ ROW = re.compile(r"\(\s*([+-]?[0-9]+)\s*,\s*([0-9]+)\s*\)")
 
 
 def _parse_rows(lines: Iterable[str], label: str) -> dict[int, int]:
+    """Parse an iterable of complete result lines using labeled diagnostics."""
     records: dict[int, int] = {}
     for line_number, line in enumerate(lines, 1):
         match = ROW.fullmatch(line.strip())
@@ -54,19 +55,18 @@ def parse_rows(text: str, label: str) -> dict[int, int]:
 
 
 def _parse_file(path: Path, label: str) -> dict[int, int]:
+    """Stream UTF-8 records while preserving the text parser line boundaries."""
     with path.open(encoding="utf-8") as source:
         lines = (line for block in source for line in block.splitlines())
         return _parse_rows(lines, label)
 
 
 def _compare_rows(expected: dict[int, int], actual: dict[int, int]) -> list[str]:
-    errors = [f"missing jobId {job_id}" for job_id in sorted(expected.keys() - actual.keys())]
-    errors.extend(f"unexpected jobId {job_id}" for job_id in sorted(actual.keys() - expected.keys()))
-    errors.extend(
-        f"jobId {job_id}: expected {expected[job_id]}, got {actual[job_id]}"
-        for job_id in sorted(expected.keys() & actual.keys())
-        if expected[job_id] != actual[job_id]
-    )
+    """Collect differences in numeric order without sorting matching job IDs."""
+    errors = [f"missing jobId {job_id}" for job_id in sorted(key for key in expected if key not in actual)]
+    errors.extend(f"unexpected jobId {job_id}" for job_id in sorted(key for key in actual if key not in expected))
+    changed = sorted(job_id for job_id, count in expected.items() if job_id in actual and count != actual[job_id])
+    errors.extend(f"jobId {job_id}: expected {expected[job_id]}, got {actual[job_id]}" for job_id in changed)
     return errors
 
 

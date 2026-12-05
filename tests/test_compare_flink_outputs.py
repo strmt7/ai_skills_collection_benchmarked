@@ -1,4 +1,5 @@
 import json
+from collections.abc import Iterable
 
 import compare_flink_outputs as target
 import pytest
@@ -56,3 +57,29 @@ def test_cli_preserves_text_line_boundaries(tmp_path, capsys):
 
     assert target.main(["--expected", str(expected), "--actual", str(actual), "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["errors"] == []
+
+
+def test_only_differing_job_ids_are_sorted(monkeypatch):
+    sorted_sizes: list[int] = []
+
+    def record_sorted(values: Iterable[int]) -> list[int]:
+        result = sorted(values)
+        sorted_sizes.append(len(result))
+        return result
+
+    monkeypatch.setattr(target, "sorted", record_sorted, raising=False)
+    expected = {index: index for index in range(1000)}
+    actual = dict(expected)
+    assert target._compare_rows(expected, actual) == []
+    assert sorted_sizes == [0, 0, 0]
+
+    sorted_sizes.clear()
+    del actual[2]
+    actual[8] = 99
+    actual[1001] = 7
+    assert target._compare_rows(expected, actual) == [
+        "missing jobId 2",
+        "unexpected jobId 1001",
+        "jobId 8: expected 8, got 99",
+    ]
+    assert sorted_sizes == [1, 1, 1]

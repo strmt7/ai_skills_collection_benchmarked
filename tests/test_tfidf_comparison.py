@@ -109,3 +109,55 @@ def test_file_protocol_accepts_the_largest_finite_float(tmp_path: Path) -> None:
     path.write_text('{"score":1.7976931348623157e308}', encoding="utf-8")
 
     assert grader.load_bounded(path) == {"score": 1.7976931348623157e308}
+
+
+@pytest.mark.parametrize("expected", [None, 1, ["index", "search_results"]])
+def test_invalid_reference_type_has_consistent_value_error(expected: Any) -> None:
+    with pytest.raises(ValueError, match="trusted reference envelope"):
+        grader.compare(expected, {})
+
+
+class TrackingList(list[int]):
+    """Count indexed reads of otherwise ordinary comparison values."""
+
+    def __init__(self, values: list[int]) -> None:
+        super().__init__(values)
+        self.reads = 0
+
+    def __getitem__(self, index: Any) -> Any:
+        self.reads += 1
+        return super().__getitem__(index)
+
+
+class TrackingDict(dict[str, int]):
+    """Count value reads of otherwise ordinary comparison objects."""
+
+    def __init__(self, values: dict[str, int]) -> None:
+        super().__init__(values)
+        self.reads = 0
+
+    def __getitem__(self, key: str) -> int:
+        self.reads += 1
+        return super().__getitem__(key)
+
+
+def test_comparison_stops_list_reads_after_the_difference_limit() -> None:
+    expected = expected_output()
+    actual = expected_output()
+    expected["search_results"] = TrackingList([0] * 1000)
+    observed = TrackingList([1] * 1000)
+    actual["search_results"] = observed
+    errors = grader.compare(expected, actual)
+    assert errors == [f"$.search_results[{i}]: value or type differs" for i in range(100)]
+    assert expected["search_results"].reads == observed.reads == 100
+
+
+def test_comparison_stops_object_reads_after_the_difference_limit() -> None:
+    expected = expected_output()
+    actual = expected_output()
+    expected["index"]["document_frequencies"] = {f"term{i}": 0 for i in range(1000)}
+    observed = TrackingDict({f"term{i}": 1 for i in range(1000)})
+    actual["index"]["document_frequencies"] = observed
+    errors = grader.compare(expected, actual)
+    assert errors == [f"$.index.document_frequencies.term{i}: value or type differs" for i in range(100)]
+    assert observed.reads == 100

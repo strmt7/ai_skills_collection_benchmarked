@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "46225387fbb665f4f811ff8ed4cf84ee61b73f31",
+  "scope": "Reject invalid TF-IDF reference envelopes, stop value reads at the existing diagnostic cap, and sort only differing Flink job IDs.",
+  "source_sha256": {
+    "docs/development-history.md": "6d2fa69b0fc122e1e0491488ff8ff76a1d016b3da9b51e5517a369b446c00ee4",
+    "docs/development-status.md": "827d28418a312f243ed56ac8aea04b01a3d3dcca18dba53337276e68af049706",
+    "tests/test_compare_flink_outputs.py": "380136a3ed86794a80f0b9a07681c1429dd0e7a04197b70df7889df8a5eb2b0e",
+    "tests/test_tfidf_comparison.py": "fe53aea6bb29e9ec742db7e4f02e8a9b88d4b6f96eb5c4a7033d6c2df25b238f",
+    "tools/compare_flink_outputs.py": "52fc6a0feee3e05026506cda12fb383bf4125f4a3fd58280b1bfee8905687b65",
+    "tools/compare_tfidf_outputs.py": "ecaf76337241aed2ff69986b347daf302cba183c08f1c8116be2e812ee1b6305"
+  },
+  "artifacts": {
+    "controls.json": "a4547e5cfa13088917039923b6ace55fa2d55b1c90874f926095cf6778496294"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/compare_tfidf_outputs.py",
+      "first_line": 1,
+      "last_line": 186,
+      "sha256": "ae894d8724ee6cf9f7e86c620afa1dce782b208deada792e2087826b1b5afbf8"
+    },
+    {
+      "path": "tests/test_tfidf_comparison.py",
+      "first_line": 1,
+      "last_line": 111,
+      "sha256": "bec259e213042675b54930487428c6139f6c75139fdac796e044cecff59195bb"
+    },
+    {
+      "path": "tools/compare_flink_outputs.py",
+      "first_line": 1,
+      "last_line": 136,
+      "sha256": "d426279987ba29c47f83ccb1bb5cbe2b3b119ef87af93303259772f30084eb39"
+    },
+    {
+      "path": "tests/test_compare_flink_outputs.py",
+      "first_line": 1,
+      "last_line": 58,
+      "sha256": "0bb376b032919870402097d18fb7df60e72683544347595e81ae346ae4a1529b"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/compare_tfidf_outputs.py",
+      "first_line": 1,
+      "last_line": 200,
+      "sha256": "ecaf76337241aed2ff69986b347daf302cba183c08f1c8116be2e812ee1b6305"
+    },
+    {
+      "path": "tests/test_tfidf_comparison.py",
+      "first_line": 1,
+      "last_line": 163,
+      "sha256": "fe53aea6bb29e9ec742db7e4f02e8a9b88d4b6f96eb5c4a7033d6c2df25b238f"
+    },
+    {
+      "path": "tools/compare_flink_outputs.py",
+      "first_line": 1,
+      "last_line": 136,
+      "sha256": "52fc6a0feee3e05026506cda12fb383bf4125f4a3fd58280b1bfee8905687b65"
+    },
+    {
+      "path": "tests/test_compare_flink_outputs.py",
+      "first_line": 1,
+      "last_line": 85,
+      "sha256": "380136a3ed86794a80f0b9a07681c1429dd0e7a04197b70df7889df8a5eb2b0e"
+    }
+  ]
+}

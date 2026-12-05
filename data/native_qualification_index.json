@@ -1409,19 +1409,6 @@
       ]
     },
     {
-      "id": "benchmark-comparison-input-contracts",
-      "review": {
-        "path": "artifacts/research/2026-12-04/benchmark-comparison-input-contracts/review.json",
-        "sha256": "4457db60d4810ed068040dc89915b0fc699afba67c3ca8ed3454fa3e4885853c"
-      },
-      "sources": [
-        "tests/test_compare_flink_outputs.py",
-        "tests/test_tfidf_comparison.py",
-        "tools/compare_flink_outputs.py",
-        "tools/compare_tfidf_outputs.py"
-      ]
-    },
-    {
       "id": "auditable-callable-documentation",
       "review": {
         "path": "artifacts/research/2026-12-04/auditable-callable-documentation/review.json",
@@ -1928,11 +1915,24 @@
         "sha256": "75c959e028be5f732aaa3f4c7fd6946aae539971f27e931ffdbf70affaeb41b6"
       },
       "sources": [
+        "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "id": "numeric-comparator-traversal-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/numeric-comparator-traversal-contracts/review.json",
+        "sha256": "9d398ab3381f018d5ee34be5e75dda8d16f924d6bad75c9fb4d407f24eee03c2"
+      },
+      "sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/improvement-plan.md"
+        "tests/test_compare_flink_outputs.py",
+        "tests/test_tfidf_comparison.py",
+        "tools/compare_flink_outputs.py",
+        "tools/compare_tfidf_outputs.py"
       ]
     }
   ],
-  "history_sha256": "71b955a6f885a66cd738399724dca8a68ecc9981f8979659c6360bd4abf3c67f"
+  "history_sha256": "a168c2021f4ebe0fec4d4b49dd5bf2cded7b3b4b2647254b03ad952f4e34c599"
 }

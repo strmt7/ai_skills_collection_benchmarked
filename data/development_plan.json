@@ -1827,6 +1827,11 @@
           "path": "artifacts/research/2026-12-05/cpu-continuation-handoff/review.json",
           "sha256": "75c959e028be5f732aaa3f4c7fd6946aae539971f27e931ffdbf70affaeb41b6",
           "scope": "Refresh exact published CPU and source-review counts, archive completed integration records, and prioritize bounded continuation steps."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/numeric-comparator-traversal-contracts/review.json",
+          "sha256": "9d398ab3381f018d5ee34be5e75dda8d16f924d6bad75c9fb4d407f24eee03c2",
+          "scope": "Reject invalid TF-IDF reference envelopes, stop value reads at the existing diagnostic cap, and sort only differing Flink job IDs."
         }
       ]
     },

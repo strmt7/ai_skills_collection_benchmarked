@@ -12,6 +12,9 @@ import math
 from pathlib import Path
 from typing import Any, NoReturn
 
+MAX_DIFFERENCES = 100
+MAX_DEPTH = 32
+
 REQUIRED_INDEX_FIELDS = {
     "num_documents",
     "vocabulary",
@@ -36,23 +39,28 @@ def compare(expected: dict[str, Any], actual: Any) -> list[str]:
     Returns
     -------
     list[str]
-        Shape, type, or value differences in reference traversal order.
+        Up to 100 shape, type, or value differences in reference traversal order.
 
     Raises
     ------
     ValueError
         If the trusted reference envelope is incomplete or invalid.
     """
-    if set(expected) != {"index", "search_results"} or not isinstance(expected["index"], dict):
+    if (
+        not isinstance(expected, dict)
+        or set(expected) != {"index", "search_results"}
+        or not isinstance(expected["index"], dict)
+    ):
         raise ValueError("invalid trusted reference envelope")
     if set(expected["index"]) != REQUIRED_INDEX_FIELDS or not isinstance(expected["search_results"], list):
         raise ValueError("incomplete trusted reference structure")
     errors: list[str] = []
 
     def visit(left: Any, right: Any, path: str, depth: int) -> None:
-        if len(errors) >= 100:
+        """Append bounded differences without reading descendants after the limit."""
+        if len(errors) >= MAX_DIFFERENCES:
             return
-        if depth > 32:
+        if depth > MAX_DEPTH:
             errors.append(f"{path}: nesting limit exceeded")
         elif isinstance(left, dict):
             if not isinstance(right, dict):
@@ -61,6 +69,8 @@ def compare(expected: dict[str, Any], actual: Any) -> list[str]:
             if set(left) != set(right):
                 errors.append(f"{path}: object keys differ")
             for key, value in left.items():
+                if len(errors) >= MAX_DIFFERENCES:
+                    break
                 if key in right:
                     visit(value, right[key], f"{path}.{key}", depth + 1)
         elif isinstance(left, list):
@@ -70,6 +80,8 @@ def compare(expected: dict[str, Any], actual: Any) -> list[str]:
             if len(left) != len(right):
                 errors.append(f"{path}: list length differs ({len(left)} expected, {len(right)} actual)")
             for index in range(min(len(left), len(right))):
+                if len(errors) >= MAX_DIFFERENCES:
+                    break
                 visit(left[index], right[index], f"{path}[{index}]", depth + 1)
         elif type(left) is float:
             try:
@@ -109,6 +121,8 @@ def load_bounded(path: Path) -> Any:
         keys, or uses a decimal number that converts to a nonfinite float.
     OSError
         If the file cannot be read.
+    RecursionError
+        If JSON nesting exceeds the parser recursion limit.
     """
 
     def pairs(items: list[tuple[str, Any]]) -> dict[str, Any]:
