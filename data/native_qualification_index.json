@@ -1659,17 +1659,6 @@
       ]
     },
     {
-      "id": "development-work-order-paths",
-      "review": {
-        "path": "artifacts/research/2026-12-04/development-work-order-paths/review.json",
-        "sha256": "fc862bc27fbb6e7144c16ba326b208962326f9ed68cdc01c07256b39d6f3a1c0"
-      },
-      "sources": [
-        "tests/test_development_plan_report.py",
-        "tools/report_development_plan.py"
-      ]
-    },
-    {
       "id": "provider-validation-callable-contracts",
       "review": {
         "path": "artifacts/research/2026-12-04/provider-validation-callable-contracts/review.json",
@@ -1692,17 +1681,6 @@
       "sources": [
         "tests/test_deterministic_writes.py",
         "tools/_lib_b/io_utils.py"
-      ]
-    },
-    {
-      "id": "review-evidence-batch",
-      "review": {
-        "path": "artifacts/research/2026-12-04/review-evidence-batch/review.json",
-        "sha256": "315062291dce64e1316a7377dbe79941dd8978243e9a5efaff56fd52b1d57e52"
-      },
-      "sources": [
-        "tests/test_code_review_coverage.py",
-        "tools/report_code_review_coverage.py"
       ]
     },
     {
@@ -1889,16 +1867,6 @@
       ]
     },
     {
-      "id": "cpu-continuation-handoff",
-      "review": {
-        "path": "artifacts/research/2026-12-05/cpu-continuation-handoff/review.json",
-        "sha256": "75c959e028be5f732aaa3f4c7fd6946aae539971f27e931ffdbf70affaeb41b6"
-      },
-      "sources": [
-        "docs/improvement-plan.md"
-      ]
-    },
-    {
       "id": "numeric-comparator-traversal-contracts",
       "review": {
         "path": "artifacts/research/2026-12-05/numeric-comparator-traversal-contracts/review.json",
@@ -1918,11 +1886,7 @@
         "sha256": "419a285da0f16c299857b8da485949bf2d628c4c69fc0a0e6b0c35d0f3d8be60"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_normalize_release_sdist.py",
-        "tools/_bootstrap_archive.py",
-        "tools/build_crawl4ai_wheel_linux.py",
         "tools/cocoindex_tool.py",
         "tools/crawl4ai_runtime.py",
         "tools/crawl4ai_tool.py",
@@ -1932,7 +1896,25 @@
         "tools/setup_cocoindex_linux.py",
         "tools/setup_crawl4ai_linux.py"
       ]
+    },
+    {
+      "id": "review-report-scope-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/review-report-scope-contracts/review.json",
+        "sha256": "e2c83507c26337590040bbb589bd63d0b1959a6757738c3ec5bf96d96a2ca64f"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "tests/test_code_review_coverage.py",
+        "tests/test_development_plan_report.py",
+        "tools/_bootstrap_archive.py",
+        "tools/build_crawl4ai_wheel_linux.py",
+        "tools/report_code_review_coverage.py",
+        "tools/report_development_plan.py"
+      ]
     }
   ],
-  "history_sha256": "b1cbaac9bded3dae5a5b590d01f31b26b60b24404ad09374f055ace1ed340ce3"
+  "history_sha256": "da7b3dca3554bb04fc1756bc699f518868dc8e3735e07755ee3db04bb6fd67cc"
 }

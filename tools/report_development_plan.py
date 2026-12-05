@@ -34,14 +34,18 @@ def summarize(plan: object, task_id: str | None = None, *, blocking: bool = Fals
     -------
     dict
         Schema version, overall state, release hold, and selected tasks with
-        their direct prerequisites and requirement identifiers.
+        their direct prerequisites and independent requirement lists.
 
     Raises
     ------
     ValueError
-        If the work order is invalid, the selected task is absent, or
-        blocking paths were requested without selecting a task.
+        If the work order or direct selection arguments are invalid, the
+        task is absent, or blocking paths were requested without a task.
     """
+    if task_id is not None and (not isinstance(task_id, str) or not task_id.strip()):
+        raise ValueError("Task identifier must be nonempty text")
+    if type(blocking) is not bool:
+        raise ValueError("Blocking path selection must be boolean")
     if not isinstance(plan, dict) or type(plan.get("schema_version")) is not int or plan["schema_version"] != 1:
         raise ValueError("Expected a version 1 development work order")
     requirements, tasks = plan.get("requirements"), plan.get("tasks")
@@ -112,7 +116,7 @@ def summarize(plan: object, task_id: str | None = None, *, blocking: bool = Fals
                 "title": task["title"],
                 "status": task["status"],
                 "depends_on": [{"id": ref, "status": by_id[ref]["status"]} for ref in graph[name]],
-                "requirements": task["requirements"],
+                "requirements": list(task["requirements"]),
                 "next_action": task.get("next_action", ""),
             }
             for name, task in selected.items()

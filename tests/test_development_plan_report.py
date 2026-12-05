@@ -139,3 +139,23 @@ def test_work_order_cli_accepts_encoded_json_inputs(
     path.write_bytes(json.dumps(plan).encode(encoding))
     assert main(["--plan", str(path), "--json", "--task", "P2"]) == 0
     assert json.loads(capsys.readouterr().out) == summarize(plan, "P2")
+
+
+@pytest.mark.parametrize("task_id", [[], 1, ""])
+def test_direct_task_identifier_requires_nonempty_text(plan: dict[str, Any], task_id: Any) -> None:
+    with pytest.raises(ValueError, match="Task identifier must be nonempty text"):
+        summarize(plan, task_id)
+
+
+@pytest.mark.parametrize("blocking", [1, None])
+def test_direct_blocking_selection_requires_boolean(plan: dict[str, Any], blocking: Any) -> None:
+    with pytest.raises(ValueError, match="Blocking path selection must be boolean"):
+        summarize(plan, "P2", blocking=blocking)
+
+
+def test_summary_requirements_are_independent_of_the_source_plan(plan: dict[str, Any]) -> None:
+    result = summarize(plan, "P2")
+    result["tasks"][0]["requirements"].append("R3")
+    assert plan["tasks"][2]["requirements"] == ["R1", "R2"]
+    plan["tasks"][2]["requirements"].clear()
+    assert result["tasks"][0]["requirements"] == ["R1", "R2", "R3"]

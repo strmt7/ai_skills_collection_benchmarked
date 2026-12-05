@@ -1837,6 +1837,11 @@
           "path": "artifacts/research/2026-12-05/provider-setup-callable-contracts/review.json",
           "sha256": "419a285da0f16c299857b8da485949bf2d628c4c69fc0a0e6b0c35d0f3d8be60",
           "scope": "Standardize the input, return and error descriptions of 20 provider callables and review the unchanged local source normalizer."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/review-report-scope-contracts/review.json",
+          "sha256": "e2c83507c26337590040bbb589bd63d0b1959a6757738c3ec5bf96d96a2ca64f",
+          "scope": "Separate review denominators, validate gap cursors and independent work-order records, and retain exact prior doc-only source ranges."
         }
       ]
     },

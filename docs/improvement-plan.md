@@ -784,9 +784,13 @@ independent change sets and keep release publication disabled.
 
    ```sh
    python tools/report_development_plan.py --task P11 --blocking
-   python tools/report_code_review_coverage.py --revision HEAD --reviewed --summary
+   python tools/report_code_review_coverage.py --revision HEAD --reviewed --summary --review-breakdown
    python tools/report_code_review_coverage.py --revision HEAD --callable-contracts --summary
    ```
+
+   The review breakdown separates recognized source/build files from other
+   reviewed text. The original all-text totals remain available; do not use
+   them as the numerator of recognized source-line coverage.
 
 2. Prioritize maintained shared utilities and their callers, ordinary
    catalog and package interfaces, and the authored user and developer

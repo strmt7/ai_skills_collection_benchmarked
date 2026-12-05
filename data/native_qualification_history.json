@@ -2578,7 +2578,9 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/improvement-plan.md"
+        "docs/improvement-plan.md",
+        "tests/test_development_plan_report.py",
+        "tools/report_development_plan.py"
       ]
     },
     {
@@ -2609,7 +2611,9 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/documentation-guide.md"
+        "docs/documentation-guide.md",
+        "tests/test_code_review_coverage.py",
+        "tools/report_code_review_coverage.py"
       ]
     },
     {
@@ -2787,13 +2791,24 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/improvement-plan.md"
       ]
     },
     {
       "review": {
         "path": "artifacts/research/2026-12-05/numeric-comparator-traversal-contracts/review.json",
         "sha256": "9d398ab3381f018d5ee34be5e75dda8d16f924d6bad75c9fb4d407f24eee03c2"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/provider-setup-callable-contracts/review.json",
+        "sha256": "419a285da0f16c299857b8da485949bf2d628c4c69fc0a0e6b0c35d0f3d8be60"
       },
       "superseded_sources": [
         "docs/development-history.md",

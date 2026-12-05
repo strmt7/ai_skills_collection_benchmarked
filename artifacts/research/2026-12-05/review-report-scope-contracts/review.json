@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "a3896e459e3b7998921c54a00866cd8f0d6d9b8e",
+  "scope": "Separate review denominators, validate gap cursors and independent work-order records, and retain exact prior doc-only source ranges.",
+  "source_sha256": {
+    "docs/development-history.md": "8aeb9ac53959c10777781e648b145a32c9bbf2c3847446f0d17fdc1ca6d15f6f",
+    "docs/development-status.md": "a9bfd43a16ced2d70980f2570b6bb67dc7c6211ad7d37132e9c02c94639ffa93",
+    "docs/improvement-plan.md": "ae03fea398677275867629da58f79b41c0480a9aa0e5535f1f2096cb1e661515",
+    "tests/test_code_review_coverage.py": "5215e84fe015866696ed45f389507d3d0aaff53874f8c16c7723cdaaf4f4102b",
+    "tests/test_development_plan_report.py": "e109496def1617ef5d2ed48dad6fa6331635e1c0103255864da5fadad764f170",
+    "tools/_bootstrap_archive.py": "95e3c6ee00e0a5d0bc4b88f9170fe55273aa5bc85643cb09c931a578f20f97eb",
+    "tools/build_crawl4ai_wheel_linux.py": "d58272f12d8742aa8bab99d2cb4aad9cfa643a9ace3597d3c63907212277060a",
+    "tools/report_code_review_coverage.py": "6ad0249a7a2ee82d55ed78a90e52732d8b344a77af3d5ced65a128ae046146f2",
+    "tools/report_development_plan.py": "b4cd83590b4842d247cf367794e07f7dce58c68493c24fb2e1f86e4cca5f5c3e"
+  },
+  "artifacts": {
+    "controls.json": "1b3cf72df1146f19905ceea69d85b64178e6ed750654fbd775f212ca7539f968"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 1,
+      "last_line": 592,
+      "sha256": "47516dc485f81e147e48d2e21e4549a466a1f861783531b9d9b4376b551d9159"
+    },
+    {
+      "path": "tests/test_code_review_coverage.py",
+      "first_line": 1,
+      "last_line": 279,
+      "sha256": "3813369cb1a118332c0c8f8ec92f763aacc9dd25b4dd372ca393a5b64f05d1a2"
+    },
+    {
+      "path": "tools/report_development_plan.py",
+      "first_line": 1,
+      "last_line": 210,
+      "sha256": "a157593c222e03da08bbb9f3369f34bc03969eea01be44d01d8b0ed706889d12"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "first_line": 1,
+      "last_line": 141,
+      "sha256": "07fed753309b669702f9f29618fc0d24483c64c673fed3a04d44a940c5ca38f1"
+    },
+    {
+      "path": "tools/_bootstrap_archive.py",
+      "first_line": 1,
+      "last_line": 165,
+      "sha256": "95e3c6ee00e0a5d0bc4b88f9170fe55273aa5bc85643cb09c931a578f20f97eb"
+    },
+    {
+      "path": "tools/build_crawl4ai_wheel_linux.py",
+      "first_line": 1,
+      "last_line": 177,
+      "sha256": "d58272f12d8742aa8bab99d2cb4aad9cfa643a9ace3597d3c63907212277060a"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 1,
+      "last_line": 640,
+      "sha256": "6ad0249a7a2ee82d55ed78a90e52732d8b344a77af3d5ced65a128ae046146f2"
+    },
+    {
+      "path": "tests/test_code_review_coverage.py",
+      "first_line": 1,
+      "last_line": 328,
+      "sha256": "5215e84fe015866696ed45f389507d3d0aaff53874f8c16c7723cdaaf4f4102b"
+    },
+    {
+      "path": "tools/report_development_plan.py",
+      "first_line": 1,
+      "last_line": 214,
+      "sha256": "b4cd83590b4842d247cf367794e07f7dce58c68493c24fb2e1f86e4cca5f5c3e"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "first_line": 1,
+      "last_line": 161,
+      "sha256": "e109496def1617ef5d2ed48dad6fa6331635e1c0103255864da5fadad764f170"
+    },
+    {
+      "path": "tools/_bootstrap_archive.py",
+      "first_line": 1,
+      "last_line": 165,
+      "sha256": "95e3c6ee00e0a5d0bc4b88f9170fe55273aa5bc85643cb09c931a578f20f97eb"
+    },
+    {
+      "path": "tools/build_crawl4ai_wheel_linux.py",
+      "first_line": 1,
+      "last_line": 177,
+      "sha256": "d58272f12d8742aa8bab99d2cb4aad9cfa643a9ace3597d3c63907212277060a"
+    }
+  ]
+}

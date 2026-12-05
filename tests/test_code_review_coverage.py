@@ -277,3 +277,52 @@ def test_review_gaps_page_uses_literal_committed_sources_and_matching_ranges(tmp
         report.review_gaps(commit, scope, root=tmp_path, after="toolsp/unrelated.py")
     with pytest.raises(ValueError, match="path is absent"):
         report.review_gaps(commit, f"{scope}/missing.py", root=tmp_path)
+    for cursor in (
+        f"{scope}/missing.py",
+        complete,
+        f"{scope}/empty.py",
+        f"{scope}/binary.py",
+        f"{scope}/notes.md",
+        scope,
+    ):
+        with pytest.raises(ValueError, match="cursor is not an uncovered source file"):
+            report.review_gaps(commit, scope, root=tmp_path, after=cursor)
+
+
+def test_review_breakdown_separates_recognized_source_from_other_text(tmp_path: Path) -> None:
+    blob = b"first\nsecond\nthird\n"
+    digest = hashlib.sha256(blob).hexdigest()
+    reviewed = json.dumps(
+        {
+            "code_read_ranges": [
+                {"path": "tools/example.py", "sha256": digest, "first_line": 1, "last_line": 3},
+                {"path": "docs/example.md", "sha256": digest, "first_line": 1, "last_line": 2},
+            ]
+        }
+    ).encode()
+    review_path = "artifacts/review.json"
+    index = json.dumps(
+        {
+            "schema_version": 2,
+            "components": [{"review": {"path": review_path, "sha256": hashlib.sha256(reviewed).hexdigest()}}],
+            "historical_reviews": [],
+        }
+    ).encode()
+    for name, raw in {"tools/example.py": blob, "docs/example.md": blob, review_path: reviewed, INDEX: index}.items():
+        output = tmp_path / name
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(raw)
+    _fixture_git(tmp_path, "init", "-q", "--initial-branch", "main")
+    _fixture_git(tmp_path, "add", ".")
+    _fixture_git(tmp_path, "commit", "-qm", "Review scope fixture")
+    commit = _fixture_git(tmp_path, "rev-parse", "HEAD").decode().strip()
+
+    default = report.census(commit, root=tmp_path, include_reviews=True, summary=True)
+    expanded = report.census(commit, root=tmp_path, include_reviews=True, summary=True, review_breakdown=True)
+    assert expanded["reviews"].pop("breakdown") == {
+        "recognized_source": {"matching_files": 1, "matching_lines": 3, "fully_reviewed_files": 1},
+        "other_text": {"matching_files": 1, "matching_lines": 2, "fully_reviewed_files": 0},
+    }
+    assert expanded == default
+    with pytest.raises(ValueError, match="requires matching review counts"):
+        report.census(commit, root=tmp_path, review_breakdown=True)

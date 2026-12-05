@@ -282,6 +282,7 @@ def census(
     include_files: bool = False,
     include_reviews: bool = False,
     summary: bool = False,
+    review_breakdown: bool = False,
 ) -> dict[str, Any]:
     """Inventory files and optionally compare recorded reviews at a commit.
 
@@ -297,6 +298,9 @@ def census(
         Count the union of matching current source reviews when true.
     summary : bool
         Return totals with the counts of matching reviewed files and lines.
+    review_breakdown : bool
+        With include_reviews, separate recognized source from other reviewed
+        text, while retaining the existing all-text review totals.
 
     Returns
     -------
@@ -310,6 +314,8 @@ def census(
     subprocess.SubprocessError
         If Git cannot read the selected commit and its objects.
     """
+    if type(review_breakdown) is not bool or (review_breakdown and not include_reviews):
+        raise ValueError("Review breakdown requires matching review counts")
     commit = _resolve_commit(root, revision)
     objects = _tracked_objects(root, commit)
     by_directory: dict[str, Counter[str]] = defaultdict(Counter)
@@ -317,6 +323,7 @@ def census(
     ranges = review_ranges(root, commit) if include_reviews else {}
     reviewed_blobs = {oid for name, _, kind, oid in objects if kind == "blob" and name in ranges}
     reviewed = {}
+    recognized_reviewed: set[str] = set()
     files = []
     with _git_blobs(root, "exact source inventory") as worker:
         for name, mode, kind, oid in objects:
@@ -346,6 +353,8 @@ def census(
                 matched = covered_lines(ranges[name], digest, lines)
                 if matched:
                     reviewed[name] = {"lines": matched, "source_lines": lines, "complete": matched == lines}
+                    if review_breakdown and source:
+                        recognized_reviewed.add(name)
             if include_files:
                 files.append(
                     {
@@ -373,6 +382,21 @@ def census(
             "matching_lines": sum(row["lines"] for row in reviewed.values()),
             "fully_reviewed_files": sum(row["complete"] for row in reviewed.values()),
         }
+        if review_breakdown:
+
+            def scoped_totals(source_only: bool) -> dict[str, int]:
+                """Summarize one disjoint class of recorded text reviews."""
+                selected = [row for name, row in reviewed.items() if (name in recognized_reviewed) == source_only]
+                return {
+                    "matching_files": len(selected),
+                    "matching_lines": sum(row["lines"] for row in selected),
+                    "fully_reviewed_files": sum(row["complete"] for row in selected),
+                }
+
+            review_totals["breakdown"] = {
+                "recognized_source": scoped_totals(True),
+                "other_text": scoped_totals(False),
+            }
         if not summary:
             review_totals["files"] = dict(sorted(reviewed.items()))
         report["reviews"] = review_totals
@@ -395,7 +419,8 @@ def review_gaps(
     limit : int
         Maximum number of files returned, from 1 to 100.
     after : str or None
-        Last returned path from a previous page at the same commit and scope.
+        Last returned uncovered source path from a previous page at the
+        same commit and scope. Missing or fully reviewed cursors are invalid.
 
     Returns
     -------
@@ -425,29 +450,41 @@ def review_gaps(
     files: list[dict[str, Any]] = []
     next_after = None
     with _git_blobs(root, "exact review gap inventory") as worker:
-        for name, mode, kind, oid in sorted(objects):
-            if (after is not None and name <= after) or kind != "blob" or not _is_source(PurePosixPath(name), mode):
-                continue
+
+        def gap_row(name: str, mode: str, kind: str, oid: str) -> dict[str, Any] | None:
+            """Return the exact row when a committed source has uncovered lines."""
+            if kind != "blob" or not _is_source(PurePosixPath(name), mode):
+                return None
             data = _read_blob(worker, name, oid)
             lines = _text_lines(data)
             if not lines:
-                continue
+                return None
             digest = hashlib.sha256(data).hexdigest()
             gaps = list(_unreviewed_ranges(ranges.get(name, []), digest, lines))
             if not gaps:
+                return None
+            return {
+                "path": name,
+                "git_blob": oid,
+                "sha256": digest,
+                "lines": lines,
+                "unreviewed_ranges": [list(gap) for gap in gaps],
+            }
+
+        if after is not None:
+            cursor = next((item for item in objects if item[0] == after), None)
+            if cursor is None or gap_row(*cursor) is None:
+                raise ValueError(f"Review gap cursor is not an uncovered source file at {commit}: {after}")
+        for name, mode, kind, oid in sorted(objects):
+            if after is not None and name <= after:
+                continue
+            row = gap_row(name, mode, kind, oid)
+            if row is None:
                 continue
             if len(files) == limit:
                 next_after = files[-1]["path"]
                 break
-            files.append(
-                {
-                    "path": name,
-                    "git_blob": oid,
-                    "sha256": digest,
-                    "lines": lines,
-                    "unreviewed_ranges": [list(gap) for gap in gaps],
-                }
-            )
+            files.append(row)
     return {"schema_version": 1, "baseline_revision": commit, "scope": scope, "files": files, "next_after": next_after}
 
 
@@ -561,6 +598,11 @@ def main(argv: list[str] | None = None) -> int:
         "--callable-contracts", action="store_true", help="Count Python callable documentation sections"
     )
     report_type.add_argument("--review-gaps", metavar="PATH", help="List uncovered source intervals at a literal path")
+    parser.add_argument(
+        "--review-breakdown",
+        action="store_true",
+        help="With --reviewed, separate recognized source from other reviewed text",
+    )
     parser.add_argument("--limit", type=int, help="Maximum files per review gap page (default 12)")
     parser.add_argument("--after", metavar="PATH", help="Resume a review gap page after this file")
     args = parser.parse_args(argv)
@@ -570,6 +612,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--limit and --after require --review-gaps")
     if args.callable_contracts and args.files:
         parser.error("--files requires the source file inventory")
+    if args.review_breakdown and not args.reviewed:
+        parser.error("--review-breakdown requires --reviewed")
     try:
         if args.callable_contracts:
             result = callable_census(args.revision, summary=args.summary)
@@ -579,7 +623,11 @@ def main(argv: list[str] | None = None) -> int:
             )
         else:
             result = census(
-                args.revision, include_files=args.files, include_reviews=args.reviewed, summary=args.summary
+                args.revision,
+                include_files=args.files,
+                include_reviews=args.reviewed,
+                summary=args.summary,
+                review_breakdown=args.review_breakdown,
             )
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         print(json.dumps({"errors": [str(error)]}))
