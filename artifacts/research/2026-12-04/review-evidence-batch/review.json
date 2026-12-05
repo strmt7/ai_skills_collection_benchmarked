@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "63f8336236f43529b347bfac10ce84e96b619965",
+  "scope": "Load qualification evidence with one Git process per inventory and preserve the reports for both exact index layouts.",
+  "source_sha256": {
+    "docs/development-history.md": "5e1d53e03659ccc242fafe4d18ae72d537fe81546bdfac5e9b56a00e87f24b3a",
+    "docs/development-status.md": "e5cd0127a66255f5829c9f2f7d50ea1ad9e61239b3f90c631a8829a2338c4017",
+    "docs/documentation-guide.md": "9ebfb24d1f0250e0e8c092beb149de23181efa6b1640324b96772e859a4fb459",
+    "tests/test_code_review_coverage.py": "3813369cb1a118332c0c8f8ec92f763aacc9dd25b4dd372ca393a5b64f05d1a2",
+    "tools/report_code_review_coverage.py": "47516dc485f81e147e48d2e21e4549a466a1f861783531b9d9b4376b551d9159"
+  },
+  "artifacts": {
+    "controls.json": "822944ef4272da002ad53932941433728fdd7be1143ec713ac26081f4b21c764"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": [
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "first_line": 1,
+      "last_line": 592,
+      "sha256": "47516dc485f81e147e48d2e21e4549a466a1f861783531b9d9b4376b551d9159"
+    },
+    {
+      "path": "tests/test_code_review_coverage.py",
+      "first_line": 1,
+      "last_line": 279,
+      "sha256": "3813369cb1a118332c0c8f8ec92f763aacc9dd25b4dd372ca393a5b64f05d1a2"
+    }
+  ]
+}

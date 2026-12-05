@@ -10,6 +10,8 @@ import re
 import subprocess
 from collections import Counter, defaultdict
 from collections.abc import Iterator
+from contextlib import contextmanager
+from os import fsencode
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -116,51 +118,53 @@ def review_ranges(root: Path, commit: str) -> dict[str, list[tuple[str, int, int
         If Git cannot read a required committed input.
     """
 
-    def read(path: str, expected_digest: str | None = None) -> dict[str, Any]:
-        raw = _git(root, "show", f"{commit}:{relative_path(path)}")
-        if expected_digest is not None and hashlib.sha256(raw).hexdigest() != expected_digest:
-            raise ValueError(f"Qualification bytes differ: {path}")
-        value = strict_json(raw.decode("utf-8"))
-        if not isinstance(value, dict):
-            raise ValueError(f"Expected a qualification document: {path}")
-        return value
+    with _git_blobs(root, "qualification review inventory") as worker:
 
-    index = read(INDEX)
-    components, historical = qualification_sections(index, lambda digest: read(HISTORY, digest))
-    references: dict[str, str] = {}
-    for row in (*components, *historical):
-        if not isinstance(row, dict):
-            raise ValueError("Invalid qualification review record")
-        reference = row.get("review")
-        if not isinstance(reference, dict) or set(reference) != {"path", "sha256"}:
-            raise ValueError("A review requires its exact path and digest")
-        path, digest = relative_path(reference["path"]), reference["sha256"]
-        if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
-            raise ValueError(f"Invalid qualification digest: {path}")
-        if references.setdefault(path, digest) != digest:
-            raise ValueError(f"Qualification index has conflicting review identities: {path}")
+        def read(path: str, expected_digest: str | None = None) -> dict[str, Any]:
+            raw = _read_blob(worker, path, f"{commit}:{relative_path(path)}", exact_oid=False)
+            if expected_digest is not None and hashlib.sha256(raw).hexdigest() != expected_digest:
+                raise ValueError(f"Qualification bytes differ: {path}")
+            value = strict_json(raw.decode("utf-8"))
+            if not isinstance(value, dict):
+                raise ValueError(f"Expected a qualification document: {path}")
+            return value
 
-    ranges: dict[str, list[tuple[str, int, int]]] = defaultdict(list)
-    for path, digest in references.items():
-        review = read(path, digest)
-        records = review.get("code_read_ranges", [])
-        if not isinstance(records, list):
-            raise ValueError(f"Expected a list of source review ranges: {path}")
-        for record in records:
-            if not isinstance(record, dict) or not {"path", "sha256", "first_line", "last_line"} <= record.keys():
-                raise ValueError(f"Invalid source review range in {path}")
-            source, identity = relative_path(record["path"]), record["sha256"]
-            first, last = record["first_line"], record["last_line"]
-            if (
-                not isinstance(identity, str)
-                or not re.fullmatch(r"[a-f0-9]{64}", identity)
-                or type(first) is not int
-                or type(last) is not int
-                or not 1 <= first <= last
-            ):
-                raise ValueError(f"Invalid source review range: {source}")
-            ranges[source].append((identity, first, last))
-    return ranges
+        index = read(INDEX)
+        components, historical = qualification_sections(index, lambda digest: read(HISTORY, digest))
+        references: dict[str, str] = {}
+        for row in (*components, *historical):
+            if not isinstance(row, dict):
+                raise ValueError("Invalid qualification review record")
+            reference = row.get("review")
+            if not isinstance(reference, dict) or set(reference) != {"path", "sha256"}:
+                raise ValueError("A review requires its exact path and digest")
+            path, digest = relative_path(reference["path"]), reference["sha256"]
+            if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+                raise ValueError(f"Invalid qualification digest: {path}")
+            if references.setdefault(path, digest) != digest:
+                raise ValueError(f"Qualification index has conflicting review identities: {path}")
+
+        ranges: dict[str, list[tuple[str, int, int]]] = defaultdict(list)
+        for path, digest in references.items():
+            review = read(path, digest)
+            records = review.get("code_read_ranges", [])
+            if not isinstance(records, list):
+                raise ValueError(f"Expected a list of source review ranges: {path}")
+            for record in records:
+                if not isinstance(record, dict) or not {"path", "sha256", "first_line", "last_line"} <= record.keys():
+                    raise ValueError(f"Invalid source review range in {path}")
+                source, identity = relative_path(record["path"]), record["sha256"]
+                first, last = record["first_line"], record["last_line"]
+                if (
+                    not isinstance(identity, str)
+                    or not re.fullmatch(r"[a-f0-9]{64}", identity)
+                    or type(first) is not int
+                    or type(last) is not int
+                    or not 1 <= first <= last
+                ):
+                    raise ValueError(f"Invalid source review range: {source}")
+                ranges[source].append((identity, first, last))
+        return ranges
 
 
 def covered_lines(ranges: list[tuple[str, int, int]], digest: str, line_count: int) -> int:
@@ -225,14 +229,48 @@ def _tracked_objects(root: Path, commit: str, *prefixes: str) -> list[tuple[str,
     return objects
 
 
-def _read_blob(worker: subprocess.Popen[bytes], name: str, oid: str) -> bytes:
+@contextmanager
+def _git_blobs(root: Path, purpose: str) -> Iterator[subprocess.Popen[bytes]]:
+    """Keep one Git object reader for a complete inventory."""
+    with subprocess.Popen(
+        ["git", "-C", str(root), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    ) as worker:
+        try:
+            yield worker
+        except BaseException:
+            worker.kill()
+            raise
+        assert worker.stdin is not None
+        worker.stdin.close()
+        try:
+            exit_code = worker.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            worker.kill()
+            raise
+        if exit_code:
+            raise ValueError(f"Git did not complete the {purpose}")
+
+
+def _read_blob(worker: subprocess.Popen[bytes], name: str, reference: str, *, exact_oid: bool = True) -> bytes:
+    """Read and validate a single Git batch response for an object or revision path."""
     assert worker.stdin is not None and worker.stdout is not None
-    worker.stdin.write(oid.encode("ascii") + b"\n")
+    if "\n" in reference or "\0" in reference:
+        raise ValueError(f"Invalid Git object reference for {name}")
+    request = fsencode(reference)
+    worker.stdin.write(request + b"\n")
     worker.stdin.flush()
-    observed, object_kind, length = worker.stdout.readline().decode("ascii").split()
+    header = worker.stdout.readline()
+    if header == request + b" missing\n":
+        raise ValueError(f"Git object is missing for {name}")
+    parts = header.split()
+    if len(parts) != 3 or parts[1] != b"blob" or not parts[2].isdigit():
+        raise ValueError(f"Git returned different object bytes for {name}")
+    observed, _, length = parts
+    if exact_oid and observed != request:
+        raise ValueError(f"Git returned different object bytes for {name}")
     size = int(length)
     data = worker.stdout.read(size)
-    if observed != oid or object_kind != "blob" or len(data) != size or worker.stdout.read(1) != b"\n":
+    if len(data) != size or worker.stdout.read(1) != b"\n":
         raise ValueError(f"Git returned different object bytes for {name}")
     return data
 
@@ -280,10 +318,7 @@ def census(
     reviewed_blobs = {oid for name, _, kind, oid in objects if kind == "blob" and name in ranges}
     reviewed = {}
     files = []
-    with subprocess.Popen(
-        ["git", "-C", str(root), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
-    ) as worker:
-        assert worker.stdin is not None and worker.stdout is not None
+    with _git_blobs(root, "exact source inventory") as worker:
         for name, mode, kind, oid in objects:
             path = PurePosixPath(name)
             directory = "/".join(path.parts[:2]) if name.startswith("included/") else path.parts[0]
@@ -322,9 +357,6 @@ def census(
                         "source_or_build_configuration": source and lines is not None,
                     }
                 )
-        worker.stdin.close()
-        if worker.wait(timeout=10):
-            raise ValueError("Git did not complete the exact source inventory")
     report = {
         "schema_version": 1,
         "baseline_revision": commit,
@@ -392,9 +424,7 @@ def review_gaps(
     ranges = review_ranges(root, commit)
     files: list[dict[str, Any]] = []
     next_after = None
-    with subprocess.Popen(
-        ["git", "-C", str(root), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
-    ) as worker:
+    with _git_blobs(root, "exact review gap inventory") as worker:
         for name, mode, kind, oid in sorted(objects):
             if (after is not None and name <= after) or kind != "blob" or not _is_source(PurePosixPath(name), mode):
                 continue
@@ -418,10 +448,6 @@ def review_gaps(
                     "unreviewed_ranges": [list(gap) for gap in gaps],
                 }
             )
-        assert worker.stdin is not None
-        worker.stdin.close()
-        if worker.wait(timeout=10):
-            raise ValueError("Git did not complete the exact review gap inventory")
     return {"schema_version": 1, "baseline_revision": commit, "scope": scope, "files": files, "next_after": next_after}
 
 
@@ -468,9 +494,7 @@ def callable_census(revision: str, *, root: Path = ROOT, summary: bool = False) 
     entrypoint_count = 0
     entrypoint_modules: set[str] = set()
     missing: list[str] = []
-    with subprocess.Popen(
-        ["git", "-C", str(root), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
-    ) as worker:
+    with _git_blobs(root, "callable inventory") as worker:
         for name, mode, kind, oid in _tracked_objects(root, commit, *CALLABLE_ROOTS):
             if kind != "blob" or mode == "120000" or not name.endswith(".py"):
                 continue
@@ -497,10 +521,6 @@ def callable_census(revision: str, *, root: Path = ROOT, summary: bool = False) 
                     )
                     if not outputs or (takes_arguments and not parameters):
                         missing.append(f"{name}:{identifier}")
-        assert worker.stdin is not None
-        worker.stdin.close()
-        if worker.wait(timeout=10):
-            raise ValueError("Git did not complete the callable inventory")
     result: dict[str, Any] = {
         "schema_version": 1,
         "baseline_revision": commit,

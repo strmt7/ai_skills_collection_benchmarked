@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "collection_source_revision": "63f8336236f43529b347bfac10ce84e96b619965",
+  "scope": "Load qualification evidence with one Git process per inventory and preserve the reports for both exact index layouts.",
+  "execution_policy": {
+    "ok": true,
+    "sources": [
+      {
+        "source": "https://git-scm.com/docs/git-cat-file",
+        "http_status": 200,
+        "exact_execution_policy_passed": true
+      }
+    ]
+  },
+  "official_primary_sources": [
+    {
+      "url": "https://git-scm.com/docs/git-cat-file",
+      "sha256": "f675197002043c9d12c306a20d2a5d2595b1cdbffbea9c8b4ab69f41202be63f",
+      "http_status": 200,
+      "reviewed_statements": [
+        "--batch",
+        "objecttype",
+        "objectsize",
+        "linefeed",
+        "missing"
+      ]
+    }
+  ],
+  "native_git_versions": [
+    "git version 2.47.3",
+    "git version 2.56.1"
+  ],
+  "successful_reports_and_error_statuses_match": true,
+  "exact_source_sha256": {
+    "baseline": "4a4d9b87200ded2f85a3ec373b9004dbd33fc119e5f056ba376efe4cd91980e0",
+    "candidate": "47516dc485f81e147e48d2e21e4549a466a1f861783531b9d9b4376b551d9159"
+  },
+  "native_cli_cases": [
+    {
+      "revision": "27a919b9f79bc769229dc309e572f297c8d308fb",
+      "scenario": "gaps",
+      "exit_code": 0,
+      "stdout_sha256": "0c45dab553efcc7ca32c142588a6f7197f56daeca3397b43f435020e19c7aa95",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_processes_baseline": 210,
+      "git_processes_candidate": 4,
+      "git_operations_baseline": {
+        "cat-file": 1,
+        "ls-tree": 1,
+        "rev-parse": 1,
+        "show": 207
+      },
+      "git_operations_candidate": {
+        "cat-file": 2,
+        "ls-tree": 1,
+        "rev-parse": 1
+      }
+    },
+    {
+      "revision": "27a919b9f79bc769229dc309e572f297c8d308fb",
+      "scenario": "gaps_next",
+      "exit_code": 0,
+      "stdout_sha256": "7c1c9ef67585ffe894963879246d3deb1d04b531de6c1fb5d214db9cbdca0e38",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_processes_baseline": 210,
+      "git_processes_candidate": 4,
+      "git_operations_baseline": {
+        "cat-file": 1,
+        "ls-tree": 1,
+        "rev-parse": 1,
+        "show": 207
+      },
+      "git_operations_candidate": {
+        "cat-file": 2,
+        "ls-tree": 1,
+        "rev-parse": 1
+      }
+    },
+    {
+      "revision": "27a919b9f79bc769229dc309e572f297c8d308fb",
+      "scenario": "reviewed",
+      "exit_code": 0,
+      "stdout_sha256": "279965cf7f6741c28af081352f916461be7a86e3ee51ea1a73c1b0083c697a62",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_processes_baseline": 210,
+      "git_processes_candidate": 4,
+      "git_operations_baseline": {
+        "cat-file": 1,
+        "ls-tree": 1,
+        "rev-parse": 1,
+        "show": 207
+      },
+      "git_operations_candidate": {
+        "cat-file": 2,
+        "ls-tree": 1,
+        "rev-parse": 1
+      }
+    },
+    {
+      "revision": "27a919b9f79bc769229dc309e572f297c8d308fb",
+      "scenario": "census",
+      "exit_code": 0,
+      "stdout_sha256": "26d59f6afbd64146dc484c2f60a0ace7af722ee2a6083dd10bc05ba77710e7e4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_processes_baseline": 3,
+      "git_processes_candidate": 3,
+      "git_operations_baseline": {
+        "cat-file": 1,
+        "ls-tree": 1,
+        "rev-parse": 1
+      },
+      "git_operations_candidate": {
+        "cat-file": 1,
+        "ls-tree": 1,
+        "rev-parse": 1
+      }
+    },
+    {
+      "revision": "27a919b9f79bc769229dc309e572f297c8d308fb",
+      "scenario": "callables",
+      "exit_code": 0,
+      "stdout_sha256": "9caf588541698c5d560bee04a7d05a5a19348b25cbe592b23a3ab39f325343df",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_processes_baseline": 3,
+      "git_processes_candidate": 3,
+      "git_operations_baseline": {
+        "cat-file": 1,
+        "ls-tree": 1,
+        "rev-parse": 1
+      },
+      "git_operations_candidate": {
+        "cat-file": 1,
+        "ls-tree": 1,
+        "rev-parse": 1
+      }
+    },
+    {
+      "revision": "27a919b9f79bc769229dc309e572f297c8d308fb",
+      "scenario": "missing_scope",
+      "exit_code": 1,
+      "stdout_sha256": "aa0715384990c6ff599bf1aa2891f5ad8482aeab87ee3ac55fdf30bd470b4dae",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_processes_baseline": 2,
+      "git_processes_candidate": 2,
+      "git_operations_baseline": {
+        "ls-tree": 1,
+        "rev-parse": 1
+      },
+      "git_operations_candidate": {
+        "ls-tree": 1,
+        "rev-parse": 1
+      }
+    },
+    {
+      "revision": "27a919b9f79bc769229dc309e572f297c8d308fb",
+      "scenario": "invalid_limit",
+      "exit_code": 1,
+      "stdout_sha256": "808cb24687ae27e7f58642307be66813c90199ca90168d542da4ca34a1653430",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_processes_baseline": 0,
+      "git_processes_candidate": 0,
+      "git_operations_baseline": {},
+      "git_operations_candidate": {}
+    },
+    {
+      "revision": "a1da445a900f1ed8d25486dd1f81fdd9ff7e5147",
+      "scenario": "gaps",
+      "exit_code": 0,
+      "stdout_sha256": "eb6e100c824c618a5a4875ea91341b2ea2a705c5c885783cd22436f8dd2a0bbf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_processes_baseline": 141,
+      "git_processes_candidate": 4,
+      "git_operations_baseline": {
+        "cat-file": 1,
+        "ls-tree": 1,
+        "rev-parse": 1,
+        "show": 138
+      },
+      "git_operations_candidate": {
+        "cat-file": 2,
+        "ls-tree": 1,
+        "rev-parse": 1
+      }
+    },
+    {
+      "revision": "a1da445a900f1ed8d25486dd1f81fdd9ff7e5147",
+      "scenario": "reviewed",
+      "exit_code": 0,
+      "stdout_sha256": "f1e303ba8d0fef2a97be9fb8cd8f295e6c0feb342231e3ce08234f828cbd670d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_processes_baseline": 141,
+      "git_processes_candidate": 4,
+      "git_operations_baseline": {
+        "cat-file": 1,
+        "ls-tree": 1,
+        "rev-parse": 1,
+        "show": 138
+      },
+      "git_operations_candidate": {
+        "cat-file": 2,
+        "ls-tree": 1,
+        "rev-parse": 1
+      }
+    }
+  ],
+  "focused_tests_passed": 51,
+  "previous_atomic_file_controls": {
+    "regular_files": {
+      "json-0600": {
+        "before": "0600",
+        "while_staging": [
+          "0600"
+        ],
+        "after": "0600"
+      },
+      "json-0640": {
+        "before": "0640",
+        "while_staging": [
+          "0640"
+        ],
+        "after": "0640"
+      },
+      "text-0600": {
+        "before": "0600",
+        "while_staging": [
+          "0600"
+        ],
+        "after": "0600"
+      },
+      "text-0640": {
+        "before": "0640",
+        "while_staging": [
+          "0640"
+        ],
+        "after": "0640"
+      }
+    },
+    "new_file_permissions": "0644",
+    "destination_symlink_replaced_without_changing_target": true,
+    "owned_stages_cleaned": true
+  }
+}

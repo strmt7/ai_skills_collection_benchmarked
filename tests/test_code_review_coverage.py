@@ -13,12 +13,32 @@ import report_code_review_coverage as report
 from validate_native_qualification_index import HISTORY, INDEX
 
 
+def _fixture_git(tmp_path: Path, *args: str) -> bytes:
+    return subprocess.check_output(
+        [
+            "git",
+            "-C",
+            str(tmp_path),
+            "-c",
+            "core.autocrlf=false",
+            "-c",
+            "user.name=Review Fixture",
+            "-c",
+            "user.email=review-fixture@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            *args,
+        ],
+        timeout=30,
+    )
+
+
 @pytest.mark.parametrize("version", [2, 3])
 def test_qualification_layouts_read_the_same_review_once(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, version: int
 ) -> None:
     source_digest = hashlib.sha256(b"one\ntwo\n").hexdigest()
-    name = "artifacts/review.json"
+    name = "artifacts/source review λ.json"
     review = json.dumps(
         {"code_read_ranges": [{"path": "tools/shared.py", "sha256": source_digest, "first_line": 1, "last_line": 2}]}
     ).encode()
@@ -32,23 +52,41 @@ def test_qualification_layouts_read_the_same_review_once(
         index["history_sha256"] = hashlib.sha256(history).hexdigest()
         inputs[HISTORY] = history
     inputs[INDEX] = json.dumps(index).encode()
-    reads = []
+    for path, data in inputs.items():
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    object_format = "sha256" if version == 3 else "sha1"
+    _fixture_git(tmp_path, "init", "-q", "--initial-branch", "main", f"--object-format={object_format}")
+    _fixture_git(tmp_path, "add", ".")
+    _fixture_git(tmp_path, "commit", "-qm", "Review layout")
+    commit = _fixture_git(tmp_path, "rev-parse", "HEAD").decode().strip()
+    read_blob = report._read_blob
+    reads: list[str] = []
 
-    def git(root: Path, operation: str, argument: str) -> bytes:
-        assert root == tmp_path and operation == "show"
-        commit, path = argument.split(":", 1)
-        assert commit == "source"
+    def read(worker: subprocess.Popen[bytes], path: str, reference: str, *, exact_oid: bool = True) -> bytes:
         reads.append(path)
-        return inputs[path]
+        assert reference == f"{commit}:{path}"
+        return read_blob(worker, path, reference, exact_oid=exact_oid)
 
-    monkeypatch.setattr(report, "_git", git)
-    assert report.review_ranges(tmp_path, "source") == {"tools/shared.py": [(source_digest, 1, 2)]}
+    with monkeypatch.context() as patch:
+        patch.setattr(report, "_read_blob", read)
+        (tmp_path / name).write_bytes(b"not the committed review\n")
+        assert report.review_ranges(tmp_path, commit) == {"tools/shared.py": [(source_digest, 1, 2)]}
     assert reads.count(name) == 1
     assert (HISTORY in reads) is (version == 3)
     if version == 3:
-        inputs[HISTORY] += b"\n"
+        (tmp_path / HISTORY).write_bytes(inputs[HISTORY] + b"\n")
+        _fixture_git(tmp_path, "add", HISTORY)
+        _fixture_git(tmp_path, "commit", "-qm", "Mismatched history bytes")
         with pytest.raises(ValueError, match="Qualification bytes differ"):
-            report.review_ranges(tmp_path, "source")
+            report.review_ranges(tmp_path, "HEAD")
+        (tmp_path / HISTORY).write_bytes(inputs[HISTORY])
+        _fixture_git(tmp_path, "add", HISTORY)
+        _fixture_git(tmp_path, "rm", "-f", name)
+        _fixture_git(tmp_path, "commit", "-qm", "Missing referenced review")
+        with pytest.raises(ValueError, match="Git object is missing for artifacts/source review λ.json"):
+            report.review_ranges(tmp_path, "HEAD")
 
 
 def test_reviewed_alias_uses_digest_even_when_its_blob_was_already_counted(
@@ -214,30 +252,11 @@ def test_review_gaps_page_uses_literal_committed_sources_and_matching_ranges(tmp
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
 
-    def git(*args: str) -> bytes:
-        return subprocess.check_output(
-            [
-                "git",
-                "-C",
-                str(tmp_path),
-                "-c",
-                "core.autocrlf=false",
-                "-c",
-                "user.name=Review Fixture",
-                "-c",
-                "user.email=review-fixture@example.invalid",
-                "-c",
-                "commit.gpgsign=false",
-                *args,
-            ],
-            timeout=30,
-        )
-
-    git("init", "-q", "--initial-branch", "main")
-    git("add", ".")
-    git("commit", "-qm", "Review fixture")
-    commit = git("rev-parse", "HEAD").decode().strip()
-    oid = git("rev-parse", f"{commit}:{first}").decode().strip()
+    _fixture_git(tmp_path, "init", "-q", "--initial-branch", "main")
+    _fixture_git(tmp_path, "add", ".")
+    _fixture_git(tmp_path, "commit", "-qm", "Review fixture")
+    commit = _fixture_git(tmp_path, "rev-parse", "HEAD").decode().strip()
+    oid = _fixture_git(tmp_path, "rev-parse", f"{commit}:{first}").decode().strip()
     (tmp_path / first).write_bytes(b"workspace edits cannot change the report\n")
 
     page = report.review_gaps(commit, scope, root=tmp_path, limit=1)

@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `72a3bcf5fa22558c00172c0de583411e7008e972` as its published code baseline. The current update hardens staged artifact writes. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/72a3bcf5fa22558c00172c0de583411e7008e972) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `63f8336236f43529b347bfac10ce84e96b619965` as its published code baseline. The current update batches Git review evidence. Use one development worker on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/63f8336236f43529b347bfac10ce84e96b619965) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `72a3bcf5fa22558c00172c0de583411e7008e972` as its published co
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The source-review commands reuse one Git process to read the committed qualification records. Nine CLI outcomes matched byte for byte on two Git versions. The current review commands launched four Git processes, down from 210 in the matching controls. [Review evidence controls](../artifacts/research/2026-12-04/review-evidence-batch/controls.json)
 
 The artifact writer keeps an existing POSIX file’s permissions throughout staging and replacement. A short staged write now leaves the previous artifact in place. The native modes covered both JSON and text. [Artifact write controls](../artifacts/research/2026-12-04/atomic-artifact-file-contracts/controls.json)
 

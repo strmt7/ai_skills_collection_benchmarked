@@ -60,8 +60,10 @@ If `next_after` contains a path, pass it with `--after` and use the same
 revision and scope. Empty file lists mean this page has no uncovered source
 lines. The command uses the source and build configuration scope of the
 inventory. The separate `--reviewed --summary` report counts all matching
-review receipts, including prose that those receipts cover.
-[Git tree format](https://git-scm.com/docs/git-ls-tree) · [Review method](skill-improvement-method.md)
+review receipts, including prose that those receipts cover. Both reports load
+qualification data through one Git object reader and verify the exact committed
+digests. The measured current and historical controls kept the same report bytes.
+[Git tree format](https://git-scm.com/docs/git-ls-tree) · [Git batch protocol](https://git-scm.com/docs/git-cat-file) · [Review method](skill-improvement-method.md)
 
 ## Verify instructions before publication
 

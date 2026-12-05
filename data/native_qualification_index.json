@@ -1596,18 +1596,6 @@
       ]
     },
     {
-      "id": "source-review-gap-navigation",
-      "review": {
-        "path": "artifacts/research/2026-12-04/source-review-gap-navigation/review.json",
-        "sha256": "cc69eb3ded22c8b02c896becac2039c1c0a39081134b50a2f9513d41a8ddafe1"
-      },
-      "sources": [
-        "docs/documentation-guide.md",
-        "tests/test_code_review_coverage.py",
-        "tools/report_code_review_coverage.py"
-      ]
-    },
-    {
       "id": "testeval-collector-incomplete-results",
       "review": {
         "path": "artifacts/research/2026-12-04/testeval-collector-incomplete-results/review.json",
@@ -1822,12 +1810,24 @@
         "sha256": "d6dd381fc2925d9edd662d2afacb3f0e9175c2de40b52b6420beb1767a36dc75"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_deterministic_writes.py",
         "tools/_lib_b/io_utils.py"
       ]
+    },
+    {
+      "id": "review-evidence-batch",
+      "review": {
+        "path": "artifacts/research/2026-12-04/review-evidence-batch/review.json",
+        "sha256": "315062291dce64e1316a7377dbe79941dd8978243e9a5efaff56fd52b1d57e52"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/documentation-guide.md",
+        "tests/test_code_review_coverage.py",
+        "tools/report_code_review_coverage.py"
+      ]
     }
   ],
-  "history_sha256": "5400f7ffe725032e5fe4fd71d0fc9b345e344ceac46992ff2417e205acc67615"
+  "history_sha256": "82aade30693f6f098aaa5648eb40576810fc17e884e160378d6a560d25fde322"
 }

@@ -2360,7 +2360,10 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/documentation-guide.md",
+        "tests/test_code_review_coverage.py",
+        "tools/report_code_review_coverage.py"
       ]
     },
     {
@@ -2537,6 +2540,16 @@
       "review": {
         "path": "artifacts/research/2026-12-04/provider-validation-callable-contracts/review.json",
         "sha256": "bd9683aeb4f5c363e1a954d51de23116b5765f2ca71db59111d68ae6f8f0641e"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/atomic-artifact-file-contracts/review.json",
+        "sha256": "d6dd381fc2925d9edd662d2afacb3f0e9175c2de40b52b6420beb1767a36dc75"
       },
       "superseded_sources": [
         "docs/development-history.md",
