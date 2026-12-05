@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -12,7 +13,7 @@ from typing import Any
 from _lib_b.io_utils import write_bytes
 from _trial_comparisons import TOKEN_KEYS, compare_blocks
 from _trial_summary import same_report_value, summarize_paired_tokens
-from render_multi_task_chart import snapshot_pair_labels, snapshot_summary
+from render_multi_task_chart import chart_inputs, snapshot_pair_labels, snapshot_summary
 from summarize_multi_task_trials import run_plan
 
 
@@ -29,35 +30,31 @@ def token_rows(report: dict[str, Any]) -> list[tuple[str, dict[str, list[Fractio
     list[tuple]
         Condition labels, per-task token differences, optional means, and
         comparable and planned task and block counts.
+
+    Raises
+    ------
+    ValueError
+        If task identities, attempts, matched blocks or token summaries disagree.
     """
-    conditions = set(report["comparisons"]) | {"default"}
-    tasks = report["tasks"]
-    if (
-        len(conditions) < 2
-        or not tasks
-        or type(report["task_count"]) is not int
-        or report["task_count"] != len(tasks)
-        or report["quality_superiority_established"] is not False
-        or set(report["token_comparisons"]) != conditions - {"default"}
-    ):
+    names, tasks = chart_inputs(report)
+    conditions = set(names) | {"default"}
+    if not isinstance(report["token_comparisons"], dict) or set(report["token_comparisons"]) != set(names):
         raise ValueError("Invalid task or condition set")
     inputs = []
     for task in tasks:
         attempts = task["attempts"]
         if not same_report_value(task["block_comparison"], compare_blocks(attempts, conditions)):
             raise ValueError("Matched blocks disagree with attempts")
+        planned = Counter(row["condition"] for row in attempts)
         inputs.append(
             {
                 "task_id": task["task_id"],
                 "block_comparison": task["block_comparison"],
-                "conditions": {
-                    condition: {"planned_attempts": sum(row["condition"] == condition for row in attempts)}
-                    for condition in conditions
-                },
+                "conditions": {condition: {"planned_attempts": planned[condition]} for condition in conditions},
             }
         )
     rows = []
-    for condition in sorted(conditions - {"default"}):
+    for condition in names:
         comparison = summarize_paired_tokens(inputs, condition)
         if not same_report_value(report["token_comparisons"][condition], comparison):
             raise ValueError("Token summaries disagree with matched blocks")

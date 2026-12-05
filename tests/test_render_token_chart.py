@@ -57,6 +57,18 @@ def fixture_report(incomplete: bool = False):
 
 
 class TokenRowsTests(unittest.TestCase):
+    def test_duplicate_task_identity_is_rejected_before_token_aggregation(self):
+        report = fixture_report()
+        report["tasks"][1]["task_id"] = report["tasks"][0]["task_id"]
+        with self.assertRaisesRegex(ValueError, "unique nonempty"):
+            target.token_rows(report)
+
+    def test_invalid_token_comparison_container_is_rejected(self):
+        report = fixture_report()
+        report["token_comparisons"] = ["candidate"]
+        with self.assertRaisesRegex(ValueError, "Invalid task or condition set"):
+            target.token_rows(report)
+
     def test_numeric_equivalence_does_not_validate_token_encoding(self):
         for field in ("task count", "block count", "ratio"):
             with self.subTest(field=field):

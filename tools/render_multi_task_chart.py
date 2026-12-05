@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from fractions import Fraction
 from pathlib import Path
 from textwrap import fill
@@ -23,6 +23,55 @@ from _trial_summary import (
 from summarize_multi_task_trials import run_plan
 
 
+def chart_inputs(report: dict[str, Any]) -> tuple[list[str], list[dict[str, Any]]]:
+    """Validate the shared task and comparison envelope before charting.
+
+    Parameters
+    ----------
+    report : dict
+        Verified report with comparison conditions and task records.
+
+    Returns
+    -------
+    tuple
+        Sorted comparison names and the original task list for read-only use.
+
+    Raises
+    ------
+    ValueError
+        If the task or condition envelope is inconsistent, identities are
+        blank or duplicated, or a superiority claim is present.
+    KeyError
+        If a required report field is missing.
+    """
+    comparisons, tasks = report["comparisons"], report["tasks"]
+    if (
+        not isinstance(comparisons, dict)
+        or not comparisons
+        or any(not isinstance(name, str) or not name.strip() or name == "default" for name in comparisons)
+        or not isinstance(tasks, list)
+        or not tasks
+        or type(report["task_count"]) is not int
+        or report["task_count"] != len(tasks)
+        or report["quality_superiority_established"] is not False
+    ):
+        raise ValueError("At least one task and comparison without a superiority claim are required")
+    if any(not isinstance(task, dict) for task in tasks):
+        raise ValueError("Chart requires task records")
+    ids = [task.get("task_id") for task in tasks]
+    if any(not isinstance(value, str) or not value.strip() for value in ids) or len(set(ids)) != len(ids):
+        raise ValueError("Chart task identities must be unique nonempty strings")
+    return sorted(comparisons), tasks
+
+
+def _attempt_status_counts(attempts: list[dict[str, Any]]) -> dict[str, Counter[str]]:
+    """Count observed statuses per condition in one traversal."""
+    counts: dict[str, Counter[str]] = defaultdict(Counter)
+    for attempt in attempts:
+        counts[attempt["condition"]][attempt["status"]] += 1
+    return counts
+
+
 def baseline_chart_view(report: dict[str, Any], baseline: str) -> dict[str, Any]:
     """Recompute a chart view for the selected baseline.
 
@@ -38,6 +87,11 @@ def baseline_chart_view(report: dict[str, Any], baseline: str) -> dict[str, Any]
     dict
         Original report for the default condition, or a verified projection for
         a different condition.
+
+    Raises
+    ------
+    ValueError
+        If the alternate baseline or its recorded comparisons are inconsistent.
     """
     if baseline == "default":
         return report
@@ -47,6 +101,7 @@ def baseline_chart_view(report: dict[str, Any], baseline: str) -> dict[str, Any]
         or report["task_count"] != len(report["tasks"])
     ):
         raise ValueError("Chart requires all planned tasks and no superiority claim")
+    _, tasks = chart_inputs(report)
     definitions = report["condition_definitions"]
     if baseline not in definitions or baseline == "default":
         raise ValueError("Chart baseline must be a declared condition")
@@ -59,12 +114,12 @@ def baseline_chart_view(report: dict[str, Any], baseline: str) -> dict[str, Any]
         **{name: definitions[name] for name in sorted(candidates)},
     }
     reports = []
-    for task in report["tasks"]:
+    for task in tasks:
         if not same_report_value(task["block_comparison"], compare_blocks(task["attempts"], set(definitions))):
             raise ValueError("Recorded blocks disagree with attempts")
+        counts = _attempt_status_counts(task["attempts"])
         for name in definitions:
-            counts = Counter(attempt["status"] for attempt in task["attempts"] if attempt["condition"] == name)
-            observed = {status: counts[status] for status in sorted(STATUSES)}
+            observed = {status: counts[name][status] for status in sorted(STATUSES)}
             if not same_report_value(task["attempt_status_counts"][name], observed):
                 raise ValueError("Recorded attempt counts disagree with attempts")
         attempts = [
@@ -140,17 +195,13 @@ def graph_rows(report: dict[str, Any]) -> list[tuple[str, list[Fraction], Fracti
     list[tuple]
         Condition name, scored differences, optional complete-task mean, and
         planned task count in display order.
+
+    Raises
+    ------
+    ValueError
+        If task identities, counts, fractions or recorded means are inconsistent.
     """
-    conditions = sorted(report["comparisons"])
-    tasks = report["tasks"]
-    if (
-        not conditions
-        or not tasks
-        or type(report["task_count"]) is not int
-        or report["task_count"] != len(tasks)
-        or report["quality_superiority_established"] is not False
-    ):
-        raise ValueError("At least one task and comparison without a superiority claim are required")
+    conditions, tasks = chart_inputs(report)
     rows = []
     for condition in conditions:
         comparison = report["comparisons"][condition]
@@ -188,14 +239,29 @@ def snapshot_summary(report: dict[str, Any]) -> tuple[int, int, int]:
     -------
     tuple[int, int, int]
         Unavailable, total, and distinct reported snapshot counts.
+
+    Raises
+    ------
+    ValueError
+        If there are no attempts or snapshot metadata is invalid.
     """
-    attempts = [attempt for task in report["tasks"] for attempt in task["attempts"]]
-    if not attempts or any(not isinstance(attempt, dict) for attempt in attempts):
+    unavailable = total = 0
+    identifiers: set[str] = set()
+    for task in report["tasks"]:
+        for attempt in task["attempts"]:
+            if not isinstance(attempt, dict):
+                raise ValueError("Chart requires recorded attempts")
+            value = attempt.get("provider_model_snapshot")
+            if value is not None and (not isinstance(value, str) or not value.strip()):
+                raise ValueError("Invalid model snapshot metadata")
+            total += 1
+            if value is None:
+                unavailable += 1
+            else:
+                identifiers.add(value)
+    if not total:
         raise ValueError("Chart requires recorded attempts")
-    snapshots = [attempt.get("provider_model_snapshot") for attempt in attempts]
-    if any(value is not None and (not isinstance(value, str) or not value) for value in snapshots):
-        raise ValueError("Invalid model snapshot metadata")
-    return sum(value is None for value in snapshots), len(snapshots), len({value for value in snapshots if value})
+    return unavailable, total, len(identifiers)
 
 
 def snapshot_pair_labels(report: dict[str, Any]) -> dict[str, str]:
@@ -211,10 +277,11 @@ def snapshot_pair_labels(report: dict[str, Any]) -> dict[str, str]:
     dict[str, str]
         Display label for each comparison condition.
     """
-    conditions = set(report["comparisons"])
+    names, tasks = chart_inputs(report)
+    conditions = set(names)
     if set(report["model_snapshot_evidence"]) != conditions:
         raise ValueError("Snapshot evidence condition set differs from the comparisons")
-    for task in report["tasks"]:
+    for task in tasks:
         recomputed = compare_blocks(task["attempts"], conditions | {"default"})
         if not same_report_value(task["block_comparison"], recomputed):
             raise ValueError("Snapshot evidence blocks disagree with attempts")
@@ -225,7 +292,7 @@ def snapshot_pair_labels(report: dict[str, Any]) -> dict[str, str]:
     }
     labels = {}
     for condition in sorted(conditions):
-        evidence = summarize_snapshot_evidence(report["tasks"], condition)
+        evidence = summarize_snapshot_evidence(tasks, condition)
         recorded = report["model_snapshot_evidence"][condition]
         if not same_report_value(recorded, evidence):
             raise ValueError("Snapshot evidence disagrees with attempts")
@@ -250,18 +317,19 @@ def sensitivity_ranges(report: dict[str, Any]) -> dict[str, tuple[Fraction, Frac
     dict
         Lower and upper bounds per condition, or None for a complete condition.
     """
-    conditions = set(report["comparisons"])
+    names, tasks = chart_inputs(report)
+    conditions = set(names)
     if set(report["missing_outcome_sensitivity"]) != conditions:
         raise ValueError("Missing-outcome sensitivity condition set differs from the comparisons")
-    for task in report["tasks"]:
+    for task in tasks:
+        counts = _attempt_status_counts(task["attempts"])
         for condition in conditions | {"default"}:
-            counts = Counter(item["status"] for item in task["attempts"] if item["condition"] == condition)
-            observed = {status: counts[status] for status in sorted(STATUSES)}
+            observed = {status: counts[condition][status] for status in sorted(STATUSES)}
             if not same_report_value(task["attempt_status_counts"][condition], observed):
                 raise ValueError("Missing-outcome status counts disagree with attempts")
     ranges = {}
     for condition in sorted(conditions):
-        expected = missing_outcome_sensitivity(report["tasks"], condition)
+        expected = missing_outcome_sensitivity(tasks, condition)
         recorded = report["missing_outcome_sensitivity"][condition]
         if not same_report_value(recorded, expected):
             raise ValueError("Missing-outcome sensitivity disagrees with attempts")

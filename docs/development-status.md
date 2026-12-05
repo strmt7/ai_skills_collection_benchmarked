@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `879c46daf1bb993b52a8b3ef39555200a1881608` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/879c46daf1bb993b52a8b3ef39555200a1881608) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [CPU continuation sequence](improvement-plan.md#cpu-continuation-sequence)
+This handoff uses `0ecebfeb5800a8ee203f31b8f5cd5f8c8434ad05` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/0ecebfeb5800a8ee203f31b8f5cd5f8c8434ad05) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [CPU continuation sequence](improvement-plan.md#cpu-continuation-sequence)
 
 ## Current position
 
@@ -17,6 +17,8 @@ This handoff uses `879c46daf1bb993b52a8b3ef39555200a1881608` as its published ba
 The checkpoint record lists each commit and its verification results. [Development checkpoints](development-history.md#published-development-checkpoints)
 
 ## Integration evidence
+
+The chart renderers share exact task and condition validation, stream snapshot counts and reuse one-pass attempt counts. All ten SVGs matched byte for byte in the locked native reporting runtime; 48 plotting tests passed. The wide control reduced token-row reads from 440 to 80 and sensitivity reads from 400 to 40. The streamed synthetic 1,000-attempt control retained at most two live records instead of 1,000. No score or chart meaning changed. [Chart controls](../artifacts/research/2026-12-05/chart-input-streaming-contracts/controls.json)
 
 The paired outcome report reuses exact binomial coefficient sums and identical confidence bounds. All 1,772 tail cases, 290 interval cases, five independent beta references and ten analysis outputs matched. In the 1,000-task candidate-only-one case, the exact upper tail uses one prefix term instead of 1,000 combination terms. A symmetric interval reuses two instead of four bound calls. Direct report identities and integer counts are validated; no score threshold changed. [Paired outcome controls](../artifacts/research/2026-12-05/paired-outcome-numerical-contracts/controls.json)
 
@@ -57,11 +59,11 @@ The effective ledger and the work order distinguish research, implementation, an
 
 ## Callable and documentation review
 
-The static import inventory parsed 56,407 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/compact-work-order-handoff/controls.json)
+The static import inventory parsed 56,407 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/chart-input-streaming-contracts/controls.json)
 
-The syntax audit inspected 1,411 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 549,286 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. This is parse-only coverage, not manual review or runtime validation. [Syntax controls](../artifacts/research/2026-12-05/compact-work-order-handoff/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
+The syntax audit inspected 1,411 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 549,286 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. This is parse-only coverage, not manual review or runtime validation. [Syntax controls](../artifacts/research/2026-12-05/chart-input-streaming-contracts/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
 
-At `879c46da`, 749 of 1,220 public Python callables had docstrings, 436 had parameter sections, and 480 had return or yield sections. 78 command entry points were missing an applicable section. The source review matched 29,976 of 553,773 tracked source lines across 175 of 2,021 recognized source files, with 122 files fully covered. An additional 1,534 reviewed lines in 19 other text files are reported separately. Within recognized source, tools have 19,907/56,407 reviewed lines; immutable mirrors have 858/392,499. Mirrors remain read-only and the whole-source and callable review remains incomplete. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
+At `0ecebfeb`, 749 of 1,220 public Python callables had docstrings, 436 had parameter sections, and 480 had return or yield sections. 78 command entry points were missing an applicable section. The source review matched 29,976 of 553,773 tracked source lines across 175 of 2,021 recognized source files, with 122 files fully covered. An additional 1,534 reviewed lines in 19 other text files are reported separately. Within recognized source, tools have 19,907/56,407 reviewed lines; immutable mirrors have 858/392,499. Mirrors remain read-only and the whole-source and callable review remains incomplete. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
 
 ## Installation and developer setup review
 

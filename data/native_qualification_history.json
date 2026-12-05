@@ -2000,7 +2000,11 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "tests/test_deterministic_writes.py",
-        "tools/_lib_b/io_utils.py"
+        "tests/test_render_multi_task_chart.py",
+        "tests/test_render_token_chart.py",
+        "tools/_lib_b/io_utils.py",
+        "tools/render_multi_task_chart.py",
+        "tools/render_token_chart.py"
       ]
     },
     {
@@ -2830,6 +2834,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/paired-outcome-numerical-contracts/review.json",
         "sha256": "079098b9f173836c94fca2c987d8fec8259fc37d43df4c9e75c54263112e45dd"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/compact-work-order-handoff/review.json",
+        "sha256": "6a31932ddf62958a4b3a4e995d5c385097a85c0d611b6ce9bb615c98f12168aa"
       },
       "superseded_sources": [
         "docs/development-history.md",

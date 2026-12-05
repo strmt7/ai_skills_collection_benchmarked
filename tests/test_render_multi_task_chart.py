@@ -91,6 +91,44 @@ def reference_fixture_report(*, incomplete: bool = False):
     return result
 
 
+class SharedChartInputTests(unittest.TestCase):
+    def test_duplicate_task_identity_is_not_a_second_observation(self):
+        report = fixture_report()
+        report["tasks"][1]["task_id"] = report["tasks"][0]["task_id"]
+        with self.assertRaisesRegex(ValueError, "unique nonempty"):
+            target.graph_rows(report)
+
+    def test_default_condition_is_not_a_candidate(self):
+        report = fixture_report()
+        report["comparisons"]["default"] = report["comparisons"]["candidate"]
+        with self.assertRaises(ValueError):
+            target.graph_rows(report)
+
+    def test_snapshot_summary_rejects_whitespace_only_identifiers(self):
+        report = fixture_report()
+        report["tasks"][0]["attempts"][0]["provider_model_snapshot"] = " "
+        with self.assertRaisesRegex(ValueError, "snapshot metadata"):
+            target.snapshot_summary(report)
+
+    def test_snapshot_summary_consumes_attempts_without_retaining_them(self):
+        live = peak = 0
+
+        class Attempt(dict):
+            def __init__(self):
+                nonlocal live, peak
+                super().__init__(provider_model_snapshot="fixture")
+                live += 1
+                peak = max(peak, live)
+
+            def __del__(self):
+                nonlocal live
+                live -= 1
+
+        report = {"tasks": [{"attempts": (Attempt() for _ in range(100))}]}
+        self.assertEqual(target.snapshot_summary(report), (0, 100, 1))
+        self.assertLessEqual(peak, 2)
+
+
 class ChartRowsTests(unittest.TestCase):
     def test_graph_requires_integer_fractions_and_comparison_counts(self):
         for field in ("task denominator", "mean denominator", "planned count"):

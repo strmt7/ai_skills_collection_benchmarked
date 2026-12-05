@@ -1174,12 +1174,8 @@
         "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f"
       },
       "sources": [
-        "tests/test_render_multi_task_chart.py",
-        "tests/test_render_token_chart.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/_trial_summary.py",
-        "tools/render_multi_task_chart.py",
-        "tools/render_token_chart.py",
         "tools/summarize_multi_task_trials.py"
       ]
     },
@@ -1924,16 +1920,20 @@
       ]
     },
     {
-      "id": "compact-work-order-handoff",
+      "id": "chart-input-streaming-contracts",
       "review": {
-        "path": "artifacts/research/2026-12-05/compact-work-order-handoff/review.json",
-        "sha256": "6a31932ddf62958a4b3a4e995d5c385097a85c0d611b6ce9bb615c98f12168aa"
+        "path": "artifacts/research/2026-12-05/chart-input-streaming-contracts/review.json",
+        "sha256": "7abf2a140f9d0cfc8ed0c5c39adb4f590c78f89ee8afec1423fc46d80af9da90"
       },
       "sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_render_multi_task_chart.py",
+        "tests/test_render_token_chart.py",
+        "tools/render_multi_task_chart.py",
+        "tools/render_token_chart.py"
       ]
     }
   ],
-  "history_sha256": "7f33e1cb97f8b56bfcba680d4a40148045423faac7bdb03e453f5e0c1be6fa32"
+  "history_sha256": "200092574a6ec86296eba91b11dfc47813b8d8afc9358a8ede3e5e236289438d"
 }
