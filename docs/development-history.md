@@ -125,6 +125,7 @@
 | `1f5f656a` | Document CocoIndex runtime inputs and outcomes. | The serial suite passed 3,959 tests with 203 skips and 6 subtests. Eleven CLI outcomes matched and eleven model files verified offline. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1f5f656a014d67886533ea0a9d4460f2e460dc44) |
 | `228022f4` | Add a targeted view of the workflow inventory. | The serial suite passed 3,961 tests with 203 skips and 6 subtests. Default inventory bytes matched, and the selected workflow kept its entire entry. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/228022f474d666f8b1621e5bde83f8a243914205) |
 | `56b9de0a` | Recheck selected dependency registrations during staging. | The serial suite passed 3,963 tests with 203 skips and 6 subtests. Exact controls reproduced the two stale registration cases and verified retries. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/56b9de0ab3a7350aa26573b655f3d16fef1530a2) |
+| `d9b9cf1a` | Document native diagnostics and TestEval calibration contracts. | The serial suite passed 3,963 tests with 203 skips and 6 subtests. Verified 5 hosted reports across 189 coverage sources. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/d9b9cf1a08997e3775e873f0f75e7c4d9369190c) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -416,6 +417,44 @@ imports passed on Linux.
 
 The reporting checkpoint also reproduced the Python distribution offline.
 [Build and install evidence](development-status.md#locked-release-build-and-source-archive)
+
+## Earlier integration controls
+
+The source-verifying search adapter reuses file bytes within each response. The 12-hit native replay read seven files and retained identical verification results. [Search verification controls](../artifacts/research/2026-12-04/semantic-hit-source-reuse/controls.json)
+
+The SWE-Skills-Bench pytest verifier normalizes captured paths once per report. The 25-case native control made 180 path normalizations, down from 4,320, and retained the exact result bytes and two rejections. Thirteen CLI outcomes matched. [Verifier controls](../artifacts/research/2026-12-04/swe-skills-verifier-contracts/controls.json)
+
+The source-review commands reuse one Git process to read the committed qualification records. Nine CLI outcomes matched byte for byte on two Git versions. The current review commands launched four Git processes, down from 210 in the matching controls. [Review evidence controls](../artifacts/research/2026-12-04/review-evidence-batch/controls.json)
+
+The artifact writer keeps an existing POSIX file’s permissions throughout staging and replacement. A short staged write now leaves the previous artifact in place. The native modes covered both JSON and text. [Artifact write controls](../artifacts/research/2026-12-04/atomic-artifact-file-contracts/controls.json)
+
+Five provider tools document 29 callable contracts while preserving their executable syntax. Fifteen CLI outcomes matched byte for byte, and CocoIndex verified 126 installed source files offline. [Provider CLI controls](../artifacts/research/2026-12-04/provider-validation-callable-contracts/controls.json) · [Provider reference](agent-tool-reference.md#source-bound-execution)
+
+The release audit reached 10 incomplete prerequisites in the published work order. The work-order report retains one shortest route per prerequisite and preserves the six existing command outcomes. [Work-order controls](../artifacts/research/2026-12-04/development-work-order-paths/controls.json) · [Release audit](improvement-plan.md#p11--exact-revision-readiness-evaluation-without-releasing)
+
+The maintained changelog entrypoint uses 251 pinned WordPiece tokens compared with 474 for the vendor entrypoint. Its portable collector reproduced four exact commits and retained immutable links. The native fixture also checked the requested range, an empty range, shallow history and bounded output. [Collector controls](../artifacts/research/2026-12-04/wiki-changelog-evidence/controls.json) · [Portable skill](../included/improved/skills/wiki-changelog-evidence/SKILL.md)
+
+The readiness summary used 84 pinned WordPiece tokens compared with 3,852 for the full console record in the scripted eligible case. All three statuses retained their exit codes and tests verified the full evidence files. [Readiness controls](../artifacts/research/2026-12-04/native-readiness-summary/controls.json) · [Metadata guide](native-benchmark-controller.md#account-quota-and-model-metadata)
+
+The handoff keeps the active review and delivery routes. The history preserves the prior measurements and their links. [Compaction controls](../artifacts/research/2026-12-04/active-status-and-review-history/controls.json) · [Earlier review and delivery controls](development-history.md#earlier-review-and-delivery-controls)
+
+The provider phase runner adds the interpreter bytecode flag before command text or script paths. Native child Python kept a literal `-B` argument in both modes and still reported bytecode writing disabled. [Interpreter controls](../artifacts/research/2026-12-04/provider-interpreter-arguments/controls.json) · [Provider reference](agent-tool-reference.md#source-bound-execution)
+
+The developer lock verifier reproduced the complete pinned graph from a primed uv cache with networking disabled. Two caches that could install locked packages lacked universal resolver metadata and reported the missing inputs. [Offline resolver controls](../artifacts/research/2026-12-04/offline-developer-lock-verification/controls.json) · [Setup guide](development.md#locked-python-setup)
+
+A source change during corpus preparation leaves the destination available for a retry. The native control reused the same destination and preserved the original manifest and source bytes for a stable input. Package extraction and corpus preparation share the same directory installation step. [Corpus controls](../artifacts/research/2026-12-04/semantic-corpus-staging/controls.json) · [Linux index guide](../toolchains/cocoindex-code/linux.md#index-and-search)
+
+The catalog writer now validates the stored prepared journal before creating the recovery marker. Five invalid cases retained the old outputs and their staged files. An unchanged transaction kept its normal journal and backups. [Catalog journal controls](../artifacts/research/2026-12-04/catalog-prepared-journal-check/controls.json) · [Recovery guide](development.md#catalog-rebuild-requires-upstream-checkouts)
+
+A short Linux provider log write now aborts the phase and waits for its worker to exit. Normal exit status and log bytes matched the native control. Both managed tools rebuilt offline and the browser launched. [Linux log controls](../artifacts/research/2026-12-04/linux-provider-log-contracts/controls.json) · [Managed tool guide](agent-tools.md#source-bound-execution)
+
+The bootstrap probe now requires the package directory created by setup and restores the import path after each check. The native 29-distribution graph produced the original JSON bytes, and the launcher matched the native namespace, annotation and indentation behavior on Python 3.12, 3.13 and 3.14. [Probe controls](../artifacts/research/2026-12-04/bootstrap-readiness-contracts/controls.json) · [Setup guide](development.md#windows-x64-managed-setup)
+
+The maintained documentation index entrypoint uses 265 pinned WordPiece tokens, down from 1,537 in the pinned vendor entrypoint. The optional schema guide adds 372 tokens. A local Markdown parser verified both link destinations, and the repository route fixture verified three real documents. [Formatter controls](../artifacts/research/2026-12-04/llms-txt-documentation-index/controls.json) · [Portable skill](../included/improved/skills/wiki-llms-index/SKILL.md)
+
+The archived coverage command reproduced the four available Linux reports against 189 source files. It rejected a five-report request and left the checkout on `main`. The same command verified historical source in test repositories using both Git object formats. Two offline builds of the published baseline matched byte for byte. The rebuilt wheel matched and installed with its locked runtime graphs on Python 3.11 and 3.14. [Archive and build controls](../artifacts/research/2026-12-04/archived-coverage-replay/controls.json) · [Coverage guide](coverage.md#run-tests-with-coverage)
+
+The packaging suite created the baseline Git fixture once compared with 40 times before the change. The serial Linux suite made 493 Git calls compared with 725 and passed the isolated copy regression. The work-order report rejects duplicate JSON fields and retains six existing command behaviors. [Validation controls](../artifacts/research/2026-12-04/release-validation-inputs/controls.json) · [Coverage guide](coverage.md#run-tests-with-coverage) · [Work order](improvement-plan.md)
 
 ## Integration evidence
 

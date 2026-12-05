@@ -1114,16 +1114,6 @@
       ]
     },
     {
-      "id": "black-publisher-runtime",
-      "review": {
-        "path": "artifacts/research/2026-12-03/black-publisher-runtime/review.json",
-        "sha256": "a4e482de15ee5d8b3c43bea43306e05e53cbaf80f40719b08397ac05beb218a9"
-      },
-      "sources": [
-        "docs/research-black-publisher-runtime.md"
-      ]
-    },
-    {
       "id": "portable-package-verification",
       "review": {
         "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
@@ -1851,12 +1841,22 @@
         "sha256": "b09687710df30ff407364ef3390000808fa72671f9c77a8e17fdeeb2fb745ae2"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tools/analyze_native_trial_commands.py",
         "tools/validate_testeval_calibration.py"
       ]
+    },
+    {
+      "id": "cpu-release-handoff-census",
+      "review": {
+        "path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json",
+        "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/research-black-publisher-runtime.md"
+      ]
     }
   ],
-  "history_sha256": "c69e7a181a9251e095e5e94d91f85b3030c97c4c3b959b85e80ae2c531f1bf61"
+  "history_sha256": "8a3d7f615ccada3467c05b18fabdcf4df9cd26922342c5fd7339a7ad25b68630"
 }

@@ -226,7 +226,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Bind the nine complete Linux source restores to the native controller and qualify Windows capture independently. Use the complete GitLab snapshot and verified publisher Ruby component to qualify the locked Bundler and gem graph, then the original evaluator. Qualify the Black verifier stages with exact publisher Python dependencies. Retain context and storage limits for the remaining pinned trees.",
+      "next_action": "Bind the nine complete Linux source restores to the native controller and qualify Windows capture independently. Use the complete GitLab snapshot and verified publisher Ruby component to qualify the locked Bundler and gem graph, then the original evaluator. Use the verified Black pristine Pytest baseline in both CPU variants to qualify the complete native controller boundary and exact publisher Python dependency graph before admission. Retain context and storage limits for the remaining pinned trees.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -461,6 +461,11 @@
           "path": "artifacts/research/2026-12-04/swe-skills-verifier-contracts/review.json",
           "sha256": "b0bf65daad3030fd8870051d2f64131e7df83edd8e65f00a70787068fafb840e",
           "scope": "Reuse one captured-path set per pytest report and document the native build, pytest and aggregate verification contracts."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json",
+          "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d",
+          "scope": "Original Black Pytest baseline inventory and exact source preservation in two CPU runtime variants."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -919,7 +924,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Confirm the ordinary bootstrap, provider, and coverage jobs at the published uv 0.13.12 revision. Repeat managed crawler setup on a fresh supported Linux machine with its browser prerequisites.",
+      "next_action": "Repeat cold managed crawler setup on a separate supported Linux host with the documented browser prerequisites and a live capture. Qualify the complete affected platform graphs for each subsequent dependency update. Qualify the observed setup-uv v10.4.2 Release workflow pin drift without reactivating publication.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -1269,6 +1274,11 @@
           "path": "artifacts/research/2026-12-04/provider-interpreter-arguments/review.json",
           "sha256": "72260c493cc324ae8c62a6dd2a3381689e01bb64cad2931efda3526268ec0912",
           "scope": "Keep isolated Python interpreter flags distinct from the user arguments forwarded by provider phases."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json",
+          "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d",
+          "scope": "Exact hosted setup, provider, and five-lane validation for uv 0.13.12."
         }
       ]
     },
@@ -1762,6 +1772,11 @@
           "path": "artifacts/research/2026-12-05/native-evidence-reporting-contracts/review.json",
           "sha256": "b09687710df30ff407364ef3390000808fa72671f9c77a8e17fdeeb2fb745ae2",
           "scope": "Standardize the native transcript diagnostics and TestEval calibration callable contracts with exact CLI parity."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json",
+          "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d",
+          "scope": "Refresh the exact committed review and callable census, release work order, and compact CPU qualification summary."
         }
       ]
     },

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "d9b9cf1a08997e3775e873f0f75e7c4d9369190c",
+  "scope": "Refresh the exact committed review and callable census, release work order, and compact CPU qualification summary.",
+  "source_sha256": {
+    "docs/development-history.md": "479b4eafd9710aee06f2103d5caae1665dd5e573471646f18a931210c8b46c0b",
+    "docs/development-status.md": "79822c728373ac3a1ab4bd4b7e7986ba2e221f36ff0038793abfdb7abfc5388e",
+    "docs/research-black-publisher-runtime.md": "5d0bc7ad7625e8d7cc4332ddc00afd47401ee0ce0a7f83de426ced9e718a99bf"
+  },
+  "artifacts": {
+    "controls.json": "1943fc62eb69e40f342808bcc1d140f1d813ff25fdd1c4e1df4af87f59570c86"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": []
+}

@@ -33,6 +33,19 @@ exercise test. The runtime variation uses the same archived interpreter,
 library subset, verifier bytes and Git source.
 [Mypy lock and controls](../artifacts/research/2026-12-03/black-publisher-runtime/controls.json)
 
+## Original Pytest framework baseline
+
+The unchanged original verifier also ran through normal Pytest collection
+and execution independently in both retained CPU runtime variants. Each
+collected the same 19 cases and reported 19 expected failures on the
+pristine source, with no collection errors or skips. The original 456
+source blobs and modes matched before and after execution. Nested Pytest
+reached the missing baseline test in both variants. Mypy was unavailable
+in the base variant and reported the missing baseline module in the
+locked Mypy variation. These are baseline diagnostics with zero counted
+model attempts. They do not admit publisher-runtime equivalence.
+[Framework controls](../artifacts/research/2026-12-05/cpu-release-handoff-census/controls.json)
+
 Before counting any attempt, verify the complete execution boundary and
 dependency graph on the selected host. Record the exact Mypy graph and any
 publisher-runtime variation. Use the same admitted environment across

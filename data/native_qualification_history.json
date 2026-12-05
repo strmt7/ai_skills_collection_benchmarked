@@ -2632,6 +2632,25 @@
         "docs/development-history.md",
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/black-publisher-runtime/review.json",
+        "sha256": "a4e482de15ee5d8b3c43bea43306e05e53cbaf80f40719b08397ac05beb218a9"
+      },
+      "superseded_sources": [
+        "docs/research-black-publisher-runtime.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/native-evidence-reporting-contracts/review.json",
+        "sha256": "b09687710df30ff407364ef3390000808fa72671f9c77a8e17fdeeb2fb745ae2"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
     }
   ]
 }

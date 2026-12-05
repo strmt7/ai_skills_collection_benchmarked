@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "d9b9cf1a08997e3775e873f0f75e7c4d9369190c",
+  "scope": "Refresh the exact committed review and callable census, release work order, and compact CPU qualification summary.",
+  "qualified_on": "2026-12-05",
+  "exact_published_census_and_compaction": {
+    "revision": "d9b9cf1a08997e3775e873f0f75e7c4d9369190c",
+    "callable_census": {
+      "schema_version": 1,
+      "baseline_revision": "d9b9cf1a08997e3775e873f0f75e7c4d9369190c",
+      "scope": [
+        "tools",
+        "benchmarks/agent-effectiveness/graders"
+      ],
+      "tracked_python_files": 192,
+      "callable_contract_counts": {
+        "public_callables": 1220,
+        "with_docstrings": 702,
+        "with_parameter_section": 388,
+        "with_return_or_yield_section": 425
+      },
+      "entrypoint_modules": 124,
+      "main_or_parser_contracts": 227,
+      "missing_entrypoints": 99
+    },
+    "review_census": {
+      "schema_version": 1,
+      "baseline_revision": "d9b9cf1a08997e3775e873f0f75e7c4d9369190c",
+      "scope": "Tracked Git objects and text line counts. File review requires separate dispositions.",
+      "totals": {
+        "tracked_blobs": 23634,
+        "text_files": 23186,
+        "text_lines": 3812196,
+        "source_files": 2019,
+        "source_lines": 551856
+      },
+      "reviews": {
+        "matching_files": 162,
+        "matching_lines": 23788,
+        "fully_reviewed_files": 107
+      }
+    },
+    "wordpiece_tokens_before": 9020,
+    "wordpiece_tokens_after": 7824,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "moved_paragraphs": 18,
+    "preserved_link_occurrences": 33,
+    "archived_body_sha256": "36eed513af9ab5dcaf95b413c28fa815d54ad6f4e803bd3218180d7a367b432d",
+    "release_work_order_sha256": "16043dc15b0d37ce00989ea64f3cd694700dfc9b405b389f3f88911d891f3dfb"
+  },
+  "execution_policy": {
+    "ok": true,
+    "verified_matches": 12,
+    "scoped_sources": 7,
+    "source_manifest_sha256": "b5dc17c063ac8fe5ed5f41ea4758f2c05856fde5df13cbe4735a15b231f2bc6d",
+    "black_runtime_matches": 5,
+    "official_primary_sources": [
+      {
+        "url": "https://nodejs.org/download/release/v26.13.1/docs/api/typescript.html",
+        "http_status": 200,
+        "native_sha256": "6eb8870feced32813a978f4129700659ae30832a7f872eaaf23b5937f01ae66b",
+        "reviewed_statements": [
+          "type stripping",
+          "tsconfig.json"
+        ]
+      },
+      {
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html",
+        "http_status": 200,
+        "native_sha256": "00223c57ac3011fc90ce4ac4fc8dd48b478c773b5e7e1417761372ac312555ca",
+        "reviewed_statements": [
+          "read commands but does not execute them",
+          "shell script syntax errors"
+        ]
+      }
+    ]
+  },
+  "previous_workflow_projection": {
+    "default_byte_identical": true,
+    "default_workflows": 47,
+    "selected_path": ".github/workflows/offline-validation.yml",
+    "selected_entry_equal": true,
+    "default_bytes": 183415,
+    "selected_bytes": 22239,
+    "default_sha256": "e9f47552312347ba7e61526de4a24cbf1abdc8151bbd2b4c1aa7e55e33491ab2",
+    "selected_sha256": "795162b64bc65fe15a6808aac98157619ed36ecb556db133cb86b6d74bc21d17",
+    "unknown_exit_status": 1,
+    "unknown_stderr_json": true,
+    "default_wordpiece_tokens": 60070,
+    "selected_wordpiece_tokens": 7482,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+  },
+  "previous_dependency_graph_cli": {
+    "unchanged_native_outcomes": {
+      "help": {
+        "exit_status": 0,
+        "stdout_sha256": "6d3592a14e136a762d23cde722e81faf0c2e892df9a80cafad9c8622e4598f5d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "missing_arguments": {
+        "exit_status": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "dd24aba265cfaf1ab570e79c676d8e4dca72e7a7a38f727e94798d85faa327a3"
+      },
+      "invalid_receipt": {
+        "exit_status": 2,
+        "stdout_sha256": "d216332860a32971bc1838abbb2fa8ca302364726e7c0dd58855fdb8bb1da6ae",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "callable_contracts": [
+      "_select_locked_metadata",
+      "_qualify_source",
+      "_update_metadata",
+      "_refresh_receipt",
+      "prepare",
+      "build_parser",
+      "main"
+    ]
+  },
+  "previous_offline_distribution": {
+    "revision": "d9b9cf1a08997e3775e873f0f75e7c4d9369190c",
+    "build_python": "3.14.10",
+    "uv": "0.13.12",
+    "source_sha256": "762755ae07eca3891d2d03bdf76f5fc9ab4817d38ab1c043a3717452ae57294c",
+    "wheel_sha256": "c5200d4ed513287698bd7af63386db8ae0f5c6db4030073bae64bb45c00674c4",
+    "exact_committed_source_members": 227,
+    "generated_source_members": 7,
+    "source_file_modes": {
+      "0o644": 234
+    },
+    "wheel_metadata_members": 4,
+    "offline_reproduced": true,
+    "wheel_matches_sdist_rebuild": true,
+    "offline_runtime_dependency_counts": {
+      "3.11.18": 7,
+      "3.14.10": 6
+    },
+    "locked_build_distributions": 29
+  },
+  "previous_evaluator_replay": {
+    "runtime_ast_identical": true,
+    "native_cli_cases": {
+      "analyze_native_trial_commands/help": {
+        "exit_status": 0,
+        "stdout_sha256": "be9661720b2c391ff89fa1d5993a795c846a7f416c997a6b2f22181d356fb7d9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "analyze_native_trial_commands/invalid_option": {
+        "exit_status": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "2e04f1949e90a9b535dbf668c1845eda8ec037331de5ffad00275cbedf32d4ca"
+      },
+      "validate_testeval_calibration/help": {
+        "exit_status": 0,
+        "stdout_sha256": "c113d31390634703433873e44b611f7d6752142f60b68198b3f7a9164fb01478",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "validate_testeval_calibration/invalid_option": {
+        "exit_status": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "765397c011d99ca17e371892f544fa1dcbd752f30f7f37de20d36fb7e8054b39"
+      },
+      "analyze/missing_result": {
+        "exit_status": 2,
+        "stdout_sha256": "5914967b6f715fea763117d135c5e1dac131ff5a9a5e0e16c1c5e6a98931236b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "analyze/verified_commands": {
+        "exit_status": 0,
+        "stdout_sha256": "9c8e7eab6c2f4aa6e72f9378de7187f8c19c2ec81d9158b627ccb2cc826dc577",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "analyze/changed_transcript": {
+        "exit_status": 2,
+        "stdout_sha256": "3c288ef2dc31dab61e457913c148d8286d82f3f55ceed719f7fa3e4ea0a6d9c8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-grader-calibration/check_json": {
+        "exit_status": 0,
+        "stdout_sha256": "2eff29efbe5b481f15ad168fbdf85efbd258b6a6023d159ae8e2d451f6b5554d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-grader-calibration/inspect": {
+        "exit_status": 0,
+        "stdout_sha256": "2eff29efbe5b481f15ad168fbdf85efbd258b6a6023d159ae8e2d451f6b5554d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-grader-calibration/check_text": {
+        "exit_status": 0,
+        "stdout_sha256": "613fee94881cdc6b60657d4b5a34f2c89e836739a8d0e93ef5bc21fea49389e5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-public-controls/check_json": {
+        "exit_status": 0,
+        "stdout_sha256": "e3d78deba71bf320fc3acd14655d0fff5edbaa3a054abaf9be595555e87c1cf6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-public-controls/inspect": {
+        "exit_status": 0,
+        "stdout_sha256": "e3d78deba71bf320fc3acd14655d0fff5edbaa3a054abaf9be595555e87c1cf6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "testeval-public-controls/check_text": {
+        "exit_status": 0,
+        "stdout_sha256": "b43154ec275994d8ad03b74778569e02d969c98b6450bbfb6aa14a766ecbbf0e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "callable_contracts": {
+      "tools/analyze_native_trial_commands.py": {
+        "baseline_sha256": "77cfa8a51e505637bbc8d6b6515dbee3ac51ee6988a94d2f121dc8c98d604c91",
+        "candidate_sha256": "b83c617a8f49e268a9cca4cfc5a5fcc41aef40ef6b099f0ff1422c748679796b",
+        "documented_callables": [
+          "read_limited",
+          "command_timeline",
+          "command_counts",
+          "analyze",
+          "build_parser",
+          "main"
+        ]
+      },
+      "tools/validate_testeval_calibration.py": {
+        "baseline_sha256": "24052e16bc379c8e4c41db01f966c1e50b60131fb22888a4efdceede347d35c1",
+        "candidate_sha256": "6b1d138086bed7eb4d314d006b1882bfec66946768fffd881695a40c2d6ef89f",
+        "documented_callables": [
+          "read_evidence",
+          "evidence_stream",
+          "publisher_metrics",
+          "pytest_report",
+          "independent_pytest",
+          "inspect",
+          "build_parser",
+          "main"
+        ]
+      }
+    },
+    "verified_archived_calibrations": {
+      "testeval-grader-calibration": {
+        "verified_calibration_cases": 3,
+        "result_sha256": "887bac4262afb5d482c2987117ff5c91441fb179e5f83e7c10050eac60c2acac"
+      },
+      "testeval-public-controls": {
+        "verified_calibration_cases": 15,
+        "result_sha256": "56a83dd83f98fb7463258fa9a10b9ace474d30f1694b424c2ba5b8944b99b983"
+      }
+    },
+    "benchmark_model_attempts": 0
+  },
+  "static_import_inventory": {
+    "source_revision": "d9b9cf1a08997e3775e873f0f75e7c4d9369190c",
+    "inventory_script": "artifacts/research/2026-12-02/provider-import-architecture/inventory.py",
+    "inventory_script_sha256": "60326ea78427e38c8a4f2f32416396d606e1828764ac1a16b5ff1a70d033427c",
+    "tool_modules": 191,
+    "source_lines": 55260,
+    "eager_cycles": [],
+    "literal_import_edges": 537,
+    "inventory_sha256": "a8c45e8635e28f4c39d0e6852bff2223cc60e826f5d77876c496e05cb47e9f8a"
+  },
+  "black_original_pytest_baseline": {
+    "schema_version": 1,
+    "source": {
+      "source_revision": "8dcc4865c8f9a2769411db5638927696172cdf75",
+      "source_tree": "15bacf54c6999bb03e74464cd5c76420aad955ea",
+      "verified_source_files": 456,
+      "source_inventory_sha256": "fdf5c14385f17f5c0dec7ebbd8034083f30e7f5822482b57d215605ef8192ad7",
+      "original_verifier_sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf"
+    },
+    "pytest_dispatch": "Original verifier through pytest collection and execution",
+    "same_case_inventory": true,
+    "sources_preserved": true,
+    "results": [
+      {
+        "variant": "base",
+        "exit_status": 1,
+        "totals": {
+          "tests": 19,
+          "failures": 19,
+          "errors": 0,
+          "skipped": 0
+        },
+        "case_inventory_sha256": "0c57d464de715a48a68035d5497a9001a5ecfc625abc65743a8624785ff8abf3",
+        "nested_pytest_missing_baseline_test": true,
+        "mypy_outcome": "mypy_unavailable",
+        "raw_sha256": {
+          "stdout.log": "9ff491f524cc82422e8ff8138e3090c7bb10727098fa8afd2fd9f5141900c262",
+          "junit.xml": "0c957d14a23070b33712158a8f11338035b5d643d09cdc5235cb319f111fd179",
+          "exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        }
+      },
+      {
+        "variant": "mypy_variation",
+        "exit_status": 1,
+        "totals": {
+          "tests": 19,
+          "failures": 19,
+          "errors": 0,
+          "skipped": 0
+        },
+        "case_inventory_sha256": "0c57d464de715a48a68035d5497a9001a5ecfc625abc65743a8624785ff8abf3",
+        "nested_pytest_missing_baseline_test": true,
+        "mypy_outcome": "mypy_reached_missing_baseline_module",
+        "raw_sha256": {
+          "stdout.log": "e76801d9763c5360264caecc655a5c92f319161ef24e7dbdb613362f6e29d096",
+          "junit.xml": "07b78d85d16cb7dd74c21134be099b7a19098dba821a6e71774fc786b71efe2a",
+          "exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        }
+      }
+    ],
+    "mypy_variation": {
+      "distributions": {
+        "mypy": "2.4.1",
+        "mypy-extensions": "1.2.0",
+        "librt": "0.17.0",
+        "pathspec": "1.1.1",
+        "typing-extensions": "4.16.0",
+        "ast-serialize": "0.13.1"
+      },
+      "runtime_lock_sha256": "12dd822026b46bad67e0d8b7de32b86c33c7037b7eadde31bbb47873795c03e5",
+      "parent_collection_lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+      "network_disabled": true
+    },
+    "counted_model_attempts": 0,
+    "publisher_equivalence_admitted": false
+  },
+  "committed_python_syntax_audit": {
+    "collection_commit": "d9b9cf1a08997e3775e873f0f75e7c4d9369190c",
+    "python_versions": [
+      "3.12.14",
+      "3.14.10"
+    ],
+    "compiled_without_execution": true,
+    "raw_python_files": 1409,
+    "tracked_python_lines": 470198,
+    "raw_files_compiled": 1406,
+    "raw_templates_rendered_and_compiled": [
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/fastapi-router-py/assets/template.py",
+        "template_sha256": "e0bedb61bcf5174b986b92f8f57ff96ac1cdda49c1f3d6e4d198d1861571e1ed",
+        "rendered_sha256": "2790c92aeb18b94dcf81b32f91ff659bc101e31045ac637d107deacdc1d7fcba",
+        "compiled": true
+      },
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/pydantic-models-py/assets/template.py",
+        "template_sha256": "d4bc3052ee85670e5e6b63c56a1c282dc3d361021607b93b815cf2467f0b5e28",
+        "rendered_sha256": "6bb3feec8df58158f0fd24829a8f1370e4752d6eea8ffb6c5fb38ee09645af42",
+        "compiled": true
+      }
+    ],
+    "retained_upstream_syntax_errors": [
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py",
+        "scope": "mirrored_skills",
+        "line": 68,
+        "error_type": "SyntaxError"
+      }
+    ],
+    "scopes": {
+      "artifacts": {
+        "files": 157,
+        "inventory_lines": 25746,
+        "compiled": 157,
+        "warning_count": 0
+      },
+      "benchmarks": {
+        "files": 58,
+        "inventory_lines": 8816,
+        "compiled": 58,
+        "warning_count": 0
+      },
+      "maintained_skills": {
+        "files": 30,
+        "inventory_lines": 9590,
+        "compiled": 30,
+        "warning_count": 0
+      },
+      "mirrored_skills": {
+        "files": 745,
+        "inventory_lines": 327557,
+        "compiled": 742,
+        "warning_count": 0
+      },
+      "tests": {
+        "files": 227,
+        "inventory_lines": 43133,
+        "compiled": 227,
+        "warning_count": 0
+      },
+      "toolchains": {
+        "files": 1,
+        "inventory_lines": 96,
+        "compiled": 1,
+        "warning_count": 0
+      },
+      "tools": {
+        "files": 191,
+        "inventory_lines": 55260,
+        "compiled": 191,
+        "warning_count": 0
+      }
+    },
+    "source_inventory_sha256": "89bfc205adcc582c0a7bb1ddb69b5c7c59db807408f5ecd14e8ae41e851b7655",
+    "other_source_formats": {
+      "node": "v26.13.1",
+      "pyyaml": "6.0.4",
+      "families": {
+        "javascript": {
+          "files": 63,
+          "inventory_lines": 15912,
+          "parsed": 61
+        },
+        "shell": {
+          "files": 121,
+          "inventory_lines": 30086,
+          "parsed": 119
+        },
+        "toml": {
+          "files": 7,
+          "inventory_lines": 231,
+          "parsed": 7
+        },
+        "typescript": {
+          "files": 12,
+          "inventory_lines": 859,
+          "parsed": 10
+        },
+        "yaml": {
+          "files": 338,
+          "inventory_lines": 30083,
+          "parsed": 323
+        }
+      },
+      "syntax_file_count": 541,
+      "syntax_line_count": 77171,
+      "diagnostic_counts": {
+        "javascript": 2,
+        "shell": 2,
+        "toml": 0,
+        "typescript": 2,
+        "yaml": 15
+      },
+      "report_sha256": "91e0a0f5cd003d1957e393e9e33485b2b063af07eedb48adf4e78bdd481d5aff"
+    },
+    "exact_compiler_reports": {
+      "312": "79453506392d998055e818a854ba684a4173866251f0cfa7cf57ed679b5ded9b",
+      "314": "ec62f81dffde9cd8b9a64652aa7a39d1a7369b670dff74f28067916c981c0602"
+    }
+  },
+  "shared_uv_hosted_observation": {
+    "version": "0.13.12",
+    "revision": "7b01a77ab12977252061395a6f048eadd1e2de3d",
+    "workflow_runs": {
+      "automatic_windows_setup": 47304897857,
+      "cocoindex_local_provider_controls": 47304898044,
+      "crawl4ai_source_build_controls": 47304898771,
+      "offline_validation": 47304897856
+    },
+    "ordinary_setup_and_provider_runs_succeeded": true,
+    "offline_validation_attempt": 2,
+    "successful_validation_jobs": [
+      144969804099,
+      144969805993,
+      144969855714,
+      144969881598,
+      144969881855
+    ],
+    "successful_coverage_collector": 144975839763,
+    "stable_action_check_failed": true
+  },
+  "previous_hosted_coverage": {
+    "revision": "d9b9cf1a08997e3775e873f0f75e7c4d9369190c",
+    "workflow_runs": 10,
+    "verified_shards": 5,
+    "source_files": 189,
+    "coverage_job": 145592423446,
+    "verified_json_sha256": "8b75e2fd2bc9ded6b2cc47a36627fbd66cf0c5c94351a58173d2c1a138033f9e",
+    "ordinary_workflow_successes": 7,
+    "unchanged_scope_hold_count": 3,
+    "unheld_action_freshness_drift": [
+      {
+        "workflow": ".github/workflows/release.yml",
+        "action": "astral-sh/setup-uv",
+        "previous": "2a39bcff78b189a5800d31cfcf0205c7a3e8381e",
+        "tag": "v10.4.2",
+        "current": "36300bab3f61b84e19f32b6bd26b7897f3c7e951"
+      }
+    ]
+  }
+}
