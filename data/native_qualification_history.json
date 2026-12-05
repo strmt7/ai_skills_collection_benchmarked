@@ -2562,7 +2562,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/improvement-plan.md"
       ]
     },
     {
@@ -2748,6 +2749,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/markdown-report-cell-contracts/review.json",
         "sha256": "22f31a47a7dfba1daebefe25df7690ab7623d54b43a279aa4ccf1a40f905d27f"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/readme-badge-generation-contracts/review.json",
+        "sha256": "8aa0647f9afc328945156dfcc76454ff6efc33eddad593a21702a52d2992c9de"
       },
       "superseded_sources": [
         "docs/development-history.md",

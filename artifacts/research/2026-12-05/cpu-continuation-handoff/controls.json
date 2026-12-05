@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "c2efb37bed7546e7349584aa9ef737d2188909ce",
+  "scope": "Refresh exact published CPU and source-review counts, archive completed integration records, and prioritize bounded continuation steps.",
+  "execution_policy": {
+    "ok": true,
+    "source_revision": "c2efb37bed7546e7349584aa9ef737d2188909ce",
+    "scoped_sources": [
+      {
+        "path": "docs/development-status.md",
+        "source_sha256": "1279f86e82b1ff79113996d53f65452fe963e370374b6bdf8f1d2cfc25ae1a81",
+        "verified_matches": 12,
+        "source_manifest_sha256": "8316ec35e7f120d5bfd2f8ae0f1c6a2444fbee90fbd235766d5d54ab4658dbf9"
+      },
+      {
+        "path": "docs/development-history.md",
+        "source_sha256": "73e518fb41b1b89eb7c1b8f4a086ce36101dcaac0e7680ca88c696034e180249",
+        "verified_matches": 12,
+        "source_manifest_sha256": "8316ec35e7f120d5bfd2f8ae0f1c6a2444fbee90fbd235766d5d54ab4658dbf9"
+      },
+      {
+        "path": "docs/improvement-plan.md",
+        "source_sha256": "8bc3347d58d58d988fc7bef3a4949a329376a1cdb1200a32e0de66835b22cff3",
+        "verified_matches": 12,
+        "source_manifest_sha256": "8316ec35e7f120d5bfd2f8ae0f1c6a2444fbee90fbd235766d5d54ab4658dbf9"
+      },
+      {
+        "path": "docs/development-implementation-guide.md",
+        "source_sha256": "00d5fd10172b0dfdf7a585fcce0de348f2fee101ad4512911a1810472d0d9750",
+        "verified_matches": 12,
+        "source_manifest_sha256": "8316ec35e7f120d5bfd2f8ae0f1c6a2444fbee90fbd235766d5d54ab4658dbf9"
+      },
+      {
+        "path": "docs/documentation-guide.md",
+        "source_sha256": "884c462c922633e6c4d9ce31ec726a4551e9e37da8b328bd8d762dbf538c5a18",
+        "verified_matches": 12,
+        "source_manifest_sha256": "8316ec35e7f120d5bfd2f8ae0f1c6a2444fbee90fbd235766d5d54ab4658dbf9"
+      },
+      {
+        "path": "tools/report_development_plan.py",
+        "source_sha256": "a157593c222e03da08bbb9f3369f34bc03969eea01be44d01d8b0ed706889d12",
+        "verified_matches": 12,
+        "source_manifest_sha256": "8316ec35e7f120d5bfd2f8ae0f1c6a2444fbee90fbd235766d5d54ab4658dbf9"
+      },
+      {
+        "path": "tools/report_code_review_coverage.py",
+        "source_sha256": "47516dc485f81e147e48d2e21e4549a466a1f861783531b9d9b4376b551d9159",
+        "verified_matches": 12,
+        "source_manifest_sha256": "8316ec35e7f120d5bfd2f8ae0f1c6a2444fbee90fbd235766d5d54ab4658dbf9"
+      }
+    ]
+  },
+  "handoff_compaction": {
+    "moved_paragraphs": 9,
+    "preserved_link_occurrences": 12,
+    "archived_body_sha256": "cc9244c4e68dda91b8f83b4828d8aa658afc2e70a9cf6be32d13a88fd05deafd",
+    "original_archived_body_sha256": "cc9244c4e68dda91b8f83b4828d8aa658afc2e70a9cf6be32d13a88fd05deafd",
+    "kept_recent_paragraphs": 5,
+    "tokenizer_sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+    "wordpiece_tokens_before": 8687,
+    "wordpiece_tokens_after": 7910
+  },
+  "exact_source_census": {
+    "revision": "c2efb37bed7546e7349584aa9ef737d2188909ce",
+    "reviewed": {
+      "matching_files": 184,
+      "matching_lines": 29317,
+      "fully_reviewed_files": 128
+    },
+    "source_files": 2021,
+    "source_lines": 553163,
+    "callables": {
+      "public_callables": 1220,
+      "with_docstrings": 729,
+      "with_parameter_section": 422,
+      "with_return_or_yield_section": 460
+    },
+    "entrypoints_missing_applicable_sections": 93,
+    "release_hold": true,
+    "incomplete_release_prerequisites": 10,
+    "tool_modules_parsed": 191,
+    "tool_module_lines_parsed": 56003,
+    "eager_import_cycles": [],
+    "native_report_sha256": {
+      "reviewed": "ae3c1daadbb6677434298dc0e677e87147f837b7308e7b8b588a175d9eaec2fe",
+      "callables": "1c236ae6183d8f5ac2beb071dd2112252eb72776f5f4991444c968bcd03242d3",
+      "work-order": "16043dc15b0d37ce00989ea64f3cd694700dfc9b405b389f3f88911d891f3dfb",
+      "import-inventory": "316f86c7f43986697fe092592d0d522a337f9a4c054fb0211ca59fc6afad32db"
+    }
+  },
+  "previous_cpu_distribution": {
+    "revision": "c2efb37bed7546e7349584aa9ef737d2188909ce",
+    "build_python": "3.14.10",
+    "uv": "0.13.12",
+    "source_sha256": "349d53cc80860fce4a959e499a6b769037459e214f9e17915af376ced314387d",
+    "wheel_sha256": "db7a31d5b23b3bd3dd9638d1f208a056e165a36da0a707c0c9fa84ae3ff45fba",
+    "exact_committed_source_members": 229,
+    "generated_source_members": 7,
+    "source_file_modes": {
+      "0o644": 236
+    },
+    "wheel_metadata_members": 4,
+    "offline_reproduced": true,
+    "wheel_matches_sdist_rebuild": true,
+    "offline_runtime_dependency_counts": {
+      "3.11.18": 7,
+      "3.14.10": 6
+    },
+    "locked_build_distributions": 29
+  },
+  "previous_cpu_syntax_audit": {
+    "collection_commit": "c2efb37bed7546e7349584aa9ef737d2188909ce",
+    "python_versions": [
+      "3.12.14",
+      "3.14.10"
+    ],
+    "compiled_without_execution": true,
+    "raw_python_files": 1411,
+    "tracked_python_lines": 471505,
+    "raw_files_compiled": 1408,
+    "raw_templates_rendered_and_compiled": [
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/fastapi-router-py/assets/template.py",
+        "template_sha256": "e0bedb61bcf5174b986b92f8f57ff96ac1cdda49c1f3d6e4d198d1861571e1ed",
+        "rendered_sha256": "2790c92aeb18b94dcf81b32f91ff659bc101e31045ac637d107deacdc1d7fcba",
+        "compiled": true
+      },
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/pydantic-models-py/assets/template.py",
+        "template_sha256": "d4bc3052ee85670e5e6b63c56a1c282dc3d361021607b93b815cf2467f0b5e28",
+        "rendered_sha256": "6bb3feec8df58158f0fd24829a8f1370e4752d6eea8ffb6c5fb38ee09645af42",
+        "compiled": true
+      }
+    ],
+    "retained_upstream_syntax_errors": [
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py",
+        "scope": "mirrored_skills",
+        "line": 68,
+        "error_type": "SyntaxError"
+      }
+    ],
+    "scopes": {
+      "artifacts": {
+        "files": 157,
+        "inventory_lines": 25746,
+        "compiled": 157,
+        "warning_count": 0
+      },
+      "benchmarks": {
+        "files": 58,
+        "inventory_lines": 8816,
+        "compiled": 58,
+        "warning_count": 0
+      },
+      "maintained_skills": {
+        "files": 30,
+        "inventory_lines": 9590,
+        "compiled": 30,
+        "warning_count": 0
+      },
+      "mirrored_skills": {
+        "files": 745,
+        "inventory_lines": 327557,
+        "compiled": 742,
+        "warning_count": 0
+      },
+      "tests": {
+        "files": 229,
+        "inventory_lines": 43697,
+        "compiled": 229,
+        "warning_count": 0
+      },
+      "toolchains": {
+        "files": 1,
+        "inventory_lines": 96,
+        "compiled": 1,
+        "warning_count": 0
+      },
+      "tools": {
+        "files": 191,
+        "inventory_lines": 56003,
+        "compiled": 191,
+        "warning_count": 0
+      }
+    },
+    "source_inventory_sha256": "9a0cd8f05651e56ccd8c9bdb7a63660b25c72f99c69d16875753f548958c0ea5",
+    "other_source_formats": {
+      "node": "v26.13.1",
+      "pyyaml": "6.0.4",
+      "families": {
+        "javascript": {
+          "files": 63,
+          "inventory_lines": 15912,
+          "parsed": 61
+        },
+        "shell": {
+          "files": 121,
+          "inventory_lines": 30086,
+          "parsed": 119
+        },
+        "toml": {
+          "files": 7,
+          "inventory_lines": 231,
+          "parsed": 7
+        },
+        "typescript": {
+          "files": 12,
+          "inventory_lines": 859,
+          "parsed": 10
+        },
+        "yaml": {
+          "files": 338,
+          "inventory_lines": 30083,
+          "parsed": 323
+        }
+      },
+      "syntax_file_count": 541,
+      "syntax_line_count": 77171,
+      "diagnostic_counts": {
+        "javascript": 2,
+        "shell": 2,
+        "toml": 0,
+        "typescript": 2,
+        "yaml": 15
+      },
+      "report_sha256": "8d0f52b705fc132359cd3e62df6d230f2973fa18f395550e52c0eb45e754041f"
+    },
+    "exact_compiler_reports": {
+      "312": "809f67861b144d3fff22822016c1eef7b59c8a3b9b7273c7d507947614a3a53a",
+      "314": "6b996ddb8ed1cd7c01fca8396d685b961a803fdd4dbb844f6d9137889fbff29f"
+    }
+  },
+  "previous_serial_cpu": {
+    "passed": 4062,
+    "skipped": 203,
+    "subtests": 6,
+    "coverage": {
+      "raw_bytes": 1228101,
+      "raw_sha256": "ed57d39246815809a638ca0f81774f94e8f266cb813436cfa6c92989f8580b94",
+      "archive_sha256": "55ec2285fd2685c9e9f86fba174714b25852abd8a786a822f087574e99953ed8"
+    }
+  },
+  "previous_hosted_coverage": {
+    "revision": "c2efb37bed7546e7349584aa9ef737d2188909ce",
+    "verified_shards": 5,
+    "source_files": 189,
+    "verified_json_sha256": "e8643148210b27e0a59a1482290d5d0ee067295ba0be5e591e6c954b7de5b179",
+    "coverage_job": 145670342014,
+    "workflow_runs": 10,
+    "ordinary_workflow_successes": 7,
+    "unchanged_scope_hold_count": 3
+  },
+  "release_hold": true
+}

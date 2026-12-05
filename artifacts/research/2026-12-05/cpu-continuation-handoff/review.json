@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "c2efb37bed7546e7349584aa9ef737d2188909ce",
+  "scope": "Refresh exact published CPU and source-review counts, archive completed integration records, and prioritize bounded continuation steps.",
+  "source_sha256": {
+    "docs/development-history.md": "719e5347ec5fea5511dd744111afbcf4552e4ba865d8b9bd0696cc79e8d8c660",
+    "docs/development-status.md": "468637737c0a9056d3fc89b79808b11722a329010dde98f0429c32d0a9995fe8",
+    "docs/improvement-plan.md": "f0b6bd21c00853374c510b8e5ca020568577a7177ddd5739d0cfd664ca382917"
+  },
+  "artifacts": {
+    "controls.json": "2784d015cc0ab1bbf18e981deeb1bdcfa0b8dfca09956e9a8603d85cdbc9660b"
+  },
+  "original_code_read_ranges": [],
+  "code_read_ranges": []
+}

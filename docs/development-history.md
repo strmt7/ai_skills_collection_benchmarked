@@ -134,6 +134,7 @@
 | `60b1a83f` | Validate statistical power inputs and reuse binomial terms. | The serial suite passed 4,032 tests with 203 skips and 6 subtests. All five hosted reports verified. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/60b1a83f8d1f282c5455faea811b3ca836cd3cab) |
 | `a7609035` | Preserve independent review records and reject ledger overlap. | The serial suite passed 4,044 tests with 203 skips and 6 subtests. All five hosted reports verified. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/a760903571e38f3c2e2ce32fd307885aa4a569cf) |
 | `12c5f949` | Preserve Markdown report cells and validate display modes. | The serial suite passed 4,049 tests with 203 skips and 6 subtests. All five hosted reports verified. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/12c5f949d2695f72eddbb6562fc10f954f81e71c) |
+| `c2efb37b` | Preserve exact README badge markers and atomic output. | The serial suite passed 4,062 tests with 203 skips and 6 subtests. All five hosted coverage reports verified. [Commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/c2efb37bed7546e7349584aa9ef737d2188909ce) |
 
 The latest wrapper rollout saved 62,403 tokens across the set under the pinned WordPiece tokenizer, with the median falling from 680 to 588. The shorter installation guide fell from 6,523 to 1,621 tokens and keeps the original heading anchors. An actual five-hit Linux search used an 855-byte summary and retained its 7,028-byte complete report. The detailed compatibility reference retains the original advice. [Wrapper measurements](../artifacts/research/2026-12-01/compact-agent-ready-entrypoints/measurements.json) · [Context measurements](../artifacts/research/2026-12-01/repository-architecture-review/context-measurements.json) · [Compatibility reference](skill-limitations.md)
 
@@ -425,6 +426,26 @@ imports passed on Linux.
 
 The reporting checkpoint also reproduced the Python distribution offline.
 [Build and install evidence](development-status.md#locked-release-build-and-source-archive)
+
+## Additional integration controls
+
+Source lock structural validation now requires canonical 40-character Git object IDs and 64-character skill digests. Nine malformed metadata cases fail before any mirror read. All 673 committed mirrors retain the exact prior offline result and the original renamed-origin binding. [Source lock controls](../artifacts/research/2026-12-05/source-lock-identity-contracts/controls.json)
+
+The presentation fixture evaluator requires complete slide and notes heading lines. It parses each relevant table section once. Twenty existing semantic checks and three CLI outcomes matched. Fourteen callable contracts now describe their inputs and outputs. The native converter was not rerun locally, and historical results retain their original controller identities. The subsequent Windows native run passed, and the exact retained artifact independently verified 10/11 baseline and 11/11 candidate controls. [Hosted artifact controls](../artifacts/research/2026-12-05/source-lock-identity-contracts/controls.json) [Presentation controls](../artifacts/research/2026-12-05/presentation-heading-retention-contracts/controls.json)
+
+Progress reports now stream unsized iterators without buffering and validate options before consuming input. The independent JSON schema subset distinguishes booleans from numbers, including nested constants, and applies supported constraints when the type declaration is unsupported. The complete Batch C utility package now has source-bound review dispositions. JSON/text serialization and logging are unchanged. [Utility regression controls](../artifacts/research/2026-12-05/streamed-progress-schema-contracts/controls.json)
+
+The published evidence reporting checkpoint passed the serial CPU suite and all five hosted coverage lanes. Two offline source builds matched, and the metadata-only wheel rebuilt and installed with the locked dependencies. [Readiness handoff controls](../artifacts/research/2026-12-05/cpu-release-handoff-census/controls.json)
+
+Black original Pytest dispatch collected 19 expected failing baseline cases in each of two retained CPU runtimes. No collection errors, skipped cases, or counted attempts. Complete controller and publisher graph admission remain open. [Black runtime controls](research-black-publisher-runtime.md)
+
+Two evidence-reporting tools now document 14 callable contracts. Thirteen CLI outcomes matched byte for byte, and two archived TestEval calibrations verified all 18 cases. [Evaluator reporting controls](../artifacts/research/2026-12-05/native-evidence-reporting-contracts/controls.json)
+
+A graph registration changed or removed during staging now aborts preparation. Two native fixture controls preserved the catalog, mirror, and edited registry, then published a valid retry at the same receipt path. Seven callables document their contracts, and three existing CLI outcomes matched byte for byte. [Graph refresh controls](../artifacts/research/2026-12-05/dependency-graph-registration-recheck/controls.json) · [Refresh guide](dependency-graph-updates.md)
+
+The workflow inventory can emit one validated workflow in its existing JSON schema. The Offline Validation example uses 7,482 of the full inventory's 60,070 pinned WordPiece tokens. Default output matched byte for byte. [Workflow inventory](workflow-contracts.md) · [Native projection controls](../artifacts/research/2026-12-05/workflow-inventory-projection/controls.json)
+
+Fifteen CocoIndex runtime callable contracts now describe their inputs and results. Eleven CLI outcomes matched, and the shared model checker verified all eleven pinned model files offline. [Runtime contract controls](../artifacts/research/2026-12-05/cocoindex-runtime-contracts/controls.json)
 
 ## Earlier integration controls
 

@@ -1698,7 +1698,6 @@
         "sha256": "fc862bc27fbb6e7144c16ba326b208962326f9ed68cdc01c07256b39d6f3a1c0"
       },
       "sources": [
-        "docs/improvement-plan.md",
         "tests/test_development_plan_report.py",
         "tools/report_development_plan.py"
       ]
@@ -1918,12 +1917,22 @@
         "sha256": "8aa0647f9afc328945156dfcc76454ff6efc33eddad593a21702a52d2992c9de"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_readme_badges.py",
         "tools/update_readme_badges.py"
       ]
+    },
+    {
+      "id": "cpu-continuation-handoff",
+      "review": {
+        "path": "artifacts/research/2026-12-05/cpu-continuation-handoff/review.json",
+        "sha256": "75c959e028be5f732aaa3f4c7fd6946aae539971f27e931ffdbf70affaeb41b6"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md"
+      ]
     }
   ],
-  "history_sha256": "39904058d1c70ddaf53c1d42725aaba6531ed946825641f3e7e55d69772f347a"
+  "history_sha256": "71b955a6f885a66cd738399724dca8a68ecc9981f8979659c6360bd4abf3c67f"
 }

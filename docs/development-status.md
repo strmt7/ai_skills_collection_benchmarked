@@ -1,6 +1,6 @@
 # Development status and implementation handoff
 
-This handoff uses `12c5f949d2695f72eddbb6562fc10f954f81e71c` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/12c5f949d2695f72eddbb6562fc10f954f81e71c) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md)
+This handoff uses `c2efb37bed7546e7349584aa9ef737d2188909ce` as its published baseline. Continue serial CPU development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/c2efb37bed7546e7349584aa9ef737d2188909ce) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [CPU continuation sequence](improvement-plan.md#cpu-continuation-sequence)
 
 ## Current position
 
@@ -28,23 +28,7 @@ The prospective paired-power planner now validates direct-call inputs and reuses
 
 Verified upstream tree comparisons now reuse sorted path ranges. A 200-skill synthetic Git control reduced enumeration from 1,120,800 rows to 5,604 with 2,000 direct lookups and an identical report. The comparison rejects a mismatched declared locked tree, and fourteen callable contracts describe their inputs and outputs. No network or model execution was used. [Upstream inventory controls](../artifacts/research/2026-12-05/upstream-resource-index-contracts/controls.json)
 
-Source lock structural validation now requires canonical 40-character Git object IDs and 64-character skill digests. Nine malformed metadata cases fail before any mirror read. All 673 committed mirrors retain the exact prior offline result and the original renamed-origin binding. [Source lock controls](../artifacts/research/2026-12-05/source-lock-identity-contracts/controls.json)
-
-The presentation fixture evaluator requires complete slide and notes heading lines. It parses each relevant table section once. Twenty existing semantic checks and three CLI outcomes matched. Fourteen callable contracts now describe their inputs and outputs. The native converter was not rerun locally, and historical results retain their original controller identities. The subsequent Windows native run passed, and the exact retained artifact independently verified 10/11 baseline and 11/11 candidate controls. [Hosted artifact controls](../artifacts/research/2026-12-05/source-lock-identity-contracts/controls.json) [Presentation controls](../artifacts/research/2026-12-05/presentation-heading-retention-contracts/controls.json)
-
-Progress reports now stream unsized iterators without buffering and validate options before consuming input. The independent JSON schema subset distinguishes booleans from numbers, including nested constants, and applies supported constraints when the type declaration is unsupported. The complete Batch C utility package now has source-bound review dispositions. JSON/text serialization and logging are unchanged. [Utility regression controls](../artifacts/research/2026-12-05/streamed-progress-schema-contracts/controls.json)
-
-The published evidence reporting checkpoint passed the serial CPU suite and all five hosted coverage lanes. Two offline source builds matched, and the metadata-only wheel rebuilt and installed with the locked dependencies. [Readiness handoff controls](../artifacts/research/2026-12-05/cpu-release-handoff-census/controls.json)
-
-Black original Pytest dispatch collected 19 expected failing baseline cases in each of two retained CPU runtimes. No collection errors, skipped cases, or counted attempts. Complete controller and publisher graph admission remain open. [Black runtime controls](research-black-publisher-runtime.md)
-
-Two evidence-reporting tools now document 14 callable contracts. Thirteen CLI outcomes matched byte for byte, and two archived TestEval calibrations verified all 18 cases. [Evaluator reporting controls](../artifacts/research/2026-12-05/native-evidence-reporting-contracts/controls.json)
-
-A graph registration changed or removed during staging now aborts preparation. Two native fixture controls preserved the catalog, mirror, and edited registry, then published a valid retry at the same receipt path. Seven callables document their contracts, and three existing CLI outcomes matched byte for byte. [Graph refresh controls](../artifacts/research/2026-12-05/dependency-graph-registration-recheck/controls.json) · [Refresh guide](dependency-graph-updates.md)
-
-The workflow inventory can emit one validated workflow in its existing JSON schema. The Offline Validation example uses 7,482 of the full inventory's 60,070 pinned WordPiece tokens. Default output matched byte for byte. [Workflow inventory](workflow-contracts.md) · [Native projection controls](../artifacts/research/2026-12-05/workflow-inventory-projection/controls.json)
-
-Fifteen CocoIndex runtime callable contracts now describe their inputs and results. Eleven CLI outcomes matched, and the shared model checker verified all eleven pinned model files offline. [Runtime contract controls](../artifacts/research/2026-12-05/cocoindex-runtime-contracts/controls.json)
+Additional completed integration controls are retained with their exact evidence links. [Continuation history](development-history.md#additional-integration-controls)
 
 Earlier integration controls retain the measured results and their source links. [Integration history](development-history.md#earlier-integration-controls)
 
@@ -71,11 +55,11 @@ The effective ledger and the work order distinguish research, implementation, an
 
 ## Callable and documentation review
 
-The static import inventory parsed 55,972 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/readme-badge-generation-contracts/controls.json)
+The static import inventory parsed 56,003 lines across 191 Python tool modules and found 0 eager import cycles. [Exact architecture controls](../artifacts/research/2026-12-05/cpu-continuation-handoff/controls.json)
 
-The syntax audit inspected 1,409 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 547,369 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. [Syntax controls](../artifacts/research/2026-12-05/cpu-release-handoff-census/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
+The syntax audit inspected 1,411 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 548,676 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. This is parse-only coverage, not manual review or runtime validation. [Syntax controls](../artifacts/research/2026-12-05/cpu-continuation-handoff/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
 
-At `12c5f949`, 727 of 1,220 public Python callables had docstrings and 93 command entry points were missing an applicable section. The source review matched 28,836 of 553,050 tracked source lines across 183 files, with 126 files fully covered. Page through exact uncovered source and review authored guides against their entry points. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
+At `c2efb37b`, 729 of 1,220 public Python callables had docstrings, 422 had parameter sections, and 460 had return or yield sections. 93 command entry points were missing an applicable section. The source review matched 29,317 of 553,163 tracked source lines across 184 of 2,021 recognized source files, with 128 files fully covered. The whole-source and callable review remains incomplete. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
 
 ## Installation and developer setup review
 
