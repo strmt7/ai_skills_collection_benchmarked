@@ -8,6 +8,8 @@ import gzip
 import hashlib
 import json
 import re
+from bisect import bisect_left
+from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -20,7 +22,25 @@ OBJECT_ID = re.compile(r"[0-9a-f]{40}\Z")
 
 
 def read_object(path: Path) -> tuple[dict[str, Any], str]:
-    """Read bounded JSON without silently accepting duplicate keys or nonfinite numbers."""
+    """Read a bounded native JSON capture and hash its uncompressed bytes.
+
+    Parameters
+    ----------
+    path : Path
+        Plain JSON or gzip-compressed capture path.
+
+    Returns
+    -------
+    tuple[dict[str, Any], str]
+        Decoded object and SHA-256 digest of its uncompressed bytes.
+
+    Raises
+    ------
+    ValueError
+        If the input exceeds its budget or contains ambiguous JSON.
+    OSError
+        If the capture cannot be read.
+    """
     if path.stat().st_size > MAX_INPUT_BYTES:
         raise ValueError(f"Input exceeds the byte limit: {path}")
     if path.suffix == ".gz":
@@ -49,12 +69,46 @@ def read_object(path: Path) -> tuple[dict[str, Any], str]:
 
 
 def git_id(value: Any) -> str:
+    """Validate an immutable Git SHA-1 object identifier.
+
+    Parameters
+    ----------
+    value : Any
+        Unvalidated object ID from a capture.
+
+    Returns
+    -------
+    str
+        Canonical lowercase 40-character object ID.
+
+    Raises
+    ------
+    ValueError
+        If the value is not a supported object identity.
+    """
     if not isinstance(value, str) or not OBJECT_ID.fullmatch(value):
         raise ValueError("Expected a lowercase 40-character Git object ID")
     return value
 
 
 def git_path(value: Any) -> str:
+    """Validate a canonical POSIX-style Git tree path.
+
+    Parameters
+    ----------
+    value : Any
+        Unvalidated path from a tree or lock.
+
+    Returns
+    -------
+    str
+        Original canonical relative path.
+
+    Raises
+    ------
+    ValueError
+        If the tree path is invalid.
+    """
     if not isinstance(value, str) or not value or "\0" in value or "\\" in value:
         raise ValueError("Invalid Git tree path")
     path = PurePosixPath(value)
@@ -69,7 +123,25 @@ def git_path(value: Any) -> str:
 
 
 def verify_tree(tree: dict[str, Any], expected_root: str) -> dict[str, dict[str, str]]:
-    """Reconstruct and verify every tree object, including omitted or altered subtrees."""
+    """Reconstruct every tree object and verify its recorded identity.
+
+    Parameters
+    ----------
+    tree : dict[str, Any]
+        Complete, nontruncated recursive tree capture.
+    expected_root : str
+        Recorded Git object identity of the root.
+
+    Returns
+    -------
+    dict[str, dict[str, str]]
+        Flat inventory of verified entries keyed by canonical paths.
+
+    Raises
+    ------
+    ValueError
+        If the capture, entry or reconstructed tree identity differs.
+    """
     expected_root = git_id(expected_root)
     if tree.get("sha") != expected_root or tree.get("truncated") is not False or not isinstance(tree.get("tree"), list):
         raise ValueError("Git tree is truncated, malformed, or bound to a different root")
@@ -113,17 +185,67 @@ def verify_tree(tree: dict[str, Any], expected_root: str) -> dict[str, dict[str,
 
 
 def commit_tree(commit: dict[str, Any]) -> tuple[str, str]:
+    """Read the declared commit and root tree identities.
+
+    Parameters
+    ----------
+    commit : dict[str, Any]
+        Captured commit response.
+
+    Returns
+    -------
+    tuple[str, str]
+        Canonical commit and associated tree object IDs.
+
+    Raises
+    ------
+    ValueError
+        If the response lacks either supported identity.
+    """
     tree = commit.get("tree")
     if not isinstance(tree, dict):
         raise ValueError("Git commit response has no tree")
     return git_id(commit.get("sha")), git_id(tree.get("sha"))
 
 
-def resources(entries: dict[str, dict[str, str]], prefix: str) -> dict[str, dict[str, str]]:
+def _matching_paths(ordered_paths: list[str], prefix: str) -> Iterator[str]:
+    """Yield only the contiguous sorted path range for a prefix."""
+    for index in range(bisect_left(ordered_paths, prefix), len(ordered_paths)):
+        name = ordered_paths[index]
+        if not name.startswith(prefix):
+            break
+        yield name
+
+
+def resources(
+    entries: dict[str, dict[str, str]], prefix: str, *, ordered_paths: list[str] | None = None
+) -> dict[str, dict[str, str]]:
+    """Select raw resource entries beneath a directory prefix.
+
+    Parameters
+    ----------
+    entries : dict[str, dict[str, str]]
+        Verified recursive tree inventory keyed by path.
+    prefix : str
+        Directory prefix including a trailing slash, or empty for the root.
+    ordered_paths : list[str] or None, default=None
+        Optional sorted inventory path index reused across many selections.
+        Without it, preserve the original input iteration order.
+
+    Returns
+    -------
+    dict[str, dict[str, str]]
+        Non-tree resources keyed by names relative to the prefix, with their
+        object types, modes and identities.
+    """
+    if ordered_paths is None:
+        selected = ((name, row) for name, row in entries.items() if name.startswith(prefix))
+    else:
+        selected = ((name, entries[name]) for name in _matching_paths(ordered_paths, prefix))
     return {
         name[len(prefix) :]: {key: row[key] for key in ("type", "mode", "sha")}
-        for name, row in entries.items()
-        if name.startswith(prefix) and row["type"] != "tree"
+        for name, row in selected
+        if row["type"] != "tree"
     }
 
 
@@ -140,6 +262,36 @@ def compare(
     release: dict[str, Any] | None = None,
     tag: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    """Compare a locked skill selection using the supplied Git captures.
+
+    Parameters
+    ----------
+    lock : dict[str, Any]
+        Supported source-lock envelope containing the selected repository.
+    repo : str
+        Exact owner/repository identity.
+    old_commit, old_tree : dict[str, Any]
+        Locked commit and its complete recursive tree capture.
+    new_commit, new_tree : dict[str, Any]
+        Candidate commit and its complete recursive tree capture.
+    input_sha256 : dict[str, str]
+        Exact digests of the supplied native capture bytes.
+    relocation : tuple[str, str] or None, default=None
+        Optional explicit mapping between old and new directory prefixes.
+    release, tag : dict[str, Any] or None, default=None
+        Optional paired upstream release and tag metadata.
+
+    Returns
+    -------
+    dict[str, Any]
+        Deterministic resource deltas, counts, capture identities and explicit
+        limitations. These are not improvement or agent performance scores.
+
+    Raises
+    ------
+    ValueError
+        If the lock, recorded tree identity, captures or mapping differ.
+    """
     if (
         not isinstance(repo, str)
         or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo)
@@ -184,6 +336,8 @@ def compare(
         release_evidence = {"tag_name": name, "published_at": published}
     if source.get("commit_sha") != old_id:
         raise ValueError("Old commit does not match the selected source lock")
+    if "tree_sha" in source and source["tree_sha"] != old_root:
+        raise ValueError("Old tree does not match the selected source lock")
     old, new = verify_tree(old_tree, old_root), verify_tree(new_tree, new_root)
     if relocation is not None:
         if not isinstance(relocation, tuple) or len(relocation) != 2:
@@ -203,6 +357,7 @@ def compare(
         or source["skill_count"] != len(skills)
     ):
         raise ValueError("Source lock skill inventory is inconsistent")
+    old_paths, new_paths = (sorted(old), sorted(new)) if len(skills) > 1 else (None, None)
     records: list[dict[str, Any]] = []
     seen_ids, seen_paths = set(), set()
     for skill in skills:
@@ -226,7 +381,8 @@ def compare(
         target_parent = PurePosixPath(target_path).parent
         target_prefix = "" if target_parent == PurePosixPath(".") else str(target_parent) + "/"
 
-        before, after = resources(old, prefix), resources(new, target_prefix)
+        before = resources(old, prefix, ordered_paths=old_paths)
+        after = resources(new, target_prefix, ordered_paths=new_paths)
         names = sorted(before.keys() | after.keys())
         changes = [
             {"path": name, "before": before.get(name), "after": after.get(name)}
@@ -277,6 +433,13 @@ def compare(
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Define required comparison inputs and optional check-only operation.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for the captures, repository, mapping and output path.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lock", type=Path, required=True)
     parser.add_argument("--repo", required=True)
@@ -291,6 +454,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Create or verify the deterministic tree comparison report.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero on success and one for unreadable or inconsistent inputs.
+    """
     args = build_parser().parse_args(argv)
     try:
         paths = {name: getattr(args, name) for name in ("lock", "old_commit", "old_tree", "new_commit", "new_tree")}

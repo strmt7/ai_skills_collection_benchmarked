@@ -297,3 +297,61 @@ def test_cli_is_deterministic_and_never_overwrites_inputs(git_history, tmp_path,
     output.write_text("changed", encoding="utf-8")
     assert comparison.main([*argv, "--check"]) == 1
     assert comparison.main([*argv, "--output", str(paths["lock"])]) == 1
+
+
+def test_declared_locked_tree_must_match_commit_response(git_history):
+    lock, old_commit, old_tree, new_commit, new_tree = git_history
+    source = lock["sources"][0]
+    source["tree_sha"] = old_commit["tree"]["sha"]
+    report = comparison.compare(lock, "example/skills", old_commit, old_tree, new_commit, new_tree, {})
+    assert report["old_tree"] == source["tree_sha"]
+    source["tree_sha"] = "0" * 40
+    with pytest.raises(ValueError, match="Old tree does not match the selected source lock"):
+        comparison.compare(lock, "example/skills", old_commit, old_tree, new_commit, new_tree, {})
+
+
+def test_ordered_resource_selection_preserves_exact_entries():
+    entries = {
+        "skills/alpha/SKILL.md": {"type": "blob", "mode": "100644", "sha": "1" * 40},
+        "skills/alpha": {"type": "tree", "mode": "040000", "sha": "2" * 40},
+        "skills/alphabeta/SKILL.md": {"type": "blob", "mode": "100644", "sha": "3" * 40},
+        "skills/alpha/resources/data": {"type": "blob", "mode": "100755", "sha": "4" * 40},
+        "root.txt": {"type": "blob", "mode": "100644", "sha": "5" * 40},
+    }
+    paths = sorted(entries)
+    for prefix in ("", "skills/alpha/", "skills/alphabeta/", "missing/"):
+        assert comparison.resources(entries, prefix, ordered_paths=paths) == comparison.resources(entries, prefix)
+
+
+def test_resource_comparison_reuses_one_sorted_path_index_per_tree(git_history, monkeypatch):
+    original = comparison.resources
+    observed = []
+
+    def record(entries, prefix, **kwargs):
+        observed.append(kwargs.get("ordered_paths"))
+        return original(entries, prefix, **kwargs)
+
+    monkeypatch.setattr(comparison, "resources", record)
+    lock, old_commit, old_tree, new_commit, new_tree = git_history
+    report = comparison.compare(lock, "example/skills", old_commit, old_tree, new_commit, new_tree, {})
+    assert report["skill_count"] == 3
+    assert len(observed) == 6 and all(paths is not None for paths in observed)
+    assert all(paths is observed[0] for paths in observed[::2])
+    assert all(paths is observed[1] for paths in observed[1::2])
+
+
+def test_single_skill_comparison_does_not_build_unused_path_indexes(git_history, monkeypatch):
+    lock, old_commit, old_tree, new_commit, new_tree = git_history
+    source = lock["sources"][0]
+    source["skills"] = source["skills"][:1]
+    source["skill_count"] = 1
+    original = comparison.resources
+    observed = []
+
+    def record(entries, prefix, **kwargs):
+        observed.append(kwargs.get("ordered_paths"))
+        return original(entries, prefix, **kwargs)
+
+    monkeypatch.setattr(comparison, "resources", record)
+    report = comparison.compare(lock, "example/skills", old_commit, old_tree, new_commit, new_tree, {})
+    assert report["skill_count"] == 1 and observed == [None, None]

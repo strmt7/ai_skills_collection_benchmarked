@@ -1013,10 +1013,12 @@
         "docs/development.md",
         "tests/test_catalog_data.py",
         "tests/test_catalog_publication.py",
+        "tests/test_compare_upstream_trees.py",
         "tests/test_validate_source_lock.py",
         "tools/_catalog_publication.py",
         "tools/_lib_b/source_lock.py",
         "tools/build_catalog.py",
+        "tools/compare_upstream_trees.py",
         "tools/validate_catalog.py",
         "tools/validate_source_lock.py"
       ]
@@ -2689,6 +2691,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/presentation-heading-retention-contracts/review.json",
         "sha256": "e3a83058cc8409e69f7b549e7616feadaaafcc35469512168472f3d90bacbd70"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/source-lock-identity-contracts/review.json",
+        "sha256": "b4247948939ebd57173629241dd4b91a3eccb96a0cc41587631f5458e19e6328"
       },
       "superseded_sources": [
         "docs/development-history.md",

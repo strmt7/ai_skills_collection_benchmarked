@@ -20,6 +20,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def github(endpoint: str) -> Any:
+    """Read one GitHub API response through the configured CLI.
+
+    Parameters
+    ----------
+    endpoint : str
+        Relative API endpoint to read.
+
+    Returns
+    -------
+    Any
+        Decoded JSON response.
+
+    Raises
+    ------
+    RuntimeError
+        If the CLI reports an unsuccessful request.
+    """
     result = subprocess.run(
         ["gh", "api", endpoint], capture_output=True, text=True, encoding="utf-8", check=False, timeout=45
     )
@@ -29,6 +46,21 @@ def github(endpoint: str) -> Any:
 
 
 def inspect_source(source: dict[str, Any], fetch=github) -> dict[str, Any]:
+    """Resolve the declared upstream source's current selected revision.
+
+    Parameters
+    ----------
+    source : dict[str, Any]
+        Source lock row containing its repository and pinned commit.
+    fetch : callable, default=github
+        Read-only function returning decoded API responses.
+
+    Returns
+    -------
+    dict[str, Any]
+        Source identity, selected upstream revision or recorded error.
+        Revision availability does not imply update admission.
+    """
     repo = source["repo"]
     result: dict[str, Any] = {"repo": repo, "pinned_commit": source["commit_sha"]}
     try:
@@ -63,6 +95,20 @@ def inspect_source(source: dict[str, Any], fetch=github) -> dict[str, Any]:
 def partition_sources(
     sources: list[dict[str, Any]], include_owner: bool
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Partition declared sources by the owner's inclusion decision.
+
+    Parameters
+    ----------
+    sources : list[dict[str, Any]]
+        Source rows from the lock.
+    include_owner : bool
+        Whether owner-held repositories are eligible.
+
+    Returns
+    -------
+    tuple[list[dict[str, Any]], list[dict[str, Any]]]
+        Eligible rows and recorded deferred source summaries.
+    """
     eligible, deferred = [], []
     for source in sources:
         if not include_owner and source["repo"].lower().startswith(("strmt7/", "zmb-uzh/")):
@@ -73,6 +119,13 @@ def partition_sources(
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Define the upstream revision snapshot options.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Parser for lock, output, timestamp, owner gate and worker count.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lock", type=Path, default=ROOT / "data/source_lock.json")
     parser.add_argument("--output", type=Path, required=True)
@@ -85,6 +138,20 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Record the declared upstream revision observations.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero when no source errors occurred, one when source errors were
+        retained, and three if the owner inclusion gate remains closed.
+    """
     args = build_parser().parse_args(argv)
     parse_utc(args.observed_at_utc)
     if args.include_owner and not gate_open(

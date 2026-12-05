@@ -1792,6 +1792,11 @@
           "path": "artifacts/research/2026-12-05/source-lock-identity-contracts/review.json",
           "sha256": "b4247948939ebd57173629241dd4b91a3eccb96a0cc41587631f5458e19e6328",
           "scope": "Reject malformed canonical source and skill identities before mirror or checkout validation."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/upstream-resource-index-contracts/review.json",
+          "sha256": "a3431764da9b5bbec110a1c6668473a926f70854c331253bb41067b8b88014f6",
+          "scope": "Reuse sorted verified Git resource path ranges and enforce a declared locked tree identity."
         }
       ]
     },

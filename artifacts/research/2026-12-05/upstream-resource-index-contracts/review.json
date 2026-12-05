@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "7332ad9c4ed4153c5a2950c98f2010ac7c9e33a5",
+  "scope": "Reuse sorted verified Git resource path ranges and enforce a declared locked tree identity.",
+  "source_sha256": {
+    "docs/development-history.md": "b8a77d78bbd4d1fe985b5b3df69225ca1a6169c301221ac4f3652641cee17477",
+    "docs/development-status.md": "4816b395a4321f247dae3804133731a58ce300cd6798c211c97fdf78bac84ff1",
+    "tests/test_compare_upstream_trees.py": "61d94545edfcfb35e4fcd15ca793ddbb85752fc5e21aa32680b58963ba5185fb",
+    "tools/compare_upstream_trees.py": "28f69b2a87fc730cf503d3aa95bb33378ff96aecb3a0f389f8b34200754525b3",
+    "tools/inspect_upstream_sources.py": "0acff349e6bcf83bb1ad9df2e427034a5bbf371a82b8edba3389d88acb3bfb15"
+  },
+  "artifacts": {
+    "controls.json": "c8886ba840554658609990b2bdb72adb1cfa3549edeb0e87b2a4db5b5f40e25b"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/compare_upstream_trees.py",
+      "first_line": 1,
+      "last_line": 346,
+      "sha256": "8757d0dbd5688458db9b7c149bb19bf1abdad8b33a9cff0f984aabf5886665b7"
+    },
+    {
+      "path": "tools/inspect_upstream_sources.py",
+      "first_line": 1,
+      "last_line": 118,
+      "sha256": "008b31e2054414a1d5b7b1d4d051375c7407bacdabba140d7d7c50e34407924d"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/compare_upstream_trees.py",
+      "first_line": 1,
+      "last_line": 522,
+      "sha256": "28f69b2a87fc730cf503d3aa95bb33378ff96aecb3a0f389f8b34200754525b3"
+    },
+    {
+      "path": "tools/inspect_upstream_sources.py",
+      "first_line": 1,
+      "last_line": 185,
+      "sha256": "0acff349e6bcf83bb1ad9df2e427034a5bbf371a82b8edba3389d88acb3bfb15"
+    },
+    {
+      "path": "tests/test_compare_upstream_trees.py",
+      "first_line": 300,
+      "last_line": 357,
+      "sha256": "61d94545edfcfb35e4fcd15ca793ddbb85752fc5e21aa32680b58963ba5185fb"
+    }
+  ]
+}

@@ -495,9 +495,7 @@
       },
       "sources": [
         "data/source_lock.json",
-        "tests/test_compare_upstream_trees.py",
-        "tests/test_locked_install_names.py",
-        "tools/compare_upstream_trees.py"
+        "tests/test_locked_install_names.py"
       ]
     },
     {
@@ -1876,14 +1874,26 @@
         "sha256": "b4247948939ebd57173629241dd4b91a3eccb96a0cc41587631f5458e19e6328"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_validate_source_lock.py",
         "tools/_lib_b/__init__.py",
         "tools/_lib_b/source_lock.py",
         "tools/validate_source_lock.py"
       ]
+    },
+    {
+      "id": "upstream-resource-index-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/upstream-resource-index-contracts/review.json",
+        "sha256": "a3431764da9b5bbec110a1c6668473a926f70854c331253bb41067b8b88014f6"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_compare_upstream_trees.py",
+        "tools/compare_upstream_trees.py",
+        "tools/inspect_upstream_sources.py"
+      ]
     }
   ],
-  "history_sha256": "5db3ac0c3e7876d7c88dac7533a1a0f2f155530a9798ad98a284b5a8812ccf6b"
+  "history_sha256": "1ee7cc828da97e3a6727b33b51746a5b05dd52ce6f5de3077b60b6ca979ec76a"
 }
