@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "a26dadc42ca9550df37d6aa67ae9720aa9593674",
+  "scope": "Validate direct statistical inputs and reuse invariant binomial log terms without changing rejection regions or results.",
+  "execution_policy": {
+    "ok": true,
+    "source_revision": "a26dadc42ca9550df37d6aa67ae9720aa9593674",
+    "scoped_sources": [
+      {
+        "path": "tools/plan_paired_task_power.py",
+        "source_sha256": "0c0d1b894eff9799b3e86e18586dea94b3d1d7c53613c5bc05932e5333317f2d",
+        "verified_matches": 12,
+        "source_manifest_sha256": "4c5a773d0cd149163c081f91e17e040943ea6b5993926da3cb6904859ee63dac"
+      },
+      {
+        "path": "tests/test_plan_paired_task_power.py",
+        "source_sha256": "ef15c3525d0cdefddb14c397dfd6f5a053253207650a082a2179abc03a826199",
+        "verified_matches": 10,
+        "source_manifest_sha256": "4c5a773d0cd149163c081f91e17e040943ea6b5993926da3cb6904859ee63dac"
+      }
+    ],
+    "official_primary_sources": [
+      {
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binom.html",
+        "http_status": 200,
+        "native_sha256": "cc6ab8f99bce56ae728d5723f453c2c0a4fe31b715098dd0db4bcf9c8079f68d",
+        "reviewed_statements": [
+          "binomial",
+          "survival function",
+          "probability mass function"
+        ]
+      },
+      {
+        "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html",
+        "http_status": 200,
+        "native_sha256": "390a081574aba0c01582cd02af5b8ca07fb268c9ab04da1599bc8fab8e7c2beb",
+        "reviewed_statements": [
+          "McNemar",
+          "binomial distribution",
+          "exact"
+        ]
+      }
+    ]
+  },
+  "native_paired_power_replay": {
+    "schema_version": 1,
+    "exact_valid_power_parity": [
+      {
+        "tasks": 1,
+        "alternative": "greater",
+        "probability_hex": "0x0.0p+0"
+      },
+      {
+        "tasks": 6,
+        "alternative": "two-sided",
+        "probability_hex": "0x1.0cbe1eb4202e3p-3"
+      },
+      {
+        "tasks": 6,
+        "alternative": "two-sided",
+        "probability_hex": "0x1.0000000000000p+0"
+      },
+      {
+        "tasks": 12,
+        "alternative": "greater",
+        "probability_hex": "0x1.7a119df2febeap-14"
+      },
+      {
+        "tasks": 12,
+        "alternative": "two-sided",
+        "probability_hex": "0x1.ba76fffffffefp-7"
+      },
+      {
+        "tasks": 20,
+        "alternative": "greater",
+        "probability_hex": "0x1.0cd8e2fda300bp-2"
+      },
+      {
+        "tasks": 40,
+        "alternative": "two-sided",
+        "probability_hex": "0x1.0ebf6e752bae9p-1"
+      },
+      {
+        "tasks": 50,
+        "alternative": "greater",
+        "probability_hex": "0x1.fd21712875833p-17"
+      },
+      {
+        "tasks": 80,
+        "alternative": "two-sided",
+        "probability_hex": "0x1.010ba60533c52p-5"
+      },
+      {
+        "tasks": 100,
+        "alternative": "two-sided",
+        "probability_hex": "0x0.0p+0"
+      },
+      {
+        "tasks": 100,
+        "alternative": "greater",
+        "probability_hex": "0x1.0000000000000p+0"
+      },
+      {
+        "tasks": 200,
+        "alternative": "two-sided",
+        "probability_hex": "0x1.fab0794a8116fp-1"
+      },
+      {
+        "tasks": 1000,
+        "alternative": "two-sided",
+        "probability_hex": "0x1.ffffffffff6fbp-1"
+      }
+    ],
+    "independent_rational_references": [
+      {
+        "tasks": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "tasks": 6,
+        "numerator": 65611,
+        "denominator": 500000
+      },
+      {
+        "tasks": 6,
+        "numerator": 1,
+        "denominator": 1
+      },
+      {
+        "tasks": 12,
+        "numerator": 9013863,
+        "denominator": 100000000000
+      },
+      {
+        "tasks": 12,
+        "numerator": 113271,
+        "denominator": 8388608
+      }
+    ],
+    "exact_cutoff_cases": 4004,
+    "baseline_math_calls": {
+      "log": 460171,
+      "log1p": 460171,
+      "lgamma": 1380513
+    },
+    "candidate_math_calls": {
+      "log": 996,
+      "log1p": 996,
+      "lgamma": 921338
+    },
+    "exact_cli_output_sha256": [
+      "4576027b7dfec5271c946aec2776db9aebdb7da700347d51d78dadf2eec231e8",
+      "5f5d45b2602e384d5e4c3de5705fa692a0eddac5284ed4c1148bccd7888e6ff0",
+      "0a81ba0da30c6e94cad1ba36bc5f3c7ec73055f7079e43a5b9e8c6df88f179fb",
+      "c337cf875f266f4d022ef5924280424907a4fadc26218e1e4d4752d8ded6ff7a",
+      "5d0b629b7ad9cac50a4cc115bf3e12ceaa094348be670f7360ae42ed43cadf9c",
+      "36b823d16d3ec56f548d4a5a64f471d27c276ba5b3e32de35cf4a70938352d0f",
+      "1217b7ce505d8f4c277b70db5a276142e4ede5ff60d028f5d95fe8fcc795d838",
+      "2180091e8c283f4212bf665ad70aa9ca528e0de01438b4d93f1c0669d6d330df"
+    ],
+    "model_attempts": 0
+  },
+  "pristine_regression_failures": 13,
+  "pristine_regression_passes": 7,
+  "candidate_regression_passes": 20,
+  "candidate_focused_tests": 80,
+  "study_method_unchanged": true,
+  "previous_cpu_distribution": {
+    "revision": "a26dadc42ca9550df37d6aa67ae9720aa9593674",
+    "build_python": "3.14.10",
+    "uv": "0.13.12",
+    "source_sha256": "0c24b0efe88b3fb5b7283d5eaa8a39fcca2f3e820177d34e430a00fefe2d309b",
+    "wheel_sha256": "899e21c01143c7c5dcac11f54e02d68f151d8fe45ab0967624060ecd53dd837f",
+    "exact_committed_source_members": 228,
+    "generated_source_members": 7,
+    "source_file_modes": {
+      "0o644": 235
+    },
+    "wheel_metadata_members": 4,
+    "offline_reproduced": true,
+    "wheel_matches_sdist_rebuild": true,
+    "offline_runtime_dependency_counts": {
+      "3.11.18": 7,
+      "3.14.10": 6
+    },
+    "locked_build_distributions": 29
+  },
+  "previous_cpu_syntax_audit": {
+    "collection_commit": "a26dadc42ca9550df37d6aa67ae9720aa9593674",
+    "python_versions": [
+      "3.12.14",
+      "3.14.10"
+    ],
+    "compiled_without_execution": true,
+    "raw_python_files": 1410,
+    "tracked_python_lines": 471158,
+    "raw_files_compiled": 1407,
+    "raw_templates_rendered_and_compiled": [
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/fastapi-router-py/assets/template.py",
+        "template_sha256": "e0bedb61bcf5174b986b92f8f57ff96ac1cdda49c1f3d6e4d198d1861571e1ed",
+        "rendered_sha256": "2790c92aeb18b94dcf81b32f91ff659bc101e31045ac637d107deacdc1d7fcba",
+        "compiled": true
+      },
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/pydantic-models-py/assets/template.py",
+        "template_sha256": "d4bc3052ee85670e5e6b63c56a1c282dc3d361021607b93b815cf2467f0b5e28",
+        "rendered_sha256": "6bb3feec8df58158f0fd24829a8f1370e4752d6eea8ffb6c5fb38ee09645af42",
+        "compiled": true
+      }
+    ],
+    "retained_upstream_syntax_errors": [
+      {
+        "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-cosmos-py/scripts/setup_cosmos_container.py",
+        "scope": "mirrored_skills",
+        "line": 68,
+        "error_type": "SyntaxError"
+      }
+    ],
+    "scopes": {
+      "artifacts": {
+        "files": 157,
+        "inventory_lines": 25746,
+        "compiled": 157,
+        "warning_count": 0
+      },
+      "benchmarks": {
+        "files": 58,
+        "inventory_lines": 8816,
+        "compiled": 58,
+        "warning_count": 0
+      },
+      "maintained_skills": {
+        "files": 30,
+        "inventory_lines": 9590,
+        "compiled": 30,
+        "warning_count": 0
+      },
+      "mirrored_skills": {
+        "files": 745,
+        "inventory_lines": 327557,
+        "compiled": 742,
+        "warning_count": 0
+      },
+      "tests": {
+        "files": 228,
+        "inventory_lines": 43460,
+        "compiled": 228,
+        "warning_count": 0
+      },
+      "toolchains": {
+        "files": 1,
+        "inventory_lines": 96,
+        "compiled": 1,
+        "warning_count": 0
+      },
+      "tools": {
+        "files": 191,
+        "inventory_lines": 55893,
+        "compiled": 191,
+        "warning_count": 0
+      }
+    },
+    "source_inventory_sha256": "9fce29f4a0550177e0ac0cf0440f0b1e9768304c7779c8b1bdfdcd570f2ee38f",
+    "other_source_formats": {
+      "node": "v26.13.1",
+      "pyyaml": "6.0.4",
+      "families": {
+        "javascript": {
+          "files": 63,
+          "inventory_lines": 15912,
+          "parsed": 61
+        },
+        "shell": {
+          "files": 121,
+          "inventory_lines": 30086,
+          "parsed": 119
+        },
+        "toml": {
+          "files": 7,
+          "inventory_lines": 231,
+          "parsed": 7
+        },
+        "typescript": {
+          "files": 12,
+          "inventory_lines": 859,
+          "parsed": 10
+        },
+        "yaml": {
+          "files": 338,
+          "inventory_lines": 30083,
+          "parsed": 323
+        }
+      },
+      "syntax_file_count": 541,
+      "syntax_line_count": 77171,
+      "diagnostic_counts": {
+        "javascript": 2,
+        "shell": 2,
+        "toml": 0,
+        "typescript": 2,
+        "yaml": 15
+      },
+      "report_sha256": "3f12e1455d6d529696255425d28d1894791dda1369e4acc6c9e560393a71185f"
+    },
+    "exact_compiler_reports": {
+      "312": "6c43cfec1934cca6bdc0db5f037575691ab1c02703cd4f136aa2cb39b50cae3f",
+      "314": "18c21e229ae2b27a07c177bb9025617f17348a3b5c028e3bf6de2a8a6e398697"
+    }
+  },
+  "previous_exact_source_census": {
+    "revision": "a26dadc42ca9550df37d6aa67ae9720aa9593674",
+    "reviewed": {
+      "matching_files": 179,
+      "matching_lines": 27047,
+      "fully_reviewed_files": 121
+    },
+    "source_files": 2020,
+    "source_lines": 552816,
+    "callables": {
+      "public_callables": 1220,
+      "with_docstrings": 727,
+      "with_parameter_section": 422,
+      "with_return_or_yield_section": 458
+    },
+    "entrypoints_missing_applicable_sections": 93,
+    "release_hold": true,
+    "incomplete_release_prerequisites": 10,
+    "tool_modules_parsed": 191,
+    "tool_module_lines_parsed": 55893,
+    "eager_import_cycles": [],
+    "native_report_sha256": {
+      "reviewed": "ce89e7e2b8bf9c2f30206273f9c62f49cb7e6a1a627d39c88caba96c10b71cf1",
+      "callables": "155e3dc559c5660379115793aa183642b157247b9fe8013e981647630c89beb8",
+      "work-order": "16043dc15b0d37ce00989ea64f3cd694700dfc9b405b389f3f88911d891f3dfb",
+      "import-inventory": "57e2bcf511310ddcb58cfc16c9a1e213d9bbc12d9299f9325dd643418bbac35c"
+    }
+  },
+  "previous_hosted_coverage": {
+    "revision": "a26dadc42ca9550df37d6aa67ae9720aa9593674",
+    "verified_shards": 5,
+    "source_files": 189
+  }
+}

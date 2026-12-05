@@ -9,8 +9,18 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from collections.abc import Callable
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
+
+
+def _decimal_probability_error(value: object) -> str | None:
+    if not isinstance(value, Decimal) or not value.is_finite() or not 0 <= value <= 1:
+        return "must be a finite probability between 0 and 1"
+    exponent = value.as_tuple().exponent
+    if len(value.as_tuple().digits) > 100 or not isinstance(exponent, int) or not -100 <= exponent <= 100:
+        return "probability precision and exponent must be within 100 decimal places"
+    return None
 
 
 def probability(value: str) -> Decimal:
@@ -35,12 +45,19 @@ def probability(value: str) -> Decimal:
         result = Decimal(value)
     except InvalidOperation as exc:
         raise argparse.ArgumentTypeError("must be a finite probability between 0 and 1") from exc
-    if not result.is_finite() or not 0 <= result <= 1:
-        raise argparse.ArgumentTypeError("must be a finite probability between 0 and 1")
-    exponent = result.as_tuple().exponent
-    if len(result.as_tuple().digits) > 100 or not isinstance(exponent, int) or not -100 <= exponent <= 100:
-        raise argparse.ArgumentTypeError("probability precision and exponent must be within 100 decimal places")
+    if error := _decimal_probability_error(result):
+        raise argparse.ArgumentTypeError(error)
     return result
+
+
+def _validate_alpha(alpha: Fraction) -> None:
+    if not isinstance(alpha, Fraction) or not 0 < alpha < 1:
+        raise ValueError("alpha must be a Fraction strictly between zero and one")
+
+
+def _validate_decimal_probability(value: Decimal, name: str) -> None:
+    if error := _decimal_probability_error(value):
+        raise ValueError(f"{name}: {error}")
 
 
 def critical_tail(discordant: int, alpha: Fraction, alternative: str = "two-sided") -> int:
@@ -63,8 +80,11 @@ def critical_tail(discordant: int, alpha: Fraction, alternative: str = "two-side
     Raises
     ------
     ValueError
-        If the alternative is unsupported.
+        If the task count, alpha or alternative is unsupported.
     """
+    if type(discordant) is not int or discordant < 0:
+        raise ValueError("discordant must be a nonnegative integer")
+    _validate_alpha(alpha)
     if alternative not in {"greater", "two-sided"}:
         raise ValueError("Unsupported alternative")
     total = 1 << discordant
@@ -98,14 +118,33 @@ def binomial_probability(n: int, k: int, p: float) -> float:
     -------
     float
         The probability of exactly k successes, evaluated in floating point.
+
+    Raises
+    ------
+    ValueError
+        If the counts or probability are outside their supported domains.
     """
+    if type(n) is not int or type(k) is not int or not 0 <= k <= n:
+        raise ValueError("binomial counts must be integers with zero <= k <= n")
+    if isinstance(p, bool) or not isinstance(p, (int, float)) or not 0 <= p <= 1 or not math.isfinite(p):
+        raise ValueError("p must be a finite probability between zero and one")
+    return _binomial_mass(n, p)(k)
+
+
+def _binomial_mass(n: int, p: float) -> Callable[[int], float]:
+    """Reuse the invariant log terms for all outcomes from one distribution."""
     if p == 0:
-        return float(k == 0)
+        return lambda k: float(k == 0)
     if p == 1:
-        return float(k == n)
-    return math.exp(
-        math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1) + k * math.log(p) + (n - k) * math.log1p(-p)
-    )
+        return lambda k: float(k == n)
+    log_n = math.lgamma(n + 1)
+    log_p = math.log(p)
+    log_q = math.log1p(-p)
+
+    def mass(k: int) -> float:
+        return math.exp(log_n - math.lgamma(k + 1) - math.lgamma(n - k + 1) + k * log_p + (n - k) * log_q)
+
+    return mass
 
 
 def power(
@@ -116,11 +155,13 @@ def power(
     Parameters
     ----------
     tasks : int
-        Number of independent scored task pairs.
+        Nonnegative number of independent scored task pairs. Zero yields
+        zero power after validating the assumptions.
     candidate_only : decimal.Decimal
-        Assumed probability that only the candidate passes.
+        Finite exact Decimal probability that only the candidate passes.
     baseline_only : decimal.Decimal
-        Assumed probability that only the baseline passes.
+        Finite exact Decimal probability that only the baseline passes.
+        The two discordant probabilities must sum to at most one.
     alpha : fractions.Fraction
         Per-comparison significance threshold after any family adjustment.
     alternative : str, optional
@@ -134,28 +175,36 @@ def power(
     Raises
     ------
     ValueError
-        If the alternative is unsupported.
+        If the task count, discordant probabilities, alpha or alternative
+        are outside their supported domains.
     """
+    if type(tasks) is not int or tasks < 0:
+        raise ValueError("tasks must be a nonnegative integer")
+    _validate_alpha(alpha)
+    _validate_decimal_probability(candidate_only, "candidate_only")
+    _validate_decimal_probability(baseline_only, "baseline_only")
     if alternative not in {"greater", "two-sided"}:
         raise ValueError("Unsupported alternative")
     candidate = Fraction(candidate_only)
     discordant_fraction = candidate + Fraction(baseline_only)
-    if not discordant_fraction:
+    if discordant_fraction > 1:
+        raise ValueError("discordant probabilities must sum to at most one")
+    if not discordant_fraction or tasks == 0:
         return 0.0
     discordance = float(discordant_fraction)
     candidate_given_discordance = float(candidate / discordant_fraction)
+    discordant_mass = _binomial_mass(tasks, discordance)
     contributions = []
     for count in range(1, tasks + 1):
         cutoff = critical_tail(count, alpha, alternative)
         if cutoff < 0:
             continue
+        conditional_mass = _binomial_mass(count, candidate_given_discordance)
         wins = range(count - cutoff, count + 1)
-        rejection = math.fsum(binomial_probability(count, value, candidate_given_discordance) for value in wins)
+        rejection = math.fsum(conditional_mass(value) for value in wins)
         if alternative == "two-sided":
-            rejection += math.fsum(
-                binomial_probability(count, value, candidate_given_discordance) for value in range(cutoff + 1)
-            )
-        contributions.append(binomial_probability(tasks, count, discordance) * rejection)
+            rejection += math.fsum(conditional_mass(value) for value in range(cutoff + 1))
+        contributions.append(discordant_mass(count) * rejection)
     return min(1.0, max(0.0, math.fsum(contributions)))
 
 

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-05",
+  "collection_source_revision": "a26dadc42ca9550df37d6aa67ae9720aa9593674",
+  "scope": "Validate direct statistical inputs and reuse invariant binomial log terms without changing rejection regions or results.",
+  "source_sha256": {
+    "docs/development-history.md": "c6fe4fbb38cd85eb70becf52041baae8c36b01eed14749b2aa73a5ef075da4ee",
+    "docs/development-status.md": "e17eb322bf03222333c5a1562198e370d3f58747f227b2c1fa506cc1e75ba2aa",
+    "tests/test_plan_paired_task_power.py": "438576f5e9cee5b7e034e3823ca6947db2dbd0d2dd48f092346bfe79c634d99a",
+    "tools/plan_paired_task_power.py": "694729fe3116269ab73a7404fd1b4eb0b13028db9586f9104945153673ed90db"
+  },
+  "artifacts": {
+    "controls.json": "4b4f21f97709e02aa6dad05f3446668544d8c950181e208e094f236aa1103be9"
+  },
+  "original_code_read_ranges": [
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "first_line": 1,
+      "last_line": 237,
+      "sha256": "0c0d1b894eff9799b3e86e18586dea94b3d1d7c53613c5bc05932e5333317f2d"
+    },
+    {
+      "path": "tests/test_plan_paired_task_power.py",
+      "first_line": 1,
+      "last_line": 160,
+      "sha256": "ef15c3525d0cdefddb14c397dfd6f5a053253207650a082a2179abc03a826199"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "first_line": 1,
+      "last_line": 286,
+      "sha256": "694729fe3116269ab73a7404fd1b4eb0b13028db9586f9104945153673ed90db"
+    },
+    {
+      "path": "tests/test_plan_paired_task_power.py",
+      "first_line": 1,
+      "last_line": 215,
+      "sha256": "438576f5e9cee5b7e034e3823ca6947db2dbd0d2dd48f092346bfe79c634d99a"
+    }
+  ]
+}

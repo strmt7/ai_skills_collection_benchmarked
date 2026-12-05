@@ -2305,7 +2305,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/plan_paired_task_power.py"
       ]
     },
     {
@@ -2701,6 +2702,16 @@
       "review": {
         "path": "artifacts/research/2026-12-05/source-lock-identity-contracts/review.json",
         "sha256": "b4247948939ebd57173629241dd4b91a3eccb96a0cc41587631f5458e19e6328"
+      },
+      "superseded_sources": [
+        "docs/development-history.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-05/upstream-resource-index-contracts/review.json",
+        "sha256": "a3431764da9b5bbec110a1c6668473a926f70854c331253bb41067b8b88014f6"
       },
       "superseded_sources": [
         "docs/development-history.md",

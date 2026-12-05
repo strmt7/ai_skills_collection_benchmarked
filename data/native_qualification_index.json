@@ -1469,7 +1469,6 @@
         "tests/test_eval_harness_sampling_receipt.py",
         "tests/test_summarize_agent_trials.py",
         "tools/analyze_paired_task_outcomes.py",
-        "tools/plan_paired_task_power.py",
         "tools/summarize_agent_trials.py",
         "tools/summarize_best_of_k.py"
       ]
@@ -1887,13 +1886,24 @@
         "sha256": "a3431764da9b5bbec110a1c6668473a926f70854c331253bb41067b8b88014f6"
       },
       "sources": [
-        "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_compare_upstream_trees.py",
         "tools/compare_upstream_trees.py",
         "tools/inspect_upstream_sources.py"
       ]
+    },
+    {
+      "id": "paired-power-numerical-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json",
+        "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa"
+      },
+      "sources": [
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "tests/test_plan_paired_task_power.py",
+        "tools/plan_paired_task_power.py"
+      ]
     }
   ],
-  "history_sha256": "1ee7cc828da97e3a6727b33b51746a5b05dd52ce6f5de3077b60b6ca979ec76a"
+  "history_sha256": "11c1a02b886c6d9cb33cd9b68caa8110a43fb392fe378c2efbad53f6023fc761"
 }

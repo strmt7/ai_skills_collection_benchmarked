@@ -10,7 +10,7 @@ from fractions import Fraction
 
 import pytest
 from analyze_paired_task_outcomes import exact_p_value
-from plan_paired_task_power import critical_tail, main, power
+from plan_paired_task_power import binomial_probability, critical_tail, main, power
 
 
 def enumerate_task_pairs(
@@ -158,3 +158,58 @@ def test_invalid_arguments_fail(arguments: list[str]) -> None:
     with pytest.raises(SystemExit) as error:
         main(arguments)
     assert error.value.code == 2
+
+
+@pytest.mark.parametrize(
+    "discordant,alpha", [(-1, Fraction(1, 20)), (True, Fraction(1, 20)), (6, Fraction(0)), (6, Fraction(1))]
+)
+def test_direct_critical_tail_rejects_invalid_domains(discordant, alpha):
+    with pytest.raises(ValueError):
+        critical_tail(discordant, alpha)
+
+
+@pytest.mark.parametrize(
+    "n,k,p", [(-1, 0, 0.0), (3, -1, 0.0), (3, 4, 1.0), (3, 1, float("nan")), (3, 1, -0.1), (3, 1, 1.1)]
+)
+def test_direct_binomial_probability_rejects_invalid_domains(n, k, p):
+    with pytest.raises(ValueError):
+        binomial_probability(n, k, p)
+
+
+@pytest.mark.parametrize(
+    "tasks,candidate,baseline,alpha",
+    [
+        (-1, "0.3", "0.1", Fraction(1, 20)),
+        (True, "0.3", "0.1", Fraction(1, 20)),
+        (6, "-0.1", "0.2", Fraction(1, 20)),
+        (6, "0.3", "NaN", Fraction(1, 20)),
+        (6, "0.8", "0.3", Fraction(1, 20)),
+        (6, "0", "0", Fraction(0)),
+        (6, "0.3", "0.1", Fraction(1)),
+        (6, "1e-101", "0.1", Fraction(1, 20)),
+    ],
+)
+def test_direct_power_rejects_invalid_assumptions(tasks, candidate, baseline, alpha):
+    with pytest.raises(ValueError):
+        power(tasks, Decimal(candidate), Decimal(baseline), alpha)
+
+
+def test_direct_zero_and_degenerate_distributions_remain_valid():
+    assert power(0, Decimal("0.3"), Decimal("0.1"), Fraction(1, 20)) == 0
+    assert binomial_probability(0, 0, 0.5) == 1
+    assert binomial_probability(4, 0, 0.0) == 1
+    assert binomial_probability(4, 4, 1.0) == 1
+
+
+def test_power_reuses_one_log_probability_per_distribution(monkeypatch):
+    original = math.log
+    calls = []
+
+    def observed(value):
+        calls.append(value)
+        return original(value)
+
+    monkeypatch.setattr(math, "log", observed)
+    result = power(80, Decimal("0.3"), Decimal("0.1"), Fraction(1, 20))
+    assert 0 < result < 1
+    assert len(calls) <= 81

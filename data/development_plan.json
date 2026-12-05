@@ -466,6 +466,11 @@
           "path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json",
           "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d",
           "scope": "Original Black Pytest baseline inventory and exact source preservation in two CPU runtime variants."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json",
+          "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa",
+          "scope": "Exact prospective power calculation parity; no study admission or model attempts."
         }
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
@@ -1797,6 +1802,11 @@
           "path": "artifacts/research/2026-12-05/upstream-resource-index-contracts/review.json",
           "sha256": "a3431764da9b5bbec110a1c6668473a926f70854c331253bb41067b8b88014f6",
           "scope": "Reuse sorted verified Git resource path ranges and enforce a declared locked tree identity."
+        },
+        {
+          "path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json",
+          "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa",
+          "scope": "Validate direct statistical inputs and reuse invariant binomial log terms without changing rejection regions or results."
         }
       ]
     },
