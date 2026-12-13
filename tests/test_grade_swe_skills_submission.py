@@ -272,6 +272,17 @@ def test_frozen_environment_accepts_exact_source_built_wheel_version(frozen_task
         controller.validate_task(task)
 
 
+def test_frozen_python_workspace_capacity_uses_the_combined_lease_budget(frozen_task, tmp_path):
+    task = _with_environment(frozen_task, tmp_path)
+    resources = task["python_environment"]["resources"]
+    resources["repository_bytes"] = 64 * 1024**2
+    assert controller.validate_task(task) is task
+
+    resources["repository_bytes"] = 512 * 1024**2 + 1
+    with pytest.raises(ValueError, match="Combined workspaces leave insufficient process memory"):
+        controller.validate_task(task)
+
+
 def test_guest_interpreter_and_import_paths_stay_posix_on_windows_controllers():
     assert controller.DEPENDENCY_PYTHON == "/tmp/grader-dependencies/bin/python"
     assert str(controller.DEPENDENCY_PREFIX / "lib/python3.12/site-packages/pytest/__init__.py") == (

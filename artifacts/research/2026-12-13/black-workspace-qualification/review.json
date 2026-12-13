@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "collection_source_revision": "a7cc2eed67c243c2e910d052bc4715101c7239d7",
+  "scope": "Qualify the original Black evaluator with reference and boundary-mutant submissions, a bounded native workspace and a separate Windows Python component.",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "12a9414f4487b8b92ba4f9588aff6c21016ddd80ccfeb85fb718a31ea874264d",
+    "docs/research-black-publisher-runtime.md": "9027d76c41f568a817f35f59a18dfaae05a4b5b687b82a396e0e50f30b36cee2",
+    "tests/test_grade_swe_skills_submission.py": "0ea2531206bc2463ed8a7f00121eb85c2c89c6703ca0de03063596019f1cbb45",
+    "tools/_native_grader_dependencies.py": "1b841d6d3f7d8665fa570029b5a0e4dff2b64c6bc793f716cd009cd3f2068951"
+  },
+  "artifacts": {
+    "controls.json": "3dfe2c3cb1ff796833055321182382735a3f3c365a908c799659dcb2e8201e39"
+  }
+}

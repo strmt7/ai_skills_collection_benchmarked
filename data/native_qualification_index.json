@@ -1624,7 +1624,6 @@
         "sha256": "1bf4b00b91a69adf3e6cd672e87864c2ca76ca2941d5d98f5ef7284ebda42ec7"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "tests/test_native_readiness_command.py",
         "tools/check_native_trial_readiness.py"
       ]
@@ -1978,12 +1977,22 @@
         "sha256": "36e9500e3fa00917b299b0fbdf72d865f4e86e77ffd43503708ff2ed3e385b04"
       },
       "sources": [
+        "tools/grade_swe_skills_submission.py"
+      ]
+    },
+    {
+      "id": "black-workspace-qualification",
+      "review": {
+        "path": "artifacts/research/2026-12-13/black-workspace-qualification/review.json",
+        "sha256": "eeb187a31fa03a4aa7d19ebda913f8c86e3a0da15565eec99bf7ac7900c3eeae"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
         "docs/research-black-publisher-runtime.md",
         "tests/test_grade_swe_skills_submission.py",
-        "tools/_native_grader_dependencies.py",
-        "tools/grade_swe_skills_submission.py"
+        "tools/_native_grader_dependencies.py"
       ]
     }
   ],
-  "history_sha256": "05e37f1fd383564f77f8391d39171097e6ca6c985f6fe30974c0cf0b99c3271c"
+  "history_sha256": "e033c3f62716f72473d94b863239bc369b134067f3dfc55edc8c975da0fc43db"
 }

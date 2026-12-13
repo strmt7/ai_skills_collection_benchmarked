@@ -64,9 +64,24 @@ checkout and verifies the version module against the wheel.
 
 Two independent tests verified that a child Python process formats code
 with the restored Black source and that Mypy distinguishes valid code from
-an invalid return type. The original public task still needs a known-good
-submission control. This run made zero model requests.
+an invalid return type. This run made zero model requests.
 [Native evaluator evidence](../artifacts/research/2026-12-13/black-windows-evaluator/controls.json)
+
+## Reference submission and workspace capacity
+
+The valid reference exposed a Mypy cache failure during the type-checking
+case. The Linux repository mount reached its 16 MiB limit during the SQLite
+write. The controller now accepts an explicit repository capacity within
+the existing combined memory budget.
+
+With a 64 MiB mount and the same dependency versions, the original
+evaluator and scorer passed the reference on all 19 checks. They rejected
+the exact-fit boundary mutant on eight checks and the pristine checkout
+on all 19. The reference was independently checked against the public
+task contract across 50,625 state transitions. Its Mypy command and 12 unit
+tests also passed under the locked Windows Python profile. The official
+model subject and sign-in context still require qualification.
+[Reference and capacity controls](../artifacts/research/2026-12-13/black-workspace-qualification/controls.json)
 
 Before counting any attempt, verify the complete execution boundary and
 dependency graph on the selected host. Record the exact Mypy graph and any

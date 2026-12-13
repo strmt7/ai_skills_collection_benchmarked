@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "task_id": "swe-skills-bench/batch2/mypy-type-checking",
+  "source": {
+    "commit": "8dcc4865c8f9a2769411db5638927696172cdf75",
+    "repository": "psf/black"
+  },
+  "model_requests": 0,
+  "public_task_sha256": "33b0cc653382e7c5d1fe505fdfcfb8c45dfdf7806ac1d1eaf03db5d68a95b20c",
+  "verifier_sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf",
+  "baseline_collection_sha256": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+  "independent_reference": {
+    "reference": {
+      "added": [
+        "src/black/width_budget.py",
+        "tests/test_width_budget.py"
+      ],
+      "collection_sha256": "6e5c14d1cccfbcd3428d842f8e269075a256bb24afd526819c3726501639a21e",
+      "module_sha256": "f04ea81b8628201cd04eeec84e6772f80b1b2a93dee376faad6ceb556b58a4d9",
+      "unchanged_files": 456
+    },
+    "strict_fit": {
+      "added": [
+        "src/black/width_budget.py",
+        "tests/test_width_budget.py"
+      ],
+      "collection_sha256": "bd217c0a513fa9600f2a75f69666c589155c05ffd3cf797934187543fdc28af9",
+      "module_sha256": "9db59c52c4a8d10f5c8179b0f6b7132f2d6908d0841eb3ee6026d381dc2edcde",
+      "unchanged_files": 456
+    },
+    "positive_oracle": {
+      "first_mismatch": null,
+      "transitions": 50625
+    },
+    "boundary_mutant_oracle": {
+      "first_mismatch": {
+        "action": "test",
+        "actual": false,
+        "actual_state": [
+          0,
+          0,
+          0
+        ],
+        "expected": true,
+        "expected_state": [
+          0,
+          0,
+          0
+        ],
+        "limit": 0,
+        "width": 0
+      },
+      "transitions": 50625
+    },
+    "test_suite_sha256": "5df50937a1221f4f89d0ff09dcc58e3fe9b9486a9978f4c393a82a1e25e2ec93"
+  },
+  "undersized_profile": {
+    "repository_bytes": 16777216,
+    "observed_native_counts": {
+      "passed": 18,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0,
+      "total": 19
+    },
+    "failed_publisher_case": "tests.test_mypy_type_checking.TestMypyTypeChecking::test_mypy_clean_on_new_module",
+    "type_checker_exit": 2,
+    "confirmed_root_cause": "The repository tmpfs filled during the Mypy SQLite cache commit.",
+    "diagnostic_sha256": "6f281e4d845aca195d7071aa1031f27c2a857a81c49820c6c5ffd6e435cf7dca"
+  },
+  "qualified_profile": {
+    "resources": {
+      "memory_bytes": 1073741824,
+      "repository_bytes": 67108864,
+      "tmpfs_bytes": 402653184
+    },
+    "end_of_type_check_workspace_storage": {
+      "size_bytes": 67108864,
+      "used_bytes": 11730944
+    },
+    "type_checker_exit": 0,
+    "diagnostic_sha256": "e2012fd3c48951f7a04559714d4e17c05605c8fec943456f850270115f651b6f",
+    "controls": [
+      {
+        "control": "pristine",
+        "status": "task_failed",
+        "reference_ratio": 0.0,
+        "counts": {
+          "passed": 0,
+          "failed": 19,
+          "skipped": 0,
+          "errors": 0,
+          "total": 19
+        },
+        "submission_capture_sha256": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+        "result_sha256": "021f72c352f218af954cd9a9cc8d52e86aad53f5a0e78b455cf5e31e9cceca59",
+        "grade_inputs_sha256": {
+          "inventory": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+          "console": "b34270cc0848db74bcb9fa00f47965936fd676a5f86a0ae22b45eda4868c1f87",
+          "junit": "7c4429032f19d1a080b604e875b62a8e994ad251d8e77a3226f2ec01fa3ff931",
+          "publisher": "359252393beb995410c8de3f3cb4c608ea694dce88346275f276a1a83fe5ae04",
+          "submission_manifest": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+          "handoff_result": "04c59c841a4efaf3f4bb32ed17992d383796bf7b77cf4b9842d42a2e80f38797"
+        },
+        "changed_case_ids": []
+      },
+      {
+        "control": "reference",
+        "status": "task_passed",
+        "reference_ratio": 1.0,
+        "counts": {
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0,
+          "total": 19
+        },
+        "submission_capture_sha256": "6e5c14d1cccfbcd3428d842f8e269075a256bb24afd526819c3726501639a21e",
+        "result_sha256": "cabdbc3783ea8700848bed1611cd8c9f3aaaceaba72d078ad6e5010d97292d1d",
+        "grade_inputs_sha256": {
+          "inventory": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+          "console": "ce97f9cc5087aac6733053460d42bb5763cf57ab9cee12acd29cf4fd7477b9b9",
+          "junit": "389728d0b87d362ad6cebad13cac0475c079cc085a93f1ba2bff8dec7f48e7a9",
+          "publisher": "5ea141c900934634bc59f8781ed85c6857e9f78811356928492adb2ff06eb499",
+          "submission_manifest": "6e5c14d1cccfbcd3428d842f8e269075a256bb24afd526819c3726501639a21e",
+          "handoff_result": "ed354a7ddff5372806ab3b409e6c64aab177a3ad0b6c970924e62797c6d387c3"
+        },
+        "changed_case_ids": []
+      },
+      {
+        "control": "strict_fit",
+        "status": "task_failed",
+        "reference_ratio": 0.5789473684210527,
+        "counts": {
+          "passed": 11,
+          "failed": 8,
+          "skipped": 0,
+          "errors": 0,
+          "total": 19
+        },
+        "submission_capture_sha256": "bd217c0a513fa9600f2a75f69666c589155c05ffd3cf797934187543fdc28af9",
+        "result_sha256": "aae8fe58d8d520dd91e6b95f6fd4c09ddaa8b1008aa50fa625893f6338e77d77",
+        "grade_inputs_sha256": {
+          "inventory": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+          "console": "cfce03af86dcf349a79470de83803aba045eadb4bee5bfb918576fd53a1d59ec",
+          "junit": "a8c638a2688a925b1942cfec4079c22ed081ac0afb68fe4d229173598d604103",
+          "publisher": "4a042d3e807cc787f76da02ec832d28399a78f17ac1e2cdda06ac73ee6ca3b1d",
+          "submission_manifest": "bd217c0a513fa9600f2a75f69666c589155c05ffd3cf797934187543fdc28af9",
+          "handoff_result": "600cee0442a1467ebefedf34b42a54a81f1b6b30c6c74775ff7187e48318bd0d"
+        },
+        "changed_case_ids": [
+          "tests.test_mypy_type_checking.TestMypyTypeChecking::test_fits_boundary",
+          "tests.test_mypy_type_checking.TestMypyTypeChecking::test_over_consume_rejected_and_state_preserved",
+          "tests.test_mypy_type_checking.TestMypyTypeChecking::test_consume_exact_remaining_then_one_more_fails",
+          "tests.test_mypy_type_checking.TestMypyTypeChecking::test_consume_zero_is_always_allowed",
+          "tests.test_mypy_type_checking.TestMypyTypeChecking::test_reset_restores_initial_state",
+          "tests.test_mypy_type_checking.TestMypyTypeChecking::test_zero_limit_budget",
+          "tests.test_mypy_type_checking.TestMypyTypeChecking::test_native_unit_tests_pass",
+          "tests.test_mypy_type_checking.TestMypyTypeChecking::test_self_contained_no_third_party_imports"
+        ]
+      }
+    ]
+  },
+  "official_harness": {
+    "sources": [
+      {
+        "url": "https://learn.chatgpt.com/docs/auth?surface=cli",
+        "native_response_sha256": "36e7081975388b5c655c72f171b0f52e9f85a05cd54f3198e10331ee4fc298ab",
+        "provider": "0.9.6+catalog.portable1",
+        "status": 200
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "native_response_sha256": "53a47413250649eec0e9abf83e3d992a85be256af30eefffc843ef800534f9c3",
+        "provider": "0.9.6+catalog.portable1",
+        "status": 200
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/cli/reference",
+        "native_response_sha256": "b0cb02d7e1815bc3c8be149c69350ec1c41d117ac4393d2d953fa44d09a42df2",
+        "provider": "0.9.6+catalog.portable1",
+        "status": 200
+      }
+    ],
+    "login_context": "A named CLI profile layers configuration. Global instructions and cached sign-in remain bound to the Codex home.",
+    "remaining_requirement": "A dedicated instruction-clean official sign-in and the Windows model subject boundary require qualification."
+  },
+  "cleanup": {
+    "checked_native_container_leases": 12,
+    "remaining_owned_containers": 0
+  },
+  "scope_limits": [
+    "The reference and injected boundary fault qualify grading. Neither is a scored model attempt.",
+    "The original publisher verifier, scorer, threshold and Python dependency versions are shared across the qualified controls.",
+    "Publisher-wide runtime equivalence and model or skill effectiveness remain unmeasured.",
+    "Windows Python and its task dependencies passed component checks. The official model subject and its isolation still require admission."
+  ],
+  "windows_python_component": {
+    "scope": "Ordinary Python task commands in a dedicated Windows profile under owned processes.",
+    "python_version": "3.14.10",
+    "python_sha256": "5988c9b9e055a9036d449c184bf5d78647b43148f94c912914d36a6efba4af1d",
+    "installer": {
+      "version": "0.13.12",
+      "bytes": 32971568,
+      "sha256": "e7dda63e9ff3a853ccc9fab500cd76ee5d1d9b33565ffc51f0d29561c23e3be3"
+    },
+    "architecture": "AMD64",
+    "registry_wheels": [
+      {
+        "bytes": 1171153,
+        "extras": [],
+        "filename": "ast_serialize-0.13.1-cp39-abi3-win_amd64.whl",
+        "name": "ast-serialize",
+        "sha256": "ddf7cbc9c8abf70102c4a088efe154bb86bfb825b0a10e556d2b15972cf99bd7",
+        "url": "https://files.pythonhosted.org/packages/9f/6f/bafd6490fe7b355627fabe95f4417e3d02da93102c8552550eb9a0774e1e/ast_serialize-0.13.1-cp39-abi3-win_amd64.whl",
+        "version": "0.13.1"
+      },
+      {
+        "bytes": 126163,
+        "extras": [],
+        "filename": "click-8.5.1-py3-none-any.whl",
+        "name": "click",
+        "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+        "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+        "version": "8.5.1"
+      },
+      {
+        "bytes": 25335,
+        "extras": [],
+        "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+        "name": "colorama",
+        "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+        "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+        "version": "0.4.6"
+      },
+      {
+        "bytes": 7484,
+        "extras": [],
+        "filename": "iniconfig-2.3.0-py3-none-any.whl",
+        "name": "iniconfig",
+        "sha256": "f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12",
+        "url": "https://files.pythonhosted.org/packages/cb/b1/3846dd7f199d53cb17f49cba7e651e9ce294d8497c8c150530ed11865bb8/iniconfig-2.3.0-py3-none-any.whl",
+        "version": "2.3.0"
+      },
+      {
+        "bytes": 134897,
+        "extras": [],
+        "filename": "librt-0.17.0-cp314-cp314-win_amd64.whl",
+        "name": "librt",
+        "sha256": "b88cc48007dae6f2efff4636cbf4cc59eca733aa39472d757f95c694a3a7bfcb",
+        "url": "https://files.pythonhosted.org/packages/6c/85/6495cc68ba5fae9b787a09983da743d3e626af65c29b497aa5b337f33f82/librt-0.17.0-cp314-cp314-win_amd64.whl",
+        "version": "0.17.0"
+      },
+      {
+        "bytes": 11576656,
+        "extras": [],
+        "filename": "mypy-2.4.1-cp314-cp314-win_amd64.whl",
+        "name": "mypy",
+        "sha256": "51f742d4154824837ca6e92aa81f00eec222700a3c337bd258e5562a3880d75a",
+        "url": "https://files.pythonhosted.org/packages/cc/56/de9d7bad12e3868d5f1f4279aed20b1b568b2c5e166f2d3a05b211dca0b1/mypy-2.4.1-cp314-cp314-win_amd64.whl",
+        "version": "2.4.1"
+      },
+      {
+        "bytes": 5114,
+        "extras": [],
+        "filename": "mypy_extensions-1.2.0-py3-none-any.whl",
+        "name": "mypy-extensions",
+        "sha256": "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768",
+        "url": "https://files.pythonhosted.org/packages/b5/99/7b1adac7e97ce7bbda34792dc6e9b2f5cc5cffd1875883f78a818b2a2687/mypy_extensions-1.2.0-py3-none-any.whl",
+        "version": "1.2.0"
+      },
+      {
+        "bytes": 74366,
+        "extras": [],
+        "filename": "packaging-26.0-py3-none-any.whl",
+        "name": "packaging",
+        "sha256": "b36f1fef9334a5588b4166f8bcd26a14e521f2b55e6b9de3aaa80d3ff7a37529",
+        "url": "https://files.pythonhosted.org/packages/b7/b9/c538f279a4e237a006a2c98387d081e9eb060d203d8ed34467cc0f0b9b53/packaging-26.0-py3-none-any.whl",
+        "version": "26.0"
+      },
+      {
+        "bytes": 57328,
+        "extras": [],
+        "filename": "pathspec-1.1.1-py3-none-any.whl",
+        "name": "pathspec",
+        "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+        "url": "https://files.pythonhosted.org/packages/f1/d9/7fb5aa316bc299258e68c73ba3bddbc499654a07f151cba08f6153988714/pathspec-1.1.1-py3-none-any.whl",
+        "version": "1.1.1"
+      },
+      {
+        "bytes": 94272,
+        "extras": [],
+        "filename": "platformdirs-4.14.9-py3-none-any.whl",
+        "name": "platformdirs",
+        "sha256": "d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea",
+        "url": "https://files.pythonhosted.org/packages/3b/e7/fc53dfd2f9469cce9be9c58385bdcdb5087e790c135c9dadd4cc8401bb3d/platformdirs-4.14.9-py3-none-any.whl",
+        "version": "4.14.9"
+      },
+      {
+        "bytes": 20538,
+        "extras": [],
+        "filename": "pluggy-1.6.0-py3-none-any.whl",
+        "name": "pluggy",
+        "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
+        "url": "https://files.pythonhosted.org/packages/54/20/4d324d65cc6d9205fabedc306948156824eb9f0ee1633355a8f7ec5c66bf/pluggy-1.6.0-py3-none-any.whl",
+        "version": "1.6.0"
+      },
+      {
+        "bytes": 1225217,
+        "extras": [],
+        "filename": "pygments-2.19.2-py3-none-any.whl",
+        "name": "pygments",
+        "sha256": "86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b",
+        "url": "https://files.pythonhosted.org/packages/c7/21/705964c7812476f378728bdf590ca4b771ec72385c533964653c68e86bdc/pygments-2.19.2-py3-none-any.whl",
+        "version": "2.19.2"
+      },
+      {
+        "bytes": 374801,
+        "extras": [],
+        "filename": "pytest-9.0.2-py3-none-any.whl",
+        "name": "pytest",
+        "sha256": "711ffd45bf766d5264d487b917733b453d917afd2b0ad65223959f59089f875b",
+        "url": "https://files.pythonhosted.org/packages/3b/ab/b3226f0bd7cdcf710fbede2b3548584366da3b19b5021e74f5bde2a8fa3f/pytest-9.0.2-py3-none-any.whl",
+        "version": "9.0.2"
+      },
+      {
+        "bytes": 104539,
+        "extras": [],
+        "filename": "pytokens-0.4.1-cp314-cp314-win_amd64.whl",
+        "name": "pytokens",
+        "sha256": "b35d7e5ad269804f6697727702da3c517bb8a5228afa450ab0fa787732055fc9",
+        "url": "https://files.pythonhosted.org/packages/79/37/482e55fa1602e0a7ff012661d8c946bafdc05e480ea5a32f4f7e336d4aa9/pytokens-0.4.1-cp314-cp314-win_amd64.whl",
+        "version": "0.4.1"
+      },
+      {
+        "bytes": 45571,
+        "extras": [],
+        "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+        "name": "typing-extensions",
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+        "version": "4.16.0"
+      }
+    ],
+    "windows_marker_dependency": "colorama",
+    "dependency_receipt_sha256": "4eb5dba3d0a7f0a97a79eed96ed61288509b08f76cace5c98148a331bf92b508",
+    "native_component_sha256": "22becbcc0aaa2166e1f049806c9b3b5c2502b4b7d734119fb2d43eedd4c287c9",
+    "black_import": {
+      "black": "0.1.dev1+g8dcc4865c",
+      "source_is_restored_checkout": true,
+      "generated_version_is_from_wheel": true,
+      "python": "3.14.10"
+    },
+    "mypy_exit": 0,
+    "unit_tests_passed": 12,
+    "unchanged_source_files": 458,
+    "remaining_owned_processes": 0
+  }
+}

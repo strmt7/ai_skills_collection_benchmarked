@@ -198,9 +198,11 @@ experimental conditions described in the
 Schema-3 grading tasks add `python_environment` when a project needs Python
 packages absent from the pinned image. The profile declares schema version 1,
 the exact native `python_version`, `machine: "x86_64"`, `setup_timeout_seconds`
-(30–240), and `resources` with `memory_bytes` and `tmpfs_bytes`. Resource bounds
-remain those of the native container lease. Existing schema-2 tasks retain
-their image-based framework and resource profile.
+(30–240), and `resources` with `memory_bytes` and `tmpfs_bytes`. Set the optional
+`repository_bytes` when restored sources and peak writes need more than the
+default 16 MiB. The native lease validates both mounts against the combined
+memory budget. Existing schema-2 tasks retain their image-based framework
+and resource profile.
 
 The `wheels` array lists the complete, target-qualified graph, including `pip`
 and `pytest`. Each entry declares `project`, `version`, absolute `path` and

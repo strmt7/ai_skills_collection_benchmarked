@@ -39,7 +39,11 @@ def validate_environment(spec: Any, asset: Callable[[Any], bytes]) -> dict[str, 
         or type(spec["setup_timeout_seconds"]) is not int
         or not 30 <= spec["setup_timeout_seconds"] <= 240
         or not isinstance(spec["resources"], dict)
-        or set(spec["resources"]) != {"memory_bytes", "tmpfs_bytes"}
+        or set(spec["resources"])
+        not in (
+            {"memory_bytes", "tmpfs_bytes"},
+            {"memory_bytes", "tmpfs_bytes", "repository_bytes"},
+        )
         or not isinstance(spec["wheels"], list)
         or not 2 <= len(spec["wheels"]) <= 64
     ):
