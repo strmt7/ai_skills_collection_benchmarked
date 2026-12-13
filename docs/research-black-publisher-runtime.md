@@ -79,9 +79,25 @@ evaluator and scorer passed the reference on all 19 checks. They rejected
 the exact-fit boundary mutant on eight checks and the pristine checkout
 on all 19. The reference was independently checked against the public
 task contract across 50,625 state transitions. Its Mypy command and 12 unit
-tests also passed under the locked Windows Python profile. The official
-model subject and sign-in context still require qualification.
+tests also passed under the locked Windows Python profile.
 [Reference and capacity controls](../artifacts/research/2026-12-13/black-workspace-qualification/controls.json)
+
+## Restricted Windows subject
+
+The native Windows runner installed the 16 hash-pinned wheels, imported
+Black from the restored source, and verified the version module supplied by
+the reproducibly built Black wheel. Mypy and all 12 reference tests passed
+inside the restricted subject shell.
+
+The anonymous development profile passed 17 context checks and all 11
+boundary controls. It retained the Linux verifier's 19/19 reference and
+0/19 pristine grades. The independent boundary mutant scored 11/19. The
+controller withheld scores on each interrupted or incomplete run. A fresh
+reference run through the public controller matched the 19/19 grade.
+
+All of these runs used scripted calibration. The official signed-in
+context and matched model comparisons remain open.
+[Native subject evidence](../artifacts/research/2026-12-13/black-native-subject/controls.json)
 
 Before counting any attempt, verify the complete execution boundary and
 dependency graph on the selected host. Record the exact Mypy graph and any

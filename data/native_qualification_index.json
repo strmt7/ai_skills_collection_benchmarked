@@ -169,10 +169,8 @@
         "sha256": "21d771a6055016c7a14d7fc0451226b4a2b0cf044895da74623ca6444a597f7e"
       },
       "sources": [
-        "tests/test_native_trial_boundary.py",
         "tests/test_subject_toolchains.py",
-        "tools/_subject_toolchains.py",
-        "tools/qualify_native_trial_boundary.py"
+        "tools/_subject_toolchains.py"
       ]
     },
     {
@@ -1987,12 +1985,25 @@
         "sha256": "eeb187a31fa03a4aa7d19ebda913f8c86e3a0da15565eec99bf7ac7900c3eeae"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
-        "docs/research-black-publisher-runtime.md",
         "tests/test_grade_swe_skills_submission.py",
         "tools/_native_grader_dependencies.py"
       ]
+    },
+    {
+      "id": "black-native-subject",
+      "review": {
+        "path": "artifacts/research/2026-12-13/black-native-subject/review.json",
+        "sha256": "bfcd482371a2e9a622ae58e9ec424df68982b4fa183984268abeee47f1f0a8a8"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
+        "docs/research-black-publisher-runtime.md",
+        "tests/test_native_trial_boundary.py",
+        "tests/test_subject_dependencies.py",
+        "tools/prepare_subject_dependencies.py",
+        "tools/qualify_native_trial_boundary.py"
+      ]
     }
   ],
-  "history_sha256": "e033c3f62716f72473d94b863239bc369b134067f3dfc55edc8c975da0fc43db"
+  "history_sha256": "3cc9d7b03451077bc9c7e6eceb1ef3929e5caa1e38d568dca1a8f0f973ecfe96"
 }

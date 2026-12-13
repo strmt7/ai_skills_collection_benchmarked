@@ -66,6 +66,47 @@ def test_invalid_wheel_inputs_are_rejected(specification, field, value):
         dependencies.load_specification(json.dumps(specification).encode())
 
 
+def test_local_source_wheel_requires_the_explicit_schema(specification):
+    item = specification["packages"][0]
+    item.update(version="1.0.dev1+g0123456", filename="fixture-1.0.dev1+g0123456-py3-none-any.whl", url=None)
+    with pytest.raises(ValueError, match="Invalid or repeated"):
+        dependencies.load_specification(json.dumps(specification).encode())
+
+    specification["schema_version"] = 2
+    assert dependencies.load_specification(json.dumps(specification).encode()) == specification
+
+
+def test_local_source_wheel_cannot_fall_back_to_the_network(specification, setup, tmp_path, monkeypatch):
+    from appcontainer_dependencies import capture
+
+    python, installer, output, calls = setup
+    specification["schema_version"] = 2
+    item = specification["packages"][0]
+    item.update(version="1.0.dev1+g0123456", filename="fixture-1.0.dev1+g0123456-py3-none-any.whl", url=None)
+    raw = json.dumps(specification).encode()
+    archive_dir = tmp_path / "archives"
+    archive_dir.mkdir()
+    with pytest.raises(ValueError, match="Local-only wheel is missing"):
+        dependencies.prepare(raw, python, installer, output, archive_dir=archive_dir)
+    assert not calls and not output.exists()
+
+    wheel = archive_dir / item["filename"]
+    wheel.write_bytes(b"wrong")
+    monkeypatch.setattr(dependencies, "capture", capture)
+    with pytest.raises(ValueError, match="does not match its pinned bytes"):
+        dependencies.prepare(raw, python, installer, output.with_name("corrupt"), archive_dir=archive_dir)
+    assert not calls
+
+    wheel.write_bytes(b"wheel")
+    receipt = dependencies.prepare(raw, python, installer, output, archive_dir=archive_dir)
+
+    assert receipt["specification_sha256"] == sha256(raw)
+    assert (output / "wheels" / item["filename"]).read_bytes() == b"wheel"
+    assert (output / "requirements.txt").read_text(encoding="utf-8") == (
+        f"fixture=={item['version']} --hash=sha256:{item['sha256']}\n"
+    )
+
+
 def test_duplicate_packages_are_rejected(specification):
     specification["packages"] *= 2
     with pytest.raises(ValueError, match="repeated"):

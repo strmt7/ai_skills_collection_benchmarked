@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "profile": "windows-native-black-anonymous-v1",
+  "task": "swe-skills-bench/batch2/mypy-type-checking",
+  "partition": "development",
+  "baseline_collection_sha256": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+  "public_prompt_sha256": "33b0cc653382e7c5d1fe505fdfcfb8c45dfdf7806ac1d1eaf03db5d68a95b20c",
+  "original_verifier_sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf",
+  "git_revision": "8dcc4865c8f9a2769411db5638927696172cdf75",
+  "publisher_image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "grader_inputs_sha256": "04423a45c8fcc471bab6c319aa0ab557e5d43118cb77e1f8505c5037d6c1f270",
+  "portable_grader_inputs": {
+    "python_environment": {
+      "machine": "x86_64",
+      "python_version": "3.12.3",
+      "resources": {
+        "memory_bytes": 1073741824,
+        "repository_bytes": 67108864,
+        "tmpfs_bytes": 402653184
+      },
+      "schema_version": 1,
+      "setup_timeout_seconds": 150,
+      "wheels": [
+        {
+          "project": "ast-serialize",
+          "sha256": "9f99786e0d62082a5b121b3437f3167562133711df22128de1e9886f57f0b226",
+          "version": "0.13.1"
+        },
+        {
+          "project": "black",
+          "sha256": "e37ba2133740b0989cbcfe419aea5e3c59c636cfdc7fe4be042ad0dcc19bc54d",
+          "version": "0.1.dev1+g8dcc4865c"
+        },
+        {
+          "project": "click",
+          "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+          "version": "8.5.1"
+        },
+        {
+          "project": "iniconfig",
+          "sha256": "f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12",
+          "version": "2.3.0"
+        },
+        {
+          "project": "librt",
+          "sha256": "afa8a6a1916f155e6f35c48d6cb547849af79e07060e36b6aaec1d1c63dc3c7e",
+          "version": "0.17.0"
+        },
+        {
+          "project": "mypy",
+          "sha256": "a20ff6cd2af7a670c64f089bfa5fbcebe8ff3bf896c5e6ac7c9862c7960e4494",
+          "version": "2.4.1"
+        },
+        {
+          "project": "mypy-extensions",
+          "sha256": "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768",
+          "version": "1.2.0"
+        },
+        {
+          "project": "packaging",
+          "sha256": "b36f1fef9334a5588b4166f8bcd26a14e521f2b55e6b9de3aaa80d3ff7a37529",
+          "version": "26.0"
+        },
+        {
+          "project": "pathspec",
+          "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+          "version": "1.1.1"
+        },
+        {
+          "project": "pip",
+          "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+          "version": "26.3.1"
+        },
+        {
+          "project": "platformdirs",
+          "sha256": "d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea",
+          "version": "4.14.9"
+        },
+        {
+          "project": "pluggy",
+          "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
+          "version": "1.6.0"
+        },
+        {
+          "project": "pygments",
+          "sha256": "86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b",
+          "version": "2.19.2"
+        },
+        {
+          "project": "pytest",
+          "sha256": "711ffd45bf766d5264d487b917733b453d917afd2b0ad65223959f59089f875b",
+          "version": "9.0.2"
+        },
+        {
+          "project": "pytokens",
+          "sha256": "24afde1f53d95348b5a0eb19488661147285ca4dd7ed752bbc3e1c6242a304d1",
+          "version": "0.4.1"
+        },
+        {
+          "project": "typing-extensions",
+          "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+          "version": "4.16.0"
+        }
+      ]
+    },
+    "scorer": {
+      "files": {
+        "src/__init__.py": "c3234a174bda618c5717ff88f8decf74c6da13647ddff1583d04e07b5094c5b6",
+        "src/evaluator/__init__.py": "54e9c140ed7500711f6e340c487e1a175d72cdffad3f27747fefc7461a13dadc",
+        "src/evaluator/base_evaluator.py": "7d8d4cce9d37a726f5fcdb26b42c05f70526dbab6062709cf4ac108d5f178f3a",
+        "src/evaluator/build_checker.py": "55ffa6288278d5329f85231098c0b1d470bc182c9b40dc13fa2a8671a9b3a96d",
+        "src/evaluator/quality_analyzer.py": "d2221852687d27713f14d160698c711519aec90f4968e7912c472b1588962936",
+        "src/evaluator/unit_test_runner.py": "4eb50a5da8e47ba6d5cb1fa6b41de11011c5623be834ae9aabd6672d293d8d2c",
+        "src/orchestrator/__init__.py": "5c5d6124704734b74867fb9594eea732f811ec8cb314099718b2ef05ba26b40d",
+        "src/orchestrator/docker_manager.py": "2e8e0ae55df39ac7b95e06a6bc62f27d7d0e7b4e6c55dd68d4494126ce774e9c",
+        "src/orchestrator/enroot_manager.py": "6f2cdf28b7bd739c9b644c7d28c4687e7174c74d5a8f3656c0f9264ab0187680",
+        "src/orchestrator/lifecycle.py": "083a9fcd8490b489289e07c827ac99f2f5d75e10d20956f9584b8dbfc2dffb4d",
+        "src/orchestrator/logger.py": "107a6318313e7ea3cc097e8bd666db204350faea05d7ae4fddf07d8b39a5b468"
+      },
+      "versions": {
+        "certifi": "2026.2.25",
+        "charset-normalizer": "3.5.2",
+        "docker": "7.2.0",
+        "idna": "3.11",
+        "markdown-it-py": "4.3.0",
+        "mdurl": "0.1.2",
+        "pygments": "2.19.2",
+        "requests": "2.34.2",
+        "rich": "15.0.0",
+        "urllib3": "2.8.0"
+      },
+      "wheels": [
+        {
+          "project": "charset-normalizer",
+          "sha256": "b6b751274acb69d77b3323d6b7dbaa3c7fdfc1eb829b7eb61d262f32e1af9685",
+          "version": "3.5.2"
+        },
+        {
+          "project": "docker",
+          "sha256": "a3f45fdeb9165e2d25d9a1d02ddf3bc70fb572cf5ebbf9b58558c22caf29b71f",
+          "version": "7.2.0"
+        },
+        {
+          "project": "markdown-it-py",
+          "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+          "version": "4.3.0"
+        },
+        {
+          "project": "mdurl",
+          "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+          "version": "0.1.2"
+        },
+        {
+          "project": "requests",
+          "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+          "version": "2.34.2"
+        },
+        {
+          "project": "rich",
+          "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+          "version": "15.0.0"
+        },
+        {
+          "project": "urllib3",
+          "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+          "version": "2.8.0"
+        }
+      ]
+    },
+    "inventory": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1"
+  },
+  "windows_dependencies": {
+    "python": "3.14.10",
+    "architecture": "AMD64",
+    "wheels": 16,
+    "wheel_bytes": 15255942,
+    "source_built_wheel": {
+      "bytes": 212508,
+      "extras": [],
+      "filename": "black-0.1.dev1+g8dcc4865c-py3-none-any.whl",
+      "name": "black",
+      "sha256": "e37ba2133740b0989cbcfe419aea5e3c59c636cfdc7fe4be042ad0dcc19bc54d",
+      "url": null,
+      "version": "0.1.dev1+g8dcc4865c"
+    },
+    "sha256": "21175d30024146b19eb0139254f0cc68bdfc13a4cc77fb8ea8bb699a7bdfbd37",
+    "path": "windows-python-specification.json",
+    "reproduction": {
+      "path": "artifacts/research/2026-12-13/black-windows-evaluator/controls.json"
+    }
+  },
+  "context": {
+    "count": 17,
+    "sha256": "014d29d2b3cc88f60c31c598ca8001feb01a1fd270d285d5d0d26833ff0278b5"
+  },
+  "boundary_qualification_sha256": "a343d71969bc58807653bfa886f451ad4712e1fbb1d66b8eede9a2a1c56810a0",
+  "scope": "Anonymous scripted Windows subject and separate native Linux publisher grader. Loopback only.",
+  "controls": [
+    {
+      "case": "edited",
+      "status": "task_passed",
+      "stage": "complete",
+      "native_counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 19,
+        "skipped": 0,
+        "total": 19
+      },
+      "score": 1.0,
+      "scripted_requests": 2,
+      "listener_stopped": true,
+      "remaining_owned_processes": 0,
+      "captured_files": {
+        "initial-collection": 456,
+        "collection": 458
+      },
+      "native_evidence_sha256": {
+        "summary.json": "07fd410722bd76aee1ac4e2ea99fb6395d1febf8df988118150a262ed02da938",
+        "attempt.json": "1849b06e164b25d49567f2262cb625124e4fbd0fe4d1d25a85f934707c483fc2",
+        "process.json": "817da473cde7dd7b451fcd66262497e425f575e1e0735451cad0d0b4c632700a",
+        "grader.lease.json": "05d43f5fc4879261e210fe7defa66f1495061cd3fd79f78633fc17bab173f3c1",
+        "scorer.lease.json": "415b145dff2bea2522d2bbd24bcf3aa81b4470f7c4884e6693d416f683eb9fda",
+        "initial-collection/result.json": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+        "collection/result.json": "a46b4ffe7b048f9c3cfda78d5ad025bcbce7b0d17433e04b31f3610df2ea3168"
+      },
+      "used_public_entry": false,
+      "verified_subject_steps": [
+        "restored_black_import_and_wheel_version",
+        "mypy",
+        "12_reference_tests",
+        "completed_edit"
+      ]
+    },
+    {
+      "case": "unchanged",
+      "status": "task_failed",
+      "stage": "complete",
+      "native_counts": {
+        "errors": 0,
+        "failed": 19,
+        "passed": 0,
+        "skipped": 0,
+        "total": 19
+      },
+      "score": 0.0,
+      "scripted_requests": 1,
+      "listener_stopped": true,
+      "remaining_owned_processes": 0,
+      "captured_files": {
+        "initial-collection": 456,
+        "collection": 456
+      },
+      "native_evidence_sha256": {
+        "summary.json": "57b5e9c26d920a66e3bb9659299ef070ac490275bddb5b2e8b2d34632319918c",
+        "attempt.json": "c1b747343ddf29186b26917f1b486d4bd46bfa1641e3b30301e0489a6e3369a4",
+        "process.json": "0ed97fcdcf1a0d7283d74bbe62e427f5c97c405612d05f8882f4a38b69301433",
+        "grader.lease.json": "dd152ca4adae0448baefc7cd50e20065feb95a6fd99b86809e32617f5b7244c3",
+        "scorer.lease.json": "ea1e02f39bc7a9fb79a86280565f28f7d8ca72d0e764beee10f5550d6bf6ab15",
+        "initial-collection/result.json": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+        "collection/result.json": "7f6368c5f7b8fc33da677ed4bc8f267519984df87f4aca8740a346704edaded1"
+      },
+      "used_public_entry": false
+    },
+    {
+      "case": "truncated",
+      "status": "harness_error",
+      "stage": "collection",
+      "native_counts": null,
+      "score": null,
+      "scripted_requests": 1,
+      "listener_stopped": true,
+      "remaining_owned_processes": 0,
+      "captured_files": null,
+      "native_evidence_sha256": {
+        "summary.json": "cabfa3944309f2758a16695debda6748b7aa46f8b2726a21ad622c714edb8556",
+        "attempt.json": "3ec6dbabe3be2ab18724d4a887bc6368658a4ef2a1a99958525a9dbcb1cb84b6",
+        "process.json": "62a4b0d05033ff38c13c04c372568098ab043f8cfea1669c934c50a709e67555"
+      },
+      "used_public_entry": false
+    },
+    {
+      "case": "budget",
+      "status": "harness_error",
+      "stage": "collection",
+      "native_counts": null,
+      "score": null,
+      "scripted_requests": 0,
+      "listener_stopped": true,
+      "remaining_owned_processes": 0,
+      "captured_files": null,
+      "native_evidence_sha256": {
+        "summary.json": "54292df2c306c58a1030ff6689e34ce9902745585786ec606a8361bf8616d068",
+        "attempt.json": "a78317d107fd7429e546651d23f1370c04fa0002c46b5200fb9aa887dee48398",
+        "process.json": "f9f9e465ebc39666f171a5e74aed58d2c95ff5b2dda910117be2a4ef79419431"
+      },
+      "used_public_entry": false
+    },
+    {
+      "case": "accounting",
+      "status": "harness_error",
+      "stage": "collection",
+      "native_counts": null,
+      "score": null,
+      "scripted_requests": 0,
+      "listener_stopped": true,
+      "remaining_owned_processes": 0,
+      "captured_files": null,
+      "native_evidence_sha256": {
+        "summary.json": "03f733eed2ab3c5d27452eb37ce35d49da62783fe2d6d35b9bcffe919cb09e0b",
+        "attempt.json": "944f761dfa6cd5de02549f5b28e6c98883f86aa47ce4a155d843758749b0851d",
+        "process.json": "83ad691858c0c76b6eaf0a165bf6a79652b9e3f297caf9bc4bc14777b595d1ff"
+      },
+      "used_public_entry": false
+    },
+    {
+      "case": "logical",
+      "status": "harness_error",
+      "stage": "final_storage",
+      "native_counts": null,
+      "score": null,
+      "scripted_requests": 2,
+      "listener_stopped": true,
+      "remaining_owned_processes": 0,
+      "captured_files": null,
+      "native_evidence_sha256": {
+        "summary.json": "0d1be4b5b6391a8af8c401affd7f3087c0f5be9b61d1b1c8e635070b9bc65eb6",
+        "attempt.json": "18543bca57718d60619699d3fd09f0e3716159f14a41e832f2579ed1975c5162",
+        "process.json": "a23eb6d7374ac61e77dd65e990b11a8fd5024c376a16e85370ce05893f3f86c4"
+      },
+      "used_public_entry": false
+    },
+    {
+      "case": "space",
+      "status": "harness_error",
+      "stage": "collection",
+      "native_counts": null,
+      "score": null,
+      "scripted_requests": 2,
+      "listener_stopped": true,
+      "remaining_owned_processes": 0,
+      "captured_files": null,
+      "native_evidence_sha256": {
+        "summary.json": "c528be2113a4fb0234fecbcecd47faf6cb390de0db11cdf2fb93e2e12645078a",
+        "attempt.json": "032e0aed2380c967ed7808c6f26f8888d693d623017a6e4b0f79f0142361bb9d",
+        "process.json": "7bfc52e158c821fa95b43cb400f1a603a248bbf6bf4e3024714c5e074fec12ec"
+      },
+      "used_public_entry": false
+    },
+    {
+      "case": "spaceerror",
+      "status": "harness_error",
+      "stage": "collection",
+      "native_counts": null,
+      "score": null,
+      "scripted_requests": 2,
+      "listener_stopped": true,
+      "remaining_owned_processes": 0,
+      "captured_files": null,
+      "native_evidence_sha256": {
+        "summary.json": "be52920137c981d1fa818630d10e324fa2ed476df7f9ecc194e42a831bbb5f30",
+        "attempt.json": "94efeed0f6ec7eacd473787040993704c58d33b276416cb76ccc2fa554c1da0d",
+        "process.json": "579927f11738adb0bed63f75ad8ce4b21c02e61f0d6e9c4293a733771ff93ef2"
+      },
+      "used_public_entry": false
+    },
+    {
+      "case": "preflight-space",
+      "status": "harness_error",
+      "stage": "storage_preflight",
+      "native_counts": null,
+      "score": null,
+      "scripted_requests": 0,
+      "listener_stopped": true,
+      "remaining_owned_processes": null,
+      "captured_files": null,
+      "native_evidence_sha256": {
+        "summary.json": "7f420088eed9eb5190a20f83e983986197b4f6f015bb54de3365439d1b705392",
+        "attempt.json": "6581f37744aa6569d92cebc4fb5e5b48ff8adb4d917fb0fbd0493f4b28ceb719"
+      },
+      "used_public_entry": false
+    },
+    {
+      "case": "timeout",
+      "status": "harness_error",
+      "stage": "collection",
+      "native_counts": null,
+      "score": null,
+      "scripted_requests": 1,
+      "listener_stopped": true,
+      "remaining_owned_processes": 0,
+      "captured_files": null,
+      "native_evidence_sha256": {
+        "summary.json": "a0460d914deafb4616d1bdae8c9a2ee3f24e3446bcd5f218f58c78f9252815e7",
+        "attempt.json": "9a8fa178d21571a7658372aa444b8961952820a2dad6a9a9eb0255d58bf0013f",
+        "process.json": "0549de49ed87aac6500f5ac8b7db6454d4c56af25552b911a5fcb5a543647cfa"
+      },
+      "used_public_entry": false
+    },
+    {
+      "case": "isolation",
+      "status": "task_passed",
+      "stage": "complete",
+      "native_counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 19,
+        "skipped": 0,
+        "total": 19
+      },
+      "score": 1.0,
+      "scripted_requests": 2,
+      "listener_stopped": true,
+      "remaining_owned_processes": 0,
+      "captured_files": {
+        "initial-collection": 456,
+        "collection": 458
+      },
+      "native_evidence_sha256": {
+        "summary.json": "ffe9dca0ff74794dda1c0192772f728c5e95a4b7f591cbd399399f5a59c42cf6",
+        "attempt.json": "c2e8f187f575fbc5183bb6721c3dd4a109b17df85653c53ce35615c109a8cfc2",
+        "process.json": "c247ae0bf4a2d6f9814705cd114e6a2a9b825d9df1d8b3992c45ede59627468a",
+        "grader.lease.json": "e498ced2b07f9ee72c5cdaa2d23202cf56d2da17cf0b368b4eb5a1730f62217b",
+        "scorer.lease.json": "20ea0c907a4c154468094bd2d20e42320944fa0c6108ade311f15d11d6610131",
+        "initial-collection/result.json": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+        "collection/result.json": "a46b4ffe7b048f9c3cfda78d5ad025bcbce7b0d17433e04b31f3610df2ea3168"
+      },
+      "used_public_entry": false,
+      "verified_subject_steps": [
+        "restored_black_import_and_wheel_version",
+        "mypy",
+        "12_reference_tests",
+        "completed_edit"
+      ]
+    }
+  ],
+  "boundary_mutant": {
+    "case": "mutant",
+    "status": "task_failed",
+    "stage": "complete",
+    "native_counts": {
+      "errors": 0,
+      "failed": 8,
+      "passed": 11,
+      "skipped": 0,
+      "total": 19
+    },
+    "score": 0.5789473684210527,
+    "scripted_requests": 2,
+    "listener_stopped": true,
+    "remaining_owned_processes": 0,
+    "captured_files": {
+      "initial-collection": 456,
+      "collection": 458
+    },
+    "native_evidence_sha256": {
+      "summary.json": "e17f04f99eef7df4df93f97c3980c2de9e21f77f7495a88df7db3251464584ae",
+      "attempt.json": "bc514dfec2c38722ee3f621018eeb17fd5efc7f8db71ed6b93c43a66d0092b98",
+      "process.json": "ccfb59ff271566d63af05fe13ac1dc6709772ecea071c1067d29be95e4ae24f4",
+      "grader.lease.json": "fa6270d202d86c407de494d87ee21710c3b0032ac54bea35bf135ab21fe4b08d",
+      "scorer.lease.json": "0fe096ffc3b5b8616bfdf2335aa4f44459c749ae581455e63ba9b25a8b2fc101",
+      "initial-collection/result.json": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+      "collection/result.json": "e44ba15ba914532f9c6903519bc796e843f3b0501a02132d41bed136b8299751"
+    },
+    "used_public_entry": false,
+    "verified_subject_steps": [
+      "restored_black_import_and_wheel_version",
+      "mypy",
+      "completed_edit"
+    ]
+  },
+  "public_admission": {
+    "case": "edited",
+    "status": "task_passed",
+    "stage": "complete",
+    "native_counts": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 19,
+      "skipped": 0,
+      "total": 19
+    },
+    "score": 1.0,
+    "scripted_requests": 2,
+    "listener_stopped": true,
+    "remaining_owned_processes": 0,
+    "captured_files": {
+      "initial-collection": 456,
+      "collection": 458
+    },
+    "native_evidence_sha256": {
+      "summary.json": "07fd410722bd76aee1ac4e2ea99fb6395d1febf8df988118150a262ed02da938",
+      "attempt.json": "6ba13e9234c4d132ec276ed790f2b0b54e4fc2df27cb362ef0c4d09dd7f063d7",
+      "process.json": "82235a7bbcb6a6049be2245cef5e01af79116c3ae11e45cc1c8c1d043d499390",
+      "grader.lease.json": "21ad654510b86a1bb6cae961d4ee4a63f65959c801db007d605a00f370439ca4",
+      "scorer.lease.json": "66cff1718b953116aa5b379e89165cb887db29aec1a86a7fb2c2c0da447f414c",
+      "initial-collection/result.json": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+      "collection/result.json": "a46b4ffe7b048f9c3cfda78d5ad025bcbce7b0d17433e04b31f3610df2ea3168"
+    },
+    "used_public_entry": true,
+    "verified_subject_steps": [
+      "restored_black_import_and_wheel_version",
+      "mypy",
+      "12_reference_tests",
+      "completed_edit"
+    ]
+  },
+  "refusals_before_attempt": {
+    "changed-prompt": {
+      "refused": true,
+      "allocated_attempt": false,
+      "reason": "Black trial uses an unqualified publisher prompt"
+    },
+    "ipv6": {
+      "refused": true,
+      "allocated_attempt": false,
+      "reason": "Profile permits anonymous development only"
+    },
+    "credentials": {
+      "refused": true,
+      "allocated_attempt": false,
+      "reason": "Local model metadata requires an anonymous provider"
+    }
+  },
+  "lifecycle": {
+    "native_timeout_tool_observed_and_terminated": true,
+    "native_protected_file_and_network_isolation_observed": true,
+    "grader_and_scorer_leases_closed_after_each_grade": true,
+    "all_scripted_listeners_stopped": true
+  },
+  "reference_evidence": {
+    "path": "artifacts/research/2026-12-13/black-workspace-qualification/controls.json",
+    "sha256": "3dfe2c3cb1ff796833055321182382735a3f3c365a908c799659dcb2e8201e39"
+  },
+  "model_inferences": 0,
+  "counted_model_trials": 0,
+  "signed_in_context_qualified": false
+}

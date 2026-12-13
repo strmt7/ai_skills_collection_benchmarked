@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from _native_benchmark_runtime import sha256, write_json
+from _native_grader_dependencies import _WHEEL_VERSION
 from _trial_context import SYSTEM_VARIABLES, profile_directories
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
@@ -21,6 +22,7 @@ from appcontainer_dependencies import _official_package_url, capture
 ROOT = Path(__file__).resolve().parents[1]
 MAX_FILES = 16000
 MAX_BYTES = 512 * 1024**2
+_REGISTRY_VERSION = re.compile(r"\d+(?:\.\d+)*(?:\.post\d+)?")
 
 
 def load_specification(raw: bytes) -> dict[str, Any]:
@@ -32,7 +34,7 @@ def load_specification(raw: bytes) -> dict[str, Any]:
         not isinstance(spec, dict)
         or set(spec) != {"schema_version", "python_version", "architecture", "imports", "packages"}
         or type(spec["schema_version"]) is not int
-        or spec["schema_version"] != 1
+        or spec["schema_version"] not in (1, 2)
         or not isinstance(spec["python_version"], str)
         or not re.fullmatch(r"3\.\d+\.\d+", spec["python_version"])
         or spec["architecture"] != "AMD64"
@@ -58,11 +60,13 @@ def load_specification(raw: bytes) -> dict[str, Any]:
             "sha256",
         }:
             raise ValueError("Expected an exact dependency wheel declaration")
+        local_only = spec["schema_version"] == 2 and item["url"] is None
+        version_pattern = _WHEEL_VERSION if local_only else _REGISTRY_VERSION
         if (
             not isinstance(item["name"], str)
             or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", item["name"])
             or not isinstance(item["version"], str)
-            or not re.fullmatch(r"\d+(?:\.\d+)*(?:\.post\d+)?", item["version"])
+            or not version_pattern.fullmatch(item["version"])
             or not isinstance(item["extras"], list)
             or len(item["extras"]) > 32
             or any(
@@ -72,8 +76,7 @@ def load_specification(raw: bytes) -> dict[str, Any]:
             or len(set(item["extras"])) != len(item["extras"])
             or not isinstance(item["filename"], str)
             or not re.fullmatch(r"[A-Za-z0-9_.+-]+\.whl", item["filename"])
-            or not isinstance(item["url"], str)
-            or not _official_package_url(item["url"])
+            or (not local_only and (not isinstance(item["url"], str) or not _official_package_url(item["url"])))
             or type(item["bytes"]) is not int
             or not 0 < item["bytes"] <= 16 * 1024**2
             or not isinstance(item["sha256"], str)
@@ -181,6 +184,9 @@ def prepare(
         archive_dir = checked_path(archive_dir)
         if output.is_relative_to(archive_dir) or archive_dir.is_relative_to(output):
             raise ValueError("Dependency archives and installation output must be disjoint")
+    for item in spec["packages"]:
+        if item["url"] is None and (archive_dir is None or not (archive_dir / item["filename"]).is_file()):
+            raise ValueError(f"Local-only wheel is missing from the declared archive directory: {item['filename']}")
     output.mkdir(parents=True, exist_ok=False)
     (output / "specification.json").write_bytes(raw)
     wheels, packages = output / "wheels", output / "packages"
@@ -188,7 +194,11 @@ def prepare(
     for item in spec["packages"]:
         if space_budget is not None:
             space_budget.require_available()
-        local = archive_dir if archive_dir is not None and (archive_dir / item["filename"]).exists() else None
+        local = (
+            archive_dir
+            if archive_dir is not None and (item["url"] is None or (archive_dir / item["filename"]).exists())
+            else None
+        )
         (wheels / item["filename"]).write_bytes(capture(item, local))
         if space_budget is not None:
             space_budget.require_available()

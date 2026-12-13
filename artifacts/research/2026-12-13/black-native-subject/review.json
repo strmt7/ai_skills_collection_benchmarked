@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "collection_source_revision": "f02fd0137d84c8ed52000e111f33e1e9f7dccf0d",
+  "scope": "Restricted Windows Black subject, locked source-built dependency, original native Linux grader and scoped model-free admission.",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "663c315e2e5ad42bd20709a156a8419136bb5e900d07f4b6bfda73a95a33f546",
+    "docs/research-black-publisher-runtime.md": "d03b14a4d0acfa7cd5a11c74458b07742227f79c9808a68d02408cf2398e468b",
+    "tests/test_native_trial_boundary.py": "ab3fce0bae8d3da2d0defccf903e4fc4a1da0ed774d829d4383affebf5817382",
+    "tests/test_subject_dependencies.py": "940907e78f4e78ca61b713ec1c837a731b37cf7ef379a79df58b3ecaa676348a",
+    "tools/prepare_subject_dependencies.py": "03a02ae52f76f0fd0b67b2235f5dfc50c8a478495fe4baf99e98e2a2f08aa8dc",
+    "tools/qualify_native_trial_boundary.py": "471fddc52301c5e69936b6d45d6d3a83cdf7388d8401b764ed3b330cc229a551"
+  },
+  "artifacts": {
+    "controls.json": "3d73f06a8fc324da6420f6abdafada40b144f2899a4852c1f2d84911a695d479",
+    "windows-python-specification.json": "21175d30024146b19eb0139254f0cc68bdfc13a4cc77fb8ea8bb699a7bdfbd37"
+  }
+}

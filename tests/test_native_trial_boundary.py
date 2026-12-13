@@ -319,6 +319,65 @@ def test_go_calibration_rejects_different_task_or_tool_inputs(go_calibration, fa
         boundary.verify_go_calibration(admitted)
 
 
+@pytest.fixture
+def black_calibration(monkeypatch, tmp_path):
+    environment = {"resources": {"repository_bytes": 64 * 1024**2}, "wheels": []}
+    scorer: dict[str, Any] = {"files": [], "versions": {}, "wheels": []}
+    inventory_digest = "1" * 64
+    spec = b"frozen Windows dependency specification"
+    portable = {"python_environment": environment, "scorer": {**scorer, "files": {}}, "inventory": inventory_digest}
+    monkeypatch.setattr(
+        boundary,
+        "BLACK_EVALUATION_INPUTS_SHA256",
+        sha256(json.dumps(portable, sort_keys=True, separators=(",", ":")).encode()),
+    )
+    monkeypatch.setattr(boundary, "BLACK_WINDOWS_DEPENDENCIES_SHA256", sha256(spec))
+    return {
+        "task": {
+            "schema_version": 3,
+            "source": {"repository": "psf/black", "commit": boundary.BLACK_COMMIT},
+            "source_directory": "black",
+            "baseline_manifest_sha256": boundary.BLACK_BASELINE_SHA256,
+            "image_reference": boundary.BLACK_IMAGE,
+            "verifier": {"sha256": boundary.BLACK_VERIFIER_SHA256, "target": "test_mypy_type_checking.py"},
+            "inventory": {"sha256": inventory_digest},
+            "python_safe_path": True,
+            "import_paths": ["src"],
+            "grader_user": "dev",
+            "test_timeout_seconds": 300,
+            "min_pass_rate": 1.0,
+            "python_environment": environment,
+            "scorer": scorer,
+        },
+        "plan": {"prompt": {"sha256": boundary.BLACK_PROMPT_SHA256}},
+        "runtime": {"dependencies": {"import_paths": ["src"], "archive_dir": tmp_path, "raw": spec}},
+    }
+
+
+def test_black_calibration_verifies_both_frozen_profiles(black_calibration):
+    boundary.verify_black_calibration(black_calibration)
+
+
+@pytest.mark.parametrize("fault", ["prompt", "verifier", "inventory", "capacity", "archive", "windows-spec"])
+def test_black_calibration_refuses_task_or_dependency_drift(black_calibration, fault):
+    task = black_calibration["task"]
+    dependency = black_calibration["runtime"]["dependencies"]
+    if fault == "prompt":
+        black_calibration["plan"]["prompt"]["sha256"] = "0" * 64
+    elif fault == "verifier":
+        task["verifier"]["sha256"] = "0" * 64
+    elif fault == "inventory":
+        task["inventory"]["sha256"] = "0" * 64
+    elif fault == "capacity":
+        task["python_environment"]["resources"]["repository_bytes"] //= 2
+    elif fault == "archive":
+        dependency["archive_dir"] = None
+    else:
+        dependency["raw"] = b"other Windows dependencies"
+    with pytest.raises(ValueError, match="Black calibration requires"):
+        boundary.verify_black_calibration(black_calibration)
+
+
 def test_stale_context_receipt_reports_which_component_changed(matrix, monkeypatch):
     failure = "Context qualification sources changed in tools/_trial_context.py"
     monkeypatch.setattr(boundary, "check_context", lambda path: {"ok": False, "errors": [failure]})

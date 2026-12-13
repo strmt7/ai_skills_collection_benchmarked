@@ -27,6 +27,18 @@ PROFILE = "windows-native-packaging-anonymous-v1"
 TASK = "swe-skills-bench/batch1/python-packaging"
 GO_PROFILE = "windows-native-go-monads-anonymous-v1"
 GO_TASK = "swe-skills-bench/batch3/go-monads-mo"
+BLACK_PROFILE = "windows-native-black-anonymous-v1"
+BLACK_TASK = "swe-skills-bench/batch2/mypy-type-checking"
+BLACK_COMMIT = "8dcc4865c8f9a2769411db5638927696172cdf75"
+BLACK_PROMPT_SHA256 = "33b0cc653382e7c5d1fe505fdfcfb8c45dfdf7806ac1d1eaf03db5d68a95b20c"
+BLACK_VERIFIER_SHA256 = "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf"
+BLACK_BASELINE_SHA256 = "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83"
+BLACK_WINDOWS_DEPENDENCIES_SHA256 = "21175d30024146b19eb0139254f0cc68bdfc13a4cc77fb8ea8bb699a7bdfbd37"
+BLACK_EVALUATION_INPUTS_SHA256 = "04423a45c8fcc471bab6c319aa0ab557e5d43118cb77e1f8505c5037d6c1f270"
+BLACK_IMAGE = (
+    "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:"
+    "51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+)
 GO_PROMPT_SHA256 = "2cb95adbf3a593c6cc9098c2799039a67004823e4b044c8282d58169a6ebd115"
 GO_BUILD_CONTROL_SECONDS = 240
 GO_VERIFIER_SHA256 = "cf36811cb42b196f4ea8ca13c5a547a0485126d126f4fd34126a6a9359b10e75"
@@ -81,6 +93,18 @@ CALIBRATIONS = {
         {"passed": 0, "failed": 10, "skipped": 1, "errors": 0, "total": 11},
         {"passed": 11, "failed": 0, "skipped": 0, "errors": 0, "total": 11},
         ("SUBJECT_DEPENDENCY_IMPORTS_VERIFIED", "NATIVE_SUBJECT_EDIT_COMPLETED"),
+    ),
+    BLACK_PROFILE: Calibration(
+        BLACK_TASK,
+        CASES,
+        {"passed": 0, "failed": 19, "skipped": 0, "errors": 0, "total": 19},
+        {"passed": 19, "failed": 0, "skipped": 0, "errors": 0, "total": 19},
+        (
+            "NATIVE_BLACK_SOURCE_AND_WHEEL_VERIFIED",
+            "NATIVE_BLACK_TYPE_CHECK_VERIFIED",
+            "NATIVE_BLACK_TESTS_VERIFIED",
+            "NATIVE_BLACK_EDIT_COMPLETED",
+        ),
     ),
     GO_PROFILE: Calibration(
         GO_TASK,
@@ -494,6 +518,56 @@ def verify_go_calibration(admitted: dict[str, Any]) -> None:
     )
 
 
+def verify_black_calibration(admitted: dict[str, Any]) -> None:
+    task, plan, runtime = admitted["task"], admitted["plan"], admitted["runtime"]
+    require(
+        task["schema_version"] == 3
+        and task["source"] == {"repository": "psf/black", "commit": BLACK_COMMIT}
+        and task["source_directory"] == "black"
+        and task["baseline_manifest_sha256"] == BLACK_BASELINE_SHA256
+        and task["image_reference"] == BLACK_IMAGE
+        and task["verifier"]["sha256"] == BLACK_VERIFIER_SHA256
+        and task["verifier"]["target"] == "test_mypy_type_checking.py"
+        and task["python_safe_path"] is True
+        and task["import_paths"] == ["src"]
+        and task["grader_user"] == "dev"
+        and task["test_timeout_seconds"] == 300
+        and task["min_pass_rate"] == 1.0
+        and plan["prompt"]["sha256"] == BLACK_PROMPT_SHA256,
+        "Black calibration requires the frozen publisher task, prompt, source and verifier",
+    )
+
+    def wheel_identities(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        return [
+            {key: value for key, value in row.items() if key != "path"}
+            for row in sorted(rows, key=lambda row: row["project"])
+        ]
+
+    environment, scorer = task["python_environment"], task["scorer"]
+    portable = {
+        "python_environment": {**environment, "wheels": wheel_identities(environment["wheels"])},
+        "scorer": {
+            "files": {row["target"]: row["sha256"] for row in scorer["files"]},
+            "versions": scorer["versions"],
+            "wheels": wheel_identities(scorer["wheels"]),
+        },
+        "inventory": task["inventory"]["sha256"],
+    }
+    require(
+        sha256(json.dumps(portable, sort_keys=True, separators=(",", ":")).encode()) == BLACK_EVALUATION_INPUTS_SHA256,
+        "Black calibration requires the frozen grader inventory, scorer and dependency graph",
+    )
+    dependencies = runtime.get("dependencies")
+    if dependencies is None:
+        raise ValueError("Black calibration requires the frozen Windows dependency graph")
+    require(
+        dependencies["import_paths"] == ["src"]
+        and dependencies["archive_dir"] is not None
+        and sha256(dependencies["raw"]) == BLACK_WINDOWS_DEPENDENCIES_SHA256,
+        "Black calibration requires the frozen Windows dependencies and local wheel archive",
+    )
+
+
 def verify(specification: dict[str, Any]) -> dict[str, Any]:
     profile = specification.get("profile")
     calibration = CALIBRATIONS.get(profile) if isinstance(profile, str) else None
@@ -528,6 +602,8 @@ def verify(specification: dict[str, Any]) -> dict[str, Any]:
     )
     if profile == GO_PROFILE:
         verify_go_calibration(admitted)
+    elif profile == BLACK_PROFILE:
+        verify_black_calibration(admitted)
     context = owned(specification["context_directory"])
     context_report = check_context(context)
     if context_report["ok"] is not True:
@@ -636,6 +712,8 @@ def admit(plan_path: Path, qualification: Path) -> QualifiedNativeTrial:
         require(plan[key]["sha256"] == positive[key]["sha256"], "Trial uses an unqualified asset: " + key)
     if validation["profile"] == GO_PROFILE:
         require(plan["prompt"]["sha256"] == GO_PROMPT_SHA256, "Go trial uses an unqualified publisher prompt")
+    elif validation["profile"] == BLACK_PROFILE:
+        require(plan["prompt"]["sha256"] == BLACK_PROMPT_SHA256, "Black trial uses an unqualified publisher prompt")
     require(raw(receipt) == frozen, "Boundary receipt changed during admission")
     return QualifiedNativeTrial(
         admitted["plan_sha256"],

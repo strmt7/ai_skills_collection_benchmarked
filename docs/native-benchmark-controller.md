@@ -111,6 +111,13 @@ admission. The combined manifest permits at most eight toolchains, 32,000 file
 and directory entries, and 4 GiB of payload bytes. These are explicit profile
 limits, not evidence that every original benchmark runtime fits them.
 
+The Windows Python dependency specification supports a local wheel in schema
+version 2. Use `url: null`, an exact version, filename, byte count and SHA-256,
+and place the wheel in the runtime's declared archive directory. Setup requires
+that local file and verifies its bytes before offline installation. Registry
+wheels use their pinned official HTTPS URLs. This keeps generated modules
+available to the subject while the captured source remains the project input.
+
 The runner archives the manifest and grants read access to the declared payloads.
 Its common runtime instructions show a PowerShell invocation for the prepared
 launcher. The launcher passes each declared command and its arguments directly
@@ -307,8 +314,9 @@ and retains native observations in the selected evidence directory.
 The timeout control also observes the running tool's PID and creation time from
 the host and confirms its termination; an empty CLI job alone is insufficient.
 
-Set `schema_version` to 1 and select `windows-native-packaging-anonymous-v1`
-or `windows-native-go-monads-anonymous-v1` for the matching task. Supply
+Set `schema_version` to 1 and select `windows-native-packaging-anonymous-v1`,
+`windows-native-go-monads-anonymous-v1` or
+`windows-native-black-anonymous-v1` for the matching task. Supply
 `execution_source_sha256`, an absolute `context_directory`, and a `controls`
 object mapping `edited`, `unchanged`, `truncated`, `budget`, `accounting`,
 `logical`, `space`, `spaceerror`, `preflight-space`, `timeout` and `isolation`
@@ -322,6 +330,15 @@ grader's Go release, and its data-only module proxy must contain the same
 records by path and digest. Successful edited controls verify the compiler
 and the read-only proxy from the actual subject shell. The reference scores
 14/14 and the unchanged project scores 3/14.
+
+The Black profile binds the original Mypy task prompt and verifier, the
+Black checkout, the publisher image and scorer, and both dependency
+graphs. Its Windows dependency specification includes a source-built
+Black wheel in the declared archive directory. The native shell verified
+the restored Black import and generated version module, passed Mypy and
+12 subject tests, and handed the edit to the Linux grader. The reference
+scored 19/19 and the unchanged project scored 0/19.
+[Windows dependency specification](../artifacts/research/2026-12-13/black-native-subject/windows-python-specification.json) · [Native controls](../artifacts/research/2026-12-13/black-native-subject/controls.json)
 
 ```powershell
 .\dev.ps1 python tools/qualify_native_trial_boundary.py --specification .venv/native-controls/specification.json --output .venv/native-controls/qualified

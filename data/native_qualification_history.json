@@ -476,7 +476,9 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
+        "tools/qualify_native_trial_boundary.py",
         "tools/run_swe_skills_trial.py"
       ]
     },
@@ -2920,6 +2922,16 @@
         "docs/research-black-publisher-runtime.md",
         "tests/test_grade_swe_skills_submission.py",
         "tools/_native_grader_dependencies.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-13/black-workspace-qualification/review.json",
+        "sha256": "eeb187a31fa03a4aa7d19ebda913f8c86e3a0da15565eec99bf7ac7900c3eeae"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "docs/research-black-publisher-runtime.md"
       ]
     }
   ]
