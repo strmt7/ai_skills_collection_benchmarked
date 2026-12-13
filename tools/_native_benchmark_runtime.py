@@ -11,11 +11,13 @@ import sys
 import threading
 import time
 import uuid
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, BinaryIO, Protocol, cast
 
 from _native_image_archive import validate_image_archive
+from _native_oci_image_archive import DigestReader
 from _trial_transcript import strict_json
 from _windows_trial_process import run_owned
 
@@ -702,47 +704,78 @@ class ContainerLease:
 
 
 NATIVE_PACKET_MAX_BYTES = 64 * 1024**2
+_PACKET_HEADER_BYTES = 128
 
-
-INPUT_RECEIVER = (
-    f"maximum_packet_bytes = {NATIVE_PACKET_MAX_BYTES}\n"
-    + r"""
-import hashlib,json,os,struct,sys
-from pathlib import Path
+INPUT_RECEIVER = r"""
+import hashlib,json,os,re,shutil,struct,sys,tarfile,tempfile
+from pathlib import Path,PurePosixPath
+maximum_packet_bytes=int(sys.argv[1])
 size=struct.unpack(">I",sys.stdin.buffer.read(4))[0]
 if not 0<size<=4096:raise ValueError("Invalid transfer header length")
 head=json.loads(sys.stdin.buffer.read(size))
-if set(head)!={"bytes","sha256"} or type(head["bytes"]) is not int or not 0<head["bytes"]<=maximum_packet_bytes:
+if (set(head)!={"bytes","sha256"} or type(head["bytes"]) is not int or not 0<head["bytes"]<=maximum_packet_bytes
+        or not isinstance(head["sha256"],str) or not re.fullmatch(r"[a-f0-9]{64}",head["sha256"])):
     raise ValueError("Invalid native transfer header")
-raw=sys.stdin.buffer.read(head["bytes"]+1)
-if len(raw)!=head["bytes"] or hashlib.sha256(raw).hexdigest()!=head["sha256"]:
-    raise ValueError("Native input digest mismatch")
-target=Path("/tmp/benchmark-inputs.tar")
-with target.open("xb") as output:output.write(raw)
-target.chmod(0o444)
-print(json.dumps({"bytes":len(raw),"sha256":head["sha256"],"uid":os.getuid()}))
-"""
-)
 
-STAGE_INPUTS = r"""
-import tarfile
-from pathlib import Path,PurePosixPath
+class Packet:
+    def __init__(self):
+        self.remaining=head["bytes"]
+        self.digest=hashlib.sha256()
+
+    def read(self, size):
+        block=sys.stdin.buffer.read(min(size,self.remaining))
+        self.remaining-=len(block)
+        self.digest.update(block)
+        return block
+
+packet=Packet()
 root=Path("/tmp/benchmark-inputs")
-root.mkdir()
-with tarfile.open("/tmp/benchmark-inputs.tar","r:") as archive:
-    for entry in archive:
-        name=PurePosixPath(entry.name)
-        if not entry.isreg() or name.is_absolute() or ".." in name.parts or "\\" in entry.name:
-            raise ValueError("Invalid staged input")
-        target=root.joinpath(*name.parts)
-        target.parent.mkdir(parents=True,exist_ok=True)
-        with target.open("xb") as output:output.write(archive.extractfile(entry).read())
-        target.chmod(0o444)
+if root.exists() or root.is_symlink():raise FileExistsError(root)
+with tempfile.TemporaryDirectory(prefix="native-input-",dir=root.parent) as scratch:
+    staged=Path(scratch)/"inputs"
+    staged.mkdir()
+    logical=0
+    with tarfile.open(fileobj=packet,mode="r|") as archive:
+        for entry in archive:
+            name=PurePosixPath(entry.name)
+            logical+=entry.size
+            if (not entry.isreg() or entry.sparse is not None or entry.size<0 or logical>head["bytes"]
+                    or not name.parts or name.is_absolute() or ".." in name.parts or name.as_posix()!=entry.name
+                    or "\\" in entry.name):
+                raise ValueError("Invalid staged input")
+            target=staged.joinpath(*name.parts)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            with archive.extractfile(entry) as source,target.open("xb") as output:
+                shutil.copyfileobj(source,output,1024**2)
+            target.chmod(0o444)
+    while packet.remaining and packet.read(1024**2):
+        pass
+    if packet.remaining or sys.stdin.buffer.read(1) or packet.digest.hexdigest()!=head["sha256"]:
+        raise ValueError("Native input digest mismatch")
+    staged.rename(root)
+print(json.dumps({"bytes":head["bytes"],"sha256":head["sha256"],"uid":os.getuid()}))
 """
 
 
-def stage_inputs(lease: ContainerLease, output: Path, files: dict[str, bytes], *, retain_packet: bool = True) -> str:
-    """Transfer one deterministic packet into an exact owned container."""
+@dataclass(frozen=True)
+class NativeInputFile:
+    """A local file whose admitted bytes must match during packet creation."""
+
+    path: Path
+    size: int
+    sha256: str
+
+
+def stage_inputs(
+    lease: ContainerLease,
+    output: Path,
+    files: Mapping[str, bytes | NativeInputFile],
+    *,
+    retain_packet: bool = True,
+    maximum_bytes: int | None = None,
+    timeout: float = 30,
+) -> str:
+    """Transfer a bounded deterministic packet and expose it after digest verification."""
     import io
     import struct
     import tarfile
@@ -754,22 +787,29 @@ def stage_inputs(lease: ContainerLease, output: Path, files: dict[str, bytes], *
     identity = lease.identity
     if identity is None or lease.owned(identity) is None:
         raise ValueError("Input staging requires an owned live container")
-    # PAX headers and record padding can increase the actual archive size.
-    minimum_size = 2 * tarfile.BLOCKSIZE + sum(tarfile.BLOCKSIZE + len(data) for data in files.values())
-    if minimum_size > NATIVE_PACKET_MAX_BYTES:
+    if maximum_bytes is not None and (
+        type(maximum_bytes) is not int or not 0 < maximum_bytes <= lease.resources.tmpfs_bytes
+    ):
+        raise ValueError("Native input limit must fit the declared container workspace")
+    budget = NATIVE_PACKET_MAX_BYTES if maximum_bytes is None else maximum_bytes
+    members = []
+    size = 2 * tarfile.BLOCKSIZE
+    for name, data in sorted(files.items()):
+        relative_path(name)
+        member = tarfile.TarInfo(name)
+        if isinstance(data, NativeInputFile):
+            if type(data.size) is not int or data.size < 0 or re.fullmatch(r"[a-f0-9]{64}", data.sha256) is None:
+                raise ValueError("Native file input requires its size and SHA-256")
+            member.size = data.size
+        else:
+            member.size = len(data)
+        member.mode = 0o444
+        size += len(member.tobuf(tarfile.PAX_FORMAT))
+        size += (member.size + tarfile.BLOCKSIZE - 1) // tarfile.BLOCKSIZE * tarfile.BLOCKSIZE
+        members.append((member, data))
+    size = (size + tarfile.RECORDSIZE - 1) // tarfile.RECORDSIZE * tarfile.RECORDSIZE
+    if size > budget:
         raise ValueError("Native task packet exceeds the qualified transfer budget")
-    buffer = io.BytesIO()
-    with tarfile.open(fileobj=buffer, mode="w", format=tarfile.PAX_FORMAT) as archive:
-        for name, data in sorted(files.items()):
-            relative_path(name)
-            member = tarfile.TarInfo(name)
-            member.size, member.mode = len(data), 0o444
-            archive.addfile(member, io.BytesIO(data))
-    raw = buffer.getvalue()
-    if not 0 < len(raw) <= NATIVE_PACKET_MAX_BYTES:
-        raise ValueError("Native task packet exceeds the qualified transfer budget")
-    digest = sha256(raw)
-    header = json.dumps({"bytes": len(raw), "sha256": digest}).encode()
     output.mkdir()
     argv = [
         str(client.docker),
@@ -787,14 +827,36 @@ def stage_inputs(lease: ContainerLease, output: Path, files: dict[str, bytes], *
         "-B",
         "-c",
         INPUT_RECEIVER,
+        str(budget),
     ]
     with (
         (output / "packet.native").open("x+b") if retain_packet else TemporaryFile(dir=output) as stdin,
         (output / "stdout.native").open("xb") as stdout,
         (output / "stderr.native").open("xb") as stderr,
     ):
-        stdin.write(struct.pack(">I", len(header)) + header)
-        stdin.write(raw)
+        body_offset = 4 + _PACKET_HEADER_BYTES
+        try:
+            stdin.seek(body_offset)
+            with tarfile.open(fileobj=stdin, mode="w|", format=tarfile.PAX_FORMAT) as archive:
+                for member, data in members:
+                    if isinstance(data, NativeInputFile):
+                        with data.path.open("rb") as source:
+                            reader = DigestReader(source)
+                            archive.addfile(member, reader)
+                            if source.read(1) or reader.digest.hexdigest() != data.sha256:
+                                raise ValueError("Native file input differs from its frozen identity: " + member.name)
+                    else:
+                        archive.addfile(member, io.BytesIO(data))
+            if stdin.tell() != body_offset + size:
+                raise ValueError("Native packet size differs from the declared size")
+            stdin.seek(body_offset)
+            digest = hashlib.file_digest(stdin, "sha256").hexdigest()
+            header = json.dumps({"bytes": size, "sha256": digest}).encode().ljust(_PACKET_HEADER_BYTES)
+            stdin.seek(0)
+            stdin.write(struct.pack(">I", len(header)) + header)
+        except BaseException:
+            stdin.truncate(0)
+            raise
         stdin.seek(0)
         process = client.run_owned(
             argv,
@@ -802,7 +864,7 @@ def stage_inputs(lease: ContainerLease, output: Path, files: dict[str, bytes], *
             stdin=cast(BinaryIO, stdin),
             stdout=stdout,
             stderr=stderr,
-            timeout=30,
+            timeout=timeout,
             output_limit=1024**2,
             memory_limit=512 * 1024**2,
             process_limit=16,
@@ -811,11 +873,7 @@ def stage_inputs(lease: ContainerLease, output: Path, files: dict[str, bytes], *
     write_json(output / "process.json", {"argv": argv, "process": process})
     if process["exit_code"] or process["termination_reason"] or process["job_active_processes_after_cleanup"]:
         raise ValueError("Native input process did not complete")
-    expected = {"bytes": len(raw), "sha256": digest, "uid": 0}
+    expected = {"bytes": size, "sha256": digest, "uid": 0}
     if strict_json((output / "stdout.native").read_text(encoding="utf-8")) != expected:
         raise ValueError("Native input acknowledgement differs from the controller packet")
-    client.run(
-        "stage-inputs",
-        ["container", "exec", "--user=0:0", identity, "python", "-I", "-B", "-c", STAGE_INPUTS],
-    )
     return digest

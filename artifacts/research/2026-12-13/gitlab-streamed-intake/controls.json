@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "scope": "Exact GitLab source and Ruby package transfer with original-image diagnostics and a separate pinned Ruby runtime control.",
+  "source_pins": {
+    "source_archive": {
+      "source_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+      "public": [
+        {
+          "url": "https://api.github.com/repos/gitlabhq/gitlabhq/tarball/d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+          "bytes": 155566437,
+          "sha256": "29b78797724f9be191870498f78c122de9ec3d447e101e45eae17cf96602bfb0",
+          "filename": "gitlab-source.tar.gz",
+          "allowed_host": "codeload.github.com",
+          "final_url": "https://codeload.github.com/gitlabhq/gitlabhq/legacy.tar.gz/d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ControllableModel/SWE-Skills-Bench/4d3450d9216a590a8726fcb3604b5143daca776b/tests/batch7/test_gitlab_ci_patterns.py",
+          "bytes": 6657,
+          "sha256": "2417be0176bdc40b399c089101d855f2fb3745a6da5546a0ed2190d0a376ef5a",
+          "filename": "test_gitlab_ci_patterns.py",
+          "allowed_host": "raw.githubusercontent.com",
+          "final_url": "https://raw.githubusercontent.com/ControllableModel/SWE-Skills-Bench/4d3450d9216a590a8726fcb3604b5143daca776b/tests/batch7/test_gitlab_ci_patterns.py"
+        }
+      ],
+      "fixture_blob": "0c5e2c439ae34fe05d529efc85e6cd4930f92e1b"
+    },
+    "registry_manifest_sha256": "4af23234c8caade6f642b43d0728489247ceeddecb679399fa84213066c7d311",
+    "original_image": "docker.io/zhangyiiiiii/swe-skills-bench-ruby@sha256:fa5497839a3891571a70a5b8eb22ce510bf1932d801a4086fef78eb02c4406f5"
+  },
+  "sources": [
+    {
+      "url": "https://guides.rubygems.org/rubygems-org-compact-index-api/",
+      "scope": "comp-index",
+      "native_sha256": "29fe98e7cc841752ccbce8342d1d6a214d4111f181ef7c9a134281c32874ed09",
+      "robots_sha256": "cd5c214cb2062d1dcaa95b0e5789e29ea7cd05dd000b0af8d55660aba954161e",
+      "status": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://guides.rubygems.org/command-reference/bundle-install/",
+      "scope": "bundle-install",
+      "native_sha256": "1f0cb60cbb1abb7f7cad07f00f6c78758be30ac3438e68ff4d5f3071ddd07e78",
+      "robots_sha256": "cd5c214cb2062d1dcaa95b0e5789e29ea7cd05dd000b0af8d55660aba954161e",
+      "status": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://guides.rubygems.org/rubygems-org-rate-limits/",
+      "scope": "rate-limits",
+      "native_sha256": "8e84443cabda4da34315215183035674561bc380013ad1aaf216aa1895501f25",
+      "robots_sha256": "cd5c214cb2062d1dcaa95b0e5789e29ea7cd05dd000b0af8d55660aba954161e",
+      "status": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://github.com/ruby/ruby-builder",
+      "scope": "ruby-builder",
+      "native_sha256": "bdc2107b86daf5691b11fa8b7067f8ef441dbb4c138d6e1243fe56a40232f1de",
+      "robots_sha256": "8574d173addf5845b005be576c1ace600547d47d00642d4f4b6587e2c5749da4",
+      "status": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://manpages.ubuntu.com/manpages/noble/man8/apt-secure.8.html",
+      "scope": "signed-ubuntu-package-intake",
+      "native_sha256": "c44a4bf4a9ba3f0a30d16c663079ddc298088edbf47d371bac52e62953da7352",
+      "robots_sha256": "36de84f29757474868f14513b4d059ddecc40fdc24570e4b3a153f4e60116598",
+      "status": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "registry_capture": {
+    "published_metadata_sha256": "b385877d4e36f03c0a583cf95cf1d59a7b8ebecec2477895d66a8a30dff8413c",
+    "original_bulk_capture_sha256": "a5a33041c1491fd054b65cc153d8c63a7f8e99f6f37ce5cc3c7eaf4ded29d87f",
+    "successful_bulk_archives": 718,
+    "recovered_large_archives": [
+      {
+        "name": "devfile",
+        "version": "0.5.0",
+        "bytes": 96671744,
+        "sha256": "6a7e3be19e3e6b4b698b64ec4d6fd85b6653ce810c65cee611907d47ebb4cccf"
+      },
+      {
+        "name": "lefthook",
+        "version": "1.13.6",
+        "bytes": 55407616,
+        "sha256": "87625da61ede93261eaa85e27181a96b4fd9666ba834b0ee8dcbde2b46f784e9"
+      }
+    ],
+    "matching_native_bundler_records": 719,
+    "local_path_records": 27,
+    "total_archives": 720
+  },
+  "gitlab": {
+    "schema_version": 1,
+    "scope": "Publisher image and pristine source diagnostic without a commissioned Ruby runtime",
+    "packet": {
+      "bytes": 417034240,
+      "sha256": "9bd64e377f40a7a8c92268b1f902b59eeea1028fab13756d8f744a5a9eac507f",
+      "uid": 0
+    },
+    "transfer_job_peak_bytes": 61661184,
+    "native_faults": [
+      {
+        "case": "refuse-modified-packet",
+        "published_staged_root": false,
+        "remaining_owned_processes": 0
+      },
+      {
+        "case": "refuse-truncated-packet",
+        "published_staged_root": false,
+        "remaining_owned_processes": 0
+      },
+      {
+        "case": "refuse-default-capacity",
+        "published_staged_root": false,
+        "remaining_owned_processes": 0
+      }
+    ],
+    "image_reference": "docker.io/zhangyiiiiii/swe-skills-bench-ruby@sha256:fa5497839a3891571a70a5b8eb22ce510bf1932d801a4086fef78eb02c4406f5",
+    "restored": {
+      "bytes": 260837888,
+      "commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+      "executables": 282,
+      "git_blobs": 65786,
+      "git_bytes": 503660899,
+      "git_directories": 12102,
+      "registry_archives": 720,
+      "symlinks": 12,
+      "tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa"
+    },
+    "resources": {
+      "memory_bytes": 2147483648,
+      "tmpfs_bytes": 637534208,
+      "pids_limit": 64,
+      "executable_workspace": true,
+      "task_workspace": false,
+      "repository_workspace": true,
+      "cpu_count": 1,
+      "repository_bytes": 738197504,
+      "repository_executable": false
+    },
+    "gem_requirements": {
+      "sha256": "dbbaae3611a3d94b8ac406a9feeb92745f158fb1dd6710c155e880740e7f1bc4",
+      "contains_native_extensions": 68,
+      "ruby_incompatible": {
+        "3.2.3": [
+          {
+            "name": "io-event",
+            "version": "1.14.4",
+            "requirement": ">= 3.3"
+          }
+        ],
+        "3.3.10": []
+      }
+    },
+    "pristine_verifier": {
+      "counts": {
+        "tests": 23,
+        "failures": 23,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "junit_sha256": "fcfe6c3e48a8b9aabff43adbf1f53f89145e0b6b78909f2ef6cea0496de556b3",
+      "stdout_sha256": "3edcedf734e1d6689f299993d68d021d6629fb817de8a65f39718985888719d2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "score": null
+    },
+    "lease_closed": true,
+    "network_disabled": true,
+    "model_inferences": 0,
+    "counted_model_trials": 0,
+    "pristine_bundle_check": {
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8f629f372503cb1447791d7a664756a030fc0c995ce0095ec0083208cfe41466"
+    },
+    "native_control_sha256": "bca92e8be10c71190ffd8d853e98db69640c815ce6ff62ae26fc7cb8dedf1ddb",
+    "verified_input_inventory_sha256": "8cd52584b47f12058824f5453b063d0c5ec8fa35085ae0e603a735456695f9d9",
+    "packet_process_sha256": "7265349d69aaea5e5607a862dc2a3082009a7ecb6084e057d8075ef62fcf9456",
+    "packet_retained": false
+  },
+  "ruby_3_3_10": {
+    "ruby": {
+      "ruby": "3.3.10",
+      "platform": "x86_64-linux",
+      "binary": "/opt/hostedtoolcache/Ruby/3.3.10/x64/bin/ruby",
+      "header_directory": "/opt/hostedtoolcache/Ruby/3.3.10/x64/include/ruby-3.3.0",
+      "headers_present": true,
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+      "psych": "5.1.2",
+      "zlib": "1.3"
+    },
+    "extension": {
+      "ruby": "3.3.10",
+      "bundler": "2.7.1",
+      "io_event": "1.14.4",
+      "selector": "IO::Event::Selector::EPoll",
+      "extension": "/tmp/ruby33/gems/extensions/x86_64-linux/3.3.0/io-event-1.14.4",
+      "uid": 1001
+    },
+    "pg_source_build": {
+      "exit_code": 1,
+      "stdout_sha256": "492d2c3936bb1fe536a6f123361274c3c028a5725db7c6f72303dc1e99cf70e8",
+      "stderr_sha256": "a94c9c841f707b7dd96cba045c25f2564472905c9b9620fbf30302efd4923ad7",
+      "header_failure": true,
+      "library_failure": true
+    },
+    "source_archive_sha256": "61edb994ef5e9379b6946a25b830425a70cddedc2bbfea45929ea063d44299f3",
+    "source_archive_bytes": 37752424,
+    "private_container_prefix": "/opt/hostedtoolcache/Ruby/3.3.10/x64",
+    "lease_closed": true,
+    "network_disabled": true,
+    "model_inferences": 0,
+    "full_bundle_installed": false,
+    "publisher_build": "https://github.com/ruby/ruby-builder/releases/download/ruby-3.3.10/ruby-3.3.10-ubuntu-24.04-x64.tar.gz",
+    "publisher_release_metadata_sha256": "024dcdc14f94e9c70a8d0f1c43b9e310a6cc137f2a05bf40ae9f30c0fc4e1f1d",
+    "relocated_loader_error_sha256": "b72ffa2b91d604c3163d05baac902a47252962d851cec01b64f5fd2dca9e7ad8",
+    "relocated_standard_library_error_sha256": "a10fb10e890684cfb8d661a2e5c4d86df1a4e3dfee2cc6a32251876e48d131cd",
+    "observations_sha256": "618f2a60edc088be3a102c6fd6ce42287963d5ee9783ca7ecfbfba7a3a2a1746",
+    "postgresql": {
+      "build": {
+        "exit_code": 0,
+        "stdout_sha256": "c6303bda671c01bd9ed309d5c14092bf260b3244c49c2505f6da92bf0abb3421",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "header_failure": false,
+        "library_failure": false
+      },
+      "loaded": {
+        "version": "1.6.3",
+        "libpq_version": 160016,
+        "uid": 1001,
+        "extension": "/tmp/ruby33/gems/extensions/x86_64-linux/3.3.0/pg-1.6.3"
+      },
+      "packages": [
+        {
+          "name": "libpq-dev",
+          "version": "16.16-0ubuntu0.24.04.1",
+          "architecture": "amd64",
+          "bytes": 151804,
+          "sha256": "849ff9ca16ecd658680846e23c914e293bc111deeb811d864603d5599b253a59",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libpq-dev_16.16-0ubuntu0.24.04.1_amd64.deb",
+          "depends": "libpq5 (= 16.16-0ubuntu0.24.04.1), libssl-dev",
+          "suite": "noble-security",
+          "filename": "libpq-dev_16.16-0ubuntu0.24.04.1_amd64.deb"
+        },
+        {
+          "name": "libpq5",
+          "version": "16.16-0ubuntu0.24.04.1",
+          "architecture": "amd64",
+          "bytes": 154610,
+          "sha256": "d6277585db71a9e280b94129cd391df0f983c2dbc970da7c845e8f81e4cd6fe3",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libpq5_16.16-0ubuntu0.24.04.1_amd64.deb",
+          "depends": "libc6 (>= 2.38), libgssapi-krb5-2 (>= 1.17), libldap2 (>= 2.6.2), libssl3t64 (>= 3.0.0)",
+          "suite": "noble-security",
+          "filename": "libpq5_16.16-0ubuntu0.24.04.1_amd64.deb"
+        }
+      ],
+      "signed_archive_receipt_sha256": "488d4a709ba321623ea347efe7741f80213dc93cd9a92903b426bd455e4b0516",
+      "native_control_sha256": "b48a0ba343773dcefcf796a1b20f624e7f51d36326ae475b235863b897b731d9"
+    },
+    "icu": {
+      "signed_ubuntu_packages": [
+        {
+          "name": "icu-devtools",
+          "version": "74.2-1ubuntu3.3",
+          "architecture": "amd64",
+          "bytes": 212116,
+          "sha256": "a700b7f36d53cfd5dfcab2701c35537736229dab4490e02c30d781881c9092f7",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu-devtools_74.2-1ubuntu3.3_amd64.deb",
+          "depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libicu74 (>= 74.1-1~), libstdc++6 (>= 13.1)",
+          "suite": "noble-security",
+          "filename": "icu-devtools_74.2-1ubuntu3.3_amd64.deb"
+        },
+        {
+          "name": "libicu-dev",
+          "version": "74.2-1ubuntu3.3",
+          "architecture": "amd64",
+          "bytes": 11892084,
+          "sha256": "a004ed336d9505b49be4f2b02da1f0a4f624b19d64e4d0e6d5bac6c4f62de971",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu-dev_74.2-1ubuntu3.3_amd64.deb",
+          "depends": "libicu74 (= 74.2-1ubuntu3.3), icu-devtools (>= 74.2-1ubuntu3.3), libc6-dev | libc-dev",
+          "suite": "noble-security",
+          "filename": "libicu-dev_74.2-1ubuntu3.3_amd64.deb"
+        },
+        {
+          "name": "libicu74",
+          "version": "74.2-1ubuntu3.3",
+          "architecture": "amd64",
+          "bytes": 10860936,
+          "sha256": "8f7ffb2b03dbad52edd6244b80ea17a08c6ac72852a0755c799cfa0ad29548d0",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu74_74.2-1ubuntu3.3_amd64.deb",
+          "depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 13.1)",
+          "suite": "noble-security",
+          "filename": "libicu74_74.2-1ubuntu3.3_amd64.deb"
+        }
+      ],
+      "build_exit_code": 0,
+      "loaded": {
+        "ruby": "3.3.10",
+        "gem": "0.7.9",
+        "modules": [
+          "/tmp/icu-sysroot/usr/lib/x86_64-linux-gnu/libicui18n.so.74.2",
+          "/tmp/icu-sysroot/usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+          "/tmp/icu-sysroot/usr/lib/x86_64-linux-gnu/libicudata.so.74.2"
+        ],
+        "uid": 1001
+      },
+      "package_sha256": "b49e8a11ce1921e2c5b65511bb864ae51720ce9bd1c336ccf0e89e6c8ae62db0",
+      "native_output_sha256": "0f8caa304f15734e84d2c1818e9d666f214ddb76e8d7ac89a569c867f72252f6",
+      "network_disabled": true,
+      "lease_closed": true,
+      "model_inferences": 0,
+      "signed_archive_receipt_sha256": "1b6f390de75aeb812da5f3d0312328794e85fd60b9fa17090839e736dadf624a",
+      "native_control_sha256": "4e8f957139876cf1a4fcb1b08d302f7d3201d6ac8ecb0a46b62cdcf8bbba3dd4"
+    },
+    "openssl": {
+      "signed_ubuntu_packages": [
+        {
+          "name": "libssl-dev",
+          "version": "3.0.13-0ubuntu3.18",
+          "architecture": "amd64",
+          "bytes": 2409628,
+          "sha256": "a45c99ce55d665a421ad64762bd9d764c6036e0c88fe8355108522497989e74e",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl-dev_3.0.13-0ubuntu3.18_amd64.deb",
+          "depends": "libssl3t64 (= 3.0.13-0ubuntu3.18)",
+          "suite": "noble-security",
+          "filename": "libssl-dev_3.0.13-0ubuntu3.18_amd64.deb"
+        },
+        {
+          "name": "libssl3t64",
+          "version": "3.0.13-0ubuntu3.18",
+          "architecture": "amd64",
+          "bytes": 1944668,
+          "sha256": "c2c941886904b537c1ce781eb0f6a4ff212c57daa699a1c721863693422049b9",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.18_amd64.deb",
+          "depends": "libc6 (>= 2.38)",
+          "suite": "noble-security",
+          "filename": "libssl3t64_3.0.13-0ubuntu3.18_amd64.deb"
+        }
+      ],
+      "build_exit_code": 0,
+      "loaded": {
+        "ruby": "3.3.10",
+        "gem": "3.3.2",
+        "library": "OpenSSL 3.0.13 30 Jan 2024",
+        "modules": [
+          "/tmp/ssl-sysroot/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/tmp/ssl-sysroot/usr/lib/x86_64-linux-gnu/libssl.so.3"
+        ],
+        "uid": 1001
+      },
+      "package_sha256": "7f4e01215dc9c4be1fca71d692406be3e6340b39c1f71a47fea9c497decd0f6c",
+      "native_output_sha256": "4e4b91683df29df78c512a86535fec017bdabc607c79fe7cf15ae3a719c8cf37",
+      "network_disabled": true,
+      "lease_closed": true,
+      "model_inferences": 0,
+      "signed_archive_receipt_sha256": "d0d843adcce8f7d352a3ac8e4d89f1fed383d721d31ec1ee2566e39f3ce3c7dc",
+      "native_control_sha256": "d4443a76e42be19de970668c4ab2373f5f7969cbd64561df64ce71c4e4c002ad"
+    }
+  },
+  "black_regression": {
+    "scope": "Independent anonymous scripted controls against the same pinned task and scorer after streaming intake changed.",
+    "qualification_sha256": "36ac9523b469061c1d30d6b673db2817ed6955f9ebb82c9ff23feb87c8e114f0",
+    "boundary_controls": 11,
+    "context_controls": 17,
+    "model_inferences": 0,
+    "public_reference": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "total": 19
+    },
+    "boundary_mutant": {
+      "passed": 11,
+      "failed": 8,
+      "skipped": 0,
+      "errors": 0,
+      "total": 19
+    },
+    "unchanged": {
+      "passed": 0,
+      "failed": 19,
+      "skipped": 0,
+      "errors": 0,
+      "total": 19
+    },
+    "public_attempt_sha256": "7f8fa574624ed947abfad27ed7b299e98c8d9b9b27ede62c9c089c67245750cd"
+  },
+  "model_inferences": 0,
+  "counted_model_trials": 0,
+  "frozen_bundle_attempts": [
+    {
+      "scope": "Full offline frozen-bundle installation attempt in the publisher image",
+      "source_packet_sha256": "20222def9f7b68521cb9f954ef5c7a260d974fe16e6d4a39de8e11a3b0a7f76d",
+      "install_exit": 5,
+      "termination": null,
+      "stdout_sha256": "2950c1451ad162e8448fbd714eec1aa73a854d9a3890e7a1acf7161430fe8a4d",
+      "stderr_sha256": "8aec41b242fcdf3f14bfbc18da2bf3cea30deecdef42a9808e9fceec8574ec9a",
+      "unchanged_lock_sha256": "cd09f53d7952498cc91f6747674218d6c49276db432087bf7a5300432395a1be",
+      "observed_install_commands": 154,
+      "network_disabled": true,
+      "model_inferences": 0,
+      "lease_closed": true,
+      "prerequisite_failure": {
+        "gem": "charlock_holmes",
+        "version": "0.7.9",
+        "library": "ICU"
+      },
+      "resolved_in_component_control": true,
+      "native_receipt_sha256": "e89f43553957e721f82aa866eba6e9baa1a0e6b92288545e363bc503b066b1d4"
+    },
+    {
+      "scope": "Full offline frozen-bundle installation with checksum-locked PostgreSQL and ICU inputs",
+      "source_packet_sha256": "a29c775b02850513689c8492509a15eec6a9581938622aab58d85084a58cf7ec",
+      "install_exit": 5,
+      "termination": null,
+      "stdout_sha256": "5a5c67fbc39ce9746914a313e8b178ad0543a18827bf8d9ccdeed5d3482e258b",
+      "stderr_sha256": "80b4dd9e88cb2a1cb8bf3d8c745d9c4b2b300385b516589952bc904431361b19",
+      "unchanged_lock_sha256": "cd09f53d7952498cc91f6747674218d6c49276db432087bf7a5300432395a1be",
+      "observed_install_commands": 173,
+      "network_disabled": true,
+      "model_inferences": 0,
+      "lease_closed": true,
+      "prerequisite_failure": {
+        "gem": "openssl",
+        "version": "3.3.2",
+        "header": "openssl/ssl.h"
+      },
+      "resolved_in_component_control": true,
+      "native_receipt_sha256": "da3c93ff11c19ef03a7ad5636b7168339b9302560fe3fec41a92812b7f97497c"
+    }
+  ]
+}

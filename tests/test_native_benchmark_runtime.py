@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
+import struct
 import tarfile
 from dataclasses import asdict
 from pathlib import Path
@@ -98,6 +100,90 @@ def test_native_packet_still_enforces_the_actual_padded_archive_size(
     with pytest.raises(ValueError, match="qualified transfer budget"):
         runtime.stage_inputs(lease, output, {"tiny.bin": b"x"})
     assert not output.exists()
+
+
+@pytest.mark.parametrize("retain_packet", [False, True])
+def test_native_packet_streams_frozen_files_with_pax_names(tmp_path: Path, retain_packet: bool) -> None:
+    data = b"frozen local file"
+    source = tmp_path / "source"
+    source.write_bytes(data)
+    name = "long/" + "p" * 150
+    expected = {"inline": b"inline input", name: data}
+    sent = []
+
+    def receive(argv: list[str], *, stdin: Any, stdout: Any, **kwargs: Any) -> dict[str, Any]:
+        assert argv[-1] == str(256 * 1024**2)
+        length = struct.unpack(">I", stdin.read(4))[0]
+        header = json.loads(stdin.read(length))
+        body = stdin.read()
+        assert header == {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+        with tarfile.open(fileobj=io.BytesIO(body), mode="r:") as archive:
+            assert archive.getnames() == sorted(expected)
+            for entry in archive:
+                extracted = archive.extractfile(entry)
+                assert extracted is not None
+                assert entry.mode == 0o444 and extracted.read() == expected[entry.name]
+        stdout.write(json.dumps({**header, "uid": 0}).encode())
+        sent.append(header["sha256"])
+        return {"exit_code": 0, "termination_reason": None, "job_active_processes_after_cleanup": 0}
+
+    client = SimpleNamespace(
+        docker="docker.exe",
+        endpoint="owned",
+        config=tmp_path,
+        root=tmp_path,
+        environment={},
+        run_owned=receive,
+    )
+    lease = cast(
+        runtime.ContainerLease,
+        SimpleNamespace(
+            client=client,
+            identity="owned-fixture",
+            owned=lambda identity: {},
+            resources=runtime.LeaseResources(memory_bytes=512 * 1024**2, tmpfs_bytes=256 * 1024**2),
+        ),
+    )
+    output = tmp_path / "packet"
+    digest = runtime.stage_inputs(
+        lease,
+        output,
+        {
+            "inline": expected["inline"],
+            name: runtime.NativeInputFile(source, len(data), hashlib.sha256(data).hexdigest()),
+        },
+        retain_packet=retain_packet,
+        maximum_bytes=256 * 1024**2,
+    )
+    assert sent == [digest]
+    assert (output / "packet.native").exists() is retain_packet
+
+
+def test_native_packet_refuses_changed_frozen_file_before_transfer(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    source.write_bytes(b"changed")
+
+    def unexpected(*args: object, **kwargs: object) -> None:
+        pytest.fail("A changed frozen file must never reach the native process")
+
+    client = SimpleNamespace(
+        docker="docker.exe",
+        endpoint="owned",
+        config=tmp_path,
+        root=tmp_path,
+        environment={},
+        run_owned=unexpected,
+    )
+    lease = cast(
+        runtime.ContainerLease, SimpleNamespace(client=client, identity="owned-fixture", owned=lambda identity: {})
+    )
+    output = tmp_path / "packet"
+    with pytest.raises(ValueError, match="differs from its frozen identity"):
+        runtime.stage_inputs(
+            lease, output, {"file": runtime.NativeInputFile(source, 7, hashlib.sha256(b"initial").hexdigest())}
+        )
+    assert (output / "packet.native").stat().st_size == 0
+    assert not (output / "process.json").exists()
 
 
 def test_runtime_rejects_cli_change_before_engine_use(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

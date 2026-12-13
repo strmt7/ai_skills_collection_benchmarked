@@ -149,7 +149,7 @@ uv pip sync --offline --require-hashes --no-index --find-links /verified/wheels 
 | Bats shell testing | Unit test | Carry the qualified Linux source snapshot through the native handoff. Qualify any future corrected publisher protocol separately. |
 | TanStack Query patterns | Unit test | Resolve the exact Node image, preserve links and workspace identity, and qualify the full original test graph. |
 | GraphQL schema design | Unit test | Use the verified Apollo source handoff. Reconcile the original publisher runtime with the retained dependency and compile controls, then replay the original score. |
-| GitLab CI patterns | Unit test | Carry forward the full-tree handoff and recovered Ruby control. Use the verified Bundler 2.7.1 lock analysis. Qualify the missing exact gems and run the original evaluator. |
+| GitLab CI patterns | Unit test | The original image received the full pinned tree and 720 verified archives. Ruby 3.3.10 ran Bundler 2.7.1 and built `io-event`, `pg` and `charlock_holmes`. Qualify the remaining build inputs, then check the full bundle and grade independent controls. |
 | Mypy type checking | Unit test | Reuse the verified interpreter and Pytest controls. Freeze the selected Mypy graph and complete execution admission before counted attempts. |
 
 The source mode inventory describes the files at each pinned project tree. A mode count is an input to native qualification. Required execution semantics depend on the task's actual commands. [Mode inventory](../artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json) · [Recorded cohort](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)

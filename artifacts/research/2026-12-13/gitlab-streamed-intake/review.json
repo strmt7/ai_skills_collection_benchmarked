@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "collection_source_revision": "010f326ef9011ade26b51cfb172f3927d03ba6be",
+  "scope": "Stream native benchmark packets under the declared budget and verify the full pinned GitLab intake, Ruby boundary and Black regression.",
+  "source_sha256": {
+    "docs/development-status.md": "dc72dc53de6deb69c7d9f1018185b5d097a5593a6601cf6251afc1045d0a378b",
+    "docs/native-benchmark-controller.md": "be4485d6caf03b2984429719d2a055799ea86c7cd209d3cc7d7ac8376e5dd854",
+    "tests/test_native_benchmark_runtime.py": "5481cb71a6e2ce5e439782220ff7353e826bc954ec3c4d69db15bc601319667f",
+    "tools/_native_benchmark_runtime.py": "48a1e4d28835925d4562fcdd636db79fef6ba6140688d7e1b54bf2f6b11448c3",
+    "tools/grade_swe_skills_submission.py": "8e11abd2f547aa941ec7ac23c09ea8402d6fce0c873b4710402caaf67f5abf36"
+  },
+  "artifacts": {
+    "controls.json": "be881d96fb86383bba12c3c0e3069eb37fe83aa163eb847259debe108e1c612b",
+    "gem-lock.json": "4af23234c8caade6f642b43d0728489247ceeddecb679399fa84213066c7d311"
+  }
+}

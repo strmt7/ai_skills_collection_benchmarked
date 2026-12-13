@@ -654,17 +654,6 @@
       ]
     },
     {
-      "id": "native-packet-budget-review",
-      "review": {
-        "path": "artifacts/research/2026-12-02/native-packet-budget-review/review.json",
-        "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6"
-      },
-      "sources": [
-        "tools/_native_benchmark_runtime.py",
-        "tests/test_native_benchmark_runtime.py"
-      ]
-    },
-    {
       "id": "compact-category-discovery",
       "review": {
         "path": "artifacts/research/2026-12-02/compact-category-discovery/review.json",
@@ -1963,19 +1952,8 @@
       },
       "sources": [
         "docs/development-history.md",
-        "docs/development-status.md",
         "tests/test_catalog_validator_contracts.py",
         "tools/validate_catalog.py"
-      ]
-    },
-    {
-      "id": "black-windows-evaluator",
-      "review": {
-        "path": "artifacts/research/2026-12-13/black-windows-evaluator/review.json",
-        "sha256": "36e9500e3fa00917b299b0fbdf72d865f4e86e77ffd43503708ff2ed3e385b04"
-      },
-      "sources": [
-        "tools/grade_swe_skills_submission.py"
       ]
     },
     {
@@ -1996,14 +1974,27 @@
         "sha256": "bfcd482371a2e9a622ae58e9ec424df68982b4fa183984268abeee47f1f0a8a8"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "docs/research-black-publisher-runtime.md",
         "tests/test_native_trial_boundary.py",
         "tests/test_subject_dependencies.py",
         "tools/prepare_subject_dependencies.py",
         "tools/qualify_native_trial_boundary.py"
       ]
+    },
+    {
+      "id": "gitlab-streamed-intake",
+      "review": {
+        "path": "artifacts/research/2026-12-13/gitlab-streamed-intake/review.json",
+        "sha256": "5e51ccbe2169431d2a2d3808a7e2b9cf0aa5ec160835ef121babff21f7ebb3cf"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_benchmark_runtime.py",
+        "tools/_native_benchmark_runtime.py",
+        "tools/grade_swe_skills_submission.py"
+      ]
     }
   ],
-  "history_sha256": "3cc9d7b03451077bc9c7e6eceb1ef3929e5caa1e38d568dca1a8f0f973ecfe96"
+  "history_sha256": "5b55c1cc6d834cab1ff0579729c2f9e037194c838829fe448ed0f5d090df188f"
 }

@@ -9,7 +9,15 @@ import re
 from pathlib import Path
 from typing import Any
 
-from _native_benchmark_runtime import ContainerLease, DockerClient, LeaseResources, sha256, stage_inputs, write_json
+from _native_benchmark_runtime import (
+    ContainerLease,
+    DockerClient,
+    LeaseResources,
+    NativeInputFile,
+    sha256,
+    stage_inputs,
+    write_json,
+)
 from _native_grader_dependencies import PREFIX as DEPENDENCY_PREFIX
 from _native_grader_dependencies import PYTHON as DEPENDENCY_PYTHON
 from _native_grader_dependencies import environment_packet, validate_environment
@@ -428,24 +436,22 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
                 expected_imports[name] = {"path": path, "sha256": origin["sha256"]}
         runtime_task = {**task, "expected_imports": expected_imports}
         report.update(task_id=task["id"], stage="handoff")
-        sealed = seal(plan, submitted, output / "delta.tar")
+        delta = output / "delta.tar"
+        sealed = seal(plan, submitted, delta)
         write_json(output / "handoff.json", sealed)
         client = DockerClient(ROOT, output / "client", runtime)
         if client.reference != task["image_reference"]:
             raise ValueError("Native runtime image differs from the frozen task")
-        packet = {
+        packet: dict[str, bytes | NativeInputFile] = {
             "baseline.json": before,
             "submission.json": after,
-            "delta.tar": (output / "delta.tar").read_bytes(),
+            "delta.tar": NativeInputFile(delta, delta.stat().st_size, sealed["archive_sha256"]),
             "task.json": (json.dumps(runtime_task, sort_keys=True) + "\n").encode(),
             "verifier.py": asset(task["verifier"]),
             **{"tools/" + name: (ROOT / "tools" / name).read_bytes() for name in SUPPORT},
         }
         for name, identity in plan.baseline["files"].items():
-            raw = (base / name).read_bytes()
-            if len(raw) != identity["bytes"] or sha256(raw) != identity["sha256"]:
-                raise ValueError("Pinned baseline bytes changed after collection")
-            packet["baseline/" + name] = raw
+            packet["baseline/" + name] = NativeInputFile(base / name, identity["bytes"], identity["sha256"])
         environment = task.get("python_environment")
         go_profile = task.get("go_environment")
         dependencies = environment if environment is not None else go_profile
@@ -473,7 +479,13 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
         try:
             grader_id = lease.create()
             lease.start()
-            stage_inputs(lease, output / "grader-inputs", packet)
+            stage_inputs(
+                lease,
+                output / "grader-inputs",
+                packet,
+                maximum_bytes=lease.resources.tmpfs_bytes,
+                timeout=min(120, lease.seconds),
+            )
             if environment is not None:
                 prepared = strict_json(
                     _run(

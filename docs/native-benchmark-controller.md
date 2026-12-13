@@ -196,6 +196,34 @@ bounded temporary storage, a process limit and disabled networking. The grader
 closes before the scorer starts. Its verdict must agree with the console,
 JUnit report, exit status and declared candidate-skip rules.
 
+The grader streams the frozen baseline files and sealed handoff into a
+deterministic packet. File-backed inputs are hashed while the controller writes
+the packet. The container expands it into private scratch space and publishes
+the input directory after verifying the complete transfer. The grader's
+declared temporary-space capacity bounds the packet.
+
+## GitLab source and dependency intake
+
+The GitLab control transferred and verified the complete pinned source and
+720 package archives, including Bundler 2.7.1. The native RubyGems inspection
+found 68 packages with extensions to build. The locked `io-event` 1.14.4
+requires Ruby 3.3 or later, and the publisher image provides Ruby 3.2.3.
+Every captured package's declared Ruby requirement accepts the project's
+pinned Ruby 3.3.10.
+
+The official Ruby 3.3.10 build used its installation prefix inside a private
+container mount. It ran Bundler 2.7.1, compiled `io-event` and initialized
+its EPoll selector. Separate controls compiled and loaded `pg` 1.6.3 and
+`charlock_holmes` 0.7.9 using PostgreSQL and ICU inputs from signed Ubuntu
+indexes. [Ruby build release](https://github.com/ruby/ruby-builder/releases/tag/ruby-3.3.10) · [Ubuntu archive authentication](https://manpages.ubuntu.com/manpages/noble/man8/apt-secure.8.html)
+
+The original verifier ran all 23 cases on the pristine tree in the publisher
+image. Those diagnostics carry no benchmark score. Before grading model
+edits, qualify the remaining native build inputs, install the exact bundle
+offline, verify `bundle check` and run the independent reference and failing
+controls.
+[GitLab intake evidence](../artifacts/research/2026-12-13/gitlab-streamed-intake/controls.json) · [Frozen package inventory](../artifacts/research/2026-12-13/gitlab-streamed-intake/gem-lock.json)
+
 Live model evaluation also needs the qualified subject launcher and matched
 experimental conditions described in the
 [benchmark execution plan](benchmark-execution-plan.md).
