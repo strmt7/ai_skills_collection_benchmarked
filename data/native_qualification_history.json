@@ -2954,6 +2954,16 @@
       "superseded_sources": [
         "docs/native-benchmark-controller.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-13/gitlab-streamed-intake/review.json",
+        "sha256": "5e51ccbe2169431d2a2d3808a7e2b9cf0aa5ec160835ef121babff21f7ebb3cf"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md"
+      ]
     }
   ]
 }

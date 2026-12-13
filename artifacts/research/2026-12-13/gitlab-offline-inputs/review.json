@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "collection_source_revision": "a20022e1f284141040c99dfbca7f428209dfc639",
+  "scope": "Record and reproduce the verified native build inputs for the frozen GitLab benchmark.",
+  "source_sha256": {
+    "artifacts/research/2026-12-13/gitlab-offline-inputs/Dockerfile": "68633e9e195f088cf8938e5aa1689b5ccc68c103211f6b42286845dc46ca0ff6",
+    "artifacts/research/2026-12-13/gitlab-offline-inputs/README.md": "c634437778773c03c1c6d5ec2f67da043ab9b5ed0c998bfd9ee70224888c67ae",
+    "artifacts/research/2026-12-13/gitlab-offline-inputs/prepare.py": "d3adbd03f0b03a9e8d49b193de70abec7a27f4c87fa4f174a43bbb001115aba6",
+    "docs/development-status.md": "ea81fd819e226d7b0cbb0c40c05c9a5ca9dedf5c3c237fdd11311d1e989c3ea6",
+    "docs/native-benchmark-controller.md": "857795a97cdfba5954d5115f584675d43fcb77b4887adb869d92ff506e96951e"
+  },
+  "artifacts": {
+    "controls.json": "680cb05cf67275014ce68581ae19742010051b23e3e9537870578a8b5f5e896a",
+    "rust-lock.json": "39afb41eadaff134d56b107b6010d4835eea91d80af9e5a63e7127266bc42418",
+    "ubuntu-lock.json": "0ed61f8dc860a2e3eb8466507d6415bc297740d9b8796197ea1d5cc32fcc6332"
+  }
+}

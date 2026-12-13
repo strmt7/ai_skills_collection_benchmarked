@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "scope": "Verified GitLab native dependency intake, reproducible build context and offline setup controls.",
+  "source_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+  "source_tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+  "sources": [
+    {
+      "url": "https://manpages.ubuntu.com/manpages/noble/man8/apt-get.8.html",
+      "scope": "ubuntu-apt-get",
+      "native_sha256": "daa6e404c356504fd0cdf116a39ac78dbe4860c4b5569c400a70024132ce3387",
+      "robots_preflight_sha256": "3bae66c1aa5d655636c546bf4299e40ebee56d5feed76c033e33d78fe7051836",
+      "status": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://manpages.ubuntu.com/manpages/noble/man5/apt.conf.5.html",
+      "scope": "ubuntu-apt-conf",
+      "native_sha256": "d3e6cf5acbd867a38a06963b2a0f91e931133ccbfcd8ea4a2d66d7b02f981127",
+      "robots_preflight_sha256": "e6ab2650a8f0e2c97947ad683462ad5c8148c604be1f3074b8d803a4fc424044",
+      "status": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://doc.rust-lang.org/cargo/reference/source-replacement.html",
+      "scope": "cargo-source-replacement",
+      "native_sha256": "95564391e8377f5f3fe8419cdbf2bc0650fb4df8c759185fc52635172e033b6e",
+      "robots_preflight_sha256": "0536123e9834fbadf3fa786939e437f6993d52ed7ea62344ac70ae1f93913019",
+      "status": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://docs.docker.com/reference/dockerfile/",
+      "scope": "dockerfile",
+      "native_sha256": "26ce30a7ab03b5fec5c830154370e3e7008e817dd17de4647a3676ab18baa8a8",
+      "robots_preflight_sha256": "ae2d9885322c00301c02bf1363a0036f881bf43023c24b1753667d95a742bf29",
+      "status": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://snapshot.ubuntu.com/",
+      "scope": "ubuntu-snapshot",
+      "native_sha256": "fbdabeec39307dad79d864d028971ea9b3d4dc806fc6d1a77d72f44c7fbbdf52",
+      "robots_preflight_sha256": "8e8ebce64c55b9fe0eb7c525859c770e2d3c23dd0b7cdf61712767b6160c0d95",
+      "status": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "archive_preparation": {
+    "cold_acquisition": {
+      "preparation": {
+        "archives": 293,
+        "archive_bytes": 448222744,
+        "snapshot": "https://snapshot.ubuntu.com/ubuntu/20261213T070000Z",
+        "ubuntu_lock_sha256": "0ed61f8dc860a2e3eb8466507d6415bc297740d9b8796197ea1d5cc32fcc6332",
+        "rust_lock_sha256": "39afb41eadaff134d56b107b6010d4835eea91d80af9e5a63e7127266bc42418",
+        "dockerfile_sha256": "68633e9e195f088cf8938e5aa1689b5ccc68c103211f6b42286845dc46ca0ff6"
+      },
+      "nested_parent_created": true,
+      "context_sha256": "8281ae1091d06920f1efcb580a3ccc22cf2306fe8cf6e4f03474918d9e88ca89",
+      "context_matches_qualified_offline_build": true,
+      "source_sha256": "d3adbd03f0b03a9e8d49b193de70abec7a27f4c87fa4f174a43bbb001115aba6",
+      "scratch_cleaned": true
+    },
+    "single_command_controls": {
+      "cases": [
+        "official-lock-closure",
+        "exact-body",
+        "truncated-body",
+        "oversized-body",
+        "altered-body",
+        "unfrozen-redirect",
+        "refuse-http-redirect",
+        "no-partial-publish",
+        "atomic-success",
+        "refuse-existing-output"
+      ],
+      "passed": 10,
+      "source_sha256": "d3adbd03f0b03a9e8d49b193de70abec7a27f4c87fa4f174a43bbb001115aba6"
+    },
+    "cold_build_context": {
+      "source_files": 82,
+      "matches_successful_offline_build_context": true,
+      "context_sha256": "8281ae1091d06920f1efcb580a3ccc22cf2306fe8cf6e4f03474918d9e88ca89"
+    }
+  },
+  "ubuntu": {
+    "publisher_image": "docker.io/zhangyiiiiii/swe-skills-bench-ruby@sha256:fa5497839a3891571a70a5b8eb22ce510bf1932d801a4086fef78eb02c4406f5",
+    "signature_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+    "signed_release_files": [
+      {
+        "suite": "noble",
+        "url": "https://snapshot.ubuntu.com/ubuntu/20261213T070000Z/dists/noble/InRelease",
+        "bytes": 255850,
+        "sha256": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0"
+      },
+      {
+        "suite": "noble-updates",
+        "url": "https://snapshot.ubuntu.com/ubuntu/20261213T070000Z/dists/noble-updates/InRelease",
+        "bytes": 126125,
+        "sha256": "1c69855b7e5e59d87127fa44e1247bf807065259e217bd777b18ebeee8b2bd9f"
+      },
+      {
+        "suite": "noble-security",
+        "url": "https://snapshot.ubuntu.com/ubuntu/20261213T070000Z/dists/noble-security/InRelease",
+        "bytes": 126127,
+        "sha256": "1d1f7831520fe16e7e0b76a283a216832f0a2888db79ed18c94b4a6579c09b4a"
+      }
+    ],
+    "native_signed_index_verification_sha256": "1f090944abda48489180403e5e76555deb0d957a522eaeb4cf25793a0e93f10e",
+    "archive_availability_errors": 0,
+    "installed_version_count": 80,
+    "installed_versions_sha256": "407efcaa16c725e74f7952628ca38b42ef8aa96927cc0efa11ac58f11c93925c",
+    "clang_version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "libclang_files": [
+      "libclang.so.1"
+    ],
+    "offline_build": {
+      "publisher_image": "docker.io/zhangyiiiiii/swe-skills-bench-ruby@sha256:fa5497839a3891571a70a5b8eb22ce510bf1932d801a4086fef78eb02c4406f5",
+      "apt_lock_sha256": "0ed61f8dc860a2e3eb8466507d6415bc297740d9b8796197ea1d5cc32fcc6332",
+      "publisher_status_sha256": "98558e9a62ec348aa54b2e614fe9d058ef6c463d53e2b99110f612e7ce7452fe",
+      "expanded_archive_bytes": 2993580544,
+      "apt_archives": 80,
+      "image_id": "sha256:44c605245df138af5788a5b99e20327e0450a4670550d0fcc3474880a1f6d06e",
+      "archive_bytes": 1112991781,
+      "archive_sha256": "88c719ef36a6bac37ad0d82d7bfb6caf29b6de7e8c9ddce075eec7e3c1861ac5",
+      "build_process_sha256": "b80f456b46cbae36b36db5a6057c3047be0a09ccd3de8aa4c14d0fbe5fd33e75",
+      "run_network_disabled": true,
+      "owned_processes_remaining": 0,
+      "buildx_provider_sha256": "a6a3a9d978ab369d2217afed747f7687ff5d820406b18d813f03462e943dad8a"
+    }
+  },
+  "rust": {
+    "dependency_resolution": {
+      "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14) (built from a source tarball)",
+      "cargo": "cargo 1.97.1 (c980f4866 2026-06-30) (built from a source tarball)",
+      "registry_archives": 213,
+      "reports": [
+        {
+          "gem": "gitlab-glfm-markdown",
+          "exit_code": 0,
+          "extension_lock_placed": false,
+          "stdout_sha256": "e6874065e1b82ecd08b8a43bc9aab439d3b5c0b83b519364bd9a5d1b4cc7d205",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "resolved_packages": 50
+        },
+        {
+          "gem": "gitlab_query_language",
+          "exit_code": 0,
+          "extension_lock_placed": true,
+          "stdout_sha256": "11a4cce3686168f945feedd4dcf2d55a99e3dc0b89212281d6f70410809b8ffc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "resolved_packages": 76,
+          "resolved_pinned_glql": true
+        },
+        {
+          "gem": "prometheus-client-mmap",
+          "exit_code": 0,
+          "extension_lock_placed": false,
+          "stdout_sha256": "7ba36006696a906381870329df09fe132b3ddb79ee5ae541130b788613b24430",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "resolved_packages": 73
+        }
+      ],
+      "image": "sha256:d52bcd4b0439705c89ca5f3171265bae78e5846c6620408343e30d51570e9714",
+      "source_packet_sha256": "cd7c699d8f3209ae732476323ba5f609cd967eb524be1e2dd8601770a5e45d9e",
+      "network_disabled": true,
+      "lease_closed": true,
+      "model_inferences": 0
+    },
+    "resolved_git_source": {
+      "repository": "https://gitlab.com/gitlab-org/glql.git",
+      "tag": "refs/tags/v0.24.0",
+      "commit": "445718566dcd0d5d98617723155ca2a0544a87e8",
+      "git_tree": "144417d246d2425f4eaf396d212fc892d221ad06",
+      "tree_manifest_sha256": "11b95ee9b8009847dda4eea39db7db7d3c4ce06ad9b14a80c03f3666366506ba",
+      "archive_sha256": "85a53ddac46638da8de2c6c770b88d912831574af357c369d6ddcfa962d2027f",
+      "archive_bytes": 1208320,
+      "archive_prefix": "glql/"
+    }
+  },
+  "dart_sass": {
+    "version": "1.77.5",
+    "platform": "linux-x64",
+    "github_release_url": "https://api.github.com/repos/sass/dart-sass/releases/tags/1.77.5",
+    "asset_url": "https://github.com/sass/dart-sass/releases/download/1.77.5/dart-sass-1.77.5-linux-x64.tar.gz",
+    "publisher_archive_digest": null,
+    "asset_bytes": 3760453,
+    "asset_sha256": "7743d3ee9d9de7f46c0376537b6bf432a2e40c84ffa95348e297debe25f07e7b",
+    "npm_release_url": "https://registry.npmjs.org/sass-embedded-linux-x64/1.77.5",
+    "npm_integrity": "sha512-3EmYeY+K8nMwIy1El9C+mPuONMQyXSCD6Yyztn3G7moPdZTqXrTL7kTJIl+SRq1tCcnOMMGXnBRE7Kpou1wd+w==",
+    "matching_runtime_members": {
+      "dart-sass/src/sass.snapshot": "5bb2f57a5ce028672b10824db0aab63237bdcfbf0c17afc8164fd64cf625e45f",
+      "dart-sass/src/dart": "7a4be9b05aad0cf05566eb47dee975c4fdbcc24cfb30daeb75609d8812738685"
+    }
+  },
+  "independent_rspec": {
+    "scope": "Independent public-task contract RSpec controls under pinned Ruby",
+    "ruby": "ruby 3.3.10 (2025-10-23 revision 343ea05002) [x86_64-linux]",
+    "rspec": "3.13.0",
+    "examples": 4,
+    "failures": 0,
+    "syntax_checks": 3,
+    "native_stdout_sha256": "1df7f81e4d3d96ada24b1ec9b9872448b2af922e523e353fc387e17b30bbf346",
+    "reference_prompt_sha256": "08c91e85bf0445abd1d35d50900b2dc5ce0b0fb623e9675e9f7ae7511a884437",
+    "input_packet_sha256": "09d49eb085dca98db05ce9385108fdee1884767ef63b2272be493d52a24797a1",
+    "network_disabled": true,
+    "lease_closed": true,
+    "model_inferences": 0
+  },
+  "frozen_bundle_attempts": [
+    {
+      "scope": "Offline frozen GitLab bundle with a verified derived native toolchain",
+      "source_packet_sha256": "905f6581f6908372c039ac85f0f6da4fd4f093323edc8690a30c0bdb4439e4ad",
+      "image_id": "sha256:44c605245df138af5788a5b99e20327e0450a4670550d0fcc3474880a1f6d06e",
+      "system_package_count": 80,
+      "install": {
+        "exit_code": 5,
+        "termination": null,
+        "stdout_sha256": "bac2ba932721f024320e2b2a7a066646a1a483dd5e7f6b49cd752adddff3d5df",
+        "stderr_sha256": "5ab8c311045878d3d63322850a4abd0185ad3a27e0c9d6e320add253d03dfe8b",
+        "owned_processes_remaining": 0
+      },
+      "unchanged_lock_sha256": "cd09f53d7952498cc91f6747674218d6c49276db432087bf7a5300432395a1be",
+      "observed_install_commands": 704,
+      "network_disabled": true,
+      "model_inferences": 0,
+      "lease_closed": true
+    },
+    {
+      "scope": "Offline frozen GitLab bundle with a verified derived native toolchain",
+      "source_packet_sha256": "8ecf19d60125e935768db002c18be6fcaf1439558c577f869676eb9f4536c644",
+      "image_id": "sha256:44c605245df138af5788a5b99e20327e0450a4670550d0fcc3474880a1f6d06e",
+      "system_package_count": 80,
+      "install": {
+        "exit_code": 0,
+        "termination": null,
+        "stdout_sha256": "ea7f0db91bdb3d363a0ad463d7b52a5c83ce9ef7c0ddfb66ff29618f2fecf30a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "owned_processes_remaining": 0
+      },
+      "unchanged_lock_sha256": "cd09f53d7952498cc91f6747674218d6c49276db432087bf7a5300432395a1be",
+      "observed_install_commands": 719,
+      "network_disabled": true,
+      "model_inferences": 0,
+      "bundle_check": {
+        "exit_code": 0,
+        "termination": null,
+        "stdout_sha256": "c98ac32c9fa6b9d4ab4578017b8e217afd7989cb947cd3bdf5b80e07e7cab391",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "owned_processes_remaining": 0
+      },
+      "publisher_pristine": {
+        "exit_code": 1,
+        "termination": null,
+        "stdout_sha256": "b739735fb9059731344dd0984406406f4dcb5103cd7b6be7a9d54f6be6690d0d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "owned_processes_remaining": 0,
+        "tests": 23,
+        "errors": 0,
+        "failures": 23,
+        "skipped": 0,
+        "junit_sha256": "128b33cdb6ba4ceace6fa1ae47f3dd499ad4d8ad45e196951f3c7882f336e168"
+      },
+      "publisher_reference": {
+        "exit_code": 0,
+        "termination": null,
+        "stdout_sha256": "e476f826ef5d06aee91f6396e5158acd264b22fbbc6b3a2644492e74d2b00414",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "owned_processes_remaining": 0,
+        "tests": 23,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "junit_sha256": "a5338135f316d89bda0b631784bc9f037eeb94e4f69ffd5f791f5e60859366ae"
+      },
+      "lease_closed": true
+    }
+  ],
+  "common_admissions": 0,
+  "counted_model_attempts": 0,
+  "original_verifier_controls": {
+    "same_named_original_cases": 23,
+    "case_inventory_sha256": "d9d25841de0b9f5d864eb95c7a17ee34e08cdfe68f03f8f1faa2d5a56a47f743",
+    "original_verifier_sha256": "2417be0176bdc40b399c089101d855f2fb3745a6da5546a0ed2190d0a376ef5a",
+    "bundle_check_exit": 0,
+    "pristine_passes": 0,
+    "reference_passes": 23,
+    "pytest_cache_diagnostics": {
+      "publisher-pristine": {
+        "cache_warnings": 2,
+        "reported_seconds": 2.36
+      },
+      "publisher-reference": {
+        "cache_warnings": 1,
+        "reported_seconds": 0.65
+      }
+    },
+    "owned_processes_remaining": 0,
+    "resources": {
+      "memory_bytes": 8589934592,
+      "tmpfs_bytes": 5033164800,
+      "pids_limit": 96,
+      "executable_workspace": true,
+      "task_workspace": false,
+      "repository_workspace": true,
+      "cpu_count": 3,
+      "repository_bytes": 738197504,
+      "repository_executable": false
+    },
+    "run_profile": {
+      "bundler": "2.7.1",
+      "ruby": "3.3.10",
+      "bundler_jobs": 2,
+      "grpc_ruby_build_procs": 2,
+      "extra_c_cpp_flags": "-g0",
+      "cargo_build_jobs": 2,
+      "offline": true,
+      "frozen": true
+    }
+  }
+}

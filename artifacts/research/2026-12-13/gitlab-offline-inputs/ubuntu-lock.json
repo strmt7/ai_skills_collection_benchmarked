@@ -1,0 +1,871 @@
+{
+  "schema_version": 1,
+  "publisher_image": "docker.io/zhangyiiiiii/swe-skills-bench-ruby@sha256:fa5497839a3891571a70a5b8eb22ce510bf1932d801a4086fef78eb02c4406f5",
+  "base_status_sha256": "98558e9a62ec348aa54b2e614fe9d058ef6c463d53e2b99110f612e7ce7452fe",
+  "roots": [
+    "clang-18",
+    "cmake",
+    "libffi-dev",
+    "libgpgme-dev",
+    "libicu-dev",
+    "libkrb5-dev",
+    "libmagic-dev",
+    "libpq-dev",
+    "libre2-dev",
+    "libssl-dev",
+    "libxml2-dev",
+    "libxslt1-dev",
+    "libyaml-dev",
+    "pkg-config",
+    "rustc-1.97",
+    "cargo-1.97"
+  ],
+  "packages": [
+    {
+      "name": "libubsan1",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/libubsan1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "856177a609220daf3ceae87bd31df6945fcc2d930ec4328d2ae00d2bd6a1196e",
+      "bytes": 1183856,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.34), libgcc-s1 (>= 3.3), libstdc++6 (>= 4.1.1)"
+    },
+    {
+      "name": "libstdc++-13-dev",
+      "prior": "13.3.0-6ubuntu2~24.04.1",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-13/libstdc++-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "5e1ad07b7381a525c63f02bf0132ca4d57d496f1500812dbf0ef2d16ba584f59",
+      "bytes": 2419818,
+      "depends": "gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), libgcc-13-dev (= 13.3.0-6ubuntu2~24.04.2), libstdc++6 (>= 13.3.0-6ubuntu2~24.04.2), libc6-dev (>= 2.13-0ubuntu6)"
+    },
+    {
+      "name": "gcc-13",
+      "prior": "13.3.0-6ubuntu2~24.04.1",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-13/gcc-13_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "07f6b710dcaecc2e68e30252b8a568b4c717eda4144ba011f0a7e2447aeab36f",
+      "bytes": 494246,
+      "depends": "gcc-13-x86-64-linux-gnu (= 13.3.0-6ubuntu2~24.04.2), gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), cpp-13 (= 13.3.0-6ubuntu2~24.04.2), binutils (>= 2.39)"
+    },
+    {
+      "name": "g++-13",
+      "prior": "13.3.0-6ubuntu2~24.04.1",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-13/g++-13_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "4d6849b49049b564502e6b40bdc488d4066a0e10624e1b2fed4e379bb58d0322",
+      "bytes": 16052,
+      "depends": "g++-13-x86-64-linux-gnu (= 13.3.0-6ubuntu2~24.04.2), gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), gcc-13 (= 13.3.0-6ubuntu2~24.04.2)"
+    },
+    {
+      "name": "g++-13-x86-64-linux-gnu",
+      "prior": "13.3.0-6ubuntu2~24.04.1",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-13/g++-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "cd4b9acb2e97fa3a1e060ad9a0c22163b0872ee8caacc710d3b8fa68eda3df0b",
+      "bytes": 12158808,
+      "depends": "gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), gcc-13-x86-64-linux-gnu (= 13.3.0-6ubuntu2~24.04.2), libstdc++-13-dev (= 13.3.0-6ubuntu2~24.04.2), libc6 (>= 2.38), libgmp10 (>= 2:6.3.0+dfsg), libisl23 (>= 0.15), libmpc3 (>= 1.1.0), libmpfr6 (>= 3.1.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)"
+    },
+    {
+      "name": "gcc-13-x86-64-linux-gnu",
+      "prior": "13.3.0-6ubuntu2~24.04.1",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-13/gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "473138991ceb188c8e2c8f474221d8c60401ea2875a8765847163958b64da60e",
+      "bytes": 21092894,
+      "depends": "cpp-13-x86-64-linux-gnu (= 13.3.0-6ubuntu2~24.04.2), gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), libcc1-0 (>= 13.3.0-6ubuntu2~24.04.2), binutils-x86-64-linux-gnu (>= 2.39), libgcc-13-dev (= 13.3.0-6ubuntu2~24.04.2), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgmp10 (>= 2:6.3.0+dfsg), libisl23 (>= 0.15), libmpc3 (>= 1.1.0), libmpfr6 (>= 3.1.3), libstdc++6 (>= 5), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)"
+    },
+    {
+      "name": "cpp-13-x86-64-linux-gnu",
+      "prior": "13.3.0-6ubuntu2~24.04.1",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-13/cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "49ed57cca1eec0b6225f97102a2f2de11f2c634357918d8a1c10e8a999fb2cd0",
+      "bytes": 10717460,
+      "depends": "gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), libc6 (>= 2.38), libgmp10 (>= 2:6.3.0+dfsg), libisl23 (>= 0.15), libmpc3 (>= 1.1.0), libmpfr6 (>= 3.1.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)"
+    },
+    {
+      "name": "cpp-13",
+      "prior": "13.3.0-6ubuntu2~24.04.1",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-13/cpp-13_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "5bf207be113f6a6771e5b0aafcb596b31f1ebadecf0ccea6031aff410265e2d5",
+      "bytes": 1042,
+      "depends": "gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), cpp-13-x86-64-linux-gnu (= 13.3.0-6ubuntu2~24.04.2)"
+    },
+    {
+      "name": "gcc-13-base",
+      "prior": "13.3.0-6ubuntu2~24.04.1",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-13/gcc-13-base_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "caa8801348b2db39a319bc4dcbe979aa1974b61de5a4cd7adc806501168917b6",
+      "bytes": 51796,
+      "depends": ""
+    },
+    {
+      "name": "libgcc-13-dev",
+      "prior": "13.3.0-6ubuntu2~24.04.1",
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-13/libgcc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "577669ab6c521d0b874575d0a680b716cbc8bbdcd03840551c61fe249a4b7b4c",
+      "bytes": 2680802,
+      "depends": "gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), libgcc-s1 (>= 13.3.0-6ubuntu2~24.04.2), libgomp1 (>= 13.3.0-6ubuntu2~24.04.2), libitm1 (>= 13.3.0-6ubuntu2~24.04.2), libatomic1 (>= 13.3.0-6ubuntu2~24.04.2), libasan8 (>= 13.3.0-6ubuntu2~24.04.2), liblsan0 (>= 13.3.0-6ubuntu2~24.04.2), libtsan2 (>= 13.3.0-6ubuntu2~24.04.2), libubsan1 (>= 13.3.0-6ubuntu2~24.04.2), libhwasan0 (>= 13.3.0-6ubuntu2~24.04.2), libquadmath0 (>= 13.3.0-6ubuntu2~24.04.2)"
+    },
+    {
+      "name": "libtsan2",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/libtsan2_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "ff93cd529ba72f2ec382dba0c8a5cb9afeba9f2406c74ff65773f740d274a168",
+      "bytes": 2771854,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.34), libgcc-s1 (>= 3.4)"
+    },
+    {
+      "name": "gcc-14-base",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/gcc-14-base_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "321fb3847214e0995bd59b833993bc6295cf9c9019eaeb09d31b540e12c7c69a",
+      "bytes": 51148,
+      "depends": ""
+    },
+    {
+      "name": "libstdc++6",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/libstdc++6_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "6bbdae98df0b6ecaa52f552a6c09669f9b36421fa7f1062b364b08eef4caf82d",
+      "bytes": 792116,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.38), libgcc-s1 (>= 4.3)"
+    },
+    {
+      "name": "libquadmath0",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/libquadmath0_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "ef8be0428c8a6c95fd09c9db486d492b4ac6aced95d39f4614aa1dc00aee8814",
+      "bytes": 153348,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.38)"
+    },
+    {
+      "name": "liblsan0",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/liblsan0_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "f06e2b332ff09c8df0daa6a5daba0011ebec0b6184c05c643f049a273236683e",
+      "bytes": 1321702,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.34), libgcc-s1 (>= 3.3)"
+    },
+    {
+      "name": "libitm1",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/libitm1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "694c1f1df28ca9bad91ae032095dba94a16ae7f11d86e2aea3f25a9c064e1e97",
+      "bytes": 29694,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.34)"
+    },
+    {
+      "name": "libhwasan0",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/libhwasan0_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "a6acaad5943a576e2b4046bbe9b112d65e23b7cd162608af1be03b4fd56e25ee",
+      "bytes": 1640758,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.34), libgcc-s1 (>= 3.3)"
+    },
+    {
+      "name": "libgomp1",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/libgomp1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "cfbb598141bdb90dfb7a76bd15de5c8997d555a77bee979fb3c3081d945c27d4",
+      "bytes": 147836,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.38)"
+    },
+    {
+      "name": "libcc1-0",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/libcc1-0_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "b555fca8f30ef905cd855541abccfe8275245c23258e3d06158dcbf3e9c7dce7",
+      "bytes": 48056,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.15), libgcc-s1 (>= 3.0), libstdc++6 (>= 5.2)"
+    },
+    {
+      "name": "libatomic1",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/libatomic1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "a03c174318368723a3fe1d0425af58f823e87faf8a34570f098c18314317adf3",
+      "bytes": 10466,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.14)"
+    },
+    {
+      "name": "libasan8",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/libasan8_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "85a547d2792e3d3507a27432c8f804fdac021f08cf51a61126eb76a51d553695",
+      "bytes": 3026532,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.34), libgcc-s1 (>= 3.3)"
+    },
+    {
+      "name": "libgcc-s1",
+      "prior": "14.2.0-4ubuntu2~24.04.1",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/main/g/gcc-14/libgcc-s1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "7f73898296df2842701361260233d9938c7d3b4a8bbdf358db315ad7f156f193",
+      "bytes": 78378,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.35)"
+    },
+    {
+      "name": "libssl3t64",
+      "prior": "3.0.13-0ubuntu3.7",
+      "version": "3.0.13-0ubuntu3.18",
+      "arch": "amd64",
+      "path": "pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.18_amd64.deb",
+      "sha256": "c2c941886904b537c1ce781eb0f6a4ff212c57daa699a1c721863693422049b9",
+      "bytes": 1944668,
+      "depends": "libc6 (>= 2.38)"
+    },
+    {
+      "name": "libgssapi-krb5-2",
+      "prior": "1.20.1-6ubuntu2.6",
+      "version": "1.20.1-6ubuntu2.12",
+      "arch": "amd64",
+      "path": "pool/main/k/krb5/libgssapi-krb5-2_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "c55fd903e1906f38fc9ccf7ecc4f1f38c72a9a417ae2a4642cdcbfd53b3b7677",
+      "bytes": 142820,
+      "depends": "libkrb5-3 (= 1.20.1-6ubuntu2.12), libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libk5crypto3 (>= 1.20), libkrb5support0 (= 1.20.1-6ubuntu2.12)"
+    },
+    {
+      "name": "libkrb5-3",
+      "prior": "1.20.1-6ubuntu2.6",
+      "version": "1.20.1-6ubuntu2.12",
+      "arch": "amd64",
+      "path": "pool/main/k/krb5/libkrb5-3_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "54b88e9bb6a98d6f4792948d6d87a1fdcfbcfef2b98498b59d71208c3cdf2c66",
+      "bytes": 347734,
+      "depends": "libkrb5support0 (= 1.20.1-6ubuntu2.12), libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libk5crypto3 (>= 1.20), libkeyutils1 (>= 1.5.9), libssl3t64 (>= 3.0.0)"
+    },
+    {
+      "name": "libkrb5support0",
+      "prior": "1.20.1-6ubuntu2.6",
+      "version": "1.20.1-6ubuntu2.12",
+      "arch": "amd64",
+      "path": "pool/main/k/krb5/libkrb5support0_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "f13093e6ef78a4af392ae67106a329783b2703fa51b5b32d25f7ec335fc15f76",
+      "bytes": 35984,
+      "depends": "libc6 (>= 2.38)"
+    },
+    {
+      "name": "libk5crypto3",
+      "prior": "1.20.1-6ubuntu2.6",
+      "version": "1.20.1-6ubuntu2.12",
+      "arch": "amd64",
+      "path": "pool/main/k/krb5/libk5crypto3_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "418e89e180a4869997c1e67c3a60c0288e47ff2c86da64a48acc6a2ae87a1622",
+      "bytes": 81932,
+      "depends": "libc6 (>= 2.38), libkrb5support0 (= 1.20.1-6ubuntu2.12)"
+    },
+    {
+      "name": "libicu74",
+      "prior": null,
+      "version": "74.2-1ubuntu3.3",
+      "arch": "amd64",
+      "path": "pool/main/i/icu/libicu74_74.2-1ubuntu3.3_amd64.deb",
+      "sha256": "8f7ffb2b03dbad52edd6244b80ea17a08c6ac72852a0755c799cfa0ad29548d0",
+      "bytes": 10860936,
+      "depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 13.1)"
+    },
+    {
+      "name": "libxml2",
+      "prior": null,
+      "version": "2.9.14+dfsg-1.3ubuntu3.10",
+      "arch": "amd64",
+      "path": "pool/main/libx/libxml2/libxml2_2.9.14+dfsg-1.3ubuntu3.10_amd64.deb",
+      "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1",
+      "bytes": 763592,
+      "depends": "libc6 (>= 2.38), libicu74 (>= 74.1-1~), liblzma5 (>= 5.1.1alpha+20120614), zlib1g (>= 1:1.2.3.3)"
+    },
+    {
+      "name": "openssl",
+      "prior": "3.0.13-0ubuntu3.7",
+      "version": "3.0.13-0ubuntu3.18",
+      "arch": "amd64",
+      "path": "pool/main/o/openssl/openssl_3.0.13-0ubuntu3.18_amd64.deb",
+      "sha256": "613feb6d98ad1d1b11738063dd075c4d1695295f4fe62e6b28ea020bedb534cd",
+      "bytes": 1002200,
+      "depends": "libc6 (>= 2.34), libssl3t64 (>= 3.0.9)"
+    },
+    {
+      "name": "libmagic-mgc",
+      "prior": null,
+      "version": "1:5.45-3build1",
+      "arch": "amd64",
+      "path": "pool/main/f/file/libmagic-mgc_5.45-3build1_amd64.deb",
+      "sha256": "f0ed0e314a63ae1b7e5403d7e43a26c6e0c0ee69e9a305babcf9c6775607377a",
+      "bytes": 307366,
+      "depends": ""
+    },
+    {
+      "name": "libmagic1t64",
+      "prior": null,
+      "version": "1:5.45-3build1",
+      "arch": "amd64",
+      "path": "pool/main/f/file/libmagic1t64_5.45-3build1_amd64.deb",
+      "sha256": "fc2319f342c437e044ccf854e0c95bd472a7eb0b9363e1f76ad1524ab04df68e",
+      "bytes": 87240,
+      "depends": "libbz2-1.0, libc6 (>= 2.38), liblzma5 (>= 5.1.1alpha+20120614), zlib1g (>= 1:1.1.4), libmagic-mgc (= 1:5.45-3build1)"
+    },
+    {
+      "name": "libuv1t64",
+      "prior": null,
+      "version": "1.48.0-1.1build1",
+      "arch": "amd64",
+      "path": "pool/main/libu/libuv1/libuv1t64_1.48.0-1.1build1_amd64.deb",
+      "sha256": "72a1856b30af1e533494ab90742a2446f4491b15ddebcade6661a6e8d61b4359",
+      "bytes": 97288,
+      "depends": "libc6 (>= 2.38)"
+    },
+    {
+      "name": "libssh2-1t64",
+      "prior": null,
+      "version": "1.11.0-4.1ubuntu0.24.04.4",
+      "arch": "amd64",
+      "path": "pool/main/libs/libssh2/libssh2-1t64_1.11.0-4.1ubuntu0.24.04.4_amd64.deb",
+      "sha256": "c3008467513498b6db729b142ea01d766379797e67f9b9348c131d132678253c",
+      "bytes": 121264,
+      "depends": "libc6 (>= 2.25), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.1.4)"
+    },
+    {
+      "name": "libstd-rust-1.97",
+      "prior": null,
+      "version": "1.97.1+dfsg~24.04-0ubuntu1~24.04.1",
+      "arch": "amd64",
+      "path": "pool/universe/r/rustc-1.97/libstd-rust-1.97_1.97.1+dfsg~24.04-0ubuntu1~24.04.1_amd64.deb",
+      "sha256": "5270d5eea92126405f77c720133390305bc6c13a28d894cf56b619bfcaa86f97",
+      "bytes": 59029150,
+      "depends": "libc6 (>= 2.39), libgcc-s1 (>= 4.2), libstdc++6 (>= 13.1), zlib1g (>= 1:1.2.0)"
+    },
+    {
+      "name": "libstd-rust-1.97-dev",
+      "prior": null,
+      "version": "1.97.1+dfsg~24.04-0ubuntu1~24.04.1",
+      "arch": "amd64",
+      "path": "pool/universe/r/rustc-1.97/libstd-rust-1.97-dev_1.97.1+dfsg~24.04-0ubuntu1~24.04.1_amd64.deb",
+      "sha256": "09e1eb1b0a73f328a11b0e5092e25f06b2bd3e50bbf58c88f2748470ac09ccab",
+      "bytes": 41609418,
+      "depends": "libc6 (>= 2.39), libgcc-s1 (>= 4.2), libstd-rust-1.97 (= 1.97.1+dfsg~24.04-0ubuntu1~24.04.1)"
+    },
+    {
+      "name": "rustc-1.97",
+      "prior": null,
+      "version": "1.97.1+dfsg~24.04-0ubuntu1~24.04.1",
+      "arch": "amd64",
+      "path": "pool/universe/r/rustc-1.97/rustc-1.97_1.97.1+dfsg~24.04-0ubuntu1~24.04.1_amd64.deb",
+      "sha256": "7b6fa0221770d263bd763838d09dac1ed2571153c42a0a5e2a29a59b162716c5",
+      "bytes": 150527776,
+      "depends": "libc6 (>= 2.39), libgcc-s1 (>= 4.2), libstdc++6 (>= 12), zlib1g (>= 1:1.2.2), libstd-rust-1.97-dev (= 1.97.1+dfsg~24.04-0ubuntu1~24.04.1), gcc, libc-dev, binutils (>= 2.26)"
+    },
+    {
+      "name": "libllvm18",
+      "prior": null,
+      "version": "1:18.1.3-1ubuntu1",
+      "arch": "amd64",
+      "path": "pool/main/l/llvm-toolchain-18/libllvm18_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "af6197096ce3b89aab86de59f01c1b5feb008b2ae1514a03906c0664edb8b0b1",
+      "bytes": 27518500,
+      "depends": "libc6 (>= 2.38), libedit2 (>= 2.11-20080614-0), libffi8 (>= 3.4), libgcc-s1 (>= 3.3), libstdc++6 (>= 12), libtinfo6 (>= 6), libxml2 (>= 2.7.4), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)"
+    },
+    {
+      "name": "libclang-cpp18",
+      "prior": null,
+      "version": "1:18.1.3-1ubuntu1",
+      "arch": "amd64",
+      "path": "pool/main/l/llvm-toolchain-18/libclang-cpp18_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "e91eda104813ee0468d145d010a4a4e142401f3f17f9a65596c66d416298d018",
+      "bytes": 13492572,
+      "depends": "libc6 (>= 2.38), libllvm18 (= 1:18.1.3-1ubuntu1), libstdc++6 (>= 12)"
+    },
+    {
+      "name": "libgc1",
+      "prior": null,
+      "version": "1:8.2.6-1build1",
+      "arch": "amd64",
+      "path": "pool/main/libg/libgc/libgc1_8.2.6-1build1_amd64.deb",
+      "sha256": "67d4d83f1c7f3bc240d44f4d9133e08d0da3e5069e50e6dd15ea998af7bccd06",
+      "bytes": 90274,
+      "depends": "libc6 (>= 2.38), libstdc++6 (>= 4.1.1)"
+    },
+    {
+      "name": "libobjc4",
+      "prior": null,
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/universe/g/gcc-14/libobjc4_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "sha256": "18ddc54eb321c298eb59c794007dd242026eaa48b1331302b359f3bfcb29d3e9",
+      "bytes": 47046,
+      "depends": "gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.38), libgc1 (>= 1:7.2d), libgcc-s1 (>= 3.0)"
+    },
+    {
+      "name": "libobjc-13-dev",
+      "prior": null,
+      "version": "13.3.0-6ubuntu2~24.04.2",
+      "arch": "amd64",
+      "path": "pool/universe/g/gcc-13/libobjc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb",
+      "sha256": "43723dbce25aa092c9fc743d6ad9170719178846359f50436693e30e124828ee",
+      "bytes": 193714,
+      "depends": "gcc-13-base (= 13.3.0-6ubuntu2~24.04.2), libgcc-13-dev (= 13.3.0-6ubuntu2~24.04.2), libobjc4 (>= 13.3.0-6ubuntu2~24.04.2)"
+    },
+    {
+      "name": "libclang-common-18-dev",
+      "prior": null,
+      "version": "1:18.1.3-1ubuntu1",
+      "arch": "amd64",
+      "path": "pool/universe/l/llvm-toolchain-18/libclang-common-18-dev_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "d41631bb752815a8196261d1030c096591c59678c8adfbf2e6a740a691b49e80",
+      "bytes": 735998,
+      "depends": ""
+    },
+    {
+      "name": "llvm-18-linker-tools",
+      "prior": null,
+      "version": "1:18.1.3-1ubuntu1",
+      "arch": "amd64",
+      "path": "pool/universe/l/llvm-toolchain-18/llvm-18-linker-tools_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "50f0bcfa784e42f8bf0eac31aeb6a20798fb6174cc31efe021f12ae71af91b23",
+      "bytes": 1313500,
+      "depends": "libc6 (>= 2.38), libllvm18, libstdc++6 (>= 11)"
+    },
+    {
+      "name": "libclang1-18",
+      "prior": null,
+      "version": "1:18.1.3-1ubuntu1",
+      "arch": "amd64",
+      "path": "pool/main/l/llvm-toolchain-18/libclang1-18_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "1ed67106d743ab4f12db2726c5fc11c436c5e1fba613e9f1006bf3fa05cc69bd",
+      "bytes": 7803214,
+      "depends": "libc6 (>= 2.38), libllvm18, libstdc++6 (>= 11)"
+    },
+    {
+      "name": "clang-18",
+      "prior": null,
+      "version": "1:18.1.3-1ubuntu1",
+      "arch": "amd64",
+      "path": "pool/universe/l/llvm-toolchain-18/clang-18_18.1.3-1ubuntu1_amd64.deb",
+      "sha256": "628b16701014ef7ad648380b20ea74b90dd543857f933b3e34d2fc042783de25",
+      "bytes": 80040,
+      "depends": "libc6 (>= 2.34), libclang-cpp18 (>= 1:18.1.3), libllvm18 (= 1:18.1.3-1ubuntu1), libstdc++6 (>= 11), libstdc++-13-dev, libgcc-13-dev, libobjc-13-dev, libclang-common-18-dev (= 1:18.1.3-1ubuntu1), llvm-18-linker-tools (= 1:18.1.3-1ubuntu1), libclang1-18 (= 1:18.1.3-1ubuntu1), libc6-dev, binutils"
+    },
+    {
+      "name": "cargo-1.97",
+      "prior": null,
+      "version": "1.97.1+dfsg~24.04-0ubuntu1~24.04.1",
+      "arch": "amd64",
+      "path": "pool/universe/r/rustc-1.97/cargo-1.97_1.97.1+dfsg~24.04-0ubuntu1~24.04.1_amd64.deb",
+      "sha256": "dddcaf36fb0ffb5014b689e33ceed1c5193a33709990cf320811cedd555e2fad",
+      "bytes": 8586930,
+      "depends": "libc6 (>= 2.39), libcurl3t64-gnutls (>= 7.28.0), libgcc-s1 (>= 4.2), libsqlite3-0 (>= 3.20.0), libssh2-1t64 (>= 1.7.0), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.1.4), rustc-1.97 (= 1.97.1+dfsg~24.04-0ubuntu1~24.04.1) | rustc (= 1.97.1+dfsg~24.04-0ubuntu1~24.04.1), binutils, gcc | clang | c-compiler"
+    },
+    {
+      "name": "libarchive13t64",
+      "prior": null,
+      "version": "3.7.2-2ubuntu0.9",
+      "arch": "amd64",
+      "path": "pool/main/liba/libarchive/libarchive13t64_3.7.2-2ubuntu0.9_amd64.deb",
+      "sha256": "b4e618d2237da9b00b88947113ebad8f93134f07f670a2df59cc5201c6c4307f",
+      "bytes": 383406,
+      "depends": "libacl1 (>= 2.2.23), libbz2-1.0, libc6 (>= 2.38), liblz4-1 (>= 0.0~r130), liblzma5 (>= 5.2.2), libnettle8t64, libxml2 (>= 2.7.4), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)"
+    },
+    {
+      "name": "libjsoncpp25",
+      "prior": null,
+      "version": "1.9.5-6build1",
+      "arch": "amd64",
+      "path": "pool/main/libj/libjsoncpp/libjsoncpp25_1.9.5-6build1_amd64.deb",
+      "sha256": "8efea5b75952f3ad1c40e6b5b31de687c297ea29f87f8b63efebb55e13467211",
+      "bytes": 82754,
+      "depends": "libc6 (>= 2.14), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 13.1)"
+    },
+    {
+      "name": "librhash0",
+      "prior": null,
+      "version": "1.4.3-3build1",
+      "arch": "amd64",
+      "path": "pool/main/r/rhash/librhash0_1.4.3-3build1_amd64.deb",
+      "sha256": "e9ee69963ff1a56378b9c5ffdd21ea0feaec9647c522349b7612b25103490528",
+      "bytes": 128748,
+      "depends": "libc6 (>= 2.34)"
+    },
+    {
+      "name": "cmake-data",
+      "prior": null,
+      "version": "3.28.3-1build7",
+      "arch": "all",
+      "path": "pool/main/c/cmake/cmake-data_3.28.3-1build7_all.deb",
+      "sha256": "20a3b644211ce82f35c24f1f5052199adeb0ac159978a8740fd6c0959611557f",
+      "bytes": 2154936,
+      "depends": ""
+    },
+    {
+      "name": "cmake",
+      "prior": null,
+      "version": "3.28.3-1build7",
+      "arch": "amd64",
+      "path": "pool/main/c/cmake/cmake_3.28.3-1build7_amd64.deb",
+      "sha256": "4b0a7f8c0daf27b26b46997d994ae5d1ee7a3d11dfcda9f7627bb1462c162295",
+      "bytes": 11190006,
+      "depends": "libarchive13t64 (>= 3.3.3), libc6 (>= 2.38), libcurl4t64 (>= 7.16.2), libexpat1 (>= 2.0.1), libgcc-s1 (>= 3.0), libjsoncpp25 (>= 1.9.5), librhash0 (>= 1.2.6), libstdc++6 (>= 13.1), libuv1t64 (>= 1.38.0), zlib1g (>= 1:1.1.4), cmake-data (= 3.28.3-1build7), procps"
+    },
+    {
+      "name": "icu-devtools",
+      "prior": null,
+      "version": "74.2-1ubuntu3.3",
+      "arch": "amd64",
+      "path": "pool/main/i/icu/icu-devtools_74.2-1ubuntu3.3_amd64.deb",
+      "sha256": "a700b7f36d53cfd5dfcab2701c35537736229dab4490e02c30d781881c9092f7",
+      "bytes": 212116,
+      "depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libicu74 (>= 74.1-1~), libstdc++6 (>= 13.1)"
+    },
+    {
+      "name": "comerr-dev",
+      "prior": null,
+      "version": "2.1-1.47.0-2.4~exp1ubuntu4.1",
+      "arch": "amd64",
+      "path": "pool/main/e/e2fsprogs/comerr-dev_2.1-1.47.0-2.4~exp1ubuntu4.1_amd64.deb",
+      "sha256": "e457b55be696c176d88e82baff0369b1c5d57f69e5b54f8898fae44892d16adc",
+      "bytes": 43770,
+      "depends": "libc6-dev | libc-dev, libcom-err2 (= 1.47.0-2.4~exp1ubuntu4.1)"
+    },
+    {
+      "name": "libgssrpc4t64",
+      "prior": null,
+      "version": "1.20.1-6ubuntu2.12",
+      "arch": "amd64",
+      "path": "pool/main/k/krb5/libgssrpc4t64_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "08a7d6f58f4a31dc5049a37caf394172895224d677611300d781209ecf7d6fdf",
+      "bytes": 57842,
+      "depends": "libc6 (>= 2.34), libgssapi-krb5-2 (>= 1.17)"
+    },
+    {
+      "name": "libkadm5clnt-mit12",
+      "prior": null,
+      "version": "1.20.1-6ubuntu2.12",
+      "arch": "amd64",
+      "path": "pool/main/k/krb5/libkadm5clnt-mit12_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "ec76e695e365fff8e950966af4a8301f87f7665d9156195c70dd120a4c955ca4",
+      "bytes": 40114,
+      "depends": "libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libgssapi-krb5-2 (>= 1.17), libgssrpc4t64 (>= 1.6.dfsg.2), libk5crypto3 (>= 1.6.dfsg.2), libkrb5-3 (>= 1.15~beta1), libkrb5support0 (= 1.20.1-6ubuntu2.12)"
+    },
+    {
+      "name": "libkdb5-10t64",
+      "prior": null,
+      "version": "1.20.1-6ubuntu2.12",
+      "arch": "amd64",
+      "path": "pool/main/k/krb5/libkdb5-10t64_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "0b6bddf8fb6854d78b05dad98368c87a39b6eaf9d890edfddee0c4f1d67b0766",
+      "bytes": 40422,
+      "depends": "libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libgssrpc4t64 (>= 1.7dfsg~alpha1), libk5crypto3 (>= 1.20), libkrb5-3 (>= 1.14+dfsg), libkrb5support0 (= 1.20.1-6ubuntu2.12)"
+    },
+    {
+      "name": "libkadm5srv-mit12",
+      "prior": null,
+      "version": "1.20.1-6ubuntu2.12",
+      "arch": "amd64",
+      "path": "pool/main/k/krb5/libkadm5srv-mit12_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "d52e74f8d6b9c72cba73962359378b8247769a88673dc81b75230dca0efe2663",
+      "bytes": 53108,
+      "depends": "libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libgssapi-krb5-2 (>= 1.6.dfsg.2), libgssrpc4t64 (>= 1.6.dfsg.2), libk5crypto3 (>= 1.6.dfsg.2), libkdb5-10t64 (>= 1.20.1), libkrb5-3 (>= 1.13~alpha1+dfsg), libkrb5support0 (= 1.20.1-6ubuntu2.12)"
+    },
+    {
+      "name": "krb5-multidev",
+      "prior": null,
+      "version": "1.20.1-6ubuntu2.12",
+      "arch": "amd64",
+      "path": "pool/main/k/krb5/krb5-multidev_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "098e9143579553342c0418b965ceb71eaa79f7ed3fac2f06e7711aa3a3ed7353",
+      "bytes": 124972,
+      "depends": "comerr-dev, libgssapi-krb5-2 (= 1.20.1-6ubuntu2.12), libgssrpc4t64 (= 1.20.1-6ubuntu2.12), libk5crypto3 (= 1.20.1-6ubuntu2.12), libkadm5clnt-mit12 (= 1.20.1-6ubuntu2.12), libkadm5srv-mit12 (= 1.20.1-6ubuntu2.12), libkrb5-3 (= 1.20.1-6ubuntu2.12)"
+    },
+    {
+      "name": "libgpg-error-dev",
+      "prior": null,
+      "version": "1.47-3build2.1",
+      "arch": "amd64",
+      "path": "pool/main/libg/libgpg-error/libgpg-error-dev_1.47-3build2.1_amd64.deb",
+      "sha256": "54e6a40671bd698e260be85765429fe42111b2aac3357c89ee3e1d78a5379b7b",
+      "bytes": 128386,
+      "depends": "libgpg-error0 (= 1.47-3build2.1)"
+    },
+    {
+      "name": "libassuan-dev",
+      "prior": null,
+      "version": "2.5.6-1build1",
+      "arch": "amd64",
+      "path": "pool/main/liba/libassuan/libassuan-dev_2.5.6-1build1_amd64.deb",
+      "sha256": "f6c9858f6afe7ecec9c4b7a41b008e148650e759506fa860a0cb6ca2bbaf17b5",
+      "bytes": 94972,
+      "depends": "libassuan0 (= 2.5.6-1build1), libgpg-error-dev (>= 1.33)"
+    },
+    {
+      "name": "libgpgme11t64",
+      "prior": null,
+      "version": "1.18.0-4.1ubuntu4.1",
+      "arch": "amd64",
+      "path": "pool/main/g/gpgme1.0/libgpgme11t64_1.18.0-4.1ubuntu4.1_amd64.deb",
+      "sha256": "312e5c7c1fe2cbbd547548a4733093cbc47aed4bba67b886942f9847fe0dd458",
+      "bytes": 135794,
+      "depends": "gnupg (>= 2.1.21-4) | gpg, libassuan0 (>= 2.4.2), libc6 (>= 2.38), libgpg-error0 (>= 1.36)"
+    },
+    {
+      "name": "libicu-dev",
+      "prior": null,
+      "version": "74.2-1ubuntu3.3",
+      "arch": "amd64",
+      "path": "pool/main/i/icu/libicu-dev_74.2-1ubuntu3.3_amd64.deb",
+      "sha256": "a004ed336d9505b49be4f2b02da1f0a4f624b19d64e4d0e6d5bac6c4f62de971",
+      "bytes": 11892084,
+      "depends": "libicu74 (= 74.2-1ubuntu3.3), icu-devtools (>= 74.2-1ubuntu3.3), libc6-dev | libc-dev"
+    },
+    {
+      "name": "libmagic-dev",
+      "prior": null,
+      "version": "1:5.45-3build1",
+      "arch": "amd64",
+      "path": "pool/main/f/file/libmagic-dev_5.45-3build1_amd64.deb",
+      "sha256": "811d5aa705b38562db147b68180126f181759c9c7daf5e02c957e850f8687dfc",
+      "bytes": 104878,
+      "depends": "libmagic1t64 (= 1:5.45-3build1)"
+    },
+    {
+      "name": "libpkgconf3",
+      "prior": null,
+      "version": "1.8.1-2build1",
+      "arch": "amd64",
+      "path": "pool/main/p/pkgconf/libpkgconf3_1.8.1-2build1_amd64.deb",
+      "sha256": "fc3a57e8f931ec06cb7c51acc56878f1fec247ff02a7adcab26905c2faeb2792",
+      "bytes": 30652,
+      "depends": "libc6 (>= 2.38)"
+    },
+    {
+      "name": "libpq5",
+      "prior": null,
+      "version": "16.16-0ubuntu0.24.04.1",
+      "arch": "amd64",
+      "path": "pool/main/p/postgresql-16/libpq5_16.16-0ubuntu0.24.04.1_amd64.deb",
+      "sha256": "d6277585db71a9e280b94129cd391df0f983c2dbc970da7c845e8f81e4cd6fe3",
+      "bytes": 154610,
+      "depends": "libc6 (>= 2.38), libgssapi-krb5-2 (>= 1.17), libldap2 (>= 2.6.2), libssl3t64 (>= 3.0.0)"
+    },
+    {
+      "name": "libssl-dev",
+      "prior": null,
+      "version": "3.0.13-0ubuntu3.18",
+      "arch": "amd64",
+      "path": "pool/main/o/openssl/libssl-dev_3.0.13-0ubuntu3.18_amd64.deb",
+      "sha256": "a45c99ce55d665a421ad64762bd9d764c6036e0c88fe8355108522497989e74e",
+      "bytes": 2409628,
+      "depends": "libssl3t64 (= 3.0.13-0ubuntu3.18)"
+    },
+    {
+      "name": "libpq-dev",
+      "prior": null,
+      "version": "16.16-0ubuntu0.24.04.1",
+      "arch": "amd64",
+      "path": "pool/main/p/postgresql-16/libpq-dev_16.16-0ubuntu0.24.04.1_amd64.deb",
+      "sha256": "849ff9ca16ecd658680846e23c914e293bc111deeb811d864603d5599b253a59",
+      "bytes": 151804,
+      "depends": "libpq5 (= 16.16-0ubuntu0.24.04.1), libssl-dev"
+    },
+    {
+      "name": "libre2-10",
+      "prior": null,
+      "version": "20230301-3build1",
+      "arch": "amd64",
+      "path": "pool/main/r/re2/libre2-10_20230301-3build1_amd64.deb",
+      "sha256": "4ce429c1254f57c96feb80536fe4418ea326603fa797d8311a50f946273fd29b",
+      "bytes": 168028,
+      "depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11)"
+    },
+    {
+      "name": "libre2-dev",
+      "prior": null,
+      "version": "20230301-3build1",
+      "arch": "amd64",
+      "path": "pool/main/r/re2/libre2-dev_20230301-3build1_amd64.deb",
+      "sha256": "40fea08c65ae6649027b1a6fe2a31d6848cabd393b276fccc6943559bd36f25a",
+      "bytes": 269070,
+      "depends": "libre2-10 (= 20230301-3build1)"
+    },
+    {
+      "name": "libxml2-dev",
+      "prior": null,
+      "version": "2.9.14+dfsg-1.3ubuntu3.10",
+      "arch": "amd64",
+      "path": "pool/main/libx/libxml2/libxml2-dev_2.9.14+dfsg-1.3ubuntu3.10_amd64.deb",
+      "sha256": "4cf2446fb0d658e26791f308effc29f8c21befa6460003550f4fa9996d28d3ee",
+      "bytes": 781344,
+      "depends": "libicu-dev, libxml2 (= 2.9.14+dfsg-1.3ubuntu3.10)"
+    },
+    {
+      "name": "libxslt1.1",
+      "prior": null,
+      "version": "1.1.39-0exp1ubuntu0.24.04.3",
+      "arch": "amd64",
+      "path": "pool/main/libx/libxslt/libxslt1.1_1.1.39-0exp1ubuntu0.24.04.3_amd64.deb",
+      "sha256": "e716daf96ea2526cab92e5cc4708739d5f2f4b89fb76782dfda7f49283eeeb40",
+      "bytes": 167806,
+      "depends": "libc6 (>= 2.38), libgcrypt20 (>= 1.10.0), libxml2 (>= 2.9.0)"
+    },
+    {
+      "name": "libxslt1-dev",
+      "prior": null,
+      "version": "1.1.39-0exp1ubuntu0.24.04.3",
+      "arch": "amd64",
+      "path": "pool/main/libx/libxslt/libxslt1-dev_1.1.39-0exp1ubuntu0.24.04.3_amd64.deb",
+      "sha256": "95ad7745ce92854b43b86b4c17463456055c9581836ff67c80577c802e293084",
+      "bytes": 91930,
+      "depends": "libxml2-dev (>= 2.6.26), libxslt1.1 (= 1.1.39-0exp1ubuntu0.24.04.3)"
+    },
+    {
+      "name": "pkgconf-bin",
+      "prior": null,
+      "version": "1.8.1-2build1",
+      "arch": "amd64",
+      "path": "pool/main/p/pkgconf/pkgconf-bin_1.8.1-2build1_amd64.deb",
+      "sha256": "7a812f05ee1610154b433e2ad54f6e4163fcbb306b9fb31afe959afb2e5e1545",
+      "bytes": 20730,
+      "depends": "libc6 (>= 2.34), libpkgconf3 (>= 1.8.0)"
+    },
+    {
+      "name": "pkgconf",
+      "prior": null,
+      "version": "1.8.1-2build1",
+      "arch": "amd64",
+      "path": "pool/main/p/pkgconf/pkgconf_1.8.1-2build1_amd64.deb",
+      "sha256": "834a58031069d97d7cfb8b2f5bfd5effc69cecf7f30cc362071875f1f8dc1828",
+      "bytes": 16790,
+      "depends": "pkgconf-bin"
+    },
+    {
+      "name": "pkg-config",
+      "prior": null,
+      "version": "1.8.1-2build1",
+      "arch": "amd64",
+      "path": "pool/main/p/pkgconf/pkg-config_1.8.1-2build1_amd64.deb",
+      "sha256": "16bda455d9216da31ad55d72df5a7380cb9d5ac32a2393941cab262a4e5b526f",
+      "bytes": 7264,
+      "depends": "pkgconf (>= 1.8.0-7~)"
+    },
+    {
+      "name": "libffi-dev",
+      "prior": null,
+      "version": "3.4.6-1build1",
+      "arch": "amd64",
+      "path": "pool/main/libf/libffi/libffi-dev_3.4.6-1build1_amd64.deb",
+      "sha256": "7009959b8a3b77206325026917fb45150ac81bf6139468abc0841d5a29c8619d",
+      "bytes": 62802,
+      "depends": "libffi8 (= 3.4.6-1build1)"
+    },
+    {
+      "name": "libgpgme-dev",
+      "prior": null,
+      "version": "1.18.0-4.1ubuntu4.1",
+      "arch": "amd64",
+      "path": "pool/main/g/gpgme1.0/libgpgme-dev_1.18.0-4.1ubuntu4.1_amd64.deb",
+      "sha256": "f3b113918e3ecdfcfe0bc3a30fde015cc9374ff9ad86ca6c61f136b2c6ef0a40",
+      "bytes": 345052,
+      "depends": "libassuan-dev, libc6-dev, libgpg-error-dev, libgpgme11t64 (= 1.18.0-4.1ubuntu4.1), libassuan0 (>= 2.4.2), libc6 (>= 2.38), libgpg-error0 (>= 1.36)"
+    },
+    {
+      "name": "libkrb5-dev",
+      "prior": null,
+      "version": "1.20.1-6ubuntu2.12",
+      "arch": "amd64",
+      "path": "pool/main/k/krb5/libkrb5-dev_1.20.1-6ubuntu2.12_amd64.deb",
+      "sha256": "c487250fc830f4d112ece136fbcd033118b135aedc8f9caf70c6c8bb882e52f6",
+      "bytes": 11894,
+      "depends": "krb5-multidev (= 1.20.1-6ubuntu2.12)"
+    },
+    {
+      "name": "libyaml-dev",
+      "prior": null,
+      "version": "0.2.5-1build1",
+      "arch": "amd64",
+      "path": "pool/main/liby/libyaml/libyaml-dev_0.2.5-1build1_amd64.deb",
+      "sha256": "3df9f1cb482eb008460fb8950bb86df1f0d691230dc9174483ca313f80d424c8",
+      "bytes": 62190,
+      "depends": "libyaml-0-2 (= 0.2.5-1build1)"
+    }
+  ],
+  "package_count": 80,
+  "archive_bytes": 419329720,
+  "native_simulation_sha256": "ec93823cb5f94fb3669e3a7a3a9fa9f17360abf049a6318928b3d9815debe7bb",
+  "signed_input_packet_sha256": "1ee77a15354abe6e2c4ec5c784428ca5ce7f48c0293522214be40f5f837aa67e",
+  "archive_indexes": [
+    {
+      "suite": "noble",
+      "component": "main",
+      "bytes": 1401160,
+      "sha256": "2a6a199e1031a5c279cb346646d594993f35b1c03dd4a82aaa0323980dd92451"
+    },
+    {
+      "suite": "noble",
+      "component": "universe",
+      "bytes": 15037908,
+      "sha256": "ba9057fa1b91438cc8a1d26808d00c85389fe101d0c1496254df97236405599a"
+    },
+    {
+      "suite": "noble-updates",
+      "component": "main",
+      "bytes": 1549324,
+      "sha256": "c1463b786ad391dd430b66eed627aa0cb96ade7561ecaa9d7ffc86a300260386"
+    },
+    {
+      "suite": "noble-updates",
+      "component": "universe",
+      "bytes": 1756772,
+      "sha256": "fb445c0ffe4527b946945c61ed5972874ebddc86d5b74514746dbc1c316344ca"
+    },
+    {
+      "suite": "noble-security",
+      "component": "main",
+      "bytes": 1311508,
+      "sha256": "05fda7445d80c65c428478741422a9d33446f74ca37b37f5589ef385ac948689"
+    },
+    {
+      "suite": "noble-security",
+      "component": "universe",
+      "bytes": 1297060,
+      "sha256": "111ee2f16617e97befb9ca256916e49db0f61d1d25ce0aaa3d1a0de02c0403a3"
+    }
+  ],
+  "repository": "https://archive.ubuntu.com/ubuntu",
+  "network_disabled": true,
+  "lease_closed": true,
+  "publisher_packages_unchanged": true
+}

@@ -1988,13 +1988,25 @@
         "sha256": "5e51ccbe2169431d2a2d3808a7e2b9cf0aa5ec160835ef121babff21f7ebb3cf"
       },
       "sources": [
-        "docs/development-status.md",
-        "docs/native-benchmark-controller.md",
         "tests/test_native_benchmark_runtime.py",
         "tools/_native_benchmark_runtime.py",
         "tools/grade_swe_skills_submission.py"
       ]
+    },
+    {
+      "id": "gitlab-offline-inputs",
+      "review": {
+        "path": "artifacts/research/2026-12-13/gitlab-offline-inputs/review.json",
+        "sha256": "edcd9a20e3b95a52e33c93e2ff443b36020e8eb03734e14dfe6273db645cb333"
+      },
+      "sources": [
+        "artifacts/research/2026-12-13/gitlab-offline-inputs/Dockerfile",
+        "artifacts/research/2026-12-13/gitlab-offline-inputs/README.md",
+        "artifacts/research/2026-12-13/gitlab-offline-inputs/prepare.py",
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md"
+      ]
     }
   ],
-  "history_sha256": "5b55c1cc6d834cab1ff0579729c2f9e037194c838829fe448ed0f5d090df188f"
+  "history_sha256": "fc0d3152d683d3ad7876c5265c5510b816bbf09913418e63a75c3fb11d42aff2"
 }

@@ -144,12 +144,12 @@ uv pip sync --offline --require-hashes --no-index --find-links /verified/wheels 
 | Vector index tuning | Build and unit test | Complete the original Faiss GPU-enabled build and scorer under a compatible GPU profile. |
 | Clojure write | Unit test | Retain the static baseline receipt. Qualify the full publisher runtime and dependency graph for common admission. |
 | pydicom DICOM parsing | Unit test | Use the verified source handoff and wheel control. The v5 scripted diagnostic uses the original 300-second timeout. Retain the original environment and independent execution evidence for admission. |
-| Nx workspace patterns | Build and unit test | Resolve the original Node image, preserve pnpm 10.28.2 and the complete workspace, and qualify both evaluator stages. |
+| Nx workspace patterns | Build and unit test | Use the declared publisher Python base. Qualify the Node and pnpm 10.28.2 dependency setup and both evaluator stages on the complete workspace. |
 | Go monads | Unit test | Restore the exact publisher Go archive, run the original locked setup, and verify its native package graph and score. |
 | Bats shell testing | Unit test | Carry the qualified Linux source snapshot through the native handoff. Qualify any future corrected publisher protocol separately. |
 | TanStack Query patterns | Unit test | Resolve the exact Node image, preserve links and workspace identity, and qualify the full original test graph. |
 | GraphQL schema design | Unit test | Use the verified Apollo source handoff. Reconcile the original publisher runtime with the retained dependency and compile controls, then replay the original score. |
-| GitLab CI patterns | Unit test | The original image received the full pinned tree and 720 verified archives. Ruby 3.3.10 ran Bundler 2.7.1 and built `io-event`, `pg` and `charlock_holmes`. Qualify the remaining build inputs, then check the full bundle and grade independent controls. |
+| GitLab CI patterns | Unit test | The pinned source and 720 gems are available. The derived image verifies 80 Ubuntu packages and three Rust graphs resolve offline. Bind the verified bundle and original grader to the declared comparison runner. |
 | Mypy type checking | Unit test | Reuse the verified interpreter and Pytest controls. Freeze the selected Mypy graph and complete execution admission before counted attempts. |
 
 The source mode inventory describes the files at each pinned project tree. A mode count is an input to native qualification. Required execution semantics depend on the task's actual commands. [Mode inventory](../artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json) · [Recorded cohort](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)

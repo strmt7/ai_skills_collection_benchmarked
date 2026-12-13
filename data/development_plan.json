@@ -129,7 +129,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Carry forward the requalified anonymous Black boundary and GitLab's complete pinned source and archive intake. Re-run the frozen offline bundle install with the verified PostgreSQL, ICU and OpenSSL build inputs under Ruby 3.3.10 and Bundler 2.7.1. Qualify any remaining native dependencies against the unchanged lockfile. Require bundle check and independent reference and failing grades before admitting the task. Preserve the context and storage limits for the remaining pinned trees.",
+      "next_action": "Carry forward the qualified offline GitLab bundle and native grader controls. Bind the runtime and original verifier to the submission runner, match exposure and resources across all conditions, and verify complete execution and collection before admitting the task. Continue the remaining pinned runtime graphs under the declared storage and context limits.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -197,6 +197,7 @@
         {"path": "artifacts/research/2026-12-13/black-workspace-qualification/review.json", "sha256": "eeb187a31fa03a4aa7d19ebda913f8c86e3a0da15565eec99bf7ac7900c3eeae", "scope": "Original Black verifier and scorer accept a frozen valid reference and reject the boundary mutant in a capacity-qualified repository workspace."},
         {"path": "artifacts/research/2026-12-13/black-native-subject/review.json", "sha256": "bfcd482371a2e9a622ae58e9ec424df68982b4fa183984268abeee47f1f0a8a8", "scope": "Hash-locked Windows Black dependencies, eleven native subject boundary controls, and fresh public admission with the original Linux scorer. Zero model attempts."},
         {"path": "artifacts/research/2026-12-13/gitlab-streamed-intake/review.json", "sha256": "5e51ccbe2169431d2a2d3808a7e2b9cf0aa5ec160835ef121babff21f7ebb3cf", "scope": "Streamed native input transfer, exact GitLab project and 720-package intake, verified Ruby runtime and requalified Black controls. Zero model attempts."},
+        {"path": "artifacts/research/2026-12-13/gitlab-offline-inputs/review.json", "sha256": "edcd9a20e3b95a52e33c93e2ff443b36020e8eb03734e14dfe6273db645cb333", "scope": "Verified offline GitLab build inputs, derived Ubuntu runtime and independent native controls. Zero model attempts."},
         {"path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json", "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa", "scope": "Exact prospective power calculation parity; no study admission or model attempts."}
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."

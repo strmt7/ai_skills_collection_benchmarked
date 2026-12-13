@@ -217,12 +217,29 @@ its EPoll selector. Separate controls compiled and loaded `pg` 1.6.3 and
 `charlock_holmes` 0.7.9 using PostgreSQL and ICU inputs from signed Ubuntu
 indexes. [Ruby build release](https://github.com/ruby/ruby-builder/releases/tag/ruby-3.3.10) · [Ubuntu archive authentication](https://manpages.ubuntu.com/manpages/noble/man8/apt-secure.8.html)
 
-The original verifier ran all 23 cases on the pristine tree in the publisher
-image. Those diagnostics carry no benchmark score. Before grading model
-edits, qualify the remaining native build inputs, install the exact bundle
-offline, verify `bundle check` and run the independent reference and failing
-controls.
-[GitLab intake evidence](../artifacts/research/2026-12-13/gitlab-streamed-intake/controls.json) · [Frozen package inventory](../artifacts/research/2026-12-13/gitlab-streamed-intake/gem-lock.json)
+The [offline preparation command](../artifacts/research/2026-12-13/gitlab-offline-inputs/README.md)
+reacquired and verified 80 Ubuntu packages and 213 Rust crates. The derived
+Linux x86-64 image verified every installed package version, including Clang
+for Ruby extension bindings. The Ubuntu snapshot reproduced three signed
+release files byte for byte. All three native Rust graphs resolved offline
+with their original lockfiles. The GitLab query-language extension used a
+separately scoped local source for the exact published Git tag.
+
+The independent public-task control passed four RSpec examples under the
+pinned Ruby runtime. The frozen offline bundle installed and `bundle check`
+passed under Ruby 3.3.10 with Bundler 2.7.1. The original verifier passed
+23/23 cases on the independent reference and 0/23 on the pristine tree.
+
+For replay, set `BUNDLE_FROZEN=true` and point `BUNDLE_CACHE_PATH` at the verified
+gem directory. Run `bundle install --local --no-cache --jobs=2` with
+`GRPC_RUBY_BUILD_PROCS=2` and `CARGO_BUILD_JOBS=2`. The passing build used
+`EXTRA_CFLAGS=-g0` and `EXTRA_CXXFLAGS=-g0` and kept Cargo offline. The
+original verifier emitted cache-permission warnings for the immutable input
+directory and reported all 23 named cases in both runs.
+
+The [native build controls](../artifacts/research/2026-12-13/gitlab-offline-inputs/controls.json)
+record the exact image and input identities. The [intake evidence](../artifacts/research/2026-12-13/gitlab-streamed-intake/controls.json)
+retains the original image, source and [Ruby gem inventory](../artifacts/research/2026-12-13/gitlab-streamed-intake/gem-lock.json).
 
 Live model evaluation also needs the qualified subject launcher and matched
 experimental conditions described in the
