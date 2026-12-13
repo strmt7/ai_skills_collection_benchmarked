@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+    "skill_dir_sha256": "cf21bc5be366002ef1701704466a819e73c58f803fd53914df30a5c856f71536",
+    "skill_file_sha256": "f482f34ce65ec8801f4ee64c645418c0be9876d19ba8f856a28e0548cd949ebd"
+  },
+  "base_phases_sha256": "3b2f1ce35a0e29f4ed218c3b4d4b7ce11228b5e69dfce578c728916dce13c260",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-property-and-mutation-testing.md",
+          "sha256": "48bc86841bb5583585c4e818d2809312e40155816ca72653a0604b708f7c2bf4"
+        },
+        {
+          "path": "artifacts/research/2026-10-02/property-oracle-runtime-controls-v2.json",
+          "sha256": "46d22fa4d0b5854729c183a75d3b36d4ba582434486328b0d4f135a68ebabe5e"
+        },
+        {
+          "path": "artifacts/research/2026-12-13/property-testing-replay/review.json",
+          "sha256": "a566fbe6fc6c279e2af95c8dd3f6276683500117651d11dcb64e1afe70460252"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "README.md": {
+          "captured_raw_sha256": "428667e7375beec4f19fcb9b758521d28fd449405c0921427831e00cf8a15e7c",
+          "review_scope": "Complete original text/reference/configuration review; implementation qualification and upstream-added resources remain separately scoped.",
+          "sha256": "f2587bdeb29c2270edd74dab05588300cb5db157c48c7396268f93a4aa5c5c80",
+          "status": "reviewed"
+        },
+        "SKILL.md": {
+          "captured_raw_sha256": "e8cd955e7a413f3c14632d166a9544a9c5de99cf6f690c692ac901ebbf336794",
+          "review_scope": "Complete original text/reference/configuration review; implementation qualification and upstream-added resources remain separately scoped.",
+          "sha256": "f482f34ce65ec8801f4ee64c645418c0be9876d19ba8f856a28e0548cd949ebd",
+          "status": "reviewed"
+        },
+        "references/design.md": {
+          "captured_raw_sha256": "b1c4f1a8b88e1a10e9b0b903d7a9d553139a7d42a5a4708c6e2c40b3422a0de5",
+          "review_scope": "Complete original text/reference/configuration review; implementation qualification and upstream-added resources remain separately scoped.",
+          "sha256": "2f3108e3c05250aeab6d2fab76f4806f5653a4b44ad992f2fd7301567d933075",
+          "status": "reviewed"
+        },
+        "references/generating.md": {
+          "captured_raw_sha256": "b506ec8bedd470a9fde448ae0703b465bab2cf53c3d929adb374efb83f1c150b",
+          "review_scope": "Complete original text/reference/configuration review; implementation qualification and upstream-added resources remain separately scoped.",
+          "sha256": "0025d3bb7a94937e44a734fc5f0017596f1d318677c28d465250be4bd8f920b4",
+          "status": "reviewed"
+        },
+        "references/interpreting-failures.md": {
+          "captured_raw_sha256": "da0fded4b21b72c916d95bb7f982a56373bb189b5dd105ec181f42e09e99cefe",
+          "review_scope": "Complete original text/reference/configuration review; implementation qualification and upstream-added resources remain separately scoped.",
+          "sha256": "e13846787c0cff9dbb979e94a882f7462766305f40b052f50826e0e1f3bc7037",
+          "status": "reviewed"
+        },
+        "references/libraries.md": {
+          "captured_raw_sha256": "09082ee58054426062265098599e30571bc9e07d53fe51a3cec5aa8ee4893dd2",
+          "review_scope": "Complete original text/reference/configuration review; implementation qualification and upstream-added resources remain separately scoped.",
+          "sha256": "bc64561665fab68a288fe99762e31cdab29958631f29863e470d6562a2d9ab58",
+          "status": "reviewed"
+        },
+        "references/refactoring.md": {
+          "captured_raw_sha256": "00807b904f4c3a3ddf4bcfe906c80e0a55300b48c70ac39e5428fe63e3b19a04",
+          "review_scope": "Complete original text/reference/configuration review; implementation qualification and upstream-added resources remain separately scoped.",
+          "sha256": "be1182043793395bf3bd7d89b190f4b24156576a7b69ed11aaef3d3942446f68",
+          "status": "reviewed"
+        },
+        "references/reviewing.md": {
+          "captured_raw_sha256": "1b06cdb74a48b8923b942ce33e8f2a0b6ff7a19070430140e7dd92a9a2640fac",
+          "review_scope": "Complete original text/reference/configuration review; implementation qualification and upstream-added resources remain separately scoped.",
+          "sha256": "3552da15e1bbe3e7ec1b261ebeba3879ee3ef90e4c106476fdac9a3eee707907",
+          "status": "reviewed"
+        },
+        "references/strategies.md": {
+          "captured_raw_sha256": "35b9ed28e22b412285e238b8dfab1bcbc91eb1f17b264c9280d36ce3293d002c",
+          "review_scope": "Complete original text/reference/configuration review; implementation qualification and upstream-added resources remain separately scoped.",
+          "sha256": "1842170942163ad9ccf6cbf28973c2ccb5c6ad60833831029623fa61610c5122",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete",
+      "findings": [
+        "The pinned resources are inventoried and reviewed. Current upstream reorganizes references and sets a model-specific effort.",
+        "A reused mutable fixture can fail a correct implementation. Hypothesis and fast-check controls reproduce the lifecycle difference.",
+        "Database replay can skip when it has no stored example. Replay paths depend on the exact strategy and compatible library version."
+      ],
+      "scope": "Portable property-based testing for general software. Functional qualification covers the declared Python and JavaScript controls."
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/property-testing-current/SKILL.md",
+          "sha256": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370"
+        },
+        {
+          "path": "artifacts/research/2026-12-13/property-testing-replay/review.json",
+          "sha256": "a566fbe6fc6c279e2af95c8dd3f6276683500117651d11dcb64e1afe70460252"
+        }
+      ],
+      "status": "complete",
+      "scope": "Maintained experimental revision with tested oracle, fixture, and replay guidance."
+    }
+  }
+}

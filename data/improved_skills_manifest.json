@@ -165,13 +165,13 @@
       "license_source_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
       "original_path": "included/improved/skills/property-testing-current/provenance/original-SKILL.md",
       "overlay_path": "included/improved/skills/property-testing-current",
-      "overlay_sha256": "bbe09f57c43e3ab221f2415a25c19b65b4cb10682fd28782b9310f3fff1cfaba",
+      "overlay_sha256": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370",
       "package_file_sha256": {
         "LICENSE": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
         "NOTICE.md": "b938b0fc0290ff00a0572d7d167edce7e296f0c792544a3e6d349d2036c0aad0",
-        "SKILL.md": "bbe09f57c43e3ab221f2415a25c19b65b4cb10682fd28782b9310f3fff1cfaba",
+        "SKILL.md": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370",
         "provenance/original-SKILL.md": "f482f34ce65ec8801f4ee64c645418c0be9876d19ba8f856a28e0548cd949ebd",
-        "references/controls.md": "98fb63a6a11b49011d493d420e7eeecdeae145d616738ab0bcd7548eb16784d6"
+        "references/controls.md": "7ddfdbf83d3a925a3ac7f48398f167505f6c628681941859078c257b0c0d2ab1"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",

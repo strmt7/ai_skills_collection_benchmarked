@@ -2,7 +2,6 @@
 name: property-testing-current
 description: Design, review, or debug property-based tests for parsers, codecs, normalization, numeric algorithms, collections, or controlled stateful workflows. Use when generated inputs and independent behavioral contracts can expose meaningful defects; preserve the project's existing library and runner.
 license: CC-BY-SA-4.0
-compatibility: Python controls are qualified with Python 3.14.8 and Hypothesis 6.168.3. Other languages, libraries and external-system state machines require their own API and runtime checks.
 metadata:
   source: trailofbits/skills
   revision-status: experimental-unbenchmarked
@@ -49,9 +48,15 @@ when the entire value must match. Include boundary and regression examples.
 Avoid restricting inputs merely because they reproduce a real defect.
 
 For controlled stateful systems, generate operation sequences against a small
-independent model. Reset the implementation and model between examples. In-place
-APIs can be tested using a captured pre-state without changing the public API.
-Isolate network, filesystem and database effects in owned fixtures.
+independent model. Start the implementation and model afresh for every example.
+Compare outcomes and observable state after each operation, including rejected
+operations whose contract preserves state. Capture pre-state or earlier return
+values when checking in-place APIs or snapshot guarantees. Isolate network,
+filesystem and database effects in owned fixtures.
+
+With Hypothesis and pytest, a function-scoped fixture is shared by the generated
+examples of one test. Create mutable state inside each example or state machine
+and keep fixture-lifetime health checks enabled.
 
 ## Reproduce and report
 
@@ -60,12 +65,15 @@ external time/resource bounds based on the actual workload. A seed controls
 generation; it does not request more examples. Removing an example deadline
 does not provide process-level protection against hangs.
 
-Retain minimized inputs and regression tests. Control clocks, randomness and
-shared state; investigate flaky outcomes. Classify a failure as implementation,
-oracle/strategy, infrastructure or unresolved contract, with evidence. Respect
-supported platform contracts when a failure is platform-specific.
+Save minimized inputs or operation sequences as explicit regression cases.
+Keep database entries, failure blobs, or seed and replay path with the original
+test and library version. Use independent example stores for comparative runs.
+A replay-only run with no applicable examples exercises zero generated cases.
+
+Control clocks, randomness and shared state. Classify failures as implementation,
+oracle/strategy, infrastructure or unresolved contract, with evidence. Investigate
+flaky outcomes and honor supported platform contracts.
 
 Report executed domain and budget, failed/skipped/not-run work, actual versions
-and retained counterexamples. Finite generated examples and mutation scores do
-not prove exhaustive correctness or an agent efficacy gain. See
-[qualified controls](references/controls.md).
+and retained counterexamples. Scope conclusions to the explored inputs and
+observed failures. See [qualified controls and replay guidance](references/controls.md).

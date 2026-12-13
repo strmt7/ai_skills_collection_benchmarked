@@ -201,7 +201,8 @@
         {"path": "artifacts/research/2026-12-13/black-native-subject/review.json", "sha256": "bfcd482371a2e9a622ae58e9ec424df68982b4fa183984268abeee47f1f0a8a8", "scope": "Hash-locked Windows Black dependencies, eleven native subject boundary controls, and fresh public admission with the original Linux scorer. Zero model attempts."},
         {"path": "artifacts/research/2026-12-13/gitlab-streamed-intake/review.json", "sha256": "5e51ccbe2169431d2a2d3808a7e2b9cf0aa5ec160835ef121babff21f7ebb3cf", "scope": "Streamed native input transfer, exact GitLab project and 720-package intake, verified Ruby runtime and requalified Black controls. Zero model attempts."},
         {"path": "artifacts/research/2026-12-13/gitlab-offline-inputs/review.json", "sha256": "edcd9a20e3b95a52e33c93e2ff443b36020e8eb03734e14dfe6273db645cb333", "scope": "Verified offline GitLab build inputs, derived Ubuntu runtime and independent native controls. Zero model attempts."},
-        {"path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json", "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa", "scope": "Exact prospective power calculation parity; no study admission or model attempts."}
+        {"path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json", "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa", "scope": "Exact prospective power calculation parity; no study admission or model attempts."},
+        {"path": "artifacts/research/2026-12-13/testgeneval-reporter/review.json", "sha256": "a180eaa92b4c03d17369e9c019259fc613e3562dbf05fcb8155274c08f84cdf7", "scope": "Unmodified TestGenEval reporting on matched and incomplete synthetic evaluation rosters."}
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
     },
@@ -293,7 +294,8 @@
         {"path": "artifacts/research/2026-12-04/mcp-streamable-http-loopback/review.json", "sha256": "a92c26c99ed2b0ff7e86331818ebad5b1a9c3ffc7614bccc393878af33a68a67", "scope": "Qualify the maintained Python MCP package through an isolated Streamable HTTP loopback session."},
         {"path": "artifacts/research/2026-12-04/strategic-compact-handoff-and-tokens/review.json", "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec", "scope": "Reduce default checkpoint context and document how to trace source review and release readiness."},
         {"path": "artifacts/research/2026-12-04/llms-txt-documentation-index/review.json", "sha256": "0bc998d46c0008c2d737eb331f7f83a5974265c40394b2dec2e297a91fa2d2e7", "scope": "Qualify an offline llms.txt formatter and a smaller portable documentation navigation entrypoint."},
-        {"path": "artifacts/research/2026-12-04/wiki-changelog-evidence/review.json", "sha256": "5a18feebfa490bd1a2685a8ace44adc1bc3063da6fc4204b2703467ea0bccf44", "scope": "Qualify a compact changelog skill with bounded local Git evidence, exact commit links and retained source attribution."}
+        {"path": "artifacts/research/2026-12-04/wiki-changelog-evidence/review.json", "sha256": "5a18feebfa490bd1a2685a8ace44adc1bc3063da6fc4204b2703467ea0bccf44", "scope": "Qualify a compact changelog skill with bounded local Git evidence, exact commit links and retained source attribution."},
+        {"path": "artifacts/research/2026-12-13/property-testing-replay/review.json", "sha256": "a566fbe6fc6c279e2af95c8dd3f6276683500117651d11dcb64e1afe70460252", "scope": "Property-testing fixture isolation and durable replay on current Python and JavaScript runtimes."}
       ]
     },
     {

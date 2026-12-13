@@ -1,0 +1,63 @@
+"""Model-free checks for fixture lifetimes and failure replay."""
+
+import json
+import re
+from pathlib import Path
+
+import hypothesis
+import pytest
+from hypothesis import HealthCheck, Phase, example, given, settings, strategies as st
+from hypothesis.database import DirectoryBasedExampleDatabase
+
+HERE = Path(__file__).resolve().parent
+ROOT = next(parent for parent in HERE.parents if (parent / "requirements-dev-lock.txt").is_file())
+LOCKED = re.search(r"^hypothesis==([^\s]+)", (ROOT / "requirements-dev-lock.txt").read_text(), re.MULTILINE)
+assert LOCKED is not None and LOCKED[1] == hypothesis.__version__
+MODE = json.loads((HERE / "mode.json").read_bytes())
+
+
+@pytest.fixture
+def shared_buffer():
+    return []
+
+
+@settings(database=None, max_examples=8)
+@given(value=st.integers(0, 100))
+def test_fixture_guard(shared_buffer, value):
+    shared_buffer.append(value)
+    assert shared_buffer == [value]
+
+
+@settings(database=None, max_examples=12)
+@given(value=st.integers(0, 100))
+def test_per_example_state(value):
+    buffer = []
+    buffer.append(value)
+    assert buffer == [value]
+
+
+@settings(database=None, max_examples=12, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(value=st.integers(0, 100))
+def test_fixture_suppression_changes_lifetime_expectations(shared_buffer, value):
+    shared_buffer.append(value)
+    assert shared_buffer == [value]
+
+
+@settings(
+    database=DirectoryBasedExampleDatabase(HERE / MODE["database"]),
+    max_examples=8,
+    phases=(Phase.reuse,) if MODE["reuse"] else (Phase.generate, Phase.shrink),
+    deadline=None,
+)
+@given(value=st.booleans())
+def test_generated_failure(value):
+    with (HERE / MODE["observations"]).open("a", encoding="utf-8") as observations:
+        observations.write(json.dumps(value) + "\n")
+    assert not value
+
+
+@settings(database=None, phases=(Phase.explicit,))
+@example(value=True)
+@given(value=st.booleans())
+def test_explicit_regression(value):
+    assert not value

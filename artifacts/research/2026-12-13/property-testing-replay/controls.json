@@ -1,0 +1,653 @@
+{
+  "schema_version": 1,
+  "scope": "Functional oracle, fixture lifetime and replay qualification.",
+  "skill_id": "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+  "upstream_scope": {
+    "repo": "trailofbits/skills",
+    "path": "plugins/property-based-testing/skills/property-based-testing",
+    "pinned_chain": [
+      {
+        "type": "commit",
+        "sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+        "artifact_sha256": "ec1379ccec9ad011f3027eeb69730e4fff4318e07d2bb07b022b86057c8fd43d"
+      },
+      {
+        "type": "tree",
+        "sha": "590ad003fa607d6c48f8d5f3264b3e226d1ca194",
+        "artifact_sha256": "9755673cc9166d6f3da4c28182a9f490239e85871675dde8febde80591c37740"
+      },
+      {
+        "type": "tree",
+        "sha": "4e840164b4a36968c6a317d8ad13b4f7caef4b8d",
+        "artifact_sha256": "bfc111bc7894d512d24cd731e8d28a581a5075b6f372496915f34a005bff517e"
+      },
+      {
+        "type": "tree",
+        "sha": "fce2b0d659008a0147648bfc3c40141f68e5e48f",
+        "artifact_sha256": "e5f878f454e241e7a17b31c0c1469e9cd7c78a9afe68ecf7ef8a1630b97e604c"
+      },
+      {
+        "type": "tree",
+        "sha": "64a795db5a832c9f603a6195e33fbcb8a0a1fa28",
+        "artifact_sha256": "db9f126854d49e474757cf8ac8ae6dda127d0127afb58e81174d8f680288317c"
+      },
+      {
+        "type": "tree",
+        "sha": "53c40498f269b1862c23baa34c2941e43df6014f",
+        "artifact_sha256": "730531f20f6337d96ca27734a022d8e5a86695a90a2fa82a93a8ead0a770616c"
+      }
+    ],
+    "current_chain": [
+      {
+        "type": "commit",
+        "sha": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+        "artifact_sha256": "9c8812249c5a2fc73e4ef98f003e2d3b03bad54b9cd59c020b6ef8e75687e64b"
+      },
+      {
+        "type": "tree",
+        "sha": "b51196dcaa7e78f995b176fc4bbe3b09e82e074e",
+        "artifact_sha256": "b92eb2503c0524376e936a62321a267f86d85b215d0ef15be9c398f023e8a451"
+      },
+      {
+        "type": "tree",
+        "sha": "ebb7b6c224f20ac91033ce9a2bc405e52f5118c2",
+        "artifact_sha256": "e4a227c235c0dca77a30a4b2dbdd38e189d9533eed13be4c20abfe5594ff7053"
+      },
+      {
+        "type": "tree",
+        "sha": "08703e19440e4d2cd155837aff3e73959a86dcd4",
+        "artifact_sha256": "d00bbbc724875b27d2dc0bae3eec9e407db92d5912c8c7b74c4d6a34e02a1b64"
+      },
+      {
+        "type": "tree",
+        "sha": "a6336a1478250f4f181b1a35b42595c099edbcc1",
+        "artifact_sha256": "ae9565ecdcaa066e3d549da57ac1160ac1d1aa7ebf0d320235aad0ca55770064"
+      },
+      {
+        "type": "tree",
+        "sha": "cf5e77d684180c80a2f3aa228c53d04b1fa1ba77",
+        "artifact_sha256": "ec54c2470dd73f836d208ed33b36d10976ccf0a6f0a61bf47a7a9cebc989b015"
+      }
+    ],
+    "pinned_files": {
+      "README.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e2c90a74f0be59765c15a5c7216409d840d4dc10",
+        "size": 3215
+      },
+      "SKILL.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d95a564d52a0fdb0108c92e4e78cf098eaa3c238",
+        "size": 6084
+      },
+      "references/design.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a507f871f3a3c1d4bdedc3c2ad84683790027aa3",
+        "size": 5537
+      },
+      "references/generating.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5da9b03fafccda362c6921c0eaa3a3510ec9123e",
+        "size": 6139
+      },
+      "references/interpreting-failures.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ba373c9bdc327706bd4cdbe19ef76c559dc07e84",
+        "size": 7025
+      },
+      "references/libraries.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d0bc33b78c7616db4f9f02664f9d0013953576c3",
+        "size": 2931
+      },
+      "references/refactoring.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d10f0e17957dbd08b94236a57421fbb9b2128ffd",
+        "size": 5638
+      },
+      "references/reviewing.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0503ba62a391c5878db8d6171833371f097225d6",
+        "size": 5795
+      },
+      "references/strategies.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "18b524faf1d548759b0f067afc22adbb3e799812",
+        "size": 2998
+      }
+    },
+    "current_files": {
+      "README.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2c49678009a0e3e796a31dda185935497dec450a",
+        "size": 15332
+      },
+      "SKILL.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1cc39d8d8cba5955bf9c8d7c9a2aef348722a55e",
+        "size": 4306
+      },
+      "agents/openai.yaml": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fdde0c37ebd8f31ea34fd945a0c3b784d51defe7",
+        "size": 254
+      },
+      "assets/trail-of-bits-mark.svg": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7cd6e7ca7348897984f2498f301a888bb2f3ca71",
+        "size": 3084
+      },
+      "references/generating.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0133ccd27580a6f68d662807832de67cb1d91514",
+        "size": 2634
+      },
+      "references/interpreting-failures.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "10aeac48d239da352206b8c49f72ee776e5ca5be",
+        "size": 3426
+      },
+      "references/libraries.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b9964a46c014f5ecee78cd356fb0bdc4cbcd830",
+        "size": 2952
+      },
+      "references/refactoring.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d4be7fb1fd4f00e53fde109254dd6dc937248011",
+        "size": 4854
+      },
+      "references/reviewing.md": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a2ca783a7dabaece9e383f0ace972bb4fe2f7881",
+        "size": 2859
+      }
+    },
+    "modified": [
+      "README.md",
+      "SKILL.md",
+      "references/generating.md",
+      "references/interpreting-failures.md",
+      "references/libraries.md",
+      "references/refactoring.md",
+      "references/reviewing.md"
+    ],
+    "added": [
+      "agents/openai.yaml",
+      "assets/trail-of-bits-mark.svg"
+    ],
+    "removed": [
+      "references/design.md",
+      "references/strategies.md"
+    ]
+  },
+  "current_upstream_resources": [
+    {
+      "path": "README.md",
+      "bytes": 15332,
+      "git_blob": "2c49678009a0e3e796a31dda185935497dec450a",
+      "raw_sha256": "ffbe30eec09cc64fb1eae836b07ca1d82939bda3f1e6f0dceadcdd78793a3112",
+      "native_response_sha256": "f33cf202dcc21ffbd1c11c8ecc465f6b86ccfa801f30a3fd41dd1bb1d61324ea"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 4306,
+      "git_blob": "1cc39d8d8cba5955bf9c8d7c9a2aef348722a55e",
+      "raw_sha256": "9448cacb65c6237a7c22dc59602667177ecae405524079ae9ff92240590b995a",
+      "native_response_sha256": "d9a9ea72f53d2973c25ff107f1e0230cb091d51efa55a36b8d60be2ffe04d565"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 254,
+      "git_blob": "fdde0c37ebd8f31ea34fd945a0c3b784d51defe7",
+      "raw_sha256": "51d635deefa254d8cdf6dc56450851b6ec9545cd37f88a4eb4035cf3f2262fff",
+      "native_response_sha256": "7137a96e9e4334755fcc43390bbce5b22db31d4742e71636486e31a445dc3e41"
+    },
+    {
+      "path": "assets/trail-of-bits-mark.svg",
+      "bytes": 3084,
+      "git_blob": "7cd6e7ca7348897984f2498f301a888bb2f3ca71",
+      "raw_sha256": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05",
+      "native_response_sha256": "599fd6562660e2ffe8e8e0d4f15ea89144a8258f43b1ba08178f4066c82afe0d"
+    },
+    {
+      "path": "references/generating.md",
+      "bytes": 2634,
+      "git_blob": "0133ccd27580a6f68d662807832de67cb1d91514",
+      "raw_sha256": "c0e72dfc89babe3c32de718b81b94044362c85e776d7475e950dfeaab78bb58e",
+      "native_response_sha256": "271aef2385146be0abdb2faf2e43b761e02a8d7606d79258cb72b508bdafb052"
+    },
+    {
+      "path": "references/interpreting-failures.md",
+      "bytes": 3426,
+      "git_blob": "10aeac48d239da352206b8c49f72ee776e5ca5be",
+      "raw_sha256": "dbae7db8773712ba03268a3d56ea5aa6720af0650a5189580bfd88aa2edc3f9a",
+      "native_response_sha256": "6c99e6264762418f638493e766b7dee310a8712918dc886b4d229b60a6baf05a"
+    },
+    {
+      "path": "references/libraries.md",
+      "bytes": 2952,
+      "git_blob": "6b9964a46c014f5ecee78cd356fb0bdc4cbcd830",
+      "raw_sha256": "f7218acf8e668130ef3048983472579d04e12030c5401926f666363e5f69c686",
+      "native_response_sha256": "ad4046bf3eb948d5a9f792d4e4717c105cbbfa2b12be7817a8e7d5ede3684ddc"
+    },
+    {
+      "path": "references/refactoring.md",
+      "bytes": 4854,
+      "git_blob": "d4be7fb1fd4f00e53fde109254dd6dc937248011",
+      "raw_sha256": "6eb5c206f575704791f089608bb06e41d6eed91b9d3c7fb27912f969aed07a18",
+      "native_response_sha256": "42f14f34888ddaa7c2457bfabb86c9ad38a6571a1625fdb5dfe8009b0724ffc5"
+    },
+    {
+      "path": "references/reviewing.md",
+      "bytes": 2859,
+      "git_blob": "a2ca783a7dabaece9e383f0ace972bb4fe2f7881",
+      "raw_sha256": "110b08118a1e7b1a2566def6e9d2a0bf43fc2deefce857d2ce3b4382b07bc774",
+      "native_response_sha256": "0b704d0a8cb6a66f8c37bc481a6418f076d639b9ad9d385edcef519989e4173b"
+    }
+  ],
+  "current_upstream_resource_review": {
+    "README.md": "Packaging and evaluation method reviewed. The exposed effectiveness fixture stays outside confirmation.",
+    "SKILL.md": "Activation and property guidance reviewed. The effort pin and universal rankings do not transfer to the maintained overlay.",
+    "agents/openai.yaml": "Presentation metadata and references to the retained upstream brand asset.",
+    "assets/trail-of-bits-mark.svg": "Parsed the SVG root and bound the original bytes. The overlay supplies its own portable text package.",
+    "references/generating.md": "Direct strategies and explicit examples are useful. Native Hypothesis controls correct the exhausted-filter behavior.",
+    "references/interpreting-failures.md": "Retain contract grounding and include state leakage, environment and replay as observed causes.",
+    "references/libraries.md": "Preserve the project's test framework. Cross-runtime qualification covers general Python and JavaScript controls.",
+    "references/refactoring.md": "Pure seams can help when justified. Existing in-place operations can be checked against captured pre-state.",
+    "references/reviewing.md": "Review oracle independence and observed case execution. Native checks distinguish a guard failure from successful examples."
+  },
+  "source_exposure": "The upstream README describes an effectiveness fixture. The inventory contract was authored independently and excludes that fixture.",
+  "oracle_controls": {
+    "schema_version": 1,
+    "evidence_class": "independent-property-oracle-contract-controls",
+    "passed": true,
+    "controls": [
+      {
+        "control": "independent_simple_expression_is_not_a_tautology",
+        "passed": true,
+        "detail": {
+          "counterexample": [
+            0,
+            1
+          ],
+          "expected": 1,
+          "mutated_actual": -1,
+          "correct_reference_actual": 1
+        }
+      },
+      {
+        "control": "roundtrip_can_hide_shared_codec_defects",
+        "passed": true,
+        "detail": {
+          "roundtrip_inputs_checked": 401,
+          "roundtrip_passed": true,
+          "independent_zero_vector_expected": "0000000000000000",
+          "actual": "0000000000000007",
+          "format_defect_detected_by_independent_vector": true
+        }
+      },
+      {
+        "control": "idempotence_is_not_a_full_normalization_specification",
+        "passed": true,
+        "detail": {
+          "idempotence_passed": true,
+          "expected": "content",
+          "mutated_actual": "",
+          "content_preservation_detects_defect": true
+        }
+      },
+      {
+        "control": "set_plus_length_does_not_preserve_duplicate_multiplicity",
+        "passed": true,
+        "detail": {
+          "input": [
+            1,
+            1,
+            2
+          ],
+          "mutated_output": [
+            1,
+            2,
+            2
+          ],
+          "set_and_length_checks_passed": true,
+          "multiset_check_detected_duplicate_loss": true
+        }
+      },
+      {
+        "control": "regex_strategy_search_and_fullmatch_domains_differ",
+        "passed": true,
+        "detail": {
+          "default_search_counterexample": "'0a0'",
+          "fullmatch_fixture": "a0",
+          "default_strategy_can_generate_outside_fullmatch_domain": true
+        }
+      },
+      {
+        "control": "set_and_frozenset_strategies_have_distinct_output_types",
+        "passed": true,
+        "detail": {
+          "sets_type": "set",
+          "frozensets_type": "frozenset"
+        }
+      },
+      {
+        "control": "a_seed_does_not_request_more_examples",
+        "passed": true,
+        "detail": {
+          "configured_max_examples": 7,
+          "observed_examples": 7,
+          "seed_does_not_increase_example_budget": true
+        }
+      },
+      {
+        "control": "contradictory_assumptions_fail_instead_of_passing_vacuously",
+        "passed": true,
+        "detail": {
+          "observed_exception": "FailedHealthCheck",
+          "successful_examples": 0,
+          "test_passed": false,
+          "health_checks_suppressed": false
+        }
+      }
+    ],
+    "python_version": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+    "hypothesis_version": "6.170.27",
+    "reproducer_sha256": "abecd10c9d9edc3ba35718913246332a3b0d5c8f59cada0e705e147ea9fb616f",
+    "settings": {
+      "max_examples": 200,
+      "derandomize": true,
+      "database": null,
+      "deadline": null
+    },
+    "skill_text_used_to_define_expected_answers": false,
+    "mutation_tool_campaign_executed": false,
+    "agent_efficacy_scored": false,
+    "scope": "Independent fixture specifications expose oracle weaknesses; finite examples do not prove correctness or an efficacy gain"
+  },
+  "hypothesis_fixture_and_replay": {
+    "hypothesis": "6.170.27",
+    "project_lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+    "test_input_sha256": "cc78dd7a487b3a6332c8906e437e476def083e06efbcf8d78d63d9f702719a31",
+    "verified_controls": {
+      "fixture-health-check": {
+        "exit_code": 1,
+        "stdout_sha256": "7aea1dee84d2658ccae1426d772122f430ce3590a83961584f85c8390dc5e2d7",
+        "recorded_examples": []
+      },
+      "isolated-example-state": {
+        "exit_code": 0,
+        "stdout_sha256": "10a9efc0e4f046af1f97c5a0072a9edff680bcfaa7c784d8a64ced9ea08432a4",
+        "recorded_examples": []
+      },
+      "suppressed-fixture-check": {
+        "exit_code": 1,
+        "stdout_sha256": "05d64e4e1cc28be83193a7211b94fb1cce886049beb8130e254b576ecc872231",
+        "recorded_examples": []
+      },
+      "new-counterexample": {
+        "exit_code": 1,
+        "stdout_sha256": "8ac0ae695a79aa1e396a198dbcfbdfc008dcbbd9385c43332a35e4ad86dfdcb8",
+        "recorded_examples": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "stored-counterexample": {
+        "exit_code": 1,
+        "stdout_sha256": "17bff10066c0921b8794f9a733623de70041d86c70e03dc4d6aca86015b4e989",
+        "recorded_examples": [
+          true,
+          true
+        ]
+      },
+      "no-example-in-fresh-database": {
+        "exit_code": 0,
+        "stdout_sha256": "732762cc195ed04deef1b629e3b24152288c08a5eef86a013a80d4f510da4666",
+        "recorded_examples": []
+      },
+      "explicit-regression": {
+        "exit_code": 1,
+        "stdout_sha256": "53632e98efc3e7aad85a60f0af013ed8e463f89e7821df10e50afded42ec9e05",
+        "recorded_examples": []
+      }
+    },
+    "counted_model_trials": 0
+  },
+  "hypothesis_usage": "Copy the fixture to an ignored directory under the checkout as test_hypothesis_patterns.py. Write each recipe mode to mode.json, then run its explicit pytest selector with the project's locked interpreter. Reuse the retained database directory only for the paired replay.",
+  "hypothesis_replay_recipe": [
+    {
+      "id": "fixture-health-check",
+      "target": "test_fixture_guard",
+      "mode": {
+        "reuse": false,
+        "database": "empty-unused",
+        "observations": "observations-fixture-health-check.jsonl"
+      }
+    },
+    {
+      "id": "isolated-example-state",
+      "target": "test_per_example_state",
+      "mode": {
+        "reuse": false,
+        "database": "empty-unused",
+        "observations": "observations-isolated-example-state.jsonl"
+      }
+    },
+    {
+      "id": "suppressed-fixture-check",
+      "target": "test_fixture_suppression_changes_lifetime_expectations",
+      "mode": {
+        "reuse": false,
+        "database": "empty-unused",
+        "observations": "observations-suppressed-fixture-check.jsonl"
+      }
+    },
+    {
+      "id": "new-counterexample",
+      "target": "test_generated_failure",
+      "mode": {
+        "reuse": false,
+        "database": "retained-database",
+        "observations": "observations-new-counterexample.jsonl"
+      }
+    },
+    {
+      "id": "stored-counterexample",
+      "target": "test_generated_failure",
+      "mode": {
+        "reuse": true,
+        "database": "retained-database",
+        "observations": "observations-stored-counterexample.jsonl"
+      }
+    },
+    {
+      "id": "no-example-in-fresh-database",
+      "target": "test_generated_failure",
+      "mode": {
+        "reuse": true,
+        "database": "fresh-database",
+        "observations": "observations-no-example-in-fresh-database.jsonl"
+      }
+    },
+    {
+      "id": "explicit-regression",
+      "target": "test_explicit_regression",
+      "mode": {
+        "reuse": true,
+        "database": "fresh-database",
+        "observations": "observations-explicit-regression.jsonl"
+      }
+    }
+  ],
+  "fast_check_state_and_replay": {
+    "source_sha256": "04bf4f2ac5c2bd2f6de79a5cc90c8bfcec3e044ab05bc845f634b5227710eef3",
+    "official_registry_metadata": {
+      "npm": "b267955978bb2c89fbb02168cc4bfe1854684879e357f4651d5812a4f12bf4d3",
+      "fast-check": "25e49d480defe8adadfc8c7b351dde3b8064daa3564f93f418e859ac5d2f31a8"
+    },
+    "npm_version": "12.2.3",
+    "npm_archive_integrity": "sha512-ovmNRRe76Jvcp1E6iOePQ6H9Zr4XMOrqgfaeGNhtRvP3XSl2Lo/a9C1N5/jRlLLrsqCem/omgGdZHpZ5a6yn1Q==",
+    "package_lock_sha256": "2a833cf1c3df6dd9472936119c303da374eefd7fcbf15a6f3b2e649f4ff1422c",
+    "packages": {
+      "fast-check": {
+        "version": "4.11.0",
+        "integrity": "sha512-V4Uc238rhQOdQlc+Gz7JG6SGBtrWnWL8d/6RyiBeCMcNKMhF6DZ0KkAVHJSyNV5r4lA0PmIpZ6iRpTVoz4qjoA=="
+      },
+      "pure-rand": {
+        "version": "8.4.2",
+        "integrity": "sha512-vvuOGgcuPJAirlHvuQw1TrOiw7ptaIXXmIbNuiNOY6lNGJJH49PQ1Kj4nd783nPdQhQdicgOjVI2yI/9BD6/Ng=="
+      }
+    },
+    "offline_lock_replay_identical": true,
+    "schema_version": 1,
+    "contract_sha256": "0ed17ce89d43ecab9ecb3f740ea7d4a26f0ad7beb8d81278a3b11108d950b19a",
+    "node_version": "26.13.1",
+    "seed": 60319,
+    "correct_cases": 120,
+    "defect_controls": {
+      "write-on-rejection": {
+        "seed": 60319,
+        "counterexample_path": "0:1:0:0:2:2:4",
+        "counterexample": [
+          {
+            "operation": "reserve",
+            "product": "red",
+            "units": 3
+          },
+          {
+            "operation": "reserve",
+            "product": "red",
+            "units": 2
+          }
+        ],
+        "runs_before_failure": 1,
+        "accepted_shrinks": 6,
+        "failed_check": "available stock"
+      },
+      "accept-over-release": {
+        "seed": 60319,
+        "counterexample_path": "0:1:0:2:3:2:2:3:3:3",
+        "counterexample": [
+          {
+            "operation": "release",
+            "product": "red",
+            "units": 1
+          },
+          {
+            "operation": "reserve",
+            "product": "red",
+            "units": 0
+          }
+        ],
+        "runs_before_failure": 1,
+        "accepted_shrinks": 9,
+        "failed_check": "operation outcome"
+      },
+      "reject-exact-fit": {
+        "seed": 60319,
+        "counterexample_path": "8:0:3",
+        "counterexample": [
+          {
+            "operation": "reserve",
+            "product": "red",
+            "units": 4
+          }
+        ],
+        "runs_before_failure": 9,
+        "accepted_shrinks": 2,
+        "failed_check": "operation outcome"
+      },
+      "accept-zero": {
+        "seed": 60319,
+        "counterexample_path": "2:2:1:2:2:1:1:0",
+        "counterexample": [
+          {
+            "operation": "reserve",
+            "product": "red",
+            "units": 0
+          }
+        ],
+        "runs_before_failure": 3,
+        "accepted_shrinks": 7,
+        "failed_check": "operation outcome"
+      },
+      "change-wrong-product": {
+        "seed": 60319,
+        "counterexample_path": "0:0:1:1",
+        "counterexample": [
+          {
+            "operation": "reserve",
+            "product": "red",
+            "units": 1
+          }
+        ],
+        "runs_before_failure": 1,
+        "accepted_shrinks": 3,
+        "failed_check": "available stock"
+      },
+      "expose-live-snapshot": {
+        "seed": 60319,
+        "counterexample_path": "0:0:1:1",
+        "counterexample": [
+          {
+            "operation": "reserve",
+            "product": "red",
+            "units": 1
+          }
+        ],
+        "runs_before_failure": 1,
+        "accepted_shrinks": 3,
+        "failed_check": "earlier snapshot"
+      }
+    },
+    "fresh_state_checks": 2,
+    "shared_state_rejected": true,
+    "counted_model_trials": 0
+  },
+  "fast_check_usage": "Copy the package files and inventory fixtures into a disposable directory. Run npm ci --ignore-scripts --no-audit --no-fund, then run node inventory-controls.mjs.",
+  "documentation": [
+    {
+      "url": "https://hypothesis.readthedocs.io/en/latest/how-to/suppress-healthchecks.html",
+      "native_sha256": "3d5e7557df8c4ebb91765189c9c2ff232fadb1dab9731e4be401dd7d0e04a474",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://hypothesis.readthedocs.io/en/latest/tutorial/replaying-failures.html",
+      "native_sha256": "3415dc4587fe26b1b7a18328b633e4e3f4abdecd44ac2cc4700f4aedb855a46c",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://fast-check.dev/docs/advanced/model-based-testing/",
+      "native_sha256": "2fb0bac4fd5ef2bbee651e201113975057a14601edee35e86cbb2d279fd4b1fc",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://fast-check.dev/docs/api/interfaces/Parameters/",
+      "native_sha256": "f5f100e3fe4acff53b3ace146232eb94cd43023f272babcb6eb27fa234d3befa",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "counted_model_trials": 0
+}

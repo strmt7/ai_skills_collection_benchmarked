@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "title": "Availability for an in-memory stock reservation service",
+  "initial_availability": {"red": 4, "blue": 3},
+  "operations": {
+    "reserve": "Reserve a positive whole number of units. Return true and lower availability when enough units are available.",
+    "release": "Release a positive whole number of reserved units. Return true and increase availability up to the product's initial stock."
+  },
+  "input_domain": {
+    "products": ["red", "blue"],
+    "requested_units": {"minimum": -1, "maximum": 6},
+    "maximum_operations_per_case": 30
+  },
+  "invariants": [
+    "A rejected operation returns false and leaves stock for both products unchanged.",
+    "An accepted operation changes only the requested product.",
+    "Read operations return snapshots whose contents stay stable after later operations.",
+    "Each generated case starts with the published initial availability."
+  ],
+  "oracle": "Track accepted signed movements as an event list. Derive each product's current availability from its initial stock and matching events.",
+  "purpose": "Functional qualification of generated input, replay and state isolation. The contract does not score a model or skill."
+}

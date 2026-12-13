@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "collection_source_revision": "228d74db416abaa26e5ccfd1333a974795c9c1cc",
+  "scope": "Original TestGenEval reporter on controlled paired log rosters.",
+  "source_sha256": {
+    "docs/benchmark-expansion.md": "8821893a56a22e891cac285697ac253b1969c9197fd127ffa487780eb88df7c7"
+  },
+  "artifacts": {
+    "controls.json": "756c190d3971571d14dade9ae4ee53c07eb0ccd66350d9da9d8ed750ba96ae8b",
+    "report-requirements.lock.txt": "71720104a5f16a09b41bb144089cfe8395c00c30601e5248013b79633dd4b96b"
+  },
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}

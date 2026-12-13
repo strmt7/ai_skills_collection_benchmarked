@@ -1560,7 +1560,6 @@
         "sha256": "5a18feebfa490bd1a2685a8ace44adc1bc3063da6fc4204b2703467ea0bccf44"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md.json",
         "included/improved/skills/wiki-changelog-evidence/LICENSE",
         "included/improved/skills/wiki-changelog-evidence/NOTICE.md",
@@ -1988,7 +1987,6 @@
         "sha256": "bc1538ed5b357a9f1ea7ab7ae9ee15e64441f6340188acc7bf80c0d31aa901de"
       },
       "sources": [
-        "docs/development-status.md",
         "tests/test_semantic_corpus.py",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/README.md",
@@ -1998,7 +1996,30 @@
         "tools/prepare_semantic_corpus.py",
         "tools/search_semantic_corpus.py"
       ]
+    },
+    {
+      "id": "property-testing-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-13/property-testing-replay/review.json",
+        "sha256": "a566fbe6fc6c279e2af95c8dd3f6276683500117651d11dcb64e1afe70460252"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/references/controls.md"
+      ]
+    },
+    {
+      "id": "testgeneval-reporter",
+      "review": {
+        "path": "artifacts/research/2026-12-13/testgeneval-reporter/review.json",
+        "sha256": "a180eaa92b4c03d17369e9c019259fc613e3562dbf05fcb8155274c08f84cdf7"
+      },
+      "sources": [
+        "docs/benchmark-expansion.md"
+      ]
     }
   ],
-  "history_sha256": "bf088f549834888a584ac4f706b72d7ee061353d8e19abe50f3e0cdccccfaf5e"
+  "history_sha256": "a79b4610233002aaf52c492381942064033f3b5681eb81744c27eff3b7fc99d8"
 }

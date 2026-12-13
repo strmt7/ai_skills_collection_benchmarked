@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "collection_source_revision": "228d74db416abaa26e5ccfd1333a974795c9c1cc",
+  "scope": "Property-testing oracle, fixture lifetime and cross-runtime replay.",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "cddc32d7e54aa8d482aed7f23af195ca697931b94533a43beaf2d90afd1bfc68",
+    "docs/development-status.md": "d8603e7c9c8b64384ba6eb2a67339ebb53d4ab45789a7d11b973de7585aaf3a1",
+    "included/improved/skills/property-testing-current/SKILL.md": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370",
+    "included/improved/skills/property-testing-current/references/controls.md": "7ddfdbf83d3a925a3ac7f48398f167505f6c628681941859078c257b0c0d2ab1"
+  },
+  "artifacts": {
+    "controls.json": "434277d774ce828a96c56b1c23bfe52ca450b883f6b932ac748ed300d0c6857c",
+    "hypothesis-replay-cases.py.txt": "cc78dd7a487b3a6332c8906e437e476def083e06efbcf8d78d63d9f702719a31",
+    "inventory-contract.json": "0ed17ce89d43ecab9ecb3f740ea7d4a26f0ad7beb8d81278a3b11108d950b19a",
+    "inventory-controls.mjs": "04bf4f2ac5c2bd2f6de79a5cc90c8bfcec3e044ab05bc845f634b5227710eef3",
+    "package-lock.json": "2a833cf1c3df6dd9472936119c303da374eefd7fcbf15a6f3b2e649f4ff1422c",
+    "package.json": "c2ff67367c8b1f5568d7d90ad6738e5e341c649acb6632370b5e70a472cca6ca"
+  },
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}

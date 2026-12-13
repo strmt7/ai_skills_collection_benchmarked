@@ -48,10 +48,17 @@ preserve each metric and outcome without a composite score. [TestEval paper](htt
 
 Recompute the results with `python tools/validate_testeval_calibration.py --check`.
 The manifest identifies the exact publisher revision, hand-authored controls
-and published evidence. The calibration used zero model attempts. TestGenEval
-provides a separate basis for future real-repository test authoring and completion
-studies. Its mutation evaluator and task split need their own qualification.
-[TestGenEval paper](https://arxiv.org/abs/2410.00752)
+and published evidence. The calibration used zero model attempts.
+
+The original TestGenEval reporter ran on pinned, controlled logs. It reported
+two predictions while aggregating metrics from one available evaluation log.
+Restoring the second log with failed attempts reduced reported mean full-file
+coverage from 50% to 25% and mean mutation score from 40% to 20%. The reporter
+also clipped a 40-point coverage decline to zero and excluded it from its
+passing-only average. Before a comparison, reconcile every planned attempt
+with its evaluation log and retain signed coverage differences alongside the
+publisher's original metrics. Execution and mutation grading for publisher
+tasks still require qualification. [Reporter controls](../artifacts/research/2026-12-13/testgeneval-reporter/review.json) · [TestGenEval paper](https://arxiv.org/abs/2410.00752)
 
 ## What changes in our experiments
 

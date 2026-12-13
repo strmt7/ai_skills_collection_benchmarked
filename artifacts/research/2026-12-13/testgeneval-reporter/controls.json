@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "scope": "The unmodified publisher reporter on controlled local evaluation logs.",
+  "publisher_sources": {
+    "revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d",
+    "resources": [
+      {
+        "path": "LICENSE",
+        "bytes": 19346,
+        "git_blob": "c657cab45c850057a63b3605897f5195f3c4ac02",
+        "raw_sha256": "3711f963c05d0be80d53e5923308a6dee31b203da23435c9cfb7c7b6e4dd5e19",
+        "native_response_sha256": "06dbed2a7e2fce3d9c8e87756ac5c5cef64012630c5d7ab0f86767ed04cffaeb"
+      },
+      {
+        "path": "Makefile.testgenevallite",
+        "bytes": 48609,
+        "git_blob": "cf8f2714c0a7759ab6bd6beb7a4c8606a03482df",
+        "raw_sha256": "8c34963dbdd18eb716e7f9acf1618ab420e6865c246427eb05a8288f79fd2bbb",
+        "native_response_sha256": "39e20468e33d82ab649e207bdb73fffa59943089136aa0bd57db643923ed23a3"
+      },
+      {
+        "path": "README.md",
+        "bytes": 4661,
+        "git_blob": "5993b865217f408a01ab78a7d4dea2767926f478",
+        "raw_sha256": "acd8387a7e5b47663f7812248f3b6f7f47caf22475f31976bc91f84c44e01b7a",
+        "native_response_sha256": "6192c333aaede9e8f96cf2921e42f3d4b3087d06379ed467ae78dd777cb4e93d"
+      },
+      {
+        "path": "generate_report.py",
+        "bytes": 4484,
+        "git_blob": "4c5cbe3fcdfd6a19370433ab0b4b670cdcfae4d1",
+        "raw_sha256": "7535f242e764d2dd7a08b74d46e1586721a872fa5151d1cfc748daf3febbf5de",
+        "native_response_sha256": "1e5f41e6eb6b018586cb6676727a4b39955407fd91c7d3c97278cb768affa3d4"
+      },
+      {
+        "path": "run_evaluation.py",
+        "bytes": 8156,
+        "git_blob": "15c5026ae001279f799940979ea3e186d30ca327",
+        "raw_sha256": "9c7f50b7308f5a680a4e5c97ef2d697a0f1fc300f0d14ee2433199526324f727",
+        "native_response_sha256": "2b9f15a0701f7d68e3703767d2396cd405a1c3bda6a291e0274a61a7609f038e"
+      }
+    ]
+  },
+  "reporter_dependencies": {
+    "revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d",
+    "helpers": [
+      {
+        "path": "swebench_docker/__init__.py",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "swebench_docker/constants.py",
+        "git_blob": "e1cfaac7f8df99bf15466a20400ddc09251f376b",
+        "sha256": "38602597875f9d36f858b7b3be5e41162fdfc7bbfbb3c770a237b0eb9380846a"
+      },
+      {
+        "path": "swebench_docker/swebench_utils.py",
+        "git_blob": "0adb523698c6a9e0cc52822f670a45c25be5cbc3",
+        "sha256": "51ecdb04c1846e631285e0c40a028f6a339f10198438ca06b4af235bc0bb8269"
+      },
+      {
+        "path": "swebench_docker/utils.py",
+        "git_blob": "2a084b6ede5c3a9460bed7edf0452e5061b558a7",
+        "sha256": "73a8f0b03a67fc9a6ffc30f565a90d4659b8beda048ee109d1f76940ba68f15e"
+      },
+      {
+        "path": "testgeneval.yaml",
+        "git_blob": "dd85a2cfcd6116fa3167c640654df17e7f0858ab",
+        "sha256": "3b1f10a36828026617ace201308c17f066b671100051e4dc0bfbe9265dd27220"
+      }
+    ]
+  },
+  "documentation": {
+    "url": "https://testgeneval.github.io/",
+    "native_sha256": "7d642607cd41daf7c515cf7d8d35d07bc8a9b38efaf583bba38e0d6198ec0902",
+    "provider_version": "0.9.6+catalog.portable1"
+  },
+  "inputs": {
+    "complete-logs/fixture__stock-001.report-qualification.eval.log": {
+      "sha256": "a8fc5a548df3ebe9d2ac162ea68c8cc8d7a7a379d9da80f6edf5a70570570bc9",
+      "utf8": ">>>>> Tests config full\n>>>>> Some Tests Failed\nAssertionError\nCoverageLOG: 99%\nMutationLOG: 98%\nTestsTime: 2\n>>>>> Tests config full\n>>>>> All Tests Passed\n>>>>> Unfiltered Tests Passed\nCoverageLOG: 40%\nMutationLOG: 30%\nTestsTime: 3\n>>>>> Tests config full\n>>>>> Tests Timed Out\nTest script run timed out\n>>>>> Tests config full\n>>>>> Some Tests Failed\nAssertionError\nCoverageLOG: 70%\nMutationLOG: 60%\nTestsTime: 4\n>>>>> Tests config full\n>>>>> All Tests Passed\n>>>>> Unfiltered Tests Passed\nCoverageLOG: 60%\nMutationLOG: 50%\nTestsTime: 5\n>>>>> Tests config last\n>>>>> All Tests Passed\nCoverageLOG: 25%\n"
+    },
+    "complete-logs/fixture__stock-002.report-qualification.eval.log": {
+      "sha256": "2dbf9fafe8dd9078d58abc76fcc0edd00977103ed5016b6ce7e9f731865102aa",
+      "utf8": ">>>>> Tests config full\n>>>>> Tests Errored\nSyntaxError\n>>>>> Tests config full\n>>>>> Tests Errored\nSyntaxError\n>>>>> Tests config full\n>>>>> Tests Errored\nSyntaxError\n>>>>> Tests config full\n>>>>> Tests Errored\nSyntaxError\n>>>>> Tests config full\n>>>>> Tests Errored\nSyntaxError\n"
+    },
+    "logs/fixture__stock-001.report-qualification.eval.log": {
+      "sha256": "a8fc5a548df3ebe9d2ac162ea68c8cc8d7a7a379d9da80f6edf5a70570570bc9",
+      "utf8": ">>>>> Tests config full\n>>>>> Some Tests Failed\nAssertionError\nCoverageLOG: 99%\nMutationLOG: 98%\nTestsTime: 2\n>>>>> Tests config full\n>>>>> All Tests Passed\n>>>>> Unfiltered Tests Passed\nCoverageLOG: 40%\nMutationLOG: 30%\nTestsTime: 3\n>>>>> Tests config full\n>>>>> Tests Timed Out\nTest script run timed out\n>>>>> Tests config full\n>>>>> Some Tests Failed\nAssertionError\nCoverageLOG: 70%\nMutationLOG: 60%\nTestsTime: 4\n>>>>> Tests config full\n>>>>> All Tests Passed\n>>>>> Unfiltered Tests Passed\nCoverageLOG: 60%\nMutationLOG: 50%\nTestsTime: 5\n>>>>> Tests config last\n>>>>> All Tests Passed\nCoverageLOG: 25%\n"
+    },
+    "predictions.jsonl": {
+      "sha256": "d82ba7a21bf44b44a508152faa56d160930427d8e350432ab25b8ad34c44e952",
+      "utf8": "{\"id\": \"fixture__stock-001\", \"instance_id\": \"fixture__stock-001\", \"model_name_or_path\": \"report-qualification\", \"preds\": {\"full\": [\"def test_case():\\n    assert value >= 0\", \"def test_case():\\n    assert value >= 0\", \"def test_case():\\n    assert value >= 0\", \"def test_case():\\n    assert value >= 0\", \"def test_case():\\n    assert value >= 0\"]}}\n{\"id\": \"fixture__stock-002\", \"instance_id\": \"fixture__stock-002\", \"model_name_or_path\": \"report-qualification\", \"preds\": {\"full\": [\"def test_case():\\n    assert value >= 0\", \"def test_case():\\n    assert value >= 0\", \"def test_case():\\n    assert value >= 0\", \"def test_case():\\n    assert value >= 0\", \"def test_case():\\n    assert value >= 0\"]}}\n"
+    },
+    "references.json": {
+      "sha256": "e6c92719bb5f96c99518d0d58224fd861fd9d9b351b7fc16f8e8128f0f5cc605",
+      "utf8": "[\n  {\n    \"id\": \"fixture__stock-001\",\n    \"baseline_covs\": {\n      \"last_minus_one\": 65,\n      \"last\": 72\n    },\n    \"preds_context\": {\n      \"last\": \"def test_available_stock():\\n    assert available >= 0\"\n    }\n  },\n  {\n    \"id\": \"fixture__stock-002\",\n    \"baseline_covs\": {\n      \"last_minus_one\": 65,\n      \"last\": 72\n    },\n    \"preds_context\": {\n      \"last\": \"def test_available_stock():\\n    assert available >= 0\"\n    }\n  }\n]\n"
+    }
+  },
+  "observations": {
+    "publisher_revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d",
+    "versions": {
+      "python": "3.13.18",
+      "datasets": "5.2.0",
+      "tqdm": "4.70.1"
+    },
+    "lock_sha256": "71720104a5f16a09b41bb144089cfe8395c00c30601e5248013b79633dd4b96b",
+    "input_files": {
+      "complete-logs/fixture__stock-001.report-qualification.eval.log": "a8fc5a548df3ebe9d2ac162ea68c8cc8d7a7a379d9da80f6edf5a70570570bc9",
+      "complete-logs/fixture__stock-002.report-qualification.eval.log": "2dbf9fafe8dd9078d58abc76fcc0edd00977103ed5016b6ce7e9f731865102aa",
+      "logs/fixture__stock-001.report-qualification.eval.log": "a8fc5a548df3ebe9d2ac162ea68c8cc8d7a7a379d9da80f6edf5a70570570bc9",
+      "predictions.jsonl": "d82ba7a21bf44b44a508152faa56d160930427d8e350432ab25b8ad34c44e952",
+      "references.json": "e6c92719bb5f96c99518d0d58224fd861fd9d9b351b7fc16f8e8128f0f5cc605"
+    },
+    "report_files": {
+      "report-qualification_full.json": "77e18cc05a721261e529796082b71c151f04617a5c1d87100b072e22fd36b7b9",
+      "report-qualification_report.json": "8204339bd5e22c7e7917e660f40d3faa94e2914f385c6732d3b815bb5764791c",
+      "report-qualification_summary.json": "cb18936c2b8de4737fae97541ed959fb2912e6ef90b9070b427d28461e7c62e8"
+    },
+    "summary": {
+      "repo": "all",
+      "total_predictions": 2,
+      "full_av_coverage": 50.0,
+      "full_av_pass_coverage": 50.0,
+      "full_av_mutation_score": 40.0,
+      "full_av_pass_mutation_score": 40.0,
+      "full_pass_at_1": 0.0,
+      "full_avg_pass_at_1": 0.0,
+      "full_unfiltered_pass_at_1": 0.0,
+      "full_pass_at_5": 1.0,
+      "full_avg_pass_at_5": 0.4,
+      "full_unfiltered_pass_at_5": 1.0,
+      "full_av_test_time": 2.6,
+      "full_av_mutation_uncertainty": -1,
+      "full_av_mutation_num": -1,
+      "last_av_coverage_imp_baseline": 0.0,
+      "last_av_pass_coverage_imp_baseline": -1,
+      "last_pass_at_1": 1.0,
+      "last_avg_pass_at_1": 1.0,
+      "last_av_test_time": -1,
+      "av_pred_full_loc": 2.0,
+      "av_pred_full_num_methods": 1.0,
+      "av_baseline_loc": 2.0,
+      "av_baseline_num_methods": 1.0
+    },
+    "present_log_rows": 1,
+    "complete_summary": {
+      "repo": "all",
+      "total_predictions": 2,
+      "full_av_coverage": 25.0,
+      "full_av_pass_coverage": 50.0,
+      "full_av_mutation_score": 20.0,
+      "full_av_pass_mutation_score": 40.0,
+      "full_pass_at_1": 0.0,
+      "full_avg_pass_at_1": 0.0,
+      "full_unfiltered_pass_at_1": 0.0,
+      "full_pass_at_5": 0.5,
+      "full_avg_pass_at_5": 0.2,
+      "full_unfiltered_pass_at_5": 0.5,
+      "full_av_test_time": 2.6,
+      "full_av_mutation_uncertainty": -1,
+      "full_av_mutation_num": -1,
+      "last_av_coverage_imp_baseline": 0.0,
+      "last_av_pass_coverage_imp_baseline": -1,
+      "last_pass_at_1": 1.0,
+      "last_avg_pass_at_1": 1.0,
+      "last_av_test_time": -1,
+      "av_pred_full_loc": 2.0,
+      "av_pred_full_num_methods": 1.0,
+      "av_baseline_loc": 2.0,
+      "av_baseline_num_methods": 1.0
+    },
+    "complete_log_rows": 2,
+    "complete_report_files": {
+      "report-qualification_full.json": "919aef3110f9c5def68a5f2b34e4bfcf6f15e6e397b3022b8f54c0484b8292b0",
+      "report-qualification_report.json": "bf47ba1196e9a5ed6a031fd256c075be569fc4f2999b4e4647b39be11ee36da5",
+      "report-qualification_summary.json": "2b5accea201527b5300a414c72c1f19ece739c3f522a35946b8d6f8132fcc351"
+    },
+    "raw_last_coverage": 25.0,
+    "last_baseline_coverage": 65,
+    "native_temp_removed": true,
+    "docker_evaluation_executed": false,
+    "counted_model_trials": 0
+  },
+  "reporter_entrypoint": "generate_report.py",
+  "reporter_replay": "Materialize the recorded inputs under inputs/ and create the output directory. Run the pinned publisher reporter with --swe_bench_tasks inputs/references.json --predictions_path inputs/predictions.jsonl --log_dir inputs/logs --output_dir reports. Use inputs/complete-logs for the second roster.",
+  "expected_metrics": {
+    "paired_task_rows": 2,
+    "complete_full_coverage": 25,
+    "complete_full_mutation_score": 20,
+    "partial_full_coverage": 50,
+    "partial_full_mutation_score": 40,
+    "last_signed_coverage_delta": -40
+  },
+  "counted_model_trials": 0
+}

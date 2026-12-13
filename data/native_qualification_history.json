@@ -2601,6 +2601,7 @@
         "sha256": "5a18feebfa490bd1a2685a8ace44adc1bc3063da6fc4204b2703467ea0bccf44"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-history.md",
         "docs/development-status.md"
       ]
@@ -3034,6 +3035,15 @@
       "review": {
         "path": "artifacts/research/2026-12-13/uv-01315-managed/review.json",
         "sha256": "2b9ba4c5f1e8cb6296106c8dd7d4b588cea9456a58c47660577fb3577eb90a2c"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-13/scoped-semantic-inventory/review.json",
+        "sha256": "bc1538ed5b357a9f1ea7ab7ae9ee15e64441f6340188acc7bf80c0d31aa901de"
       },
       "superseded_sources": [
         "docs/development-status.md"
