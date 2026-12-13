@@ -1,0 +1,88 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+root = Path.cwd()
+phase = Path(sys.argv[1]).resolve(strict=True)
+output = phase / sys.argv[2]
+prepared = phase / "prepared"
+sys.path.insert(0, str(root / "tools"))
+from _native_benchmark_runtime import ContainerLease, DockerClient, LeaseResources, stage_inputs, write_json
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+seal = json.loads((prepared / "input-seal.json").read_bytes())
+for name, sha in seal.items():
+    assert digest((prepared / name).read_bytes()) == sha
+source_map = json.loads((prepared / "publisher-sources.json").read_bytes())
+packet = {
+    relative: (prepared / relative).read_bytes()
+    for relative in ("publisher-sources.json", "task-instance.json", "specification.json")
+}
+for name, record in source_map["files"].items():
+    rel = "publisher/" + name
+    data = (prepared / rel).read_bytes()
+    assert digest(data) == record["sha256"]
+    packet[rel] = data
+packet["launch.py"] = (phase / "launch-original-grader.py").read_bytes()
+output.mkdir()
+client = DockerClient(root, output / "docker", phase / "docker-runtime.json")
+lease = ContainerLease(client, output / "grader.lease.json", seconds=540,
+                       resources=LeaseResources(memory_bytes=1536 * 1024**2, tmpfs_bytes=128 * 1024**2,
+                                                pids_limit=96, executable_workspace=True,
+                                                repository_workspace=True, repository_bytes=256 * 1024**2,
+                                                repository_executable=True, cpu_count=2))
+try:
+    identity = lease.create()
+    lease.start()
+    packet_digest = stage_inputs(lease, output / "packet", packet, maximum_bytes=256 * 1024)
+    receipt = client.capture("original-grader", [
+        "container", "exec", "--user=0:0", identity,
+        "python", "-I", "-B", "/tmp/benchmark-inputs/launch.py",
+    ], timeout=460)
+    console = receipt.stdout.read_bytes().decode("utf-8", errors="replace")
+    errors = receipt.stderr.read_bytes().decode("utf-8", errors="replace")
+    log_name = "catalog-native-heading-depth-control.independent-scripted-controls.full.eval.log"
+    captured_log = client.capture("original-log", [
+        "container", "exec", "--user=0:0", identity,
+        "cat", "/tmp/testgeneval-logs/" + log_name,
+    ], timeout=20)
+    log = captured_log.stdout.read_bytes()
+    if log:
+        (output / log_name).write_bytes(log)
+    write_json(output / "native-execution.json", {
+        "grader_process": receipt.process, "log_process": captured_log.process,
+        "image_id": client.image_id, "image_reference": client.reference,
+        "source_revision": source_map["revision"],
+        "log_path": log_name if log else None, "log_sha256": digest(log),
+        "stdout_sha256": digest(receipt.stdout.read_bytes()),
+        "stderr_sha256": digest(receipt.stderr.read_bytes()),
+        "input_packet_sha256": packet_digest,
+        "input_seal_sha256": digest((prepared / "input-seal.json").read_bytes()),
+        "launch_code_sha256": digest(packet["launch.py"]),
+        "completion_marker": "Evaluation succeeded" in console + errors,
+        "input_scope": "independent synthetic controls, no publisher task rows",
+        "model_attempts": 0,
+    })
+    for name in ("exit_code", "termination_reason", "job_active_processes_after_cleanup"):
+        expected = 0 if name != "termination_reason" else None
+        if receipt.process[name] != expected or captured_log.process[name] != expected:
+            raise RuntimeError(f"Publisher process did not complete as expected. Check {receipt.label} and the admitted lease logs.")
+    if "Evaluation succeeded" not in console + errors or not log:
+        raise RuntimeError("The publisher did not provide both its success marker and the expected log.")
+finally:
+    lease.close()
+    assert not client.ids(lease.token)
+    write_json(output / "cleanup.json", {
+        "lease_stage": lease.record["stage"], "owned_containers_after_cleanup": 0,
+        "owned_client_processes_after_cleanup": sum(
+            row["process"]["job_active_processes_after_cleanup"] for row in client.records
+        ),
+    })
+print(json.dumps({"completed": True, "image_id": client.image_id, "report": str(output / "native-execution.json"),
+                  "log_bytes": len(log), "expected_configuration_rows": 5}), flush=True)

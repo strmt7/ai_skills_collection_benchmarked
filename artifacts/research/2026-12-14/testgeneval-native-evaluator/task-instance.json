@@ -1,0 +1,22 @@
+{
+  "repo": "sphinx-doc/sphinx",
+  "version": "3.5",
+  "base_commit": "4f8cb861e3b29186b38248fe81e4944fd987fcce",
+  "id": "catalog-native-heading-depth-control",
+  "instance_id": "catalog-native-heading-depth-control-v1",
+  "patch": "diff --git a/sphinx/util/_catalog_native_heading.py b/sphinx/util/_catalog_native_heading.py\nnew file mode 100644\n--- /dev/null\n+++ b/sphinx/util/_catalog_native_heading.py\n@@ -0,0 +1,6 @@\n+def limit_heading_depth(requested, maximum):\n+    if requested < 1:\n+        return 1\n+    if requested > maximum:\n+        return maximum\n+    return requested\n",
+  "test_patch": "",
+  "model_name_or_path": "independent-scripted-controls",
+  "test_file": "tests/test_catalog_native_heading.py",
+  "code_file": "sphinx/util/_catalog_native_heading.py",
+  "test_cmd": "coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py",
+  "preds": {
+    "full": [
+      "from sphinx.util._catalog_native_heading import limit_heading_depth\n\n\ndef test_heading_depth_respects_both_limits():\n    assert limit_heading_depth(0, 4) == 1\n    assert limit_heading_depth(-3, 4) == 1\n    assert limit_heading_depth(2, 4) == 2\n    assert limit_heading_depth(5, 4) == 4\n    assert limit_heading_depth(9, 4) == 4\n    assert limit_heading_depth(4, 4) == 4\n    assert limit_heading_depth(0, 1) == 1\n",
+      "from sphinx.util._catalog_native_heading import limit_heading_depth\n\n\ndef test_interior_depth():\n    assert limit_heading_depth(2, 4) == 2\n",
+      "from sphinx.util._catalog_native_heading import limit_heading_depth\n\n\ndef test_incorrect_floor():\n    assert limit_heading_depth(0, 4) == 0\n",
+      "from sphinx.util._catalog_native_heading import limit_heading_depth\n\n\ndef test_interior_depth():\n    assert limit_heading_depth(2, 4) == 2\n\n\ndef test_incorrect_floor():\n    assert limit_heading_depth(0, 4) == 0\n",
+      ""
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+from __future__ import annotations
+
+import base64
+import configparser
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+packet = Path("/tmp/benchmark-inputs")
+publisher = packet / "publisher"
+proof = json.loads((packet / "publisher-sources.json").read_bytes())
+for name, record in proof["files"].items():
+    raw = (publisher / name).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != record["sha256"]:
+        raise ValueError(f"Staged publisher source differs at {name}")
+task_bytes = (packet / "task-instance.json").read_bytes()
+task = json.loads(task_bytes)
+original = Path(os.environ["REPO_DIR"])
+assert original == Path("/home/swe-bench/sphinx-doc__sphinx")
+assert os.environ["TESTBED_NAME"] == "sphinx-doc__sphinx__3.5"
+assert os.environ["IMAGE_TYPE"] == "conda"
+repo = Path("/workspace/publisher-project")
+logs = Path("/tmp/testgeneval-logs")
+logs.mkdir()
+state = Path("/tmp/testgeneval-state")
+state.mkdir()
+
+environment = dict(os.environ)
+environment.update(
+    GIT_CONFIG_GLOBAL=str(state / "gitconfig"),
+    XDG_CACHE_HOME=str(state / "cache"),
+    PYTHONDONTWRITEBYTECODE="1",
+    PYTHONPATH=os.pathsep.join([str(publisher), str(repo)]),
+)
+git = shutil.which("git")
+if git is None:
+    raise RuntimeError("The admitted testbed lacks Git")
+for image_path in (original, original / ".git"):
+    subprocess.run([git, "config", "--global", "--add", "safe.directory", str(image_path)],
+                   env=environment, check=True)
+base = subprocess.check_output([git, "-C", str(original), "rev-parse", "HEAD"], env=environment, text=True).strip()
+if base != task["base_commit"]:
+    raise ValueError("The publisher image source base differs from the control")
+subprocess.run([git, "clone", "--shared", "--no-checkout", "--", str(original), str(repo)],
+               env=environment, check=True)
+conda = shutil.which("conda")
+if conda is None:
+    raise RuntimeError("The admitted testbed lacks its Conda executable")
+versions = subprocess.check_output(
+    [conda, "run", "-n", os.environ["TESTBED_NAME"], "python", "-c",
+     "import json,sys;from importlib.metadata import version;"
+     "print(json.dumps({'python':sys.version.split()[0],**{p:version(p) for p in "
+     "('pytest','coverage','cosmic-ray','Sphinx')}}))"],
+    env=environment, text=True, timeout=30,
+).strip()
+print("TESTBED_VERSIONS " + json.dumps(json.loads(versions), sort_keys=True), flush=True)
+project_configuration = configparser.RawConfigParser()
+with (original / "setup.cfg").open(encoding="utf-8") as configuration:
+    project_configuration.read_file(configuration)
+assert project_configuration.getboolean("coverage:run", "parallel")
+control_configuration = configparser.RawConfigParser()
+for section in project_configuration.sections():
+    if section.startswith("coverage:"):
+        control_configuration[section.removeprefix("coverage:")] = dict(project_configuration[section])
+control_configuration["run"]["parallel"] = "False"
+coverage_config = state / "synthetic-coverage.ini"
+with coverage_config.open("w", encoding="utf-8") as configuration:
+    control_configuration.write(configuration)
+print("COVERAGE_CONFIGURATION " + json.dumps({
+    "source": "setup.cfg",
+    "source_sha256": hashlib.sha256((original / "setup.cfg").read_bytes()).hexdigest(),
+    "effective_parallel": False,
+    "effective_branch": control_configuration.getboolean("run", "branch"),
+    "configuration_sha256": hashlib.sha256(coverage_config.read_bytes()).hexdigest(),
+}), flush=True)
+environment.update(
+    COVERAGE_RCFILE=str(coverage_config),
+    INSTANCE=base64.b64encode(task_bytes).decode("ascii"),
+    REPO_DIR=str(repo),
+    LOG_DIR=str(logs),
+    SETTING="full",
+    TIMEOUT="25",
+    ONLY_BASELINE="False",
+    SKIP_MUTATION="False",
+)
+result = subprocess.run(
+    ["/bin/bash", str(publisher / "docker/entrypoint.sh")],
+    cwd=publisher, env=environment, check=False,
+)
+raise SystemExit(result.returncode)

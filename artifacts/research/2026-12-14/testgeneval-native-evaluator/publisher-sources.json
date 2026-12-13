@@ -1,0 +1,55 @@
+{
+  "revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d",
+  "files": {
+    "LICENSE": {
+      "git_blob": "c657cab45c850057a63b3605897f5195f3c4ac02",
+      "sha256": "3711f963c05d0be80d53e5923308a6dee31b203da23435c9cfb7c7b6e4dd5e19",
+      "bytes": 19346
+    },
+    "docker/entrypoint.sh": {
+      "git_blob": "1829cac8f7d75aac084bb2b9765fdbbd53f42e83",
+      "sha256": "a201c7a80a9002bc0d21033d04ea7e3a3fcb1fb90b7c1a25fe7a091fb04a6c61",
+      "bytes": 96
+    },
+    "generate_report.py": {
+      "git_blob": "4c5cbe3fcdfd6a19370433ab0b4b670cdcfae4d1",
+      "sha256": "7535f242e764d2dd7a08b74d46e1586721a872fa5151d1cfc748daf3febbf5de",
+      "bytes": 4484
+    },
+    "run_evaluation.py": {
+      "git_blob": "15c5026ae001279f799940979ea3e186d30ca327",
+      "sha256": "9c7f50b7308f5a680a4e5c97ef2d697a0f1fc300f0d14ee2433199526324f727",
+      "bytes": 8156
+    },
+    "swebench_docker/__init__.py": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "swebench_docker/constants.py": {
+      "git_blob": "e1cfaac7f8df99bf15466a20400ddc09251f376b",
+      "sha256": "38602597875f9d36f858b7b3be5e41162fdfc7bbfbb3c770a237b0eb9380846a",
+      "bytes": 27132
+    },
+    "swebench_docker/context_manager.py": {
+      "git_blob": "067dda2756038854a9ef4265921fa3f6b738e69b",
+      "sha256": "c435499c0fa2270fd66fa57052b24403f658248d2f982f7ab8bed316998b3dd6",
+      "bytes": 23256
+    },
+    "swebench_docker/evaluate_instance.py": {
+      "git_blob": "ea357df600296a799fd621f433d5069826d70d5d",
+      "sha256": "13b86e82657efe5588bc59e68179e4e918ca145e44dc0bc4bea5dccda70599c1",
+      "bytes": 15839
+    },
+    "swebench_docker/run_docker.py": {
+      "git_blob": "635c7066eb864a56ee3226c8effbebb017f95e15",
+      "sha256": "865eaff3c77a1d39dce48f237f6f4d37dbad90df63cb77a0b136f2a3e2595bf2",
+      "bytes": 5672
+    },
+    "swebench_docker/swebench_utils.py": {
+      "git_blob": "0adb523698c6a9e0cc52822f670a45c25be5cbc3",
+      "sha256": "51ecdb04c1846e631285e0c40a028f6a339f10198438ca06b4af235bc0bb8269",
+      "bytes": 20487
+    }
+  }
+}

@@ -57,8 +57,19 @@ coverage from 50% to 25% and mean mutation score from 40% to 20%. The reporter
 also clipped a 40-point coverage decline to zero and excluded it from its
 passing-only average. Before a comparison, reconcile every planned attempt
 with its evaluation log and retain signed coverage differences alongside the
-publisher's original metrics. Execution and mutation grading for publisher
-tasks still require qualification. [Reporter controls](../artifacts/research/2026-12-13/testgeneval-reporter/review.json) · [TestGenEval paper](https://arxiv.org/abs/2410.00752)
+publisher's original metrics. [Reporter controls](../artifacts/research/2026-12-13/testgeneval-reporter/review.json) · [TestGenEval paper](https://arxiv.org/abs/2410.00752)
+
+The original evaluator ran five independently scripted cases twice in a
+digest-pinned Sphinx testbed. Complete and interior-only assertions scored
+100% and 60% coverage, and 83.33% and 50% mutation, against the same code.
+Three submissions passed after filtering and two passed before filtering.
+The incomplete control returned exit zero and was parsed as `Success` after
+the log stopped at a coverage error. The original aggregation also included
+missing-value markers when it averaged mutation uncertainty. Require the
+grader's completion evidence and the frozen attempt count, preserve filtered
+and unfiltered outcomes, and report denominators for measured values. The
+publisher's development tasks and comparative model trials still require
+separate admission. [Native evaluator controls](../artifacts/research/2026-12-14/testgeneval-native-evaluator/review.json) · [Reproduction](../artifacts/research/2026-12-14/testgeneval-native-evaluator/REPRODUCE.md)
 
 ## What changes in our experiments
 

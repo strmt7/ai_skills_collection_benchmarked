@@ -1,0 +1,40 @@
+{
+  "assertion_outcomes_by_attempt": [
+    [
+      true
+    ],
+    [
+      true
+    ],
+    [
+      false
+    ],
+    [
+      true,
+      false
+    ],
+    []
+  ],
+  "mutant_survival_by_strong_and_weak": {
+    "lower-bound-deleted": [
+      false,
+      true
+    ],
+    "incorrect-lower-value": [
+      false,
+      true
+    ],
+    "incorrect-upper-value": [
+      false,
+      true
+    ],
+    "upper-branch-delayed": [
+      false,
+      true
+    ],
+    "interior-value-shifted": [
+      false,
+      false
+    ]
+  }
+}

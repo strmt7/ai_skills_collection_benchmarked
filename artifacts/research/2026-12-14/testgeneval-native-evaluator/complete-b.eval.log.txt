@@ -1,0 +1,727 @@
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Task Metadata:
+	- Instance ID: catalog-native-heading-depth-control-v1
+	- Testbed: sphinx-doc__sphinx__3.5
+	- Evaluation Model: independent-scripted-controls
+	- Python version: Python 3.11.8
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: git config --global --add safe.directory /workspace/publisher-project 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: git -c advice.detachedHead=false checkout 4f8cb861e3b29186b38248fe81e4944fd987fcce 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+HEAD is now at 4f8cb861e Bump version
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running pre-test command: sed -i 's/pytest/pytest -rA/' tox.ini 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/pytest/pytest -rA/' tox.ini 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": true, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+Pre-installation Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/pytest/pytest -rA/' tox.ini
+Std. Output: 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running pre-test command: sed -i 's/Jinja2>=2.3/Jinja2<3.0/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/Jinja2>=2.3/Jinja2<3.0/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": true, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+Pre-installation Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/Jinja2>=2.3/Jinja2<3.0/' setup.py
+Std. Output: 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running pre-test command: sed -i 's/sphinxcontrib-applehelp/sphinxcontrib-applehelp<=1.0.7/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/sphinxcontrib-applehelp/sphinxcontrib-applehelp<=1.0.7/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": true, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+Pre-installation Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/sphinxcontrib-applehelp/sphinxcontrib-applehelp<=1.0.7/' setup.py
+Std. Output: 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running pre-test command: sed -i 's/sphinxcontrib-devhelp/sphinxcontrib-devhelp<=1.0.5/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/sphinxcontrib-devhelp/sphinxcontrib-devhelp<=1.0.5/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": true, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+Pre-installation Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/sphinxcontrib-devhelp/sphinxcontrib-devhelp<=1.0.5/' setup.py
+Std. Output: 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running pre-test command: sed -i 's/sphinxcontrib-qthelp/sphinxcontrib-qthelp<=1.0.6/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/sphinxcontrib-qthelp/sphinxcontrib-qthelp<=1.0.6/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": true, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+Pre-installation Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/sphinxcontrib-qthelp/sphinxcontrib-qthelp<=1.0.6/' setup.py
+Std. Output: 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running pre-test command: sed -i 's/alabaster>=0.7,<0.8/alabaster>=0.7,<0.7.12/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/alabaster>=0.7,<0.8/alabaster>=0.7,<0.7.12/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": true, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+Pre-installation Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/alabaster>=0.7,<0.8/alabaster>=0.7,<0.7.12/' setup.py
+Std. Output: 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running pre-test command: sed -i "s/'packaging',/'packaging', 'markupsafe<=2.0.1',/" setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5  sed -i "s/'packaging',/'packaging', 'markupsafe<=2.0.1',/" setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": true, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+Pre-installation Command: conda run -n sphinx-doc__sphinx__3.5  sed -i "s/'packaging',/'packaging', 'markupsafe<=2.0.1',/" setup.py
+Std. Output: 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running pre-test command: sed -i 's/sphinxcontrib-htmlhelp/sphinxcontrib-htmlhelp<=2.0.4/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/sphinxcontrib-htmlhelp/sphinxcontrib-htmlhelp<=2.0.4/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": true, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+Pre-installation Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/sphinxcontrib-htmlhelp/sphinxcontrib-htmlhelp<=2.0.4/' setup.py
+Std. Output: 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running pre-test command: sed -i 's/sphinxcontrib-serializinghtml/sphinxcontrib-serializinghtml<=1.1.9/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/sphinxcontrib-serializinghtml/sphinxcontrib-serializinghtml<=1.1.9/' setup.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": true, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+Pre-installation Command: conda run -n sphinx-doc__sphinx__3.5  sed -i 's/sphinxcontrib-serializinghtml/sphinxcontrib-serializinghtml<=1.1.9/' setup.py
+Std. Output: 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: git diff > /workspace/temp_catalog-native-heading-depth-control-v1_gold_init.patch 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": true, "shell": true, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: git apply -v /workspace/temp_catalog-native-heading-depth-control-v1_gold.patch 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+Checking patch sphinx/util/_catalog_native_heading.py...
+Applied patch sphinx/util/_catalog_native_heading.py cleanly.
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Apply patch successful (gold) 
+>>>>> Applied Patch (gold)
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+.                                                                        [100%]
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:45
+  /workspace/publisher-project/sphinx/util/docutils.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/registry.py:22
+  /workspace/publisher-project/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+  /home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/directives/patches.py:14
+  /workspace/publisher-project/sphinx/directives/patches.py:14: DeprecationWarning: The `docutils.parsers.rst.directive.html` module will be removed in Docutils 2.0. Since Docutils 0.18, the "Meta" node is defined in `docutils.parsers.rst.directives.misc`.
+    from docutils.parsers.rst.directives import html, images, tables
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 7 warnings in 0.02s
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] TestsTime: 0.7242245674133301 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Test script run successful 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing coverage 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing cache 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Tests configfull pred
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Test Script: conda run -n sphinx-doc__sphinx__3.5  coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py;
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+.                                                                        [100%]
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:45
+  /workspace/publisher-project/sphinx/util/docutils.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/registry.py:22
+  /workspace/publisher-project/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+  /home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/directives/patches.py:14
+  /workspace/publisher-project/sphinx/directives/patches.py:14: DeprecationWarning: The `docutils.parsers.rst.directive.html` module will be removed in Docutils 2.0. Since Docutils 0.18, the "Meta" node is defined in `docutils.parsers.rst.directives.misc`.
+    from docutils.parsers.rst.directives import html, images, tables
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 7 warnings in 0.02s
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] TestsTime: 0.7494122982025146 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+>>>>> All Tests Passed
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Current Working Directory: /workspace/publisher-project 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 coverage json -o coverage.json 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+Wrote JSON report to coverage.json
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+CoverageLOG: 100.0%
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running mutation testing 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cosmic-ray init mutation.toml mutation.sqlite 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cosmic-ray exec mutation.toml mutation.sqlite 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 3600} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cr-rate mutation.sqlite --estimate --confidence 95.0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+16.67 16.67 16.67
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cr-report mutation.sqlite 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+[job-id] 9d67554344d3449fa2e88fb75b16e5d6
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_Eq 0
+worker outcome: normal, test outcome: killed
+[job-id] e8e3f95d7b7543a88346191fb9edd966
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_NotEq 0
+worker outcome: normal, test outcome: killed
+[job-id] 3a03e8c808dc46a6aaf14855d24b7996
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_LtE 0
+worker outcome: normal, test outcome: survived
+[job-id] f2f73e28202e40588146031d6c69423b
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_Gt 0
+worker outcome: normal, test outcome: killed
+[job-id] 25fd3be5113a48a987cbd2bb5ecdd26c
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_GtE 0
+worker outcome: normal, test outcome: killed
+[job-id] 1f1d86978a3f42e0a2bfb64045880659
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_Eq 0
+worker outcome: normal, test outcome: killed
+[job-id] 466a4b0b99ba4d6ebe9f8b314f617260
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_NotEq 0
+worker outcome: normal, test outcome: killed
+[job-id] 4b727ac1d7c74f8cbe1e48a05caa0b70
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_Lt 0
+worker outcome: normal, test outcome: killed
+[job-id] 5b4dcf3a4ce94548b6407bbf8ae2c75f
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_LtE 0
+worker outcome: normal, test outcome: killed
+[job-id] aba4e9b5e8ea4fb19707bca4a9f6b0e0
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_GtE 0
+worker outcome: normal, test outcome: survived
+[job-id] 1428da945462480cb5f91daa61996875
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_Is 0
+worker outcome: normal, test outcome: killed
+[job-id] 6d6bc15e8d014a618d9c7b5db53c2d03
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_IsNot 0
+worker outcome: normal, test outcome: killed
+[job-id] 58bec06edec345a497c7907b6022ecad
+sphinx/util/_catalog_native_heading.py core/AddNot 0
+worker outcome: normal, test outcome: killed
+[job-id] 4e4b7bacdc614df6b912690fabdd85d5
+sphinx/util/_catalog_native_heading.py core/AddNot 1
+worker outcome: normal, test outcome: killed
+[job-id] fb784db1398745e4b88b2e016a9fcc09
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 0
+worker outcome: normal, test outcome: survived
+[job-id] deed6af1edc04eb5a6d27fa8c19ae3c7
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 1
+worker outcome: normal, test outcome: killed
+[job-id] 3fac784cbc114031a37808b784b8601c
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 2
+worker outcome: normal, test outcome: killed
+[job-id] ad38bed160d841da88d08079d76f646e
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 3
+worker outcome: normal, test outcome: killed
+total jobs: 18
+complete: 18 (100.00%)
+surviving mutants: 3 (16.67%)
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+MutationNum: 18 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+MutationLOG: 83.33% 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+MutationUncertainty: 0.0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Test script run successful 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing coverage 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing cache 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Unfiltered Tests Passed 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+.                                                                        [100%]
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:45
+  /workspace/publisher-project/sphinx/util/docutils.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/registry.py:22
+  /workspace/publisher-project/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+  /home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/directives/patches.py:14
+  /workspace/publisher-project/sphinx/directives/patches.py:14: DeprecationWarning: The `docutils.parsers.rst.directive.html` module will be removed in Docutils 2.0. Since Docutils 0.18, the "Meta" node is defined in `docutils.parsers.rst.directives.misc`.
+    from docutils.parsers.rst.directives import html, images, tables
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 7 warnings in 0.02s
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] TestsTime: 0.7268259525299072 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Test script run successful 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing coverage 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing cache 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Tests configfull pred
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Test Script: conda run -n sphinx-doc__sphinx__3.5  coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py;
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+.                                                                        [100%]
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:45
+  /workspace/publisher-project/sphinx/util/docutils.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/registry.py:22
+  /workspace/publisher-project/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+  /home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/directives/patches.py:14
+  /workspace/publisher-project/sphinx/directives/patches.py:14: DeprecationWarning: The `docutils.parsers.rst.directive.html` module will be removed in Docutils 2.0. Since Docutils 0.18, the "Meta" node is defined in `docutils.parsers.rst.directives.misc`.
+    from docutils.parsers.rst.directives import html, images, tables
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 7 warnings in 0.01s
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] TestsTime: 0.7312178611755371 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+>>>>> All Tests Passed
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Current Working Directory: /workspace/publisher-project 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 coverage json -o coverage.json 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+Wrote JSON report to coverage.json
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+CoverageLOG: 60.0%
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running mutation testing 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cosmic-ray init mutation.toml mutation.sqlite 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cosmic-ray exec mutation.toml mutation.sqlite 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 3600} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cr-rate mutation.sqlite --estimate --confidence 95.0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+50.00 50.00 50.00
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cr-report mutation.sqlite 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+[job-id] 5dc8cc4f5ca946459ae80d160e49e6e6
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_Eq 0
+worker outcome: normal, test outcome: survived
+[job-id] ad311b22f3d448f7a6fa06e1cd8578f3
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_NotEq 0
+worker outcome: normal, test outcome: killed
+[job-id] d5b24776e20e4d3493ed994ddcf0309c
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_LtE 0
+worker outcome: normal, test outcome: survived
+[job-id] 70fe42147cc94ae6b62ff3257391d340
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_Gt 0
+worker outcome: normal, test outcome: killed
+[job-id] 7bbf2da337624ada828229d6c7a9cdf8
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_GtE 0
+worker outcome: normal, test outcome: killed
+[job-id] 4a25bf1455c048c8a1ace7943bee25dd
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_Eq 0
+worker outcome: normal, test outcome: survived
+[job-id] f5a8de46a26b43c78d1358a78c018527
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_NotEq 0
+worker outcome: normal, test outcome: killed
+[job-id] 76dbb9bfcb664a439a9a602da02274ae
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_Lt 0
+worker outcome: normal, test outcome: killed
+[job-id] 647c441e21c14b63b4ec4d0a5cab48d5
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_LtE 0
+worker outcome: normal, test outcome: killed
+[job-id] 6bc0afb622e24d5f92e3f6bef30be7f8
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_GtE 0
+worker outcome: normal, test outcome: survived
+[job-id] adfaffd3923040da80e7312f7a0318db
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_Is 0
+worker outcome: normal, test outcome: survived
+[job-id] c2b8748a4a744467871948dfb07345fa
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_IsNot 0
+worker outcome: normal, test outcome: killed
+[job-id] 906df2937a2045478b90ea34700fdc0d
+sphinx/util/_catalog_native_heading.py core/AddNot 0
+worker outcome: normal, test outcome: killed
+[job-id] c4377a89b1c0410fbd47396440ad0b6e
+sphinx/util/_catalog_native_heading.py core/AddNot 1
+worker outcome: normal, test outcome: killed
+[job-id] fa7dbb39acd7477d9028dd6e4460b9de
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 0
+worker outcome: normal, test outcome: survived
+[job-id] ec27ca4f7a46404c9a59494951717f54
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 1
+worker outcome: normal, test outcome: survived
+[job-id] 844e52c0c89e4f04be9486335fbf4c7e
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 2
+worker outcome: normal, test outcome: survived
+[job-id] 86bc9db980bd46c49c9ff9aa7430b431
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 3
+worker outcome: normal, test outcome: survived
+total jobs: 18
+complete: 18 (100.00%)
+surviving mutants: 9 (50.00%)
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+MutationNum: 18 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+MutationLOG: 50.0% 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+MutationUncertainty: 0.0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Test script run successful 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing coverage 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing cache 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Unfiltered Tests Passed 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ERROR conda.cli.main_run:execute(124): `conda run coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py` failed. (See above for error)
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_incorrect_floor _____________________________
+
+    def test_incorrect_floor():
+>       assert limit_heading_depth(0, 4) == 0
+E       assert 1 == 0
+E        +  where 1 = limit_heading_depth(0, 4)
+
+tests/test_catalog_native_heading.py:6: AssertionError
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:45
+  /workspace/publisher-project/sphinx/util/docutils.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/registry.py:22
+  /workspace/publisher-project/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+  /home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/directives/patches.py:14
+  /workspace/publisher-project/sphinx/directives/patches.py:14: DeprecationWarning: The `docutils.parsers.rst.directive.html` module will be removed in Docutils 2.0. Since Docutils 0.18, the "Meta" node is defined in `docutils.parsers.rst.directives.misc`.
+    from docutils.parsers.rst.directives import html, images, tables
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_catalog_native_heading.py::test_incorrect_floor - assert 1 ...
+1 failed, 7 warnings in 0.04s
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 1 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] TestsTime: 0.7291483879089355 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Test script run successful 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing coverage 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing cache 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Tests configfull pred
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] TestsTime: 0.0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Some Tests Failed 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Unfiltered Tests Failed 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+.                                                                        [100%]
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:45
+  /workspace/publisher-project/sphinx/util/docutils.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/registry.py:22
+  /workspace/publisher-project/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+  /home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/directives/patches.py:14
+  /workspace/publisher-project/sphinx/directives/patches.py:14: DeprecationWarning: The `docutils.parsers.rst.directive.html` module will be removed in Docutils 2.0. Since Docutils 0.18, the "Meta" node is defined in `docutils.parsers.rst.directives.misc`.
+    from docutils.parsers.rst.directives import html, images, tables
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 7 warnings in 0.02s
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] TestsTime: 0.7229576110839844 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Test script run successful 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing coverage 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing cache 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ERROR conda.cli.main_run:execute(124): `conda run coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py` failed. (See above for error)
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_incorrect_floor _____________________________
+
+    def test_incorrect_floor():
+>       assert limit_heading_depth(0, 4) == 0
+E       assert 1 == 0
+E        +  where 1 = limit_heading_depth(0, 4)
+
+tests/test_catalog_native_heading.py:6: AssertionError
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:45
+  /workspace/publisher-project/sphinx/util/docutils.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/registry.py:22
+  /workspace/publisher-project/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+  /home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/directives/patches.py:14
+  /workspace/publisher-project/sphinx/directives/patches.py:14: DeprecationWarning: The `docutils.parsers.rst.directive.html` module will be removed in Docutils 2.0. Since Docutils 0.18, the "Meta" node is defined in `docutils.parsers.rst.directives.misc`.
+    from docutils.parsers.rst.directives import html, images, tables
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_catalog_native_heading.py::test_incorrect_floor - assert 1 ...
+1 failed, 7 warnings in 0.04s
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 1 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] TestsTime: 0.7552130222320557 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Test script run successful 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing coverage 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing cache 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Tests configfull pred
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Test Script: conda run -n sphinx-doc__sphinx__3.5  coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py;
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 coverage run --source=sphinx.util._catalog_native_heading -m pytest -q tests/test_catalog_native_heading.py 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+.                                                                        [100%]
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:45
+  /workspace/publisher-project/sphinx/util/docutils.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/registry.py:22
+  /workspace/publisher-project/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../../home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+  /home/swe-bench/miniconda3/envs/sphinx-doc__sphinx__3.5/lib/python3.9/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/directives/patches.py:14
+  /workspace/publisher-project/sphinx/directives/patches.py:14: DeprecationWarning: The `docutils.parsers.rst.directive.html` module will be removed in Docutils 2.0. Since Docutils 0.18, the "Meta" node is defined in `docutils.parsers.rst.directives.misc`.
+    from docutils.parsers.rst.directives import html, images, tables
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 7 warnings in 0.02s
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] TestsTime: 0.7191352844238281 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+>>>>> All Tests Passed
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Current Working Directory: /workspace/publisher-project 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 coverage json -o coverage.json 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+Wrote JSON report to coverage.json
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+CoverageLOG: 60.0%
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Running mutation testing 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cosmic-ray init mutation.toml mutation.sqlite 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 25} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cosmic-ray exec mutation.toml mutation.sqlite 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2, "timeout": 3600} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cr-rate mutation.sqlite --estimate --confidence 95.0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+50.00 50.00 50.00
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Command: conda run -n sphinx-doc__sphinx__3.5 cr-report mutation.sqlite 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Subprocess args: {"cwd": "/workspace/publisher-project", "check": false, "shell": false, "universal_newlines": true, "stdout": -1, "stderr": -2} 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Std. Output:
+[job-id] 2c00a6dbeebd4de3a68334de7a360a90
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_Eq 0
+worker outcome: normal, test outcome: survived
+[job-id] a25d19ff8d96469ca99c5be8d18d6cb2
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_NotEq 0
+worker outcome: normal, test outcome: killed
+[job-id] 56dc04075c3d43f0b0597847bb7ff4a7
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_LtE 0
+worker outcome: normal, test outcome: survived
+[job-id] 18358901ec044a969c3675996c8c92c4
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_Gt 0
+worker outcome: normal, test outcome: killed
+[job-id] 07a5229b7b554ced89aeeb312d451810
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Lt_GtE 0
+worker outcome: normal, test outcome: killed
+[job-id] 152c26b240e54ab7b842589d9eb0682c
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_Eq 0
+worker outcome: normal, test outcome: survived
+[job-id] f35ddf5910cf474583fd368315a453f3
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_NotEq 0
+worker outcome: normal, test outcome: killed
+[job-id] d311902197644788bf47fade2be61764
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_Lt 0
+worker outcome: normal, test outcome: killed
+[job-id] fbb744de76bb439c88f50737a816e877
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_LtE 0
+worker outcome: normal, test outcome: killed
+[job-id] 4fe025ccf2a348ee9e3add79abac440c
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_GtE 0
+worker outcome: normal, test outcome: survived
+[job-id] 9f2d0fc436c74870be885dc743d65b83
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_Is 0
+worker outcome: normal, test outcome: survived
+[job-id] a5b3a05e57fd4a7d90b309d1adb0fba2
+sphinx/util/_catalog_native_heading.py core/ReplaceComparisonOperator_Gt_IsNot 0
+worker outcome: normal, test outcome: killed
+[job-id] 307d815c376a4032927b1b39fbdcb205
+sphinx/util/_catalog_native_heading.py core/AddNot 0
+worker outcome: normal, test outcome: killed
+[job-id] 0872548b2529405c88d65a034baa2b86
+sphinx/util/_catalog_native_heading.py core/AddNot 1
+worker outcome: normal, test outcome: killed
+[job-id] 4d42ae51a7d041c686e8acbf401d0491
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 0
+worker outcome: normal, test outcome: survived
+[job-id] 15e3d005abad44d184d17a9cdc2f8481
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 1
+worker outcome: normal, test outcome: survived
+[job-id] 32c3bf328b8248dd8dd97d9a025cc81f
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 2
+worker outcome: normal, test outcome: survived
+[job-id] e02e4305b6874c919c1299af2cec1d6e
+sphinx/util/_catalog_native_heading.py core/NumberReplacer 3
+worker outcome: normal, test outcome: survived
+total jobs: 18
+complete: 18 (100.00%)
+surviving mutants: 9 (50.00%)
+
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Return Code: 0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+MutationNum: 18 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+MutationLOG: 50.0% 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] 
+MutationUncertainty: 0.0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Test script run successful 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing coverage 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] Removing cache 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Unfiltered Tests Failed 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Tests configfull pred
+ 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] TestsTime: 0.0 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Some Tests Failed 
+[sphinx-doc__sphinx__3.5] [catalog-native-heading-depth-control-v1] >>>>> Unfiltered Tests Failed 

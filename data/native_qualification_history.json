@@ -3048,6 +3048,24 @@
       "superseded_sources": [
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-13/property-testing-replay/review.json",
+        "sha256": "a566fbe6fc6c279e2af95c8dd3f6276683500117651d11dcb64e1afe70460252"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-13/testgeneval-reporter/review.json",
+        "sha256": "a180eaa92b4c03d17369e9c019259fc613e3562dbf05fcb8155274c08f84cdf7"
+      },
+      "superseded_sources": [
+        "docs/benchmark-expansion.md"
+      ]
     }
   ]
 }

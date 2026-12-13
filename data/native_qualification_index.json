@@ -2005,21 +2005,21 @@
       },
       "sources": [
         "data/improved_skills_manifest.json",
-        "docs/development-status.md",
         "included/improved/skills/property-testing-current/SKILL.md",
         "included/improved/skills/property-testing-current/references/controls.md"
       ]
     },
     {
-      "id": "testgeneval-reporter",
+      "id": "testgeneval-native-evaluator",
       "review": {
-        "path": "artifacts/research/2026-12-13/testgeneval-reporter/review.json",
-        "sha256": "a180eaa92b4c03d17369e9c019259fc613e3562dbf05fcb8155274c08f84cdf7"
+        "path": "artifacts/research/2026-12-14/testgeneval-native-evaluator/review.json",
+        "sha256": "e3f8e23ce9399587ef01c1fe362e46cdd6b3fd3ec145e35eb9bd790245e7f26a"
       },
       "sources": [
-        "docs/benchmark-expansion.md"
+        "docs/benchmark-expansion.md",
+        "docs/development-status.md"
       ]
     }
   ],
-  "history_sha256": "a79b4610233002aaf52c492381942064033f3b5681eb81744c27eff3b7fc99d8"
+  "history_sha256": "c59e87f6fb7539ddfdd1a24f1b95ddd9248d09de46989dbe404b157852bc3401"
 }

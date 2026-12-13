@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "collection_source_revision": "ea3b8c6e1b5b39ad3cfce392192a412e5b6d2e00",
+  "scope": "Original TestGenEval full evaluator and score parser on five independent synthetic Sphinx controls, replayed in an admitted digest-pinned image.",
+  "source_sha256": {
+    "docs/benchmark-expansion.md": "60a50089c15c750ebf0d5961de87b612fd37a05f3cbd5b96d2853e3c49de3dd7",
+    "docs/development-status.md": "723d564662cf0b70e4113ed1460ac594c658f17868fc8c5ee9f3318460dcc3a4",
+    "tools/_native_benchmark_runtime.py": "48a1e4d28835925d4562fcdd636db79fef6ba6140688d7e1b54bf2f6b11448c3",
+    "tools/_windows_trial_process.py": "ab73c62bb12bb9e255bc321694860168b1cf9f555ffa3c589192ec0ac08aa9e2"
+  },
+  "artifacts": {
+    "REPRODUCE.md": "cea3a8d1e0882dcc4e387d48d69dd138748b4432e47d145e9ea9510a97df7e50",
+    "complete-a.eval.log.txt": "5d78966e1fb4debbeb4c5656bef88cff8aa08253105b4119b39b2bc05b655c29",
+    "complete-b.eval.log.txt": "c2bdd5466b950adcf220d328ed4d1e5b4233766239ab9df8930f2b5d194ab0f8",
+    "controls.json": "d68d01cf9c2a16f3391de4e80ac4bb10e2134b9d9939d3f6c763566f3ab3a9cd",
+    "incomplete.eval.log.txt": "cc2929f9cfcc594a7f336dfa4c691eeea2b61fc6854c08b06837b53d0c671fff",
+    "independent-control-results.json": "cd9c2faec7b5ecdbbed05b494c727257ef3aaab2154148ac904e4ef7c6c67743",
+    "input-seal.json": "3351144d63288b941cb0526db55fc5cbc0a73b692a9ff8020eac8187e3521802",
+    "launch-original-grader.py.txt": "64c691686085f396f19802a3e057a95ce91942475ec941d1a8a8fd2e4ce5ce19",
+    "publisher-sources.json": "98af331df222b56152f3ef0247f69b3d1d843ea0662d5426b825754bc4c20beb",
+    "run-native-control.py.txt": "ad1e62c8eb23facc9cd714cc756e51342bd3ab3e72491148b342ae6ad7628d76",
+    "specification.json": "3b1b2297dbdca94341067b77cac4e91a200f0b32968530ebd9fa1332fd8639c0",
+    "task-instance.json": "5c1a51da77dd825e56177d9fe675dbdca82ce69eb4b006c84ce5e510faa36c32",
+    "testbed-manifest.json": "6d4e3bde804a5526ca07a475b476ee344385297c2c4bf8d757bf4a1085252712"
+  },
+  "completed_native_replays": 2,
+  "publisher_task_rows_read": 0,
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}

@@ -202,7 +202,8 @@
         {"path": "artifacts/research/2026-12-13/gitlab-streamed-intake/review.json", "sha256": "5e51ccbe2169431d2a2d3808a7e2b9cf0aa5ec160835ef121babff21f7ebb3cf", "scope": "Streamed native input transfer, exact GitLab project and 720-package intake, verified Ruby runtime and requalified Black controls. Zero model attempts."},
         {"path": "artifacts/research/2026-12-13/gitlab-offline-inputs/review.json", "sha256": "edcd9a20e3b95a52e33c93e2ff443b36020e8eb03734e14dfe6273db645cb333", "scope": "Verified offline GitLab build inputs, derived Ubuntu runtime and independent native controls. Zero model attempts."},
         {"path": "artifacts/research/2026-12-05/paired-power-numerical-contracts/review.json", "sha256": "4d807dd789be6577efd3ec6717dfeb497060cc0f2b88ed44f57281c3fa6cc2fa", "scope": "Exact prospective power calculation parity; no study admission or model attempts."},
-        {"path": "artifacts/research/2026-12-13/testgeneval-reporter/review.json", "sha256": "a180eaa92b4c03d17369e9c019259fc613e3562dbf05fcb8155274c08f84cdf7", "scope": "Unmodified TestGenEval reporting on matched and incomplete synthetic evaluation rosters."}
+        {"path": "artifacts/research/2026-12-13/testgeneval-reporter/review.json", "sha256": "a180eaa92b4c03d17369e9c019259fc613e3562dbf05fcb8155274c08f84cdf7", "scope": "Unmodified TestGenEval reporting on matched and incomplete synthetic evaluation rosters."},
+        {"path": "artifacts/research/2026-12-14/testgeneval-native-evaluator/review.json", "sha256": "e3f8e23ce9399587ef01c1fe362e46cdd6b3fd3ec145e35eb9bd790245e7f26a", "scope": "Native TestGenEval grader and original scoring on repeated synthetic controls with complete and incomplete execution evidence."}
       ],
       "scope": "Admission applies to one declared study. Preserve the complete 12-task/36-attempt SWE-Skills-Bench frame. Independently selected external studies have their own population, environment and analysis declarations."
     },
