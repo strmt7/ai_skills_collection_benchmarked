@@ -3066,6 +3066,16 @@
       "superseded_sources": [
         "docs/benchmark-expansion.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-native-evaluator/review.json",
+        "sha256": "e3f8e23ce9399587ef01c1fe362e46cdd6b3fd3ec145e35eb9bd790245e7f26a"
+      },
+      "superseded_sources": [
+        "docs/benchmark-expansion.md",
+        "docs/development-status.md"
+      ]
     }
   ]
 }

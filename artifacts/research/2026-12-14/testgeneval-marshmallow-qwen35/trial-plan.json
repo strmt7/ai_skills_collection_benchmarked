@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "collection_base": "9918d67ff1754aa5c528d98d611f48ddb5f3d824",
+  "status": "frozen-before-model-and-grader-outcomes",
+  "dataset": "kjain14/testgenevallite",
+  "dataset_revision": "15321b4dea8a26ce80f1c29c6b7ea8f64a82a943",
+  "dataset_split": "dev",
+  "selection_sha256": "f6d3b23da94c1455d65bb740a9c3875361d01f989189dc9fdc12292285506e93",
+  "subject_source_sha256": "76826755f55f905f51e65160d21a6abc4b140a30b03458206b2c76a9cb778cf7",
+  "publisher_prompt_blob": "e6a9ab4eb497fd8fa13073083bb79769890219d6",
+  "karpathy_guidelines_blob": "daced9bd64f25908ebedeb4701fb406985dc8366",
+  "maintained_skill_sha256": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370",
+  "real_task": {
+    "repo": "marshmallow-code/marshmallow",
+    "version": "2.20",
+    "instance_id": "marshmallow-code__marshmallow-1343",
+    "id": "marshmallow-code__marshmallow-1343-1",
+    "base_commit": "2be2d83a1a9a6d3d9b85804f3ab545cecc409bb0",
+    "code_file": "src/marshmallow/schema.py",
+    "test_file": "tests/test_marshalling.py"
+  },
+  "original_base_code_blob": "085c509b96364cb8cdae20b764fd8db3606fdccb",
+  "route": "stateless native Ollama chat, serial full-test-generation calibration",
+  "provider_model": {
+    "name": "qwen3.5:9b",
+    "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+    "model_metadata": [
+      "general.architecture=qwen35",
+      "qwen35.context_length=262144"
+    ],
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "quantization": "Q4_K_M",
+    "native_think_options": null,
+    "stored_system_present": false
+  },
+  "attempts": [
+    {
+      "condition": "B0",
+      "intervention": "no added guidance",
+      "request_path": "B0.request.json",
+      "request_sha256": "a058f5901c1ca466109af05fbbc7acd8e2286ffc3c380c918a727a55606a0108"
+    },
+    {
+      "condition": "BK",
+      "intervention": "pinned Karpathy agent guidance",
+      "request_path": "BK.request.json",
+      "request_sha256": "528139d99c13f29e6a0434286bcda7759061773536ccf6a8b021f24a13e599d5"
+    },
+    {
+      "condition": "BC",
+      "intervention": "maintained property-testing skill",
+      "request_path": "BC.request.json",
+      "request_sha256": "8df3d5e6c3098b49d3fc53991020e14ff9150214a17713648e2099763d4ca500"
+    }
+  ],
+  "input_budget": {
+    "context_tokens": 32768,
+    "maximum_generated_tokens": 4096
+  },
+  "limits": {
+    "request_timeout_seconds": 240,
+    "decoded_response_bytes": 1048576,
+    "allowed_tool_calls": 0
+  },
+  "scoring": {
+    "mode": "publisher full test-generation evaluation",
+    "scope": "one exposed development task and one prospectively matched seed",
+    "primary": "unfiltered pass",
+    "retained": [
+      "filtered pass",
+      "coverage",
+      "mutation score",
+      "mutation jobs",
+      "missing measurements",
+      "provider latency and token observations"
+    ],
+    "missing_denominator_policy": "Every scheduled condition is retained; report unavailable metrics explicitly.",
+    "model_claim": "Descriptive development calibration only. This design cannot establish a release efficacy claim."
+  }
+}

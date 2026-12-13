@@ -100,6 +100,16 @@
       ],
       "status": "complete",
       "scope": "Maintained experimental revision with tested oracle, fixture, and replay guidance."
+    },
+    "evaluation": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-14/testgeneval-marshmallow-qwen35/review.json",
+          "sha256": "f33d2fe92fa09b9b35e4ba242920bdd010d8db84fa91b8620217843b1a953b76"
+        }
+      ],
+      "status": "in_progress",
+      "scope": "One matched, source-bound local model development case. Broader tasks, models and confirmation remain pending."
     }
   }
 }

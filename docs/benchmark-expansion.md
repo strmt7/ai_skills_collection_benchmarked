@@ -68,8 +68,16 @@ the log stopped at a coverage error. The original aggregation also included
 missing-value markers when it averaged mutation uncertainty. Require the
 grader's completion evidence and the frozen attempt count, preserve filtered
 and unfiltered outcomes, and report denominators for measured values. The
-publisher's development tasks and comparative model trials still require
-separate admission. [Native evaluator controls](../artifacts/research/2026-12-14/testgeneval-native-evaluator/review.json) · [Reproduction](../artifacts/research/2026-12-14/testgeneval-native-evaluator/REPRODUCE.md)
+remaining development tasks need their own environment and input admission.
+[Native evaluator controls](../artifacts/research/2026-12-14/testgeneval-native-evaluator/review.json) · [Reproduction](../artifacts/research/2026-12-14/testgeneval-native-evaluator/REPRODUCE.md)
+
+A public TestGenEval Lite Marshmallow development task then ran with three
+matched Qwen3.5 9B conditions. The study used one seed and recorded filtered
+and unfiltered execution, coverage, mutation and token counts. The two
+non-test files matched the publisher's merged Git blobs and the evaluator
+replaced the target test file with the submitted tests. Keep this study's
+population separate from the untouched confirmation frame and from
+signed-in Codex comparisons. [Measured development trial](../artifacts/research/2026-12-14/testgeneval-marshmallow-qwen35/review.json) · [Replay](../artifacts/research/2026-12-14/testgeneval-marshmallow-qwen35/REPRODUCE.md)
 
 ## What changes in our experiments
 

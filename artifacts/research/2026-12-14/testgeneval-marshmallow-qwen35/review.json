@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "collection_source_revision": "9918d67ff1754aa5c528d98d611f48ddb5f3d824",
+  "scope": "One public TestGenEval Lite development task and one matched seed with pinned Qwen3.5 9B, original publisher scoring, and three independently recorded conditions.",
+  "source_sha256": {
+    "docs/benchmark-expansion.md": "03b526fe4d60951a5b9b5d2814932b91c72256a0665911cc1e5650d923395c0a",
+    "docs/development-status.md": "1c87e9a5e8c84f95a01e972b705fd29285196e35dc6924903b0988789610f424",
+    "tools/_native_benchmark_runtime.py": "48a1e4d28835925d4562fcdd636db79fef6ba6140688d7e1b54bf2f6b11448c3",
+    "tools/_windows_trial_process.py": "ab73c62bb12bb9e255bc321694860168b1cf9f555ffa3c589192ec0ac08aa9e2",
+    "included/improved/skills/property-testing-current/SKILL.md": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370"
+  },
+  "artifacts": {
+    "REPRODUCE.md": "8e0381c3f9420d7033900b864ba87da3a6322a12089b4ae94f9bb95d2a45b13f",
+    "evaluator-distributions.json": "8153774eded8c525dbd987850dbc7675293fabb887ef3eb6c2622656282fac4a",
+    "evaluator-requirements.lock.txt": "6e171195ce09272006086efb7a0d1c708cb6d0c6c1016c50cd778ff047093a73",
+    "follow-on-development-frame.json": "19a85d6122e67e620acec1dd871adbfda0c815f0596a0b6e4e535ea916536edf",
+    "native-logs.zip": "1a3e9d6351c66cdbffb8db1d71dc1cae348cc072a41ed3218c6af2fd18d55ac8",
+    "output-diagnostics.json": "3c8fa6031ae3e79beaa7e9cdfed1b98634262487edc87b9b43fe61f560a90dc3",
+    "pilot-results.json": "b4985d9835815cbac83d0926b05a779aa1bbf01365da192de0025221fbd31781",
+    "publisher-parser-sources.json": "74bda727f397a4e0ba3f27bf29ceb29c184a54d779589ad561f18f976e3a7d2f",
+    "recorded-controller.zip": "1f1424ae888cfcc0505f8416117003a5b99fed9809f2fa8f95f3fff8496f5927",
+    "replay-publisher-report.py": "a6de6f5c48743840e15318423eeabb6a2dfce5285658487d5d55099a27cae419",
+    "source-admission.json": "916ad72074f071ff0be4f4e0771afa88ecfeceddd5ecf5b1d238171e51ee250b",
+    "testbed-manifest.json": "e398d291257b519a71985facd2d0ca799805b5aa0ac32d5c8114352a53bbf690",
+    "transport-and-cleanup.json": "8a0cd2e390140ac907cf61143e4232232b69c8c3705f3a89fa648c3c2015be93",
+    "trial-admission.json": "09ea3782ba528337b5c7e6d9b7ec9bac0a24c1cd20fe6beb547595ce88fc9cfd",
+    "trial-plan.json": "58488338e86708be98a70e20cbf98b8c7cf8444f88f84556f2d949876221f7ad"
+  },
+  "recorded_model_attempts": 3,
+  "native_scores": 3,
+  "model_efficacy_established": false
+}

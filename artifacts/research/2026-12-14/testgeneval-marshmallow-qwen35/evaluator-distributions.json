@@ -1,0 +1,238 @@
+{
+  "purpose": "Offline evaluator packages for the public image that omits coverage and Cosmic Ray.",
+  "artifact_lock_sha256": "6e171195ce09272006086efb7a0d1c708cb6d0c6c1016c50cd778ff047093a73",
+  "source_date_epoch": 1730587110,
+  "distributions": {
+    "aiohappyeyeballs-2.6.1-py3-none-any.whl": {
+      "sha256": "f349ba8f4b75cb25c99c5c2d84e997e485204d2902a9597802b0371f09331fb8",
+      "bytes": 15265,
+      "package": "aiohappyeyeballs",
+      "version": "2.6.1",
+      "kind": "wheel"
+    },
+    "aiohttp-3.13.5-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+      "sha256": "e999f0c88a458c836d5fb521814e92ed2172c649200336a6df514987c1488258",
+      "bytes": 1670742,
+      "package": "aiohttp",
+      "version": "3.13.5",
+      "kind": "wheel"
+    },
+    "aiosignal-1.4.0-py3-none-any.whl": {
+      "sha256": "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e",
+      "bytes": 7490,
+      "package": "aiosignal",
+      "version": "1.4.0",
+      "kind": "wheel"
+    },
+    "anybadge-1.18.0-py3-none-any.whl": {
+      "sha256": "7924f3dbf355f412aa4bff4e90bf4079787299144408cc71d094c9ab96ab4a26",
+      "bytes": 56671,
+      "package": "anybadge",
+      "version": "1.18.0",
+      "kind": "wheel"
+    },
+    "async_timeout-5.0.1-py3-none-any.whl": {
+      "sha256": "39e3809566ff85354557ec2398b55e096c8364bacac9405a7a1fa429e77fe76c",
+      "bytes": 6233,
+      "package": "async-timeout",
+      "version": "5.0.1",
+      "kind": "wheel"
+    },
+    "attrs-26.1.0-py3-none-any.whl": {
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "bytes": 67548,
+      "package": "attrs",
+      "version": "26.1.0",
+      "kind": "wheel"
+    },
+    "click-8.1.8-py3-none-any.whl": {
+      "sha256": "63c132bbbed01578a06712a2d1f497bb62d9c1c0d329b7903a866228027263b2",
+      "bytes": 98188,
+      "package": "click",
+      "version": "8.1.8",
+      "kind": "wheel"
+    },
+    "cosmic_ray-8.4.1-py3-none-any.whl": {
+      "sha256": "1394b4ea4618353f1381843d34f8e722f5f03b79d5c4575d7969a2ad5f96cfa9",
+      "bytes": 59715,
+      "package": "cosmic-ray",
+      "version": "8.4.1",
+      "kind": "wheel"
+    },
+    "coverage-7.6.8-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+      "sha256": "f39e2f3530ed1626c66e7493be7a8423b023ca852aacdc91fb30162c350d2a92",
+      "bytes": 234509,
+      "package": "coverage",
+      "version": "7.6.8",
+      "kind": "wheel"
+    },
+    "decorator-5.3.2-py3-none-any.whl": {
+      "sha256": "d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2",
+      "bytes": 11830,
+      "package": "decorator",
+      "version": "5.3.2",
+      "kind": "wheel"
+    },
+    "exit_codes-1.3.0-py2.py3-none-any.whl": {
+      "sha256": "09444844772043f9be22128856088792be0f91cdbe269af992b1338a5464dc85",
+      "bytes": 4708,
+      "package": "exit-codes",
+      "version": "1.3.0",
+      "kind": "wheel"
+    },
+    "frozenlist-1.8.0-cp39-cp39-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": {
+      "sha256": "59a6a5876ca59d1b63af8cd5e7ffffb024c3dc1e9cf9301b21a2e76286505c95",
+      "bytes": 219472,
+      "package": "frozenlist",
+      "version": "1.8.0",
+      "kind": "wheel"
+    },
+    "gitdb-4.0.12-py3-none-any.whl": {
+      "sha256": "67073e15955400952c6565cc3e707c554a4eea2e428946f7a4c162fab9bd9bcf",
+      "bytes": 62794,
+      "package": "gitdb",
+      "version": "4.0.12",
+      "kind": "wheel"
+    },
+    "gitpython-3.2.1-py3-none-any.whl": {
+      "sha256": "d66b0832aa8755c1a84892937282df0befb16c97e5a64aeebd68be9c5e323f53",
+      "bytes": 231548,
+      "package": "gitpython",
+      "version": "3.2.1",
+      "kind": "wheel"
+    },
+    "greenlet-3.2.5-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+      "sha256": "6dff6433742073e5b6ad40953a78a0e8cddcb3f6869e5ea635d29a810ca5e7d0",
+      "bytes": 638382,
+      "package": "greenlet",
+      "version": "3.2.5",
+      "kind": "wheel"
+    },
+    "idna-3.20-py3-none-any.whl": {
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "bytes": 69583,
+      "package": "idna",
+      "version": "3.20",
+      "kind": "wheel"
+    },
+    "iterfzf-1.9.0.67.0-py3-none-manylinux_1_2_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+      "sha256": "f84da7c420a2c7f4601d0f1c2390b09e06d4981e8c40a8e6f990e83de9871c95",
+      "bytes": 1800844,
+      "package": "iterfzf",
+      "version": "1.9.0.67.0",
+      "kind": "wheel"
+    },
+    "markdown_it_py-3.0.0-py3-none-any.whl": {
+      "sha256": "355216845c60bd96232cd8d8c40e8f9765cc86f46880e43a8fd22dc1a1a8cab1",
+      "bytes": 87528,
+      "package": "markdown-it-py",
+      "version": "3.0.0",
+      "kind": "wheel"
+    },
+    "mdurl-0.1.2-py3-none-any.whl": {
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "bytes": 9979,
+      "package": "mdurl",
+      "version": "0.1.2",
+      "kind": "wheel"
+    },
+    "multidict-6.7.1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+      "sha256": "c6b3228e1d80af737b72925ce5fb4daf5a335e49cd7ab77ed7b9fdfbf58c526e",
+      "bytes": 240346,
+      "package": "multidict",
+      "version": "6.7.1",
+      "kind": "wheel"
+    },
+    "packaging-26.3-py3-none-any.whl": {
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "bytes": 129956,
+      "package": "packaging",
+      "version": "26.3",
+      "kind": "wheel"
+    },
+    "parso-0.8.7-py2.py3-none-any.whl": {
+      "sha256": "a8926eb2a1b915486941fdbd31e86a4baf88fe8c210f25f2f35ecec5b574ca1c",
+      "bytes": 107025,
+      "package": "parso",
+      "version": "0.8.7",
+      "kind": "wheel"
+    },
+    "propcache-0.4.1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+      "sha256": "fd2dbc472da1f772a4dae4fa24be938a6c544671a912e30529984dd80400cd88",
+      "bytes": 197187,
+      "package": "propcache",
+      "version": "0.4.1",
+      "kind": "wheel"
+    },
+    "pygments-2.21.0-py3-none-any.whl": {
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "bytes": 1250147,
+      "package": "pygments",
+      "version": "2.21.0",
+      "kind": "wheel"
+    },
+    "qprompt-0.16.4-py3-none-any.whl": {
+      "sha256": "c4559ed6872b55609752085b101fee0e1f9e8c19dbff5d693ca385a78c4b3c50",
+      "bytes": 10843,
+      "package": "qprompt",
+      "version": "0.16.4",
+      "kind": "wheel"
+    },
+    "rich-15.0.0-py3-none-any.whl": {
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+      "bytes": 310654,
+      "package": "rich",
+      "version": "15.0.0",
+      "kind": "wheel"
+    },
+    "smmap-5.0.3-py3-none-any.whl": {
+      "sha256": "c106e05d5a61449cf6ba9a1e650227ecfb141590d2a98412103ff35d89fc7b2f",
+      "bytes": 24390,
+      "package": "smmap",
+      "version": "5.0.3",
+      "kind": "wheel"
+    },
+    "sqlalchemy-2.0.59-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+      "sha256": "9e391a38c428ad0f6ca39b7df20ad850b33c66fcc544d195d58ce6f0072ef50e",
+      "bytes": 3374661,
+      "package": "sqlalchemy",
+      "version": "2.0.59",
+      "kind": "wheel"
+    },
+    "stevedore-5.5.0-py3-none-any.whl": {
+      "sha256": "18363d4d268181e8e8452e71a38cd77630f345b2ef6b4a8d5614dac5ee0d18cf",
+      "bytes": 49518,
+      "package": "stevedore",
+      "version": "5.5.0",
+      "kind": "wheel"
+    },
+    "toml-0.10.2-py2.py3-none-any.whl": {
+      "sha256": "806143ae5bfb6a3c6e736a764057db0e6a0e05e338b5630894a5f779cabb4f9b",
+      "bytes": 16588,
+      "package": "toml",
+      "version": "0.10.2",
+      "kind": "wheel"
+    },
+    "typing_extensions-4.16.0-py3-none-any.whl": {
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "bytes": 45571,
+      "package": "typing-extensions",
+      "version": "4.16.0",
+      "kind": "wheel"
+    },
+    "yarl-1.22.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+      "sha256": "2e4e1f6f0b4da23e61188676e3ed027ef0baa833a2e633c29ff8530800edccba",
+      "bytes": 346465,
+      "package": "yarl",
+      "version": "1.22.0",
+      "kind": "wheel"
+    },
+    "yattag-1.16.1.tar.gz": {
+      "sha256": "baa8f254e7ea5d3e0618281ad2ff5610e0e5360b3608e695c29bfb3b29d051f4",
+      "bytes": 29069,
+      "package": "yattag",
+      "version": "1.16.1",
+      "kind": "source"
+    }
+  }
+}

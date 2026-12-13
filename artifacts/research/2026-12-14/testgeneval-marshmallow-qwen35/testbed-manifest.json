@@ -1,0 +1,101 @@
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+   "config": {
+      "mediaType": "application/vnd.docker.container.image.v1+json",
+      "size": 7256,
+      "digest": "sha256:5036624a2a58a72b583cbff95e5f82f19d7490a674bf0cbe2412491be293e18e"
+   },
+   "layers": [
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 29150479,
+         "digest": "sha256:b0a0cf830b12453b7e15359a804215a7bcccd3788e2bcecff2a03af64bbd4df7"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 152426380,
+         "digest": "sha256:8fc154ffee3a1a14b749b1b3ebf5b8d11b07543f44447a7549be979b148564d3"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 3330,
+         "digest": "sha256:f74219714c97712706228548a57967d27dce4950280706625136846e4c521a7c"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 32,
+         "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 32,
+         "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 94,
+         "digest": "sha256:b90350114b9d54e580e57ecc350cb92a01972f296ea43b4f85a92e276ef7677d"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 311716744,
+         "digest": "sha256:baa962fa0d0885637fc9ba820e7702fe5b983f64cb1cb94ad80725cdd08d75e0"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 21473,
+         "digest": "sha256:39e8fa43d088959c09cffd38050e50cd2bd0d42ee5a5a3d1047a4b0f6c165803"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 40049,
+         "digest": "sha256:81c7c5f29bcf1abfbbe79da687c878df379dd5d8280301c2a024f3bb757c451e"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 245,
+         "digest": "sha256:c6ec1d2ce8cf92afec4ff2377fa77c9f7fb269e6d7e8487a4ce290c0d3584557"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 6463039,
+         "digest": "sha256:b807f99ff45d4e48fc7d62af3d5897d2a99b36028c86ca2d39c7d3f73268c2c2"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 32,
+         "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 30354,
+         "digest": "sha256:f72ef1b3a7d85623422b280b29f50e892918d4ef061f8e27a031bb9744c0bce4"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 257532144,
+         "digest": "sha256:31d874d7e8ed205e3ad664133a20b3380d75f798be38b693e702854803aa1b06"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 14218087,
+         "digest": "sha256:810ac3e377f905c2628b5dbe2a6c2d0736ad9311a448db5c408e65d1f2b2e3bb"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 3548,
+         "digest": "sha256:366e17d51f87dc11e70d66a35935936da217a073749098d5bd097f9c34833d01"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 32,
+         "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1"
+      },
+      {
+         "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+         "size": 26906,
+         "digest": "sha256:cb6ee2358d1bc0345581adede3c29c467c9aa3ba1b00b191db8a6debcee5ac4d"
+      }
+   ]
+}

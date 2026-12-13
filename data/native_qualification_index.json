@@ -2010,10 +2010,10 @@
       ]
     },
     {
-      "id": "testgeneval-native-evaluator",
+      "id": "testgeneval-marshmallow-qwen35",
       "review": {
-        "path": "artifacts/research/2026-12-14/testgeneval-native-evaluator/review.json",
-        "sha256": "e3f8e23ce9399587ef01c1fe362e46cdd6b3fd3ec145e35eb9bd790245e7f26a"
+        "path": "artifacts/research/2026-12-14/testgeneval-marshmallow-qwen35/review.json",
+        "sha256": "f33d2fe92fa09b9b35e4ba242920bdd010d8db84fa91b8620217843b1a953b76"
       },
       "sources": [
         "docs/benchmark-expansion.md",
@@ -2021,5 +2021,5 @@
       ]
     }
   ],
-  "history_sha256": "c59e87f6fb7539ddfdd1a24f1b95ddd9248d09de46989dbe404b157852bc3401"
+  "history_sha256": "c846962c67962d4a1c04804dc3a93e7e48ae9e772aaad21ac6a076cb3033d06f"
 }

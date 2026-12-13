@@ -1,0 +1,56 @@
+{
+  "collection_controls": {
+    "passed": true,
+    "model_inferences": 0,
+    "controller_sha256": "29b4c2d3ae031b8e8570bf70417df1490ad5beac9356c0c2d9cb2802d142225d",
+    "attempt_transport_controls": [
+      {
+        "case": 1,
+        "transport_status": 200,
+        "admission": "valid model output"
+      },
+      {
+        "case": 2,
+        "transport_status": 200,
+        "admission": "valid model output"
+      },
+      {
+        "case": 3,
+        "transport_status": 200,
+        "admission": "rejected"
+      },
+      {
+        "case": 4,
+        "transport_status": 200,
+        "admission": "rejected"
+      },
+      {
+        "case": 5,
+        "transport_status": 200,
+        "admission": "rejected"
+      },
+      {
+        "case": 6,
+        "transport_status": 200,
+        "admission": "rejected"
+      },
+      {
+        "case": 7,
+        "transport_status": 502,
+        "admission": "rejected"
+      },
+      {
+        "case": 8,
+        "admission": "oversized response rejected"
+      },
+      {
+        "case": 9,
+        "admission": "duplicate JSON property rejected"
+      }
+    ],
+    "temporary_listener_after_cleanup": false
+  },
+  "owned_testbed_image_removed": true,
+  "docker_lease_processes_after_cleanup": 0,
+  "image_cleanup_sha256": "fd753bfb1b0a5196a9af742b03d7d04d80c86fc50c0ad89c756495e1b446c8b5"
+}

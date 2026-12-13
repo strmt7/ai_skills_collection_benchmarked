@@ -1,0 +1,20 @@
+{
+  "B0": {
+    "named_failed_test_entries": 7,
+    "observed_error_classes": [],
+    "output_cap": "length",
+    "prompt_tokens": 9169
+  },
+  "BK": {
+    "named_failed_test_entries": 2,
+    "observed_error_classes": [],
+    "output_cap": "length",
+    "prompt_tokens": 9755
+  },
+  "BC": {
+    "named_failed_test_entries": 9,
+    "observed_error_classes": [],
+    "output_cap": "length",
+    "prompt_tokens": 10002
+  }
+}

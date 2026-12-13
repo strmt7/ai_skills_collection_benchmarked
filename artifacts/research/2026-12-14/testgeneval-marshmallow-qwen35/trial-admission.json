@@ -1,0 +1,95 @@
+{
+  "admitted": true,
+  "scope": "stateless native Ollama chat, serial full-test-generation calibration",
+  "controller_sha256": "29b4c2d3ae031b8e8570bf70417df1490ad5beac9356c0c2d9cb2802d142225d",
+  "trial_plan_sha256": "58488338e86708be98a70e20cbf98b8c7cf8444f88f84556f2d949876221f7ad",
+  "grader_launch_sha256": "ecbbbd39e6c8ece88e3244ce95f2024e925b1e206fc8d5f1a9deeb2cfadfef1b",
+  "qualified_source": {
+    "CHANGELOG.rst": "5f6427c63a152ce4c91b6ff5197bb9934a728463",
+    "src/marshmallow/schema.py": "826d2749d8e735c8c1aaa4fc3a4515988508b5b3"
+  },
+  "setup_seal_sha256": "f346805a82b2a4c951feaf64fbf82e88af23e777161e4539aeb8c21c13d1b9f2",
+  "native_evaluator_revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d",
+  "native_evaluator_image": "docker.io/aorwall/swe-bench-marshmallow-code_marshmallow-testbed@sha256:e398d291257b519a71985facd2d0ca799805b5aa0ac32d5c8114352a53bbf690",
+  "native_control_log_sha256": "ad55f8eaea5df7bf3620a1cc31cc2123d1637c7113f83789cbd5ca7f422b7148",
+  "collection_controls_sha256": "3a344506fd63a17e9df2d2ab4886d963307f9ce17b49377f4bcc948761f71f58",
+  "versions": {
+    "cosmic-ray": "8.4.1",
+    "coverage": "7.6.8",
+    "marshmallow": "2.20.5",
+    "pytest": "8.2.1",
+    "python": "3.9.19"
+  },
+  "evaluator_dependencies": {
+    "locked_distributions": 33,
+    "native_distribution_inventory_sha256": "b1ef974e33b215b500a87d4af958cce7ecfb62d85c55709648787fa18f77dea1",
+    "source_wheel_reproduced": true,
+    "yattag_wheel_sha256": "75629fe316f2e32eb0122f5f5f36d730e1fccc713da81cdf46d326658bcc4561"
+  },
+  "calibration_attempts": {
+    "tests_passed": [
+      true,
+      false,
+      false
+    ],
+    "tests_compiled": [
+      true,
+      true,
+      true
+    ],
+    "coverage": [
+      54.81481481481482,
+      -1,
+      -1
+    ],
+    "test_time": [
+      0.5743145942687988,
+      0.0,
+      0.0
+    ],
+    "test_error": [
+      "Success",
+      "PostprocessingError",
+      "PostprocessingError"
+    ],
+    "unfiltered_tests_passed": [
+      true,
+      false,
+      false
+    ],
+    "unfiltered_tests_compiled": [
+      true,
+      true,
+      true
+    ],
+    "mutation_score": [
+      19.700000000000003,
+      -1,
+      -1
+    ],
+    "mutation_uncertainty": [
+      0.0,
+      -1,
+      -1
+    ],
+    "mutation_num": [
+      269.0,
+      -1,
+      -1
+    ]
+  },
+  "publisher_calibration_report": {
+    "full_av_coverage": 54.81481481481482,
+    "full_av_pass_coverage": 54.81481481481482,
+    "full_av_mutation_score": 19.700000000000003,
+    "full_av_pass_mutation_score": 19.700000000000003,
+    "full_pass_at_1": true,
+    "full_avg_pass_at_1": 1.0,
+    "full_unfiltered_pass_at_1": true,
+    "full_av_test_time": 0.1914381980895996,
+    "full_av_mutation_uncertainty": -0.6666666666666666,
+    "full_av_mutation_num": 89.0
+  },
+  "model_inferences_at_admission": 0,
+  "reference_test_file_contents_requested": false
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "status": "selection-frozen-before-task-or-model-output-access",
+  "dataset": "kjain14/testgenevallite",
+  "revision": "15321b4dea8a26ce80f1c29c6b7ea8f64a82a943",
+  "split": "dev",
+  "previous_study_sha256": "b4985d9835815cbac83d0926b05a779aa1bbf01365da192de0025221fbd31781",
+  "model": {
+    "name": "qwen3.5:9b",
+    "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+    "model_metadata": [
+      "general.architecture=qwen35",
+      "qwen35.context_length=262144"
+    ],
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "quantization": "Q4_K_M",
+    "native_think_options": null,
+    "stored_system_present": false
+  },
+  "maintained_skill_sha256": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370",
+  "karpathy_guidelines_blob": "daced9bd64f25908ebedeb4701fb406985dc8366",
+  "selection_rule": "Use the first task ID in each remaining public development repository family.",
+  "cases": [
+    {
+      "repo": "pvlib/pvlib-python",
+      "version": "0.7",
+      "instance_id": "pvlib__pvlib-python-1072",
+      "id": "pvlib__pvlib-python-1072-3",
+      "base_commit": "04a523fafbd61bc2e49420963b84ed8e2bd1b3cf",
+      "code_file": "pvlib/temperature.py",
+      "test_file": "pvlib/tests/test_temperature.py"
+    },
+    {
+      "repo": "pydicom/pydicom",
+      "version": "2.0",
+      "instance_id": "pydicom__pydicom-1139",
+      "id": "pydicom__pydicom-1139-14",
+      "base_commit": "b9fb05c177b685bf683f7f57b2d57374eb7d882d",
+      "code_file": "pydicom/valuerep.py",
+      "test_file": "pydicom/tests/test_valuerep.py"
+    },
+    {
+      "repo": "pylint-dev/astroid",
+      "version": "2.12",
+      "instance_id": "pylint-dev__astroid-1196",
+      "id": "pylint-dev__astroid-1196-9",
+      "base_commit": "39c2a9805970ca57093d32bbaf0e6a63e05041d8",
+      "code_file": "astroid/nodes/node_classes.py",
+      "test_file": "tests/unittest_python3.py"
+    },
+    {
+      "repo": "pyvista/pyvista",
+      "version": "0.39",
+      "instance_id": "pyvista__pyvista-4315",
+      "id": "pyvista__pyvista-4315-10",
+      "base_commit": "db6ee8dd4a747b8864caae36c5d05883976a3ae5",
+      "code_file": "pyvista/core/grid.py",
+      "test_file": "tests/test_grid.py"
+    }
+  ],
+  "schedule": [
+    {
+      "task": "pvlib__pvlib-python-1072-3",
+      "condition": "B0",
+      "seed": 44020821,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pvlib__pvlib-python-1072-3",
+      "condition": "BK",
+      "seed": 44020821,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pvlib__pvlib-python-1072-3",
+      "condition": "BC",
+      "seed": 44020821,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pvlib__pvlib-python-1072-3",
+      "condition": "BK",
+      "seed": 44020821,
+      "max_generated_tokens": 8192
+    },
+    {
+      "task": "pvlib__pvlib-python-1072-3",
+      "condition": "BC",
+      "seed": 44020821,
+      "max_generated_tokens": 8192
+    },
+    {
+      "task": "pvlib__pvlib-python-1072-3",
+      "condition": "B0",
+      "seed": 44020821,
+      "max_generated_tokens": 8192
+    },
+    {
+      "task": "pydicom__pydicom-1139-14",
+      "condition": "BK",
+      "seed": 327887846,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pydicom__pydicom-1139-14",
+      "condition": "BC",
+      "seed": 327887846,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pydicom__pydicom-1139-14",
+      "condition": "B0",
+      "seed": 327887846,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pydicom__pydicom-1139-14",
+      "condition": "BC",
+      "seed": 327887846,
+      "max_generated_tokens": 8192
+    },
+    {
+      "task": "pydicom__pydicom-1139-14",
+      "condition": "B0",
+      "seed": 327887846,
+      "max_generated_tokens": 8192
+    },
+    {
+      "task": "pydicom__pydicom-1139-14",
+      "condition": "BK",
+      "seed": 327887846,
+      "max_generated_tokens": 8192
+    },
+    {
+      "task": "pylint-dev__astroid-1196-9",
+      "condition": "BC",
+      "seed": 1551364677,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pylint-dev__astroid-1196-9",
+      "condition": "B0",
+      "seed": 1551364677,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pylint-dev__astroid-1196-9",
+      "condition": "BK",
+      "seed": 1551364677,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pylint-dev__astroid-1196-9",
+      "condition": "B0",
+      "seed": 1551364677,
+      "max_generated_tokens": 8192
+    },
+    {
+      "task": "pylint-dev__astroid-1196-9",
+      "condition": "BK",
+      "seed": 1551364677,
+      "max_generated_tokens": 8192
+    },
+    {
+      "task": "pylint-dev__astroid-1196-9",
+      "condition": "BC",
+      "seed": 1551364677,
+      "max_generated_tokens": 8192
+    },
+    {
+      "task": "pyvista__pyvista-4315-10",
+      "condition": "B0",
+      "seed": 2071544491,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pyvista__pyvista-4315-10",
+      "condition": "BK",
+      "seed": 2071544491,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pyvista__pyvista-4315-10",
+      "condition": "BC",
+      "seed": 2071544491,
+      "max_generated_tokens": 4096
+    },
+    {
+      "task": "pyvista__pyvista-4315-10",
+      "condition": "BK",
+      "seed": 2071544491,
+      "max_generated_tokens": 8192
+    },
+    {
+      "task": "pyvista__pyvista-4315-10",
+      "condition": "BC",
+      "seed": 2071544491,
+      "max_generated_tokens": 8192
+    },
+    {
+      "task": "pyvista__pyvista-4315-10",
+      "condition": "B0",
+      "seed": 2071544491,
+      "max_generated_tokens": 8192
+    }
+  ],
+  "primary_outcome": "Publisher unfiltered acceptance, analyzed as paired outcomes within each task and budget.",
+  "retained": [
+    "filtered acceptance",
+    "coverage",
+    "mutation",
+    "token counts",
+    "completion reasons",
+    "missing measurements"
+  ],
+  "analysis_rule": "Report each budget separately first, and compare the within-task contrasts across budgets without replacing any frozen attempt.",
+  "purpose": "Diagnose whether output budgets change the observed ordering of the three guidance conditions on different projects.",
+  "publisher_test_split_used": false,
+  "follow_on_task_contents_read": false,
+  "follow_on_model_attempts": 0,
+  "release_confirmation": false
+}
