@@ -174,16 +174,6 @@
       ]
     },
     {
-      "id": "codex-0172-runtime",
-      "review": {
-        "path": "artifacts/research/2026-11-25/codex-0172-runtime/review.json",
-        "sha256": "f8421961875909bd86738f36d735e4147586e2231daf17b30fa0bfc34e8323cb"
-      },
-      "sources": [
-        "toolchains/bootstrap/codex.json"
-      ]
-    },
-    {
       "id": "skillsbench-1-1-native-report-profile",
       "review": {
         "path": "artifacts/research/2026-11-25/skillsbench-v1-1-grading/review.json",
@@ -377,16 +367,6 @@
       ]
     },
     {
-      "id": "official-codex-cloud-submission",
-      "review": {
-        "path": "artifacts/research/2026-11-25/codex-cloud-qualification/review.json",
-        "sha256": "e95950e56a839299373c3021a4ccbef34cd2cc2327e604da170847871d73877c"
-      },
-      "sources": [
-        "docs/research-codex-authentication.md"
-      ]
-    },
-    {
       "id": "testeval-public-collector-cohort",
       "review": {
         "path": "artifacts/research/2026-11-25/testeval-collector-cohort/review.json",
@@ -458,12 +438,10 @@
       },
       "sources": [
         "tests/test_agent_trial_runner.py",
-        "tests/test_qualify_trial_context.py",
         "tests/test_trial_setup_accounting.py",
         "tests/test_trial_signin.py",
         "tools/_trial_execution_evidence.py",
         "tools/_trial_signin.py",
-        "tools/qualify_trial_context.py",
         "tools/run_agent_trial.py"
       ]
     },
@@ -699,7 +677,6 @@
       "sources": [
         "pyproject.toml",
         "artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py",
-        "toolchains/bootstrap/README.md",
         "toolchains/cocoindex-code/README.md"
       ]
     },
@@ -2002,11 +1979,26 @@
       "sources": [
         "artifacts/research/2026-12-13/gitlab-offline-inputs/Dockerfile",
         "artifacts/research/2026-12-13/gitlab-offline-inputs/README.md",
-        "artifacts/research/2026-12-13/gitlab-offline-inputs/prepare.py",
+        "artifacts/research/2026-12-13/gitlab-offline-inputs/prepare.py"
+      ]
+    },
+    {
+      "id": "codex-0177-runtime",
+      "review": {
+        "path": "artifacts/research/2026-12-13/codex-0177-runtime/review.json",
+        "sha256": "49ff859ab16d85f5af571e0b78c4a9ec19300b46f45b7755a1853cfad5ee0e87"
+      },
+      "sources": [
         "docs/development-status.md",
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "docs/research-codex-authentication.md",
+        "tests/test_qualify_trial_context.py",
+        "toolchains/bootstrap/README.md",
+        "toolchains/bootstrap/codex.json",
+        "tools/_trial_prompt_peer.py",
+        "tools/qualify_trial_context.py"
       ]
     }
   ],
-  "history_sha256": "fc0d3152d683d3ad7876c5265c5510b816bbf09913418e63a75c3fb11d42aff2"
+  "history_sha256": "be054e6bc048168f8e0f18cb52e9711ff8297941b5a3102ec1561cdbd593d458"
 }

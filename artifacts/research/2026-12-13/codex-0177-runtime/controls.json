@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "platform": "Windows x86-64 subject and Linux x86-64 independent grader",
+  "official_payload": {
+    "version": "0.177.4",
+    "source_commit": "50c90d2e9294930c2a5ee77eb106498f1e2a096e",
+    "archive_sha256": "1974a4c0f4d21b92f01a957c4f98b638abf82c98232c66830743048e4dcbffb1",
+    "archive_bytes": 165918406,
+    "expanded_files": 47,
+    "expanded_bytes": 492126847,
+    "verified_npm_sha512_sri": true,
+    "model_catalog_sha256": "46a084eb29fd60c0c70794695f30cf0a427f02622e5c5888001bd010de64d8cb",
+    "public_model_count": 15,
+    "requested_model_listed_by_both_releases": "gpt-6.2-sol",
+    "requested_reasoning_effort": "max"
+  },
+  "bootstrap": {
+    "native_command": "dev.ps1 codex",
+    "relocated_project_and_cache": true,
+    "scratch_cleaned": true,
+    "installations": {
+      "cold": {
+        "version": "0.177.4",
+        "remaining_processes": 0,
+        "installed_files": 47,
+        "verified_public_resources": 3,
+        "process_sha256": "3d30c45bbec903a6c94d7f53f46349290acf54c0e935d8b354bbd2ea533c7c01"
+      },
+      "reuse": {
+        "version": "0.177.4",
+        "remaining_processes": 0,
+        "installed_files": 47,
+        "verified_public_resources": 3,
+        "process_sha256": "4c6e659d4b93047cbb566a087824c7d1335aa7ead204e8e8744991f9d1cd4ba4"
+      }
+    }
+  },
+  "native_app_server": {
+    "discovery_counts": {
+      "baseline": 6,
+      "maintained": 6,
+      "empty": 0
+    },
+    "owned_processes_remaining": 0,
+    "native_schema_sha256": {
+      "ClientRequest.json": [
+        "7cd844aed36deb8cf1692e6a7b826ecfa831837297ce1f83f408976c4e849141"
+      ],
+      "ThreadStartParams.json": [
+        "d379ff3f4a2f517e6dd2476e8cc0b12f8733e5a2eaf3d4dbc82246b5839259bc"
+      ],
+      "ModelListResponse.json": [
+        "4f64f86c507002814f7b00d89334723cae6d93a1050eb5b170e0ba8457195fb2"
+      ]
+    }
+  },
+  "native_prompt_context": {
+    "transport": "Owned anonymous scripted loopback Responses fixture",
+    "check_results": {
+      "baseline_markers": true,
+      "baseline_process": true,
+      "baseline_transport": true,
+      "declared_command_only": true,
+      "declared_intervention_only": true,
+      "declared_probe": true,
+      "explicit_git_initialization": true,
+      "git_identity_unchanged": true,
+      "host_countercontrol": true,
+      "intervention_markers": true,
+      "intervention_process": true,
+      "intervention_transport": true,
+      "matched_prefix": true,
+      "matched_request_options": true,
+      "model_free_methods": true,
+      "native_cleanup": true,
+      "native_command": true,
+      "positive_markers": true,
+      "positive_process": true,
+      "positive_transport": true,
+      "sources_unchanged": true
+    },
+    "record_sha256": "3059144be339c2d44b9600fcbb5709b7b5b9abb2b755a889b93791e0a6c6a978",
+    "recheck_sha256": "c5959812e1c8bb59c06c6076f76c684035766810ac69e0b5aaee30cb6380c27a",
+    "explicit_project_skill_body_observed_in_both_releases": true,
+    "passive_project_skill_description_observed": {
+      "0.172.0": true,
+      "0.177.4": false
+    },
+    "request_scope": "Explicit activation in the positive control and matched baseline and intervention requests"
+  },
+  "black_publisher_replay": {
+    "profile": "windows-native-black-anonymous-v1",
+    "original_verifier_cases": 19,
+    "formal_anonymous_boundary_controls": 11,
+    "qualified_boundary_sha256": "365c43245756205ead674204b885af7553a77023705f2edad4ca9369349530c5",
+    "reference_and_fault_controls": {
+      "accounting": {
+        "counts": null,
+        "scripted_requests": 0,
+        "sha256": "03f733eed2ab3c5d27452eb37ce35d49da62783fe2d6d35b9bcffe919cb09e0b",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "budget": {
+        "counts": null,
+        "scripted_requests": 0,
+        "sha256": "54292df2c306c58a1030ff6689e34ce9902745585786ec606a8361bf8616d068",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "edited": {
+        "counts": {
+          "errors": 0,
+          "failed": 0,
+          "passed": 19,
+          "skipped": 0,
+          "total": 19
+        },
+        "scripted_requests": 2,
+        "sha256": "07fd410722bd76aee1ac4e2ea99fb6395d1febf8df988118150a262ed02da938",
+        "stage": "complete",
+        "status": "task_passed"
+      },
+      "isolation": {
+        "counts": {
+          "errors": 0,
+          "failed": 0,
+          "passed": 19,
+          "skipped": 0,
+          "total": 19
+        },
+        "scripted_requests": 2,
+        "sha256": "ffe9dca0ff74794dda1c0192772f728c5e95a4b7f591cbd399399f5a59c42cf6",
+        "stage": "complete",
+        "status": "task_passed"
+      },
+      "logical": {
+        "counts": null,
+        "scripted_requests": 2,
+        "sha256": "0d1be4b5b6391a8af8c401affd7f3087c0f5be9b61d1b1c8e635070b9bc65eb6",
+        "stage": "final_storage",
+        "status": "harness_error"
+      },
+      "mutant": {
+        "counts": {
+          "errors": 0,
+          "failed": 8,
+          "passed": 11,
+          "skipped": 0,
+          "total": 19
+        },
+        "scripted_requests": 2,
+        "sha256": "e17f04f99eef7df4df93f97c3980c2de9e21f77f7495a88df7db3251464584ae",
+        "stage": "complete",
+        "status": "task_failed"
+      },
+      "preflight-space": {
+        "counts": null,
+        "scripted_requests": 0,
+        "sha256": "7f420088eed9eb5190a20f83e983986197b4f6f015bb54de3365439d1b705392",
+        "stage": "storage_preflight",
+        "status": "harness_error"
+      },
+      "space": {
+        "counts": null,
+        "scripted_requests": 2,
+        "sha256": "c528be2113a4fb0234fecbcecd47faf6cb390de0db11cdf2fb93e2e12645078a",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "spaceerror": {
+        "counts": null,
+        "scripted_requests": 2,
+        "sha256": "be52920137c981d1fa818630d10e324fa2ed476df7f9ecc194e42a831bbb5f30",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "timeout": {
+        "counts": null,
+        "scripted_requests": 1,
+        "sha256": "bcf137aecfddbae8defe12b81a09bc5931c9f355d86ec6e350cb9da988cbc457",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "truncated": {
+        "counts": null,
+        "scripted_requests": 1,
+        "sha256": "cabfa3944309f2758a16695debda6748b7aa46f8b2726a21ad622c714edb8556",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "unchanged": {
+        "counts": {
+          "errors": 0,
+          "failed": 19,
+          "passed": 0,
+          "skipped": 0,
+          "total": 19
+        },
+        "scripted_requests": 1,
+        "sha256": "57b5e9c26d920a66e3bb9659299ef070ac490275bddb5b2e8b2d34632319918c",
+        "stage": "complete",
+        "status": "task_failed"
+      }
+    },
+    "published_task_and_verifier_unchanged": true,
+    "scratch_cleaned": true,
+    "path_limit_observed": "The first longer private artifact directory hit a Windows loader path limit when importing Mypy. The same setup passed under the shorter evidence root."
+  },
+  "account_route": {
+    "public_catalog_establishes_live_entitlement": false,
+    "instruction_clean_signed_in_controller_qualified": false,
+    "enterprise_access_token_flag_in_native_login_help": true,
+    "enterprise_access_token_flow_exercised": false,
+    "model_transport_qualified": false
+  },
+  "sources": [
+    {
+      "url": "https://learn.chatgpt.com/docs/app-server",
+      "role": "Official app-server protocol and skill discovery",
+      "capture_sha256": "37999558adf6f82def18f8f8f7ffcffa5de67f5ee4adbadab45f6dcf3d546433",
+      "provider": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/auth?surface=cli",
+      "role": "Official CLI account and browser sign-in workflow",
+      "capture_sha256": "6bd44287e89a4c9d72efb3b6fbd476cd140f00b72af078271d7911fd1a4cecac",
+      "provider": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "role": "Official explicit skill activation guidance",
+      "capture_sha256": "126616d35bb30803aeaeefc6268624890a82da5e814fa1c9a8749baba9800374",
+      "provider": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/enterprise/access-tokens",
+      "role": "Official Codex access token requirements",
+      "capture_sha256": "b2dffa0cfdab7864cab001cc874ef7b8a689f543de93ce61bdfbfca8e202dc68",
+      "provider": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_inferences": 0,
+  "counted_model_trials": 0,
+  "model_efficacy_established": false
+}

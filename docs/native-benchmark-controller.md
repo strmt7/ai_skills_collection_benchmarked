@@ -669,15 +669,24 @@ success or a specific backend weights snapshot.
 
 ## Vendor catalog and shared-profile limits
 
-The admitted CLI is 0.172.0. Native signed-in subjects use the unmodified model
+The admitted CLI is 0.177.4. Native signed-in subjects use the unmodified model
 catalog from that exact public source commit, through the supported
 `model_catalog_json` option. Both maintained runners verify executable and catalog
 sizes and hashes before execution and again before grading. Execution evidence
 retains the public pin and binds it to the protocol source digest; archived command
 validation does not require the original host installation. All experimental
 conditions use identical vendor metadata and retain the vendor's default model
-instructions. Setup, context and publisher controls are recorded in the
-[Codex CLI 0.172.0 qualification](../artifacts/research/2026-11-25/codex-0172-runtime/review.json).
+instructions. The 0.172.0 and 0.177.4 public catalogs list `gpt-6.2-sol` with
+`max` reasoning. The listing gives the benchmark its requested settings.
+Account eligibility and the model actually served require live evidence.
+
+The context qualifier records the first request from the native CLI to an owned
+scripted loopback peer. Each condition makes the same explicit skill request.
+A project skill in the positive control proves that the client includes the
+skill body when it is available. The clean baseline and intervention share the
+same runtime options, and the intervention adds only its declared prompt suffix.
+The qualifier checks the recorded request and verifies process cleanup.
+[Codex CLI 0.177.4 qualification](../artifacts/research/2026-12-13/codex-0177-runtime/review.json)
 
 This addresses an observed channel: `--ignore-user-config` alone still permits
 matching cached model instructions when online catalog refresh fails. Three

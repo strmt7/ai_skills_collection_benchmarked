@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "version": "0.172.0",
-  "source_commit": "3d86e43b075adeba2193ec5c22ac92f55afd82e6",
-  "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.172.0-win32-x64.tgz",
-  "archive_bytes": 196154811,
-  "archive_sha256": "4e45a12e8711a35ba9de65b45c49dc400e67a8bd0e2c18a7793673bddbe67b0d",
+  "version": "0.177.4",
+  "source_commit": "50c90d2e9294930c2a5ee77eb106498f1e2a096e",
+  "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.177.4-win32-x64.tgz",
+  "archive_bytes": 165918406,
+  "archive_sha256": "1974a4c0f4d21b92f01a957c4f98b638abf82c98232c66830743048e4dcbffb1",
   "executable": "package/vendor/x86_64-pc-windows-msvc/bin/codex.exe",
   "files": {
     "package/README.md": {
@@ -13,135 +13,135 @@
     },
     "package/package.json": {
       "bytes": 511,
-      "sha256": "6026501948bdc39a3be2b26d38d1d20439b211c67066aef074d6c38d327a32f3"
+      "sha256": "1c8573719eb01b9730503dc8d4707d4077434244eeeeb71787b2d2173f556763"
     },
     "package/vendor/x86_64-pc-windows-msvc/bin/codex-code-mode-host.exe": {
-      "bytes": 79594800,
-      "sha256": "183d5bb378b5d230d044265882e697fec199d0eb6bfebb585fb8c95718b78055"
+      "bytes": 67977520,
+      "sha256": "62e3c8308cdfdb0bfe300108b10ca33fbd8ca1dc9bd6bf8c9d408501f1a85be6"
     },
     "package/vendor/x86_64-pc-windows-msvc/bin/codex.exe": {
-      "bytes": 416707888,
-      "sha256": "3f42b12274b353ecb3ec555e6c8d0a43f6c6cb29c3a546179bc12dee4855deb6"
+      "bytes": 389464880,
+      "sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-package.json": {
       "bytes": 206,
-      "sha256": "f61607d263f2c1f7e154a3f4f49dd946d094d04dfa0b04381f4b98de283e98f6"
+      "sha256": "df2a86a9e92a784b587b1a28211cd24e8a4d50b18f0dff900b5b267548d80174"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-path/rg.exe": {
-      "bytes": 4218880,
-      "sha256": "14231169855ec5205cf5a1b6f1db358ff4aed4247c86b69ce8aae647c77f6680"
+      "bytes": 4074496,
+      "sha256": "a140ac0ec5346e6aa59e13bdb09f001237632bafcede54c13b885e08efcecf64"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/codex-command-runner.exe": {
-      "bytes": 8867120,
-      "sha256": "3005dcd52dd1474c655880a89376456b2237c36e288f62743ef6e26634308f5c"
+      "bytes": 2278192,
+      "sha256": "b5933ab6a17e6226f36ad45631aa387ae6951d0935a2ab1eeb94f05d23b08a8b"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/codex-windows-sandbox-setup.exe": {
-      "bytes": 19801392,
-      "sha256": "967a0e192d987998dc444e2635168a893d62abaa98cdd8350f7b4c8d33c0f375"
+      "bytes": 8750896,
+      "sha256": "f136a2e50461c972a9fd5547aa9a29e5387db9657a4f7088acec691ff3c6a123"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/NOTICE.md": {
       "bytes": 2439,
       "sha256": "473fcf8ccb68ce726111d016d133f0555adba730d057591512f3f71fb46aeb6e"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/codex-voice-host.exe": {
-      "bytes": 9039664,
-      "sha256": "488ecb45a990a738e765206aea6a1ec36c388b28021f7dc40264a8ce7fe2d31a"
+      "bytes": 9248048,
+      "sha256": "e0c033cbe4cdf0fa00861433d8065f0861c6d1b36f158a3bbf73e66bbe635c74"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gio-2.0-0.dll": {
       "bytes": 1695536,
-      "sha256": "ed499f3905e7ceecf733e034e7a55718d478bf6cb536b1ded5470682ece62996"
+      "sha256": "2a93255d7f03206e8392863107e815499741151153734c6256d57fbd2ecfa500"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/glib-2.0-0.dll": {
       "bytes": 1390896,
-      "sha256": "51d1d179de8831f52c4f69d12d856983d039e14e2bc4324e35aca77f890b46a1"
+      "sha256": "f499dd45941dc2fec1fc4ed99be3e53569e013431d0cc2c67b89c6b5dbca1f19"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gmodule-2.0-0.dll": {
       "bytes": 34608,
-      "sha256": "a61638b531a44484344b64023709de71c3bd003aa256f0eb639df1ed7624a8e1"
+      "sha256": "7c962a2b6c300e51e575c7a099c23dbcf999e58ab1a019923a9891d4b817cad1"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gobject-2.0-0.dll": {
       "bytes": 348464,
-      "sha256": "1de636896e574e9c25a46389229150173550fb9acfbbe76f37657433e1147104"
+      "sha256": "bdbc14891efae0a2d7e6b14e54fa6c59ee73b56d5a284c3d9272834b1757c94f"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstapp-1.0-0.dll": {
       "bytes": 100144,
-      "sha256": "74a95be287d79ef924f1aedff1e16e06595ba1e27bc3e50c35a09722905393ec"
+      "sha256": "0c07570f0ac31a8574313807a48d730666dc74fafd518d946598662c4a8148c7"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstapp.dll": {
       "bytes": 25392,
-      "sha256": "d261bcf4e5847188175e0dbeaaf64fd2aca5a660b62509664baadcc92c188975"
+      "sha256": "4090f9389b045d3c20bc333f3e2d305969eccca5d41d4dae7d243f50184b4bc2"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstaudio-1.0-0.dll": {
       "bytes": 512304,
-      "sha256": "0c029572ff36b3333b8287442813ef39090c58697ef7232b9da758e49b1fc500"
+      "sha256": "719b27211f0f7fefac7f6cf3a864aa8afe8e2bd6b32c574f276ed293c4eb4169"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstaudioconvert.dll": {
       "bytes": 48432,
-      "sha256": "80184670f485b206c65f0485753704d41eb89d485d74c0c0f00302586e4c9b66"
+      "sha256": "b906ace320c14d427442693bc81ddf1be819944d704a4286d290e4f76b35c055"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstaudioresample.dll": {
       "bytes": 45360,
-      "sha256": "aa1eadb3826013ee45736e1e7ddcbea4c506c23c7261ba289f7594c73938eed1"
+      "sha256": "daeed48b0b0ea09c0314aaf19ce1baf8475f6445c02cbc75c0eb5351102f0021"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstbase-1.0-0.dll": {
       "bytes": 484144,
-      "sha256": "4629f91f6c38895c2d9dc1f51ad9b9278cf0026f05673389d82c2c6060cd5825"
+      "sha256": "19eac56a7a3ee9e30930d7d615ebe25bcf8a02eda23a169483a94d3b40596533"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstcoreelements.dll": {
       "bytes": 409904,
-      "sha256": "2142d1ed9b7059339d1faf0df47ff97b553488732bfdf5b4ff18785a13ce6a92"
+      "sha256": "6e898a92c71f45b21c2638a62d11ebdeff445f021d97bd71e2af705338fc6b14"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstnet-1.0-0.dll": {
       "bytes": 116528,
-      "sha256": "6f73f1625feb3e9ee11dad0d58fbe8590026a41b380264014542a48967b99b61"
+      "sha256": "53ad1648ec9fa5f8ecc02fe917018fb0435da00e1a2b691494841217a80e12c5"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstopus.dll": {
       "bytes": 69424,
-      "sha256": "883c8a713b88b96c11a458241369054773b5fd9c52e6db72f60b646905257762"
+      "sha256": "9057c9bab8ece2fbc8741a2235f5969750ff7e8580e01fa4a11812429a0b15c8"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstpbutils-1.0-0.dll": {
       "bytes": 262448,
-      "sha256": "23fd5b30426d724696705ff353fe996c3606f7df569a3fb5d87299df2630256a"
+      "sha256": "adb20e047742c8230d1c80ae9a9781d1ce33d3f1581826b72db6633ce9abe739"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstreamer-1.0-0.dll": {
       "bytes": 1257264,
-      "sha256": "4f8584df21fea3edccc27ce746a98e40517d4b974cba6f74bc3bedac6fd48274"
+      "sha256": "6baf8840239e769c89716fb3ba4d324843ef997ffefe6230221cb88a5e612a19"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstrtp-1.0-0.dll": {
       "bytes": 167216,
-      "sha256": "cf4b3b90916835d9a62cc4db098e5412b0ddc2312f53a38ec770c50e06b0cdc0"
+      "sha256": "22f9a51fecda2c22d630d282cdf557a63dfd8fb447d2547052ff396831fc2887"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstrtp.dll": {
       "bytes": 607536,
-      "sha256": "8a251542d7f2d32b90739e1832909d92c03ff6049a603ae686309faa7112797c"
+      "sha256": "39ef9ff14620e860b109b31729c31f28514fa4df4f99ea36004bbc9dbd47eea2"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstrtpmanager.dll": {
       "bytes": 501040,
-      "sha256": "b0b591ba288b308ee2ee0c3f01548d7a7c8fa6d82ae7efa1c4f92ed9734d6473"
+      "sha256": "2105ae38f012761f9dbd2ef7b7e6249d170c8d8385b0f9e13c0cafc96dace0f5"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gsttag-1.0-0.dll": {
       "bytes": 254256,
-      "sha256": "a3194379714ff42de270eb47b90bc5978471ec6fabbc51e0b472fcafb63e0762"
+      "sha256": "1b48ce32e2748e5fefb52b83e1e262c45cf81eef0aa4cba3352c95e274065600"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/gstvideo-1.0-0.dll": {
       "bytes": 769840,
-      "sha256": "8af87b2abf0217591d2b511dfaa239a8d0684be36e3ac7409dd6f04f3cfd80f6"
+      "sha256": "ceaab18b391dbf8c81f385c03a2115ecf45e1f7bb5b53fd4993b6cc458c73c12"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/intl-8.dll": {
       "bytes": 25392,
-      "sha256": "6ba9ee7dda61cda79b806706bb74f68569fe54f2fdb5e26a08d093d0f941dbe7"
+      "sha256": "445ac06d26fa4fb1b33079e3c64052c91812a797aa984c2f3b79f1af6c57be3d"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/libffi-8.dll": {
       "bytes": 43312,
-      "sha256": "3a1f1509be87a6c2570effdf639ba321d8ac96791ef4277b8e1dbe80394d46c9"
+      "sha256": "739a1e74d812fbca2d4bd7cbce08909173e5e870cc987a7367e60001fd527e68"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/opus.dll": {
       "bytes": 440112,
-      "sha256": "6222c8ac1ec3ec6409dce5dbb1212a737883ea725fdad7afe40b98388b151003"
+      "sha256": "c0558e3ba250c273a114aad4a65291ab22aa7f251ced6a0905e81e77bb3f0f31"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/pcre2-8.dll": {
       "bytes": 397616,
-      "sha256": "052cc410d6bb7fbe22fbc418b4ec5a81612b7c36a20cc5ee01b16e05d579f844"
+      "sha256": "e40b93311816f98dc04a7b3162d23a74869e2870867a4cf194c9b88b5bd38041"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/vcruntime140.dll": {
       "bytes": 123472,
@@ -149,7 +149,7 @@
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/bin/z.dll": {
       "bytes": 105264,
-      "sha256": "0791e8aa0319fb547ac4ab495a2e50cd6f23869ffb124b03c222c86365b952da"
+      "sha256": "31c3dc0f53e9c70ccd3d7cb8957a94a0298344ee5d8ffc02c26acee434e15245"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/licenses/LGPL-2.1.txt": {
       "bytes": 26934,
@@ -181,11 +181,11 @@
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/manifest.json": {
       "bytes": 4773,
-      "sha256": "c3b10cc296f37ca43e096bed156088427392ba9b5a16d89ed5fa7b09d197cebc"
+      "sha256": "e9dc408225d9f91bbc00a40e39ab5ddbdd60b572adec07ba54d038e98362072d"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/runtime.json": {
       "bytes": 16894,
-      "sha256": "2b25c3e665421258bc11c5be57f5ca8b72cda44c0df8a4b3c7a5765de3faec61"
+      "sha256": "faed0b78602de54d8c9fb721cad79876c0245e28d45e4ab4c5a76545772419f2"
     },
     "package/vendor/x86_64-pc-windows-msvc/codex-resources/voice/sources.json": {
       "bytes": 4911,
@@ -198,19 +198,19 @@
   },
   "resources": {
     "LICENSE": {
-      "url": "https://raw.githubusercontent.com/openai/codex/3d86e43b075adeba2193ec5c22ac92f55afd82e6/LICENSE",
+      "url": "https://raw.githubusercontent.com/openai/codex/50c90d2e9294930c2a5ee77eb106498f1e2a096e/LICENSE",
       "bytes": 10926,
       "sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc"
     },
     "NOTICE": {
-      "url": "https://raw.githubusercontent.com/openai/codex/3d86e43b075adeba2193ec5c22ac92f55afd82e6/NOTICE",
+      "url": "https://raw.githubusercontent.com/openai/codex/50c90d2e9294930c2a5ee77eb106498f1e2a096e/NOTICE",
       "bytes": 242,
       "sha256": "9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915"
     },
     "models.json": {
-      "url": "https://raw.githubusercontent.com/openai/codex/3d86e43b075adeba2193ec5c22ac92f55afd82e6/codex-rs/models-manager/models.json",
-      "bytes": 667893,
-      "sha256": "d50b6749506d97e5f334dbabcb666eb1689f423cf3e88cfabdcf3c536b873068"
+      "url": "https://raw.githubusercontent.com/openai/codex/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/models-manager/models.json",
+      "bytes": 738512,
+      "sha256": "46a084eb29fd60c0c70794695f30cf0a427f02622e5c5888001bd010de64d8cb"
     }
   },
   "format": "npm-tar-gzip",

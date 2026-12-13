@@ -28,11 +28,13 @@ account for that shared lifecycle before using copied credentials for live runs.
 Do not copy an entire user profile into a benchmark condition or publish an
 auth file with its evidence.
 
-The admitted CLI's `login --help` exposes `--with-api-key` and
-`--with-access-token`, both using stdin. The official guide describes the latter
-as an enterprise automation access-token method. Its presence does not establish
-that an arbitrary cached OAuth access token is an interchangeable credential.
-No token conversion or interactive login was attempted.
+Codex 0.177.4 confirms `--with-access-token` in native `login --help`. OpenAI
+documents Codex access tokens as ChatGPT workspace credentials for trusted
+noninteractive Codex CLI and app-server workflows. Business or Enterprise
+workspace permissions must permit both token creation and local Codex use.
+The qualification checked command availability and made zero sign-in requests.
+[Codex access token documentation](https://learn.chatgpt.com/docs/enterprise/access-tokens)
+· [Runtime qualification](../artifacts/research/2026-12-13/codex-0177-runtime/review.json)
 
 For automation, the guide recommends API-key authentication. The local
 file-cache fallback above is not a public CI credential distribution mechanism.

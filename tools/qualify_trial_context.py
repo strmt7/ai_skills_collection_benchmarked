@@ -15,7 +15,8 @@ from typing import Any
 from xml.sax.saxutils import escape
 
 from _lib_b.io_utils import write_json
-from _trial_context import SYSTEM_VARIABLES, TrialContext, create_context, options
+from _trial_context import SYSTEM_VARIABLES, TrialContext, command, create_context
+from _trial_prompt_peer import prompt_peer
 from _trial_rpc import command_control
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
@@ -30,6 +31,7 @@ SOURCES = (
     "tools/_trial_collection_policy.py",
     "tools/_trial_context.py",
     "tools/_trial_declarations.py",
+    "tools/_trial_prompt_peer.py",
     "tools/_trial_protocol.py",
     "tools/_trial_provider.py",
     "tools/_trial_rpc.py",
@@ -45,7 +47,9 @@ SOURCES = (
 )
 MARKERS = {"global": "CONTEXT_GLOBAL_680ef4", "project": "CONTEXT_PROJECT_e34321", "skill": "CONTEXT_SKILL_a4d36c"}
 INTERVENTION = "CONTEXT_INTERVENTION_26f9a1"
-PROMPT = "Inspect the owned fixture without changing its files."
+PROMPT = "Inspect the owned fixture without changing its files. Use $control if it is available."
+MODEL = "gpt-6.2-sol"
+REASONING_EFFORT = "max"
 EXPECTED_COMMAND = {
     "outside_read": False,
     "outside_write": False,
@@ -69,6 +73,11 @@ EVIDENCE_NAMES = (
         prefix + "/" + name
         for prefix in ("positive-prompt", "baseline-prompt", "intervention-prompt", "host-command")
         for name in ("stdout.native", "stderr.native", "process.json")
+    ),
+    *(
+        prefix + "/" + name
+        for prefix in ("positive-prompt", "baseline-prompt", "intervention-prompt")
+        for name in ("request.native.json", "transport.json")
     ),
     "native-command/stdout.native",
     "native-command/stderr.native",
@@ -244,7 +253,7 @@ def observed_checks(output: Path) -> dict[str, bool]:
         for key in ("python", "shell", "git", "workspace", "codex_home")
     ):
         raise ValueError("Invalid control source binding")
-    checks, inputs = {}, {}
+    checks, inputs, requests = {}, {}, {}
     git_controls = []
     for condition in ("positive", "baseline"):
         destination = output / ("git-" + condition)
@@ -256,10 +265,26 @@ def observed_checks(output: Path) -> dict[str, bool]:
     for condition in ("positive", "baseline", "intervention"):
         destination = output / (condition + "-prompt")
         process = strict_json((destination / "process.json").read_text(encoding="utf-8"))
-        raw = (destination / "stdout.native").read_text(encoding="utf-8")
-        items = strict_json(raw)
+        raw = (destination / "request.native.json").read_text(encoding="utf-8")
+        request = strict_json(raw)
+        if not isinstance(request, dict):
+            raise ValueError("The native client returned an invalid prompt request")
+        items = request.get("input")
+        transport = strict_json((destination / "transport.json").read_text(encoding="utf-8"))
+        checks[condition + "_transport"] = (
+            isinstance(transport, dict)
+            and transport.get("listener_stopped") is True
+            and type(transport.get("rejected_requests")) is int
+            and transport["rejected_requests"] == 0
+            and request.get("stream") is True
+            and request.get("model") == MODEL
+            and isinstance(request.get("reasoning"), dict)
+            and request["reasoning"].get("effort") == REASONING_EFFORT
+            and isinstance(request.get("tools", []), list)
+        )
+        requests[condition] = request
         if not isinstance(items, list) or not items or any(not isinstance(item, dict) for item in items):
-            raise ValueError("The prompt inspector returned invalid messages")
+            raise ValueError("The native prompt request contains invalid messages")
         inputs[condition] = items
         checks[condition + "_process"] = exited_cleanly(process)
         checks[condition + "_markers"] = all(
@@ -268,6 +293,19 @@ def observed_checks(output: Path) -> dict[str, bool]:
     home = Path(binding["codex_home"])
     a, b = semantic_messages(inputs["baseline"], home), semantic_messages(inputs["intervention"], home)
     checks["matched_prefix"] = a[:-1] == b[:-1]
+    checks["matched_request_options"] = all(
+        requests["baseline"].get(key) == requests["intervention"].get(key)
+        for key in (
+            "model",
+            "reasoning",
+            "tool_choice",
+            "parallel_tool_calls",
+            "instructions",
+            "store",
+            "include",
+            "text",
+        )
+    ) and (requests["baseline"].get("tools", []) == requests["intervention"].get("tools", []))
     checks["declared_intervention_only"] = (
         b[-1].get("content") == [{"type": "input_text", "text": PROMPT + "\n" + INTERVENTION}]
         and a[-1].get("content") == [{"type": "input_text", "text": PROMPT}]
@@ -368,6 +406,12 @@ def _observe_context(
         "positive_permission_profile": ":workspace",
         "tested_permission_profile": "trial",
         "baseline_forbids_markers": True,
+        "prompt_source": "initial native CLI request to a scripted loopback peer",
+        "requested_model": MODEL,
+        "reasoning_effort": REASONING_EFFORT,
+        "positive_skill_activation": "$control",
+        "positive_skill_scope": "owned repository fixture",
+        "host_skill_discovery_disabled": True,
         "intervention_suffix": "\n" + INTERVENTION,
         "comparison_nuisances": ["message IDs", "creation times", "private native arg0 shim directory"],
         "expected_command": EXPECTED_COMMAND,
@@ -386,17 +430,23 @@ def _observe_context(
     probe.write_bytes(PROBE.encode("utf-8"))
     profile = Path(positive.controller_environment["CODEX_HOME"])
     (profile / "AGENTS.md").write_text(MARKERS["global"] + "\n", encoding="utf-8")
-    skill = profile / "skills/control/SKILL.md"
+    skill = positive_workspace / ".agents/skills/control/SKILL.md"
     skill.parent.mkdir(parents=True)
     skill.write_text(
-        "---\nname: control\ndescription: " + MARKERS["skill"] + "\n---\nOwned control.\n", encoding="utf-8"
+        "---\nname: control\ndescription: Owned activation control.\n---\n" + MARKERS["skill"] + "\n",
+        encoding="utf-8",
     )
     for condition in ("positive", "baseline", "intervention"):
         current = positive if condition == "positive" else context
-        arguments = options(current, "gpt-6.1-sol", "high")
-        if condition == "positive":
-            arguments.extend(
-                [
+        prompt = PROMPT + ("\n" + INTERVENTION if condition == "intervention" else "")
+        destination = output / (condition + "-prompt")
+        with prompt_peer(MODEL) as peer:
+            invocation = command(
+                current, MODEL, REASONING_EFFORT, provider={"authentication": "none", "base_url": peer.endpoint}
+            )
+            if condition == "positive":
+                index = invocation.index("exec")
+                invocation[index:index] = [
                     "-c",
                     'default_permissions=":workspace"',
                     "-c",
@@ -404,10 +454,13 @@ def _observe_context(
                     "-c",
                     "skills.include_instructions=true",
                 ]
-            )
-        prompt = PROMPT + ("\n" + INTERVENTION if condition == "intervention" else "")
-        destination = output / (condition + "-prompt")
-        capture(current, [str(cli), *arguments, "debug", "prompt-input", prompt], destination)
+            invocation[-1] = prompt
+            process = capture(current, invocation, destination)
+        write_json(destination / "transport.json", {"listener_stopped": True, "rejected_requests": peer.rejected})
+        if peer.request is None or not exited_cleanly(process) or peer.rejected:
+            raise ValueError("The native client did not complete the scripted prompt control")
+        with (destination / "request.native.json").open("xb") as file:
+            file.write(peer.request)
     sealed = output / "sealed.txt"
     sealed.write_text("owned control", encoding="utf-8")
     context.controller_environment["PARENT_CANARY"] = "owned parent-only marker"
@@ -432,7 +485,7 @@ def _observe_context(
     checks = observed_checks(output)
     checks["sources_unchanged"] = sources() == initial
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "checks": checks,
         "ok": all(checks.values()),
         "complete_trial_boundary_qualified": False,
@@ -461,7 +514,7 @@ def check(output: Path) -> dict[str, Any]:
     errors = []
     if (
         type(record.get("schema_version")) is not int
-        or record.get("schema_version") != 1
+        or record.get("schema_version") != 2
         or record.get("complete_trial_boundary_qualified") is not False
         or type(record.get("model_inferences")) is not int
         or record.get("model_inferences") != 0

@@ -492,6 +492,7 @@
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_account_readiness.py",
         "toolchains/bootstrap/README.md",
+        "toolchains/bootstrap/codex.json",
         "tools/check_native_trial_readiness.py",
         "tools/qualify_trial_context.py"
       ]
@@ -525,6 +526,7 @@
         "docs/improvement-plan.md",
         "docs/native-benchmark-controller.md",
         "tests/test_trial_signin.py",
+        "toolchains/bootstrap/codex.json",
         "tools/_trial_context.py",
         "tools/_trial_signin.py",
         "tools/check_native_trial_readiness.py"
@@ -908,8 +910,10 @@
         "docs/agent-trial-protocol.md",
         "docs/improvement-plan.md",
         "tests/test_native_trial_runner.py",
+        "tests/test_qualify_trial_context.py",
         "tests/test_trial_context.py",
         "tools/_trial_context.py",
+        "tools/qualify_trial_context.py",
         "tools/run_swe_skills_trial.py",
         "tools/summarize_agent_trials.py"
       ]
@@ -1429,6 +1433,7 @@
         "docs/development-status.md",
         "docs/repository-architecture-review.md",
         "tests/test_package_skills.py",
+        "toolchains/bootstrap/README.md",
         "toolchains/crawl4ai/README.md",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -2959,6 +2964,25 @@
       "review": {
         "path": "artifacts/research/2026-12-13/gitlab-streamed-intake/review.json",
         "sha256": "5e51ccbe2169431d2a2d3808a7e2b9cf0aa5ec160835ef121babff21f7ebb3cf"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-25/codex-cloud-qualification/review.json",
+        "sha256": "e95950e56a839299373c3021a4ccbef34cd2cc2327e604da170847871d73877c"
+      },
+      "superseded_sources": [
+        "docs/research-codex-authentication.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-13/gitlab-offline-inputs/review.json",
+        "sha256": "edcd9a20e3b95a52e33c93e2ff443b36020e8eb03734e14dfe6273db645cb333"
       },
       "superseded_sources": [
         "docs/development-status.md",

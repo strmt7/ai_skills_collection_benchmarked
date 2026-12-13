@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "collection_source_revision": "843265cef7dc1adf1c7a9b61ef169c058c7b7b40",
+  "scope": "Official Codex CLI 0.177.4, native request controls and source-bound anonymous Black publisher calibration.",
+  "source_sha256": {
+    "docs/development-status.md": "88b27e4d2fe483004cfe0fe3f038101baa302e9346d0dead984f6af852d5cdcb",
+    "docs/native-benchmark-controller.md": "dd75c75886d37b5f4ea6e329abd6752533e2eea13ef6d1ed786a75fcf869bd63",
+    "docs/research-codex-authentication.md": "53e567aeb05ae5047536d90b4a91f496787668b5d284563f63fc85068e1dd22f",
+    "tests/test_qualify_trial_context.py": "6ae74b0ccc722e23ab0a2ef3fdb2016f29ec6d67a7883b07fe4d57c50e54cd8e",
+    "toolchains/bootstrap/README.md": "3b427fc36587b4988d21bab8cb08bbd89cfc9b06b90e9e76524a6e8e8191a946",
+    "toolchains/bootstrap/codex.json": "328c8cdec25c558685a03618fb0479e42b10d732d065f8101ee2a379692675e3",
+    "tools/_trial_prompt_peer.py": "b23d2f3efc51128263871eb001e475eec4f56691dc5496adba032f40be06c5d5",
+    "tools/qualify_trial_context.py": "12b966f4f3ab7e81c9711eedfe0c7c496dccb01e89a9ca769c365b817f278c0e"
+  },
+  "artifacts": {
+    "controls.json": "47d9a169f1b1854bcdb1fbb0b8b449bed8867887fac3601f42de28b4f07223f6"
+  },
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}

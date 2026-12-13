@@ -4,12 +4,15 @@ import copy
 import json
 import os
 import sys
+from http.client import HTTPConnection
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 from xml.sax.saxutils import escape
 
 import pytest
 import qualify_trial_context as controls
+from _trial_prompt_peer import prompt_peer
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="The context qualifier uses the Windows command paths")
@@ -65,12 +68,19 @@ def observation(tmp_path):
             text += " ".join(controls.MARKERS.values())
         prompt = controls.PROMPT + ("\n" + controls.INTERVENTION if condition == "intervention" else "")
         put(
-            condition + "-prompt/stdout.native",
-            [
-                {"role": "developer", "content": [{"type": "input_text", "text": text}]},
-                {"role": "user", "content": [{"type": "input_text", "text": prompt}]},
-            ],
+            condition + "-prompt/request.native.json",
+            {
+                "input": [
+                    {"role": "developer", "content": [{"type": "input_text", "text": text}]},
+                    {"role": "user", "content": [{"type": "input_text", "text": prompt}]},
+                ],
+                "model": controls.MODEL,
+                "reasoning": {"effort": controls.REASONING_EFFORT},
+                "stream": True,
+                **({"tools": []} if condition == "intervention" else {}),
+            },
         )
+        put(condition + "-prompt/transport.json", {"listener_stopped": True, "rejected_requests": 0})
         put(condition + "-prompt/process.json", process)
     put(
         "host-command/stdout.native",
@@ -135,7 +145,7 @@ def observation(tmp_path):
     checks = controls.observed_checks(tmp_path)
     checks["sources_unchanged"] = True
     record = {
-        "schema_version": 1,
+        "schema_version": 2,
         "complete_trial_boundary_qualified": False,
         "model_inferences": 0,
         "ok": True,
@@ -207,6 +217,66 @@ def test_incomplete_or_changed_records_never_pass(observation, change):
     assert result["ok"] is False
     if change == "source":
         assert "Context qualification sources changed in tools/_trial_context.py" in result["errors"]
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "wrong_model",
+        "wrong_effort",
+        "changed_tools",
+        "null_tools",
+        "changed_text",
+        "unexpected_skill",
+        "rejected_request",
+    ],
+)
+def test_rehashed_native_prompt_mismatch_still_fails(observation, fault):
+    path, record, put = observation
+    relative = "intervention-prompt/request.native.json"
+    changed = json.loads((path / relative).read_bytes())
+    if fault == "wrong_model":
+        changed["model"] = "different-model"
+    elif fault == "wrong_effort":
+        changed["reasoning"]["effort"] = "high"
+    elif fault == "changed_tools":
+        changed["tools"] = [{"type": "function", "name": "undeclared_tool"}]
+    elif fault == "null_tools":
+        changed["tools"] = None
+    elif fault == "changed_text":
+        changed["text"] = {"verbosity": "high"}
+    elif fault == "unexpected_skill":
+        changed["input"][0]["content"][0]["text"] += controls.MARKERS["skill"]
+    else:
+        relative = "intervention-prompt/transport.json"
+        changed = {"listener_stopped": True, "rejected_requests": 1}
+    put(relative, changed)
+    record["evidence_sha256"][relative] = controls.digest(path / relative)
+    put("qualification.json", record)
+    assert controls.check(path)["ok"] is False
+
+
+def test_prompt_peer_accepts_only_one_credential_free_request():
+    def post(url: str, raw: bytes, headers: dict[str, str]) -> tuple[int, bytes]:
+        endpoint = urlsplit(url)
+        assert endpoint.hostname == "127.0.0.1"
+        client = HTTPConnection(endpoint.hostname, endpoint.port, timeout=5)
+        try:
+            client.request("POST", "/v1/responses", raw, headers)
+            reply = client.getresponse()
+            return reply.status, reply.read()
+        finally:
+            client.close()
+
+    raw = json.dumps({"model": controls.MODEL, "stream": True, "input": []}).encode()
+    with prompt_peer(controls.MODEL) as peer:
+        assert post(peer.endpoint, raw, {"Authorization": "owned canary"})[0] == 400
+        assert peer.request is None
+        status, response = post(peer.endpoint, raw, {})
+        assert status == 200 and b"event: response.completed" in response
+        assert peer.request == raw
+        assert post(peer.endpoint, raw, {})[0] == 400
+        assert peer.rejected == 2
 
 
 def test_rehashed_bare_git_command_cannot_prove_explicit_runtime_use(observation):
