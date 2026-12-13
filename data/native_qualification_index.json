@@ -67,16 +67,6 @@
       ]
     },
     {
-      "id": "bootstrap-command-resources",
-      "review": {
-        "path": "artifacts/research/2026-11-14/bootstrap-command-resources/review.json",
-        "sha256": "5386596e9fda519f44eca8e890f79eb278a190216acbd5ee5758f0156203b5a0"
-      },
-      "sources": [
-        "toolchains/bootstrap/bootstrap.ps1"
-      ]
-    },
-    {
       "id": "frontend-process-lifetime",
       "review": {
         "path": "artifacts/research/2026-11-17/frontend-stream-contract/review.json",
@@ -1216,8 +1206,6 @@
         "sha256": "e7a0e8321f77cb5543f7df9c82645013841d5dc6737dba661176f99586273200"
       },
       "sources": [
-        "toolchains/bootstrap/manifest.json",
-        "toolchains/bootstrap/uv.toml",
         "toolchains/crawl4ai/README.md"
       ]
     },
@@ -1485,18 +1473,6 @@
         "included/improved/skills/wiki-llms-index/references/manifest.md",
         "included/improved/skills/wiki-llms-index/scripts/render_llms_txt.py",
         "tests/test_llms_txt_formatter.py"
-      ]
-    },
-    {
-      "id": "bootstrap-readiness-contracts",
-      "review": {
-        "path": "artifacts/research/2026-12-04/bootstrap-readiness-contracts/review.json",
-        "sha256": "ce924fa477c58ac4c82aeb5dcd683a9f53b56881deabc0a8f4757f2fb004c9c3"
-      },
-      "sources": [
-        "tests/test_bootstrap_runtime.py",
-        "tools/_bootstrap_doctor.py",
-        "tools/_bootstrap_launch.py"
       ]
     },
     {
@@ -1978,7 +1954,6 @@
       "sources": [
         "docs/research-codex-authentication.md",
         "tests/test_qualify_trial_context.py",
-        "toolchains/bootstrap/README.md",
         "toolchains/bootstrap/codex.json",
         "tools/_trial_prompt_peer.py",
         "tools/qualify_trial_context.py"
@@ -1991,14 +1966,30 @@
         "sha256": "c3ddb33f6a2861438256b20d513578dd12d05c5267167b93a7011b9841ca998f"
       },
       "sources": [
+        "tests/test_native_trial_runner.py",
+        "tools/run_swe_skills_trial.py"
+      ]
+    },
+    {
+      "id": "uv-01315-managed",
+      "review": {
+        "path": "artifacts/research/2026-12-13/uv-01315-managed/review.json",
+        "sha256": "2b9ba4c5f1e8cb6296106c8dd7d4b588cea9456a58c47660577fb3577eb90a2c"
+      },
+      "sources": [
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
-        "tests/test_native_trial_runner.py",
+        "tests/test_bootstrap_runtime.py",
         "tests/test_subject_dependencies.py",
-        "tools/prepare_subject_dependencies.py",
-        "tools/run_swe_skills_trial.py"
+        "toolchains/bootstrap/README.md",
+        "toolchains/bootstrap/bootstrap.ps1",
+        "toolchains/bootstrap/manifest.json",
+        "toolchains/bootstrap/uv.toml",
+        "tools/_bootstrap_doctor.py",
+        "tools/_bootstrap_launch.py",
+        "tools/prepare_subject_dependencies.py"
       ]
     }
   ],
-  "history_sha256": "f42cd17d05e556d68b404b0fcd5b78eae9ab4421e68c35e234d707525d14de06"
+  "history_sha256": "c9e74b733ad364db21073984e094d035dc7deeae2e1c8cfef3edd319e8cd7ef8"
 }

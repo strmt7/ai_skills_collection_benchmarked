@@ -162,14 +162,21 @@ def setup(tmp_path, monkeypatch, specification):
         assert "UNSELECTED_CREDENTIAL" not in environment and "PYTHONPATH" not in environment
         assert Path(environment["HOME"]).is_relative_to(output)
         if label == "install":
-            assert all(flag in argv for flag in ("--offline", "--no-config", "--require-hashes", "--no-index"))
+            assert all(
+                flag in argv for flag in ("--offline", "--no-config", "--no-cache", "--require-hashes", "--no-index")
+            )
+            assert "--cache-dir" not in argv
             assert argv[0] == str(installer) and argv[argv.index("--python") + 1] == str(python)
+            scratch = Path(environment["TEMP"])
+            assert scratch.parent == output / "private/temporary" and environment["TMP"] == str(scratch)
+            (scratch / "unfinished-cache").write_bytes(b"fixture residue")
             target = Path(argv[argv.index("--target") + 1])
             target.mkdir()
             (target / "fixture.py").write_bytes(b"qualified unit fixture")
         else:
             assert argv[:3] == [str(python), "-I", "-B"]
             assert "--require-package-imports" in argv
+            assert not list(Path(environment["TEMP"]).iterdir())
             package_input = argv[argv.index("--packages") + 1]
             assert Path(package_input).samefile(output / "packages")
             assert package_input.startswith("\\\\?\\") is (os.name == "nt")
@@ -202,8 +209,27 @@ def test_normal_install_uses_only_explicit_inputs_and_private_profiles(specifica
     assert (output / "specification.json").read_bytes() == raw
     assert receipt["specification_sha256"] == sha256(raw)
     assert [call[0] for call in calls] == ["capture", "install", "check"]
+    assert not list((output / "private/temporary").iterdir())
     with pytest.raises(FileExistsError):
         dependencies.prepare(raw, python, installer, output)
+
+
+@pytest.mark.parametrize("failure", [ValueError, KeyboardInterrupt])
+def test_install_cleans_its_temporary_cache_when_the_process_fails(specification, setup, monkeypatch, failure):
+    python, installer, output, calls = setup
+    phase = dependencies._phase
+
+    def interrupted(*args, **kwargs):
+        phase(*args, **kwargs)
+        raise failure("owned installer interrupted")
+
+    monkeypatch.setattr(dependencies, "_phase", interrupted)
+    with pytest.raises(failure, match="owned installer interrupted"):
+        dependencies.prepare(json.dumps(specification).encode(), python, installer, output)
+    assert [call[0] for call in calls] == ["capture", "install"]
+    assert not list((output / "private/temporary").iterdir())
+    assert (output / "specification.json").is_file()
+    assert not (output / "receipt.json").exists()
 
 
 @pytest.mark.skipif(os.name != "nt", reason="Windows loader path representation")

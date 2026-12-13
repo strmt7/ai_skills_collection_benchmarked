@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "collection_source_revision": "13b679f685d46803cc92d73b19bc9cf917d0950c",
+  "scope": "uv 0.13.15 Windows managed bootstrap, Linux offline locks, and native Black dependency cleanup.",
+  "source_sha256": {
+    "docs/development-status.md": "1d0168c2473069d5b031af2bc57332736ed6626318a3ccc85160b9075c15bcef",
+    "docs/native-benchmark-controller.md": "13e0a87c1d1ec4fc605d834a41667c7f4d5c6cd76eaa1e4b07ebf2eb4bf2663e",
+    "tests/test_bootstrap_runtime.py": "ef65e9337798ba2ce156af5a513841c963bea05ccb6bd2336edd8574f37884aa",
+    "tests/test_subject_dependencies.py": "c1479e196feea8315e444263ad0ee6264a11cda8ddda15b7ba443259f7e9e454",
+    "toolchains/bootstrap/README.md": "6ff0b42fd99fed063d66ecba6feb3a6fed048497717881948586ecaf5ec16c42",
+    "toolchains/bootstrap/bootstrap.ps1": "88f6af09d634ffcc7f102fc8d6eccb4bfe5ad424ee89250e50d72cee6a819865",
+    "toolchains/bootstrap/manifest.json": "15633be65e7a02b77008adef9753a02efac9fb8c2fa2825055634c070d0cfa2f",
+    "toolchains/bootstrap/uv.toml": "7325e8becc765e6e2a5f6a945fc61375338d9f0e36508d48aa7a74768d1d96ad",
+    "tools/_bootstrap_doctor.py": "da8855605255c10ae4f43e316691bdbf1e30b04f46aad987bd287f6d5cd70c58",
+    "tools/_bootstrap_launch.py": "7841205166c3def1d4cb2a27880307f026dd48e86255e50ccb840b6dda7b0697",
+    "tools/prepare_subject_dependencies.py": "80882057966ee8421b01199b59cd73811971b7a93847f18f5b5c506cfc4f3c65"
+  },
+  "artifacts": {
+    "controls.json": "51ea5ccfd1a49358c0880c2e36f278b566868e728bb7727b915f0451f3c1643d"
+  },
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}

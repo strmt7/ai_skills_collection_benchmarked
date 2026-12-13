@@ -62,7 +62,7 @@ def observation(
     if not packages.is_dir():
         raise ValueError(f"Owned package directory is missing or invalid: {packages}")
     previous_path = sys.path
-    sys.path = [str(packages), *previous_path]
+    sys.path = [str(packages), *(entry for entry in previous_path if Path(entry) != packages)]
     try:
         return _observe_packages(packages, requirements, imports, require_package_imports=require_package_imports)
     finally:

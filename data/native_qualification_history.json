@@ -221,7 +221,8 @@
       "superseded_sources": [
         "dev.ps1",
         "tests/test_bootstrap_runtime.py",
-        "toolchains/bootstrap/README.md"
+        "toolchains/bootstrap/README.md",
+        "toolchains/bootstrap/bootstrap.ps1"
       ]
     },
     {
@@ -2123,6 +2124,8 @@
         "docs/development-history.md",
         "docs/development-implementation-guide.md",
         "docs/development-status.md",
+        "toolchains/bootstrap/manifest.json",
+        "toolchains/bootstrap/uv.toml",
         "tools/setup_cocoindex_linux.py",
         "tools/setup_crawl4ai_linux.py",
         "tools/verify_dev_lock.py"
@@ -2497,7 +2500,10 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/development.md"
+        "docs/development.md",
+        "tests/test_bootstrap_runtime.py",
+        "tools/_bootstrap_doctor.py",
+        "tools/_bootstrap_launch.py"
       ]
     },
     {
@@ -3000,7 +3006,20 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "toolchains/bootstrap/README.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-13/windows-native-dependency-paths/review.json",
+        "sha256": "c3ddb33f6a2861438256b20d513578dd12d05c5267167b93a7011b9841ca998f"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_subject_dependencies.py",
+        "tools/prepare_subject_dependencies.py"
       ]
     }
   ]

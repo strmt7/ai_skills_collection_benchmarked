@@ -452,7 +452,7 @@ try {
         }
         $baseHome=[IO.Path]::GetDirectoryName($basePython)
         if($settings['include-system-site-packages'] -cne 'false' -or -not (Plain-Path $settings['home']).Equals((Plain-Path $baseHome),[StringComparison]::OrdinalIgnoreCase)) { throw 'The virtual environment is not bound to its isolated qualified base' }
-        $arguments = Python-Arguments (Join-Path $rootPath 'tools/_bootstrap_doctor.py') @('--packages',(Native-Path $PackageDirectory))
+        $arguments = Python-Arguments (Join-Path $rootPath 'tools/_bootstrap_doctor.py') @('--packages',(Native-Path $PackageDirectory -ForceExtended))
         foreach ($requirement in $requirements) { $arguments += @('--requirements',$requirement) }
         foreach ($module in $imports) { $arguments += @('--import',$module) }
         $observed=Invoke-Owned $Name $Interpreter $arguments
@@ -512,7 +512,7 @@ if ([string]::IsNullOrEmpty($CommandBase64)) {
     $environment['AI_SKILLS_UNIX_BIN']=[IO.Path]::GetDirectoryName($bash)
     $environment['AI_SKILLS_DASH']=[IO.Path]::Combine($gitHome,'usr\bin\dash.exe')
     Forward-CredentialEnvironment $CredentialEnvironmentBase64 $environment
-    $arguments = Python-Arguments (Join-Path $rootPath 'tools/_bootstrap_launch.py') (@('--packages',(Native-Path $packages),'--root',$rootPath,'--') + $command)
+    $arguments = Python-Arguments (Join-Path $rootPath 'tools/_bootstrap_launch.py') (@('--packages',(Native-Path $packages -ForceExtended),'--root',$rootPath,'--') + $command)
     $stdout = Join-Path $logs 'command.stdout.native'; $stderr = Join-Path $logs 'command.stderr.native'
     Write-Json (Join-Path $logs 'command-resources.json') @{memory_limit_bytes=$commandMemoryBytes; wall_time_limit_seconds=1800; output_limit_bytes=16777216; process_limit=64; scope='Declared development-command budget; nested operations retain their own limits'}
     $process = [SkillsBootstrap.OwnedProcess]::Run($python,$arguments,$rootPath,$environment,$stdout,$stderr,1800,16777216,$commandMemoryBytes,64)

@@ -173,6 +173,20 @@ def test_code_mode_matches_native_main_namespace(tmp_path: Path) -> None:
     assert observed.stdout == expected.stdout and observed.stderr == expected.stderr
 
 
+def test_managed_code_mode_prioritizes_each_import_directory_once(
+    tmp_path: Path, isolated_imports: None, capsys: pytest.CaptureFixture[str]
+) -> None:
+    packages, checkout = tmp_path / "packages", tmp_path / "checkout"
+    packages.mkdir()
+    checkout.mkdir()
+    sys.path.extend((str(packages), str(checkout), str(packages)))
+    code = "import json,sys; print(json.dumps(sys.path))"
+    assert launch.main(["--packages", str(packages), "--root", str(checkout), "--", "-c", code]) == 0
+    observed = json.loads(capsys.readouterr().out)
+    assert observed[:2] == [str(checkout), str(packages)]
+    assert observed.count(str(checkout)) == observed.count(str(packages)) == 1
+
+
 def test_code_mode_matches_native_indentation(tmp_path: Path) -> None:
     script = Path(launch.__file__).resolve()
     runtime = [sys.executable, "-I", "-B"]

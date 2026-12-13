@@ -506,9 +506,11 @@ are admitted; source builds and unconstrained resolution are unsupported.
 The selected Python must match the declared Windows x64 runtime.
 
 Each attempt automatically installs that graph into a fresh private target
-using normal UV installation with hashes, offline resolution, binary packages
-and copied files. Native setup logs, requirements, wheel bytes, selected import
-origins and a complete file/directory inventory remain with the attempt.
+using uv with hashes, offline resolution, binary packages and copied files.
+The installer uses a private temporary cache. The controller removes it when
+installation finishes or raises an error. The attempt retains native setup
+logs, requirements, wheel bytes, selected import origins and a complete
+file and directory inventory.
 The subject receives a read grant for the package directory and an explicit
 tool-only `PYTHONPATH`; controller credentials and package paths remain separate.
 Inventory drift before or after grading withholds the score. Each attempt has
@@ -533,6 +535,7 @@ must supply its admitted executable with `--installer`; no host PATH lookup is
 used. Selected imports are checked against the owned installation. This does
 not prove every transitive import or every task-specific build command works.
 Use unchanged project checks inside the subject sandbox to qualify each task.
+[Installer qualification](../artifacts/research/2026-12-13/uv-01315-managed/review.json)
 
 The native trial controller admits the frozen plan before creating the attempt
 directory. It checks the destination against the plan, baseline capture,

@@ -7,6 +7,7 @@ import argparse
 import json
 import os
 import re
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -230,35 +231,35 @@ def prepare(
         PYTHONDONTWRITEBYTECODE="1",
     )
     python_hash = sha256(python.read_bytes())
-    _phase(
-        output,
-        "install",
-        [
-            str(installer),
-            "--no-config",
-            "--offline",
-            "--cache-dir",
-            str(output / "cache"),
-            "pip",
+    with tempfile.TemporaryDirectory(prefix="uv-", dir=environment["TEMP"]) as installer_temp:
+        _phase(
+            output,
             "install",
-            "--python",
-            str(python),
-            "--target",
-            str(packages),
-            "--require-hashes",
-            "--only-binary",
-            ":all:",
-            "--no-index",
-            "--find-links",
-            str(wheels),
-            "--link-mode",
-            "copy",
-            "-r",
-            str(requirements),
-        ],
-        environment,
-        **({"space_budget": space_budget} if space_budget is not None else {}),
-    )
+            [
+                str(installer),
+                "--no-config",
+                "--offline",
+                "--no-cache",
+                "pip",
+                "install",
+                "--python",
+                str(python),
+                "--target",
+                str(packages),
+                "--require-hashes",
+                "--only-binary",
+                ":all:",
+                "--no-index",
+                "--find-links",
+                str(wheels),
+                "--link-mode",
+                "copy",
+                "-r",
+                str(requirements),
+            ],
+            {**environment, "TEMP": installer_temp, "TMP": installer_temp},
+            **({"space_budget": space_budget} if space_budget is not None else {}),
+        )
     _phase(
         output,
         "check",

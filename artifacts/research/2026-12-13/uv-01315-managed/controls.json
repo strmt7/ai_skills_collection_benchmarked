@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "official_uv_release": {
+    "archive_bytes": 16060919,
+    "archive_sha256": "acd56d3aa1f34368c52f7f5d3230abdf3e17f43247c396c0096821f5219b5c6c",
+    "files": {
+      "uv.exe": {
+        "bytes": 33775408,
+        "sha256": "45c687af6312f73abf226c5ac9f5cb982511106ffd129e1116126db670feb607"
+      },
+      "uvw.exe": {
+        "bytes": 339248,
+        "sha256": "2cb48dfeffc437ff245c8f4dbd59c3c80cb7155af4d1e96e35f0d5a2d13a7947"
+      },
+      "uvx.exe": {
+        "bytes": 338736,
+        "sha256": "4b74e28420af16031333470abccd08b74f42b0fb50f44b1b2066163e4b8c4ba0"
+      }
+    },
+    "url": "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip",
+    "version": "0.13.15"
+  },
+  "latest_stable_windows_registry_observation": {
+    "url": "https://pypi.org/pypi/uv/json",
+    "native_response_sha256": "d0fcc9d7565f135582230d767662095b2a0555ac497e1cda62f592b73ee1c030",
+    "registry_latest": "0.13.15",
+    "latest_stable_for_windows_x64": "0.13.15",
+    "candidate": "0.13.15"
+  },
+  "windows_managed_python": {
+    "receipt_sha256": "bbd6c6c300472c36ec9382eb9ca72446ecacd294f3ee85d00d3aa54fe84cc78a",
+    "relocated_project_and_cache": true,
+    "temporary_home_removed": true,
+    "profiles": {
+      "agent-tools": {
+        "cold": {
+          "bootstrap_log_sha256": "02d83ae371eb25a92ff5fa5a7f4eccd5313b6b8e7e12c8761405cdde13fae603",
+          "dependency_install_observed": true,
+          "installed_distributions": [
+            [
+              "packaging",
+              "26.4"
+            ],
+            [
+              "pip",
+              "26.3"
+            ]
+          ],
+          "microsoft_runtime_license_sha256": "08651651a7602fc7c0e2763de0fde1ff9f868df2780597cd1775ee9d6441c783",
+          "native_process_sha256": "20157f689fea8a7b2490b4f9fe608e33fc7166f4d340c5a578c70788d6231b55",
+          "owned_package_import_entries": 1,
+          "owned_processes_remaining": 0,
+          "python": "3.13.18",
+          "uv_executable_sha256": "45c687af6312f73abf226c5ac9f5cb982511106ffd129e1116126db670feb607",
+          "verified_uv_files": 3
+        },
+        "reuse": {
+          "bootstrap_log_sha256": "ae48bc94fa3eee68ec06848c21a11e7b3631066291ab3ecdd105a54478144b15",
+          "dependency_install_observed": false,
+          "installed_distributions": [
+            [
+              "packaging",
+              "26.4"
+            ],
+            [
+              "pip",
+              "26.3"
+            ]
+          ],
+          "microsoft_runtime_license_sha256": "08651651a7602fc7c0e2763de0fde1ff9f868df2780597cd1775ee9d6441c783",
+          "native_process_sha256": "a91e335e3d2295ea59b31f3e44c651c4cd77bf88b689c939201a72be8f37c806",
+          "owned_package_import_entries": 1,
+          "owned_processes_remaining": 0,
+          "python": "3.13.18",
+          "uv_executable_sha256": "45c687af6312f73abf226c5ac9f5cb982511106ffd129e1116126db670feb607",
+          "verified_uv_files": 3
+        }
+      },
+      "validation": {
+        "cold": {
+          "bootstrap_log_sha256": "7305f872669c394249233ae3763f09f364a4f74c5390e065b08c7674c64113e7",
+          "dependency_install_observed": true,
+          "installed_distributions": [
+            [
+              "ast-serialize",
+              "0.13.1"
+            ],
+            [
+              "attrs",
+              "26.1.0"
+            ],
+            [
+              "colorama",
+              "0.4.6"
+            ],
+            [
+              "contourpy",
+              "1.4.0"
+            ],
+            [
+              "coverage",
+              "7.18.0"
+            ],
+            [
+              "cycler",
+              "0.12.1"
+            ],
+            [
+              "defusedxml",
+              "0.7.1"
+            ],
+            [
+              "execnet",
+              "2.1.2"
+            ],
+            [
+              "fonttools",
+              "4.68.0"
+            ],
+            [
+              "hypothesis",
+              "6.170.27"
+            ],
+            [
+              "iniconfig",
+              "2.3.1"
+            ],
+            [
+              "jsonschema",
+              "4.26.0"
+            ],
+            [
+              "jsonschema-specifications",
+              "2025.9.1"
+            ],
+            [
+              "kiwisolver",
+              "1.5.1"
+            ],
+            [
+              "librt",
+              "0.17.0"
+            ],
+            [
+              "matplotlib",
+              "3.11.2"
+            ],
+            [
+              "mypy",
+              "2.4.1"
+            ],
+            [
+              "mypy-extensions",
+              "1.2.0"
+            ],
+            [
+              "numpy",
+              "2.5.5"
+            ],
+            [
+              "packaging",
+              "26.4"
+            ],
+            [
+              "pathspec",
+              "1.1.1"
+            ],
+            [
+              "pillow",
+              "13.0.0"
+            ],
+            [
+              "pip",
+              "26.3"
+            ],
+            [
+              "pluggy",
+              "1.7.0"
+            ],
+            [
+              "pygments",
+              "2.21.0"
+            ],
+            [
+              "pyparsing",
+              "3.3.3"
+            ],
+            [
+              "pytest",
+              "9.2.0"
+            ],
+            [
+              "pytest-cov",
+              "7.1.0"
+            ],
+            [
+              "pytest-xdist",
+              "3.8.0"
+            ],
+            [
+              "python-dateutil",
+              "4.0.0"
+            ],
+            [
+              "pyyaml",
+              "6.0.4"
+            ],
+            [
+              "referencing",
+              "0.37.0"
+            ],
+            [
+              "rpds-py",
+              "2026.9.1"
+            ],
+            [
+              "ruff",
+              "0.17.6"
+            ],
+            [
+              "setuptools",
+              "84.2.1"
+            ],
+            [
+              "sortedcontainers",
+              "2.4.0"
+            ],
+            [
+              "types-defusedxml",
+              "0.7.0.20260504"
+            ],
+            [
+              "types-pyyaml",
+              "6.0.12.20261122"
+            ],
+            [
+              "typing-extensions",
+              "4.16.0"
+            ],
+            [
+              "tzdata",
+              "2026.6"
+            ],
+            [
+              "wheel",
+              "0.48.0"
+            ]
+          ],
+          "native_process_sha256": "6d31dda1569887fbade1ff0a8d306d2cc6b5f47125c087b84a2d25bf0e705d3c",
+          "owned_package_import_entries": 1,
+          "owned_processes_remaining": 0,
+          "python": "3.14.10",
+          "uv_executable_sha256": "45c687af6312f73abf226c5ac9f5cb982511106ffd129e1116126db670feb607",
+          "verified_uv_files": 3
+        },
+        "reuse": {
+          "bootstrap_log_sha256": "101ba0bc2b666ad609a97a6477f24122eaf5cd01ae55089f73144ad3624f4c93",
+          "dependency_install_observed": false,
+          "installed_distributions": [
+            [
+              "ast-serialize",
+              "0.13.1"
+            ],
+            [
+              "attrs",
+              "26.1.0"
+            ],
+            [
+              "colorama",
+              "0.4.6"
+            ],
+            [
+              "contourpy",
+              "1.4.0"
+            ],
+            [
+              "coverage",
+              "7.18.0"
+            ],
+            [
+              "cycler",
+              "0.12.1"
+            ],
+            [
+              "defusedxml",
+              "0.7.1"
+            ],
+            [
+              "execnet",
+              "2.1.2"
+            ],
+            [
+              "fonttools",
+              "4.68.0"
+            ],
+            [
+              "hypothesis",
+              "6.170.27"
+            ],
+            [
+              "iniconfig",
+              "2.3.1"
+            ],
+            [
+              "jsonschema",
+              "4.26.0"
+            ],
+            [
+              "jsonschema-specifications",
+              "2025.9.1"
+            ],
+            [
+              "kiwisolver",
+              "1.5.1"
+            ],
+            [
+              "librt",
+              "0.17.0"
+            ],
+            [
+              "matplotlib",
+              "3.11.2"
+            ],
+            [
+              "mypy",
+              "2.4.1"
+            ],
+            [
+              "mypy-extensions",
+              "1.2.0"
+            ],
+            [
+              "numpy",
+              "2.5.5"
+            ],
+            [
+              "packaging",
+              "26.4"
+            ],
+            [
+              "pathspec",
+              "1.1.1"
+            ],
+            [
+              "pillow",
+              "13.0.0"
+            ],
+            [
+              "pip",
+              "26.3"
+            ],
+            [
+              "pluggy",
+              "1.7.0"
+            ],
+            [
+              "pygments",
+              "2.21.0"
+            ],
+            [
+              "pyparsing",
+              "3.3.3"
+            ],
+            [
+              "pytest",
+              "9.2.0"
+            ],
+            [
+              "pytest-cov",
+              "7.1.0"
+            ],
+            [
+              "pytest-xdist",
+              "3.8.0"
+            ],
+            [
+              "python-dateutil",
+              "4.0.0"
+            ],
+            [
+              "pyyaml",
+              "6.0.4"
+            ],
+            [
+              "referencing",
+              "0.37.0"
+            ],
+            [
+              "rpds-py",
+              "2026.9.1"
+            ],
+            [
+              "ruff",
+              "0.17.6"
+            ],
+            [
+              "setuptools",
+              "84.2.1"
+            ],
+            [
+              "sortedcontainers",
+              "2.4.0"
+            ],
+            [
+              "types-defusedxml",
+              "0.7.0.20260504"
+            ],
+            [
+              "types-pyyaml",
+              "6.0.12.20261122"
+            ],
+            [
+              "typing-extensions",
+              "4.16.0"
+            ],
+            [
+              "tzdata",
+              "2026.6"
+            ],
+            [
+              "wheel",
+              "0.48.0"
+            ]
+          ],
+          "native_process_sha256": "b48642f0cdbfd771b318645bd0ddcf85f7439de12a1617c441977f2602839b9d",
+          "owned_package_import_entries": 1,
+          "owned_processes_remaining": 0,
+          "python": "3.14.10",
+          "uv_executable_sha256": "45c687af6312f73abf226c5ac9f5cb982511106ffd129e1116126db670feb607",
+          "verified_uv_files": 3
+        }
+      }
+    },
+    "executed_projection_sha256": {
+      "dev.ps1": "0d6fcc5d4c6fcb0f2e5a16208d820c29c1a6b5b6cbd2379dff7a6134f43fc3c2",
+      "pyproject.toml": "c7bd185a7c8d9d396c86d68d34c0c28ea0e248a2198a00b59b75347e744c24d8",
+      "requirements-dev-lock.txt": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+      "requirements-reports-lock.txt": "ade6ccc33e03a303812758f579695670b3d02ca6b404711bda4d58f13c5adedb",
+      "toolchains/bootstrap/ArchiveLayers.ps1": "ec95601fb4a835576126b49fa4ba53156a73434531e54dc298e8fd1fb6050266",
+      "toolchains/bootstrap/CompileSupervisor.ps1": "45c2e16bba6111204d8fbaf5390646fc124c81574ae03ef28b0182fcef5050b4",
+      "toolchains/bootstrap/FRAMEWORK-REFERENCES-LICENSE.txt": "d4610d405ef708b4af60529fcbe8e61ece6f8a3b9ed1988b6cd0274abd406f97",
+      "toolchains/bootstrap/NativeCabinet.cs": "1309feaf17aa57e41b22885f35609118798780c49c59a70b2ee02c4d6ffcaf0a",
+      "toolchains/bootstrap/NativeSupervisor.dll": "f0a41795d31c5841d4e81d9e5dd109a8f0809a8c707bbceec8efd48e30c54cdb",
+      "toolchains/bootstrap/OwnedProcess.cs": "74196cb95ebda326993a2bb44d90171436cad93d575a298acbfea79d972dfaa7",
+      "toolchains/bootstrap/bootstrap.ps1": "88f6af09d634ffcc7f102fc8d6eccb4bfe5ad424ee89250e50d72cee6a819865",
+      "toolchains/bootstrap/build_supervisor.ps1": "87971225642f874daea0fbb1dbec41cd603ac39630304ed04298a3763c72bceb",
+      "toolchains/bootstrap/codex.json": "328c8cdec25c558685a03618fb0479e42b10d732d065f8101ee2a379692675e3",
+      "toolchains/bootstrap/framework-reference-source.json": "c00d112f22c1afcb00b8cb6b7da48a13962d73325443b1a6fb8ddb384a61bb77",
+      "toolchains/bootstrap/framework-references.json": "9a8d2add32b4433407b854e443bdfbb291e87654a86b06c793b115bce8f2f893",
+      "toolchains/bootstrap/manifest.json": "15633be65e7a02b77008adef9753a02efac9fb8c2fa2825055634c070d0cfa2f",
+      "toolchains/bootstrap/powershell.json": "d5c147eba4fc753ba3c73ecf8a13010d7da5f67a3161c0404ad1115686761fcc",
+      "toolchains/bootstrap/requirements.txt": "7ad2c662f0b44a4f44f46c2941880f605c02d5995808973e128b5857f59ac024",
+      "toolchains/bootstrap/supervisor.json": "c56e235f8ca80840ca4f97b8ee1183d8cf3535b81dc921eeffb2a91496b815bd",
+      "toolchains/bootstrap/uv.toml": "7325e8becc765e6e2a5f6a945fc61375338d9f0e36508d48aa7a74768d1d96ad",
+      "tools/_bootstrap_archive.py": "95e3c6ee00e0a5d0bc4b88f9170fe55273aa5bc85643cb09c931a578f20f97eb",
+      "tools/_bootstrap_doctor.py": "da8855605255c10ae4f43e316691bdbf1e30b04f46aad987bd287f6d5cd70c58",
+      "tools/_bootstrap_launch.py": "7841205166c3def1d4cb2a27880307f026dd48e86255e50ccb840b6dda7b0697"
+    },
+    "before_launcher_repair": {
+      "owned_validation_distributions": 41,
+      "visible_entries_from_owned_graph": 82,
+      "active_legacy_launcher_site_package_aliases": 2
+    },
+    "after_launcher_repair": {
+      "site_package_aliases_per_invocation": 1,
+      "legacy_alias_removed": true
+    }
+  },
+  "microsoft_runtime_license": {
+    "previous_url_status": 404,
+    "publisher_current_url": "https://visualstudio.microsoft.com/wp-content/uploads/2026/07/Visual-C-V14-License-Redistributable_and_Runtime_ENU-2-1.docx",
+    "bytes": 39553,
+    "sha256": "08651651a7602fc7c0e2763de0fde1ff9f868df2780597cd1775ee9d6441c783",
+    "byte_identical_to_previous_pin": true,
+    "redistribution_scope": "Private direct publisher download"
+  },
+  "linux_offline_lock_replay": {
+    "archive_sha256": "0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab",
+    "distributions": {
+      "dev": {
+        "distributions": 29,
+        "inventory_sha256": "3d360efc6ff10f032337f9b6cc30e2b5aa34b5d8209201a6c5cacbd8b317e815",
+        "lock_sha256": "669f509d99df1bcae094aa5cd1ce82a7133ce6319dfbf8bd621d6a5a7f278359",
+        "offline_replay_identical": true,
+        "pip_check_and_imports_passed": true
+      },
+      "reports": {
+        "distributions": 18,
+        "inventory_sha256": "fc96ebf2ad26d81f082b4b100d5f2c0dcb8434bf2a8819ef94f7f2b98c3cabb5",
+        "jsonschema_validated": true,
+        "lock_sha256": "ade6ccc33e03a303812758f579695670b3d02ca6b404711bda4d58f13c5adedb",
+        "offline_replay_identical": true,
+        "pip_check_and_imports_passed": true,
+        "rendered_png_sha256": "2c49a24f4a842d5555fe9950e7220eb3dc059b048fbe5745494cd312a6b73d70"
+      },
+      "runtime": {
+        "distributions": 1,
+        "inventory_sha256": "8b3023a216f3caa1bd1ee6b76832ee56a1a90b1def0065f1b42fece1dcf5123e",
+        "lock_sha256": "f323fca636c8f2111e1716ebf7408646f338a6af2924860759a66a414d7c71c0",
+        "offline_replay_identical": true,
+        "pip_check_and_imports_passed": true
+      }
+    },
+    "linux_uv_binary_sha256": "47c768c92ed361f861eb2dad29f78737499b32cb5c4580cbac094fcba02d68b4",
+    "network_enabled_during_offline_replay": false,
+    "python": "3.12.3",
+    "temporary_home_removed": true,
+    "version": "0.13.15"
+  },
+  "windows_subject_projection": {
+    "installer_version": "0.13.15",
+    "native_imports": 8,
+    "package_payloads_identical": true,
+    "installed_distributions": 16,
+    "verified_wheel_timestamp_and_record_pairs": 16,
+    "maximum_extension_path_characters": 262,
+    "persistent_cache_absent": true,
+    "temporary_cache_cleaned": true,
+    "owned_processes_remaining": 0,
+    "candidate_setup_sha256": "80882057966ee8421b01199b59cd73811971b7a93847f18f5b5c506cfc4f3c65",
+    "candidate_inspector_sha256": "da8855605255c10ae4f43e316691bdbf1e30b04f46aad987bd287f6d5cd70c58"
+  },
+  "native_black_boundary": {
+    "qualification_sha256": "db32f36c63a37454ae707e13b46f6bdb95ddbde1cfdc2299f65ab98273353e28",
+    "controls": 11,
+    "public_entry_original_cases_passed": 19,
+    "unchanged_original_cases_passed": 0,
+    "faulty_edit_original_cases_passed": 11,
+    "temporary_cache_controls": [
+      {
+        "case": "edited",
+        "round": 1,
+        "temporary_install_cache_removed": true
+      },
+      {
+        "case": "unchanged",
+        "round": 1,
+        "temporary_install_cache_removed": true
+      },
+      {
+        "case": "mutant",
+        "round": 1,
+        "temporary_install_cache_removed": true
+      },
+      {
+        "case": "isolation",
+        "round": 1,
+        "temporary_install_cache_removed": true
+      },
+      {
+        "case": "truncated",
+        "round": 1,
+        "temporary_install_cache_removed": true
+      },
+      {
+        "case": "budget",
+        "round": 1,
+        "temporary_install_cache_removed": true
+      },
+      {
+        "case": "accounting",
+        "round": 1,
+        "temporary_install_cache_removed": true
+      },
+      {
+        "case": "logical",
+        "round": 1,
+        "temporary_install_cache_removed": true
+      },
+      {
+        "case": "space",
+        "round": 1,
+        "temporary_install_cache_removed": true
+      },
+      {
+        "case": "spaceerror",
+        "round": 1,
+        "temporary_install_cache_removed": true
+      },
+      {
+        "case": "timeout",
+        "round": 1,
+        "temporary_install_cache_removed": true
+      },
+      {
+        "case": "edited",
+        "round": 2,
+        "temporary_install_cache_removed": true
+      }
+    ],
+    "scratch_removed": true,
+    "model_inferences": 0
+  },
+  "active_windows_provider_controls": {
+    "semantic_search_sha256": "973d2b77743639e9f4541de46bb761379d58b2c6a0c954a257b75e4fddb7adba",
+    "crawled_sources": [
+      {
+        "url": "https://docs.astral.sh/uv/concepts/cache/",
+        "capture_sha256": "9427c6c9748a32bcfd0d159a6e7f3ecc24968f3ea0fc331768650bd022b34470",
+        "provider_version": "0.9.6+catalog.portable1"
+      },
+      {
+        "url": "https://visualstudio.microsoft.com/license-terms/vs2026-ga-visualcpp-v14-redist-runtime/",
+        "capture_sha256": "64c20e1b3e1aedbd36a717a4620c844341241521195990b8675f5ffb82cb28bd",
+        "provider_version": "0.9.6+catalog.portable1"
+      }
+    ]
+  },
+  "counted_model_trials": 0,
+  "model_efficacy_established": false
+}

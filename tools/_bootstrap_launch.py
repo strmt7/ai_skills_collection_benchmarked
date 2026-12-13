@@ -52,6 +52,10 @@ def _run_code(source: str) -> None:
             sys.modules["__main__"] = previous_main
 
 
+def _prepend_import_path(path: Path) -> None:
+    sys.path[:] = [str(path), *(entry for entry in sys.path if Path(entry) != path)]
+
+
 def main(argv: list[str] | None = None) -> int:
     """Execute a command using the selected checkout and package directory.
 
@@ -81,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     if not command:
         raise ValueError("Supply -m MODULE, -c CODE, --version, or a checkout script")
     root = args.root.resolve(strict=True)
-    sys.path.insert(0, str(args.packages))
+    _prepend_import_path(args.packages)
     if command[0] in {"--version", "-V"} and len(command) == 1:
         print(sys.version)
         return 0
@@ -89,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
         if len(command) < 2:
             raise ValueError("A module name or code argument is required")
         # Match Python's module/code mode for the explicitly selected checkout.
-        sys.path.insert(0, str(root))
+        _prepend_import_path(root)
         if command[0] == "-m":
             sys.argv = command[1:]
             runpy.run_module(command[1], run_name="__main__", alter_sys=True)
@@ -100,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
     script = (root / command[0]).resolve(strict=True)
     if not script.is_relative_to(root) or not script.is_file() or script.suffix != ".py":
         raise ValueError("Development scripts must be Python files in the selected checkout")
-    sys.path.insert(0, str(script.parent))
+    _prepend_import_path(script.parent)
     sys.argv = [str(script), *command[1:]]
     runpy.run_path(str(script), run_name="__main__")
     return 0

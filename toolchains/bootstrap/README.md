@@ -29,6 +29,12 @@ The Windows installer verifies the uv archive and binary listed in
 version from [uv.toml](uv.toml). Update both inputs together and verify the
 development lock with the selected version.
 
+uv 0.13.15 passed fresh setup and reuse in both managed Windows Python
+profiles. Managed commands expose the owned package directory once, including
+through Windows extended-length paths. The current Microsoft runtime notice
+download was verified against its pinned SHA-256.
+[Setup evidence](../../artifacts/research/2026-12-13/uv-01315-managed/review.json)
+
 Development commands default to a 4 GiB aggregate memory ceiling; the enclosing
 PowerShell handoff permits 6 GiB and the first bootstrap hop permits 8 GiB.
 The frontend assigns that first hop to an owned Windows job before it starts,
