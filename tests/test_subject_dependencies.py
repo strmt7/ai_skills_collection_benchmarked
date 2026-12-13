@@ -1,8 +1,12 @@
-"""Dependency setup controls run without downloads, package imports or native executables."""
+"""Verify frozen subject dependency setup and native package loading."""
 
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
+from importlib.util import find_spec
 from pathlib import Path
 
 import prepare_subject_dependencies as dependencies
@@ -166,6 +170,9 @@ def setup(tmp_path, monkeypatch, specification):
         else:
             assert argv[:3] == [str(python), "-I", "-B"]
             assert "--require-package-imports" in argv
+            package_input = argv[argv.index("--packages") + 1]
+            assert Path(package_input).samefile(output / "packages")
+            assert package_input.startswith("\\\\?\\") is (os.name == "nt")
             (output / "check.stdout.native").write_text(
                 json.dumps(
                     {
@@ -197,6 +204,59 @@ def test_normal_install_uses_only_explicit_inputs_and_private_profiles(specifica
     assert [call[0] for call in calls] == ["capture", "install", "check"]
     with pytest.raises(FileExistsError):
         dependencies.prepare(raw, python, installer, output)
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows loader path representation")
+@pytest.mark.parametrize(
+    "directory, expected",
+    [
+        (r"C:\Benchmark folder\packages", r"\\?\C:\Benchmark folder\packages"),
+        (r"\\example.invalid\share\packages", r"\\?\UNC\example.invalid\share\packages"),
+        (r"\\?\C:\Benchmark folder\packages", r"\\?\C:\Benchmark folder\packages"),
+        (r"\\?\UNC\example.invalid\share\packages", r"\\?\UNC\example.invalid\share\packages"),
+    ],
+)
+def test_python_import_path_preserves_windows_directory_identity(directory, expected):
+    assert dependencies.python_import_path(Path(directory)) == expected
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows native extension loader")
+def test_dependency_doctor_loads_a_native_extension_from_a_deep_directory(tmp_path):
+    specification = find_spec("_overlapped")
+    assert specification is not None and specification.origin is not None
+    source = Path(specification.origin)
+    assert source.suffix == ".pyd"
+    ordinary = tmp_path / ("owned artifact path " * 7).rstrip() / ("πακέτα with spaces " * 7).rstrip() / "packages"
+    assert len(str(ordinary / source.name)) > 260
+    packages = Path(dependencies.python_import_path(ordinary))
+    packages.mkdir(parents=True)
+    extension = packages / source.name
+    try:
+        extension.write_bytes(source.read_bytes())
+        doctor = Path(__file__).resolve().parents[1] / "tools/_bootstrap_doctor.py"
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                str(doctor),
+                "--packages",
+                str(packages),
+                "--require-package-imports",
+                "--import",
+                "_overlapped",
+            ],
+            capture_output=True,
+            check=True,
+            timeout=20,
+        )
+        observed = json.loads(result.stdout)
+        assert Path(observed["import_origins"]["_overlapped"]).samefile(extension)
+    finally:
+        extension.unlink(missing_ok=True)
+        packages.rmdir()
+        packages.parent.rmdir()
+        packages.parent.parent.rmdir()
 
 
 def test_space_budget_reaches_both_owned_setup_phases(specification, setup, tmp_path, monkeypatch):

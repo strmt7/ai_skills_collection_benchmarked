@@ -74,7 +74,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Codex 0.177.4 passed the native request and anonymous Black boundary controls. Qualify an instruction-clean official signed-in route and a representative native model calibration before freezing comparison blocks. Decouple executable subject dependencies from deep private artifact paths and retain both native import and cleanup evidence.",
+      "next_action": "The Windows subject and original Black grader passed through the qualified public entry from a relocated artifact path. Establish an instruction-clean official signed-in route and qualify a representative model calibration before freezing comparison blocks. Bind observed model identity and native tool actions to the original independent scorer.",
       "deliverables": [
         "Maintained qualification entrypoint and frozen input assets",
         "Provider/model identity and capability admission",
@@ -115,7 +115,8 @@
         {"path": "artifacts/research/2026-12-02/native-attempt-cleanup-review/review.json", "sha256": "8b4d5acff537bc7ea36f161383f31e04bfc6c1d7ba6a86515989e4bb561fe9ae", "scope": "Synthetic controller failure accounting and the new source-bound native qualification prerequisite."},
         {"path": "artifacts/research/2026-12-02/native-receipt-write-review/review.json", "sha256": "70266cf8c4c93e424561974a8e550c4aef770171d26c2248672684d9a2600969", "scope": "Native evidence write and destination failure controls with zero model calls."},
         {"path": "artifacts/research/2026-12-02/native-packet-budget-review/review.json", "sha256": "0f033dafb6f38dc26ee4491be5f269fb47059d52cee756eeea49983e32ab6ea6", "scope": "Grader packet limit and isolated content-tree validation with synthetic CPU controls."},
-        {"path": "artifacts/research/2026-12-13/codex-0177-runtime/review.json", "sha256": "49ff859ab16d85f5af571e0b78c4a9ec19300b46f45b7755a1853cfad5ee0e87", "scope": "Verified official Windows installation, three matched native context requests, and independent Black controls without model inference."}
+        {"path": "artifacts/research/2026-12-13/codex-0177-runtime/review.json", "sha256": "49ff859ab16d85f5af571e0b78c4a9ec19300b46f45b7755a1853cfad5ee0e87", "scope": "Verified official Windows installation, three matched native context requests, and independent Black controls without model inference."},
+        {"path": "artifacts/research/2026-12-13/windows-native-dependency-paths/review.json", "sha256": "c3ddb33f6a2861438256b20d513578dd12d05c5267167b93a7011b9841ca998f", "scope": "Verified Windows dependency loading beneath a relocated output directory and 19 original verifier cases through the qualified anonymous public entry."}
       ]
     },
     {
@@ -503,7 +504,8 @@
         {"path": "artifacts/research/2026-12-04/offline-developer-lock-verification/review.json", "sha256": "c08e8f491494512c241eed8e7aa7c3ab4e0168340991898870232d5580db1c1a", "scope": "Verify the frozen universal developer lock from a caller-selected uv cache without network access."},
         {"path": "artifacts/research/2026-12-04/provider-interpreter-arguments/review.json", "sha256": "72260c493cc324ae8c62a6dd2a3381689e01bb64cad2931efda3526268ec0912", "scope": "Keep isolated Python interpreter flags distinct from the user arguments forwarded by provider phases."},
         {"path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json", "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d", "scope": "Exact hosted setup, provider, and five-lane validation for uv 0.13.12."},
-        {"path": "artifacts/research/2026-12-13/codex-0177-runtime/review.json", "sha256": "49ff859ab16d85f5af571e0b78c4a9ec19300b46f45b7755a1853cfad5ee0e87", "scope": "Verified official Windows installation, three matched native context requests, and independent Black controls without model inference."}
+        {"path": "artifacts/research/2026-12-13/codex-0177-runtime/review.json", "sha256": "49ff859ab16d85f5af571e0b78c4a9ec19300b46f45b7755a1853cfad5ee0e87", "scope": "Verified official Windows installation, three matched native context requests, and independent Black controls without model inference."},
+        {"path": "artifacts/research/2026-12-13/windows-native-dependency-paths/review.json", "sha256": "c3ddb33f6a2861438256b20d513578dd12d05c5267167b93a7011b9841ca998f", "scope": "Verified Windows dependency loading beneath a relocated output directory and 19 original verifier cases through the qualified anonymous public entry."}
       ]
     },
     {

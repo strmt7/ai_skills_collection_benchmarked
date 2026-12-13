@@ -132,6 +132,18 @@ def verify(receipt: dict[str, Any]) -> Path:
     return packages
 
 
+def python_import_path(packages: Path) -> str:
+    """Format an owned dependency directory for Python's native library loader."""
+    if os.name != "nt":
+        return str(packages)
+    absolute = os.path.abspath(packages)
+    if absolute.startswith(("\\\\?\\", "\\\\.\\")):
+        return absolute
+    if absolute.startswith("\\\\"):
+        return "\\\\?\\UNC\\" + absolute[2:]
+    return "\\\\?\\" + absolute
+
+
 def _phase(
     output: Path, label: str, argv: list[str], environment: dict[str, str], *, space_budget: SpaceBudget | None = None
 ) -> None:
@@ -256,7 +268,7 @@ def prepare(
             "-B",
             str(ROOT / "tools/_bootstrap_doctor.py"),
             "--packages",
-            str(packages),
+            python_import_path(packages),
             "--require-package-imports",
             "--requirements",
             str(requirements),

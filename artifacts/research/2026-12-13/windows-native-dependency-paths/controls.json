@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "platform": "Windows x86-64 subject and Linux x86-64 original grader",
+  "legacy_loader_control": {
+    "receipt_sha256": "14d146ae108953d30b8ff4ff8f1a69fea776af605e05a42090096d713fba0364",
+    "normal": {
+      "exit_code": 1,
+      "owned_processes_remaining": 0,
+      "path_length_error": true
+    },
+    "extended": {
+      "exit_code": 0,
+      "owned_processes_remaining": 0,
+      "path_length_error": false
+    },
+    "extension_path_characters": 329,
+    "native_extension_sha256": "8f35ff35e76a2308ce0a50200fb01b55569f30952098239f7e000f3da1393a61"
+  },
+  "relocated_black_subject": {
+    "workspace_profile": "windows-native-black-anonymous-v1",
+    "original_task": "swe-skills-bench/batch2/mypy-type-checking",
+    "source_commit": "8dcc4865c8f9a2769411db5638927696172cdf75",
+    "prompt_sha256": "33b0cc653382e7c5d1fe505fdfcfb8c45dfdf7806ac1d1eaf03db5d68a95b20c",
+    "verifier_sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf",
+    "grader_image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "subject_dependency_specification_sha256": "21175d30024146b19eb0139254f0cc68bdfc13a4cc77fb8ea8bb699a7bdfbd37",
+    "artifact_directory_has_spaces_and_unicode": true,
+    "qualified_anonymous_boundary_controls": 11,
+    "native_prompt_context_controls": 21,
+    "original_verifier_cases": 19,
+    "dependency_imports": {
+      "import_path_characters": {
+        "_black_version": 237,
+        "black": 237,
+        "click": 237,
+        "colorama": 240,
+        "mypy": 253,
+        "pathspec": 240,
+        "pytest": 238,
+        "pytokens": 257
+      },
+      "longest_native_extension_path_characters": 278,
+      "package_path_characters": 219,
+      "verified_imports": [
+        "_black_version",
+        "black",
+        "click",
+        "colorama",
+        "mypy",
+        "pathspec",
+        "pytest",
+        "pytokens"
+      ]
+    },
+    "published_runtime_preserved": true,
+    "boundary_qualification_sha256": "c4776d0accf90adf5cc421ca48bcdf3bedb6f6cbdd7d42d22cc51caa2f7dc85f",
+    "controls": {
+      "accounting": {
+        "counts": null,
+        "scripted_requests": 0,
+        "sha256": "03f733eed2ab3c5d27452eb37ce35d49da62783fe2d6d35b9bcffe919cb09e0b",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "budget": {
+        "counts": null,
+        "scripted_requests": 0,
+        "sha256": "54292df2c306c58a1030ff6689e34ce9902745585786ec606a8361bf8616d068",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "edited": {
+        "counts": {
+          "errors": 0,
+          "failed": 0,
+          "passed": 19,
+          "skipped": 0,
+          "total": 19
+        },
+        "scripted_requests": 2,
+        "sha256": "07fd410722bd76aee1ac4e2ea99fb6395d1febf8df988118150a262ed02da938",
+        "stage": "complete",
+        "status": "task_passed"
+      },
+      "isolation": {
+        "counts": {
+          "errors": 0,
+          "failed": 0,
+          "passed": 19,
+          "skipped": 0,
+          "total": 19
+        },
+        "scripted_requests": 2,
+        "sha256": "ffe9dca0ff74794dda1c0192772f728c5e95a4b7f591cbd399399f5a59c42cf6",
+        "stage": "complete",
+        "status": "task_passed"
+      },
+      "logical": {
+        "counts": null,
+        "scripted_requests": 2,
+        "sha256": "0d1be4b5b6391a8af8c401affd7f3087c0f5be9b61d1b1c8e635070b9bc65eb6",
+        "stage": "final_storage",
+        "status": "harness_error"
+      },
+      "mutant": {
+        "counts": {
+          "errors": 0,
+          "failed": 8,
+          "passed": 11,
+          "skipped": 0,
+          "total": 19
+        },
+        "scripted_requests": 2,
+        "sha256": "e17f04f99eef7df4df93f97c3980c2de9e21f77f7495a88df7db3251464584ae",
+        "stage": "complete",
+        "status": "task_failed"
+      },
+      "preflight-space": {
+        "counts": null,
+        "scripted_requests": 0,
+        "sha256": "7f420088eed9eb5190a20f83e983986197b4f6f015bb54de3365439d1b705392",
+        "stage": "storage_preflight",
+        "status": "harness_error"
+      },
+      "qualified-public-entry": {
+        "counts": {
+          "errors": 0,
+          "failed": 0,
+          "passed": 19,
+          "skipped": 0,
+          "total": 19
+        },
+        "scripted_requests": 2,
+        "sha256": "07fd410722bd76aee1ac4e2ea99fb6395d1febf8df988118150a262ed02da938",
+        "stage": "complete",
+        "status": "task_passed"
+      },
+      "space": {
+        "counts": null,
+        "scripted_requests": 2,
+        "sha256": "c528be2113a4fb0234fecbcecd47faf6cb390de0db11cdf2fb93e2e12645078a",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "spaceerror": {
+        "counts": null,
+        "scripted_requests": 2,
+        "sha256": "be52920137c981d1fa818630d10e324fa2ed476df7f9ecc194e42a831bbb5f30",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "timeout": {
+        "counts": null,
+        "scripted_requests": 1,
+        "sha256": "d2a81af7ebf59f1a19ce8ef3665c19e9467749b3c0c50d65e86545d472f58ed7",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "truncated": {
+        "counts": null,
+        "scripted_requests": 1,
+        "sha256": "cabfa3944309f2758a16695debda6748b7aa46f8b2726a21ad622c714edb8556",
+        "stage": "collection",
+        "status": "harness_error"
+      },
+      "unchanged": {
+        "counts": {
+          "errors": 0,
+          "failed": 19,
+          "passed": 0,
+          "skipped": 0,
+          "total": 19
+        },
+        "scripted_requests": 1,
+        "sha256": "57b5e9c26d920a66e3bb9659299ef070ac490275bddb5b2e8b2d34632319918c",
+        "stage": "complete",
+        "status": "task_failed"
+      }
+    },
+    "temporary_directories_removed": true
+  },
+  "windows_path_reference": {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation",
+    "capture_sha256": "7f41bcf7eb54113efc25ed91823172f7d50d9e790ec591196d13c892252499bd",
+    "provider_version": "0.9.6+catalog.portable1"
+  },
+  "model_inferences": 0,
+  "counted_model_trials": 0,
+  "model_efficacy_established": false
+}

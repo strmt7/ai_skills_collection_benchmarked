@@ -621,17 +621,6 @@
       ]
     },
     {
-      "id": "native-receipt-write-review",
-      "review": {
-        "path": "artifacts/research/2026-12-02/native-receipt-write-review/review.json",
-        "sha256": "70266cf8c4c93e424561974a8e550c4aef770171d26c2248672684d9a2600969"
-      },
-      "sources": [
-        "tools/run_swe_skills_trial.py",
-        "tests/test_native_trial_runner.py"
-      ]
-    },
-    {
       "id": "compact-category-discovery",
       "review": {
         "path": "artifacts/research/2026-12-02/compact-category-discovery/review.json",
@@ -1953,8 +1942,6 @@
       "sources": [
         "docs/research-black-publisher-runtime.md",
         "tests/test_native_trial_boundary.py",
-        "tests/test_subject_dependencies.py",
-        "tools/prepare_subject_dependencies.py",
         "tools/qualify_native_trial_boundary.py"
       ]
     },
@@ -1989,8 +1976,6 @@
         "sha256": "49ff859ab16d85f5af571e0b78c4a9ec19300b46f45b7755a1853cfad5ee0e87"
       },
       "sources": [
-        "docs/development-status.md",
-        "docs/native-benchmark-controller.md",
         "docs/research-codex-authentication.md",
         "tests/test_qualify_trial_context.py",
         "toolchains/bootstrap/README.md",
@@ -1998,7 +1983,22 @@
         "tools/_trial_prompt_peer.py",
         "tools/qualify_trial_context.py"
       ]
+    },
+    {
+      "id": "windows-native-dependency-paths",
+      "review": {
+        "path": "artifacts/research/2026-12-13/windows-native-dependency-paths/review.json",
+        "sha256": "c3ddb33f6a2861438256b20d513578dd12d05c5267167b93a7011b9841ca998f"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py",
+        "tests/test_subject_dependencies.py",
+        "tools/prepare_subject_dependencies.py",
+        "tools/run_swe_skills_trial.py"
+      ]
     }
   ],
-  "history_sha256": "be054e6bc048168f8e0f18cb52e9711ff8297941b5a3102ec1561cdbd593d458"
+  "history_sha256": "f42cd17d05e556d68b404b0fcd5b78eae9ab4421e68c35e234d707525d14de06"
 }

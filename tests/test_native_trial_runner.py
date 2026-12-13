@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
@@ -558,16 +559,26 @@ def test_dependency_bundle_is_scoped_and_reverified_before_grading(attempt, tmp_
             "raw": b"frozen specification",
             "installer": Path("fixture-installer"),
             "archive_dir": None,
-            "import_paths": [],
+            "import_paths": ["src"],
             "asset": {},
         }
         return admitted
+
+    restore = trials.restore
+
+    def restore_with_source(*args):
+        result = restore(*args)
+        (args[-1] / "src").mkdir()
+        return result
 
     execute = trials.execute_agent
 
     def subject(*args, **kwargs):
         context = kwargs["context"]
-        assert context.tool_environment["PYTHONPATH"] == str(packages)
+        source_path, package_path = context.tool_environment["PYTHONPATH"].split(os.pathsep)
+        assert Path(source_path) == context.workspace / "src"
+        assert Path(package_path).samefile(packages)
+        assert package_path.startswith("\\\\?\\") is (os.name == "nt")
         assert "PYTHONPATH" not in context.controller_environment
         assert packages in context.readable_roots
         result = execute(*args, **kwargs)
@@ -576,6 +587,7 @@ def test_dependency_bundle_is_scoped_and_reverified_before_grading(attempt, tmp_
         return result
 
     monkeypatch.setattr(trials, "load_plan", with_dependencies)
+    monkeypatch.setattr(trials, "restore", restore_with_source)
     monkeypatch.setattr(trials, "prepare_dependencies", lambda *args, **kwargs: receipt)
     monkeypatch.setattr(trials, "execute_agent", subject)
     result = invoke(attempt)

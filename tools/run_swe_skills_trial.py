@@ -33,6 +33,7 @@ from _windows_storage_budget import (
 from _windows_trial_process import ProcessBudgetOptions, verify_write_io_budget
 from grade_swe_skills_submission import asset, grade
 from prepare_subject_dependencies import prepare as prepare_dependencies
+from prepare_subject_dependencies import python_import_path
 from prepare_subject_dependencies import verify as verify_dependencies
 from qualify_native_trial_boundary import QualifiedNativeTrial, admit, verify_binding
 from run_agent_trial import exception_metadata, execute_agent, require_qualified_trial_execution
@@ -187,12 +188,12 @@ def _run_controller(
             paths = [checked_path(workspace / name) for name in runtime["dependencies"]["import_paths"]]
             if any(not path.is_relative_to(workspace) or not path.is_dir() for path in paths):
                 raise ValueError("Subject source import directories are missing or outside the workspace")
-            paths.append(verify_dependencies(dependency_receipt))
+            packages = verify_dependencies(dependency_receipt)
             context = replace(
                 context,
                 tool_environment={
                     **context.tool_environment,
-                    "PYTHONPATH": os.pathsep.join(str(path) for path in paths),
+                    "PYTHONPATH": os.pathsep.join([*map(str, paths), python_import_path(packages)]),
                     "PYTHONDONTWRITEBYTECODE": "1",
                 },
             )

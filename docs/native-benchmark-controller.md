@@ -514,6 +514,12 @@ tool-only `PYTHONPATH`; controller credentials and package paths remain separate
 Inventory drift before or after grading withholds the score. Each attempt has
 its own writable installation target; existing profiles are preserved.
 
+On Windows, the dependency checker and subject shell give Python the same
+extended-length path to the admitted package directory. The subject searches
+its declared source directories first. Inventory verification and the subject's
+read grant use the installed directory.
+[Windows path formats](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation) · [Relocation qualification](../artifacts/research/2026-12-13/windows-native-dependency-paths/review.json)
+
 To qualify a dependency specification separately, run:
 
 ```powershell

@@ -1355,8 +1355,10 @@
         "docs/native-benchmark-controller.md",
         "tests/test_grade_swe_skills_submission.py",
         "tests/test_native_benchmark_runtime.py",
+        "tests/test_native_trial_runner.py",
         "tools/_native_benchmark_runtime.py",
-        "tools/grade_swe_skills_submission.py"
+        "tools/grade_swe_skills_submission.py",
+        "tools/run_swe_skills_trial.py"
       ]
     },
     {
@@ -2957,7 +2959,9 @@
         "sha256": "bfcd482371a2e9a622ae58e9ec424df68982b4fa183984268abeee47f1f0a8a8"
       },
       "superseded_sources": [
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "tests/test_subject_dependencies.py",
+        "tools/prepare_subject_dependencies.py"
       ]
     },
     {
@@ -2983,6 +2987,16 @@
       "review": {
         "path": "artifacts/research/2026-12-13/gitlab-offline-inputs/review.json",
         "sha256": "edcd9a20e3b95a52e33c93e2ff443b36020e8eb03734e14dfe6273db645cb333"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-13/codex-0177-runtime/review.json",
+        "sha256": "49ff859ab16d85f5af571e0b78c4a9ec19300b46f45b7755a1853cfad5ee0e87"
       },
       "superseded_sources": [
         "docs/development-status.md",

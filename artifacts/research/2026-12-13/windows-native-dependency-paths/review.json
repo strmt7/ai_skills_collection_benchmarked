@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "collection_source_revision": "eb4036714eac6a1e1e0ed814ba1fad9f807473a9",
+  "scope": "Native Windows subject dependency imports and anonymous Black execution from a relocated artifact directory.",
+  "source_sha256": {
+    "docs/development-status.md": "063730cb28cf3a22cddcdf621ed2e57146fa3cdb45a27b8a66c1706fa6d28f0d",
+    "docs/native-benchmark-controller.md": "b2b84443f6b652554acbe51a7a6283fd9a36e45a88985ba3e937793ca09f12d2",
+    "tests/test_native_trial_runner.py": "0f114d3fb7609b4ae48b26c5cbea3dea20f52aa20be718690282da5861cf6015",
+    "tests/test_subject_dependencies.py": "04aeb9096186cada9011ba4f7e17178fb0d728163b9c48b72d0ab4c133226f48",
+    "tools/prepare_subject_dependencies.py": "ee34492160a9940e097388597a39be200d089cd2e221faf1170a1dc94a9cbae4",
+    "tools/run_swe_skills_trial.py": "2f638ada30014a711e7c1515e0c886cdf81fca0a4c4a1394820e16a122bf1bef"
+  },
+  "artifacts": {
+    "controls.json": "4c04865a3fb030bee437312c536d9b9f3a626b7ddb3f9178198f0b72ee682b3a"
+  },
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}
