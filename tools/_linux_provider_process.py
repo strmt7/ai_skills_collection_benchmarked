@@ -6,16 +6,66 @@ import math
 import os
 import selectors
 import signal
+import socket
+import stat
 import subprocess
 import sys
 import time
-from contextlib import suppress
+from collections.abc import Iterator
+from contextlib import contextmanager, nullcontext, suppress
 from pathlib import Path
+from tempfile import TemporaryDirectory, gettempdir
 from typing import IO, Any, BinaryIO
 
 MEMORY_LIMIT = 4 * 1024**3
 OUTPUT_LIMIT = 4 * 1024**2
 CLEANUP_TIMEOUT = 5
+SOCKET_RUNTIME_ENV = "AI_SKILLS_LINUX_SOCKET_RUNTIME"
+SOCKET_RUNTIME_PREFIX = "ai-skills-coco-"
+
+
+@contextmanager
+def _unix_socket_runtime() -> Iterator[Path]:
+    """Own a short private runtime directory on a socket-capable filesystem."""
+    if sys.platform != "linux":
+        raise ValueError("A private Unix socket runtime requires Linux")
+    roots = (os.environ.get("XDG_RUNTIME_DIR"), gettempdir(), "/tmp")
+    last_error: OSError | None = None
+    for root in dict.fromkeys(path for path in roots if path and Path(path).is_absolute()):
+        try:
+            temporary = TemporaryDirectory(prefix=SOCKET_RUNTIME_PREFIX, dir=root)
+        except OSError as error:
+            last_error = error
+            continue
+        with temporary as name:
+            runtime = Path(name).resolve(strict=True)
+            probe = runtime / "daemon.sock"
+            try:
+                with socket.socket(socket.AF_UNIX) as listener:
+                    listener.bind(os.fsencode(probe))
+                probe.unlink()
+            except OSError as error:
+                last_error = error
+                continue
+            yield runtime
+            return
+    raise OSError("No private Linux runtime directory supports a Unix socket") from last_error
+
+
+def socket_runtime_directory() -> Path:
+    """Verify the private directory handed down by the Linux phase reaper."""
+    runtime = Path(os.environ.get(SOCKET_RUNTIME_ENV, ""))
+    if (
+        sys.platform != "linux"
+        or not runtime.is_absolute()
+        or not runtime.name.startswith(SOCKET_RUNTIME_PREFIX)
+        or runtime.resolve(strict=True) != runtime
+    ):
+        raise ValueError("Select the owned Linux phase socket directory")
+    info = runtime.lstat()
+    if not stat.S_ISDIR(info.st_mode) or stat.S_IMODE(info.st_mode) != 0o700 or info.st_uid != os.geteuid():
+        raise ValueError("The Linux phase socket directory must be private and user-owned")
+    return runtime
 
 
 def kill_group(group: int) -> None:
@@ -41,6 +91,7 @@ def run(
     timeout: float = 600,
     guard_fd: int | None = None,
     memory_limit: int = MEMORY_LIMIT,
+    unix_socket: bool = False,
 ) -> dict[str, Any]:
     """Run an owned phase and write its bounded output to a caller's log.
 
@@ -60,6 +111,8 @@ def run(
         Optional lock descriptor kept open until the phase is reaped.
     memory_limit : int
         Maximum virtual address space per worker, in bytes.
+    unix_socket : bool
+        Give the phase a private Unix socket directory for the reaper's lifetime.
 
     Returns
     -------
@@ -88,7 +141,7 @@ def run(
                     "-I",
                     "-B",
                     str(Path(__file__).resolve()),
-                    "reap",
+                    "reap-with-socket" if unix_socket else "reap",
                     str(timeout + 5),
                     str(receipt_write),
                     str(-1 if guard_fd is None else guard_fd),
@@ -176,21 +229,24 @@ def collect(output: IO[bytes], status_fd: int, log: BinaryIO, deadline: float) -
                 return None, "output_limit"
 
 
-def reap(timeout: float, status_fd: int, guard_fd: int, memory_limit: int, command: list[str]) -> None:
+def reap(timeout: float, guard_fd: int, memory_limit: int, command: list[str]) -> bytes:
     """Own the leader and reap its descendants before forwarding the result.
 
     Parameters
     ----------
     timeout : float
         Phase limit plus the cleanup grace, in seconds.
-    status_fd : int
-        Write descriptor for the result returned to the controller.
     guard_fd : int
         Inherited lock descriptor, or -1 without a lock.
     memory_limit : int
         Per-worker virtual address limit in bytes.
     command : list[str]
         Absolute executable and arguments to pass to the phase leader.
+
+    Returns
+    -------
+    bytes
+        The leader's exit record after the process group has been reaped.
     """
     if sys.platform == "linux":
         import ctypes
@@ -247,11 +303,10 @@ def reap(timeout: float, status_fd: int, guard_fd: int, memory_limit: int, comma
                         if time.monotonic() >= deadline:
                             raise TimeoutError("Linux phase descendants did not exit within the cleanup budget")
                         time.sleep(0.01)
-            status = os.read(leader_read, 32)
-            if status:
-                os.write(status_fd, status)
+            return os.read(leader_read, 32)
         finally:
             os.close(leader_read)
+    return b""
 
 
 def lead(timeout: float, status_fd: int, memory_limit: int, command: list[str]) -> None:
@@ -295,7 +350,13 @@ def lead(timeout: float, status_fd: int, memory_limit: int, command: list[str]) 
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "reap":
-        reap(float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6:])
+    if sys.argv[1] in {"reap", "reap-with-socket"}:
+        resource = _unix_socket_runtime() if sys.argv[1] == "reap-with-socket" else nullcontext()
+        with resource as runtime:
+            if runtime is not None:
+                os.environ[SOCKET_RUNTIME_ENV] = str(runtime)
+            status = reap(float(sys.argv[2]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6:])
+        if status:
+            os.write(int(sys.argv[3]), status)
     elif sys.argv[1] == "lead":
         lead(float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5:])

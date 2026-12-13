@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "source_scope": "Three explicit files from the same main checkout on Windows and Windows-mounted WSL.",
+  "old_wsl_inventory": {
+    "source_sha256": "20c688f577e3559c05b7926b6f837a980f9cb8e6fe3c08b3093b51c8d6f687d6",
+    "prefixes": [
+      "tools/setup_cocoindex_linux.py",
+      "tools/cocoindex_linux_search.py",
+      "tools/search_semantic_corpus.py"
+    ],
+    "complete": false,
+    "stage": "full_git_inventory",
+    "timeout_seconds": 60,
+    "elapsed_seconds": 60.01032,
+    "receipt_sha256": "0cf9737c291181af8731c9082044b61f6b4616536652b875944c77c8562c4eb1"
+  },
+  "new_wsl_inventory": {
+    "platform": "wsl",
+    "original_sha256": "20c688f577e3559c05b7926b6f837a980f9cb8e6fe3c08b3093b51c8d6f687d6",
+    "candidate_sha256": "1218b346246bf8cbb59e9a56b0440952491f855848eccc587a418b4217a3904d",
+    "scoped_application_seconds": [
+      0.28751,
+      0.28935,
+      0.2945
+    ],
+    "complete_file_inventory": {
+      "tools/setup_cocoindex_linux.py": {
+        "sha256": "1ab235640e6b1f5ed5bf16de696a6759a91da87a3bdd37048a86b6e711076670",
+        "bytes": 20437,
+        "excluded_reason": null
+      },
+      "tools/cocoindex_linux_search.py": {
+        "sha256": "1f7bdf880e15d6de210e5ff3d284c2b4d229ca2bf60853e6d60550a071bfabd2",
+        "bytes": 16098,
+        "excluded_reason": null
+      },
+      "tools/search_semantic_corpus.py": {
+        "sha256": "556dee273bf084ae3f5f43b2b936a6c53699f4e680baa550cc00321af18d898d",
+        "bytes": 14914,
+        "excluded_reason": null
+      }
+    },
+    "original_application_timeout": 60.01032,
+    "receipt_sha256": "5a1a83485d4eb27732f5856acb76bc8f9d0c66d409f80f2b4e17769975848d28"
+  },
+  "windows_inventory_and_legacy_corpus": {
+    "platform": "windows",
+    "original_sha256": "20c688f577e3559c05b7926b6f837a980f9cb8e6fe3c08b3093b51c8d6f687d6",
+    "candidate_sha256": "1218b346246bf8cbb59e9a56b0440952491f855848eccc587a418b4217a3904d",
+    "scoped_application_seconds": [
+      0.04401,
+      0.04015,
+      0.03872
+    ],
+    "complete_file_inventory": {
+      "tools/setup_cocoindex_linux.py": {
+        "sha256": "1ab235640e6b1f5ed5bf16de696a6759a91da87a3bdd37048a86b6e711076670",
+        "bytes": 20437,
+        "excluded_reason": null
+      },
+      "tools/cocoindex_linux_search.py": {
+        "sha256": "1f7bdf880e15d6de210e5ff3d284c2b4d229ca2bf60853e6d60550a071bfabd2",
+        "bytes": 16098,
+        "excluded_reason": null
+      },
+      "tools/search_semantic_corpus.py": {
+        "sha256": "556dee273bf084ae3f5f43b2b936a6c53699f4e680baa550cc00321af18d898d",
+        "bytes": 14914,
+        "excluded_reason": null
+      }
+    },
+    "original_application_seconds": 2.60357,
+    "original_corpus_reverified": true,
+    "native_windows_argument_limit": {
+      "attempts": [
+        {
+          "paths": 1303,
+          "timeout_seconds": 59.99999629998638,
+          "winerror": 206
+        },
+        {
+          "paths": 651,
+          "timeout_seconds": 59.99393159999454,
+          "winerror": 206
+        },
+        {
+          "paths": 325,
+          "timeout_seconds": 59.99090659999638,
+          "exit_code": 0
+        },
+        {
+          "paths": 326,
+          "timeout_seconds": 59.9499824999948,
+          "exit_code": 0
+        },
+        {
+          "paths": 652,
+          "timeout_seconds": 59.90882499999134,
+          "winerror": 206
+        },
+        {
+          "paths": 326,
+          "timeout_seconds": 59.90595429998939,
+          "exit_code": 0
+        },
+        {
+          "paths": 326,
+          "timeout_seconds": 59.863090499988175,
+          "exit_code": 0
+        }
+      ],
+      "complete": true,
+      "seconds": 0.19799
+    },
+    "receipt_sha256": "f3082b1253a379a237a2afdee135369e664c5314965956516f07e07ae8303373"
+  },
+  "windows_native_source_search": {
+    "provider_version": "0.2.44+catalog.local1",
+    "results": [
+      {
+        "path": "tools/cocoindex_linux_search.py",
+        "sha256": "1f7bdf880e15d6de210e5ff3d284c2b4d229ca2bf60853e6d60550a071bfabd2",
+        "source_span_verified": true
+      },
+      {
+        "path": "tools/search_semantic_corpus.py",
+        "sha256": "556dee273bf084ae3f5f43b2b936a6c53699f4e680baa550cc00321af18d898d",
+        "source_span_verified": true
+      },
+      {
+        "path": "tools/search_semantic_corpus.py",
+        "sha256": "556dee273bf084ae3f5f43b2b936a6c53699f4e680baa550cc00321af18d898d",
+        "source_span_verified": true
+      },
+      {
+        "path": "tools/prepare_semantic_corpus.py",
+        "sha256": "1218b346246bf8cbb59e9a56b0440952491f855848eccc587a418b4217a3904d",
+        "source_span_verified": true
+      },
+      {
+        "path": "tools/cocoindex_linux_search.py",
+        "sha256": "1f7bdf880e15d6de210e5ff3d284c2b4d229ca2bf60853e6d60550a071bfabd2",
+        "source_span_verified": true
+      }
+    ],
+    "receipt_sha256": "d62e4816af43b41c98c51ae73e692084b4b93a6f1069997fb9f7f7f589cf61ff"
+  },
+  "original_socket_error": {
+    "posix_errno": 95,
+    "stage": "unix_listener_bind",
+    "diagnostic_sha256": "1090c94aa232ba12feeaaf224e667a2d4a85131e0f62fbcfe3d573d67b38d3b0"
+  },
+  "socket_lifetime": {
+    "implementation_sha256": "e294355c1dac1ad3ef4c9f07b1be2fa88e98414f500f57f845eb87416d6a4a92",
+    "unsupported_mount_reproduced": true,
+    "mounted_probe_left_no_files": true,
+    "controls": {
+      "0": {
+        "child_exit": 0,
+        "temporary_socket_removed": true
+      },
+      "17": {
+        "child_exit": 17,
+        "temporary_socket_removed": true
+      },
+      "controller_death": {
+        "worker_reaped": true,
+        "temporary_socket_removed": true
+      }
+    },
+    "receipt_sha256": "eb69bf30ec8ac6176abe5a4aa28c6b21b863a1fb3ff30bf96f4568b6efb00029"
+  },
+  "linux_native_mounted_source_search": {
+    "uv": "0.13.15",
+    "binary_sha256": "47c768c92ed361f861eb2dad29f78737499b32cb5c4580cbac094fcba02d68b4",
+    "current_manifest_sha256": "15633be65e7a02b77008adef9753a02efac9fb8c2fa2825055634c070d0cfa2f",
+    "runtime_lock_sha256": "6da4099265d324b9bd12ed67e900cae8027175c4ee88505a433915cdfb4a6af6",
+    "runtime_distributions": 74,
+    "provider_version": "0.2.44+catalog.local1",
+    "verified_source_hits": 3,
+    "git_source_scope": "Exact source bytes from the Windows-mounted checkout",
+    "implementation_sha256": {
+      "tools/_linux_provider_process.py": "e294355c1dac1ad3ef4c9f07b1be2fa88e98414f500f57f845eb87416d6a4a92",
+      "tools/cocoindex_linux_search.py": "1f7bdf880e15d6de210e5ff3d284c2b4d229ca2bf60853e6d60550a071bfabd2",
+      "tools/search_semantic_corpus.py": "556dee273bf084ae3f5f43b2b936a6c53699f4e680baa550cc00321af18d898d",
+      "tools/prepare_semantic_corpus.py": "1218b346246bf8cbb59e9a56b0440952491f855848eccc587a418b4217a3904d"
+    },
+    "linux_focused_pytest": "86 passed in 6.72s",
+    "linux_focused_pytest_sha256": "f1af6fd83ba6709f43bd8c0d096364651fb8f1f50dfebd84109e1297a8f8c38c",
+    "native_receipts": {
+      "cold-setup": "1d7b65cad8ce4477d278a355f964a47cba7e7972141d0cc89199f08bd266ca44",
+      "offline-reuse": "8b07994f0a784630c0175d79720a722ad2139a0e5e66bf5e05ba9ab407ed032e",
+      "native-index": "a73fb2c92ed28bbcb0cfa789adf86fa073f4465488f42a21e8826d294b6002a0",
+      "native-search": "93fe71130191b84748c7030060faacfb02c0de99fabfbbe82eb4b53c5ab37134"
+    },
+    "temporary_home_removed": true,
+    "receipt_sha256": "3aabd3f73f20135fdb055cc8cba7a71d17ed22cb941ad38b44c894c22cea5720"
+  },
+  "official_documentation": [
+    {
+      "url": "https://git-scm.com/docs/git-ls-files",
+      "capture_sha256": "fe130418c776e01371e9a066fc22788e1a9b211ef65b65ee6c73a5334fa7e93c",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://git-scm.com/docs/git",
+      "capture_sha256": "c2bbf988469a7e577f8b1be654c4fff02f66ffe92b11fd9674332b040d8266f2",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw",
+      "capture_sha256": "016c96636f651cd86b88173c1663b44423e3bb48e33608e2672255bcae9651ca",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://specifications.freedesktop.org/basedir/latest/",
+      "capture_sha256": "53ab979aaf660d56902fa7fd6839e063b3cdc40e48ef2f5974468bdaba0db170",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/unix.7.html",
+      "capture_sha256": "5c55c29afe2feb562870b92022b62315e332ad1bec8755f60d4a280f61ed7939",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "counted_model_trials": 0,
+  "model_efficacy_established": false
+}

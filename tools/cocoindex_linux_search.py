@@ -104,7 +104,7 @@ def worker(arguments: list[str]) -> int:
     ----------
     arguments : list[str]
         Launcher-supplied action, project path, corpus path, provider profile,
-        operation identity, runtime directory and optional query arguments.
+        operation identity and optional query arguments.
 
     Returns
     -------
@@ -117,14 +117,14 @@ def worker(arguments: list[str]) -> int:
     """
     import search_semantic_corpus as adapter
 
-    action, source_root, selected, profile, operation, runtime_name, *query = arguments
+    action, source_root, selected, profile, operation, *query = arguments
     root = Path(source_root)
     base = corpus.checked_output(root, Path(selected))
     home = owned.home_path(provider.ROOT, Path(profile))
     if Path(sys.prefix).resolve() != checked_path(home, "runtime"):
         raise ValueError("Select the admitted Linux CocoIndex runtime")
     diagnostics = checked_path(base, "operations/" + operation)
-    runtime = checked_path(base, runtime_name)
+    runtime = process.socket_runtime_directory()
     tree = checked_path(base, "tree")
     python = Path(sys.executable)
     packages = checked_path(home, f"runtime/lib/python{sys.version_info.major}.{sys.version_info.minor}/site-packages")
@@ -132,7 +132,7 @@ def worker(arguments: list[str]) -> int:
     env = adapter.local_environment(provider.ROOT, base, python, packages, proof)
     env.update(
         COCOINDEX_CODE_DAEMON_SUPERVISED="1",
-        COCOINDEX_CODE_RUNTIME_DIR=adapter.relative_linux_runtime(base, runtime_name),
+        COCOINDEX_CODE_RUNTIME_DIR=str(runtime),
         OMP_NUM_THREADS="1",
         MKL_NUM_THREADS="1",
         MALLOC_ARENA_MAX="2",
@@ -151,8 +151,6 @@ def worker(arguments: list[str]) -> int:
                         [
                             "--json",
                             "--supervised-daemon",
-                            "--linux-runtime-dir",
-                            runtime_name,
                             "--root",
                             source_root,
                             "--provider-root",
@@ -166,11 +164,11 @@ def worker(arguments: list[str]) -> int:
                             "--model-proof",
                             str(proof),
                             *query,
-                        ]
+                        ],
+                        managed_linux_socket=True,
                     )
                 result = json.loads(native.read_bytes())
         result["daemon_exit_code"] = daemon.returncode
-        runtime.rename(diagnostics / "runtime")
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         result = {"ok": False, "errors": [str(error), *getattr(error, "__notes__", [])]}
     write_json(diagnostics / "result.json", result)
@@ -250,8 +248,6 @@ def operate(
     operation = uuid.uuid4().hex[:12]
     diagnostics = checked_path(base, "operations/" + operation)
     diagnostics.mkdir(mode=0o700, parents=True)
-    runtime = checked_path(base, "runtime-" + operation)
-    runtime.mkdir(mode=0o700)
     query = []
     if args.command == "search":
         query = [f"--query={args.query}", f"--limit={args.limit}", *(f"--path={pattern}" for pattern in args.path)]
@@ -265,7 +261,6 @@ def operate(
         base,
         home,
         operation,
-        runtime.name,
         *query,
     )
     with checked_path(diagnostics, "output.log").open("xb") as stream:
@@ -277,6 +272,7 @@ def operate(
             guard_fd=guard,
             timeout=520,
             memory_limit=10 * 1024**3,
+            unix_socket=True,
         )
     write_json(diagnostics / "process.json", status)
     report_path = checked_path(diagnostics, "result.json")

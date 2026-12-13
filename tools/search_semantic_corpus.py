@@ -254,13 +254,15 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, *, managed_linux_socket: bool = False) -> int:
     """Run a qualified local search and print its source verification result.
 
     Parameters
     ----------
     argv : list[str] or None
         Command arguments without the script name. None reads the process arguments.
+    managed_linux_socket : bool
+        Use the private socket directory allocated by the Linux phase reaper.
 
     Returns
     -------
@@ -276,6 +278,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.linux_runtime_dir is not None and not args.supervised_daemon:
             raise ValueError("A private Linux runtime directory requires supervised daemon mode")
+        if managed_linux_socket and (not args.supervised_daemon or args.linux_runtime_dir is not None):
+            raise ValueError("Select the owned Linux socket directory in supervised daemon mode")
         root = args.root.resolve(strict=True)
         provider_root = (args.provider_root or root).resolve(strict=True)
         base = corpus.checked_output(root, args.corpus)
@@ -294,8 +298,14 @@ def main(argv: list[str] | None = None) -> int:
         )
         if args.supervised_daemon:
             env["COCOINDEX_CODE_DAEMON_SUPERVISED"] = "1"
-        if args.linux_runtime_dir is not None:
-            env["COCOINDEX_CODE_RUNTIME_DIR"] = relative_linux_runtime(base, args.linux_runtime_dir)
+        if managed_linux_socket or args.linux_runtime_dir is not None:
+            if managed_linux_socket:
+                from _linux_provider_process import socket_runtime_directory
+
+                runtime_directory = str(socket_runtime_directory())
+            else:
+                runtime_directory = relative_linux_runtime(base, args.linux_runtime_dir)
+            env["COCOINDEX_CODE_RUNTIME_DIR"] = runtime_directory
             env.update(OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
         request = {
             "project_root": str(base / "tree"),

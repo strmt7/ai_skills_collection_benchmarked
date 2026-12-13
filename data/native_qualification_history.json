@@ -1437,6 +1437,7 @@
         "docs/repository-architecture-review.md",
         "tests/test_package_skills.py",
         "toolchains/bootstrap/README.md",
+        "toolchains/cocoindex-code/README.md",
         "toolchains/crawl4ai/README.md",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -2513,7 +2514,9 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_setup_cocoindex_linux.py",
+        "tools/_linux_provider_process.py"
       ]
     },
     {
@@ -2546,6 +2549,7 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
+        "tests/test_semantic_corpus.py",
         "toolchains/cocoindex-code/linux.md",
         "tools/prepare_semantic_corpus.py"
       ]
@@ -2664,7 +2668,11 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/cocoindex_linux_search.py",
+        "tools/prepare_semantic_corpus.py",
+        "tools/search_semantic_corpus.py"
       ]
     },
     {
@@ -3020,6 +3028,15 @@
         "docs/native-benchmark-controller.md",
         "tests/test_subject_dependencies.py",
         "tools/prepare_subject_dependencies.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-13/uv-01315-managed/review.json",
+        "sha256": "2b9ba4c5f1e8cb6296106c8dd7d4b588cea9456a58c47660577fb3577eb90a2c"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
       ]
     }
   ]

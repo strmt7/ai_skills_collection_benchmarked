@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "collection_source_revision": "1f25bbeda19176f7cbd6c391bb91764c1ee7212f",
+  "scope": "Literal Git corpus inventory and short-lived native Linux socket ownership.",
+  "source_sha256": {
+    "docs/development-status.md": "59521162c4bcba4553ea9cc58808752d8b9d9496e0d350ecade0433d4d6e6fdf",
+    "tests/test_semantic_corpus.py": "005534542b9e867855fe38fd696e5de6d792557fa1d437c39cde31d89cf006b8",
+    "tests/test_setup_cocoindex_linux.py": "068c02854d85bbdcd97d67c9d4262d0422d725742a6e4ea28208b252ad20db14",
+    "toolchains/cocoindex-code/README.md": "28fb68b7739c96d279a362856eeb8ef9e8b2966bbf61933f956397aad00f3fde",
+    "toolchains/cocoindex-code/linux.md": "15a3a8fc0425a0ce559ee4b5fa9e9d2d8529fd3f5a1aa88d2277d9479c01acd6",
+    "tools/_linux_provider_process.py": "e294355c1dac1ad3ef4c9f07b1be2fa88e98414f500f57f845eb87416d6a4a92",
+    "tools/cocoindex_linux_search.py": "1f7bdf880e15d6de210e5ff3d284c2b4d229ca2bf60853e6d60550a071bfabd2",
+    "tools/prepare_semantic_corpus.py": "1218b346246bf8cbb59e9a56b0440952491f855848eccc587a418b4217a3904d",
+    "tools/search_semantic_corpus.py": "556dee273bf084ae3f5f43b2b936a6c53699f4e680baa550cc00321af18d898d"
+  },
+  "artifacts": {
+    "controls.json": "a761686cc77380abc275a2a56933c49ce07c74e61a1794c6449ee24f603e6ad1"
+  },
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}

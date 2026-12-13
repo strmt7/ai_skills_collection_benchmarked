@@ -30,7 +30,8 @@ Requirements, installed source bytes and model files are verified again.
 ## Index and search
 
 Run the Linux index and search commands with an admitted profile. Select the
-source needed for the task with repeated `--prefix` arguments.
+source needed for the task with repeated `--prefix` arguments. Each prefix
+names a literal file or directory. Directory prefixes include their contents.
 
 ```sh
 python3 tools/cocoindex_linux_search.py index --corpus .venv/semantic/task-a \
@@ -41,8 +42,11 @@ python3 tools/cocoindex_linux_search.py search --corpus .venv/semantic/task-a \
 ```
 
 Each command checks the provider offline, starts a private daemon, and closes
-its listener when the operation completes. The complete report names the corpus
-and diagnostic directory. Search verifies each hit against exact source bytes.
+its listener when the operation completes. The process supervisor allocates
+the socket on a Linux filesystem that supports Unix sockets and removes its
+temporary directory after reaping the workers. The corpus and diagnostics
+stay in the selected checkout, including on a WSL Windows mount. Search
+verifies each hit against exact source bytes.
 Hits from the same file can share one verified read within a response. The
 cache is limited to 4 MiB and ends with that response. Supply a
 new receipt path when using `--output`. Source changes after a successful index

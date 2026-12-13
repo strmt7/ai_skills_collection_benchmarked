@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import json
 import os
 import subprocess
@@ -48,6 +49,59 @@ def test_git_inventory_diagnostic_cannot_become_a_partial_corpus(repository, mon
         corpus.inventory(root, ["skills"])
     assert calls[0][:4] == ["git", "-c", "core.longpaths=true", "-C"]
     assert not output.exists()
+
+
+def test_git_inventory_selects_literal_paths_with_conflicting_host_settings(repository, monkeypatch):
+    root, _ = repository
+    requested = ["-entry.md", "skills/example/[notes] Café.md"]
+    for path in [*requested, "skills/example/n Café.md"]:
+        (root / path).write_text("source input\n", encoding="utf-8")
+    monkeypatch.setenv("GIT_GLOB_PATHSPECS", "1")
+    monkeypatch.setenv("GIT_ICASE_PATHSPECS", "1")
+
+    assert corpus.git_files(root, requested) == requested
+    assert set(corpus.inventory(root, requested)["files"]) == set(requested)
+    assert os.environ["GIT_GLOB_PATHSPECS"] == os.environ["GIT_ICASE_PATHSPECS"] == "1"
+
+
+@pytest.mark.parametrize("winerror", [None, 206])
+def test_git_inventory_merges_argument_batches_without_duplicates_or_deleted_files(repository, monkeypatch, winerror):
+    root, _ = repository
+    subprocess.run(["git", "-C", str(root), "add", "skills"], check=True)
+    (root / "skills/example/reference.md").unlink()
+    native_run = subprocess.run
+    selected_lengths = []
+
+    def limit_arguments(command, **kwargs):
+        size = len(command[command.index("--") + 1 :])
+        selected_lengths.append(size)
+        if size > 2:
+            error = OSError(errno.E2BIG if winerror is None else errno.ENOENT, "argument list too long")
+            if winerror is not None:
+                error.winerror = winerror
+            raise error
+        return native_run(command, **kwargs)
+
+    monkeypatch.setattr(corpus.subprocess, "run", limit_arguments)
+    files = corpus.git_files(root, ["skills", "skills/example/SKILL.md", "private.txt"])
+    assert files == ["private.txt", "skills/example/SKILL.md", "skills/example/run.sh"]
+    assert selected_lengths == [3, 1, 2]
+
+
+def test_git_inventory_batches_share_the_original_deadline(repository, monkeypatch):
+    root, _ = repository
+    timestamps = iter([100.0, 100.0, 160.0])
+    launches = []
+
+    def reject_large_launch(command, **kwargs):
+        launches.append(command)
+        raise OSError(errno.E2BIG, "argument list too long")
+
+    monkeypatch.setattr(corpus, "monotonic", lambda: next(timestamps))
+    monkeypatch.setattr(corpus.subprocess, "run", reject_large_launch)
+    with pytest.raises(subprocess.TimeoutExpired):
+        corpus.git_files(root, ["skills", "private.txt"])
+    assert len(launches) == 1
 
 
 def test_tracked_deletion_is_excluded_but_remaining_sources_are_preserved(repository, monkeypatch):

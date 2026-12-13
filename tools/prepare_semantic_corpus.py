@@ -10,13 +10,16 @@ import json
 import os
 import stat
 import subprocess
+from collections.abc import Iterator, Sequence
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
+from time import monotonic
 from typing import Any
 
 from _bootstrap_paths import publish_fresh_directory
 
 MAX_FILE_BYTES = 4 * 1024 * 1024
+GIT_INVENTORY_SECONDS = 60
 
 
 def canonical_name(name: str) -> str:
@@ -107,13 +110,40 @@ def fingerprint(path: Path) -> tuple[str, int]:
     return digest.hexdigest(), size
 
 
-def git_files(root: Path) -> list[str]:
+def _git_records(
+    command: list[str], prefixes: Sequence[str], environment: dict[str, str] | None, deadline: float
+) -> Iterator[bytes]:
+    """Split oversized argument lists within one inventory deadline."""
+    args = [*command, "--", *prefixes]
+    remaining = deadline - monotonic()
+    if remaining <= 0:
+        raise subprocess.TimeoutExpired(args, GIT_INVENTORY_SECONDS)
+    try:
+        result = subprocess.run(args, env=environment, capture_output=True, timeout=remaining, check=True)
+    except OSError as error:
+        argument_limit = error.errno == errno.E2BIG or getattr(error, "winerror", None) == 206
+        if not argument_limit or len(prefixes) < 2:
+            raise
+        midpoint = len(prefixes) // 2
+        yield from _git_records(command, prefixes[:midpoint], environment, deadline)
+        yield from _git_records(command, prefixes[midpoint:], environment, deadline)
+        return
+    if result.stderr.strip():
+        raise ValueError("incomplete Git file inventory: diagnostics reported; corpus preparation refused")
+    if result.stdout and not result.stdout.endswith(b"\0"):
+        raise ValueError("incomplete Git file inventory: unterminated tagged record")
+    yield from result.stdout.split(b"\0")[:-1]
+
+
+def git_files(root: Path, prefixes: Sequence[str] = ()) -> list[str]:
     """Read the present source paths selected by the checkout’s Git rules.
 
     Parameters
     ----------
     root : Path
         Git checkout supplying tracked files and unignored untracked files.
+    prefixes : Sequence[str]
+        Literal repository-relative paths. An empty sequence selects the full checkout.
 
     Returns
     -------
@@ -124,16 +154,20 @@ def git_files(root: Path) -> list[str]:
     ------
     ValueError
         If Git reports diagnostics or an incomplete path record.
+    OSError
+        If Git cannot start.
     subprocess.SubprocessError
         If the Git inventory command fails or times out.
     """
-    result = subprocess.run(
+    command = ["git", "-c", "core.longpaths=true", "-C", str(root)]
+    environment = None
+    if prefixes:
+        command.append("--literal-pathspecs")
+        environment = os.environ.copy()
+        environment.pop("GIT_GLOB_PATHSPECS", None)
+        environment.pop("GIT_ICASE_PATHSPECS", None)
+    command.extend(
         [
-            "git",
-            "-c",
-            "core.longpaths=true",
-            "-C",
-            str(root),
             "ls-files",
             "-z",
             "-t",
@@ -141,18 +175,11 @@ def git_files(root: Path) -> list[str]:
             "--others",
             "--exclude-standard",
             "--deleted",
-        ],
-        capture_output=True,
-        timeout=60,
-        check=True,
+        ]
     )
-    if result.stderr.strip():
-        raise ValueError("incomplete Git file inventory: diagnostics reported; corpus preparation refused")
-    if result.stdout and not result.stdout.endswith(b"\0"):
-        raise ValueError("incomplete Git file inventory: unterminated tagged record")
     present: set[str] = set()
     deleted: set[str] = set()
-    for record in result.stdout.split(b"\0")[:-1]:
+    for record in _git_records(command, prefixes, environment, monotonic() + GIT_INVENTORY_SECONDS):
         tag, separator, raw_name = record.partition(b" ")
         if not separator or tag not in {b"H", b"S", b"M", b"R", b"?"}:
             raise ValueError("incomplete Git file inventory: unexpected tagged record")
@@ -187,7 +214,7 @@ def inventory(root: Path, prefixes: list[str]) -> dict[str, Any]:
     if any(prefix == ".venv" or prefix.startswith(".venv/") for prefix in prefixes):
         raise ValueError("corpus inputs may not include local .venv state")
     records: dict[str, Any] = {}
-    for name in git_files(root):
+    for name in git_files(root, prefixes):
         if not any(name == prefix or name.startswith(prefix + "/") for prefix in prefixes):
             continue
         path = regular_file(root, name)

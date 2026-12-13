@@ -222,13 +222,18 @@ def test_native_phase_applies_operation_memory_budget(tmp_path: Path) -> None:
     assert log.read_text(encoding="utf-8").split() == [str(limit), str(limit)]
 
 
-def test_native_phase_stops_after_controller_death(tmp_path: Path) -> None:
+@pytest.mark.parametrize("unix_socket", [False, True])
+def test_native_phase_stops_after_controller_death(tmp_path: Path, unix_socket: bool) -> None:
     child = """
-import json, os, subprocess, sys, time
+import json, os, socket, subprocess, sys, time
 from pathlib import Path
 grandchild = subprocess.Popen([sys.executable, '-I', '-c', 'import time; time.sleep(30)'])
+runtime = os.environ.get('AI_SKILLS_LINUX_SOCKET_RUNTIME')
+if runtime:
+    listener = socket.socket(socket.AF_UNIX)
+    listener.bind(str(Path(runtime) / 'daemon.sock'))
 print('phase started', flush=True)
-Path('started.tmp').write_text(json.dumps([os.getpgrp(), os.getpid(), grandchild.pid]))
+Path('started.tmp').write_text(json.dumps({'pids': [os.getpgrp(), os.getpid(), grandchild.pid], 'runtime': runtime}))
 Path('started.tmp').replace('started.json')
 time.sleep(30)
 """
@@ -241,7 +246,7 @@ import _linux_provider_process
 with Path('phase.lock').open('xb') as lock, Path('phase.log').open('xb') as log:
     flock(lock, LOCK_EX)
     _linux_provider_process.run([sys.executable, '-I', '-c', sys.argv[2]], Path.cwd(), {}, log,
-                                timeout=20, guard_fd=lock.fileno())
+                                timeout=20, guard_fd=lock.fileno(), unix_socket=sys.argv[3] == '1')
 """
     observer = """
 import ctypes, json, os, subprocess, sys, time
@@ -257,7 +262,12 @@ try:
     while (not marker.is_file() or log.read_bytes() != b'phase started\\n') and time.monotonic() < deadline:
         assert parent.poll() is None
         time.sleep(0.02)
-    pids = json.loads(marker.read_bytes())
+    report = json.loads(marker.read_bytes())
+    pids = report['pids']
+    runtime = Path(report['runtime']) if report['runtime'] else None
+    assert (runtime is not None) == (sys.argv[4] == '1')
+    if runtime is not None:
+        assert (runtime / 'daemon.sock').is_socket()
     assert len(pids) == 3 and all((Path('/proc') / str(pid)).exists() for pid in pids)
     with Path('phase.lock').open('rb') as lock:
         try:
@@ -284,12 +294,22 @@ finally:
     else:
         raise TimeoutError('the observer still owns test processes')
 assert len(adopted) == 1 and set(adopted).isdisjoint(pids), (adopted, pids)
+assert runtime is None or not runtime.exists()
 assert log.read_bytes() == b'phase started\\n'
 with Path('phase.lock').open('rb') as lock:
     flock(lock, LOCK_EX | LOCK_NB)
 """
     subprocess.run(
-        [sys.executable, "-I", "-c", observer, controller, str(Path(process.__file__).parent), child],
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            observer,
+            controller,
+            str(Path(process.__file__).parent),
+            child,
+            "1" if unix_socket else "0",
+        ],
         cwd=tmp_path,
         check=True,
         timeout=25,

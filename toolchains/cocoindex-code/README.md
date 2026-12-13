@@ -27,10 +27,11 @@ selects another writable foundation cache. Create fresh caches on each host.
 Only the validation command provisions Node and Java.
 
 Select only the files or directories needed for the task with repeated
-`--prefix` arguments. Only UTF-8 inputs without NUL bytes and at most 4 MiB enter
-the text corpus. Git's untracked ignored files are omitted. Keep credentials and
-unrelated private material out of the selected sources. Searches run locally
-with the admitted model.
+`--prefix` arguments. Each prefix names a literal path, and folder prefixes
+include their contents. Only UTF-8 inputs without NUL bytes and at most 4 MiB
+enter the text corpus. Git's untracked ignored files are omitted. Keep
+credentials and unrelated private material out of the selected sources.
+Searches run locally with the admitted model.
 
 Read the native search JSON and confirm relevant hits in the current source.
 A ranking is not a completeness check. `--path 'tools/**'` restricts a search to

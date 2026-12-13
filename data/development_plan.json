@@ -417,7 +417,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Verify the hosted provider and coverage results for the shared uv pin. Reproduce Linux agent-tool provider setup and a live crawl on a separate supported host. Qualify each subsequent update with the affected platform graphs and native controls.",
+      "next_action": "Verify the hosted provider and coverage results for the current toolchain. Repeat the mounted corpus controls on a separate supported host and reproduce the Linux crawler setup and live crawl. Qualify each subsequent update with the affected platform graphs and native controls.",
       "deliverables": [
         "Fresh-cache and recovery qualification",
         "Workflow-to-source trigger map",
@@ -507,7 +507,8 @@
         {"path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json", "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d", "scope": "Exact hosted setup, provider, and five-lane validation for uv 0.13.12."},
         {"path": "artifacts/research/2026-12-13/codex-0177-runtime/review.json", "sha256": "49ff859ab16d85f5af571e0b78c4a9ec19300b46f45b7755a1853cfad5ee0e87", "scope": "Verified official Windows installation, three matched native context requests, and independent Black controls without model inference."},
         {"path": "artifacts/research/2026-12-13/windows-native-dependency-paths/review.json", "sha256": "c3ddb33f6a2861438256b20d513578dd12d05c5267167b93a7011b9841ca998f", "scope": "Verified Windows dependency loading beneath a relocated output directory and 19 original verifier cases through the qualified anonymous public entry."},
-        {"path": "artifacts/research/2026-12-13/uv-01315-managed/review.json", "sha256": "2b9ba4c5f1e8cb6296106c8dd7d4b588cea9456a58c47660577fb3577eb90a2c", "scope": "Managed Windows uv setup, Linux offline graphs, and native Black subject installs with temporary cache cleanup."}
+        {"path": "artifacts/research/2026-12-13/uv-01315-managed/review.json", "sha256": "2b9ba4c5f1e8cb6296106c8dd7d4b588cea9456a58c47660577fb3577eb90a2c", "scope": "Managed Windows uv setup, Linux offline graphs, and native Black subject installs with temporary cache cleanup."},
+        {"path": "artifacts/research/2026-12-13/scoped-semantic-inventory/review.json", "sha256": "bc1538ed5b357a9f1ea7ab7ae9ee15e64441f6340188acc7bf80c0d31aa901de", "scope": "Native Windows and mounted Linux source inventory, indexing, search, and reaper cleanup."}
       ]
     },
     {
