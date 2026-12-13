@@ -663,9 +663,7 @@
       },
       "sources": [
         "tools/_native_benchmark_runtime.py",
-        "tools/grade_swe_skills_submission.py",
-        "tests/test_native_benchmark_runtime.py",
-        "tests/test_grade_swe_skills_submission.py"
+        "tests/test_native_benchmark_runtime.py"
       ]
     },
     {
@@ -1749,16 +1747,6 @@
       ]
     },
     {
-      "id": "cpu-release-handoff-census",
-      "review": {
-        "path": "artifacts/research/2026-12-05/cpu-release-handoff-census/review.json",
-        "sha256": "2301799751148ba0eda0c9cb3534204d8060e6f4839418d3510172b53228227d"
-      },
-      "sources": [
-        "docs/research-black-publisher-runtime.md"
-      ]
-    },
-    {
       "id": "streamed-progress-schema-contracts",
       "review": {
         "path": "artifacts/research/2026-12-05/streamed-progress-schema-contracts/review.json",
@@ -1982,7 +1970,20 @@
         "tests/test_catalog_validator_contracts.py",
         "tools/validate_catalog.py"
       ]
+    },
+    {
+      "id": "black-windows-evaluator",
+      "review": {
+        "path": "artifacts/research/2026-12-13/black-windows-evaluator/review.json",
+        "sha256": "36e9500e3fa00917b299b0fbdf72d865f4e86e77ffd43503708ff2ed3e385b04"
+      },
+      "sources": [
+        "docs/research-black-publisher-runtime.md",
+        "tests/test_grade_swe_skills_submission.py",
+        "tools/_native_grader_dependencies.py",
+        "tools/grade_swe_skills_submission.py"
+      ]
     }
   ],
-  "history_sha256": "b160e7680730173bf7152d07336c3f6cc8f4ed9660c90b71ad160c766c897015"
+  "history_sha256": "05e37f1fd383564f77f8391d39171097e6ca6c985f6fe30974c0cf0b99c3271c"
 }

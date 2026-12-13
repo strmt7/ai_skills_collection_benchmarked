@@ -79,6 +79,7 @@ repo=Path("/workspace")/task["source_directory"]
 if os.getuid()==0:raise ValueError("Verifier execution must be unprivileged")
 env={**os.environ,"PYTHONPYCACHEPREFIX":"/tmp/python-cache","PYTEST_ADDOPTS":"-o cache_dir=/tmp/pytest-cache","SWE_REPO_DIR":str(repo)}
 if "python_environment" in task:
+    env["PATH"]=os.pathsep.join((str(Path(sys.executable).parent),env.get("PATH") or os.defpath))
     home=Path("/tmp/grader-task-home")
     home.mkdir(mode=0o700)
     env.update(HOME=str(home),XDG_CACHE_HOME=str(home/"cache"),XDG_CONFIG_HOME=str(home/"config"),XDG_DATA_HOME=str(home/"data"),TMPDIR="/tmp",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")

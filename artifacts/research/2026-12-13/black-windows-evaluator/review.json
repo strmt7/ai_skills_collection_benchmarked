@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "collection_source_revision": "a1246a4c08a0ff4c9944c295ba32094775afe573",
+  "scope": "Exact Windows Black capture through the pinned Linux verifier and publisher scorer, frozen child interpreter and reproducible source-built runtime.",
+  "source_sha256": {
+    "docs/research-black-publisher-runtime.md": "03615377577ffdf13fc157b5766c9fbe593d9b7b4c2e37d86fedf82688ae4462",
+    "tests/test_grade_swe_skills_submission.py": "b54cb63d97c417abbc3ff5f986172a74d67775bad086cac94aa6637004cfee20",
+    "tools/_native_grader_dependencies.py": "97cfa0465217d485da8d6a5113b1b6b74bd7f2af0515c62373733cfde15688e3",
+    "tools/grade_swe_skills_submission.py": "386c1b0a2927b3654aa3d2bd277873c65e7434bdf0e53701f8d4434526e1ddc7"
+  },
+  "artifacts": {
+    "controls.json": "b06ac4e02d443c8d2628bdec78cdf6a2deb54120b0d4c76211071fdc9fe1ab0f"
+  }
+}

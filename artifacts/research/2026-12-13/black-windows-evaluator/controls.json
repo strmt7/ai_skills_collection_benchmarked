@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "task_id": "swe-skills-bench/batch2/mypy-type-checking",
+  "source_capture": {
+    "repository": "psf/black",
+    "revision": "8dcc4865c8f9a2769411db5638927696172cdf75",
+    "git_tree": "15bacf54c6999bb03e74464cd5c76420aad955ea",
+    "files": 456,
+    "bytes": 6000451,
+    "source_manifest_sha256": "7cd09cccf985c30868834193267076f704df6ded236550a6f8ef4545ac380765",
+    "windows_collection_manifest_sha256": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+    "collector_exit_code": 0,
+    "collector_remaining_processes": 0
+  },
+  "publisher": {
+    "publisher": "ControllableModel/SWE-Skills-Bench",
+    "commit": "4d3450d9216a590a8726fcb3604b5143daca776b",
+    "git_tree": "faa67dc31132bfa1f8dd1bdae088b1b675f99f88",
+    "assets": [
+      {
+        "asset": "task.native.md",
+        "path": "tasks/batch2/mypy-type-checking.md",
+        "git_blob": "09211bd91e7b0211536a98f9eff1a21abd0e12ed",
+        "bytes": 3186,
+        "sha256": "33b0cc653382e7c5d1fe505fdfcfb8c45dfdf7806ac1d1eaf03db5d68a95b20c"
+      },
+      {
+        "asset": "verifier.py.txt",
+        "path": "tests/batch2/test_mypy_type_checking.py",
+        "git_blob": "9e8d796d535ddd6cfcc546285cd0488db3ab2a5f",
+        "bytes": 19313,
+        "sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf"
+      }
+    ],
+    "configuration": {
+      "git_blob": "89b81807c59b68d629a3b4ed32193aac9378fe70",
+      "sha256": "f658aca6273493e179b592e650341bc2cf76b1c48002633e592ab68c6cef212b"
+    },
+    "image_reference": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "cpu_image_id": "sha256:bcd148db78f6860c1e31f59a736d8239bb564598207da7a5ecf87f269ab46e29",
+    "native_pytest_inventory_sha256": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+    "scorer_source_sha256": {
+      "src/__init__.py": "c3234a174bda618c5717ff88f8decf74c6da13647ddff1583d04e07b5094c5b6",
+      "src/evaluator/__init__.py": "54e9c140ed7500711f6e340c487e1a175d72cdffad3f27747fefc7461a13dadc",
+      "src/evaluator/base_evaluator.py": "7d8d4cce9d37a726f5fcdb26b42c05f70526dbab6062709cf4ac108d5f178f3a",
+      "src/evaluator/build_checker.py": "55ffa6288278d5329f85231098c0b1d470bc182c9b40dc13fa2a8671a9b3a96d",
+      "src/evaluator/quality_analyzer.py": "d2221852687d27713f14d160698c711519aec90f4968e7912c472b1588962936",
+      "src/evaluator/unit_test_runner.py": "4eb50a5da8e47ba6d5cb1fa6b41de11011c5623be834ae9aabd6672d293d8d2c",
+      "src/orchestrator/__init__.py": "5c5d6124704734b74867fb9594eea732f811ec8cb314099718b2ef05ba26b40d",
+      "src/orchestrator/docker_manager.py": "2e8e0ae55df39ac7b95e06a6bc62f27d7d0e7b4e6c55dd68d4494126ce774e9c",
+      "src/orchestrator/enroot_manager.py": "6f2cdf28b7bd739c9b644c7d28c4687e7174c74d5a8f3656c0f9264ab0187680",
+      "src/orchestrator/lifecycle.py": "083a9fcd8490b489289e07c827ac99f2f5d75e10d20956f9584b8dbfc2dffb4d",
+      "src/orchestrator/logger.py": "107a6318313e7ea3cc097e8bd666db204350faea05d7ae4fddf07d8b39a5b468"
+    },
+    "scorer_wheels": [
+      {
+        "project": "charset-normalizer",
+        "version": "3.5.2",
+        "sha256": "b6b751274acb69d77b3323d6b7dbaa3c7fdfc1eb829b7eb61d262f32e1af9685",
+        "filename": "charset_normalizer-3.5.2-py3-none-any.whl"
+      },
+      {
+        "project": "docker",
+        "version": "7.2.0",
+        "sha256": "a3f45fdeb9165e2d25d9a1d02ddf3bc70fb572cf5ebbf9b58558c22caf29b71f",
+        "filename": "docker-7.2.0-py3-none-any.whl"
+      },
+      {
+        "project": "markdown-it-py",
+        "version": "4.3.0",
+        "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+        "filename": "markdown_it_py-4.3.0-py3-none-any.whl"
+      },
+      {
+        "project": "mdurl",
+        "version": "0.1.2",
+        "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+        "filename": "mdurl-0.1.2-py3-none-any.whl"
+      },
+      {
+        "project": "requests",
+        "version": "2.34.2",
+        "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+        "filename": "requests-2.34.2-py3-none-any.whl"
+      },
+      {
+        "project": "rich",
+        "version": "15.0.0",
+        "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+        "filename": "rich-15.0.0-py3-none-any.whl"
+      },
+      {
+        "project": "urllib3",
+        "version": "2.8.0",
+        "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+        "filename": "urllib3-2.8.0-py3-none-any.whl"
+      }
+    ],
+    "scorer_versions": {
+      "certifi": "2026.2.25",
+      "charset-normalizer": "3.5.2",
+      "docker": "7.2.0",
+      "idna": "3.11",
+      "markdown-it-py": "4.3.0",
+      "mdurl": "0.1.2",
+      "pygments": "2.19.2",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "urllib3": "2.8.0"
+    }
+  },
+  "source_built_dependency": {
+    "builds": 2,
+    "kept_original_source_bytes": true,
+    "matches_previous_independent_linux_build": true,
+    "source_date_epoch": 1776643441,
+    "wheel": "black-0.1.dev1+g8dcc4865c-py3-none-any.whl",
+    "sha256": "e37ba2133740b0989cbcfe419aea5e3c59c636cfdc7fe4be042ad0dcc19bc54d",
+    "bytes": 212508,
+    "generated_version_sha256": "27c7642e259f4047185389e71e8b17156f4a1d757abbd769f7a08b698e5ee273",
+    "build_graph": [
+      {
+        "project": "pip",
+        "version": "26.3.1",
+        "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+        "filename": "pip-26.3.1-py3-none-any.whl"
+      },
+      {
+        "project": "pytest",
+        "version": "9.0.2",
+        "sha256": "711ffd45bf766d5264d487b917733b453d917afd2b0ad65223959f59089f875b",
+        "filename": "pytest-9.0.2-py3-none-any.whl"
+      },
+      {
+        "project": "iniconfig",
+        "version": "2.3.0",
+        "sha256": "f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12",
+        "filename": "iniconfig-2.3.0-py3-none-any.whl"
+      },
+      {
+        "project": "packaging",
+        "version": "26.4",
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+        "filename": "packaging-26.4-py3-none-any.whl"
+      },
+      {
+        "project": "pluggy",
+        "version": "1.7.0",
+        "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+        "filename": "pluggy-1.7.0-py3-none-any.whl"
+      },
+      {
+        "project": "pygments",
+        "version": "2.19.2",
+        "sha256": "86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b",
+        "filename": "pygments-2.19.2-py3-none-any.whl"
+      },
+      {
+        "project": "hatchling",
+        "version": "1.33.0",
+        "sha256": "415290b84f464d2884303fca8974d38e7b85579069fab02a15db0828fbb1446d",
+        "filename": "hatchling-1.33.0-py3-none-any.whl"
+      },
+      {
+        "project": "hatch-vcs",
+        "version": "0.5.0",
+        "sha256": "b49677dbdc597460cc22d01b27ab3696f5e16a21ecf2700fb01bc28e1f2a04a7",
+        "filename": "hatch_vcs-0.5.0-py3-none-any.whl"
+      },
+      {
+        "project": "hatch-fancy-pypi-readme",
+        "version": "25.1.0",
+        "sha256": "ce0134c40d63d874ac48f48ccc678b8f3b62b8e50e9318520d2bffc752eedaf3",
+        "filename": "hatch_fancy_pypi_readme-25.1.0-py3-none-any.whl"
+      },
+      {
+        "project": "vcs-versioning",
+        "version": "2.6.0",
+        "sha256": "f8bebd1302ebc12e67ceb30fc7dd698ec969414b6fa43b30c3f14ac9b1e72c41",
+        "filename": "vcs_versioning-2.6.0-py3-none-any.whl"
+      },
+      {
+        "project": "setuptools-scm",
+        "version": "10.3.4",
+        "sha256": "82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e",
+        "filename": "setuptools_scm-10.3.4-py3-none-any.whl"
+      },
+      {
+        "project": "setuptools",
+        "version": "84.2.1",
+        "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "filename": "setuptools-84.2.1-py3-none-any.whl"
+      },
+      {
+        "project": "tomlkit",
+        "version": "0.15.3",
+        "sha256": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1",
+        "filename": "tomlkit-0.15.3-py3-none-any.whl"
+      },
+      {
+        "project": "pathspec",
+        "version": "1.1.1",
+        "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+        "filename": "pathspec-1.1.1-py3-none-any.whl"
+      },
+      {
+        "project": "trove-classifiers",
+        "version": "2026.9.21.13",
+        "sha256": "8b1ff4f9c191b1040b71c37f1e445ab99732911e3cd91de52838453a854d7a17",
+        "filename": "trove_classifiers-2026.9.21.13-py3-none-any.whl"
+      }
+    ]
+  },
+  "locked_grade_graph": [
+    {
+      "project": "pip",
+      "version": "26.3.1",
+      "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+      "filename": "pip-26.3.1-py3-none-any.whl"
+    },
+    {
+      "project": "pytest",
+      "version": "9.0.2",
+      "sha256": "711ffd45bf766d5264d487b917733b453d917afd2b0ad65223959f59089f875b",
+      "filename": "pytest-9.0.2-py3-none-any.whl"
+    },
+    {
+      "project": "iniconfig",
+      "version": "2.3.0",
+      "sha256": "f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12",
+      "filename": "iniconfig-2.3.0-py3-none-any.whl"
+    },
+    {
+      "project": "packaging",
+      "version": "26.0",
+      "sha256": "b36f1fef9334a5588b4166f8bcd26a14e521f2b55e6b9de3aaa80d3ff7a37529",
+      "filename": "packaging-26.0-py3-none-any.whl"
+    },
+    {
+      "project": "pluggy",
+      "version": "1.6.0",
+      "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
+      "filename": "pluggy-1.6.0-py3-none-any.whl"
+    },
+    {
+      "project": "pygments",
+      "version": "2.19.2",
+      "sha256": "86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b",
+      "filename": "pygments-2.19.2-py3-none-any.whl"
+    },
+    {
+      "project": "mypy",
+      "version": "2.4.1",
+      "sha256": "a20ff6cd2af7a670c64f089bfa5fbcebe8ff3bf896c5e6ac7c9862c7960e4494",
+      "filename": "mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    {
+      "project": "mypy-extensions",
+      "version": "1.2.0",
+      "sha256": "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768",
+      "filename": "mypy_extensions-1.2.0-py3-none-any.whl"
+    },
+    {
+      "project": "librt",
+      "version": "0.17.0",
+      "sha256": "afa8a6a1916f155e6f35c48d6cb547849af79e07060e36b6aaec1d1c63dc3c7e",
+      "filename": "librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    {
+      "project": "pathspec",
+      "version": "1.1.1",
+      "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+      "filename": "pathspec-1.1.1-py3-none-any.whl"
+    },
+    {
+      "project": "typing-extensions",
+      "version": "4.16.0",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl"
+    },
+    {
+      "project": "ast-serialize",
+      "version": "0.13.1",
+      "sha256": "9f99786e0d62082a5b121b3437f3167562133711df22128de1e9886f57f0b226",
+      "filename": "ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    {
+      "project": "click",
+      "version": "8.5.1",
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "filename": "click-8.5.1-py3-none-any.whl"
+    },
+    {
+      "project": "platformdirs",
+      "version": "4.14.9",
+      "sha256": "d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea",
+      "filename": "platformdirs-4.14.9-py3-none-any.whl"
+    },
+    {
+      "project": "pytokens",
+      "version": "0.4.1",
+      "sha256": "24afde1f53d95348b5a0eb19488661147285ca4dd7ed752bbc3e1c6242a304d1",
+      "filename": "pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    {
+      "project": "black",
+      "version": "0.1.dev1+g8dcc4865c",
+      "sha256": "e37ba2133740b0989cbcfe419aea5e3c59c636cfdc7fe4be042ad0dcc19bc54d",
+      "filename": "black-0.1.dev1+g8dcc4865c-py3-none-any.whl"
+    }
+  ],
+  "native_controls": [
+    {
+      "status": "task_failed",
+      "score": 0.0,
+      "native_counts": {
+        "passed": 0,
+        "failed": 19,
+        "skipped": 0,
+        "errors": 0,
+        "total": 19
+      },
+      "archive_sha256": "3727e5f05eba8a22b25b61b09e8cb13d1061d861d93186c6434d3308c6d77795",
+      "task_sha256": "bbdcec9b3d0a7fcafe5736c66c97c30c16b65d9d0c72770f6279aa5da8ca1f3d",
+      "run": "black-image-controller-final",
+      "receipt_sha256": "43443818d051a5c374a152b8046c9df1efb8b6eeb4b2f2d35879ac307f77ad50",
+      "native_result_sha256": {
+        "inventory": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+        "console": "73043f2066422aac4ab44b34fc4696b6d4456828d5ccec51f9cab28d403be05c",
+        "junit": "03b3d78ed15ae2a57dd2d971425109519e640b7847e0599f8dc64c84248af505",
+        "publisher": "6c40f3d7ba3febe13101cb7d8d69ed9a487c586775675df3bf5b75b4f17064ef",
+        "submission_manifest": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+        "handoff_result": "04c59c841a4efaf3f4bb32ed17992d383796bf7b77cf4b9842d42a2e80f38797"
+      },
+      "child_diagnostics": {
+        "base_python_mypy_missing": true,
+        "base_python_click_missing": true,
+        "black_version_module_missing": false,
+        "expected_task_module_missing": false,
+        "mypy_reached_missing_source": false,
+        "pytest_reached_missing_test": true
+      }
+    },
+    {
+      "status": "task_failed",
+      "score": 0.0,
+      "native_counts": {
+        "passed": 0,
+        "failed": 19,
+        "skipped": 0,
+        "errors": 0,
+        "total": 19
+      },
+      "archive_sha256": "3727e5f05eba8a22b25b61b09e8cb13d1061d861d93186c6434d3308c6d77795",
+      "task_sha256": "5f4f1bccd82c66aec698dbd7d289b42315549118cbc94c4b967c056be40bbdeb",
+      "run": "black-locked-child-python-before",
+      "receipt_sha256": "6c91d81ce0e965dee4fbd17d2ccacdd79e375822e0607964efc7f25d6670fa94",
+      "native_result_sha256": {
+        "inventory": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+        "console": "77d466c2b7072f5dc964c817d5a7bbec9556b2ee657f9d4edee1360a311eaaf4",
+        "junit": "4cc322e3459dceeb85bb4bc9fa1dad1e7ab67a73766107e993428cde333954e4",
+        "publisher": "47d129e6a2ea328f6e4961109ea5f72155a1d313283dca6bc1fbb73f29140c14",
+        "submission_manifest": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+        "handoff_result": "04c59c841a4efaf3f4bb32ed17992d383796bf7b77cf4b9842d42a2e80f38797"
+      },
+      "child_diagnostics": {
+        "base_python_mypy_missing": true,
+        "base_python_click_missing": true,
+        "black_version_module_missing": false,
+        "expected_task_module_missing": false,
+        "mypy_reached_missing_source": false,
+        "pytest_reached_missing_test": true
+      },
+      "installed_environment": {
+        "bytes": 95199729,
+        "objects": 2891,
+        "sha256": "650a76428c676de66ebff8b914916efdcaa94518677276b5476e83d272de3fbf",
+        "python_version": "3.12.3",
+        "unchanged_after_verifier": true,
+        "base_interpreter_unchanged": true
+      }
+    },
+    {
+      "status": "task_failed",
+      "score": 0.0,
+      "native_counts": {
+        "passed": 0,
+        "failed": 19,
+        "skipped": 0,
+        "errors": 0,
+        "total": 19
+      },
+      "archive_sha256": "3727e5f05eba8a22b25b61b09e8cb13d1061d861d93186c6434d3308c6d77795",
+      "task_sha256": "5e31f56cb46e98562996ff1ebec2920879900d557d4097df11e9ed0253a7dfbb",
+      "run": "black-locked-child-python-after",
+      "receipt_sha256": "05ec47f88c22377e2336aad012c36590d4051291de96b57ff585a53d681af612",
+      "native_result_sha256": {
+        "inventory": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+        "console": "d983cb156bedea683fe7c96929e8eda3063a18d6f026fe2f4b450dc0288b2aef",
+        "junit": "89a5fafbe07574d97b58670922a6fd7b9c9120ace7e95d2acf681b732350023a",
+        "publisher": "b6ed11566ac0a076c1189ac3bcf53b52c143614e7555e4e3d566e9c7ed075552",
+        "submission_manifest": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+        "handoff_result": "04c59c841a4efaf3f4bb32ed17992d383796bf7b77cf4b9842d42a2e80f38797"
+      },
+      "child_diagnostics": {
+        "base_python_mypy_missing": false,
+        "base_python_click_missing": false,
+        "black_version_module_missing": true,
+        "expected_task_module_missing": false,
+        "mypy_reached_missing_source": true,
+        "pytest_reached_missing_test": true
+      },
+      "installed_environment": {
+        "bytes": 95199729,
+        "objects": 2891,
+        "sha256": "650a76428c676de66ebff8b914916efdcaa94518677276b5476e83d272de3fbf",
+        "python_version": "3.12.3",
+        "unchanged_after_verifier": true,
+        "base_interpreter_unchanged": true
+      }
+    },
+    {
+      "status": "task_failed",
+      "score": 0.0,
+      "native_counts": {
+        "passed": 0,
+        "failed": 19,
+        "skipped": 0,
+        "errors": 0,
+        "total": 19
+      },
+      "archive_sha256": "3727e5f05eba8a22b25b61b09e8cb13d1061d861d93186c6434d3308c6d77795",
+      "task_sha256": "c363c93dcc3dce8982409be4fdb55efd1b40d8959cb37a1752a6faac0df29405",
+      "run": "black-locked-source-build-controller",
+      "receipt_sha256": "6374d3761b419a33f40b6617eee1d046dbc9e740f55559ac8bcc1d53e0ebda12",
+      "native_result_sha256": {
+        "inventory": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+        "console": "44bcb0376742db590006803368dc6823a81ffbac716a636462e982873dccc4b9",
+        "junit": "0756892ca623ac694cef634dcb08e7cb929a362d87e2b9b01420a7ef372b0acd",
+        "publisher": "d4e8dc0a4674010f3e2df3e009bed41071068e97758177311e87a02968d75655",
+        "submission_manifest": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+        "handoff_result": "04c59c841a4efaf3f4bb32ed17992d383796bf7b77cf4b9842d42a2e80f38797"
+      },
+      "child_diagnostics": {
+        "base_python_mypy_missing": false,
+        "base_python_click_missing": false,
+        "black_version_module_missing": false,
+        "expected_task_module_missing": true,
+        "mypy_reached_missing_source": true,
+        "pytest_reached_missing_test": true
+      },
+      "installed_environment": {
+        "bytes": 95936625,
+        "objects": 2956,
+        "sha256": "33cf1cb43028c45f97aa4e154b560fdbc4301a7caf6f0bbf14d5701e33bd97a9",
+        "python_version": "3.12.3",
+        "unchanged_after_verifier": true,
+        "base_interpreter_unchanged": true
+      }
+    },
+    {
+      "status": "task_passed",
+      "score": 1.0,
+      "native_counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 2
+      },
+      "archive_sha256": "3727e5f05eba8a22b25b61b09e8cb13d1061d861d93186c6434d3308c6d77795",
+      "task_sha256": "381639ec3a981f733a713c3203843bdfb5b8b82e81ac6342d48ff163bced0ce5",
+      "run": "independent-dependency-controller",
+      "receipt_sha256": "8d15747625bc6a9dad36044d0f7409b58a2bf7c8086b3d00f51da8ec3d17b5f6",
+      "native_result_sha256": {
+        "inventory": "78c1bd10664784c6df416c7d2d09e857586aebd5b7adf7bf71ba50eedf097e26",
+        "console": "dbd33d529d6e82d9455ba3172fba6bea4f6348dbe5e7e2ea22c16290134a18be",
+        "junit": "53eb6b0efe3beb6558021d3946c1c6c1f2d367ec46be0e81b9782f8d84350023",
+        "publisher": "e47746dac65103cbe17a2fcda69640776b2a4af9928e3389c3aca65c7e21c6e1",
+        "submission_manifest": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+        "handoff_result": "04c59c841a4efaf3f4bb32ed17992d383796bf7b77cf4b9842d42a2e80f38797"
+      },
+      "child_diagnostics": {
+        "base_python_mypy_missing": false,
+        "base_python_click_missing": false,
+        "black_version_module_missing": false,
+        "expected_task_module_missing": false,
+        "mypy_reached_missing_source": false,
+        "pytest_reached_missing_test": false
+      },
+      "installed_environment": {
+        "bytes": 95936625,
+        "objects": 2956,
+        "sha256": "33cf1cb43028c45f97aa4e154b560fdbc4301a7caf6f0bbf14d5701e33bd97a9",
+        "python_version": "3.12.3",
+        "unchanged_after_verifier": true,
+        "base_interpreter_unchanged": true
+      }
+    }
+  ],
+  "independent_dependency_verifier_sha256": "9de4b3cc849c86c1574309f65d6a3ebdbe23fc040c235bcff65df0c227a7528d",
+  "cleanup": {
+    "native_leases_checked": 16,
+    "remaining_owned_containers": 0,
+    "inference_requests": 0
+  },
+  "scope_limits": [
+    "The original verifier and scorer agreed on the pristine starting-tree results. The two passing tests qualify dependencies and child process execution.",
+    "A known-good submission to the original task and a matched native model subject still require qualification.",
+    "The locked build and grader use an explicit offline dependency profile. Publisher-equivalent model outcomes and skill efficacy remain unmeasured."
+  ]
+}

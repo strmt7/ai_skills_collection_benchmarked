@@ -46,6 +46,28 @@ locked Mypy variation. These are baseline diagnostics with zero counted
 model attempts. They do not admit publisher-runtime equivalence.
 [Framework controls](../artifacts/research/2026-12-05/cpu-release-handoff-census/controls.json)
 
+## Windows capture and Linux grading
+
+The Windows collector captured all 456 files from the pinned Black checkout.
+The Linux grader restored those bytes and ran the unchanged publisher
+verifier. The original Pytest inventory, JUnit, console and separate publisher
+scorer agreed on 19 expected failures and zero errors or skips in both the
+pinned image and locked dependency profiles.
+
+The dependency control found that the verifier's child commands originally
+used the image's Python even when the parent ran in a private environment.
+The controller now uses the private environment for both. The locked profile
+also installs a Black wheel built offline from the pinned commit. Two clean
+builds reproduced the wheel from the earlier Linux control, including its
+generated version module. The grader still imports Black from the restored
+checkout and verifies the version module against the wheel.
+
+Two independent tests verified that a child Python process formats code
+with the restored Black source and that Mypy distinguishes valid code from
+an invalid return type. The original public task still needs a known-good
+submission control. This run made zero model requests.
+[Native evaluator evidence](../artifacts/research/2026-12-13/black-windows-evaluator/controls.json)
+
 Before counting any attempt, verify the complete execution boundary and
 dependency graph on the selected host. Record the exact Mypy graph and any
 publisher-runtime variation. Use the same admitted environment across

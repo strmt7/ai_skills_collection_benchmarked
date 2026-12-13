@@ -38,6 +38,7 @@
         "tools/_lib_b/io_utils.py",
         "tools/_lib_b/logging_utils.py",
         "tools/_native_benchmark_runtime.py",
+        "tools/_native_grader_dependencies.py",
         "tools/_native_image_archive.py",
         "tools/_trial_account_readiness.py",
         "tools/_trial_catalog.py",
@@ -72,6 +73,7 @@
         "tools/_lib_b/io_utils.py",
         "tools/_lib_b/logging_utils.py",
         "tools/_native_benchmark_runtime.py",
+        "tools/_native_grader_dependencies.py",
         "tools/_native_image_archive.py",
         "tools/_trial_account_readiness.py",
         "tools/_trial_catalog.py",
@@ -1358,7 +1360,9 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "tests/test_grade_swe_skills_submission.py",
+        "tools/grade_swe_skills_submission.py"
       ]
     },
     {
@@ -2701,7 +2705,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/research-black-publisher-runtime.md"
       ]
     },
     {

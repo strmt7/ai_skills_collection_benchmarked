@@ -256,6 +256,22 @@ def test_frozen_environment_admits_exact_graph_and_stages_hash_locks(frozen_task
         controller.validate_task(task)
 
 
+def test_frozen_environment_accepts_exact_source_built_wheel_version(frozen_task, tmp_path):
+    task = _with_environment(frozen_task, tmp_path)
+    version = "1.2.dev3+g0123456.build5"
+    filename = f"project-{version}-py3-none-any.whl"
+    row = _asset(tmp_path / filename, b"source-built wheel", project="project", version=version)
+    task["python_environment"]["wheels"].append(row)
+
+    assert controller.validate_task(task) is task
+    lock = controller.environment_packet(task["python_environment"], controller.asset)["grader-requirements.lock"]
+    assert f"project=={version} --hash=sha256:{row['sha256']}\n".encode() in lock
+
+    row["version"] = version + " --no-deps"
+    with pytest.raises(ValueError, match="Invalid or repeated grader dependency wheel"):
+        controller.validate_task(task)
+
+
 def test_guest_interpreter_and_import_paths_stay_posix_on_windows_controllers():
     assert controller.DEPENDENCY_PYTHON == "/tmp/grader-dependencies/bin/python"
     assert str(controller.DEPENDENCY_PREFIX / "lib/python3.12/site-packages/pytest/__init__.py") == (

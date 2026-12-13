@@ -20,6 +20,10 @@ PYTHON = str(PREFIX / "bin/python")
 INPUT = Path("/tmp/benchmark-inputs")
 MAX_BYTES = 256 * 1024**2
 MAX_ENTRIES = 20000
+_WHEEL_VERSION = re.compile(
+    r"(?:[0-9]+!)?[0-9]+(?:\.[0-9]+)*(?:(?:a|b|rc)[0-9]+)?(?:\.post[0-9]+)?"
+    r"(?:\.dev[0-9]+)?(?:\+[a-z0-9]+(?:\.[a-z0-9]+)*)?"
+)
 
 
 def validate_environment(spec: Any, asset: Callable[[Any], bytes]) -> dict[str, Any]:
@@ -49,7 +53,7 @@ def validate_environment(spec: Any, asset: Callable[[Any], bytes]) -> dict[str, 
             or re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", row["project"]) is None
             or row["project"] in projects
             or not isinstance(row["version"], str)
-            or re.fullmatch(r"\d+(?:\.\d+)*(?:\.post\d+)?", row["version"]) is None
+            or _WHEEL_VERSION.fullmatch(row["version"]) is None
             or not isinstance(row["path"], str)
             or re.fullmatch(r"[A-Za-z0-9._+-]+\.whl", Path(row["path"]).name) is None
             or Path(row["path"]).name.casefold() in filenames
