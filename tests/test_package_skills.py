@@ -13,6 +13,7 @@ from pathlib import Path
 from threading import Barrier
 from typing import Any
 
+import _package_library as library_layout
 import package_skills
 import pytest
 import yaml
@@ -972,3 +973,124 @@ def test_verify_rejects_an_incomplete_maintained_package(published_source: Path,
     with pytest.raises(ValueError, match=error):
         package_skills.extract(changed, tmp_path / "partial")
     assert not (tmp_path / "partial").exists()
+
+
+@pytest.mark.parametrize("maintained", [False, True])
+def test_library_cli_installs_a_single_router(published_source, tmp_path, monkeypatch, capsys, maintained):
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    selection = ["--skill", ENTRY["id"]]
+    if maintained:
+        _maintained_fixture(published_source)
+        selection.append("--maintained")
+    output = tmp_path / "library.zip"
+    assert (
+        package_skills.main(["export", "--library", "--output", str(output), *(selection if maintained else [])]) == 0
+    )
+    report = json.loads(capsys.readouterr().out)
+    assert report["library"] and report["skills"] == 1
+    assert report["variant"] == ("maintained" if maintained else "original")
+    assert (
+        package_skills.export(
+            published_source, [ENTRY["id"]], tmp_path / "selected.zip", library=True, maintained=maintained
+        )
+        == report
+    )
+    install = tmp_path / "Moved library Ω"
+    assert package_skills.extract(output, install) == report
+    found = {f.parent.name for f in (install / ".agents/skills").glob("*/SKILL.md")}
+    assert found == {"skill-library", *package_skills.TOOL_SKILLS}
+    manifest = json.loads((install / package_skills.MANIFEST).read_bytes())
+    assert manifest["schema_version"] == 3
+    [skill] = manifest["skills"]
+    alias = "example-maintained" if maintained else "example-skill"
+    assert skill["entrypoint"] == f"library/skills/{alias}/SKILL.md"
+    wrapper = install / skill["entrypoint"]
+    assert wrapper.is_file()
+    assert (wrapper.parent / "../../../docs/agent-tools.md").samefile(install / "docs/agent-tools.md")
+    target = skill["maintained_entrypoint" if maintained else "source_entrypoint"]
+    assert "../../../" + target in wrapper.read_text(encoding="utf-8")
+    assert (install / target).is_file()
+    for path in ("README.md", "AGENTS.md", library_layout.ROUTER):
+        assert "library/index.md" in (install / path).read_text(encoding="utf-8")
+    assert "(pages/0001.md)" in (install / "library/index.md").read_text(encoding="utf-8")
+    page = (install / "library/pages/0001.md").read_text(encoding="utf-8")
+    assert f"(../skills/{alias}/SKILL.md)" in page
+    assert ("Check maintained instructions." if maintained else ENTRY["description"]) in page
+
+
+def test_library_selection_does_not_expand_empty_filters(published_source, tmp_path, monkeypatch):
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    output = tmp_path / "unwanted.zip"
+    for extra in ([], ["--library", "--maintained"]):
+        with pytest.raises(SystemExit) as exc:
+            package_skills.main(["export", "--output", str(output), *extra])
+        assert exc.value.code == 2
+    for ids, library, maintained in (([], True, False), (None, False, False), (None, True, True)):
+        with pytest.raises(ValueError, match="Select at least one"):
+            package_skills.export(published_source, ids, output, library=library, maintained=maintained)
+    with pytest.raises(ValueError, match="catalog"):
+        package_skills.export(published_source, ["unknown"], output, library=True)
+    assert not output.exists()
+
+
+def test_directory_sorts_splits_and_quotes_descriptions():
+    preview = library_layout.summary("alpha\n` [link](address) \u202e" + "z" * 200)
+    assert len(preview) == 144 and preview.endswith("…")
+    assert preview.startswith("alpha [link](address) z")
+    rows = [
+        dict(entrypoint=f"library/skills/task-{i:02}/SKILL.md", category="Tools", preview=preview)
+        for i in range(library_layout.PAGE_SIZE + 1)
+    ]
+    rows.append(dict(rows[0], category="A & B", entrypoint="library/skills/first/SKILL.md"))
+    rendered = library_layout.directory(rows[::-1])
+    assert rendered == library_layout.directory(rows)
+    assert rendered["library/index.md"].count(b"(pages/") == 3
+    assert b"[first]" in rendered["library/pages/0001.md"]
+    assert rendered["library/pages/0002.md"].count(b"(../skills/") == library_layout.PAGE_SIZE
+    assert rendered["library/pages/0003.md"].count(b"(../skills/") == 1
+    assert f"`{preview}`".encode() in rendered["library/pages/0003.md"]
+    for field, value in (("category", "# Bad"), ("preview", "`"), ("preview", "x" * 145), ("preview", None)):
+        with pytest.raises(ValueError, match="category or preview"):
+            library_layout.directory([{**rows[0], field: value}])
+
+
+def test_library_rejects_rehashed_routing_changes(published_source, tmp_path):
+    output = tmp_path / "valid.zip"
+    package_skills.export(published_source, None, output, library=True)
+    with zipfile.ZipFile(output) as source:
+        for index, (path, error) in enumerate(
+            (
+                (library_layout.ROUTER, "library routing"),
+                ("library/index.md", "library routing"),
+                ("library/pages/0001.md", "library routing"),
+                ("library/skills/extra/SKILL.md", "library inventory"),
+                (".agents/skills/extra/SKILL.md", "discovery inventory"),
+                ("duplicate", "inconsistent source"),
+                ("missing", "library routing"),
+                ("downgrade", "inconsistent source"),
+            )
+        ):
+            manifest = json.loads(source.read(package_skills.MANIFEST))
+            changed = tmp_path / f"changed-{index}.zip"
+            with zipfile.ZipFile(changed, "x") as archive:
+                if path == "duplicate":
+                    manifest["skills"].append(dict(manifest["skills"][0], id="another"))
+                elif path == "downgrade":
+                    manifest["schema_version"] = 1
+                    del manifest["variant"]
+                elif path == "missing":
+                    del manifest["files"]["library/index.md"]
+                else:
+                    data = b"# Unexpected route\n"
+                    manifest["files"][path] = {
+                        "mode": "100644",
+                        "bytes": len(data),
+                        "sha256": hashlib.sha256(data).hexdigest(),
+                    }
+                    package_skills.put(archive, path, data, "100644")
+                for name in manifest["files"]:
+                    if name != path:
+                        package_skills.put(archive, name, source.read(name), manifest["files"][name]["mode"])
+                package_skills.put(archive, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
+            with pytest.raises(ValueError, match=error):
+                package_skills.verify(changed)

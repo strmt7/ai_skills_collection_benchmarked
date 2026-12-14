@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "On-demand library export and native discovery on Windows x64",
+  "collection_base_commit": "9f683909cc5a2af671f7b78de862eef8f206f33b",
+  "source_sha256": {
+    "docs/installation.md": "dc1a3fbf321c88aded7ab36eee1cc14e730df2d49ba73fc1c1956caeab296126",
+    "tests/test_package_skills.py": "795ff5a7095b3c75d2d699db6f0049742df2d7c2849c24e60549a8b07d818f3f",
+    "tools/_package_library.py": "6e456768884102a401656cc9c63dfc075abbc695d83987e2670cdf410ac358a5",
+    "tools/package_skills.py": "fdecfe2b127541ac09601b9933eef5dbf0549fa044d1f5583fe2b65139226a1d"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "fdecfe2b127541ac09601b9933eef5dbf0549fa044d1f5583fe2b65139226a1d",
+      "first_line": 1,
+      "last_line": 1626
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "795ff5a7095b3c75d2d699db6f0049742df2d7c2849c24e60549a8b07d818f3f",
+      "first_line": 978,
+      "last_line": 1096
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "dc1a3fbf321c88aded7ab36eee1cc14e730df2d49ba73fc1c1956caeab296126",
+      "first_line": 40,
+      "last_line": 158
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "6e456768884102a401656cc9c63dfc075abbc695d83987e2670cdf410ac358a5",
+      "first_line": 1,
+      "last_line": 74
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "git": "git version 2.56.0.windows.4",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "source_pages": [
+    {
+      "url": "https://agentskills.io/specification",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "0d80f2e68bfa2dca1b76736c8dab8a5012e50164266dd0351944a6541d120056",
+      "status": 200
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "747ede8d2e5a768f6ca24349fc5989aeac1d71edcdee253769a9c9230ba0895b",
+      "status": 200
+    }
+  ],
+  "problem": "Registering the entire catalog as project skills can delay activation even when enumeration works. Keep individual shortcuts for small selections and make a single library entrypoint optional.",
+  "design": "The library uses the same wrapper depth and immutable resources. The verifier regenerates the directory and checks both the discovery and library namespaces. Compatibility is tied to the version 3 renderer. Compare the ZIP hash against the original export to establish copy identity.",
+  "export_checks": [
+    {
+      "variant": "original",
+      "direct": {
+        "collection_commit": "9f683909cc5a2af671f7b78de862eef8f206f33b",
+        "skills": 673,
+        "files": 18420,
+        "sha256": "69db2bf509b6af58761279d9ce5ed6569978e4f32ab4078db1ad4fac7ed8b389",
+        "linux_cocoindex": true
+      },
+      "library": {
+        "collection_commit": "9f683909cc5a2af671f7b78de862eef8f206f33b",
+        "skills": 673,
+        "files": 18471,
+        "sha256": "a622f92cea19e5a46c32b820fc1876d7fbf84c9cc936c03c0f405f850eabd407",
+        "linux_cocoindex": true,
+        "library": true,
+        "variant": "original"
+      },
+      "discovery_entries": 4,
+      "unchanged_wrappers": 673,
+      "unchanged_support_and_source_files": 17745,
+      "categories": 15,
+      "directory_pages": 49,
+      "index_bytes": 4062,
+      "max_page_bytes": 4040,
+      "largest_page_entries": 16
+    },
+    {
+      "variant": "maintained",
+      "direct": {
+        "collection_commit": "9f683909cc5a2af671f7b78de862eef8f206f33b",
+        "skills": 33,
+        "files": 325,
+        "sha256": "2dbd50d2f90998cf1ff92236648b9a69a76b8119355b85512fea5a4dfab01382",
+        "linux_cocoindex": true,
+        "variant": "maintained"
+      },
+      "library": {
+        "collection_commit": "9f683909cc5a2af671f7b78de862eef8f206f33b",
+        "skills": 33,
+        "files": 334,
+        "sha256": "8eecb6bb9d494819e72ff345b1033896397ff3fc9cf57f60fc11af4d64828ee9",
+        "linux_cocoindex": true,
+        "library": true,
+        "variant": "maintained"
+      },
+      "discovery_entries": 4,
+      "unchanged_wrappers": 33,
+      "unchanged_support_and_source_files": 290,
+      "categories": 7,
+      "directory_pages": 7,
+      "index_bytes": 793,
+      "max_page_bytes": 3347,
+      "largest_page_entries": 15
+    }
+  ],
+  "method": [
+    "Use one committed input revision for the candidate exporter. Include Linux support for direct and library comparisons. Resolve all index and page links, require exact one-to-one coverage and compare wrappers, sources, notices and support files. The direct original archive reproduced the previous export digest.",
+    "Separately export both original layouts without Linux support. Extract each complete ZIP, relocate it into a fresh Unicode workspace, and enumerate skills with Codex CLI 0.177.4 app-server skills/list. Require all expected paths and zero discovery errors.",
+    "For each installation, run independent CLI commands against a local test endpoint without authentication or inference. First name a nonexistent skill, then name skill-library or property-based-testing as appropriate. Look for the full selected body in the first request. Use the same 40 second limit. Null means no observable request.",
+    "The library ran first. Both workspaces were removed. All measured jobs reported zero remaining processes."
+  ],
+  "native_checks": [
+    {
+      "layout": "library",
+      "zip_sha256": "1f6b682abfe9b30712e427a693bfe2cdebd87f26e7728d14f0fd26c6669846c6",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "enabled_project_skills": 4,
+      "other_enabled_user_skills": 35,
+      "model_inferences": 0,
+      "negative": {
+        "body_in_request": false,
+        "seconds": 5.785,
+        "exit_code": 0,
+        "termination_reason": null,
+        "request_bytes": 46824,
+        "peak_job_bytes": 54902784
+      },
+      "named": {
+        "body_in_request": true,
+        "seconds": 6.233,
+        "exit_code": 0,
+        "termination_reason": null,
+        "request_bytes": 48185,
+        "peak_job_bytes": 55967744
+      }
+    },
+    {
+      "layout": "direct",
+      "zip_sha256": "e9ef8679986484d6c132621d4cf1b29c774c049ad252f70ed2fede8948d635b8",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "enabled_project_skills": 676,
+      "other_enabled_user_skills": 35,
+      "model_inferences": 0,
+      "negative": {
+        "body_in_request": null,
+        "seconds": 40.046,
+        "exit_code": 124,
+        "termination_reason": "timeout",
+        "request_bytes": 0,
+        "peak_job_bytes": 175878144
+      },
+      "named": {
+        "body_in_request": null,
+        "seconds": 40.075,
+        "exit_code": 124,
+        "termination_reason": "timeout",
+        "request_bytes": 0,
+        "peak_job_bytes": 173993984
+      }
+    }
+  ],
+  "findings": "Both layouts listed every expected project skill. The direct requests timed out before reaching the endpoint. The library sent both requests, including its body only for the named request.",
+  "limitations": "One pair on one Windows host. Timing includes CLI startup. Different names and instruction bodies are intrinsic to the layouts. Other user skills remained enabled. No model selected a page, solved a task or executed a resource. These checks do not establish effectiveness, general speedup or a clean trial baseline."
+}

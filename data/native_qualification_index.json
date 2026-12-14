@@ -2100,17 +2100,18 @@
       ]
     },
     {
-      "id": "portable-reference-routing",
+      "id": "portable-skill-library",
       "review": {
-        "path": "artifacts/research/2026-12-14/portable-reference-routing/review.json",
-        "sha256": "e91a01e9d2f7020bf9e84c4f49bffa3ff9692698f9cc65e2d71af87bd333008e"
+        "path": "artifacts/research/2026-12-14/portable-skill-library/review.json",
+        "sha256": "86a54050dab2e9e3f3f624b6b04a56bf2dce5cfa3c7d87f7bcc1ae9ab45bfb55"
       },
       "sources": [
         "docs/installation.md",
         "tests/test_package_skills.py",
+        "tools/_package_library.py",
         "tools/package_skills.py"
       ]
     }
   ],
-  "history_sha256": "26be0b3d774c5c0daff8c48fb6a52b4bc3c90f6603ecef6249035aaedae0c605"
+  "history_sha256": "d0c009bca09c8aee6435d4cd3859a081579d5504bf376f065751e3b3918461bc"
 }

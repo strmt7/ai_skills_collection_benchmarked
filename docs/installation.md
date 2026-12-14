@@ -48,6 +48,33 @@ original source, its notice, and recorded provenance. The manifest labels
 the maintained instructions as unbenchmarked. Use an intact repository
 checkout for the [native testing repairs](research-native-testing-contracts.md).
 
+### Choose how the agent finds skills
+
+For a few skills, use the commands below. Each selection appears by its
+installed name in clients that discover `.agents/skills/`.
+
+For a large collection, add `--library` to the export command. Keep
+`--skill` to limit the selection, or replace **all** `--skill <id>` pairs
+with `--library` to include every original mirror. Maintained libraries
+always require explicit IDs. For example, to export the full original
+catalog from Windows into a new ZIP in the current directory, run
+
+```powershell
+.\dev.ps1 python tools/package_skills.py export --library --output ./library.zip
+```
+
+Verify and extract that ZIP as shown below, using its actual path. Open
+the extracted directory and ask the agent to use `skill-library` for a
+specific task. In a file-only client, open `library/index.md` and follow
+the category and name links. If you already know the installed name, go
+straight to `library/skills/<name>/SKILL.md`.
+
+A library registers four project skills in `.agents/skills/` including
+the three required tools. Individual selections are available by path
+and won't appear as separate shortcuts. This reduces discovery work.
+The archive still includes every selected resource. Use this version
+of the verifier or one supporting manifest version 3 for library ZIPs.
+
 ### Windows x64
 
 Open PowerShell in the collection checkout. The launcher prepares the locked
@@ -103,7 +130,8 @@ Archive verification alone cannot establish that the skill works.
 
 ### Open a referenced file
 
-For an original mirror, the entrypoint under `.agents/skills/` points to
+For an original mirror, the wrapper under `.agents/skills/` or
+`library/skills/` points to
 `SKILL.md` under `sources/`. Use the original file's directory for its
 [relative references](https://agentskills.io/specification#file-references).
 Some instructions use the [OpenClaw placeholder](https://docs.openclaw.ai/tools/skills)

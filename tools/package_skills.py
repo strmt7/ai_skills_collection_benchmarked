@@ -20,6 +20,7 @@ from io import BufferedReader
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+import _package_library as library_layout
 import build_catalog
 import yaml
 from _bootstrap_paths import publish_fresh_directory
@@ -147,7 +148,7 @@ index there. [CocoIndex Code setup](../toolchains/cocoindex-code/README.md#searc
 and [Crawl4AI setup](../toolchains/crawl4ai/README.md#install-and-use).
 """
 
-PACKAGE_README = """# Use the installed skills
+DIRECT_INTRO = """# Use the installed skills
 
 Open this directory as a local workspace in a client that discovers skills in
 `.agents/skills`. In another client, point its local skill setting or File tool
@@ -155,7 +156,8 @@ at a selected `SKILL.md` in that directory. Extract the archive into a new
 location when moving to another workspace or computer. The package manifest
 lists the installed catalog IDs and source commits.
 
-Run the following from this directory on Windows x64 to prepare the required
+"""
+PACKAGE_SETUP = """Run the following from this directory on Windows x64 to prepare the required
 providers. The launcher installs locked dependencies into owned caches.
 
 ```powershell
@@ -398,7 +400,9 @@ def _mirror_stream(
         yield from snapshot(root, revision, *paths, ordered=True)
 
 
-def selected_rows(root: Path, revision: str, identifiers: list[str]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+def selected_rows(
+    root: Path, revision: str, identifiers: list[str] | None
+) -> list[tuple[dict[str, Any], dict[str, Any]]]:
     """Select catalog rows and validate their committed source lock entries.
 
     Parameters
@@ -407,8 +411,8 @@ def selected_rows(root: Path, revision: str, identifiers: list[str]) -> list[tup
         Collection Git checkout used for catalog and source admission reads.
     revision : str
         Git revision containing the catalog and its source lock.
-    identifiers : list[str]
-        Exact catalog IDs. Repeated IDs select the same entry once.
+    identifiers : list[str] or None
+        Exact catalog IDs, deduplicated. None selects the committed catalog.
 
     Returns
     -------
@@ -423,7 +427,7 @@ def selected_rows(root: Path, revision: str, identifiers: list[str]) -> list[tup
     """
     catalog: list[dict[str, Any]] = json.loads(git_bytes(root, "show", f"{revision}:data/skills_catalog.json"))
     lock = json.loads(git_bytes(root, "show", f"{revision}:data/source_lock.json"))
-    selected = set(identifiers)
+    selected = {row["id"] for row in catalog} if identifiers is None else set(identifiers)
     catalog_matches: dict[str, list[dict[str, Any]]] = {identifier: [] for identifier in selected}
     locked_matches: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {identifier: [] for identifier in selected}
     for entry in catalog:
@@ -775,7 +779,7 @@ def _select_maintained(
     return details
 
 
-def _maintained_wrapper(data: bytes, details: dict[str, Any]) -> bytes:
+def _maintained_wrapper(data: bytes, details: dict[str, Any]) -> tuple[bytes, str]:
     """Build the installed agent entrypoint for a maintained package.
 
     Parameters
@@ -787,8 +791,8 @@ def _maintained_wrapper(data: bytes, details: dict[str, Any]) -> bytes:
 
     Returns
     -------
-    bytes
-        UTF-8 wrapper pointing to the retained instructions and agent policy.
+    tuple[bytes, str]
+        Installed wrapper and validated description from the same source.
 
     Raises
     ------
@@ -819,10 +823,11 @@ def _maintained_wrapper(data: bytes, details: dict[str, Any]) -> bytes:
     header = yaml.safe_dump(frontmatter, sort_keys=False, allow_unicode=True, width=4096)
     target = posixpath.relpath(details["maintained_entrypoint"], installed)
     policy = posixpath.relpath("docs/agent-tools.md", installed)
-    return (
+    wrapper = (
         f"---\n{header}---\n\n"
         f"Apply the [mandatory agent tools]({policy}) and follow the [maintained instructions]({target}).\n"
     ).encode()
+    return wrapper, description
 
 
 def _resolve_package_commit(root: Path, revision: str) -> str:
@@ -902,11 +907,12 @@ def _mirror_findings(
 def assemble(
     root: Path,
     revision: str,
-    identifiers: list[str],
+    identifiers: list[str] | None,
     output: Path,
     *,
     linux_cocoindex: bool = False,
     maintained: bool = False,
+    library: bool = False,
 ) -> None:
     """Assemble a new package archive from one committed collection tree.
 
@@ -917,8 +923,8 @@ def assemble(
     revision : str
         Git revision supplying the catalog, selected packages and tool runtime.
         A symbolic or abbreviated revision is resolved before any package inputs are read.
-    identifiers : list[str]
-        Exact catalog IDs to include.
+    identifiers : list[str] or None
+        Exact IDs or None for a library of all original mirrors.
     output : Path
         New archive path with an existing parent directory.
     linux_cocoindex : bool
@@ -926,6 +932,8 @@ def assemble(
     maintained : bool
         Include the committed maintained package for each selected ID when
         true. The default uses the source-mirror package variant.
+    library : bool
+        Expose one discovery skill and a paged index for on-demand access.
 
     Returns
     -------
@@ -947,7 +955,10 @@ def assemble(
     """
     if re.fullmatch(r"[0-9a-f]{40}", revision) is None:
         revision = _resolve_package_commit(root, revision)
+    if identifiers is None and (not library or maintained):
+        raise ValueError("Select at least one catalog skill")
     rows = selected_rows(root, revision, identifiers)
+    wrapper_root = "library/skills" if library else ".agents/skills"
     overlays = _select_maintained(root, revision, rows) if maintained else {}
     findings = {} if maintained else _mirror_findings(root, revision, rows)
     files: dict[str, Any] = {}
@@ -975,14 +986,21 @@ def assemble(
         runtime = (*RUNTIME_PATHS, *LINUX_COCOINDEX_PATHS) if linux_cocoindex else RUNTIME_PATHS
         for name, mode, oid, data in snapshot(root, revision, *runtime):
             write(name, data, mode, git_blob=oid)
-        readme = PACKAGE_README + LINUX_README if linux_cocoindex else PACKAGE_README
+        readme = (
+            "# Use the installed library\n\n" + library_layout.ROUTING + "\n" if library else DIRECT_INTRO
+        ) + PACKAGE_SETUP
+        if linux_cocoindex:
+            readme += LINUX_README
         if maintained:
             readme += MAINTAINED_README
         policy = AGENT_POLICY
         if linux_cocoindex:
             policy += "\nFor Linux setup and source-bound search, see [local code search](../README.md#local-code-search-on-linux).\n"
+        instructions = "# Package instructions\n\nApply the [mandatory agent tools](docs/agent-tools.md).\n"
+        if library:
+            instructions += "\n" + library_layout.ROUTING
         write("README.md", readme.encode())
-        write("AGENTS.md", b"# Package instructions\n\nApply the [mandatory agent tools](docs/agent-tools.md).\n")
+        write("AGENTS.md", instructions.encode())
         write(".gitignore", b".venv/\n")
         write("docs/agent-tools.md", policy.encode())
 
@@ -991,12 +1009,19 @@ def assemble(
         for entry, source in rows:
             if maintained:
                 item, details = overlays[entry["id"]]
+                if library:
+                    details = details | {
+                        "entrypoint": f"{wrapper_root}/{PurePosixPath(item['overlay_path']).name}/SKILL.md"
+                    }
                 for name, mode, oid, data in verified_overlay_files(
                     item, snapshot(root, revision, item["overlay_path"])
                 ):
                     write(name, data, mode, git_blob=oid)
                     if name == details["maintained_entrypoint"]:
-                        write(details["entrypoint"], _maintained_wrapper(data, details))
+                        wrapper, description = _maintained_wrapper(data, details)
+                        if library:
+                            details.update(category=entry["category"], preview=library_layout.summary(description))
+                        write(details["entrypoint"], wrapper)
                 skills.append(details)
                 results.extend(
                     [
@@ -1012,7 +1037,7 @@ def assemble(
                 )
                 continue
             alias = build_catalog.agent_ready_name(entry["install_name"])
-            prefix = f".agents/skills/{alias}"
+            prefix = f"{wrapper_root}/{alias}"
             mirror = entry["mirrored_path"] + "/"
             mirror_target = f"sources/{alias}"
             expected_entrypoint = mirror_target + "/SKILL.md"
@@ -1040,6 +1065,8 @@ def assemble(
                 "entrypoint": installed_entrypoint,
                 "source_entrypoint": expected_entrypoint,
             }
+            if library:
+                details.update(category=entry["category"], preview=library_layout.summary(entry["description"]))
             if notice := source.get("preserved_notice"):
                 if notice["commit_sha"] != entry["commit_sha"] or not notice["path"].startswith(
                     "artifacts/source-notices/"
@@ -1085,7 +1112,11 @@ def assemble(
         )
         write("docs/benchmark-results.md", "\n".join(results).encode())
         record: dict[str, Any] = {"schema_version": 1, "collection_commit": revision, "skills": skills, "files": files}
-        if maintained:
+        if library:
+            record.update(schema_version=3, variant="maintained" if maintained else "original")
+            for name, data in library_layout.directory(skills).items():
+                write(name, data)
+        elif maintained:
             record.update(schema_version=2, variant="maintained")
         if linux_cocoindex:
             record["linux_cocoindex"] = True
@@ -1209,11 +1240,12 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
             raise ValueError("Package manifest must be a JSON object")
         files, skills, revision = (manifest.get(key) for key in ("files", "skills", "collection_commit"))
         schema = manifest.get("schema_version")
-        maintained = schema == 2
+        library = schema == 3
+        variant = manifest.get("variant")
+        maintained = variant == "maintained"
         if (
             type(schema) is not int
-            or schema not in (1, 2)
-            or manifest.get("variant") != ("maintained" if maintained else None)
+            or (schema, variant) not in ((1, None), (2, "maintained"), (3, "original"), (3, "maintained"))
             or not isinstance(files, dict)
             or inventory != set(files) | {MANIFEST}
             or MANIFEST in files
@@ -1235,6 +1267,8 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
             raise ValueError("The package is missing a required runtime or policy file")
         identities: set[str] = set()
         discovery = {f".agents/skills/{name}/SKILL.md" for name in TOOL_SKILLS}
+        entrypoints: set[str] = set()
+        wrapper_root = "library/skills" if library else ".agents/skills"
         maintained_roots = set()
         for skill in skills:
             if not isinstance(skill, dict):
@@ -1248,7 +1282,8 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
                 or identifier in identities
                 or entry.as_posix() not in inventory
                 or entry.name != "SKILL.md"
-                or entry.parent.parent.as_posix() != ".agents/skills"
+                or entry.parent.parent.as_posix() != wrapper_root
+                or entry.as_posix() in entrypoints
                 or entry.as_posix() in discovery
                 or len(entry.parent.name) > 64
                 or build_catalog.agent_ready_name(entry.parent.name) != entry.parent.name
@@ -1262,8 +1297,21 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
                 if mirror not in inventory or skill.get("source_entrypoint") != mirror:
                     raise ValueError("A packaged skill has an inconsistent source or entrypoint")
             identities.add(identifier)
-            discovery.add(entry.as_posix())
-        if {name for name in files if name.startswith(".agents/skills/")} != discovery:
+            entrypoints.add(entry.as_posix())
+        expected_library: set[str] = set()
+        if library:
+            discovery.add(library_layout.ROUTER)
+            generated = library_layout.directory(skills)
+            expected_library = entrypoints | (generated.keys() - discovery)
+            for name, payload in generated.items():
+                metadata = files.get(name)
+                if not isinstance(metadata, dict) or metadata.get("sha256") != hashlib.sha256(payload).hexdigest():
+                    raise ValueError(f"Package library routing differs: {name}")
+        else:
+            discovery.update(entrypoints)
+        if {name for name in files if name.casefold().startswith("library/")} != expected_library:
+            raise ValueError("Package library inventory differs from the selected skills")
+        if {name for name in files if name.casefold().startswith(".agents/skills/")} != discovery:
             raise ValueError("Package skill discovery inventory differs from the selected and mandatory skills")
         if maintained:
             roots = {"/".join(name.split("/", 4)[:4]) for name in files if name.startswith(MAINTAINED_ROOT + "/")}
@@ -1321,8 +1369,10 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
         }
         if linux_cocoindex:
             report["linux_cocoindex"] = True
-        if maintained:
-            report["variant"] = "maintained"
+        if library:
+            report["library"] = True
+        if maintained or library:
+            report["variant"] = variant
         return report
 
 
@@ -1425,7 +1475,13 @@ def extract(package: Path, destination: Path) -> dict[str, Any]:
 
 
 def export(
-    root: Path, identifiers: list[str], output: Path, *, linux_cocoindex: bool = False, maintained: bool = False
+    root: Path,
+    identifiers: list[str] | None,
+    output: Path,
+    *,
+    linux_cocoindex: bool = False,
+    maintained: bool = False,
+    library: bool = False,
 ) -> dict[str, Any]:
     """Export selected skills from the current committed collection revision.
 
@@ -1433,14 +1489,16 @@ def export(
     ----------
     root : Path
         Collection Git checkout whose committed HEAD supplies the inputs.
-    identifiers : list[str]
-        Exact catalog IDs to export. The result uses one entry per ID.
+    identifiers : list[str] or None
+        Exact IDs or None for a library of all original mirrors.
     output : Path
         New `.zip` path under an existing parent directory.
     linux_cocoindex : bool
         Include the Linux x86_64 CPU setup and search files when true.
     maintained : bool
         Export each selected ID's committed maintained package when true.
+    library : bool
+        Expose one discovery skill and a paged index for on-demand access.
 
     Returns
     -------
@@ -1462,7 +1520,15 @@ def export(
     revision = _resolve_package_commit(root, "HEAD")
     with _stage_beside(output, ".skill-package-") as scratch:
         package = Path(scratch) / "package.zip"
-        assemble(root, revision, identifiers, package, linux_cocoindex=linux_cocoindex, maintained=maintained)
+        assemble(
+            root,
+            revision,
+            identifiers,
+            package,
+            linux_cocoindex=linux_cocoindex,
+            maintained=maintained,
+            library=library,
+        )
         report = verify(package)
         # Windows rename refuses an existing destination. POSIX link provides
         # the same atomic, no-clobber property for this sibling temporary file.
@@ -1484,8 +1550,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     operation = parser.add_subparsers(dest="operation", required=True)
     builder = operation.add_parser("export", help="Export selected published skills into a new ZIP")
+    builder.add_argument("--skill", action="append", help="Exact catalog skill ID. Repeat to select more.")
     builder.add_argument(
-        "--skill", required=True, action="append", help="Exact catalog skill ID. Repeat to select more."
+        "--library", action="store_true", help="Expose one library skill. Omit --skill to include all original mirrors."
     )
     builder.add_argument("--output", type=Path, required=True, help="New ZIP path beneath an existing directory")
     builder.add_argument(
@@ -1520,11 +1587,19 @@ def main(argv: list[str] | None = None) -> int:
         the archive report as JSON. Operation errors go to standard error.
         Argument parsing uses argparse's usual exit behavior.
     """
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.operation == "export" and not args.skill and (not args.library or args.maintained):
+        parser.error("--skill is required unless exporting a library of all original mirrors")
     try:
         if args.operation == "export":
             result = export(
-                ROOT, args.skill, args.output, linux_cocoindex=args.linux_cocoindex, maintained=args.maintained
+                ROOT,
+                args.skill,
+                args.output,
+                linux_cocoindex=args.linux_cocoindex,
+                maintained=args.maintained,
+                library=args.library,
             )
         elif args.operation == "extract":
             result = extract(args.package, args.destination)
