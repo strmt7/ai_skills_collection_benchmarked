@@ -1,0 +1,32 @@
+{
+  "task_source": {
+    "task": "pydicom__pydicom-1139-14",
+    "code_file": "pydicom/valuerep.py",
+    "test_file": "pydicom/tests/test_valuerep.py",
+    "base": "b9fb05c177b685bf683f7f57b2d57374eb7d882d",
+    "input_blob": "e992f78722118a783fb645ae6416e93d03264a2a",
+    "output_blob": "6527e69de30533f918d84dec0d29fcfeb39c93e9",
+    "output_sha256": "76791efed4968646446b99daeb80fb3fd438f78216fc093b7fc661e24c31c5c0",
+    "original_patch_sha256": "061145e48f902830c6246266cbab0cdb8d42814dcd7a4694baebb03450cb8caa",
+    "prompt_blob": "6527e69de30533f918d84dec0d29fcfeb39c93e9",
+    "prompt_equals_exact_publisher_patched_source": true,
+    "evaluated_to_prompt_line_differences": [],
+    "base_blob_transport": {
+      "url": "https://api.github.com/repos/pydicom/pydicom/git/blobs/e992f78722118a783fb645ae6416e93d03264a2a",
+      "status": 200,
+      "response_sha256": "52087ca77d4393e69266ee7bbe86d49b2dc5b31558355185b17e910900ae572d",
+      "blob_sha256": "d219b72c30bfe5a64e3ec8d0ef29ffc10dc2bddb8435e05dbe5a3827e32458a2"
+    }
+  },
+  "source_binding_review": {
+    "path": "artifacts/research/2026-12-14/testgeneval-pvlib-budget-study/source-admission.json",
+    "sha256": "84a1881f842a4dbc9311dc34ecc83699c227e851330e2d31ba9c0308993931a8"
+  },
+  "reference_tests_requested": [],
+  "cosmic_ray_commands": {
+    "url": "https://cosmic-ray.readthedocs.io/en/stable/reference/commands.html",
+    "native_sha256": "a5bf94af89c1dc3b97703097806ec3ecd5a72e2fc8a457b976ff6675acdafe8e",
+    "provider_version": "0.9.6+catalog.portable1",
+    "status": 200
+  }
+}

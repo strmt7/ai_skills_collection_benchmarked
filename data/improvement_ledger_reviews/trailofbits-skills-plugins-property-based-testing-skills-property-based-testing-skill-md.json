@@ -110,10 +110,14 @@
         {
           "path": "artifacts/research/2026-12-14/testgeneval-pvlib-budget-study/review.json",
           "sha256": "91052e0a290a25f0c09eee9435c8c3d8000497b1ae3216e149a7bcecb857149e"
+        },
+        {
+          "path": "artifacts/research/2026-12-14/testgeneval-pydicom-budget-study/review.json",
+          "sha256": "c560fb90ce9b1b60c0908259f6c941eca8cd5a98bc4b9689f2c7d134fa274768"
         }
       ],
       "status": "in_progress",
-      "scope": "Source-bound local model development measurements on two public tasks. Mutation on pvlib, broader tasks and signed-in models remain pending."
+      "scope": "Source-bound local model development measurements on three public tasks. Complete mutation, broader tasks and signed-in models remain pending."
     }
   }
 }

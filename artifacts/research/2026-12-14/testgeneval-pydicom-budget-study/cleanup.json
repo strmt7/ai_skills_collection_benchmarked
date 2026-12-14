@@ -1,0 +1,10 @@
+{
+  "image_reference": "docker.io/aorwall/swe-bench-pydicom_pydicom-testbed@sha256:24a533016b652ddec2529b86bdef1bb4a93f8e415f05ab73bfe79b0011c78f26",
+  "owned_image_reference_removed": true,
+  "owned_containers_remaining": 0,
+  "owned_image_consumers_at_cleanup": 0,
+  "controller_job_processes_remaining": 0,
+  "resident_models_after_collection": 0,
+  "results_sha256": "2c98251ea2d72bf2523ef66d35521e6a6b38c3c12fae28db1b490a2d76f80ab7",
+  "platform": "Windows host, pinned Linux amd64 publisher lease"
+}

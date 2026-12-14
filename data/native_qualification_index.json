@@ -2020,15 +2020,15 @@
       ]
     },
     {
-      "id": "testgeneval-pvlib-budget-study",
+      "id": "testgeneval-pydicom-budget-study",
       "review": {
-        "path": "artifacts/research/2026-12-14/testgeneval-pvlib-budget-study/review.json",
-        "sha256": "91052e0a290a25f0c09eee9435c8c3d8000497b1ae3216e149a7bcecb857149e"
+        "path": "artifacts/research/2026-12-14/testgeneval-pydicom-budget-study/review.json",
+        "sha256": "c560fb90ce9b1b60c0908259f6c941eca8cd5a98bc4b9689f2c7d134fa274768"
       },
       "sources": [
         "docs/development-status.md"
       ]
     }
   ],
-  "history_sha256": "4e9b1508f5dfd0b07f7cebbf118f5e5af17edd30e2b737c145cf7e13610d28bf"
+  "history_sha256": "47008f59cf1fdf183a09049f7d00a8e62a8ec12a594d6c25b758e620abe7bc41"
 }
