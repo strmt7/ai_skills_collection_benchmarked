@@ -491,17 +491,6 @@
       ]
     },
     {
-      "id": "dependency-lock-alignment",
-      "review": {
-        "path": "artifacts/research/2026-12-01/dependency-lock-alignment/review.json",
-        "sha256": "4aaf62e3dc72d10b8f2a043b80cdc22fa3a130b048582e2146bc1f7cd6dc3f5b"
-      },
-      "sources": [
-        "requirements-dev-lock.txt",
-        "requirements-lock.txt"
-      ]
-    },
-    {
       "id": "repository-architecture-review",
       "review": {
         "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
@@ -1095,7 +1084,6 @@
         "sha256": "ea2249a1470663736f31b577c4b22126ca487693f6ab2e9957b5f894b5a6a30b"
       },
       "sources": [
-        "docs/development-handoff.md",
         "tests/test_native_qualification_index.py",
         "tools/archive_catalog_source.py",
         "tools/evaluate_external_benchmark_methods.py",
@@ -1204,7 +1192,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-02/publisher-report-review/census.py",
-        "docs/development-implementation-guide.md",
         "tools/validate_native_qualification_index.py"
       ]
     },
@@ -1227,16 +1214,6 @@
         "included/improved/skills/azure-pipelines-generator/provenance/original-templates-guide.md",
         "included/improved/skills/azure-pipelines-generator/provenance/original-yaml-schema.md",
         "tests/test_azure_pipeline_examples.py"
-      ]
-    },
-    {
-      "id": "portable-package-snapshot-contract",
-      "review": {
-        "path": "artifacts/research/2026-12-04/portable-package-snapshot-contract/review.json",
-        "sha256": "f31083c0fffd18b3b8a6e19c741a8b192c2125b64972c750bac1846dba40a924"
-      },
-      "sources": [
-        "docs/installation.md"
       ]
     },
     {
@@ -1706,7 +1683,6 @@
         "sha256": "22f31a47a7dfba1daebefe25df7690ab7623d54b43a279aa4ccf1a40f905d27f"
       },
       "sources": [
-        "docs/documentation-guide.md",
         "tests/test_markdown_link_report_contracts.py",
         "tools/report_local_markdown_link_failures.py"
       ]
@@ -1758,11 +1734,9 @@
         "sha256": "e2c83507c26337590040bbb589bd63d0b1959a6757738c3ec5bf96d96a2ca64f"
       },
       "sources": [
-        "tests/test_code_review_coverage.py",
         "tests/test_development_plan_report.py",
         "tools/_bootstrap_archive.py",
         "tools/build_crawl4ai_wheel_linux.py",
-        "tools/report_code_review_coverage.py",
         "tools/report_development_plan.py"
       ]
     },
@@ -1908,14 +1882,12 @@
       },
       "sources": [
         "tests/test_bootstrap_runtime.py",
-        "tests/test_subject_dependencies.py",
         "toolchains/bootstrap/README.md",
         "toolchains/bootstrap/bootstrap.ps1",
         "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/uv.toml",
         "tools/_bootstrap_doctor.py",
-        "tools/_bootstrap_launch.py",
-        "tools/prepare_subject_dependencies.py"
+        "tools/_bootstrap_launch.py"
       ]
     },
     {
@@ -1925,7 +1897,6 @@
         "sha256": "bc1538ed5b357a9f1ea7ab7ae9ee15e64441f6340188acc7bf80c0d31aa901de"
       },
       "sources": [
-        "tests/test_semantic_corpus.py",
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/README.md",
         "toolchains/cocoindex-code/linux.md",
@@ -2006,11 +1977,9 @@
         "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_context.py",
-        "tools/_trial_context.py",
         "tools/check_native_trial_readiness.py",
         "tools/qualify_trial_context.py",
-        "tools/run_agent_trial.py",
-        "tools/run_swe_skills_trial.py"
+        "tools/run_agent_trial.py"
       ]
     },
     {
@@ -2046,11 +2015,33 @@
         "sha256": "d56cf0867adc8edc3d583bad179b245680f02e3e379f33d18fa76efbe0aa3584"
       },
       "sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "id": "architecture-audit-and-locks",
+      "review": {
+        "path": "artifacts/research/2026-12-14/architecture-audit-and-locks/review.json",
+        "sha256": "844dc9d56f9788206a8207879ebd3b1c5ede7c6a24c7d422554fd08257635632"
+      },
+      "sources": [
         "docs/benchmark-expansion.md",
-        "docs/development-status.md",
-        "docs/native-benchmark-controller.md"
+        "docs/development-handoff.md",
+        "docs/development-implementation-guide.md",
+        "docs/documentation-guide.md",
+        "docs/installation.md",
+        "docs/native-benchmark-controller.md",
+        "requirements-dev-lock.txt",
+        "requirements-lock.txt",
+        "tests/test_code_review_coverage.py",
+        "tests/test_semantic_corpus.py",
+        "tests/test_subject_dependencies.py",
+        "tools/_trial_context.py",
+        "tools/prepare_subject_dependencies.py",
+        "tools/report_code_review_coverage.py",
+        "tools/run_swe_skills_trial.py"
       ]
     }
   ],
-  "history_sha256": "b60ecc7b73eed765f5a676180863b8532bab4e1900787b4f1ad0b90258c96716"
+  "history_sha256": "3fe01bc3a38efe149a65c3634b4eb1e8ab7e58e94e091238ebf09a983784b9fa"
 }

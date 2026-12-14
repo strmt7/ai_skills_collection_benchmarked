@@ -404,9 +404,15 @@ def census(
 
 
 def review_gaps(
-    revision: str, scope: str, *, root: Path = ROOT, limit: int = 12, after: str | None = None
+    revision: str,
+    scope: str,
+    *,
+    root: Path = ROOT,
+    limit: int = 12,
+    after: str | None = None,
+    include_other_text: bool = False,
 ) -> dict[str, Any]:
-    """List the uncovered line intervals of committed source in one path.
+    """List the uncovered line intervals of committed regular files in one path.
 
     Parameters
     ----------
@@ -419,8 +425,11 @@ def review_gaps(
     limit : int
         Maximum number of files returned, from 1 to 100.
     after : str or None
-        Last returned uncovered source path from a previous page at the
-        same commit and scope. Missing or fully reviewed cursors are invalid.
+        Last returned uncovered file path from a previous page at the
+        same commit, scope, and text setting.
+    include_other_text : bool
+        Include regular UTF-8 text files such as agent instructions and skill
+        guides alongside recognized source and build configuration.
 
     Returns
     -------
@@ -452,8 +461,10 @@ def review_gaps(
     with _git_blobs(root, "exact review gap inventory") as worker:
 
         def gap_row(name: str, mode: str, kind: str, oid: str) -> dict[str, Any] | None:
-            """Return the exact row when a committed source has uncovered lines."""
-            if kind != "blob" or not _is_source(PurePosixPath(name), mode):
+            """Return the exact row when a tracked file has uncovered text lines."""
+            if kind != "blob" or mode == "120000":
+                return None
+            if not include_other_text and not _is_source(PurePosixPath(name), mode):
                 return None
             data = _read_blob(worker, name, oid)
             lines = _text_lines(data)
@@ -474,7 +485,8 @@ def review_gaps(
         if after is not None:
             cursor = next((item for item in objects if item[0] == after), None)
             if cursor is None or gap_row(*cursor) is None:
-                raise ValueError(f"Review gap cursor is not an uncovered source file at {commit}: {after}")
+                file_kind = "text" if include_other_text else "source"
+                raise ValueError(f"Review gap cursor is not an uncovered {file_kind} file at {commit}: {after}")
         for name, mode, kind, oid in sorted(objects):
             if after is not None and name <= after:
                 continue
@@ -485,7 +497,16 @@ def review_gaps(
                 next_after = files[-1]["path"]
                 break
             files.append(row)
-    return {"schema_version": 1, "baseline_revision": commit, "scope": scope, "files": files, "next_after": next_after}
+    result = {
+        "schema_version": 1,
+        "baseline_revision": commit,
+        "scope": scope,
+        "files": files,
+        "next_after": next_after,
+    }
+    if include_other_text:
+        result["include_other_text"] = True
+    return result
 
 
 def _public_callables(module: ast.Module) -> Iterator[tuple[str, CallableNode]]:
@@ -605,11 +626,17 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--limit", type=int, help="Maximum files per review gap page (default 12)")
     parser.add_argument("--after", metavar="PATH", help="Resume a review gap page after this file")
+    parser.add_argument(
+        "--include-other-text", action="store_true", help="Include guides and other tracked UTF-8 text in review gaps"
+    )
     args = parser.parse_args(argv)
     if args.review_gaps is not None and (args.files or args.summary):
         parser.error("--review-gaps has its own page format")
-    if args.review_gaps is None and (args.limit is not None or args.after is not None):
-        parser.error("--limit and --after require --review-gaps")
+    if args.review_gaps is None:
+        if args.limit is not None or args.after is not None:
+            parser.error("--limit and --after require --review-gaps")
+        if args.include_other_text:
+            parser.error("--include-other-text requires --review-gaps")
     if args.callable_contracts and args.files:
         parser.error("--files requires the source file inventory")
     if args.review_breakdown and not args.reviewed:
@@ -619,7 +646,11 @@ def main(argv: list[str] | None = None) -> int:
             result = callable_census(args.revision, summary=args.summary)
         elif args.review_gaps is not None:
             result = review_gaps(
-                args.revision, args.review_gaps, limit=12 if args.limit is None else args.limit, after=args.after
+                args.revision,
+                args.review_gaps,
+                limit=12 if args.limit is None else args.limit,
+                after=args.after,
+                include_other_text=args.include_other_text,
             )
         else:
             result = census(

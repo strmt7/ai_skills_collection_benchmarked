@@ -46,6 +46,8 @@ class TrialPathAdmissionError(ValueError):
 
 def _windows_local_app_data() -> Path:
     """Resolve default Local AppData outside the controller's redirected profile."""
+    if sys.platform != "win32":
+        raise OSError("Local AppData requires Windows")
     identifier = (ctypes.c_ubyte * 16).from_buffer_copy(UUID("F1B32785-6FBA-4FCF-9D55-7B8E7F157091").bytes_le)
     get_folder = ctypes.WinDLL("shell32").SHGetKnownFolderPath
     get_folder.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p, ctypes.POINTER(ctypes.c_wchar_p)]

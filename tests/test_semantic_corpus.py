@@ -72,13 +72,17 @@ def test_git_inventory_merges_argument_batches_without_duplicates_or_deleted_fil
     native_run = subprocess.run
     selected_lengths = []
 
+    class WindowsArgumentLimitError(OSError):
+        winerror: int
+
     def limit_arguments(command, **kwargs):
         size = len(command[command.index("--") + 1 :])
         selected_lengths.append(size)
         if size > 2:
-            error = OSError(errno.E2BIG if winerror is None else errno.ENOENT, "argument list too long")
-            if winerror is not None:
-                error.winerror = winerror
+            if winerror is None:
+                raise OSError(errno.E2BIG, "argument list too long")
+            error = WindowsArgumentLimitError(errno.ENOENT, "argument list too long")
+            error.winerror = winerror
             raise error
         return native_run(command, **kwargs)
 

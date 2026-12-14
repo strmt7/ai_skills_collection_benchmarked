@@ -1148,6 +1148,8 @@
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
         "docs/development.md",
+        "requirements-dev-lock.txt",
+        "requirements-lock.txt",
         "tests/test_dependency_lock.py"
       ]
     },
@@ -2046,6 +2048,7 @@
         "sha256": "ea2249a1470663736f31b577c4b22126ca487693f6ab2e9957b5f894b5a6a30b"
       },
       "superseded_sources": [
+        "docs/development-handoff.md",
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/improvement-plan.md",
@@ -2139,6 +2142,7 @@
         "docs/development-history.md",
         "docs/development-implementation-guide.md",
         "docs/development-status.md",
+        "requirements-dev-lock.txt",
         "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/uv.toml",
         "toolchains/crawl4ai/README.md",
@@ -2190,6 +2194,7 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
+        "docs/development-implementation-guide.md",
         "docs/development-status.md",
         "tests/test_code_review_coverage.py",
         "tools/report_code_review_coverage.py"
@@ -2237,6 +2242,7 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
+        "docs/installation.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
@@ -2830,7 +2836,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/documentation-guide.md"
       ]
     },
     {
@@ -2884,7 +2891,9 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/improvement-plan.md"
+        "docs/improvement-plan.md",
+        "tests/test_code_review_coverage.py",
+        "tools/report_code_review_coverage.py"
       ]
     },
     {
@@ -3066,7 +3075,9 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "tests/test_subject_dependencies.py",
+        "tools/prepare_subject_dependencies.py"
       ]
     },
     {
@@ -3075,7 +3086,8 @@
         "sha256": "bc1538ed5b357a9f1ea7ab7ae9ee15e64441f6340188acc7bf80c0d31aa901de"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_semantic_corpus.py"
       ]
     },
     {
@@ -3215,6 +3227,18 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "docs/native-benchmark-controller.md",
+        "tools/_trial_context.py",
+        "tools/run_swe_skills_trial.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/qualification.json",
+        "sha256": "d56cf0867adc8edc3d583bad179b245680f02e3e379f33d18fa76efbe0aa3584"
+      },
+      "superseded_sources": [
+        "docs/benchmark-expansion.md",
         "docs/native-benchmark-controller.md"
       ]
     }

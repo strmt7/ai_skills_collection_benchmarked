@@ -576,6 +576,13 @@ directories there if needed. If neither location is usable, set `TEMP` and
 `TMP` for the controller process to a short, writable local path. Storage
 checks cover the selected location.
 
+The Python dependency installer and import checker use a separate short-lived
+profile in that owned scratch root. Their wheels, installed packages and
+diagnostics stay in the requested attempt directory. The Windows controls
+reproduced the timeout with a 261-character installer temporary path and
+verified both phases from a 231-character evidence directory after moving
+the profile. [Path and cleanup controls](../artifacts/research/2026-12-14/architecture-audit-and-locks/review.json)
+
 Inspect the recorded command outcomes of a completed or interrupted attempt:
 
 ```powershell

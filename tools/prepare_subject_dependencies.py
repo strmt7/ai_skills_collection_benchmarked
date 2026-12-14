@@ -8,12 +8,13 @@ import json
 import os
 import re
 import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
 
 from _native_benchmark_runtime import sha256, write_json
 from _native_grader_dependencies import _WHEEL_VERSION
-from _trial_context import SYSTEM_VARIABLES, profile_directories
+from _trial_context import SYSTEM_VARIABLES, profile_directories, temporary_trial_paths
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
 from _windows_storage_budget import SpaceBudget
@@ -182,8 +183,14 @@ def prepare(
     *,
     archive_dir: Path | None = None,
     space_budget: SpaceBudget | None = None,
+    installer_scratch: Path | None = None,
 ) -> dict[str, Any]:
-    """Use a fresh owned profile; simultaneous attempts never share a writable install target."""
+    """Install a frozen graph in a fresh output directory.
+
+    Use the caller's owned and monitored scratch root when supplied. Standalone
+    preparation reserves a native trial directory for the installer's temporary
+    files, independently of the depth of the retained evidence directory.
+    """
     spec = load_specification(raw)
     if space_budget is not None:
         space_budget.require_available()
@@ -222,7 +229,6 @@ def prepare(
     requirements = output / "requirements.txt"
     requirements.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     environment = {key: value for key, value in os.environ.items() if key.upper() in SYSTEM_VARIABLES}
-    environment.update(profile_directories(output / "private"))
     environment.update(
         PATH=os.pathsep.join((str(python.parent), str(Path(environment["SYSTEMROOT"]) / "System32"))),
         UV_PYTHON_DOWNLOADS="never",
@@ -231,53 +237,63 @@ def prepare(
         PYTHONDONTWRITEBYTECODE="1",
     )
     python_hash = sha256(python.read_bytes())
-    with tempfile.TemporaryDirectory(prefix="uv-", dir=environment["TEMP"]) as installer_temp:
+    with ExitStack() as scratch:
+        if installer_scratch is None:
+            workspace, _ = scratch.enter_context(temporary_trial_paths())
+            installer_scratch = workspace.parent
+        profile = Path(
+            scratch.enter_context(
+                tempfile.TemporaryDirectory(prefix="subject-deps-", dir=checked_path(installer_scratch))
+            )
+        )
+        environment.update(profile_directories(profile))
+        with tempfile.TemporaryDirectory(prefix="uv-", dir=environment["TEMP"]) as installer_temp:
+            _phase(
+                output,
+                "install",
+                [
+                    str(installer),
+                    "--no-config",
+                    "--offline",
+                    "--no-cache",
+                    "pip",
+                    "install",
+                    "--python",
+                    str(python),
+                    "--target",
+                    str(packages),
+                    "--require-hashes",
+                    "--only-binary",
+                    ":all:",
+                    "--no-index",
+                    "--find-links",
+                    str(wheels),
+                    "--link-mode",
+                    "copy",
+                    "-r",
+                    str(requirements),
+                ],
+                {**environment, "TEMP": installer_temp, "TMP": installer_temp},
+                **({"space_budget": space_budget} if space_budget is not None else {}),
+            )
         _phase(
             output,
-            "install",
+            "check",
             [
-                str(installer),
-                "--no-config",
-                "--offline",
-                "--no-cache",
-                "pip",
-                "install",
-                "--python",
                 str(python),
-                "--target",
-                str(packages),
-                "--require-hashes",
-                "--only-binary",
-                ":all:",
-                "--no-index",
-                "--find-links",
-                str(wheels),
-                "--link-mode",
-                "copy",
-                "-r",
+                "-I",
+                "-B",
+                str(ROOT / "tools/_bootstrap_doctor.py"),
+                "--packages",
+                python_import_path(packages),
+                "--require-package-imports",
+                "--requirements",
                 str(requirements),
+                *[arg for name in spec["imports"] for arg in ("--import", name)],
             ],
-            {**environment, "TEMP": installer_temp, "TMP": installer_temp},
+            environment,
             **({"space_budget": space_budget} if space_budget is not None else {}),
         )
-    _phase(
-        output,
-        "check",
-        [
-            str(python),
-            "-I",
-            "-B",
-            str(ROOT / "tools/_bootstrap_doctor.py"),
-            "--packages",
-            python_import_path(packages),
-            "--require-package-imports",
-            "--requirements",
-            str(requirements),
-            *[arg for name in spec["imports"] for arg in ("--import", name)],
-        ],
-        environment,
-        **({"space_budget": space_budget} if space_budget is not None else {}),
-    )
     metadata = strict_json((output / "check.stdout.native").read_text(encoding="utf-8"))
     if (
         metadata["python"] != spec["python_version"]

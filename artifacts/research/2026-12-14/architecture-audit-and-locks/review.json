@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Source review, portable Windows dependency setup, hosted type-check repair, and synchronized lock updates.",
+  "inventory_revision": "fe8c683e42084233235380e46e6983df61823e4a",
+  "inventory": {
+    "totals": {
+      "tracked_blobs": 23829,
+      "text_files": 23368,
+      "text_lines": 3855843,
+      "source_files": 2041,
+      "source_lines": 558322
+    },
+    "reviews": {
+      "matching_files": 188,
+      "matching_lines": 31178,
+      "fully_reviewed_files": 137,
+      "breakdown": {
+        "recognized_source": {
+          "matching_files": 169,
+          "matching_lines": 29644,
+          "fully_reviewed_files": 122
+        },
+        "other_text": {
+          "matching_files": 19,
+          "matching_lines": 1534,
+          "fully_reviewed_files": 15
+        }
+      }
+    },
+    "distinct_inventory_areas": 16,
+    "selected_areas": {
+      "tools": {
+        "tracked_blobs": 193,
+        "text_files": 193,
+        "text_lines": 58052,
+        "source_files": 193,
+        "source_lines": 58052
+      },
+      "tests": {
+        "tracked_blobs": 236,
+        "text_files": 236,
+        "text_lines": 45409,
+        "source_files": 235,
+        "source_lines": 45389
+      },
+      "docs": {
+        "tracked_blobs": 849,
+        "text_files": 849,
+        "text_lines": 48229
+      },
+      "included/skills": {
+        "tracked_blobs": 17675,
+        "text_files": 17261,
+        "text_lines": 1675179,
+        "source_files": 1197,
+        "source_lines": 392499
+      },
+      "included/improved": {
+        "tracked_blobs": 248,
+        "text_files": 248,
+        "text_lines": 38789,
+        "source_files": 43,
+        "source_lines": 7502
+      },
+      "artifacts": {
+        "tracked_blobs": 3189,
+        "text_files": 3143,
+        "text_lines": 1586107,
+        "source_files": 193,
+        "source_lines": 29262
+      }
+    },
+    "catalog_skills": 673,
+    "catalog_categories": 15
+  },
+  "review_gap_controls": {
+    "existing_source_page_sha256": "db48f85f7ec43f00dd26c57b958f828b87749192fc42d90b8a5a4f07ec4430c7",
+    "existing_source_page_byte_identical": true,
+    "committed_guide_at_start": {
+      "path": "AGENTS.md",
+      "git_blob": "2f2681640990f0f9984c30f19910280366f36c1e",
+      "sha256": "bd18e0abc848f1e5c923636c120de8e19f4d4e2cf0812483816d01cf2910ad3e",
+      "lines": 123,
+      "unreviewed_ranges": [
+        [
+          1,
+          123
+        ]
+      ]
+    },
+    "requires_explicit_text_scope": true,
+    "tests_passed": 76,
+    "tests_skipped": 1,
+    "skipped_scope": "POSIX executable mode on the Windows filesystem"
+  },
+  "dependency_controls": {
+    "package": "hypothesis",
+    "previous": "6.170.27",
+    "qualified": "6.173.3",
+    "index": "https://pypi.org/pypi/hypothesis/json",
+    "windows_wheel_sha256": "e31f5abc597b987edebe710f83d0b449aa8958cdfa473e3f36e00df9ce6ec4b5",
+    "pinned_lock_resolvers": {
+      "development": "uv 0.13.15",
+      "audit": "pip-tools 7.6.2"
+    },
+    "separately_seeded_lock_verifications_passed": true,
+    "windows_python": "3.14.10",
+    "installed_development_distributions": 30,
+    "windows_development_pip_check_passed": true,
+    "combined_audit_report_coverage_resolved_distributions": 67,
+    "fixture_replays": [
+      {
+        "control": "fixture-guard",
+        "expected_exit_code": 1,
+        "observed_exit_code": 1,
+        "stdout_sha256": "a1edf3542231ab34766f1aabd23e398616b151eb7ce1359b292540adce26b838",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "control": "per-example",
+        "expected_exit_code": 0,
+        "observed_exit_code": 0,
+        "stdout_sha256": "353949a8236178d20ef1829924baa88a4dbca28c29768e1d1d47c6e1199d3468",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "control": "suppressed-guard-retains-state",
+        "expected_exit_code": 1,
+        "observed_exit_code": 1,
+        "stdout_sha256": "dddca4816bab9557871b506d7506f0c679bcd0b44f98763efec384ed62a3ee42",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "control": "generated",
+        "expected_exit_code": 1,
+        "observed_exit_code": 1,
+        "stdout_sha256": "6c43b006b5e19bc85b0dacab9f3e4a4ccbde4609fa230e2f1a11b70fa294641d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "control": "reuse",
+        "expected_exit_code": 1,
+        "observed_exit_code": 1,
+        "stdout_sha256": "c76e5df4aeab6781368d0ff8084c22f391b09ca233a0c549e01a48ab4a50ca86",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "control": "empty-reuse",
+        "expected_exit_code": 0,
+        "observed_exit_code": 0,
+        "stdout_sha256": "0b5ddf26e186fa52821eeb1ce5907f2b2ef157ba43467e9b33788790ca69a719",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "control": "explicit",
+        "expected_exit_code": 1,
+        "observed_exit_code": 1,
+        "stdout_sha256": "da4e85ab806d652d69c7b07753385fdd8b708183e32b7058882389798ebcff92",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "python_minor_matrix_run_in_this_control": false,
+    "additional_upgrade": {
+      "package": "ruff",
+      "previous": "0.17.6",
+      "qualified": "0.17.7",
+      "full_source_lint_and_format_passed": [
+        "Windows x64",
+        "Linux x86_64"
+      ],
+      "registry": "https://pypi.org/pypi/ruff/0.17.7/json",
+      "wheel_sha256": {
+        "Windows": "ce9915aa189ff1155a9c63b3fd65127735e7b1c7029cea164fed28e26088df3a",
+        "Linux": "2efb76d650e55ea77211887e8ebfad1ba419e289fe17ec2db543bdc07553489f"
+      }
+    }
+  },
+  "code_read_ranges": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "bd18e0abc848f1e5c923636c120de8e19f4d4e2cf0812483816d01cf2910ad3e",
+      "first_line": 1,
+      "last_line": 123
+    },
+    {
+      "path": "docs/agent-tools.md",
+      "sha256": "3721013eec06a3f5e7c275e3476c7d29ba5f7cc34ad4cbb57f0e83da59e3fa9c",
+      "first_line": 1,
+      "last_line": 91
+    },
+    {
+      "path": "docs/benchmark-subject-policy.md",
+      "sha256": "0ed871b4775561de3bd888728c7ae8dfd8cac2d489095dd33ab8f27da7e16a32",
+      "first_line": 1,
+      "last_line": 53
+    },
+    {
+      "path": "docs/development-handoff.md",
+      "sha256": "12d9abc5bacb4c043332303e3fddb4fd0db8197e3a69d0d52b33dc4d1c85bfcc",
+      "first_line": 1,
+      "last_line": 104
+    },
+    {
+      "path": "docs/documentation-guide.md",
+      "sha256": "ad147011b405be714fb7ca65fa481dc4d1725999ee9eb53fc96ae634bbf5d6cd",
+      "first_line": 1,
+      "last_line": 110
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "bf97fde66b127f514174788d73e570ff3d7b79ef6adfd1a589aaa50a79e621a1",
+      "first_line": 1,
+      "last_line": 150
+    },
+    {
+      "path": "tests/test_semantic_corpus.py",
+      "sha256": "e6bb0998f6a24c2ce68cb3303f618f1652be2028c23bc62b30343b01391fad25",
+      "first_line": 68,
+      "last_line": 96
+    },
+    {
+      "path": "tests/test_subject_dependencies.py",
+      "sha256": "3fd0d609bc7c71b87d0c12130f2beb2d2a5c36c502069fbe1cbc4ed0b311c5f2",
+      "first_line": 146,
+      "last_line": 242
+    },
+    {
+      "path": "tools/_trial_context.py",
+      "sha256": "1985a4da7786b2e57d49902a73750f5316cb7a51b8bbf195598472e9c3638ad9",
+      "first_line": 47,
+      "last_line": 72
+    },
+    {
+      "path": "tools/prepare_subject_dependencies.py",
+      "sha256": "23ea26402bff8f8fdb35fe7143af131bcdf72855a7f7e63dd132436e39c7f348",
+      "first_line": 1,
+      "last_line": 343
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "sha256": "c468e6ddd055c0e27aca3598655f4d93f0c3b5346a17ff197d016c6af38d359c",
+      "first_line": 1,
+      "last_line": 671
+    },
+    {
+      "path": "tools/report_development_plan.py",
+      "sha256": "b4cd83590b4842d247cf367794e07f7dce58c68493c24fb2e1f86e4cca5f5c3e",
+      "first_line": 1,
+      "last_line": 214
+    },
+    {
+      "path": "tools/run_swe_skills_trial.py",
+      "sha256": "cec71f0984fb14d1bb69a4437772a765797855d4a74202cbdf96b69cee722b47",
+      "first_line": 117,
+      "last_line": 152
+    }
+  ],
+  "source_sha256": {
+    "AGENTS.md": "bd18e0abc848f1e5c923636c120de8e19f4d4e2cf0812483816d01cf2910ad3e",
+    "data/development_plan.json": "e22c16bbe156b3cd91786758d467275e7b7dc670792ba856a30a70bc85d2c4dc",
+    "docs/agent-tools.md": "3721013eec06a3f5e7c275e3476c7d29ba5f7cc34ad4cbb57f0e83da59e3fa9c",
+    "docs/benchmark-expansion.md": "2957ddf34fd0a9c7a050eeb1cd69c103b95320028cbd61a3a76a2ca05cb958f1",
+    "docs/benchmark-subject-policy.md": "0ed871b4775561de3bd888728c7ae8dfd8cac2d489095dd33ab8f27da7e16a32",
+    "docs/development-handoff.md": "12d9abc5bacb4c043332303e3fddb4fd0db8197e3a69d0d52b33dc4d1c85bfcc",
+    "docs/development-implementation-guide.md": "319dadccd3c2d09ca1eadb5cde2e8cd4702f4eb666cbe053cef4ce58ba334f1b",
+    "docs/documentation-guide.md": "ad147011b405be714fb7ca65fa481dc4d1725999ee9eb53fc96ae634bbf5d6cd",
+    "docs/native-benchmark-controller.md": "bb10667475e905c9df78f1cf6cfc7df27cedd5ced8bf8b0cc10e2169ff4d1726",
+    "pyproject.toml": "c7bd185a7c8d9d396c86d68d34c0c28ea0e248a2198a00b59b75347e744c24d8",
+    "requirements-dev-lock.txt": "9c26e6ea347e2ffed611424bfde72cf88036143ceb5768aa244c4e40db7f2f5a",
+    "requirements-lock.txt": "73965cab710859de185d01b870757cf76e831f6d0b5a8e746ff367c853f85fc4",
+    "tests/test_code_review_coverage.py": "1c640a528af34b3a84a36f1c702258be11bef7e49af88152f8f91186937ef3ab",
+    "tests/test_semantic_corpus.py": "e6bb0998f6a24c2ce68cb3303f618f1652be2028c23bc62b30343b01391fad25",
+    "tests/test_subject_dependencies.py": "3fd0d609bc7c71b87d0c12130f2beb2d2a5c36c502069fbe1cbc4ed0b311c5f2",
+    "tools/_trial_context.py": "1985a4da7786b2e57d49902a73750f5316cb7a51b8bbf195598472e9c3638ad9",
+    "tools/prepare_subject_dependencies.py": "23ea26402bff8f8fdb35fe7143af131bcdf72855a7f7e63dd132436e39c7f348",
+    "tools/report_code_review_coverage.py": "c468e6ddd055c0e27aca3598655f4d93f0c3b5346a17ff197d016c6af38d359c",
+    "tools/report_development_plan.py": "b4cd83590b4842d247cf367794e07f7dce58c68493c24fb2e1f86e4cca5f5c3e",
+    "tools/run_swe_skills_trial.py": "cec71f0984fb14d1bb69a4437772a765797855d4a74202cbdf96b69cee722b47",
+    "docs/installation.md": "bf97fde66b127f514174788d73e570ff3d7b79ef6adfd1a589aaa50a79e621a1"
+  },
+  "artifacts": {},
+  "cross_platform_typing": {
+    "hosted_before": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49267229081",
+    "reproduced_errors": 3,
+    "target_matrix": {
+      "linux-3.11": "316673ba54684a6071a86c2c1566b81976670dc5c25f311e3c5953ad5b946c2a",
+      "linux-3.12": "316673ba54684a6071a86c2c1566b81976670dc5c25f311e3c5953ad5b946c2a",
+      "linux-3.13": "316673ba54684a6071a86c2c1566b81976670dc5c25f311e3c5953ad5b946c2a",
+      "linux-3.14": "316673ba54684a6071a86c2c1566b81976670dc5c25f311e3c5953ad5b946c2a",
+      "win32-3.11": "316673ba54684a6071a86c2c1566b81976670dc5c25f311e3c5953ad5b946c2a",
+      "win32-3.12": "316673ba54684a6071a86c2c1566b81976670dc5c25f311e3c5953ad5b946c2a",
+      "win32-3.13": "316673ba54684a6071a86c2c1566b81976670dc5c25f311e3c5953ad5b946c2a",
+      "win32-3.14": "316673ba54684a6071a86c2c1566b81976670dc5c25f311e3c5953ad5b946c2a"
+    },
+    "checked_source_files_per_target": 428,
+    "focused_tests_passed": 161,
+    "focused_tests_skipped": 1
+  },
+  "installer_path_controls": {
+    "controlled_path_components": [
+      {
+        "case": "A0",
+        "cwd_length": 231,
+        "temp_length": 261,
+        "output_length": 231,
+        "status": "timeout",
+        "exit_code": 124,
+        "output_bytes": 0,
+        "post_cleanup_processes": 0,
+        "seconds": 22.981,
+        "importable_black": false
+      },
+      {
+        "case": "B0",
+        "cwd_length": 56,
+        "temp_length": 261,
+        "output_length": 231,
+        "status": "timeout",
+        "exit_code": 124,
+        "output_bytes": 0,
+        "post_cleanup_processes": 0,
+        "seconds": 18.013,
+        "importable_black": false
+      },
+      {
+        "case": "C0",
+        "cwd_length": 231,
+        "temp_length": 68,
+        "output_length": 231,
+        "status": null,
+        "exit_code": 0,
+        "output_bytes": 597,
+        "post_cleanup_processes": 0,
+        "seconds": 4.185,
+        "importable_black": true
+      },
+      {
+        "case": "D0",
+        "cwd_length": 56,
+        "temp_length": 68,
+        "output_length": 231,
+        "status": null,
+        "exit_code": 0,
+        "output_bytes": 597,
+        "post_cleanup_processes": 0,
+        "seconds": 4.028,
+        "importable_black": true
+      }
+    ],
+    "installer_only_move_exposed_import_checker_error": "SHGetKnownFolderPath: The filename or extension is too long",
+    "installer_only_failure_sha256": "f33122e187102cb0503ad5bf99e277e6e8d9edc9ad1e09645820e152ad26ddb1",
+    "isolated_profile_replay": {
+      "durable_directory_length": 231,
+      "install_exit_code": 0,
+      "native_import_check_exit_code": 0,
+      "owned_processes_after_cleanup": 0,
+      "receipt_sha256": "3915ddfe0574c97c1d2ca95b6f2f6031c0de7286afcc37682d828e8e4e66822c"
+    },
+    "current_native_context_checks": 21,
+    "current_native_context_receipt_sha256": "dc26b69d7737f878951120676bc40326b585c620dfabd0de39041c7ccb71187f",
+    "focused_tests_passed": 73,
+    "publisher_boundary_replay": {
+      "formal_controls": 11,
+      "public_entry_cases_passed": 19,
+      "extension_path": 299,
+      "model_inferences": 0,
+      "scratch_removed": true,
+      "edited_publisher_cases_passed": 19,
+      "unchanged_publisher_cases_passed": 0,
+      "deliberately_flawed_publisher_cases_passed": 11,
+      "qualification_sha256": "e7a9f16dc38e8065c481d11a1fd2d90cc9c23d1970f5b727825888c6bb118234",
+      "launcher_job_processes_after_cleanup": 0
+    }
+  },
+  "swt_bench_controls": {
+    "review_path": "artifacts/research/2026-12-14/swt-bench-sqlfluff-recovered-fixture/review.json",
+    "review_sha256": "fee0ad67883a9c2b034fe38527181134fb8fe3d85c6a6db9bc25e97ecd3963f1",
+    "publisher_cases_calibrated": 1,
+    "model_attempts": 0
+  },
+  "checkout_path_control": {
+    "git_version": "git version 2.56.0.windows.4",
+    "checkout_path_length": 327,
+    "control_exit_code": 128,
+    "scoped_configuration_exit_code": 0,
+    "scoped_configuration": "clone --config core.longpaths=true",
+    "verified_blob_sha256": "55c07511e8178a4a5578cf340f96b72cbed476f9043f9a809463ed940490d663",
+    "owned_fixture_removed": true,
+    "clean_local_fixture_checkout": true
+  },
+  "coverage_snapshot": {
+    "revision": "fe8c683e42084233235380e46e6983df61823e4a",
+    "coverage_job": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49267228938/job/151583497921",
+    "measured_upload": "success",
+    "codecov_patch_status": "success"
+  },
+  "windows_client_discovery": {
+    "package_scope": "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+    "archive_sha256": {
+      "original": "41d5661b4c1481f0e9be8764ce88288cc2891d63b384f088960c43e2dbb0c6aa",
+      "maintained": "a0b8a1b539ed62574bf4fd06195f97d471aa4ce2db6e2f75ad3805fbf7b0f9ab"
+    },
+    "workspaces": {
+      "original": {
+        "package_skills": 4,
+        "enabled_ambient_user_skills": 35
+      },
+      "maintained": {
+        "package_skills": 4,
+        "enabled_ambient_user_skills": 35
+      },
+      "empty": {
+        "package_skills": 0,
+        "enabled_ambient_user_skills": 35
+      }
+    },
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "methods": [
+      "initialize",
+      "initialized",
+      "skills/list"
+    ],
+    "model_attempts": 0,
+    "clean_discovery_control_passed": false,
+    "job_active_processes_after_cleanup": 0,
+    "temporary_workspaces_removed": true,
+    "cli_version": "0.177.4",
+    "cli_release_commit": "50c90d2e9294930c2a5ee77eb106498f1e2a096e",
+    "collection_commit": "fe8c683e42084233235380e46e6983df61823e4a",
+    "first_transcript_sha256": "67edae8724e64473bb71ae502cde77fa88dc012ea9f07622677dbd2782b6ff4c",
+    "repeat_transcript_sha256": "0a6eb7d6ff6d7dd667d6175c4f60295ecbed78612d28f10746529b1346818c37",
+    "ambient_scope": "user",
+    "scope": "Native app-server discovery only. No model context or sign-in was exercised."
+  },
+  "windows_serial_full_suite": {
+    "passed": 4341,
+    "skipped": 68,
+    "subtests_passed": 6,
+    "frozen_batch_sha256": "0ddb8d88ea12b85faeb492ea3a6d92311d37a68ec476c9591f63dcd1f32d3326",
+    "source_changes_during_run": 0,
+    "subsequent_updates": "Installation guide, development handoff and evidence records"
+  }
+}

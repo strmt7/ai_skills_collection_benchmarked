@@ -144,6 +144,7 @@ def _run_controller(
                 setup["installer"],
                 output / "dependencies",
                 archive_dir=setup["archive_dir"],
+                installer_scratch=workspace.parent,
                 **({"space_budget": setup_space} if setup_space is not None else {}),
             )
             runtime["roots"] = (*runtime["roots"], verify_dependencies(dependency_receipt))

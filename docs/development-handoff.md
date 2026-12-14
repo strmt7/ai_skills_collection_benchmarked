@@ -37,6 +37,32 @@ checkout. Use the reviewed isolated Crawl4AI provider for page research. Restore
 any missing required provider before its dependent work and continue independent
 tasks as the repository rules allow.
 
+## Revision review and work order
+
+Git contained 23,829 tracked files at the audited revision. Recorded reviews
+matched 29,644 of its 558,322 recognized source and build-configuration
+lines and 1,534 other text lines. Use these measured gaps to plan manual review.
+[Audited revision](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/fe8c683e42084233235380e46e6983df61823e4a) · [Inventory and controls](../artifacts/research/2026-12-14/architecture-audit-and-locks/review.json)
+
+Continue in this order where work is independent.
+
+1. Qualify a complete publisher task and its scorer before another interactive
+   comparison. Preserve setup failures. Freeze the same repository access, test
+   feedback, budgets and analysis for all conditions. The official signed-in
+   route needs its own qualification.
+2. Review exact gaps on user-facing install, discovery and export paths and their
+   implementation. Use the same command for operating instructions and skill
+   resources. Record the reviewed lines and their source digests.
+   [Review commands](documentation-guide.md#find-unreviewed-source-ranges)
+3. Reconcile contents and notices for the clone, detached skill archive and
+   Python distribution. Verify client use with clean, relocated dependencies.
+   Windows x64 is sufficient for Crawl4AI. Validate Linux core and CocoIndex
+   capabilities within their respective support contracts.
+4. Publish locally verified batches through the official GitHub connector.
+   Record hosted results against the commit they ran on. Complete the end-user
+   presentation and release-readiness audit after the benchmark, delivery and
+   applicable quality gates pass.
+
 ## Current checkpoints
 
 - The [qualification index](../data/native_qualification_index.json) binds
@@ -55,11 +81,21 @@ tasks as the repository rules allow.
 - The frozen Prometheus source builds offline with the staged Go SDK. The
   original publisher verifier ran all 19 cases on the starting tree, with two
   passes and 17 failures. [Prometheus component evidence](../artifacts/research/2026-11-30/prometheus-publisher-components/review.json)
-- The comparison target is **GPT-6.2 Sol at `max`** across default, Karpathy, and
-  collection conditions. A clean signed-in subject and a completed, independently
-  scored calibration are the next benchmark gates. Follow the
-  [trial protocol](agent-trial-protocol.md) and
-  [benchmark subject policy](benchmark-subject-policy.md).
+- The signed-in comparison target is **GPT-6.2 Sol at `max`** across the default,
+  Karpathy-derived and collection conditions. The public Qwen study recorded
+  16 completed publisher grades over four TestGenEval tasks and zero unfiltered
+  accepts. The revised property guidance saved 302 prompt tokens per task and
+  had lower filtered coverage than the current revision in all four cases.
+  [Development study](../artifacts/research/2026-12-14/testgeneval-property-guidance-revision/REPRODUCE.md) · [Benchmark subject policy](benchmark-subject-policy.md)
+- The first SQLFluff SWT-Bench fixture now distinguishes a genuine fail-before
+  and pass-after control from an always-passing test. Its subject execution
+  and collection still need a scoped qualification.
+  [Fixture controls and replay](../artifacts/research/2026-12-14/swt-bench-sqlfluff-recovered-fixture/REPRODUCE.md)
+- Codex 0.177.4 discovered the four declared skills in each detached Windows
+  package. The clean-discovery control repeatedly found 35 enabled user
+  skills in the empty workspace. Qualify explicit isolation before a counted
+  comparison using this discovery route.
+  [Discovery controls](../artifacts/research/2026-12-14/architecture-audit-and-locks/review.json)
 
 While model access is being qualified, advance the unheld skill reviews in the
 [improvement ledger](../data/improvement_ledger.json). Keep mirrors immutable,

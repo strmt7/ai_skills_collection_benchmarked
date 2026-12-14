@@ -43,6 +43,13 @@ with the TestGenEval pilots. The five SQLFluff rows form one separate
 repository cluster for development. Use a separate repository population for
 independent confirmation. [Dataset overlap](../artifacts/research/2026-12-14/testgeneval-property-guidance-revision/swt-lite-development-overlap.json)
 
+The first SQLFluff development fixture reached the publisher's scorer after
+restoring the exact archived type-stub dependency. The positive control
+observed the same test fail before the fix and pass afterward. The independent
+always-passing control stayed unresolved. Both controls completed with zero
+setup errors after the rebuild. The publisher reported a zero coverage delta
+in both runs. [Fixture controls](../artifacts/research/2026-12-14/swt-bench-sqlfluff-recovered-fixture/review.json) · [Reproduction](../artifacts/research/2026-12-14/swt-bench-sqlfluff-recovered-fixture/REPRODUCE.md)
+
 The [TestEval calibration](../artifacts/research/2026-11-25/testeval-grader-calibration/manifest.json)
 ran one public development task through the publisher's evaluator and an
 independent pytest check. Correct and incorrect assertions reached the same

@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Model-free SWT-Bench evaluation controls for one public development fixture",
+  "collection_base_commit": "fe8c683e42084233235380e46e6983df61823e4a",
+  "publisher": {
+    "version": "1.3.0",
+    "commit": "443e03b385089bf8bd787fb8b79fb9a49b7bfb2a0",
+    "source_archive_sha256": "7e05c4206c9e981e068a612a729c958695b81cc444a1d200b6e91dbb4a8e87a9",
+    "evaluator_dependency_lock_sha256": "b219e12eff018a0a653fe6ecea163e16db1ebd4a50ad5415b55f6f3d2104c822"
+  },
+  "dataset": {
+    "id": "princeton-nlp/SWE-bench_Lite@6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2:dev",
+    "sha256": "8312f321838051849d2fa7c6ca071244733a3e90bb517ff6ca8186f722199b5c"
+  },
+  "development_selection": [
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1625",
+      "base_commit": "14e1a23a3166b9a645a16de96f694c77a5d4abb7",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1763",
+      "base_commit": "a10057635e5b2559293a676486f0b730981f037a",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1733",
+      "base_commit": "a1579a16b1d8913d9d7c7d12add374a290bcc78c",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1517",
+      "base_commit": "304a197829f98e7425a46d872ada73176137e5ae",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-2419",
+      "base_commit": "f1dba0e1dd764ae72d67c3d5e1471cf14d3db030",
+      "version": "0.8"
+    }
+  ],
+  "selected_task": {
+    "repo": "sqlfluff/sqlfluff",
+    "instance_id": "sqlfluff__sqlfluff-1625",
+    "base_commit": "14e1a23a3166b9a645a16de96f694c77a5d4abb7",
+    "version": "0.6",
+    "public_issue": "https://github.com/sqlfluff/sqlfluff/issues/1625",
+    "environment_setup_commit": "67023b85c41d23d6c6d69812a41b207c4f8a9331"
+  },
+  "sealed_publisher_task_sha256": "3c67e338c97c4880d5d236dda3c5fa029355772582a5523d0086e5e998d84f22",
+  "selection_sha256": "a681ff19b31e7cf4ded7268413d6e40c2dbd999090da10564a9e4ba3c4d55f50",
+  "initial_controls": {
+    "always-pass": {
+      "publisher_report_sha256": "19aa46251ae7deb80b7be55cf457b735c2f3dc394ccc7a05df3571dbacc839b5",
+      "environment_setup_errors": 1
+    },
+    "gold": {
+      "publisher_report_sha256": "19aa46251ae7deb80b7be55cf457b735c2f3dc394ccc7a05df3571dbacc839b5",
+      "environment_setup_errors": 1
+    }
+  },
+  "resolver_failure": {
+    "native_error": "No matching distribution found for types-pkg_resources",
+    "build_log_sha256": "928394880bca454238dec160f6095d38deca632bf20e0b492b4b9531a1f94d12",
+    "kernel_oom_kills": 0,
+    "archive": {
+      "url": "https://pypi.org/pypi/types-pkg-resources/0.1.3/json",
+      "artifact_url": "https://files.pythonhosted.org/packages/e9/97/a24ffd614ac2962dabbd599afbed00adf6464604a53b96b5f48301518a5f/types_pkg_resources-0.1.3-py2.py3-none-any.whl",
+      "artifact_filename": "types_pkg_resources-0.1.3-py2.py3-none-any.whl",
+      "artifact_bytes": 4810,
+      "artifact_sha256": "0cb9972cee992249f93fff1a491bf2dc3ce674e5a1926e27d4f0866f7d9b6d9c",
+      "yanked_reason": "Use types-setuptools instead"
+    }
+  },
+  "restored_environment": {
+    "base_image_id": "sha256:5636e705c9fa411418d70cc057c9598caf60888fcaa6c663ec5310c47baac353",
+    "fixture_image_id": "sha256:7c484df02f082c5fda6fabd9611277a94eee3766ac4c55abf6dd9f2638149300",
+    "fixture_image_tag": "catalog-swt-fixture/sqlfluff-legacy-stub:0.1.3",
+    "input_sha256": "1a1c2164d07191fa420c76a98d946e63278c813e31f8e6c6f2720489dd003280",
+    "publisher_environment_tag": "exec.env.x86_64.14bb3829d6393a45517b21:latest",
+    "base_dockerfile_sha256": "297cd59f25894809ce877596f37e5ccb63174886709e37635481ebb05694c668",
+    "original_environment_dockerfile_sha256": "f5babad4ce6d65ff7c2ab04a2837e4a4161ecce5a38ebab2d987aa92a8a83cbe",
+    "fixture_environment_dockerfile_sha256": "fd4e63e1b9843c6c3ecc0ea7def90f29992116f5341138bb142400c0a928f236",
+    "original_environment_setup_sha256": "14bb3829d6393a45517b212f474502dfa92295a2f5768b22668e152e7d1e5117",
+    "fixture_environment_setup_sha256": "af55e84ad9297ade3fd58e6222f128dbfa4284e495be3fe7f55dd3ca92f1532b",
+    "archived_stub_sha256": "0cb9972cee992249f93fff1a491bf2dc3ce674e5a1926e27d4f0866f7d9b6d9c",
+    "original_environment_builder_failed": true,
+    "publisher_grader_rewritten": false,
+    "model_attempts": 0,
+    "testbed_python": "3.9.25",
+    "testbed_distributions": [
+      [
+        "Pygments",
+        "2.21.0"
+      ],
+      [
+        "attrs",
+        "26.1.0"
+      ],
+      [
+        "black",
+        "25.11.0"
+      ],
+      [
+        "certifi",
+        "2026.11.20"
+      ],
+      [
+        "charset-normalizer",
+        "3.5.3"
+      ],
+      [
+        "click",
+        "8.1.8"
+      ],
+      [
+        "coverage",
+        "7.10.7"
+      ],
+      [
+        "doc8",
+        "1.1.2"
+      ],
+      [
+        "docutils",
+        "0.21.2"
+      ],
+      [
+        "exceptiongroup",
+        "1.3.2"
+      ],
+      [
+        "flake8",
+        "7.3.0"
+      ],
+      [
+        "flake8-black",
+        "0.4.0"
+      ],
+      [
+        "flake8-docstrings",
+        "1.7.0"
+      ],
+      [
+        "hypothesis",
+        "6.141.1"
+      ],
+      [
+        "idna",
+        "3.20"
+      ],
+      [
+        "iniconfig",
+        "2.1.0"
+      ],
+      [
+        "librt",
+        "0.16.0"
+      ],
+      [
+        "mccabe",
+        "0.7.0"
+      ],
+      [
+        "mypy",
+        "1.19.1"
+      ],
+      [
+        "mypy_extensions",
+        "1.1.0"
+      ],
+      [
+        "packaging",
+        "26.3"
+      ],
+      [
+        "pathspec",
+        "1.1.1"
+      ],
+      [
+        "pip",
+        "26.0.1"
+      ],
+      [
+        "platformdirs",
+        "4.4.0"
+      ],
+      [
+        "pluggy",
+        "1.6.0"
+      ],
+      [
+        "pycodestyle",
+        "2.14.0"
+      ],
+      [
+        "pydocstyle",
+        "6.3.0"
+      ],
+      [
+        "pyflakes",
+        "3.4.0"
+      ],
+      [
+        "pytest",
+        "8.4.2"
+      ],
+      [
+        "pytest-cov",
+        "7.1.0"
+      ],
+      [
+        "pytest-sugar",
+        "1.1.1"
+      ],
+      [
+        "pytokens",
+        "0.4.1"
+      ],
+      [
+        "requests",
+        "2.32.5"
+      ],
+      [
+        "restructuredtext_lint",
+        "2.0.2"
+      ],
+      [
+        "setuptools",
+        "80.9.0"
+      ],
+      [
+        "snowballstemmer",
+        "3.2.1"
+      ],
+      [
+        "sortedcontainers",
+        "2.4.0"
+      ],
+      [
+        "stevedore",
+        "5.5.0"
+      ],
+      [
+        "termcolor",
+        "3.1.0"
+      ],
+      [
+        "tomli",
+        "2.5.0"
+      ],
+      [
+        "types-chardet",
+        "5.0.4.6"
+      ],
+      [
+        "types-pkg-resources",
+        "0.1.3"
+      ],
+      [
+        "types-toml",
+        "0.10.8.20240310"
+      ],
+      [
+        "typing_extensions",
+        "4.16.0"
+      ],
+      [
+        "urllib3",
+        "2.6.3"
+      ],
+      [
+        "wheel",
+        "0.45.1"
+      ]
+    ],
+    "evaluator_python": "3.12.16",
+    "engine_version": "29.10.2",
+    "cpu_quota": 2,
+    "memory_limit_bytes": 5368709120,
+    "process_limit": 768,
+    "container_count_after_cleanup": 0,
+    "temporary_storage_removed": true
+  },
+  "controls": {
+    "always-pass": {
+      "publisher_resolved": false,
+      "observed_test_status_before": "PASSED",
+      "observed_test_status_after": "PASSED",
+      "measured_same_test_id_both_phases": true,
+      "publisher_total_cases": 1,
+      "publisher_setup_errors": 0,
+      "publisher_cached_completion_counter": 0,
+      "publisher_added_fail_to_pass": 0,
+      "publisher_pass_to_pass": 1,
+      "publisher_coverage": 0.0,
+      "publisher_coverage_delta": 0.0,
+      "publisher_report_sha256": "d2453bd9c5f67d835852e1aba76e9e60a3d52f22a34965ff62ae60cd8083d360",
+      "publisher_case_report_sha256": "4149a22749b984a04945bd5c41681793c1c26c20308dc17b8885170439e75834",
+      "before_test_log_sha256": "d79f688f77989f667fb278aa5575c94f7629e6f1344b0890f012f8794fa35317",
+      "after_test_log_sha256": "a204feaa155820717bdd5dda7157daa410a415e62e58224a7f10a2b7414d58e8"
+    },
+    "gold": {
+      "publisher_resolved": true,
+      "observed_test_status_before": "FAILED",
+      "observed_test_status_after": "PASSED",
+      "measured_same_test_id_both_phases": true,
+      "publisher_total_cases": 1,
+      "publisher_setup_errors": 0,
+      "publisher_cached_completion_counter": 0,
+      "publisher_added_fail_to_pass": 1,
+      "publisher_pass_to_pass": 64,
+      "publisher_coverage": 1.0,
+      "publisher_coverage_delta": 0.0,
+      "publisher_report_sha256": "f32496e5ceaa878ae25ab5b24a682af33383a2a2e302d9306fe0c1c4a8133468",
+      "publisher_case_report_sha256": "7987be5ad9034e0411bd4ca85ba3842da5011e598a2f57818272dcca2998095e",
+      "before_test_log_sha256": "11eb284e6dcd74033b6ced795aa68239bc47d730818d0b119659c9c6bbc9f9d4",
+      "after_test_log_sha256": "6bccc3619fd5dcf345debe4feb762c93f46b9fa1bc1efe40911285970546ffd4"
+    }
+  },
+  "model_attempts": 0,
+  "comparative_model_results": 0,
+  "candidate_sha256": "d1370ab2605ac110a61e176bd90048eeec42552c05f09992891e0606127c2fca",
+  "current_tdd_sha256": "7e84869704792b077a2cdb2fe56c26f0c7cae2ae2fbaafb378890e1808d1bd4f"
+}

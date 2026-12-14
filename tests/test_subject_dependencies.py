@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+from contextlib import contextmanager
 from importlib.util import find_spec
 from pathlib import Path
 
@@ -152,6 +153,18 @@ def setup(tmp_path, monkeypatch, specification):
         path.write_bytes(b"admitted unit fixture")
     monkeypatch.setattr(dependencies, "installer_identity", lambda path: {"version": "fixture"})
     calls = []
+    observed_scratch = []
+
+    @contextmanager
+    def temporary_trial_paths():
+        scratch = tmp_path / "installer-scratch"
+        scratch.mkdir()
+        try:
+            yield scratch / "workspace", scratch / "controller"
+        finally:
+            scratch.rmdir()
+
+    monkeypatch.setattr(dependencies, "temporary_trial_paths", temporary_trial_paths)
 
     def capture(item, archive_dir):
         calls.append(("capture", archive_dir))
@@ -160,7 +173,8 @@ def setup(tmp_path, monkeypatch, specification):
     def phase(output, label, argv, environment):
         calls.append((label, argv))
         assert "UNSELECTED_CREDENTIAL" not in environment and "PYTHONPATH" not in environment
-        assert Path(environment["HOME"]).is_relative_to(output)
+        home = Path(environment["HOME"])
+        assert home.name == "profile" and not home.is_relative_to(output)
         if label == "install":
             assert all(
                 flag in argv for flag in ("--offline", "--no-config", "--no-cache", "--require-hashes", "--no-index")
@@ -168,7 +182,9 @@ def setup(tmp_path, monkeypatch, specification):
             assert "--cache-dir" not in argv
             assert argv[0] == str(installer) and argv[argv.index("--python") + 1] == str(python)
             scratch = Path(environment["TEMP"])
-            assert scratch.parent == output / "private/temporary" and environment["TMP"] == str(scratch)
+            assert not scratch.is_relative_to(output) and environment["TMP"] == str(scratch)
+            assert scratch.parent.parent == home.parent
+            observed_scratch.append(scratch)
             (scratch / "unfinished-cache").write_bytes(b"fixture residue")
             target = Path(argv[argv.index("--target") + 1])
             target.mkdir()
@@ -177,6 +193,7 @@ def setup(tmp_path, monkeypatch, specification):
             assert argv[:3] == [str(python), "-I", "-B"]
             assert "--require-package-imports" in argv
             assert not list(Path(environment["TEMP"]).iterdir())
+            assert observed_scratch and all(not path.exists() for path in observed_scratch)
             package_input = argv[argv.index("--packages") + 1]
             assert Path(package_input).samefile(output / "packages")
             assert package_input.startswith("\\\\?\\") is (os.name == "nt")
@@ -201,7 +218,7 @@ def setup(tmp_path, monkeypatch, specification):
     return python, installer, tmp_path / ".venv/setup", calls
 
 
-def test_normal_install_uses_only_explicit_inputs_and_private_profiles(specification, setup):
+def test_normal_install_uses_only_explicit_inputs_and_private_profiles(specification, setup, tmp_path):
     python, installer, output, calls = setup
     raw = json.dumps(specification).encode()
     receipt = dependencies.prepare(raw, python, installer, output)
@@ -209,13 +226,15 @@ def test_normal_install_uses_only_explicit_inputs_and_private_profiles(specifica
     assert (output / "specification.json").read_bytes() == raw
     assert receipt["specification_sha256"] == sha256(raw)
     assert [call[0] for call in calls] == ["capture", "install", "check"]
-    assert not list((output / "private/temporary").iterdir())
+    assert not (tmp_path / "installer-scratch").exists()
     with pytest.raises(FileExistsError):
         dependencies.prepare(raw, python, installer, output)
 
 
 @pytest.mark.parametrize("failure", [ValueError, KeyboardInterrupt])
-def test_install_cleans_its_temporary_cache_when_the_process_fails(specification, setup, monkeypatch, failure):
+def test_install_cleans_its_temporary_cache_when_the_process_fails(
+    specification, setup, monkeypatch, failure, tmp_path
+):
     python, installer, output, calls = setup
     phase = dependencies._phase
 
@@ -227,7 +246,7 @@ def test_install_cleans_its_temporary_cache_when_the_process_fails(specification
     with pytest.raises(failure, match="owned installer interrupted"):
         dependencies.prepare(json.dumps(specification).encode(), python, installer, output)
     assert [call[0] for call in calls] == ["capture", "install"]
-    assert not list((output / "private/temporary").iterdir())
+    assert not (tmp_path / "installer-scratch").exists()
     assert (output / "specification.json").is_file()
     assert not (output / "receipt.json").exists()
 
@@ -301,11 +320,15 @@ def test_space_budget_reaches_both_owned_setup_phases(specification, setup, tmp_
     def monitored(output, label, argv, environment, *, space_budget):
         assert space_budget is budget
         space_budget.require_available()
+        if label == "install":
+            assert Path(environment["TEMP"]).parent.parent.parent == tmp_path
         phases.append(label)
         return original(output, label, argv, environment)
 
     monkeypatch.setattr(dependencies, "_phase", monitored)
-    dependencies.prepare(json.dumps(specification).encode(), python, installer, output, space_budget=budget)
+    dependencies.prepare(
+        json.dumps(specification).encode(), python, installer, output, space_budget=budget, installer_scratch=tmp_path
+    )
     assert phases == ["install", "check"] and budget.record()["polls"] >= 5
     assert calls[0][0] == "capture"
 

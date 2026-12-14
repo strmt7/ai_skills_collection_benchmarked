@@ -217,6 +217,7 @@ class Api:
 def test_review_gaps_page_uses_literal_committed_sources_and_matching_ranges(tmp_path: Path) -> None:
     scope = "tools[portable]"
     first, complete, last = (f"{scope}/{name}.py" for name in ("a", "b", "c"))
+    guide = f"{scope}/notes.md"
     blob = b"first\nsecond\nthird\nfourth\nfifth\nsixth"
     digest = hashlib.sha256(blob).hexdigest()
     review_path = "artifacts/review.json"
@@ -227,6 +228,7 @@ def test_review_gaps_page_uses_literal_committed_sources_and_matching_ranges(tmp
                 {"path": first, "sha256": digest, "first_line": 2, "last_line": 3},
                 {"path": first, "sha256": "0" * 64, "first_line": 1, "last_line": 6},
                 {"path": complete, "sha256": digest, "first_line": 1, "last_line": 6},
+                {"path": guide, "sha256": digest, "first_line": 2, "last_line": 5},
             ]
         }
     ).encode()
@@ -243,7 +245,8 @@ def test_review_gaps_page_uses_literal_committed_sources_and_matching_ranges(tmp
         last: blob,
         f"{scope}/empty.py": b"",
         f"{scope}/binary.py": b"\x00",
-        f"{scope}/notes.md": b"read me\n",
+        guide: blob,
+        f"{scope}/other.pdf": b"%PDF-1.6\n\x00",
         "toolsp/unrelated.py": blob,
         review_path: review,
         INDEX: index,
@@ -258,6 +261,7 @@ def test_review_gaps_page_uses_literal_committed_sources_and_matching_ranges(tmp
     commit = _fixture_git(tmp_path, "rev-parse", "HEAD").decode().strip()
     oid = _fixture_git(tmp_path, "rev-parse", f"{commit}:{first}").decode().strip()
     (tmp_path / first).write_bytes(b"workspace edits cannot change the report\n")
+    (tmp_path / guide).write_bytes(b"Uncommitted guide text.\n")
 
     page = report.review_gaps(commit, scope, root=tmp_path, limit=1)
     assert page == {
@@ -273,6 +277,15 @@ def test_review_gaps_page_uses_literal_committed_sources_and_matching_ranges(tmp
     assert next_page["next_after"] is None
     assert [(row["path"], row["unreviewed_ranges"]) for row in next_page["files"]] == [(last, [[1, 6]])]
     assert report.review_gaps(commit, complete, root=tmp_path)["files"] == []
+    assert report.review_gaps(commit, guide, root=tmp_path)["files"] == []
+
+    text_page = report.review_gaps(commit, scope, root=tmp_path, limit=1, after=last, include_other_text=True)
+    assert text_page["include_other_text"] is True
+    assert text_page["next_after"] is None
+    assert text_page["files"] == [
+        {"path": guide, "git_blob": oid, "sha256": digest, "lines": 6, "unreviewed_ranges": [[1, 1], [6, 6]]}
+    ]
+    assert report.review_gaps(commit, scope, root=tmp_path, after=guide, include_other_text=True)["files"] == []
     with pytest.raises(ValueError, match="cursor is outside"):
         report.review_gaps(commit, scope, root=tmp_path, after="toolsp/unrelated.py")
     with pytest.raises(ValueError, match="path is absent"):

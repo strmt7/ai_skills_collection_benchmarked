@@ -7,6 +7,19 @@ use it. [Catalog](catalog/index.md) · [Selected skills](selected-skills.md) · 
 
 ## Use the collection from a checkout
 
+### Clone on Windows
+
+Enable long paths for this checkout before Git writes its files.
+
+```powershell
+git clone --config core.longpaths=true https://github.com/strmt7/ai_skills_collection_benchmarked.git
+Set-Location ai_skills_collection_benchmarked
+```
+
+[Git for Windows long paths](https://gitforwindows.org/git-cannot-create-a-file-or-directory-with-a-long-path.html)
+
+### Clone on Linux
+
 ```sh
 git clone https://github.com/strmt7/ai_skills_collection_benchmarked.git
 cd ai_skills_collection_benchmarked

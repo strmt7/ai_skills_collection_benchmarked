@@ -47,20 +47,22 @@ list to choose code to read and test. [Python AST reference](https://docs.python
 
 ## Find unreviewed source ranges
 
-Choose an exact commit and a repository-relative source path. Start with a
+Choose an exact commit and a repository-relative path. Start with a
 small directory or a single file. The report lists each committed Git blob and
 SHA-256 and shows which inclusive line ranges still lack matching review evidence.
 
 ```sh
 revision=$(git rev-parse HEAD)
 python tools/report_code_review_coverage.py --revision "$revision" --review-gaps tools --limit 3
+python tools/report_code_review_coverage.py --revision "$revision" --review-gaps AGENTS.md --include-other-text
 ```
 
-If `next_after` contains a path, pass it with `--after` and use the same
-revision and scope. Empty file lists mean this page has no uncovered source
-lines. The command uses the source and build configuration scope of the
-inventory. The separate `--reviewed --summary` report counts all matching
-review receipts, including prose that those receipts cover. Both reports load
+The default checks source and build configuration. Use `--include-other-text`
+for instructions, skill guides, and other tracked UTF-8 files. If `next_after`
+contains a path, pass it with `--after` using the same revision, path and text
+option. An empty file list means this page has no uncovered lines in the chosen
+scope. The separate `--reviewed --summary` report counts all matching review
+receipts, including prose that those receipts cover. Both reports load
 qualification data through one Git object reader and verify the exact committed
 digests. The measured current and historical controls kept the same report bytes.
 [Git tree format](https://git-scm.com/docs/git-ls-tree) · [Git batch protocol](https://git-scm.com/docs/git-cat-file) · [Review method](skill-improvement-method.md)
