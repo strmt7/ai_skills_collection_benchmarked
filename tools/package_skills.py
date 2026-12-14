@@ -22,15 +22,16 @@ from typing import Any
 
 import _package_citations as citations
 import _package_library as library_layout
+import _package_search
 import build_catalog
 import yaml
 from _bootstrap_paths import publish_fresh_directory
 from _lib_b.frontmatter_utils import parse
 from _lib_b.source_lock import GITHUB_HTTPS, canonical_origin, normalize_origin
 from _overlay_inventory import MANIFEST_PATH as OVERLAY_MANIFEST
-from _overlay_inventory import committed_overlay, verified_overlay_files
+from _overlay_inventory import committed_overlay, has_supported_manifest_version, verified_overlay_files
 from _skill_risk import audit_record
-from _source_admission import require_admitted_source
+from _source_admission import require_admitted_source, require_admitted_sources
 from _source_history import HISTORY_PATH, version_records
 from _trial_protocol import relative_path
 from _trial_transcript import strict_json
@@ -428,8 +429,8 @@ def selected_rows(
         If selection is empty, an ID has ambiguous or missing records, or its
         committed source identity fails admission.
     """
-    catalog: list[dict[str, Any]] = json.loads(git_bytes(root, "show", f"{revision}:data/skills_catalog.json"))
-    lock = json.loads(git_bytes(root, "show", f"{revision}:data/source_lock.json"))
+    catalog: list[dict[str, Any]] = strict_json(git_bytes(root, "show", f"{revision}:data/skills_catalog.json"))
+    lock = strict_json(git_bytes(root, "show", f"{revision}:data/source_lock.json"))
     selected = {row["id"] for row in catalog} if identifiers is None else set(identifiers)
     catalog_matches: dict[str, list[dict[str, Any]]] = {identifier: [] for identifier in selected}
     locked_matches: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {identifier: [] for identifier in selected}
@@ -459,10 +460,10 @@ def selected_rows(
             source["selected_ref"],
         ):
             raise ValueError(f"Catalog entry differs from its source lock: {identifier}")
-        require_admitted_source(root, source["repo"], source["commit_sha"])
         rows.append((entry, source))
     if not rows:
         raise ValueError("Select at least one catalog skill")
+    require_admitted_sources(root, ((source["repo"], source["commit_sha"]) for _, source in rows))
     return rows
 
 
@@ -695,7 +696,7 @@ def _source_upstream(skill: dict[str, Any]) -> str | None:
 
 
 def _select_maintained(
-    root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]]
+    root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]], *, portable_subset: bool = False
 ) -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
     """Bind each maintained package to its recorded source and ZIP routes.
 
@@ -707,6 +708,9 @@ def _select_maintained(
         Commit carrying the overlay manifest and source history.
     rows : list
         Selected catalog entries paired with their committed source locks.
+    portable_subset : bool
+        For discovery only, select the declared portable overlays among the rows.
+        Export always requires a portable overlay for every requested ID.
 
     Returns
     -------
@@ -719,6 +723,17 @@ def _select_maintained(
         If the source, layout, provenance or license differs from its declaration.
     """
     manifest = strict_json(git_bytes(root, "show", f"{revision}:{OVERLAY_MANIFEST}").decode("utf-8"))
+    if portable_subset:
+        if not has_supported_manifest_version(manifest) or not isinstance(manifest.get("skills"), list):
+            raise ValueError("Invalid maintained package manifest")
+        ids = {
+            item["skill_id"]
+            for item in manifest["skills"]
+            if PurePosixPath(item["overlay_path"]).parent.as_posix() == MAINTAINED_ROOT
+        }
+        rows = [row for row in rows if row[0]["id"] in ids]
+        if len(rows) != len(ids):
+            raise ValueError("Maintained package is missing from the catalog")
     selected = [(entry, locked, committed_overlay(manifest, entry["id"])) for entry, locked in rows]
     history = {}
     if any(entry["commit_sha"] != item["source_commit"] for entry, _, item in selected):
@@ -875,20 +890,19 @@ def _source_references(source: bytes, folder: str, files: dict[str, Any]) -> lis
     return ["Packaged references for `{baseDir}` links", "", *links, ""] if links else []
 
 
-def _mirror_findings(
+def _mirror_audits(
     root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]]
-) -> dict[str, list[str]]:
-    """Render the selected mirrors' committed findings as offline plain text.
+) -> dict[str, dict[str, Any]]:
+    """Verify the selected mirror findings against the committed catalog.
 
     The archive may be assembled with unpublished edits in the checkout.
     Read the audit once from the same commit as the catalog and wrappers.
-    Keep missing paths and other source-derived details literal in Markdown.
     """
     audit = strict_json(git_bytes(root, "show", f"{revision}:data/skill_risk_audit.json"))
     if audit["audit_version"] != 1 or not isinstance(audit["skills"], list):
         raise ValueError("Unsupported mirror audit format")
     entries = {entry["id"]: entry for entry, _ in rows}
-    notes: dict[str, list[str]] = {}
+    records: dict[str, dict[str, Any]] = {}
     for record in audit["skills"]:
         identity = record["skill_id"]
         if identity not in entries:
@@ -898,13 +912,58 @@ def _mirror_findings(
         if not isinstance(findings, list):
             raise ValueError(f"{identity}: invalid mirror audit findings")
         expected = audit_record(entry, findings)
-        if identity in notes or record != expected:
+        if identity in records or record != expected:
             raise ValueError(f"{identity}: duplicate or mismatched mirror audit")
+        records[identity] = expected
+    if missing := entries.keys() - records.keys():
+        raise ValueError(f"Missing mirror audit for {', '.join(sorted(missing))}")
+    return records
+
+
+def _mirror_findings(
+    root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]]
+) -> dict[str, list[str]]:
+    """Render the admitted findings as literal offline text for the ZIP."""
+    notes = {}
+    for identity, expected in _mirror_audits(root, revision, rows).items():
+        findings = expected["findings"]
         lines = [f"    [{item['severity']}] {' '.join(item['detail'].split())}" for item in findings]
         notes[identity] = [f"Static audit `{expected['risk_level']}`", "", *lines]
-    if missing := entries.keys() - notes.keys():
-        raise ValueError(f"Missing mirror audit for {', '.join(sorted(missing))}")
     return notes
+
+
+def find(root: Path, query: str, *, maintained: bool = False, limit: int = 5, offset: int = 0) -> dict[str, Any]:
+    """Look up package metadata at a single HEAD without reading skill payloads."""
+    revision = _resolve_package_commit(root, "HEAD")
+    rows = selected_rows(root, revision, None)
+    audits = _mirror_audits(root, revision, rows)
+    packages = _select_maintained(root, revision, rows, portable_subset=True)
+    entries = []
+    for entry, _ in rows:
+        identity = entry["id"]
+        overlay = None
+        if identity in packages:
+            item, details = packages[identity]
+            overlay = {
+                "install_name": PurePosixPath(item["overlay_path"]).name,
+                "entrypoint": details["maintained_entrypoint"],
+                "performance_status": details["performance_status"],
+            }
+        entries.append(
+            {
+                **{
+                    key: entry[key]
+                    for key in ("id", "name", "category", "description", "source_repo", "agent_ready_path")
+                },
+                "install_name": build_catalog.agent_ready_name(entry["install_name"]),
+                "mirror_risk": audits[identity]["risk_level"],
+                "maintained": overlay,
+            }
+        )
+    return {
+        "collection_commit": revision,
+        **_package_search.page(entries, query, maintained=maintained, limit=limit, offset=offset),
+    }
 
 
 def assemble(
@@ -1516,6 +1575,7 @@ def export(
     linux_cocoindex: bool = False,
     maintained: bool = False,
     library: bool = False,
+    expect_commit: str | None = None,
 ) -> dict[str, Any]:
     """Export selected skills from the current committed collection revision.
 
@@ -1533,6 +1593,9 @@ def export(
         Export each selected ID's committed maintained package when true.
     library : bool
         Expose one discovery skill and a paged index for on-demand access.
+
+    expect_commit : str or None
+        If supplied, stop before staging unless HEAD matches the discovery result.
 
     Returns
     -------
@@ -1552,6 +1615,8 @@ def export(
     if output.suffix.lower() != ".zip" or output.is_symlink() or output.exists():
         raise ValueError("Choose a new .zip output file")
     revision = _resolve_package_commit(root, "HEAD")
+    if expect_commit is not None and revision != expect_commit:
+        raise ValueError("HEAD differs from the expected collection commit. Repeat find before exporting.")
     with _stage_beside(output, ".skill-package-") as scratch:
         package = Path(scratch) / "package.zip"
         assemble(
@@ -1574,16 +1639,22 @@ def export(
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Declare the package export, verification and extraction operations.
+    """Declare discovery, export, verification and extraction operations.
 
     Returns
     -------
     argparse.ArgumentParser
-        Parser with the three package operations and their required arguments.
+        Parser with the package operations and their required arguments.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     operation = parser.add_subparsers(dest="operation", required=True)
+    lookup = operation.add_parser("find", help="Find skill IDs, installed names and mirror findings before export")
+    lookup.add_argument("query", nargs="?", default="", help="Exact ID, installed name or quoted keywords")
+    lookup.add_argument("--maintained", action="store_true", help="Only show skills with portable maintained packages")
+    lookup.add_argument("--limit", type=int, default=5, help="Results per page, 1 to 25 (default 5)")
+    lookup.add_argument("--offset", type=int, default=0, help="Skip this many matches")
     builder = operation.add_parser("export", help="Export selected published skills into a new ZIP")
+    builder.add_argument("--expect-commit", help="Require the full collection_commit returned by find")
     builder.add_argument("--skill", action="append", help="Exact catalog skill ID. Repeat to select more.")
     builder.add_argument(
         "--library", action="store_true", help="Expose one library skill. Omit --skill to include all original mirrors."
@@ -1618,7 +1689,7 @@ def main(argv: list[str] | None = None) -> int:
     -------
     int
         Zero on success or one for reported operation errors. Success prints
-        the archive report as JSON. Operation errors go to standard error.
+        the operation result as JSON. Operation errors go to standard error.
         Argument parsing uses argparse's usual exit behavior.
     """
     parser = build_parser()
@@ -1626,7 +1697,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.operation == "export" and not args.skill and (not args.library or args.maintained):
         parser.error("--skill is required unless exporting a library of all original mirrors")
     try:
-        if args.operation == "export":
+        if args.operation == "find":
+            result = find(ROOT, args.query, maintained=args.maintained, limit=args.limit, offset=args.offset)
+        elif args.operation == "export":
             result = export(
                 ROOT,
                 args.skill,
@@ -1634,6 +1707,7 @@ def main(argv: list[str] | None = None) -> int:
                 linux_cocoindex=args.linux_cocoindex,
                 maintained=args.maintained,
                 library=args.library,
+                expect_commit=args.expect_commit,
             )
         elif args.operation == "extract":
             result = extract(args.package, args.destination)

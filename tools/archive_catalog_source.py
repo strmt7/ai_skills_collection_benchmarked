@@ -13,10 +13,11 @@ from typing import Any
 
 import _catalog_publication as publication
 import build_catalog
-from _source_history import historical_versions
+from _source_history import HISTORY_PATH, historical_index, historical_versions, validate_entry, version_records
+from _trial_transcript import strict_json
 
 ROOT = Path(__file__).resolve().parents[1]
-INDEX = "data/catalog_source_history.json"
+INDEX = HISTORY_PATH
 
 
 def git_bytes(root: Path, *arguments: str) -> bytes:
@@ -42,8 +43,13 @@ def resolve_catalog_revision(root: Path, revision: str) -> str:
     path = publication.checked_path(root, "data/history-rewrite-map.json")
     if not path.is_file() or path.stat().st_size > 1024 * 1024:
         raise ValueError("recorded catalog commit is unavailable and no bounded rewrite map exists")
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict) or data.get("schema_version") != 1 or not isinstance(data.get("commits"), list):
+    data = strict_json(path.read_text(encoding="utf-8"))
+    if (
+        not isinstance(data, dict)
+        or type(data.get("schema_version")) is not int
+        or data["schema_version"] != 1
+        or not isinstance(data.get("commits"), list)
+    ):
         raise ValueError("invalid history rewrite map")
     matches = [row for row in data["commits"] if isinstance(row, dict) and row.get("original") == revision]
     if len(matches) != 1:
@@ -86,6 +92,20 @@ def recorded_skill(root: Path, revision: str, entry: dict[str, Any]) -> bytes:
     return git_bytes(root, "show", object_name)
 
 
+def _published_rows(payload: bytes) -> dict[str, dict[str, Any]]:
+    """Require one unambiguous record per published catalog or scenario ID."""
+    rows = strict_json(payload)
+    if not isinstance(rows, list):
+        raise ValueError("published catalog and scenarios must be lists")
+    by_id = {}
+    for row in rows:
+        identity = row.get("id") if isinstance(row, dict) else None
+        if not isinstance(identity, str) or not identity.strip() or identity in by_id:
+            raise ValueError("published catalog and scenario identities must be nonempty and unique")
+        by_id[identity] = row
+    return by_id
+
+
 def archive(args: argparse.Namespace) -> dict[str, Any]:
     root = args.root.resolve()
     if not re.fullmatch(r"[0-9a-f]{40}", args.revision):
@@ -95,24 +115,10 @@ def archive(args: argparse.Namespace) -> dict[str, Any]:
     resolved_revision = resolve_catalog_revision(root, args.revision)
     catalog_bytes = git_bytes(root, "show", resolved_revision + ":data/skills_catalog.json")
     scenario_bytes = git_bytes(root, "show", resolved_revision + ":data/benchmark_scenarios.json")
-    catalog_rows = json.loads(catalog_bytes)
-    scenario_rows = json.loads(scenario_bytes)
-    catalog = {entry["id"]: entry for entry in catalog_rows}
-    scenarios = {item["id"]: item for item in scenario_rows}
-    if len(catalog) != len(catalog_rows) or len(scenarios) != len(scenario_rows):
-        raise ValueError("published catalog and scenario identities must be unique")
-    existing = historical_versions(root)
-    index_path = publication.checked_path(root, INDEX)
-    history: dict[str, Any] = (
-        json.loads(index_path.read_text(encoding="utf-8"))
-        if index_path.exists()
-        else {
-            "schema_version": 1,
-            "scope": "Published source metadata, assigned scenarios and exact SKILL bytes; not complete historical packages or reconstructed benchmark sessions.",
-            "versions": [],
-        }
-    )
-    known = {(item["entry"]["id"], item["entry"]["commit_sha"]): item for item in existing}
+    catalog = _published_rows(catalog_bytes)
+    scenarios = _published_rows(scenario_bytes)
+    history = historical_index(root)
+    known = {(item["entry"]["id"], item["entry"]["commit_sha"]): item for item in history["versions"]}
     if not args.notice.startswith("artifacts/source-notices/"):
         raise ValueError("reviewed notice must be inside artifacts/source-notices")
     notice_file = publication.checked_path(root, args.notice)
@@ -126,6 +132,8 @@ def archive(args: argparse.Namespace) -> dict[str, Any]:
         if skill_id not in catalog or catalog[skill_id]["source_repo"] != args.source_repo:
             raise ValueError(f"skill is absent from the selected published source: {skill_id}")
         entry = catalog[skill_id]
+        validate_entry(entry)
+        assigned = [scenarios[scenario_id] for scenario_id in entry["benchmark_scenarios"]]
         notice = {
             "path": args.notice,
             "source_path": args.notice_source_path,
@@ -141,6 +149,12 @@ def archive(args: argparse.Namespace) -> dict[str, Any]:
             previous = known[identity]
             if previous["entry"] != entry or hashlib.sha256(snapshot).hexdigest() != previous["skill_snapshot_sha256"]:
                 raise ValueError("historical source identity conflicts with an existing snapshot")
+            if "preserved_notice" in previous and previous["preserved_notice"] != notice:
+                raise ValueError("historical notice conflicts with the selected source")
+            if "scenarios" in previous and {item["id"]: item for item in previous["scenarios"]} != {
+                item["id"]: item for item in assigned
+            }:
+                raise ValueError("historical scenario definitions conflict with the selected revision")
             continue
         history["versions"].append(
             {
@@ -148,7 +162,7 @@ def archive(args: argparse.Namespace) -> dict[str, Any]:
                 "observed_catalog_revision": args.revision,
                 "observed_catalog_sha256": hashlib.sha256(catalog_bytes).hexdigest(),
                 "observed_scenarios_sha256": hashlib.sha256(scenario_bytes).hexdigest(),
-                "scenarios": [scenarios[scenario_id] for scenario_id in entry["benchmark_scenarios"]],
+                "scenarios": assigned,
                 "skill_snapshot": name,
                 "skill_snapshot_sha256": hashlib.sha256(snapshot).hexdigest(),
                 "preserved_notice": notice,
@@ -160,7 +174,8 @@ def archive(args: argparse.Namespace) -> dict[str, Any]:
         history["scope"] = (
             "Published source metadata, assigned scenarios and exact SKILL bytes; not complete historical packages or reconstructed benchmark sessions."
         )
-    outputs[INDEX] = (json.dumps(history, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    version_records(history)
+    outputs[INDEX] = (json.dumps(history, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
     drift = [
         name
         for name, content in outputs.items()

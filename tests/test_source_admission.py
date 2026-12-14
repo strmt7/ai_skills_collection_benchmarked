@@ -54,3 +54,21 @@ def test_hold_evidence_cannot_drift_escape_or_change_identity(tmp_path, mutation
     registry.write_text(json.dumps({"schema_version": 1, "holds": records}), encoding="utf-8")
     with pytest.raises(ValueError):
         admission.source_holds(tmp_path)
+
+
+def test_batch_validates_once_and_reloads_when_a_hold_changes(tmp_path, monkeypatch):
+    calls = []
+    read = admission.source_holds
+
+    def observe(root):
+        calls.append(root)
+        return read(root)
+
+    monkeypatch.setattr(admission, "source_holds", observe)
+    selection = [("other/repo", "b" * 40), ("owner/repo", "a" * 40)]
+    admission.require_admitted_sources(tmp_path, iter(selection))
+    assert calls == [tmp_path]
+    held_source(tmp_path)
+    with pytest.raises(ValueError, match="source admission held"):
+        admission.require_admitted_sources(tmp_path, iter(selection))
+    assert calls == [tmp_path, tmp_path]

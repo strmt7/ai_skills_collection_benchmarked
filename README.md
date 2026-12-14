@@ -24,8 +24,16 @@ repairs are separate choices.
 
 ## Use the collection
 
+Search by task from a Windows checkout, or [browse without installing tools](docs/catalog/index.md).
+
+```powershell
+.\dev.ps1 python tools/package_skills.py find "property testing"
+```
+
+[Read the results and choose a version](docs/installation.md#find-a-skill-before-exporting)
+
 - [Install and load a skill](docs/installation.md)
-- [Browse the catalog](docs/catalog/index.md) or [selected skills](docs/selected-skills.md)
+- [Browse selected skills](docs/selected-skills.md)
 - [Read the user guide](docs/README.md) for compact entrypoints and original skill mirrors
 
 ## Review the evidence

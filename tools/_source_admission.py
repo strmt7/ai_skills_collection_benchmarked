@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -49,7 +50,14 @@ def source_holds(root: Path) -> list[dict[str, Any]]:
     return data["holds"]
 
 
+def require_admitted_sources(root: Path, sources: Iterable[tuple[str, str]]) -> None:
+    """Check a batch against one fresh, verified snapshot of the local holds."""
+    held = {(item["source_repo"], item["source_commit"]): item["reason"] for item in source_holds(root)}
+    for repo, commit in sources:
+        if (repo, commit) in held:
+            raise ValueError(f"source admission held for {repo}@{commit}: {held[repo, commit]}")
+
+
 def require_admitted_source(root: Path, repo: str, commit: str) -> None:
-    for item in source_holds(root):
-        if (item["source_repo"], item["source_commit"]) == (repo, commit):
-            raise ValueError(f"source admission held for {repo}@{commit}: {item['reason']}")
+    """Check a single version with the same admission rules as a batch."""
+    require_admitted_sources(root, [(repo, commit)])

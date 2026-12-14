@@ -59,6 +59,12 @@ processes. Avoid persistent services or scheduled jobs for development.
 
 ## Source and evidence
 
+For package selection, use [catalog lookup](docs/installation.md#find-a-skill-before-exporting)
+to inspect a small set of matches. Check the original findings and any separate
+maintained instructions before choosing. Bind exports to the reviewed
+`collection_commit` with `--expect-commit`. A name match alone establishes
+neither suitability nor measured performance.
+
 Generate `included/skills/` from `data/source_lock.json` pins with only declared
 deterministic mirror transforms. Record upstream defects and develop verified
 changes in `included/improved/skills/` or `included/repaired/skills/`. Retain

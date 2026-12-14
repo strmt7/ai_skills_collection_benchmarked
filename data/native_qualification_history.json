@@ -1511,6 +1511,7 @@
         "docs/repository-architecture-review.md",
         "tests/test_package_skills.py",
         "tools/_overlay_inventory.py",
+        "tools/_source_history.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
       ]
@@ -2074,6 +2075,7 @@
         "docs/installation.md",
         "docs/repository-architecture-review.md",
         "tests/test_benchmark_artifacts.py",
+        "tools/archive_catalog_source.py",
         "tools/build_catalog.py",
         "tools/report_local_markdown_link_failures.py",
         "tools/validate_native_qualification_index.py",
@@ -3433,6 +3435,27 @@
       },
       "superseded_sources": [
         "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/portable-name-index/review.json",
+        "sha256": "e6f70cbd64152751014bd5adc4c24291bc47776d06a0b5bff80bc1d3eed6b84a"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-contract-guidance/review.json",
+        "sha256": "455af034d5f40274725d7635a5a8de7ecded1fd52c1c601f57f35eb00cb19a6e"
+      },
+      "superseded_sources": [
+        "AGENTS.md",
+        "README.md"
       ]
     }
   ]

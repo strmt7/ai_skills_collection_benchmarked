@@ -1,0 +1,182 @@
+{
+  "archive_controls": {
+    "duplicate_scenario_assignment": {
+      "before": {
+        "exit": 1,
+        "errors": [
+          "historical scenario definitions differ from recorded assignments"
+        ],
+        "history_written": true,
+        "snapshot_written": true,
+        "fixture_removed": true
+      },
+      "after": {
+        "exit": 1,
+        "errors": [
+          "source history requires scenario assignments"
+        ],
+        "history_written": false,
+        "snapshot_written": false,
+        "fixture_removed": true
+      }
+    },
+    "admitted_history_records": 15
+  },
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Committed package discovery, source history validation, admission and export parity. Exact lookup checks do not measure free-text relevance or model performance.",
+  "collection_base_commit": "68514d3e7f022aa33fdac8f3b8401c563effecd2",
+  "source_sha256": {
+    "AGENTS.md": "90a77974d731967870a3305ee543097fa6e99e66e05e370c188c36156aa66c76",
+    "README.md": "011df0b78b8a2890e691a2a4976432ca8cfab7a54c66ff1f7d4e1c18998dbe2b",
+    "docs/installation.md": "5d607f25da099b9fde1263abf232abd0763ed611cd2a3e249750ffe1af03bf25",
+    "tests/test_archive_catalog_source.py": "475388537e6e5a56d924b0b2d684bf37631a1ff05696b4ad7a34cd785bfc4e68",
+    "tests/test_package_search.py": "bfbe51253631cbc37e1aa874dafc459a7a61bc07e4502ae686d9a3b77e59ee53",
+    "tests/test_package_skills.py": "8915d86c991bde213baa375a569b20ffb39720d122a0af1c5c39c32f1e615681",
+    "tests/test_source_admission.py": "3c70626f9ae01b14e5e276a7a20063b30857257c09a349459f5d54b69c56e93c",
+    "tools/_package_search.py": "6dacb51fd056ae04c1a7ac913a0bad53769ce8f90f45f8217fd105f7b5719c63",
+    "tools/_source_admission.py": "f31316586dddb552455e5249b4a4b6aad2f897803d08b4fbb659a525f91d0474",
+    "tools/_source_history.py": "a555da2c343bbcaf72d3cefc15de85c81a4d0f0b17ee2bae3a924b59f1c1cac5",
+    "tools/archive_catalog_source.py": "9de201f97de1ae6b4cf49004f0472bebf0bbc2942c79b767014cafa6e31d619d",
+    "tools/package_skills.py": "fad58365734e77b0c61729edc6e350ea93f304822a482aad8459273ef86e0b34"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "fad58365734e77b0c61729edc6e350ea93f304822a482aad8459273ef86e0b34",
+      "first_line": 407,
+      "last_line": 467
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "fad58365734e77b0c61729edc6e350ea93f304822a482aad8459273ef86e0b34",
+      "first_line": 726,
+      "last_line": 751
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "fad58365734e77b0c61729edc6e350ea93f304822a482aad8459273ef86e0b34",
+      "first_line": 893,
+      "last_line": 966
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "fad58365734e77b0c61729edc6e350ea93f304822a482aad8459273ef86e0b34",
+      "first_line": 1641,
+      "last_line": 1734
+    },
+    {
+      "path": "tools/_source_admission.py",
+      "sha256": "f31316586dddb552455e5249b4a4b6aad2f897803d08b4fbb659a525f91d0474",
+      "first_line": 1,
+      "last_line": 63
+    },
+    {
+      "path": "tools/_package_search.py",
+      "sha256": "6dacb51fd056ae04c1a7ac913a0bad53769ce8f90f45f8217fd105f7b5719c63",
+      "first_line": 1,
+      "last_line": 53
+    },
+    {
+      "path": "tests/test_package_search.py",
+      "sha256": "bfbe51253631cbc37e1aa874dafc459a7a61bc07e4502ae686d9a3b77e59ee53",
+      "first_line": 1,
+      "last_line": 46
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "8915d86c991bde213baa375a569b20ffb39720d122a0af1c5c39c32f1e615681",
+      "first_line": 1186,
+      "last_line": 1238
+    },
+    {
+      "path": "tests/test_source_admission.py",
+      "sha256": "3c70626f9ae01b14e5e276a7a20063b30857257c09a349459f5d54b69c56e93c",
+      "first_line": 59,
+      "last_line": 74
+    },
+    {
+      "path": "tools/_source_history.py",
+      "sha256": "a555da2c343bbcaf72d3cefc15de85c81a4d0f0b17ee2bae3a924b59f1c1cac5",
+      "first_line": 1,
+      "last_line": 152
+    },
+    {
+      "path": "tools/archive_catalog_source.py",
+      "sha256": "9de201f97de1ae6b4cf49004f0472bebf0bbc2942c79b767014cafa6e31d619d",
+      "first_line": 89,
+      "last_line": 182
+    },
+    {
+      "path": "tests/test_archive_catalog_source.py",
+      "sha256": "475388537e6e5a56d924b0b2d684bf37631a1ff05696b4ad7a34cd785bfc4e68",
+      "first_line": 1,
+      "last_line": 69
+    },
+    {
+      "path": "tests/test_archive_catalog_source.py",
+      "sha256": "475388537e6e5a56d924b0b2d684bf37631a1ff05696b4ad7a34cd785bfc4e68",
+      "first_line": 226,
+      "last_line": 301
+    }
+  ],
+  "windows_controls": {
+    "python": "3.14.10",
+    "order": [
+      "base",
+      "revised",
+      "revised",
+      "base",
+      "base",
+      "revised",
+      "revised",
+      "base"
+    ],
+    "selection_ms": {
+      "base": [
+        2971.98,
+        2926.78,
+        2615.52,
+        3029.37
+      ],
+      "revised": [
+        126.31,
+        132.69,
+        135.16,
+        138.04
+      ]
+    },
+    "checked_ids": 673,
+    "maintained_portable": 34,
+    "blocking": 44,
+    "queries": 1380,
+    "libraries": {
+      "maintained": {
+        "collection_commit": "68514d3e7f022aa33fdac8f3b8401c563effecd2",
+        "skills": 34,
+        "files": 353,
+        "sha256": "df89715c5fc1a44ce7a8c7ae56129f048abdb53361b51ccb2bddf447e63ef676",
+        "linux_cocoindex": true,
+        "library": true,
+        "variant": "maintained"
+      },
+      "mirror": {
+        "collection_commit": "68514d3e7f022aa33fdac8f3b8401c563effecd2",
+        "skills": 673,
+        "files": 18490,
+        "sha256": "ba71905826b658434ff63d74c19dabf3c2cc42f57e23ca29f482d255fd10f2f2",
+        "linux_cocoindex": true,
+        "library": true,
+        "variant": "original"
+      }
+    }
+  },
+  "methodology": [
+    "The original archive command reported failure after publishing a duplicate scenario assignment. The new validation ran against the same malformed catalog in a disposable checkout, rejected it before staging and read all 15 existing versions.",
+    "At the base commit, page through all original skills in groups of 25. Compare ordered IDs with source-locked selection and labels with the committed static audit. Use the complete page set to rank each ID and each original or portable maintained install name. Verify the first result for every query.",
+    "Run selected_rows on all IDs in the recorded order using the base and candidate implementations in one process. Compare complete returned rows each time. Wall times include Git metadata and local admission checks. They exclude import, lookup ranking, audit rendering, archive assembly and verification.",
+    "Build original and maintained libraries with Linux support using each implementation on the same input commit. Verify every archive with the revised reader. Check each discovered installed name against the manifest and a nonempty packaged entrypoint. Both archive pairs had matching SHA-256 digests.",
+    "The recorded archive digests refer to the input commit and its runtime files. Exports from later commits carry their own revision identity."
+  ]
+}

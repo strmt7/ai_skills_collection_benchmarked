@@ -1,0 +1,53 @@
+"""Rank catalog metadata for a bounded, offline package lookup."""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from collections.abc import Iterable
+from typing import Any
+
+
+def _words(text: str) -> set[str]:
+    """Keep language suffixes such as C++ and C# while splitting slug separators."""
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    return set(re.findall(r"[^\W_]+(?:\+{1,2}|#)?", normalized))
+
+
+def page(entries: Iterable[dict[str, Any]], query: str, *, maintained: bool, limit: int, offset: int) -> dict[str, Any]:
+    """Match all query words and paginate in stable order, independent of input order."""
+    terms = _words(query)
+    if query and not terms:
+        raise ValueError("Enter at least one word or omit the query to browse")
+    if not 1 <= limit <= 25 or offset < 0:
+        raise ValueError("Use a limit of 1 to 25 and a nonnegative offset")
+    exact = query.strip().casefold()
+    hits = []
+    for item in entries:
+        overlay = item["maintained"]
+        if maintained and overlay is None:
+            continue
+        aliases = [item["install_name"]]
+        if overlay:
+            aliases.append(overlay["install_name"])
+        names = _words(" ".join([*aliases, item["name"]]))
+        if exact == item["id"].casefold():
+            rank = 0
+        elif exact in (alias.casefold() for alias in aliases):
+            rank = 1
+        elif exact == item["name"].casefold():
+            rank = 2
+        elif terms <= names:
+            rank = 3
+        elif terms <= names | _words(item["description"]) | _words(item["category"]) | _words(item["source_repo"]):
+            rank = 4
+        else:
+            continue
+        hits.append((rank, item["id"], item))
+    hits.sort(key=lambda hit: (hit[0], hit[1]))
+    end = offset + limit
+    return {
+        "total": len(hits),
+        "next_offset": end if end < len(hits) else None,
+        "matches": [item for _, _, item in hits[offset:end]],
+    }

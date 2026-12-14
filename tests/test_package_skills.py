@@ -1181,3 +1181,58 @@ def test_checkout_citations_leave_code_policy_and_remote_links_alone():
     ):
         with pytest.raises(ValueError, match="citation"):
             package_skills.citations.render(OVERLAY, OVERLAY + "/SKILL.md", ambiguous, "a" * 40)
+
+
+def test_find_and_export_bind_the_same_committed_package(published_source, tmp_path, monkeypatch, capsys):
+    _maintained_fixture(published_source, True)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    for path in ("data/skills_catalog.json", "data/skill_risk_audit.json", package_skills.OVERLAY_MANIFEST):
+        (published_source / path).write_bytes(b"private uncommitted changes")
+    assert package_skills.main(["find", "example-maintained", "--maintained"]) == 0
+    page = json.loads(capsys.readouterr().out)
+    (result,) = page["matches"]
+    assert page["total"] == 1 and page["next_offset"] is None
+    assert result["id"] == ENTRY["id"]
+    assert result["install_name"] == "example-skill"
+    assert result["mirror_risk"] == "likely_non_working"
+    assert result["maintained"] == {
+        "install_name": "example-maintained",
+        "entrypoint": f"{OVERLAY}/SKILL.md",
+        "performance_status": "unbenchmarked",
+    }
+    output = tmp_path / "verified.zip"
+    selection = ["export", "--skill", result["id"], "--maintained", "--output", str(output), "--expect-commit"]
+    assert package_skills.main([*selection, "0" * 40]) == 1
+    assert "HEAD differs" in capsys.readouterr().err and not output.exists()
+    assert package_skills.main([*selection, page["collection_commit"]]) == 0
+    assert package_skills.verify(output)["collection_commit"] == page["collection_commit"]
+
+
+def test_find_excludes_checkout_only_packages(published_source):
+    item = _maintained_fixture(published_source, False)
+    item["overlay_path"] = "included/repaired/skills/example"
+    manifest = package_skills.OVERLAY_MANIFEST
+    (published_source / manifest).write_bytes(package_skills.json_bytes({"manifest_version": 1, "skills": [item]}))
+    _commit_fixture_paths(published_source, [manifest])
+    assert package_skills.find(published_source, "example", maintained=True)["matches"] == []
+    (result,) = package_skills.find(published_source, ENTRY["id"])["matches"]
+    assert result["maintained"] is None
+
+
+@pytest.mark.parametrize(
+    "path", ["data/source_lock.json", "data/skill_risk_audit.json", package_skills.OVERLAY_MANIFEST]
+)
+def test_lookup_rejects_mismatched_metadata(published_source, path):
+    _maintained_fixture(published_source, False)
+    target = published_source / path
+    record = json.loads(target.read_bytes())
+    if path == "data/source_lock.json":
+        record["sources"][0]["skills"][0]["install_name"] = "wrong"
+    elif path == "data/skill_risk_audit.json":
+        record["skills"][0]["blocking_count"] = 0
+    else:
+        record["skills"][0]["source_file_sha256"] = "0" * 64
+    target.write_bytes(package_skills.json_bytes(record))
+    _commit_fixture_paths(published_source, [path])
+    with pytest.raises(ValueError, match="source lock|mirror audit|provenance"):
+        package_skills.find(published_source, "example")

@@ -8,7 +8,7 @@ import pytest
 from _source_history import resolve_version
 
 
-def published_source(tmp_path):
+def published_source(tmp_path, *, overrides=None):
     environment = {
         key: value for key, value in os.environ.items() if not key.startswith(("GIT_AUTHOR_", "GIT_COMMITTER_"))
     }
@@ -39,6 +39,8 @@ def published_source(tmp_path):
         "mirrored_path": "included/skills/example",
         "benchmark_scenarios": ["retired-scenario"],
     }
+    if overrides:
+        entry.update(overrides)
     data = tmp_path / "data"
     data.mkdir()
     (data / "skills_catalog.json").write_text(json.dumps([entry]), encoding="utf-8")
@@ -220,3 +222,80 @@ def test_duplicate_published_identity_cannot_be_archived(tmp_path, filename):
     assert archive.main(arguments) == 1
     assert not (tmp_path / "data/catalog_source_history.json").exists()
     assert not (tmp_path / "artifacts/source-history").exists()
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"benchmark_scenarios": []},
+        {"benchmark_scenarios": ["retired-scenario", "retired-scenario"]},
+        {"benchmark_scenarios": [["retired-scenario"]]},
+        {"source_path": "   "},
+        {"source_path": None},
+    ],
+)
+def test_archive_refuses_invalid_metadata_before_publication(tmp_path, overrides, capsys):
+    arguments, _, _ = published_source(tmp_path, overrides=overrides)
+    for extra in (["--check"], []):
+        assert archive.main([*arguments, *extra]) == 1
+        report = json.loads(capsys.readouterr().out)
+        assert not report["ok"] and report["errors"]
+        assert not (tmp_path / archive.INDEX).exists()
+        assert not (tmp_path / "artifacts/source-history").exists()
+
+
+def test_archive_conflict_preserves_the_previous_tree(tmp_path, monkeypatch):
+    arguments, _, _ = published_source(tmp_path)
+    assert archive.main(arguments) == 0
+    history = tmp_path / archive.INDEX
+    (snapshot,) = (tmp_path / "artifacts/source-history").rglob("SKILL.md")
+    before = history.read_bytes(), snapshot.read_bytes()
+    read = archive.git_bytes
+
+    def different_source(root, *args):
+        if args[0] == "show" and args[1].endswith(":data/benchmark_scenarios.json"):
+            return b'[{"id":"retired-scenario","dataset_track_id":"changed"}]'
+        return read(root, *args)
+
+    monkeypatch.setattr(archive, "git_bytes", different_source)
+    assert archive.main(arguments) == 1
+    assert (history.read_bytes(), snapshot.read_bytes()) == before
+
+
+@pytest.mark.parametrize("defect", ["version", "duplicate-key", "missing-definitions", "digest", "blank", "repeated"])
+def test_historical_reader_rejects_ambiguous_evidence(tmp_path, defect):
+    arguments, _, _ = published_source(tmp_path)
+    assert archive.main(arguments) == 0
+    index = tmp_path / archive.INDEX
+    data = json.loads(index.read_bytes())
+    (version,) = data["versions"]
+    if defect == "version":
+        data["schema_version"] = True
+    elif defect == "missing-definitions":
+        del version["scenarios"]
+    elif defect == "digest":
+        version["observed_scenarios_sha256"] = int("2" * 64)
+    elif defect == "blank":
+        version["entry"]["benchmark_scenarios"] = [" "]
+        version["scenarios"][0]["id"] = " "
+    elif defect == "repeated":
+        version["entry"]["benchmark_scenarios"] *= 2
+    raw = json.dumps(data)
+    if defect == "duplicate-key":
+        raw = '{"schema_version": 1,' + raw[1:]
+    index.write_bytes(raw.encode())
+    with pytest.raises(ValueError):
+        resolve_version(tmp_path, None, "example", "a" * 40)
+    assert archive.main(arguments) == 1
+    assert index.read_bytes() == raw.encode()
+
+
+def test_check_refuses_an_unrecorded_notice_provenance(tmp_path):
+    arguments, _, _ = published_source(tmp_path)
+    assert archive.main(arguments) == 0
+    index = tmp_path / archive.INDEX
+    before = index.read_bytes()
+    arguments[arguments.index("--notice-source-path") + 1] = "OTHER-LICENSE"
+    assert archive.main([*arguments, "--check"]) == 1
+    assert archive.main(arguments) == 1
+    assert index.read_bytes() == before

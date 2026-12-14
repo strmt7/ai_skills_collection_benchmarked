@@ -35,6 +35,38 @@ cd ai_skills_collection_benchmarked
    resolve the source, resources, benchmark guide and required tool policy.
    [Mandatory agent tools](agent-tools.md)
 
+## Find a skill before exporting
+
+Search by task, installed name or catalog ID. For example, to find guidance
+on property testing, run one command from the collection checkout.
+
+```powershell
+.\dev.ps1 python tools/package_skills.py find "property testing"
+```
+
+On Linux, use the [locked environment](development.md#set-up-validation-from-a-fresh-clone)
+and run `python3 tools/package_skills.py find "property testing"`.
+
+- Read `description` and `mirror_risk` before choosing. Both describe the
+  original skill. Open `agent_ready_path` to inspect its wrapper. Check
+  [static findings](skill-risk-findings.md) for missing resources.
+- A `maintained` object gives the separate instructions and their installed
+  name. A null value means no portable maintained package is listed.
+  Use `find --maintained` to browse just the portable alternatives.
+- Copy the chosen `id` into `--skill` in the export command below. Add
+  `--maintained` to export the alternative. To keep the reviewed revision,
+  pass `--expect-commit <collection_commit>` with the full hash from the
+  lookup. If the checkout has advanced, repeat the lookup.
+
+Exact IDs and installed names come first. Keyword searches require all
+words across names, category, source repository and description. Case and
+slug separators do not matter. Omit the query to browse. The default page
+contains up to five results. Use `--limit` (1–25) and pass a non-null
+`next_offset` as `--offset` for the next page at the same commit.
+
+Lookup checks committed metadata and current source holds. Export verifies
+the selected package files. Neither operation measures task performance.
+
 <a name="export-a-portable-installation"></a>
 
 ## Export and verify a portable ZIP
