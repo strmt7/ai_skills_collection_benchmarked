@@ -24,11 +24,13 @@ def test_context_fixture_is_removed_and_diagnostics_retained(tmp_path, monkeypat
     output = tmp_path / ".venv" / "control"
     owned: list[Path] = []
 
-    def observe(cli, python, roots, destination, fixtures, *, git, shell):
-        owned.append(fixtures)
-        (fixtures / "workspace").mkdir()
-        (fixtures / "workspace" / "fixture.txt").write_bytes(b"owned workspace input")
-        (fixtures / "controller").mkdir()
+    def observe(cli, python, roots, destination, positive, baseline, *, git, shell):
+        for workspace, home in (positive, baseline):
+            assert workspace.parent == home.parent
+            owned.append(workspace.parent)
+            workspace.mkdir()
+            (workspace / "fixture.txt").write_bytes(b"owned workspace input")
+            home.mkdir()
         (destination / "capture.native").write_bytes(b"retained observation")
         assert not (destination / "qualification.json").exists()
         if failure:
@@ -41,7 +43,7 @@ def test_context_fixture_is_removed_and_diagnostics_retained(tmp_path, monkeypat
             controls.qualify(runtime, runtime, (tmp_path,), output, git=runtime)
     else:
         assert controls.qualify(runtime, runtime, (tmp_path,), output, git=runtime) == {"ok": True}
-    assert len(owned) == 1 and not owned[0].exists()
+    assert len(set(owned)) == 2 and not any(root.exists() for root in owned)
     assert (output / "capture.native").read_bytes() == b"retained observation"
     assert (output / "qualification.json").exists() is (not failure)
 

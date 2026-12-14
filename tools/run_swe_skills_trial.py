@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import tempfile
 from collections.abc import Mapping
 from contextlib import ExitStack
 from dataclasses import replace
@@ -118,9 +117,12 @@ def _run_controller(
         plan, task, runtime = (admitted[name] for name in ("plan", "task", "runtime"))
         if require_resource_budgets and plan.get("schema_version") != 3:
             raise ValueError("Public model execution requires schema-3 explicit write and storage budgets")
+        report["stage"] = "workspace"
+        write_json(output / "attempt.json", report)
+        workspace, controller_home = scratch.enter_context(temporary_trial_paths())
         storage_limits = StorageLimits.from_record(plan["storage_limits"]) if plan.get("schema_version") == 3 else None
         if storage_limits is not None:
-            setup_space = SpaceBudget(storage_limits, (output, Path(tempfile.gettempdir())))
+            setup_space = SpaceBudget(storage_limits, (output, workspace.parent))
             report["stage"] = "storage_preflight"
             write_json(output / "attempt.json", report)
             setup_space.require_available()
@@ -168,7 +170,6 @@ def _run_controller(
             raise ValueError("Native task and runtime image differ")
         report["stage"] = "workspace"
         write_json(output / "attempt.json", report)
-        workspace, controller_home = scratch.enter_context(temporary_trial_paths())
         initial = plan_handoff(admitted["before"], admitted["before"])
         sealed = seal(initial, admitted["tree"], output / "initial.tar")
         rebuilt = restore(initial, admitted["tree"], output / "initial.tar", sealed["archive_sha256"], workspace)
@@ -200,9 +201,7 @@ def _run_controller(
         report.update(stage="agent", workspace=str(workspace))
         write_json(output / "attempt.json", report)
         agent_space = (
-            SpaceBudget(storage_limits, (output, workspace, context.home, Path(tempfile.gettempdir())))
-            if storage_limits is not None
-            else None
+            SpaceBudget(storage_limits, (output, workspace, context.home)) if storage_limits is not None else None
         )
         resources: ProcessBudgetOptions = {}
         if plan.get("schema_version") in (2, 3):

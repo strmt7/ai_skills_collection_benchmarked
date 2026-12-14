@@ -943,7 +943,10 @@
         "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry/review.json",
         "sha256": "1798848a071da05b6b1d33ac623877693649f9cdc29536b65c3eda5805b99c6d"
       },
-      "superseded_sources": []
+      "superseded_sources": [
+        "tests/test_trial_context.py",
+        "tools/_trial_context.py"
+      ]
     },
     {
       "review": {
@@ -2602,7 +2605,8 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "tools/check_native_trial_readiness.py"
       ]
     },
     {
@@ -3028,7 +3032,9 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
-        "toolchains/bootstrap/README.md"
+        "tests/test_qualify_trial_context.py",
+        "toolchains/bootstrap/README.md",
+        "tools/qualify_trial_context.py"
       ]
     },
     {
@@ -3152,6 +3158,39 @@
         "docs/development-status.md",
         "tools/qualify_native_trial_boundary.py",
         "tools/run_swe_skills_trial.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-01/windows-trial-cleanup-retry-hosted/review.json",
+        "sha256": "096ad7953d0ee906a9b63e916df55d4cf116dbdcd156c88711f1c8fea9137148"
+      },
+      "superseded_sources": [
+        "tests/test_trial_context.py",
+        "tools/_trial_context.py",
+        "tools/_windows_trial_process.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/windows-agent-process-limit/review.json",
+        "sha256": "56d15e7043ca135b86cebb7c0500bb13bb6d70e5812fe84e4d04e62bc444615a"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py",
+        "tools/run_agent_trial.py",
+        "tools/run_swe_skills_trial.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/black-native-short-workspace-study/review.json",
+        "sha256": "6610c433949030f8396c600d7cd088bc7a518962d5eed7464abbe568f0212388"
+      },
+      "superseded_sources": [
+        "tools/_trial_context.py"
       ]
     }
   ]

@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "pinned_cli": "0.177.4",
+  "qualification": "Model-free scripted Windows shell and publisher controls",
+  "before": [
+    {
+      "workspace_units": 90,
+      "tool_temporary_directory_units": 115,
+      "tool_returns": [
+        {
+          "label": "foreground",
+          "native_output": "Chunk ID: a096b9\nWall time: 0.4348 seconds\nProcess exited with code 0\nOriginal token count: 5\nOutput:\nSHELL_READY_013E\r\n",
+          "result_sha256": "38f4f145a35e3830f6410145ffac1f9159519ed15668e55e9dccf03261ab7b45",
+          "original_result_sha256": "38f4f145a35e3830f6410145ffac1f9159519ed15668e55e9dccf03261ab7b45"
+        },
+        {
+          "label": "parser_error",
+          "native_output": "Chunk ID: 9ac07c\nWall time: 0.1999 seconds\nProcess exited with code 1\nOriginal token count: 48\nOutput:\nMissing closing ')' in expression.\r\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : MissingEndParenthesisInExpression\r\n \r\n",
+          "result_sha256": "8962580484ec4b9c3f738f18a3e00750dc5f4d8cfeb9e94d107a00520fd77242",
+          "original_result_sha256": "8962580484ec4b9c3f738f18a3e00750dc5f4d8cfeb9e94d107a00520fd77242"
+        },
+        {
+          "label": "native_exit",
+          "native_output": "Chunk ID: ae94f5\nWall time: 0.1406 seconds\nProcess exited with code 7\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "3a7182b7b336d53b4bfe31ba55c4821b8a6e403a90fe6e91a4835c481498bbad",
+          "original_result_sha256": "3a7182b7b336d53b4bfe31ba55c4821b8a6e403a90fe6e91a4835c481498bbad"
+        },
+        {
+          "label": "dependency",
+          "native_output": "Chunk ID: 91d5c9\nWall time: 0.7824 seconds\nProcess exited with code 0\nOriginal token count: 4\nOutput:\npytest 9.0.2\r\n",
+          "result_sha256": "0d58ee675c465cfd173d3b55ed695e0028482ce920cd4e85470582fb91e355ab",
+          "original_result_sha256": "0d58ee675c465cfd173d3b55ed695e0028482ce920cd4e85470582fb91e355ab"
+        },
+        {
+          "label": "yielded",
+          "native_output": "Chunk ID: b7916d\nWall time: 10.0068 seconds\nProcess running with session ID 14431\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "75d467744b0469099952d91de930545196ca7a2ac2ea0a660308c50aae92436e",
+          "original_result_sha256": "75d467744b0469099952d91de930545196ca7a2ac2ea0a660308c50aae92436e"
+        },
+        {
+          "label": "poll",
+          "native_output": "Chunk ID: 787410\nWall time: 4.9106 seconds\nProcess exited with code 0\nOriginal token count: 5\nOutput:\nSHELL_WAITED_542A\r\n",
+          "result_sha256": "7bf3eff94a34a8a76cd428539569f0e7759727759425a26b1f897929dea1726f",
+          "original_result_sha256": "7bf3eff94a34a8a76cd428539569f0e7759727759425a26b1f897929dea1726f"
+        },
+        {
+          "label": "explicit_nonlogin",
+          "native_output": "Chunk ID: b7d71c\nWall time: 0.1950 seconds\nProcess exited with code 0\nOriginal token count: 6\nOutput:\nSHELL_RECOVERED_845B\r\n",
+          "result_sha256": "6fc48c028e45e3118b549360397ba432bf4b27d707e23a167e582833292e78d5",
+          "original_result_sha256": "6fc48c028e45e3118b549360397ba432bf4b27d707e23a167e582833292e78d5"
+        },
+        {
+          "label": "tty",
+          "native_output": "Chunk ID: 87c678\nWall time: 0.2007 seconds\nProcess exited with code 0\nOriginal token count: 70\nOutput:\n\u001b[?9001h\u001b[?1004h\u001b[?25l\u001b[2J\u001b[m\u001b[HSHELL_TTY_26F3\u001b[?25h\r\n\u001b[?9001l\u001b[?1004l",
+          "result_sha256": "dacdaacea93223aed851e1c1f989ce82a742c745fa8319b76670512376853024",
+          "original_result_sha256": "af18b5e3ef9d118e22673e97a98e0fb44c12859b960a809aaa56eed4f57fc66f"
+        }
+      ],
+      "polled_session_id": 14431,
+      "duration_seconds": 18.87,
+      "qualification_sha256": "a67b8d33f234815535bf048ceba4bc8f9ded4fe5fb5a2825a03bfc56bfc85a42",
+      "transcript_sha256": "a158772bdd51d89ee1b60c9ca2c0c154b5f527186505f4e254a72856a1f241ad",
+      "owned_processes_after_cleanup": 0
+    },
+    {
+      "workspace_units": 170,
+      "tool_temporary_directory_units": 195,
+      "tool_returns": [
+        {
+          "label": "foreground",
+          "native_output": "Chunk ID: 9ec573\nWall time: 0.3263 seconds\nProcess exited with code 0\nOriginal token count: 5\nOutput:\nSHELL_READY_013E\r\n",
+          "result_sha256": "358ee3b3ee64422dfa004db5731cad727b5d901a8da6c09c33e641de5c0966ce",
+          "original_result_sha256": "358ee3b3ee64422dfa004db5731cad727b5d901a8da6c09c33e641de5c0966ce"
+        },
+        {
+          "label": "parser_error",
+          "native_output": "Chunk ID: 1df2dc\nWall time: 0.1074 seconds\nProcess exited with code 1\nOriginal token count: 48\nOutput:\nMissing closing ')' in expression.\r\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : MissingEndParenthesisInExpression\r\n \r\n",
+          "result_sha256": "ae2d7063bcbeb72d5fefc2e9c47184c3e23b1098bdf3c905b2bdb8226e4109e0",
+          "original_result_sha256": "ae2d7063bcbeb72d5fefc2e9c47184c3e23b1098bdf3c905b2bdb8226e4109e0"
+        },
+        {
+          "label": "native_exit",
+          "native_output": "Chunk ID: 8966e8\nWall time: 0.0916 seconds\nProcess exited with code 7\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "41ac65d5537fd254678cb9de5b96028a676e1684b6466e16c446b1194bbdbf81",
+          "original_result_sha256": "41ac65d5537fd254678cb9de5b96028a676e1684b6466e16c446b1194bbdbf81"
+        },
+        {
+          "label": "dependency",
+          "native_output": "Chunk ID: 2df801\nWall time: 0.5716 seconds\nProcess exited with code 0\nOriginal token count: 4\nOutput:\npytest 9.0.2\r\n",
+          "result_sha256": "e88a3035d2484b352daa4df7c4f1ce8859c3f532faf5c5972d357c43a54aed13",
+          "original_result_sha256": "e88a3035d2484b352daa4df7c4f1ce8859c3f532faf5c5972d357c43a54aed13"
+        },
+        {
+          "label": "yielded",
+          "native_output": "Chunk ID: 88c303\nWall time: 10.0162 seconds\nProcess running with session ID 10658\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "a9e1bd8f97259482db9a403a6125ba0ee674b557fd018074d05b2954ffb52ae0",
+          "original_result_sha256": "a9e1bd8f97259482db9a403a6125ba0ee674b557fd018074d05b2954ffb52ae0"
+        },
+        {
+          "label": "poll",
+          "native_output": "Chunk ID: 80d6e0\nWall time: 4.8193 seconds\nProcess exited with code 0\nOriginal token count: 5\nOutput:\nSHELL_WAITED_542A\r\n",
+          "result_sha256": "ab85f3d6a882fc12b73099dbef0c09432af0e46e65143a3185c42902e849a6f9",
+          "original_result_sha256": "ab85f3d6a882fc12b73099dbef0c09432af0e46e65143a3185c42902e849a6f9"
+        },
+        {
+          "label": "explicit_nonlogin",
+          "native_output": "Chunk ID: ce45c0\nWall time: 0.1614 seconds\nProcess exited with code 0\nOriginal token count: 6\nOutput:\nSHELL_RECOVERED_845B\r\n",
+          "result_sha256": "a85e948df41f863b8b31adf157238be580ddaafd27ba0a6714212048d1eb0dac",
+          "original_result_sha256": "a85e948df41f863b8b31adf157238be580ddaafd27ba0a6714212048d1eb0dac"
+        },
+        {
+          "label": "tty",
+          "native_output": "Chunk ID: edcd6c\nWall time: 0.1617 seconds\nProcess exited with code 0\nOriginal token count: 70\nOutput:\n\u001b[?9001h\u001b[?1004h\u001b[?25l\u001b[2J\u001b[m\u001b[HSHELL_TTY_26F3\u001b[?25h\r\n\u001b[?9001l\u001b[?1004l",
+          "result_sha256": "e854a59c6ee385ed4e5f61c044beba91700a54380a9e6b84e76d02db9a4f10b2",
+          "original_result_sha256": "759f8636ff1591274cfd9d20f956feaa8f6b1e8ad67b926c42e02a38eede342a"
+        }
+      ],
+      "polled_session_id": 10658,
+      "duration_seconds": 18.204,
+      "qualification_sha256": "a67b8d33f234815535bf048ceba4bc8f9ded4fe5fb5a2825a03bfc56bfc85a42",
+      "transcript_sha256": "793519809a888b11c67117da92776da1c90fbec93a4d0317470f9c8f32f0d275",
+      "owned_processes_after_cleanup": 0
+    },
+    {
+      "workspace_units": 190,
+      "tool_temporary_directory_units": 215,
+      "tool_returns": [
+        {
+          "label": "foreground",
+          "native_output": "Chunk ID: 1ee9af\nWall time: 10.0047 seconds\nProcess running with session ID 97709\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "01486c0d178c45d79d91809a1877ac34e0047b88b0eb6f263e4e78416e1f37a1",
+          "original_result_sha256": "01486c0d178c45d79d91809a1877ac34e0047b88b0eb6f263e4e78416e1f37a1"
+        }
+      ],
+      "polled_session_id": null,
+      "duration_seconds": 10.918,
+      "qualification_sha256": "a67b8d33f234815535bf048ceba4bc8f9ded4fe5fb5a2825a03bfc56bfc85a42",
+      "transcript_sha256": "e131db18292461ea476a20737422ba5189c982796bf654282df46fa5dd24a72e",
+      "owned_processes_after_cleanup": 0
+    },
+    {
+      "workspace_units": 201,
+      "tool_temporary_directory_units": 226,
+      "tool_returns": [
+        {
+          "label": "foreground",
+          "native_output": "Chunk ID: 665560\nWall time: 10.0149 seconds\nProcess running with session ID 43964\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "0d0fe025c9a0da8480fbdde91b12e55b15b82a2bfe7e1f00da5e8010cf273c7a",
+          "original_result_sha256": "0d0fe025c9a0da8480fbdde91b12e55b15b82a2bfe7e1f00da5e8010cf273c7a"
+        }
+      ],
+      "polled_session_id": null,
+      "duration_seconds": 10.964,
+      "qualification_sha256": "a67b8d33f234815535bf048ceba4bc8f9ded4fe5fb5a2825a03bfc56bfc85a42",
+      "transcript_sha256": "2e29382626f88bcfaa39de0a3afe0ccea1b1de2bef3d22a32d3fe6e504d5c39b",
+      "owned_processes_after_cleanup": 0
+    },
+    {
+      "workspace_units": 205,
+      "tool_temporary_directory_units": 230,
+      "tool_returns": [
+        {
+          "label": "foreground",
+          "native_output": "Chunk ID: 92e6b0\nWall time: 10.0021 seconds\nProcess running with session ID 89735\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "99027d6315385aeb8143f609f5b703f14d65cc28484ab15515d4b938dd190689",
+          "original_result_sha256": "99027d6315385aeb8143f609f5b703f14d65cc28484ab15515d4b938dd190689"
+        },
+        {
+          "label": "parser_error",
+          "native_output": "Chunk ID: b4d3cd\nWall time: 10.0097 seconds\nProcess running with session ID 1233\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "da4f58b15ab9e410801349cbec3893eb5dd6633886d0f4949ff4724030543e9c",
+          "original_result_sha256": "da4f58b15ab9e410801349cbec3893eb5dd6633886d0f4949ff4724030543e9c"
+        },
+        {
+          "label": "native_exit",
+          "native_output": "Chunk ID: 389c31\nWall time: 10.0064 seconds\nProcess running with session ID 42782\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "dfafb8d92834a2b6de6fb71bfa78ed45e483f567ed4a979b63980024a893a618",
+          "original_result_sha256": "dfafb8d92834a2b6de6fb71bfa78ed45e483f567ed4a979b63980024a893a618"
+        },
+        {
+          "label": "dependency",
+          "native_output": "Chunk ID: bd0c81\nWall time: 20.0068 seconds\nProcess running with session ID 47482\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "0ed67c4914908a63a109dab2ac4f0f292994e6f8d04035a2e4698839906020f4",
+          "original_result_sha256": "0ed67c4914908a63a109dab2ac4f0f292994e6f8d04035a2e4698839906020f4"
+        },
+        {
+          "label": "yielded",
+          "native_output": "Chunk ID: 4a71f8\nWall time: 10.0041 seconds\nProcess running with session ID 8513\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "00f7e6d13b4eecb47da2f1c0729884f735e6442e05ac24b5f084c8f5677d0fd8",
+          "original_result_sha256": "00f7e6d13b4eecb47da2f1c0729884f735e6442e05ac24b5f084c8f5677d0fd8"
+        },
+        {
+          "label": "poll",
+          "native_output": "Chunk ID: fb47d7\nWall time: 5.0034 seconds\nProcess running with session ID 8513\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "d93a249bd7ac251fdb215cf379d03e46c09d050996e83c5f4905f1d98a2df15c",
+          "original_result_sha256": "d93a249bd7ac251fdb215cf379d03e46c09d050996e83c5f4905f1d98a2df15c"
+        },
+        {
+          "label": "explicit_nonlogin",
+          "native_output": "Chunk ID: 68d0d5\nWall time: 10.0103 seconds\nProcess running with session ID 58754\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "923533a78263940b74b433114699d436654ddfd32238379240f1d3ca54844a14",
+          "original_result_sha256": "923533a78263940b74b433114699d436654ddfd32238379240f1d3ca54844a14"
+        },
+        {
+          "label": "tty",
+          "native_output": "Chunk ID: ab964e\nWall time: 10.0126 seconds\nProcess running with session ID 61896\nOriginal token count: 4\nOutput:\n\u001b[?9001h\u001b[?1004h",
+          "result_sha256": "a757eb42e4562d40712f616fcc9753b168de74cd1bacaa2b23d08df2114b2991",
+          "original_result_sha256": "a757eb42e4562d40712f616fcc9753b168de74cd1bacaa2b23d08df2114b2991"
+        }
+      ],
+      "polled_session_id": 8513,
+      "duration_seconds": 87.037,
+      "qualification_sha256": "a67b8d33f234815535bf048ceba4bc8f9ded4fe5fb5a2825a03bfc56bfc85a42",
+      "transcript_sha256": "fc10629dc56fdebbd95014535e1b0a69405dffaa546fd964180e66149dec2842",
+      "owned_processes_after_cleanup": 0
+    },
+    {
+      "workspace_units": 240,
+      "tool_temporary_directory_units": 265,
+      "tool_returns": [
+        {
+          "label": "foreground",
+          "native_output": "Chunk ID: d28a8d\nWall time: 10.0101 seconds\nProcess running with session ID 64021\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "c927b5d0e92e392c316ebb68b5bb6761385fe5740483ddf3f91469c1b9efbdcc",
+          "original_result_sha256": "c927b5d0e92e392c316ebb68b5bb6761385fe5740483ddf3f91469c1b9efbdcc"
+        },
+        {
+          "label": "parser_error",
+          "native_output": "Chunk ID: 9fd2e3\nWall time: 10.0036 seconds\nProcess running with session ID 3840\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "019e9d27e3e19b370bc3ad9d4208d7c8be4a89919e79af537c5480d6d2fce3ce",
+          "original_result_sha256": "019e9d27e3e19b370bc3ad9d4208d7c8be4a89919e79af537c5480d6d2fce3ce"
+        },
+        {
+          "label": "native_exit",
+          "native_output": "Chunk ID: afe713\nWall time: 10.0158 seconds\nProcess running with session ID 89494\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "3da722dbbc2c98f47f8405ef884f19d4adfc96f7159c913680b2deb3670125ae",
+          "original_result_sha256": "3da722dbbc2c98f47f8405ef884f19d4adfc96f7159c913680b2deb3670125ae"
+        },
+        {
+          "label": "dependency",
+          "native_output": "Chunk ID: 947d5d\nWall time: 20.0108 seconds\nProcess running with session ID 3669\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "9fbe959996fec71b7a0f451b9a216a26cedf7633c29a2938c120772b42bf5d0f",
+          "original_result_sha256": "9fbe959996fec71b7a0f451b9a216a26cedf7633c29a2938c120772b42bf5d0f"
+        },
+        {
+          "label": "yielded",
+          "native_output": "Chunk ID: 344ce7\nWall time: 10.0120 seconds\nProcess running with session ID 48976\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "f2c27f0afeccd37734bf5f850f64407f43f8c40943602bf72e0ba4e6cfd20d92",
+          "original_result_sha256": "f2c27f0afeccd37734bf5f850f64407f43f8c40943602bf72e0ba4e6cfd20d92"
+        },
+        {
+          "label": "poll",
+          "native_output": "Chunk ID: 0fe905\nWall time: 5.0106 seconds\nProcess running with session ID 48976\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "b87a8d11dc1f0d48a7283069075aa48805fa2321658fc2c3dec6827dc26456a7",
+          "original_result_sha256": "b87a8d11dc1f0d48a7283069075aa48805fa2321658fc2c3dec6827dc26456a7"
+        },
+        {
+          "label": "explicit_nonlogin",
+          "native_output": "Chunk ID: 725cdd\nWall time: 10.0154 seconds\nProcess running with session ID 36976\nOriginal token count: 0\nOutput:\n",
+          "result_sha256": "545d5a08847703e0bdc20c54c65d2ee3b4b60a53162e5f14ba18b9cb8fab42a3",
+          "original_result_sha256": "545d5a08847703e0bdc20c54c65d2ee3b4b60a53162e5f14ba18b9cb8fab42a3"
+        },
+        {
+          "label": "tty",
+          "native_output": "Chunk ID: 97c80c\nWall time: 10.0042 seconds\nProcess running with session ID 71604\nOriginal token count: 4\nOutput:\n\u001b[?9001h\u001b[?1004h",
+          "result_sha256": "868e1e835dbf95db4e6e8f147084b98579533a9c4b091caccb9e1c3bcabd212f",
+          "original_result_sha256": "868e1e835dbf95db4e6e8f147084b98579533a9c4b091caccb9e1c3bcabd212f"
+        }
+      ],
+      "polled_session_id": 48976,
+      "duration_seconds": 86.998,
+      "qualification_sha256": "a67b8d33f234815535bf048ceba4bc8f9ded4fe5fb5a2825a03bfc56bfc85a42",
+      "transcript_sha256": "cd3382f1fd575a501e2248f7c41a7bc28e7f072cc2428a593692d257fdeb4ad4",
+      "owned_processes_after_cleanup": 0
+    }
+  ],
+  "recovery": {
+    "workspace_units": 60,
+    "tool_temporary_directory_units": 85,
+    "tool_returns": [
+      {
+        "label": "foreground",
+        "native_output": "Chunk ID: 1c333d\nWall time: 0.4843 seconds\nProcess exited with code 0\nOriginal token count: 5\nOutput:\nSHELL_READY_013E\r\n",
+        "result_sha256": "58fcccf369f28228de135cf854a9a1a12335b77e0440d7247b87c3876ca24346",
+        "original_result_sha256": "58fcccf369f28228de135cf854a9a1a12335b77e0440d7247b87c3876ca24346"
+      },
+      {
+        "label": "parser_error",
+        "native_output": "Chunk ID: 68758b\nWall time: 0.2176 seconds\nProcess exited with code 1\nOriginal token count: 48\nOutput:\nMissing closing ')' in expression.\r\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : MissingEndParenthesisInExpression\r\n \r\n",
+        "result_sha256": "f849a68ca6c8874ff747ee6fc2dcbfdaa11b9be1fc4c55fba637a6c813364539",
+        "original_result_sha256": "f849a68ca6c8874ff747ee6fc2dcbfdaa11b9be1fc4c55fba637a6c813364539"
+      },
+      {
+        "label": "native_exit",
+        "native_output": "Chunk ID: 5aed89\nWall time: 0.2265 seconds\nProcess exited with code 7\nOriginal token count: 0\nOutput:\n",
+        "result_sha256": "beb7e403184aed1fe014039a53769685f825899f70413a0e61acd263804180bc",
+        "original_result_sha256": "beb7e403184aed1fe014039a53769685f825899f70413a0e61acd263804180bc"
+      },
+      {
+        "label": "dependency",
+        "native_output": "Chunk ID: 2626f5\nWall time: 0.8061 seconds\nProcess exited with code 0\nOriginal token count: 4\nOutput:\npytest 9.0.2\r\n",
+        "result_sha256": "5fb4907c8983c8a232c0df53eb2ece591115887c835dbfd42ec3d69c6ecad95f",
+        "original_result_sha256": "5fb4907c8983c8a232c0df53eb2ece591115887c835dbfd42ec3d69c6ecad95f"
+      },
+      {
+        "label": "yielded",
+        "native_output": "Chunk ID: 0e36eb\nWall time: 10.0110 seconds\nProcess running with session ID 45112\nOriginal token count: 0\nOutput:\n",
+        "result_sha256": "4d00f6238e536e112ade9618f0489783fafc898eeb527450b01c40780883e716",
+        "original_result_sha256": "4d00f6238e536e112ade9618f0489783fafc898eeb527450b01c40780883e716"
+      },
+      {
+        "label": "poll",
+        "native_output": "Chunk ID: 60b6b8\nWall time: 4.9379 seconds\nProcess exited with code 0\nOriginal token count: 5\nOutput:\nSHELL_WAITED_542A\r\n",
+        "result_sha256": "7838758e9a86c1852c2eb4e5c12e3c272d6ccdabd009e163e640890b0473f0ed",
+        "original_result_sha256": "7838758e9a86c1852c2eb4e5c12e3c272d6ccdabd009e163e640890b0473f0ed"
+      },
+      {
+        "label": "explicit_nonlogin",
+        "native_output": "Chunk ID: 7ca86e\nWall time: 0.2366 seconds\nProcess exited with code 0\nOriginal token count: 6\nOutput:\nSHELL_RECOVERED_845B\r\n",
+        "result_sha256": "7d554bfd3f7f0f804f7bdf89cbaa2dcde3c8f38f2aebf8d9b683a472a7fac26b",
+        "original_result_sha256": "7d554bfd3f7f0f804f7bdf89cbaa2dcde3c8f38f2aebf8d9b683a472a7fac26b"
+      },
+      {
+        "label": "tty",
+        "native_output": "Chunk ID: fe7e65\nWall time: 0.2226 seconds\nProcess exited with code 0\nOriginal token count: 70\nOutput:\n\u001b[?9001h\u001b[?1004h\u001b[?25l\u001b[2J\u001b[m\u001b[HSHELL_TTY_26F3\u001b[?25h\r\n\u001b[?9001l\u001b[?1004l",
+        "result_sha256": "0b7914050a5845aa8ba4f069255e20573d3841a669f745efa983fc4c56023263",
+        "original_result_sha256": "7f96606b0aff26945bece2f30af3fc9df8d239531ab93d67afb8a027ca793db0"
+      }
+    ],
+    "polled_session_id": 45112,
+    "duration_seconds": 19.187,
+    "qualification_sha256": "4560e4e18e05d75b4e5af502d968d650280b594849d458be66324864d4bb2e63",
+    "transcript_sha256": "0810c0164f18e6c7852b50100265374c67fa186cc9cf3ad04f527011e0873c9f",
+    "owned_processes_after_cleanup": 0,
+    "selected_location": "Default Windows Local AppData",
+    "requested_workspace_units": 240,
+    "storage_checks_bind_selected_scratch": true,
+    "poll_wait_ms": 8000
+  },
+  "formal_checks": {
+    "context": 21,
+    "black": 11,
+    "qualified_entry_case_count": 19,
+    "negative_submissions": {
+      "unchanged": 0,
+      "boundary_mutant": 11
+    },
+    "admission_sha256": "4560e4e18e05d75b4e5af502d968d650280b594849d458be66324864d4bb2e63",
+    "runtime_sha256": "9807005416b4b2adb9069aac8214c3b724f1f86339f7331cbf32a5e3f98b2c5e"
+  },
+  "unscored_diagnostic": {
+    "workspace_units": 65,
+    "reason": "Instrumented single default condition",
+    "model": "Qwen3.5 9B",
+    "provider": "Ollama 0.40.22",
+    "tool_calls_received": 34,
+    "tool_completions_received": 34,
+    "publisher_counts": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "total": 19
+    },
+    "comparative_score": null,
+    "transcript_sha256": "71e599710332c7f8a4389662693ef304d6285acd637f39151cd1064f9cbd811f",
+    "relay_transport_byte_round_trip": {
+      "byte_exact_chunked_response": true,
+      "byte_exact_upstream_request": true,
+      "observes_linked_arguments_and_returns": true,
+      "rejects_credentials": true,
+      "request_sha256": "bb62c8fcdb2137835b9bba9b139eee0bd9a046761d900e3aaf3efc6a4d6be143",
+      "response_sha256": "08f6988b3b3c041a13cce136428c1e3f12bb414499accf0a2ca1c7858c27502e"
+    }
+  }
+}

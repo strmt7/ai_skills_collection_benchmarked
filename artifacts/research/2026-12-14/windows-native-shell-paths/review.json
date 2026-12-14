@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Native trial shell path allocation, formal qualification and a single unscored transport diagnostic.",
+  "collection_source_revision": "1812588a9cf7f4b4a3b82f29c2833d4d5aa8ac13",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "ca6627af43af8dd4aeb9d1343634ab8973f457f8858e760c1bb071bc16f743ef",
+    "tests/test_native_trial_runner.py": "967e3529e67dd3f30a72a8fead7b2d0e7cc5b8b51be5355fcde61532b8abd4d2",
+    "tests/test_qualify_trial_context.py": "f00ad72332bf1ae37011f2a0cb565d2cc0552fcac0692993f34db9d1aa1830aa",
+    "tests/test_trial_context.py": "80771e5ae8a719f47d9aa8dd1f1cba34495a31c3a2560d1fb38e686c1e85a247",
+    "tools/_trial_context.py": "fa6045c67888fb10352774a0b54de7a7703992668ae023e3b287697646e00ba9",
+    "tools/check_native_trial_readiness.py": "2167b65cd19887b758d5c5da1f59241280d52950d08daae3a02dd206cd23b37e",
+    "tools/qualify_trial_context.py": "6f2bf2079c79c80a6769e6f6389a66938df397846253aad8a24d768078a2573f",
+    "tools/run_agent_trial.py": "516f681e54d033c9a0c1d72d7e28f1e043580e66cfb2cd593c2f451aa2c887c5",
+    "tools/run_swe_skills_trial.py": "86b641c8ed98cde7fb3a5377755dd8e89a548685a35c7d607ffd1e019932714d",
+    "docs/development-status.md": "edca8e0a1c21a68e4bc79b900073319462a64d6cafc56f30ee63d80af9163cd4"
+  },
+  "artifacts": {
+    "observations.json": "c0f1d3f1244df7c3a498da101353a236c5688131bc0dd0561057318b51475962",
+    "replay.py": "3a5528088378ed7f742edd198876eb8f23f5170b1b408b0486b785a04d09d892",
+    "REPRODUCE.md": "fa1a008766cadefbc5ae196d5e8bdfbfba6aa6aaa190d36d338ed16faa382fc0"
+  },
+  "path_limit_utf16_with_null": 228,
+  "model_efficacy_established": false,
+  "signed_in_codex_measured": false
+}

@@ -5,14 +5,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import tempfile
 from pathlib import Path
 from typing import Any
 
 from _lib_b.io_utils import write_json
 from _native_trial_plan import ROOT, archive_sources, execution_sources, load_plan
 from _trial_account_readiness import probe
-from _trial_context import create_context
+from _trial_context import TRIAL_PATH_HINT, TrialPathAdmissionError, create_context, temporary_trial_paths
 from _trial_provider import validate_provider
 from _trial_signin import home_identity
 from _windows_appcontainer import checked_path
@@ -72,11 +71,9 @@ def run(plan_path: Path, output: Path) -> dict[str, Any]:
         raise ValueError("The selected sign-in home changed during path admission")
     output.mkdir(parents=True)
     archive_sources(output / "sources", plan["execution_source_sha256"])
-    with tempfile.TemporaryDirectory(prefix="skills-readiness-") as temporary:
-        scratch = checked_path(Path(temporary))
-        workspace = scratch / "workspace"
+    with temporary_trial_paths() as (workspace, controller_home):
         workspace.mkdir()
-        context = create_context(scratch / "controller", workspace, runtime["cli"], runtime["python"], runtime["roots"])
+        context = create_context(controller_home, workspace, runtime["cli"], runtime["python"], runtime["roots"])
         report = probe(context, provider, plan["model"], plan["reasoning_effort"])
     if plan["execution_source_sha256"] != execution_sources():
         report.update(status="harness_error", eligible=False, error_type="SourceChanged")
@@ -125,7 +122,11 @@ def main(argv: list[str] | None = None) -> int:
             "error_type": type(error).__name__,
             "model_inferences": 0,
             "error_code": "readiness_setup_failed",
-            "hint": "Use an admitted runtime and a fresh source-bound native plan; see docs/native-benchmark-controller.md.",
+            "hint": (
+                TRIAL_PATH_HINT
+                if isinstance(error, TrialPathAdmissionError)
+                else "Use an admitted runtime and a fresh source-bound native plan. See docs/native-benchmark-controller.md."
+            ),
         }
     console = report
     if args.summary:

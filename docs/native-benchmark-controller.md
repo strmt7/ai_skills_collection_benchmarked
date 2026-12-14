@@ -564,6 +564,15 @@ The controller and subject shell each have a private PowerShell module analysis
 cache. The subject cache lives in its reserved runtime profile, outside the
 captured source files.
 
+On Windows, the runner reserves temporary paths within the path budget
+qualified for the pinned native shell. A long redirected temporary directory
+can stall basic shell commands before they produce output. The runner first
+tries the system temporary directory, then resolves the default Local AppData
+through Windows and reserves fresh sibling workspace and controller
+directories there if needed. If neither location is usable, set `TEMP` and
+`TMP` for the controller process to a short, writable local path. Storage
+checks cover the selected location.
+
 Inspect the recorded command outcomes of a completed or interrupted attempt:
 
 ```powershell

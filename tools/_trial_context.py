@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import ctypes
 import json
 import os
+import sys
 import tempfile
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from time import sleep
+from uuid import UUID
 
 from _trial_catalog import LocalCatalog, NativeCatalog
 from _trial_provider import provider_options, validate_provider
@@ -29,6 +32,50 @@ DISABLED_FEATURES = (
 )
 SYSTEM_VARIABLES = ("SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "SYSTEMDRIVE")
 CLEANUP_RETRY_DELAYS = (0.05, 0.1, 0.2, 0.4, 0.8)
+# The pinned native shell passed the full command control at this profile length.
+WINDOWS_NATIVE_PROFILE_LIMIT = 228  # UTF-16 code units, including the terminating NUL.
+WINDOWS_KNOWN_FOLDER_DEFAULT_PATH = 0x00000400
+TRIAL_PATH_HINT = "Set TEMP and TMP for the controller to a short, writable local path."
+TOOL_PROFILE_DIRECTORY = ".trial-profile"
+MODULE_CACHE_FILE = Path("profile/AppData/Local/ModuleAnalysisCache")
+
+
+class TrialPathAdmissionError(ValueError):
+    """No owned launch paths meet the native shell's requirements."""
+
+
+def _windows_local_app_data() -> Path:
+    """Resolve default Local AppData outside the controller's redirected profile."""
+    identifier = (ctypes.c_ubyte * 16).from_buffer_copy(UUID("F1B32785-6FBA-4FCF-9D55-7B8E7F157091").bytes_le)
+    get_folder = ctypes.WinDLL("shell32").SHGetKnownFolderPath
+    get_folder.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p, ctypes.POINTER(ctypes.c_wchar_p)]
+    get_folder.restype = ctypes.c_long
+    free = ctypes.WinDLL("ole32").CoTaskMemFree
+    free.argtypes = [ctypes.c_void_p]
+    free.restype = None
+    folder = ctypes.c_wchar_p()
+    try:
+        result = get_folder(ctypes.byref(identifier), WINDOWS_KNOWN_FOLDER_DEFAULT_PATH, None, ctypes.byref(folder))
+        if result:
+            raise OSError(f"SHGetKnownFolderPath failed for Local AppData (HRESULT 0x{result & 0xFFFFFFFF:08x})")
+        value = folder.value
+        if not value or not Path(value).is_absolute():
+            raise ValueError("Windows returned an invalid Local AppData path")
+        return Path(value)
+    finally:
+        if folder:
+            free(folder)
+
+
+def _require_native_profile_paths(*homes: Path) -> None:
+    if sys.platform == "win32":
+        for home in homes:
+            units = len(str(home / MODULE_CACHE_FILE).encode("utf-16-le", errors="surrogatepass")) // 2
+            if units + 1 > WINDOWS_NATIVE_PROFILE_LIMIT:
+                raise TrialPathAdmissionError(
+                    f"Native shell profile needs {units + 1} UTF-16 code units and the qualified limit is "
+                    f"{WINDOWS_NATIVE_PROFILE_LIMIT}"
+                )
 
 
 def _cleanup_trial_directory(directory: tempfile.TemporaryDirectory[str]) -> None:
@@ -46,13 +93,35 @@ def _cleanup_trial_directory(directory: tempfile.TemporaryDirectory[str]) -> Non
 
 @contextmanager
 def temporary_trial_paths() -> Iterator[tuple[Path, Path]]:
-    """Own sibling subject and controller paths in a short-lived system temporary root."""
-    directory = tempfile.TemporaryDirectory(prefix="skills-trial-")
-    try:
-        root = checked_path(Path(directory.name))
-        yield root / "workspace", root / "controller"
-    finally:
-        _cleanup_trial_directory(directory)
+    """Reserve separate subject and controller paths that the native shell can use."""
+    locations: list[tuple[str, Callable[[], str | Path]]] = [("system temporary directory", tempfile.gettempdir)]
+    if sys.platform == "win32":
+        locations.append(("Windows Local AppData", _windows_local_app_data))
+    failures: list[str] = []
+    preferred_error: OSError | None = None
+    for label, locate in locations:
+        try:
+            directory = tempfile.TemporaryDirectory(prefix="skills-trial-", dir=checked_path(Path(locate())))
+        except (OSError, ValueError) as error:
+            if not failures and isinstance(error, OSError):
+                preferred_error = error
+            failures.append(f"{label} ({error})")
+            continue
+        try:
+            try:
+                root = checked_path(Path(directory.name))
+                workspace, controller = root / "workspace", root / "controller"
+                _require_native_profile_paths(controller, workspace / TOOL_PROFILE_DIRECTORY)
+            except (OSError, ValueError) as error:
+                failures.append(f"{label} ({error})")
+                continue
+            yield workspace, controller
+            return
+        finally:
+            _cleanup_trial_directory(directory)
+    if preferred_error is not None:
+        raise preferred_error
+    raise TrialPathAdmissionError(f"Cannot reserve native trial paths. {TRIAL_PATH_HINT} " + ". ".join(failures))
 
 
 @dataclass(frozen=True)
@@ -85,7 +154,7 @@ def profile_directories(home: Path) -> dict[str, str]:
         path = home / relative
         path.mkdir(parents=True, exist_ok=True)
         environment[key] = str(path)
-    environment["PSModuleAnalysisCachePath"] = str(Path(environment["LOCALAPPDATA"]) / "ModuleAnalysisCache")
+    environment["PSModuleAnalysisCachePath"] = str(home / MODULE_CACHE_FILE)
     return environment
 
 
@@ -117,9 +186,10 @@ def create_context(
             raise ValueError("Runtime read grants must be disjoint from controller and subject state")
     if any(not any(executable.is_relative_to(root) for root in roots) for executable in (cli, python)):
         raise ValueError("Explicit read grants must cover the CLI and Python runtime")
-    tool_home = checked_path(workspace / ".trial-profile")
+    tool_home = checked_path(workspace / TOOL_PROFILE_DIRECTORY)
     if tool_home.exists():
         raise ValueError("The subject profile path is reserved for the runner")
+    _require_native_profile_paths(home, tool_home)
     inherited = {key.upper(): value for key, value in (os.environ if parent is None else parent).items()}
     if any(not inherited.get(key) for key in SYSTEM_VARIABLES):
         raise ValueError("The native Windows system environment is incomplete")

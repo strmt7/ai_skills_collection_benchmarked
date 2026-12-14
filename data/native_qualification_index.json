@@ -486,9 +486,7 @@
         "sha256": "096ad7953d0ee906a9b63e916df55d4cf116dbdcd156c88711f1c8fea9137148"
       },
       "sources": [
-        "tools/_trial_context.py",
-        "tools/qualify_trial_profile_cleanup.py",
-        "tests/test_trial_context.py"
+        "tools/qualify_trial_profile_cleanup.py"
       ]
     },
     {
@@ -1532,8 +1530,7 @@
         "sha256": "1bf4b00b91a69adf3e6cd672e87864c2ca76ca2941d5d98f5ef7284ebda42ec7"
       },
       "sources": [
-        "tests/test_native_readiness_command.py",
-        "tools/check_native_trial_readiness.py"
+        "tests/test_native_readiness_command.py"
       ]
     },
     {
@@ -1925,10 +1922,8 @@
       },
       "sources": [
         "docs/research-codex-authentication.md",
-        "tests/test_qualify_trial_context.py",
         "toolchains/bootstrap/codex.json",
-        "tools/_trial_prompt_peer.py",
-        "tools/qualify_trial_context.py"
+        "tools/_trial_prompt_peer.py"
       ]
     },
     {
@@ -2026,22 +2021,36 @@
         "sha256": "56d15e7043ca135b86cebb7c0500bb13bb6d70e5812fe84e4d04e62bc444615a"
       },
       "sources": [
-        "docs/development-status.md",
-        "docs/native-benchmark-controller.md",
         "tests/test_agent_trial_runner.py",
         "tests/test_native_trial_boundary.py",
-        "tests/test_native_trial_runner.py",
         "tests/test_trial_execution_evidence.py",
         "tests/test_trial_setup_accounting.py",
         "tests/test_windows_trial_process.py",
         "tools/_trial_execution_evidence.py",
         "tools/_windows_trial_process.py",
         "tools/qualify_native_trial_boundary.py",
-        "tools/run_agent_trial.py",
-        "tools/run_swe_skills_trial.py",
         "tools/summarize_agent_trials.py"
+      ]
+    },
+    {
+      "id": "windows-native-shell-paths",
+      "review": {
+        "path": "artifacts/research/2026-12-14/windows-native-shell-paths/review.json",
+        "sha256": "214ff43187cfe5113fd785303cfcb3339956ca3f5561a63cbe303aa48e4bbf5b"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py",
+        "tests/test_qualify_trial_context.py",
+        "tests/test_trial_context.py",
+        "tools/_trial_context.py",
+        "tools/check_native_trial_readiness.py",
+        "tools/qualify_trial_context.py",
+        "tools/run_agent_trial.py",
+        "tools/run_swe_skills_trial.py"
       ]
     }
   ],
-  "history_sha256": "70d9e773d2b4dcea9f0ab8c47c53ed68bfafd14fc299d40eb0b34af19ff285bd"
+  "history_sha256": "91d887864ae7730c8d6fc6a092d3c86779ebdf078618a7cdcab7b3aa1000e0ac"
 }

@@ -21,7 +21,7 @@ from _trial_catalog import catalog_lease
 from _trial_collection import capture_owned
 from _trial_collection_contract import BOOTSTRAP
 from _trial_collection_manifest import validate_manifest
-from _trial_context import TrialContext, create_context, temporary_trial_paths
+from _trial_context import TRIAL_PATH_HINT, TrialContext, TrialPathAdmissionError, create_context, temporary_trial_paths
 from _trial_context import command as context_command
 from _trial_execution_evidence import FAILURE_OBSERVATIONS, context_record, failure_measurements
 from _trial_grading_process import (
@@ -102,6 +102,7 @@ def exception_metadata(exception: Exception) -> dict[str, Any]:
         "error_type": type(exception).__name__,
         **{name: value if type(value) is int else None for name, value in codes.items()},
         **({"native_signin_admission": exception.admission} if isinstance(exception, SigninAdmissionError) else {}),
+        **({"hint": TRIAL_PATH_HINT} if isinstance(exception, TrialPathAdmissionError) else {}),
     }
 
 

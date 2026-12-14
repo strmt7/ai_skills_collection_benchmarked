@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
@@ -73,7 +74,7 @@ def attempt(tmp_path, monkeypatch):
 
     monkeypatch.setattr(trials, "restore", restore)
     monkeypatch.setattr(trials, "verify_initial_workspace", lambda *args: None)
-    monkeypatch.setattr(trials.tempfile, "tempdir", str(scratch))
+    monkeypatch.setattr(tempfile, "tempdir", str(scratch))
     monkeypatch.setattr(
         trials,
         "create_context",
@@ -384,6 +385,14 @@ def test_storage_plan_checks_initial_and_stopped_workspaces_and_records_monitors
     assert set(storage_attempt[2]["resource_options"]) == {"write_io_limit", "space_budget"}
     for name in ("initial-storage.json", "final-storage.json", "setup-space.json"):
         assert name in result["evidence_sha256"] and (storage_attempt[1] / name).is_file()
+    _, output, state = storage_attempt
+    setup = json.loads((output / "setup-space.json").read_bytes())
+    assert setup["paths"] == [str(output), str(state["context"].workspace.parent)]
+    assert state["resource_options"]["space_budget"].paths == (
+        output,
+        state["context"].workspace,
+        state["context"].home,
+    )
 
 
 def test_insufficient_storage_preflight_prevents_subject_and_grader(storage_attempt, monkeypatch):

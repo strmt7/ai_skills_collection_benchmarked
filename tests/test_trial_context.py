@@ -2,12 +2,15 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import tomllib
 from dataclasses import replace
 from pathlib import Path
 
 import _trial_context as context
 import pytest
+from _agent_tool_runtime import profile_environment
+from _windows_trial_process import run_owned
 
 
 @pytest.fixture
@@ -54,6 +57,81 @@ def test_controller_reservation_uses_the_os_temporary_location_outside_a_deep_ch
             controller.mkdir()
             workspace.mkdir()
     assert not list(system_temporary.iterdir())
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows native shell profile length limit")
+def test_native_trial_uses_local_app_data_when_redirected_temporary_path_is_too_long(tmp_path, monkeypatch):
+    reserve_units = len(str(tmp_path / "workspace/.trial-profile" / context.MODULE_CACHE_FILE))
+    # Each astral character occupies two UTF-16 code units.
+    long = tmp_path / ("\U0001f600" * ((context.WINDOWS_NATIVE_PROFILE_LIMIT - reserve_units) // 2 + 5))
+    long.mkdir()
+    local = tmp_path / "local"
+    local.mkdir()
+    monkeypatch.setattr(context.tempfile, "tempdir", str(long))
+    monkeypatch.setattr(context, "_windows_local_app_data", lambda: local)
+    with context.temporary_trial_paths() as (workspace, controller):
+        assert workspace.parent.parent == controller.parent.parent == local
+        assert not list(long.iterdir())
+    assert not list(local.iterdir())
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows known folder resolution")
+def test_native_trial_resolves_default_local_app_data_in_a_fresh_redirected_process(tmp_path):
+    profile = tmp_path / ("p" * max(1, 180 - len(str(tmp_path)) - 1))
+    environment = profile_environment(profile, {})
+    environment["SYSTEMDRIVE"] = os.environ["SYSTEMDRIVE"]
+    expected = context._windows_local_app_data()
+    probe = (
+        "import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1])\n"
+        "from _trial_context import temporary_trial_paths\n"
+        "with temporary_trial_paths() as (workspace, controller):\n"
+        "    assert workspace.parent.parent == controller.parent.parent == Path(sys.argv[2])\n"
+        "    reserved = workspace.parent\n"
+        "assert not reserved.exists()\n"
+    )
+    with (
+        open(os.devnull, "rb") as stdin,
+        (tmp_path / "stdout.native").open("xb") as stdout,
+        (tmp_path / "stderr.native").open("xb") as stderr,
+    ):
+        process = run_owned(
+            [sys.executable, "-I", "-B", "-c", probe, str(Path(context.__file__).parent), str(expected)],
+            cwd=tmp_path,
+            environment=environment,
+            stdin=stdin,
+            stdout=stdout,
+            stderr=stderr,
+            timeout=20,
+            output_limit=1024**2,
+            memory_limit=1024**3,
+            process_limit=8,
+        )
+    assert process["exit_code"] == 0, (tmp_path / "stderr.native").read_text(encoding="utf-8")
+    assert process["termination_reason"] is None and process["job_active_processes_after_cleanup"] == 0
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows native shell profile length limit")
+def test_native_trial_rejects_explicit_oversized_profile_before_creation(paths):
+    home, workspace, cli, python, roots, parent = paths
+    home /= "controller" * 20
+    with pytest.raises(ValueError, match="UTF-16 code units"):
+        context.create_context(home, workspace, cli, python, roots, parent=parent)
+    assert not home.parent.exists()
+    assert not (workspace / ".trial-profile").exists()
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows native shell profile length limit")
+def test_trial_temp_resolution_reports_missing_valid_location(tmp_path, monkeypatch):
+    def missing():
+        raise ValueError("owned directory search failure")
+
+    monkeypatch.setattr(context.tempfile, "gettempdir", missing)
+    monkeypatch.setattr(context, "_windows_local_app_data", missing)
+    with (
+        pytest.raises(ValueError, match="system temporary directory.*Windows Local AppData"),
+        context.temporary_trial_paths(),
+    ):
+        pytest.fail("A trial reservation must require an available directory")
 
 
 def test_trial_cleanup_retries_a_transient_sharing_violation(tmp_path, monkeypatch):

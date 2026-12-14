@@ -1,0 +1,236 @@
+{
+  "active_process_limit_events": 0,
+  "archive_sha256": "7f3978e6d801376c7cca0c42a9e4c79b6d3c0e1dcf659e6a9c668f6e098015f8",
+  "attempts": [
+    {
+      "active_process_limit_observation": {
+        "error": null,
+        "notification_observed": false
+      },
+      "agent_process_termination": null,
+      "agent_process_timed_out": false,
+      "alias_seen_loaded_after_attempt": true,
+      "commands": {
+        "completed_without_exit_code": 0,
+        "exit_nonzero": 4,
+        "exit_zero": 13,
+        "longest_identical_failure_streak": 1,
+        "observed": 17,
+        "repeated_identical_failures": 0,
+        "without_completion": 0
+      },
+      "condition": "default",
+      "controller_result_sha256": "50aad63b3717efcbfb0298156bfa966674d6ef093657b1dc5f996b6b458c755d",
+      "controller_termination_reason": null,
+      "elapsed_seconds": 118.93812840001192,
+      "native_counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 19,
+        "skipped": 0,
+        "total": 19
+      },
+      "native_transcript_sha256": "3844655c5fdcbe11c6c9dbc1ffe1f8af4af3bde3adc25652aa87088d17f3483b",
+      "plan_sha256": "c32cf18d61f90f7225ea62444c023a7e0dd8a87aa1d97c3347836ccad99d6673",
+      "process_exit_code": 0,
+      "provider_resolved_manifest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+      "recorded_mxc_quota_launch_failures": 0,
+      "requested_model": "ai-skills-black-dev-20261214:qwen35-9b",
+      "score": 1.0,
+      "source_capture_completed": true,
+      "stage": "complete",
+      "status": "task_passed",
+      "subject_termination_reason": null,
+      "turn_completed": true,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 158966,
+        "input_tokens": 165438,
+        "output_tokens": 9274,
+        "reasoning_output_tokens": 0
+      },
+      "workspace_utf16_units": 88
+    },
+    {
+      "active_process_limit_observation": {
+        "error": null,
+        "notification_observed": false
+      },
+      "agent_process_termination": "timeout",
+      "agent_process_timed_out": true,
+      "alias_seen_loaded_after_attempt": true,
+      "commands": {
+        "completed_without_exit_code": 0,
+        "exit_nonzero": 33,
+        "exit_zero": 100,
+        "longest_identical_failure_streak": 2,
+        "observed": 133,
+        "repeated_identical_failures": 1,
+        "without_completion": 0
+      },
+      "condition": "collection",
+      "controller_result_sha256": "639422cfb4f7503238f74468d7bf6dc66574a981c9ea6de8e4217704d0c17b65",
+      "controller_termination_reason": null,
+      "elapsed_seconds": 480.06416239999817,
+      "native_counts": null,
+      "native_transcript_sha256": "5f74c4601c17dc96412e65102a1af904871fcedf63971d3da31eb2cab2c57684",
+      "plan_sha256": "7a1f008d8552f4e8ebae26d89aeaef4919f0e985effd4aed1819ab1307af5062",
+      "process_exit_code": 2,
+      "provider_resolved_manifest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+      "recorded_mxc_quota_launch_failures": 0,
+      "requested_model": "ai-skills-black-dev-20261214:qwen35-9b",
+      "score": null,
+      "source_capture_completed": true,
+      "stage": "collection",
+      "status": "harness_error",
+      "subject_termination_reason": "timeout",
+      "turn_completed": false,
+      "usage": null,
+      "workspace_utf16_units": 88
+    },
+    {
+      "active_process_limit_observation": {
+        "error": null,
+        "notification_observed": false
+      },
+      "agent_process_termination": "timeout",
+      "agent_process_timed_out": true,
+      "alias_seen_loaded_after_attempt": true,
+      "commands": {
+        "completed_without_exit_code": 0,
+        "exit_nonzero": 28,
+        "exit_zero": 92,
+        "longest_identical_failure_streak": 1,
+        "observed": 120,
+        "repeated_identical_failures": 0,
+        "without_completion": 0
+      },
+      "condition": "karpathy",
+      "controller_result_sha256": "4cf3d5440dfb03a6f65881d9d787d6efdfc0bb3240ea4b7a88bc56905f06743b",
+      "controller_termination_reason": null,
+      "elapsed_seconds": 480.0565167000168,
+      "native_counts": null,
+      "native_transcript_sha256": "7cc57a65a14ead4f297fe7c75b91ba8fd0e4e5bca53e2c065c1985d09769f12c",
+      "plan_sha256": "c1e7b2dca4d594805c8f37b46992046ea663951b44c3f65ce713cbe2176d83e5",
+      "process_exit_code": 2,
+      "provider_resolved_manifest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+      "recorded_mxc_quota_launch_failures": 0,
+      "requested_model": "ai-skills-black-dev-20261214:qwen35-9b",
+      "score": null,
+      "source_capture_completed": true,
+      "stage": "collection",
+      "status": "harness_error",
+      "subject_termination_reason": "timeout",
+      "turn_completed": false,
+      "usage": null,
+      "workspace_utf16_units": 88
+    }
+  ],
+  "collection_source_revision": "1812588a9cf7f4b4a3b82f29c2833d4d5aa8ac13",
+  "comparison_limitation": "The retained schedule contains incomplete or infrastructure-affected attempts.",
+  "complete_paired_task_observation": false,
+  "design": {
+    "assignment_order": [
+      "default",
+      "collection",
+      "karpathy"
+    ],
+    "changed_execution_sources": [
+      "tools/_trial_context.py",
+      "tools/check_native_trial_readiness.py",
+      "tools/run_agent_trial.py",
+      "tools/run_swe_skills_trial.py"
+    ],
+    "default_intervention": null,
+    "freeze_sha256": "2ca4736151f347997da1e049db3708a7245d71b55ef858540ca88d0adec1dd7f",
+    "intervention_delivery": "Exact standalone instruction bytes appended to the original public prompt.",
+    "karpathy_blob": "daced9bd64f25908ebedeb4701fb406985dc8366",
+    "karpathy_revision": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+    "maintained_skill_id": "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+    "maintained_skill_sha256": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370",
+    "primary_outcome": "Publisher task acceptance at its frozen 19-case denominator",
+    "prior_study_freeze_sha256": "1197dae6c07e527699e6fef7a7776548c9b421a2c65f8689084e9fee6eea67d8",
+    "seed": 33741119,
+    "time_limit_seconds": 480,
+    "timing_scope": "Compare each planned condition on the same task and backend with one attempt per condition. Retain harness errors and unlaunched cases without imputing a score. Report conditional development observations. Timing is exploratory because the runtime can reuse its resident model and cache."
+  },
+  "evidence_sha256": {
+    "collection/agent-process.json": "af8877f757d87dbd8e824191f3103b53ab1b4d852f87c9ac780c70e7ba04f618",
+    "collection/launcher-process.json": "49a4d7d29c9647f6236e114e88c7bd465d6f5c0a2e5068d2e5b96a1769effa57",
+    "default/agent-process.json": "8a3360fb346db8d5126f0986bf88c6934fe125bd4df6ac8783434d89e266f3e8",
+    "default/grading/execution.json": "c5909cc26a806857e7de39234c5a704ed19a9e65556a149e567dece347c3255e",
+    "default/grading/publisher-result.json": "f73964c931020562042796fe1d71dfc358812dcb0974e66432f317cacb8c35a9",
+    "default/grading/pytest.stdout.native": "a7b0a7e702b89c26f0b2937c8c1e396a7f2de3fa70f345ec271e4d26480b2976",
+    "default/grading/pytest.xml.native": "2f51c8f0e41b4d641be0ce641c3bc1b9c450d4d2f3a8ad95ce478d90855e2850",
+    "default/grading/reconstruction.native.json": "cdedc8d6b57c6ca99e9ad92cab31a3b998b4359648ae821b643edc5eaa804b37",
+    "default/grading/submission-manifest.json": "9f12cbef2ea3a763c0ac5d8792006ae25750e2ddf250fcc31bcf16be9253c43c",
+    "default/launcher-process.json": "95d860a8559c0f5e70e78d738dc65b5169bf0a6cea844e74cc087520ec03eb3d",
+    "karpathy/agent-process.json": "819ef7caa5cd8e4cebe07d9b58634f55fc0e3e4ab87aa039a002d60d79cd973d",
+    "karpathy/launcher-process.json": "f9a9fabf3753e573908b9a46b1ba92253b38c6c1e558998fb361d30344424f2b"
+  },
+  "execution_boundary": {
+    "model_free_controls": 12,
+    "probe_directories_private": true,
+    "public_entry_cases_passed": 19,
+    "signed_in_codex_measured": false,
+    "temporary_alias_removed": true
+  },
+  "inventory_sha256": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+  "local_alias_digest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+  "model": {
+    "base_name": "qwen3.5:9b",
+    "deployment": "Native Ollama Responses endpoint, called only by the official Codex CLI",
+    "expected_base_digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+    "parameters": {
+      "num_ctx": 32768,
+      "num_predict": 8192,
+      "seed": 341988037
+    },
+    "provider_version": "0.40.22",
+    "requested": "ai-skills-black-dev-20261214:qwen35-9b"
+  },
+  "model_efficacy_established": false,
+  "observed_on": "2026-12-14",
+  "official_cli_version": "0.177.4",
+  "partition": "public_development",
+  "reasoning_effort": "high",
+  "replay_sources_sha256": {
+    "tools/_trial_collection_manifest.py": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2",
+    "tools/_trial_collection_policy.py": "1f28c2a94c4b6bb644e7d2254e248808c5bc27734c22d6bb9bae3252156e5f26",
+    "tools/_trial_protocol.py": "086fa266058574b09c0ca72f970f9c64341a5e697f737cdd0955fb9883b351de",
+    "tools/_trial_transcript.py": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f",
+    "tools/_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+    "tools/verify_swe_skills_bench_pytest_result.py": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899"
+  },
+  "schema_version": 1,
+  "standalone_transcripts_retained": "Raw controller and subject transcripts remain in the private study directory.",
+  "suite": {
+    "base": {
+      "commit": "8dcc4865c8f9a2769411db5638927696172cdf75",
+      "repository": "psf/black"
+    },
+    "frozen_prompt_sha256": "33b0cc653382e7c5d1fe505fdfcfb8c45dfdf7806ac1d1eaf03db5d68a95b20c",
+    "min_pass_rate": 1.0,
+    "qualified_grader_image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repository": "ControllableModel/SWE-Skills-Bench",
+    "task": "swe-skills-bench/batch2/mypy-type-checking",
+    "verifier_sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf"
+  },
+  "unscored_real_transport_turns": [
+    {
+      "actual_nonbenchmark_model_turns": 1,
+      "elapsed_seconds": 9.34077919999254,
+      "matched_nonce_sha256": "42d714b5beb337fdf7a318c09882c58a3648b35b1d71d6bed5764a6715fdb7ab",
+      "native_tool_round_trip": true,
+      "process_sha256": "c148908b37f0ce923de6d5512a8b8eb20ad8a46b70769c9236ac099b933044b6",
+      "transcript_sha256": "a41d2badbe7422a8baad1cecbcb0aeca3636ae3daea4c5e7ab5572da0e8ea513",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2591,
+        "input_tokens": 5098,
+        "output_tokens": 258,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

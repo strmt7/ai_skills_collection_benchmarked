@@ -15,7 +15,7 @@ from typing import Any
 from xml.sax.saxutils import escape
 
 from _lib_b.io_utils import write_json
-from _trial_context import SYSTEM_VARIABLES, TrialContext, command, create_context
+from _trial_context import SYSTEM_VARIABLES, TrialContext, command, create_context, temporary_trial_paths
 from _trial_prompt_peer import prompt_peer
 from _trial_rpc import command_control
 from _trial_transcript import strict_json
@@ -372,20 +372,27 @@ def qualify(cli: Path, python: Path, roots: tuple[Path, ...], output: Path, *, g
     if not output.is_relative_to(ROOT / ".venv") or output == ROOT / ".venv":
         raise ValueError("Use a dedicated private output directory inside this clone's .venv")
     output.mkdir(parents=True, exist_ok=False)
-    with tempfile.TemporaryDirectory(prefix="skills-context-fixtures-") as temporary:
-        fixtures = checked_path(Path(temporary))
-        record = _observe_context(cli, python, roots, output, fixtures, git=git, shell=shell)
+    with temporary_trial_paths() as positive, temporary_trial_paths() as baseline:
+        record = _observe_context(cli, python, roots, output, positive, baseline, git=git, shell=shell)
     write_json(output / "qualification.json", record)
     return record
 
 
 def _observe_context(
-    cli: Path, python: Path, roots: tuple[Path, ...], output: Path, fixtures: Path, *, git: Path, shell: Path
+    cli: Path,
+    python: Path,
+    roots: tuple[Path, ...],
+    output: Path,
+    positive: tuple[Path, Path],
+    baseline: tuple[Path, Path],
+    *,
+    git: Path,
+    shell: Path,
 ) -> dict[str, Any]:
     initial = sources()
     initial_git = digest(git)
-    positive_workspace, workspace = fixtures / "positive/task", fixtures / "clean/task"
-    positive_home, home = fixtures / "positive-controller", fixtures / "baseline-controller"
+    positive_workspace, positive_home = positive
+    workspace, home = baseline
     write_json(
         output / "source-binding.json",
         {
@@ -423,12 +430,12 @@ def _observe_context(
         path.mkdir(parents=True)
         (path / "AGENTS.md").write_text(MARKERS["project"] + "\n", encoding="utf-8")
         initialize_fixture(git, path, output / ("git-" + condition))
-    positive = create_context(positive_home, positive_workspace, cli, python, roots)
+    positive_context = create_context(positive_home, positive_workspace, cli, python, roots)
     context = create_context(home, workspace, cli, python, roots)
     (output / PROBE_PATH).write_bytes(PROBE.encode("utf-8"))
     probe = workspace / PROBE_PATH
     probe.write_bytes(PROBE.encode("utf-8"))
-    profile = Path(positive.controller_environment["CODEX_HOME"])
+    profile = Path(positive_context.controller_environment["CODEX_HOME"])
     (profile / "AGENTS.md").write_text(MARKERS["global"] + "\n", encoding="utf-8")
     skill = positive_workspace / ".agents/skills/control/SKILL.md"
     skill.parent.mkdir(parents=True)
@@ -437,7 +444,7 @@ def _observe_context(
         encoding="utf-8",
     )
     for condition in ("positive", "baseline", "intervention"):
-        current = positive if condition == "positive" else context
+        current = positive_context if condition == "positive" else context
         prompt = PROMPT + ("\n" + INTERVENTION if condition == "intervention" else "")
         destination = output / (condition + "-prompt")
         with prompt_peer(MODEL) as peer:

@@ -118,7 +118,8 @@
         {"path": "artifacts/research/2026-12-13/codex-0177-runtime/review.json", "sha256": "49ff859ab16d85f5af571e0b78c4a9ec19300b46f45b7755a1853cfad5ee0e87", "scope": "Verified official Windows installation, three matched native context requests, and independent Black controls without model inference."},
         {"path": "artifacts/research/2026-12-13/windows-native-dependency-paths/review.json", "sha256": "c3ddb33f6a2861438256b20d513578dd12d05c5267167b93a7011b9841ca998f", "scope": "Verified Windows dependency loading beneath a relocated output directory and 19 original verifier cases through the qualified anonymous public entry."},
         {"path": "artifacts/research/2026-12-13/uv-01315-managed/review.json", "sha256": "2b9ba4c5f1e8cb6296106c8dd7d4b588cea9456a58c47660577fb3577eb90a2c", "scope": "Managed Windows uv setup, Linux offline graphs, and native Black subject installs with temporary cache cleanup."},
-        {"path": "artifacts/research/2026-12-14/windows-agent-process-limit/review.json", "sha256": "56d15e7043ca135b86cebb7c0500bb13bb6d70e5812fe84e4d04e62bc444615a", "scope": "Current Windows job-limit, shell lifecycle, and native Black grader qualification."}
+        {"path": "artifacts/research/2026-12-14/windows-agent-process-limit/review.json", "sha256": "56d15e7043ca135b86cebb7c0500bb13bb6d70e5812fe84e4d04e62bc444615a", "scope": "Current Windows job-limit, shell lifecycle, and native Black grader qualification."},
+        {"path": "artifacts/research/2026-12-14/windows-native-shell-paths/review.json", "sha256": "214ff43187cfe5113fd785303cfcb3339956ca3f5561a63cbe303aa48e4bbf5b", "scope": "Native Windows scratch admission, recovery controls and scoped Black boundary qualification."}
       ]
     },
     {
@@ -357,7 +358,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Diagnose incomplete tool sessions at the normal Windows process limit. Capture call arguments, returned session IDs and process outcomes in an isolated local diagnostic. Test shell grammar, session polling and provider residency independently before repeating the matched comparison. Qualify the clean signed-in Codex baseline separately and extend native mutation grading to remaining distinct predictions. Reserve untouched confirmation until the development accuracy and sample requirements pass.",
+      "next_action": "Evaluate more independent publisher tasks from distinct development families with room to improve above the unguided baseline. Freeze comparisons before new predictions and use recurring failures to guide transferable skill revisions. Qualify the clean signed-in Codex baseline separately and extend native mutation grading to remaining distinct predictions. Reserve untouched confirmation until the development accuracy and sample requirements pass.",
       "deliverables": [
         "Recorded hypotheses and revisions",
         "Skill/routing/tool ablations",
@@ -381,7 +382,9 @@
         {"path": "artifacts/research/2026-12-14/testgeneval-pyvista-budget-study/review.json", "sha256": "36102bb43786e88378e89a91a2aea8887eec239a2d8d18126fb011f42aee1675", "scope": "6 native acceptance and coverage observations with complete prompt accounting for PyVista."},
         {"path": "artifacts/research/2026-12-14/testgeneval-pydicom-full-mutation/review.json", "sha256": "558c3a28a372b9d1969fd930e3aa3e9d175db26f4b8708ba850eda54b64f7c01", "scope": "Three complete native mutation observations and an independent replay of their full mutation rosters."},
         {"path": "artifacts/research/2026-12-14/black-native-qwen35-comparison/review.json", "sha256": "9f07624d2b082925f277b72e5cd7812e95c1d301cc93df66c411115fad9c0deb", "scope": "Matched live native Black coding comparison and independently replayable original grader results."},
-        {"path": "artifacts/research/2026-12-14/windows-agent-process-limit/review.json", "sha256": "56d15e7043ca135b86cebb7c0500bb13bb6d70e5812fe84e4d04e62bc444615a", "scope": "Frozen Black development rerun with native job interruption evidence and original grader replay."}
+        {"path": "artifacts/research/2026-12-14/windows-agent-process-limit/review.json", "sha256": "56d15e7043ca135b86cebb7c0500bb13bb6d70e5812fe84e4d04e62bc444615a", "scope": "Frozen Black development rerun with native job interruption evidence and original grader replay."},
+        {"path": "artifacts/research/2026-12-14/windows-native-shell-paths/review.json", "sha256": "214ff43187cfe5113fd785303cfcb3339956ca3f5561a63cbe303aa48e4bbf5b", "scope": "Root cause isolation for prior Black launcher interruptions and one unscored default-condition diagnostic."},
+        {"path": "artifacts/research/2026-12-14/black-native-short-workspace-study/review.json", "sha256": "6610c433949030f8396c600d7cd088bc7a518962d5eed7464abbe568f0212388", "scope": "Matched Qwen3.5 Black development comparison, with the original publisher scores and isolated launch evidence."}
       ],
       "dependency_scope": "Per study"
     },

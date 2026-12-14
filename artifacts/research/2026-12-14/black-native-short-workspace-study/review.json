@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "One frozen public SWE-Skills-Bench Black comparison using the qualified Windows native path.",
+  "collection_source_revision": "1812588a9cf7f4b4a3b82f29c2833d4d5aa8ac13",
+  "source_sha256": {
+    "tools/_trial_collection_manifest.py": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2",
+    "tools/_trial_collection_policy.py": "1f28c2a94c4b6bb644e7d2254e248808c5bc27734c22d6bb9bae3252156e5f26",
+    "tools/_trial_protocol.py": "086fa266058574b09c0ca72f970f9c64341a5e697f737cdd0955fb9883b351de",
+    "tools/_trial_transcript.py": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f",
+    "tools/_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+    "tools/verify_swe_skills_bench_pytest_result.py": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899",
+    "tools/_trial_context.py": "2858073db7aefad049be3c5c2bfedb4f8278fc808002dbae1279417dfee228f6"
+  },
+  "artifacts": {
+    "REPRODUCE.md": "f1b632bcbc6c5f46c788f063d4b8b6fab9859f74ec5617eee480f544e7bc9b4d",
+    "inventory.json": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+    "native-evidence.zip": "7f3978e6d801376c7cca0c42a9e4c79b6d3c0e1dcf659e6a9c668f6e098015f8",
+    "observations.json": "b07551750f4b9e9e164ac758211b1b48a3d47ffd3eb195b245b02c06fd190b7b",
+    "replay.py": "526cc415dece843c4f08997bdd34d670ae99f9cd24d7d2f48387c7d7b04ea0eb",
+    "execution-sources.json": "bc8d3b17313ae4d0cfe8153b5762e2e8f3259f021c4157823aefeaae68916021",
+    "trial-context.py.txt": "2858073db7aefad049be3c5c2bfedb4f8278fc808002dbae1279417dfee228f6"
+  },
+  "scheduled_attempts": 3,
+  "publisher_grades": 1,
+  "publisher_acceptances": 1,
+  "complete_paired_task_observation": false,
+  "model_efficacy_established": false,
+  "signed_in_codex_measured": false
+}
