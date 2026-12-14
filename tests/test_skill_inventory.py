@@ -77,6 +77,7 @@ def test_inventory_normalizes_order_but_preserves_namesakes(tmp_path):
         "flag",
         "name",
         "relative",
+        "traversal",
         "plugin",
         "missing_errors",
         "partial",
@@ -114,6 +115,8 @@ def test_bad_discovery_never_establishes_a_baseline(tmp_path, fault):
         item["name"] = " "
     elif fault == "relative":
         item["path"] = "local/SKILL.md"
+    elif fault == "traversal":
+        item["path"] = str(tmp_path / ".." / "foreign" / "SKILL.md")
     elif fault == "plugin":
         item["pluginId"] = "plugin"
     elif fault == "missing_errors":
@@ -213,6 +216,8 @@ def test_cli_refuses_missing_qualification_without_claiming_admission(tmp_path, 
 def test_anonymous_inventory_negotiates_a_reload_and_removes_host_metadata(tmp_path, monkeypatch):
     context = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
 
+    context.controller_environment["CODEX_HOME"] = str(context.home / "profile")
+
     def server(invocation, **streams):
         assert invocation[-6:] == [*rpc.skill_control_options(context, ("owned",)), "app-server", "--stdio"]
         assert json.loads(streams["stdin"].readline())["method"] == "initialize"
@@ -238,7 +243,7 @@ def test_watches_cover_both_snapshots_and_release_on_all_exits(tmp_path, monkeyp
     ctx = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
     profile = ctx.home / "profile"
     ctx.controller_environment["CODEX_HOME"] = str(profile)
-    roots = (profile, profile / "skills", profile / ".agents", ctx.workspace / ".agents")
+    roots = (profile, profile / "skills", profile / ".agents", ctx.workspace / ".agents", ctx.workspace / ".codex")
     active = []
     opened = []
     calls: list[str] = []
@@ -283,7 +288,7 @@ def test_watches_cover_both_snapshots_and_release_on_all_exits(tmp_path, monkeyp
     frozen = probe.Inventory(("a",), "digest", 0)
 
     def discover(context, parent, names):
-        assert tuple(opened) == roots and len(active) == 4 and names == frozen.names
+        assert tuple(opened) == roots and len(active) == len(roots) and names == frozen.names
         calls.append("read")
         return frozen
 
@@ -426,3 +431,90 @@ def test_global_control_requires_both_activation_and_detection(tmp_path, monkeyp
     with pytest.raises(ValueError, match=expected[event]):
         probe.exercise_global(ctx, tmp_path, probe.Inventory((), "empty", 0))
     assert not list(profile.iterdir())
+
+
+def test_catalog_separates_external_namesakes_and_matches_whole_components(tmp_path):
+    project = tmp_path / "workspace"
+    root = project / ".codex"
+    skills = [
+        skill(root / "skills", scope="repo"),
+        skill(project / ".codex-old/skills", scope="repo"),
+        skill(tmp_path / "shared"),
+    ]
+    listing = probe.inventory(result(project, skills), project, roots=(root,))
+    assert listing.names == ("example",)
+    assert listing.owned == ((0, "skills/example/SKILL.md"),) and len(listing.outside) == 2
+    assert "shared" not in repr(listing)
+    with pytest.raises(probe.InventoryChanged):
+        listing.require_disabled(probe.inventory(result(project, skills), project, roots=(project,)))
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Native read sharing and notifications")
+@pytest.mark.parametrize("event", ["before", "during", "late", "exception"])
+def test_guard_pins_entries_and_observes_project_layer(tmp_path, monkeypatch, event):
+    ctx = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
+    ctx.controller_environment["CODEX_HOME"] = str(ctx.home / "profile")
+    roots = probe.skill_roots(ctx)
+    assert ctx.workspace / ".codex" in roots
+    for root in roots:
+        root.mkdir(parents=True)
+    file = probe.put_skill(ctx.workspace / ".codex/skills", "fixture", "unchanged")
+    outside = skill(tmp_path / "unavailable")
+    rows = [skill(file.parent.parent, "fixture", scope="repo"), outside]
+    frozen = probe.inventory(result(ctx.workspace, rows), ctx.workspace, roots=roots)
+    assert len(frozen.owned) == len(frozen.outside) == 1
+    calls: list[str] = []
+
+    def reload_inventory(*args):
+        if calls:
+            with pytest.raises(PermissionError), file.open("r+b"):
+                pytest.fail("File released before the second discovery finished")
+        calls.append("reload")
+        return frozen
+
+    monkeypatch.setattr(probe, "discover", reload_inventory)
+    if event == "before":
+        with (
+            file.open("r+b"),
+            pytest.raises(ValueError, match="NTSTATUS"),
+            probe.guarded_inventory(ctx, tmp_path, frozen),
+        ):
+            pytest.fail("An outstanding writer must prevent launch")
+    else:
+        expected = {"late": probe.InstructionDirectoryChanged, "exception": RuntimeError}.get(event)
+        with pytest.raises(expected) if expected else nullcontext(), probe.guarded_inventory(ctx, tmp_path, frozen):
+            assert b"unchanged" in file.read_bytes()
+            with pytest.raises(PermissionError), file.open("r+b"):
+                pytest.fail("File must stay read-only during the request")
+            if event == "late":
+                extra = probe.put_skill(file.parent.parent, "temporary", "temporary")
+                extra.unlink()
+                extra.parent.rmdir()
+            if event == "exception":
+                raise RuntimeError("interrupted")
+    assert len(calls) == (1 if event in {"before", "exception"} else 2)
+    file.write_bytes(b"released")
+    assert file.read_bytes() == b"released"
+
+
+def test_only_declared_fixtures_may_change_between_replays(tmp_path):
+    root = tmp_path / "workspace/.codex"
+    shared = skill(tmp_path / "shared", enabled=True)
+    owned = skill(root / "skills", "added", scope="repo", enabled=True)
+
+    def capture(*items):
+        return probe.inventory(result(tmp_path, list(items)), tmp_path, roots=(root,))
+
+    original = capture(shared)
+    original.require_fixtures(capture(owned, shared), {"added"})
+    for items in (
+        [owned, dict(shared, description="changed")],
+        [owned, skill(tmp_path / "elsewhere", enabled=True)],
+        [shared, dict(owned, enabled=False)],
+        [shared, dict(owned, name="unknown")],
+        [shared, dict(owned, path=str(tmp_path / "elsewhere/SKILL.md"))],
+        [shared, owned, skill(root / "additional")],
+    ):
+        with pytest.raises(probe.InventoryChanged):
+            original.require_fixtures(capture(*items), {"added"})

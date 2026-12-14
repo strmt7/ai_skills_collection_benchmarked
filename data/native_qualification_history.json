@@ -3491,6 +3491,17 @@
       "superseded_sources": [
         "README.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/native-transient-skills/review.json",
+        "sha256": "8c0b6c7f104f41f51d3a27c873adefb29864e99273635cf315dc36dbe9eb6209"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_skill_inventory.py"
+      ]
     }
   ]
 }

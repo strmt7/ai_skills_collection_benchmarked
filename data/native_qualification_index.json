@@ -2147,10 +2147,7 @@
         "sha256": "8c0b6c7f104f41f51d3a27c873adefb29864e99273635cf315dc36dbe9eb6209"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
-        "tests/test_skill_inventory.py",
-        "tools/_trial_rpc.py",
-        "tools/qualify_skill_inventory.py"
+        "tools/_trial_rpc.py"
       ]
     },
     {
@@ -2229,7 +2226,19 @@
         "tests/test_compare_upstream_trees.py",
         "tools/compare_upstream_trees.py"
       ]
+    },
+    {
+      "id": "native-project-skill-isolation",
+      "review": {
+        "path": "artifacts/research/2026-12-15/native-project-skill-isolation/review.json",
+        "sha256": "e07299a30ef0822f153ceb6da2657e3e255bcfc4efab06253d5646d5723e000a"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_skill_inventory.py"
+      ]
     }
   ],
-  "history_sha256": "259635894d84d41c99173f6256f63aa5bda43722be6eacca828f4fa0ceb34786"
+  "history_sha256": "675f603afdfaf40482ed4464fc381ca9e8cebed033fd1656d950fbb157cf7c67"
 }

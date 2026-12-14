@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Anonymous native controls reject temporary project-layer skills and prevent concurrent writers on listed fixture files. Shared locations and signed-in comparison remain unqualified.",
+  "collection_base_commit": "9bb83c4504a8dc5495101630748e79afebdc4356",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "8c8575ffe228580605f6f57ba7a5967fc71ec419060ac3982e756fe63fee5c9b",
+    "tests/test_skill_inventory.py": "9616af1aa3ae893a1e54c5e424859b6dc7493c7e618f451cd906133c72e56260",
+    "tools/qualify_skill_inventory.py": "6b79d8c36eb1fa8ade6cc6bae55c48c678f307f90629fa553048311041cf0265"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 1,
+      "last_line": 500,
+      "sha256": "6b79d8c36eb1fa8ade6cc6bae55c48c678f307f90629fa553048311041cf0265"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "first_line": 1,
+      "last_line": 520,
+      "sha256": "9616af1aa3ae893a1e54c5e424859b6dc7493c7e618f451cd906133c72e56260"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "first_line": 740,
+      "last_line": 817,
+      "sha256": "8c8575ffe228580605f6f57ba7a5967fc71ec419060ac3982e756fe63fee5c9b"
+    }
+  ],
+  "windows_x64_codex": "0.177.4",
+  "native_result": {
+    "ok": true,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "initial_names": 38,
+    "updated_names": 39,
+    "discovered_outside_watched_trees": 35,
+    "protected_fixture_entrypoints": 3,
+    "drift_rejected_before_launch": [
+      "relocated",
+      "added"
+    ],
+    "transient_changes_rejected": 4,
+    "global_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "matched_requests": [
+      "startup",
+      "empty",
+      "baseline",
+      "intervention",
+      "replacement",
+      "refrozen"
+    ],
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "context_sha256": "1ad7fa20e520eda628cfc78ae557dcb2661a48b57c45583d1b4497654f379fbe",
+    "controller_sha256": "6b79d8c36eb1fa8ade6cc6bae55c48c678f307f90629fa553048311041cf0265"
+  },
+  "additional_controls": {
+    "before": {
+      "model_inferences": 0,
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "before": {
+        "total": 35,
+        "enabled": 35,
+        "owned": [],
+        "external_count": 35
+      },
+      "transient_activated": true,
+      "guard_returned": true,
+      "after": {
+        "total": 36,
+        "enabled": 36,
+        "owned": [
+          0
+        ],
+        "external_count": 35
+      },
+      "writer_open_before_listing": true,
+      "writer_open_after_listing": true,
+      "removed": true
+    },
+    "after": {
+      "model_inferences": 0,
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "before": {
+        "total": 35,
+        "enabled": 35,
+        "owned": [],
+        "external_count": 35
+      },
+      "transient_activated": true,
+      "guard_returned": false,
+      "after": {
+        "total": 36,
+        "enabled": 36,
+        "owned": [
+          0
+        ],
+        "external_count": 35
+      },
+      "writer_open_before_listing": false,
+      "writer_open_after_listing": false,
+      "readable": true,
+      "released": true,
+      "removed": true
+    },
+    "file_handles_with_scripted_listings": {
+      "cycles": 480,
+      "clean": 160,
+      "writer_conflicts": 160,
+      "interrupted": 160,
+      "before": 151,
+      "after": 151,
+      "cleanup": true
+    }
+  },
+  "procedure": [
+    "Follow the local setup in docs/native-benchmark-controller.md and run qualify_skill_inventory.py against an admitted context. Use the pinned CLI with a local scripted peer and temporary anonymous directories.",
+    "For a separate reproduction, initialize the same disposable project, create empty skill roots, discover the initial inventory and warm up the client. Inside guarded_inventory add a new skill below .codex/skills, explicitly mention it in capture_prompt, check for its unique marker and remove it before the second listing. The prior guard returned normally. The revised guard rejected the observation after activation.",
+    "Place a synthetic entry in the private profile skills folder. Try opening its file for update before guard entry and again while inside. The revised guard rejects the outstanding writer and prevents the second open. Check that reads still work and the file can be reopened for update after cleanup.",
+    "For handle accounting, use fixed local listings and four fixture entrypoints. Warm up 12 cycles. Alternate 160 normal exits, 160 preexisting writer conflicts and 160 interruptions. Compare the process handle count and remove the disposable workspace.",
+    "The aggregate outside count is specific to this host. No private skill names or locations are published. Shared roots are not continuously observed. No service credentials, model requests or scored attempts were used."
+  ],
+  "references": [
+    {
+      "native_url": "https://learn.chatgpt.com/docs/build-skills",
+      "native_result_sha256": "486c33bafe48552ee012cec9ecb3f5fe9bbb9ab9d1806e992ef6dc6caefa54eb",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatefile",
+      "native_result_sha256": "8a415d1eb906729fa30b076481b93874db39ecc9c5bc383a15b039445fa0a74a",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "vendor_code": {
+    "source_commit": "50c90d2e9294930c2a5ee77eb106498f1e2a096e",
+    "path": "codex-rs/ext/skills/src/host_roots.rs",
+    "git_blob": "69bdf9bc9b63e2cf40d8ac64563f285781acb958"
+  }
+}

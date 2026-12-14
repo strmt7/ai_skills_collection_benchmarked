@@ -748,13 +748,28 @@ the directory containing `qualification.json` for `<context-output>`.
 ```
 
 The check uses an anonymous profile and a scripted local response. It asks
-the native client to [disable each discovered skill by name](https://learn.chatgpt.com/docs/config-file/config-reference)
-for that invocation. It leaves installed skills and configuration untouched.
-A positive control must load both a user skill and a project skill. With all
-skills disabled, the same prompt must match the request made before either
-fixture existed. A paired prompt may add only its declared final instruction.
-The comparison accounts for session identifiers, timestamps and the private
-launcher directory. It retains tool declarations and model settings.
+the client to [disable each discovered skill by name](https://learn.chatgpt.com/docs/config-file/config-reference)
+for that invocation. The positive control must load three synthetic skills
+from the following locations.
+
+| Scope | Fixture location |
+| --- | --- |
+| User | `$CODEX_HOME/skills` |
+| Repository | `.agents/skills` in the workspace |
+| Project configuration | `.codex/skills` in the workspace |
+
+The [skill discovery guide](https://learn.chatgpt.com/docs/build-skills)
+describes the repository and user locations. The pinned
+[client implementation](https://github.com/openai/codex/blob/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/ext/skills/src/host_roots.rs#L136-L178)
+also checks a project's configuration directory. A temporary skill in that
+directory reached a request while the original before and after listings
+agreed. See the [reproduction and results](../artifacts/research/2026-12-15/native-project-skill-isolation/review.json).
+
+With all listed skills disabled, the same prompt must match the request made
+before the fixtures existed. A paired prompt may add only its declared final
+instruction. Comparison normalizes session identifiers, timestamps and the
+private launcher directory. Tool declarations and model settings remain in
+the comparison.
 
 ### What the comparison checks
 
@@ -762,38 +777,43 @@ The first scripted request initializes client state. Its normalized contents
 must match a second request under observation. Both the app server and the
 command-line client use the same private
 [`sqlite_home`](https://learn.chatgpt.com/docs/config-file/config-reference)
-outside the instruction directory. This keeps routine database creation and
-cleanup separate from changes to the filenames in the profile.
+outside the instruction directory. This separates routine database creation
+and cleanup from changes to the filenames in the profile.
 
 The controller requests [fresh skill listings](https://learn.chatgpt.com/docs/app-server)
-before and after each guarded request. An enabled skill, a changed listing or a
-different request outside the declared intervention invalidates the comparison.
+before and after each guarded request. It rejects enabled skills, changes to
+the listing and differences outside the declared intervention. It compares
+the outside entries against the original inventory when the fixture set
+changes. A name match alone cannot establish that the same file was listed.
 
-A skill can appear and disappear between listings. On Windows, the controller
-holds the disposable directories open and registers
+The Windows controller holds the disposable directories open and registers
 [change notifications](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findfirstchangenotificationw)
-before the first listing. The check covers two cases.
+before discovery.
 
-- **Skill files.** Watch the anonymous profile’s `skills` and `.agents`
-  directories and the fixture workspace’s `.agents` directory recursively.
-  Add an unmentioned skill in each tree during a scripted request and remove
-  it before the second listing. All three changes must be detected even when
-  the listings and normalized requests match.
-- **Global instructions.** Verify that neither `AGENTS.md` nor
-  `AGENTS.override.md` exists before discovery. Watch file and directory names
-  at the profile root. Each temporary file must reach the captured request
-  and invalidate the observation after its removal.
+- It watches the profile's `skills` and `.agents` trees and the workspace's
+  `.agents` and `.codex` trees recursively. Each transient test adds and
+  removes an unmentioned skill within one request. The controller must detect
+  the change even when both listings and the request match.
+- After the first listing, the controller opens each listed fixture entrypoint
+  with [read sharing only](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatefile).
+  An existing writer prevents launch. A new writer cannot open the file during
+  capture or the final listing. Normal reads and cleanup must still work.
+- The profile root must start without `AGENTS.md` or `AGENTS.override.md`.
+  Each temporary global file must reach the captured request and invalidate
+  the observation after removal.
 
-A successful result includes `transient_changes_rejected: 3` and lists both
-filenames under `global_changes_rejected`. A signal from the wrong directory,
+A passing run reports four `transient_changes_rejected`, three
+`protected_fixture_entrypoints` in the initial populated fixture and both
+names under `global_changes_rejected`. A signal from the wrong directory,
 a failed setup, a wait error or a failed handle close invalidates the test.
-Only the aggregate result survives cleanup.
 
-This test covers observed events in disposable folders. Windows can defer
-write notifications until data reaches disk. Shared skill directories,
-other instruction sources and signed-in sessions remain outside this check.
-A pass does not authorize a counted trial. Repeat qualification after a
-source change.
+Check `discovered_outside_watched_trees` before interpreting a pass. It counts
+entries outside the fixture trees, including disabled ones. The controller
+does not open those files or monitor their directories. Two identical
+listings cannot exclude temporary changes there. A zero count also cannot
+exclude a location that was empty when listed. Other resources can have
+delayed write notifications. These controls do not establish signed-in
+isolation or authorize a counted trial. Repeat them after a source change.
 
 ### Other instruction sources
 

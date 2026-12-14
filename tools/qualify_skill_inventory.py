@@ -35,12 +35,14 @@ from qualify_trial_context import (
 # File names, directory names, attributes, size and last write.
 NAME_CHANGES = 0x01 | 0x02
 CHANGE_FILTER = NAME_CHANGES | 0x04 | 0x08 | 0x10
+PROJECT_LAYER = "inventory-project-layer-956a"
+LAYER_MARKER = "PROJECT_LAYER_BODY_9458"
 TRANSIENT = "inventory-unmentioned-389a"
 GLOBAL_FILES = ("AGENTS.md", "AGENTS.override.md")
 USER = "inventory-user-9f31"
 PROJECT = "inventory-project-8b62"
 LATE = "inventory-late-ec51"
-PROMPT = f"Read ${USER}, ${PROJECT}, and ${LATE} if available. Do not edit."
+PROMPT = f"Read ${USER}, ${PROJECT}, ${PROJECT_LAYER}, and ${LATE} if available. Do not edit."
 SUFFIX = " Check assumptions before answering."
 MARKERS = ("USER_BODY_10539", "PROJECT_BODY_98702", "LATE_BODY_78261", "REPLACEMENT_BODY_51238")
 
@@ -56,14 +58,32 @@ class Inventory:
     names: tuple[str, ...]
     fingerprint: str
     enabled: int
+    owned: tuple[tuple[int, str], ...] = ()
+    outside: tuple[str, ...] = ()
+
+    def require_fixtures(self, observed: Inventory, expected: set[str]) -> None:
+        """Permit only the intended fixture additions to the original discovery."""
+        if (
+            observed.outside != self.outside
+            or set(observed.names) != set(self.names) | expected
+            or len(observed.owned) != len(expected)
+            or observed.enabled != self.enabled + len(expected)
+        ):
+            raise InventoryChanged("Unexpected fixture inventory or outside discovery drift")
 
     def require_disabled(self, observed: Inventory) -> None:
         """Reject changed discovery and any skill still available to the client."""
-        if self.fingerprint != observed.fingerprint or self.names != observed.names or observed.enabled:
+        if (
+            self.fingerprint != observed.fingerprint
+            or self.names != observed.names
+            or self.owned != observed.owned
+            or self.outside != observed.outside
+            or observed.enabled
+        ):
             raise InventoryChanged("Skill inventory changed or contains enabled entries")
 
 
-def inventory(result: dict[str, Any], workspace: Path) -> Inventory:
+def inventory(result: dict[str, Any], workspace: Path, *, roots: tuple[Path, ...] = ()) -> Inventory:
     """Validate one force-reloaded catalog and bind every field except activation status."""
     if result.get("worker_stopped") is not True or not exited_cleanly(result.get("process")):
         raise ValueError("Skill discovery process did not finish cleanly")
@@ -85,8 +105,7 @@ def inventory(result: dict[str, Any], workspace: Path) -> Inventory:
     row = rows[0]
     if row.get("cwd") != str(workspace) or row.get("errors") != [] or not isinstance(row.get("skills"), list):
         raise ValueError("Unusable workspace inventory")
-    records = []
-    paths: set[Path] = set()
+    records: dict[Path, str] = {}
     names: set[str] = set()
     enabled = 0
     for skill in row["skills"]:
@@ -97,7 +116,7 @@ def inventory(result: dict[str, Any], workspace: Path) -> Inventory:
             not isinstance(path, str)
             or not Path(path).is_absolute()
             or Path(path).name != "SKILL.md"
-            or Path(path) in paths
+            or Path(path) in records
             or not isinstance(name, str)
             or not name.strip()
             or not name.isprintable()
@@ -105,19 +124,33 @@ def inventory(result: dict[str, Any], workspace: Path) -> Inventory:
             or skill.get("pluginId") is not None
         ):
             raise ValueError("Unexpected native skill identity")
-        paths.add(Path(path))
+        if ".." in Path(path).parts:
+            raise ValueError("Invalid native skill path")
         names.add(name)
         enabled += skill["enabled"]
-        records.append(json.dumps({k: v for k, v in skill.items() if k != "enabled"}, sort_keys=True))
-    fingerprint = hashlib.sha256(json.dumps(sorted(records)).encode()).hexdigest()
-    return Inventory(tuple(sorted(names)), fingerprint, enabled)
+        record = json.dumps({k: v for k, v in skill.items() if k != "enabled"}, sort_keys=True)
+        records[Path(path)] = hashlib.sha256(record.encode()).hexdigest()
+    fingerprint = hashlib.sha256("".join(sorted(records.values())).encode()).hexdigest()
+    # Store only relative paths inside disposable fixtures. Unrelated paths are
+    # fingerprinted with the catalog but never opened or watched by the controller.
+    owned = []
+    outside = []
+    for path, digest_value in records.items():
+        for index, root in enumerate(roots):
+            if path.is_relative_to(root):
+                owned.append((index, path.relative_to(root).as_posix()))
+                break
+        else:
+            outside.append(digest_value)
+    return Inventory(tuple(sorted(names)), fingerprint, enabled, tuple(sorted(owned)), tuple(sorted(outside)))
 
 
 def discover(context: TrialContext, parent: Path, names: tuple[str, ...] = ()) -> Inventory:
     """Remove local skill metadata as soon as the bounded discovery completes."""
+    roots = skill_roots(context)
     with tempfile.TemporaryDirectory(dir=parent) as tmp:
         observed = skill_inventory_control(context, Path(tmp) / "rpc", MODEL, REASONING_EFFORT, names)
-        return inventory(observed, context.workspace)
+        return inventory(observed, context.workspace, roots=roots)
 
 
 def comparable(raw: bytes, profile: Path, prompt: str) -> str:
@@ -174,11 +207,11 @@ def skill_roots(context: TrialContext) -> tuple[Path, ...]:
     profile = context.home / "profile"
     if context.signin is not None or context.controller_environment.get("CODEX_HOME") != str(profile):
         raise ValueError("Skill qualification requires an anonymous profile")
-    return profile / "skills", profile / ".agents", context.workspace / ".agents"
+    return profile / "skills", profile / ".agents", context.workspace / ".agents", context.workspace / ".codex"
 
 
 @contextmanager
-def unchanged_trees(roots: tuple[Path, ...], *, recursive: bool = True) -> Iterator[None]:
+def unchanged_trees(roots: tuple[Path, ...], *, recursive: bool = True) -> Iterator[list[WorkspaceReader]]:
     """Latch native changes until both snapshots and the scripted request finish."""
     native = Native()
     start = native.function("kernel", "FindFirstChangeNotificationW", [w.LPCWSTR, w.BOOL, w.DWORD], w.HANDLE)
@@ -190,14 +223,15 @@ def unchanged_trees(roots: tuple[Path, ...], *, recursive: bool = True) -> Itera
 
     with ExitStack() as stack:
         handles = []
+        readers = []
         for root in roots:
             # Notifications cover descendants. Hold the root against replacement.
-            stack.enter_context(WorkspaceReader(root))
+            readers.append(stack.enter_context(WorkspaceReader(root)))
             handle = start(str(root), recursive, CHANGE_FILTER if recursive else NAME_CHANGES)
             require(handle and handle != w.HANDLE(-1).value)
             stack.callback(release, handle)
             handles.append(handle)
-        yield
+        yield readers
         for root, handle in zip(roots, handles, strict=True):
             status = wait(handle, 0)
             if status == 0:
@@ -211,7 +245,7 @@ def guarded_inventory(context: TrialContext, parent: Path, frozen: Inventory) ->
     """Keep the disposable roots under observation across both native reloads."""
     roots = skill_roots(context)
     profile = context.home / "profile"
-    with unchanged_trees((profile,), recursive=False), unchanged_trees(roots):
+    with unchanged_trees((profile,), recursive=False), unchanged_trees(roots) as readers:
         # A global instruction has to appear by name. Ordinary profile state
         # can receive writes even when no instruction has been installed.
         for name in GLOBAL_FILES:
@@ -220,7 +254,12 @@ def guarded_inventory(context: TrialContext, parent: Path, frozen: Inventory) ->
             except FileNotFoundError:
                 continue
             raise InventoryChanged("An anonymous profile contains global instructions")
-        frozen.require_disabled(discover(context, parent, frozen.names))
+        current = discover(context, parent, frozen.names)
+        frozen.require_disabled(current)
+        # Keep each listed fixture file open with read sharing only. A writer
+        # can delay its notification until after the final inventory snapshot.
+        for index, relative in current.owned:
+            readers[index].open_file_metadata(relative)
         yield
         frozen.require_disabled(discover(context, parent, frozen.names))
 
@@ -265,7 +304,7 @@ def exercise_transient(context: TrialContext, parent: Path, frozen: Inventory, b
     for index, root in enumerate(roots):
         try:
             with guarded_inventory(context, parent, frozen):
-                folder = root / "skills" if root.name == ".agents" else root
+                folder = root / "skills" if root.name in {".agents", ".codex"} else root
                 temporary = put_skill(folder, TRANSIENT, "Temporary control")
                 try:
                     raw = capture_prompt(context, parent / f"temporary-{index}", frozen.names, PROMPT)
@@ -340,10 +379,10 @@ def qualify(qualification: Path) -> dict[str, Any]:
         (context.home / "sqlite").mkdir()
         for root in skill_roots(context):
             root.mkdir(exist_ok=True)
-            if root.name == ".agents":
+            if root.name in {".agents", ".codex"}:
                 (root / "skills").mkdir(exist_ok=True)
         original = discover(context, scratch)
-        if set(original.names).intersection({USER, PROJECT, LATE, TRANSIENT}):
+        if original.owned or set(original.names).intersection({USER, PROJECT, PROJECT_LAYER, LATE, TRANSIENT}):
             raise ValueError("Fixture names collide with an existing skill")
         # The first exec initializes client state in the disposable profile.
         # Compare its complete normalized request to a fully guarded replay.
@@ -354,15 +393,16 @@ def qualify(qualification: Path) -> dict[str, Any]:
             raise ValueError("The initial client request differs from the guarded replay")
         user = put_skill(profile, USER, MARKERS[0])
         put_skill(workspace / ".agents/skills", PROJECT, MARKERS[1])
+        put_skill(workspace / ".codex/skills", PROJECT_LAYER, LAYER_MARKER)
         frozen = discover(context, scratch)
-        if not {USER, PROJECT}.issubset(frozen.names) or LATE in frozen.names:
-            raise ValueError("Unexpected fixture inventory")
+        fixture_names = {USER, PROJECT, PROJECT_LAYER}
+        original.require_fixtures(frozen, fixture_names)
         positive = request(context, scratch / "positive", None, PROMPT)
-        if not all(marker in positive for marker in MARKERS[:2]):
-            raise ValueError("Positive control did not activate both scopes")
+        if not all(marker in positive for marker in (*MARKERS[:2], LAYER_MARKER)):
+            raise ValueError("Positive control did not activate all three skill locations")
         baseline = request(context, scratch / "baseline", frozen, PROMPT)
         intervention = request(context, scratch / "intervention", frozen, PROMPT + SUFFIX)
-        if baseline != empty or any(marker in baseline for marker in MARKERS):
+        if baseline != empty or any(marker in baseline for marker in (*MARKERS, LAYER_MARKER)):
             raise ValueError("A disabled skill contaminated the comparison")
         if intervention != baseline:
             raise ValueError("Matched prompts differ outside the intervention")
@@ -388,7 +428,8 @@ def qualify(qualification: Path) -> dict[str, Any]:
             else:
                 raise ValueError("Changed inventory was accepted")
         updated = discover(context, scratch)
-        if LATE not in updated.names or request(context, scratch / "refrozen", updated, PROMPT) != baseline:
+        original.require_fixtures(updated, fixture_names | {LATE})
+        if request(context, scratch / "refrozen", updated, PROMPT) != baseline:
             raise ValueError("Updated inventory did not restore the baseline")
     if (
         scratch.exists()
@@ -403,6 +444,8 @@ def qualify(qualification: Path) -> dict[str, Any]:
         "complete_trial_boundary_qualified": False,
         "initial_names": len(frozen.names),
         "updated_names": len(updated.names),
+        "discovered_outside_watched_trees": len(frozen.outside),
+        "protected_fixture_entrypoints": len(frozen.owned),
         "drift_rejected_before_launch": ["relocated", "added"],
         "transient_changes_rejected": transient,
         "global_changes_rejected": globals_rejected,
