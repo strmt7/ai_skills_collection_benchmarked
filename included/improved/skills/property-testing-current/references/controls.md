@@ -16,6 +16,66 @@ again on Python 3.14.10 with Hypothesis 6.170.27.
 - Contradictory assumptions fail with `FailedHealthCheck`, with zero successful
   examples and no health-check suppression.
 
+## Bounded search
+
+For a left insertion point, count how many keys in the sorted slice are
+strictly smaller than the probe. Add the starting offset to get an absolute
+index. This linear oracle checks a binary search without replicating its loop.
+The key function acts on records. The probe is already a key.
+[Python binary search contract](https://docs.python.org/3/library/bisect.html#bisect.bisect_left)
+
+Save the example as `test_boundary.py` in a project with Hypothesis and pytest.
+Run `python -m pytest -q test_boundary.py` from that directory. The fixed cases
+cover empty input, equal keys, a restricted interval and an empty slice.
+Generated cases include both arbitrary probes and keys present in the slice.
+
+```python
+from bisect import bisect_left
+from operator import itemgetter
+
+from hypothesis import example, given
+from hypothesis import strategies as st
+
+
+@st.composite
+def searches(draw):
+    key = st.integers(-10, 10)
+    rows = draw(st.lists(st.tuples(key, st.integers()), max_size=40))
+    rows.sort(key=itemgetter(0))
+    lo = draw(st.integers(0, len(rows)))
+    hi = draw(st.integers(lo, len(rows)))
+    if lo < hi and draw(st.booleans()):
+        probe = rows[draw(st.integers(lo, hi - 1))][0]
+    else:
+        probe = draw(key)
+    return rows, lo, hi, probe
+
+
+@given(searches())
+@example(([], 0, 0, 2))
+@example(([(1, 9), (1, 8)], 0, 2, 1))
+@example(([(0, 9), (1, 8), (2, 7)], 1, 2, 3))
+@example(([(1, 0), (1, 0)], 1, 1, 0))
+def test_left_boundary(case):
+    rows, lo, hi, probe = case
+    before = rows.copy()
+    expected = lo + sum(key < probe for key, _ in before[lo:hi])
+    index = bisect_left(rows, probe, lo, hi, key=itemgetter(0))
+    assert index == expected
+    assert rows == before
+```
+
+Try substituting `bisect_right` for `bisect_left`. On equal keys the result
+moves past the matching records. With unrelated probes, a generated run can
+miss every tie. The explicit tie always distinguishes these operations.
+Choosing an existing key on some draws exercises the same distinction across
+different bounds and record layouts.
+
+The input snapshot suffices here because the records are immutable integer
+pairs. For mutable payloads, capture the fields whose values must survive the
+call. Keep the independent expected result separate from the mutated object.
+[Hypothesis introduction](https://hypothesis.readthedocs.io/en/latest/tutorial/introduction.html)
+
 ## Fixture lifetime and replay
 
 The current Python controls reproduced the fixture-lifetime guard and the

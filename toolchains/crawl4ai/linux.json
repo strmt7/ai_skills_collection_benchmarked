@@ -4,7 +4,7 @@
   "python_version": "3.13.18",
   "source_pin_sha256": "d33db8ed74729203bb7149b991e1e9027f908f33e488d078d21292d21fe1090a",
   "qualified_wheel_sha256": "c50d793384ac5ab2ac8f758e3e4c2b2135dd86adbc515565f149256b1f9c0e2c",
-  "runtime_lock_sha256": "0b627bee1567532121c73dc7fe014c5eb41f0254423af85d2ebf85628ea67881",
+  "runtime_lock_sha256": "73fce49d09b0a0de213e88036837bcb217d66c1293253ff35861247065579ff5",
   "browser": {
     "driver": "playwright",
     "driver_version": "1.65.2",

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "purpose": "Keep Git configuration intact for later processes when running package tests on Windows.",
+  "source_sha256": {
+    "tests/conftest.py": "8d19e6afaf11333e0f612afc3c4123bdcfde9002d254d7a3b2b9839b7bc74170",
+    "tests/test_improved_skills.py": "4f066332b204fcc2b68355a6cf02ca652effb08b1f27934d06dbc6a7cc63f6cd",
+    "tests/test_package_skills.py": "9b4f5eb96bd43299cd1a8e09f9ec09674b65d1c99d80bd150bd33883e0a2b38b"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tests/conftest.py",
+      "sha256": "8d19e6afaf11333e0f612afc3c4123bdcfde9002d254d7a3b2b9839b7bc74170",
+      "first_line": 54,
+      "last_line": 79
+    },
+    {
+      "path": "tests/test_improved_skills.py",
+      "sha256": "4f066332b204fcc2b68355a6cf02ca652effb08b1f27934d06dbc6a7cc63f6cd",
+      "first_line": 218,
+      "last_line": 240
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "9b4f5eb96bd43299cd1a8e09f9ec09674b65d1c99d80bd150bd33883e0a2b38b",
+      "first_line": 119,
+      "last_line": 139
+    }
+  ],
+  "system": "Windows x64, CPython 3.14.10, one pytest worker",
+  "reproduction": {
+    "environment": "In a fresh test child, remove inherited GIT_ variables and set GIT_CONFIG_NOSYSTEM=1, GIT_CONFIG_GLOBAL to the null device, GIT_CONFIG_COUNT=1, GIT_CONFIG_KEY_0=credential.helper and GIT_CONFIG_VALUE_0 to the empty string.",
+    "first_test_each_in_a_new_process": [
+      "tests/test_improved_skills.py::test_package_inventory_reports_committed_bytes_and_modes",
+      "tests/test_package_skills.py::test_published_package_fixture_copies_worktree_and_git_objects"
+    ],
+    "following_test_same_worker": "tests/test_dependency_lock.py::test_audit_lock_has_stable_checkout_bytes",
+    "before": {
+      "overlay": {
+        "exit": 1,
+        "lost_empty_value": true
+      },
+      "package": {
+        "exit": 1,
+        "lost_empty_value": true
+      }
+    },
+    "after": {
+      "overlay": {
+        "exit": 0,
+        "lost_empty_value": false
+      },
+      "package": {
+        "exit": 0,
+        "lost_empty_value": false
+      }
+    }
+  },
+  "cause": "Deleting and restoring an inherited empty variable through the Python environment mapping left the native child without GIT_CONFIG_VALUE_0. The regular launcher supplied a nonempty value and did not expose the failure.",
+  "change": "Supply a separate environment for Git children of both package fixtures. Verify the parent settings and reject inherited Git options in the fixture environment."
+}

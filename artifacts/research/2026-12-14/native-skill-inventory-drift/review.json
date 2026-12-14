@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "source_sha256": {
+    "artifacts/research/2026-12-14/native-skill-inventory-drift/replay.py": "6073671cc658cc67accefdcd9c022063fd8b0b29890aff2280de29e87be378de",
+    "tools/_lib_b/__init__.py": "b4919932818ddea16dd8695b282e3c8e0708bb0c89f5ab4d41adacf3e83878f9",
+    "tools/_lib_b/io_utils.py": "f8baf361b5695bd7c1458234ba4f74a307e56ee9d1fc69dc095118010e91e31c",
+    "tools/_trial_catalog.py": "36906f720b06cda62c2bf5966ef94889f636ed020ecc0ed24612d38d5c50ac02",
+    "tools/_trial_collection_policy.py": "1f28c2a94c4b6bb644e7d2254e248808c5bc27734c22d6bb9bae3252156e5f26",
+    "tools/_trial_context.py": "1985a4da7786b2e57d49902a73750f5316cb7a51b8bbf195598472e9c3638ad9",
+    "tools/_trial_declarations.py": "157185245b98be55d3f101c63cb39b293abf8cbc47c3673efe843d3c4dab883c",
+    "tools/_trial_prompt_peer.py": "b23d2f3efc51128263871eb001e475eec4f56691dc5496adba032f40be06c5d5",
+    "tools/_trial_protocol.py": "086fa266058574b09c0ca72f970f9c64341a5e697f737cdd0955fb9883b351de",
+    "tools/_trial_provider.py": "f8b35a67b28a8e9fdb6a83ddd6d2a5012e6e76d81965ab2fc031d5332b600894",
+    "tools/_trial_rpc.py": "fb5460afca481937f85f4edd3eac36326ec916bd00d8a1ba310efb11624ee5a1",
+    "tools/_trial_signin.py": "410275cb2b024be7736a0cd8a3a9000e86942552ba8ab73a4958141a1fba590b",
+    "tools/_trial_transcript.py": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f",
+    "tools/_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+    "tools/_windows_directory_reader.py": "35ad2ebd910a379a05177f18ac6fbd5c49b43f1c669f8844972cdcea46f5586f",
+    "tools/_windows_owned_python.py": "acf5b4e2d94758065cef125e5d6386ff741fe75e80bde2e66e0e67ac5e4a2651",
+    "tools/_windows_storage_budget.py": "3ab9e8b4e864a463280aa936e6cb1464db9a7d56710b4cec9f6dc0c8d931451a",
+    "tools/_windows_submission_reader.py": "27cd274f560c34c1101ccb1a5d0d2f1a7b4806a587ec90799475cb689bda42ba",
+    "tools/_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+    "tools/qualify_trial_context.py": "09b6fe37e4a65ae3d897ef1aaf6c53d06039636d18d80a1ce440711859e6b474"
+  },
+  "artifacts": {
+    "REPRODUCE.md": "9df72128ad163e2c6efeab610cb758e03b3cbc0562a167bbaf146dff17cab0db"
+  },
+  "code_read_ranges": [
+    {
+      "path": "artifacts/research/2026-12-14/native-skill-inventory-drift/replay.py",
+      "sha256": "6073671cc658cc67accefdcd9c022063fd8b0b29890aff2280de29e87be378de",
+      "first_line": 1,
+      "last_line": 208
+    }
+  ],
+  "purpose": "Reproduce user-scope discovery changes under explicit per-path overrides in Codex CLI 0.177.4.",
+  "environment": "Windows x64, private profile and scripted loopback peer",
+  "qualification_sha256": "b99b690ec183a17cd3cb16b482538118b1f1f0bd3fdf6b212fbde06531a9d0fd",
+  "context_checks": 30,
+  "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+  "model_inferences": 0,
+  "model_launch_qualified": false,
+  "negative_controls": [
+    "Stale qualifier source rejected",
+    "Optimized Python rejected"
+  ],
+  "observations": {
+    "default": {
+      "initial": {
+        "listed_user_skills": 36,
+        "enabled_user_skills": 36,
+        "disabled_paths": 0,
+        "project_in_request": true,
+        "original_in_request": true,
+        "late_in_request": false,
+        "inventory_sha256": "dd9e0b382481762e13e7cedc65f35e063f19eb68f43bb947e31178bacc0bf67e",
+        "request_sha256": "1e3c70d611953b6eede3c09f7a180009bf2f6814e84426016029fe30fcc2d1bd",
+        "remaining_processes": 0
+      },
+      "frozen": {
+        "listed_user_skills": 36,
+        "enabled_user_skills": 0,
+        "disabled_paths": 36,
+        "project_in_request": true,
+        "original_in_request": false,
+        "late_in_request": false,
+        "inventory_sha256": "5a6208147555e7e36c3eef4fa0c801d3c28ce4c8a0e97f3c8bca570e00ba36ed",
+        "request_sha256": "765894843578d34e3309977f7deb429c2ce7def83d6ac0b5b8cd315640fa1cb2",
+        "remaining_processes": 0
+      },
+      "replay": {
+        "listed_user_skills": 36,
+        "enabled_user_skills": 0,
+        "disabled_paths": 36,
+        "project_in_request": true,
+        "original_in_request": false,
+        "late_in_request": false,
+        "inventory_sha256": "6e9ca4bcfe45244b1eb93b2ad018142eb1764938b0798a870c1e701cb2b9d502",
+        "request_sha256": "908d30930a9603b675c1016e9ebe16e37d3da599a28d4e8951e26c5435ee2152",
+        "remaining_processes": 0
+      },
+      "drift": {
+        "listed_user_skills": 37,
+        "enabled_user_skills": 1,
+        "disabled_paths": 36,
+        "project_in_request": true,
+        "original_in_request": false,
+        "late_in_request": true,
+        "inventory_sha256": "63a1b58a5a8713bdd93373a6e2561cbe8d474d53425777efe4fa985e85cc1e53",
+        "request_sha256": "43f214bad12392958f4f938bed4d98bbb35c85bd0bad3c7c276124bdf13e56b7",
+        "remaining_processes": 0
+      },
+      "restored": {
+        "listed_user_skills": 37,
+        "enabled_user_skills": 0,
+        "disabled_paths": 37,
+        "project_in_request": true,
+        "original_in_request": false,
+        "late_in_request": false,
+        "inventory_sha256": "84836bf855368ae4bb3e2c43830217127885c8be338e526238c09e10497a1df1",
+        "request_sha256": "0b17d5a0ad8a6eac3fd7b415246aa995a29d667f2102778d77990b6b9cac9ac4",
+        "remaining_processes": 0
+      }
+    },
+    "relocated": {
+      "initial": {
+        "listed_user_skills": 36,
+        "enabled_user_skills": 36,
+        "disabled_paths": 0,
+        "project_in_request": true,
+        "original_in_request": true,
+        "late_in_request": false,
+        "inventory_sha256": "2a98b76b451235c400bdb4c87f277c47202d19d0e58d44b64a43bdb70b33a559",
+        "request_sha256": "8e3405ad962fc3447d88f9d1ab8a5199df3e746ac7d2602d48d3780babcbaff0",
+        "remaining_processes": 0
+      },
+      "frozen": {
+        "listed_user_skills": 36,
+        "enabled_user_skills": 0,
+        "disabled_paths": 36,
+        "project_in_request": true,
+        "original_in_request": false,
+        "late_in_request": false,
+        "inventory_sha256": "24a711f969a157b529a378291c23a39c6bc007ab3e3ee910a6c40835135883ca",
+        "request_sha256": "ed7688891e2d781f6e102a5b0002823e99fcb6689308e5e0a9cf63c65262d0c4",
+        "remaining_processes": 0
+      },
+      "replay": {
+        "listed_user_skills": 36,
+        "enabled_user_skills": 0,
+        "disabled_paths": 36,
+        "project_in_request": true,
+        "original_in_request": false,
+        "late_in_request": false,
+        "inventory_sha256": "064f0e3b71a95218caf775e294ba4429ed85c29aee24baae86b07df40c8ae0fd",
+        "request_sha256": "12b0535b2dbf10998a823f1db386913c4c1dabfed94761a702550d1cee8bec7b",
+        "remaining_processes": 0
+      },
+      "drift": {
+        "listed_user_skills": 37,
+        "enabled_user_skills": 1,
+        "disabled_paths": 36,
+        "project_in_request": true,
+        "original_in_request": false,
+        "late_in_request": true,
+        "inventory_sha256": "3dc6fb690c71daf6427f4a5df40beb7949d08aaa943438491ab37c15a30d4339",
+        "request_sha256": "541c207d276cb1d592d035d07ef6695e13835b467e041ea1ae79d1d1e8abf054",
+        "remaining_processes": 0
+      },
+      "restored": {
+        "listed_user_skills": 37,
+        "enabled_user_skills": 0,
+        "disabled_paths": 37,
+        "project_in_request": true,
+        "original_in_request": false,
+        "late_in_request": false,
+        "inventory_sha256": "c391c07e8cba6a4098ebb12d9a3fe577167af178bde6c78f495aa8022fb508c1",
+        "request_sha256": "8abcaa5212b74a8ffb184ee9875d78b0297382ac39490026c60da3926e8a4cd7",
+        "remaining_processes": 0
+      }
+    }
+  },
+  "result": "On both paths the new user skill was the sole enabled user skill after the inventory changed. Its body appeared in the request. Rebuilding the list excluded it. The project control activated throughout.",
+  "limits": "This checks explicit activation of synthetic skills in separate app-server and exec invocations. It cannot establish continuous isolation, eligibility for signed-in execution or model effectiveness."
+}

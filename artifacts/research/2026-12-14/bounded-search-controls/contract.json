@@ -1,0 +1,8 @@
+{
+  "subject": "Python bisect_left on sorted (key, payload) records with an integer probe, a key function and a bounded half-open search interval",
+  "oracle": "lo plus the number of items in the search interval with key less than the probe, preserving the original sequence",
+  "domains": ["empty sequence", "empty interval away from zero", "repeated equal keys", "probe outside interval", "key distinct from payload", "prefix and suffix excluded"],
+  "candidate_defects": ["right bias", "lost lower offset", "ignored upper bound", "wrong key", "changed input"],
+  "method": "Compile and run the complete portable example. Check the real public function against the oracle. Repeat with one isolated defect per run, preserving the test and its input budget. Require assertion failure for each defect. Evaluate the empty, tied and sliced fixed cases separately and confirm that the generator also runs. Treat collection errors as inconclusive.",
+  "purpose": "Functional example qualification only. No scored model comparison."
+}

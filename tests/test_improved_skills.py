@@ -3,7 +3,6 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import os
 import shutil
 from pathlib import Path
 
@@ -217,14 +216,9 @@ def test_refresh_rejects_a_linked_overlay_root(refresh_workspace, capsys):
 
 
 @pytest.fixture
-def package_checkout(refresh_workspace, monkeypatch):
+def package_checkout(refresh_workspace, isolated_package_git):
     manifest, package, item, skill_id = refresh_workspace
     root = overlays.ROOT
-    for key in list(os.environ):
-        if key.startswith("GIT_"):
-            monkeypatch.delenv(key)
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
     git_bytes(root, "init", "-q", "--initial-branch=main", "--template=")
     git_bytes(root, "config", "--local", "core.autocrlf", "false")
 

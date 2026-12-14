@@ -91,15 +91,23 @@
       "evidence": [
         {
           "path": "included/improved/skills/property-testing-current/SKILL.md",
-          "sha256": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370"
+          "sha256": "c0e97be25166ffa803fde4f7dbfead005d519784b62013c1bb0e1c28a6a8b1bb"
         },
         {
           "path": "artifacts/research/2026-12-13/property-testing-replay/review.json",
           "sha256": "a566fbe6fc6c279e2af95c8dd3f6276683500117651d11dcb64e1afe70460252"
+        },
+        {
+          "path": "included/improved/skills/property-testing-current/references/controls.md",
+          "sha256": "1b2e495982c06242ee8aa0eb29942a85e7a62cb07f9b049364d88cc29e104390"
+        },
+        {
+          "path": "artifacts/research/2026-12-14/bounded-search-controls/review.json",
+          "sha256": "348fd98a70c87c3ab8fdb8a58a7fabdf6181f9604e14c57192e1eb111463d9ea"
         }
       ],
       "status": "complete",
-      "scope": "Maintained experimental revision with tested oracle, fixture, and replay guidance."
+      "scope": "Maintained experimental revision with executable oracle, fixture, replay, and dependent input examples."
     },
     "evaluation": {
       "evidence": [
@@ -141,7 +149,7 @@
         }
       ],
       "status": "in_progress",
-      "scope": "Source-bound local model development on five test-generation tasks and one live native Black coding task. Complete mutation is recorded for one pydicom task. Untouched confirmation and signed-in evaluation remain pending. The compact revision was compared with three matched references on four previously exposed TestGenEval tasks. All four conditions failed unfiltered acceptance on all four tasks. The revision remains experimental because this study did not meet its development advancement rule."
+      "scope": "Source-bound local model development on five test-generation tasks and one live native Black coding task. Complete mutation is recorded for one pydicom task. Untouched confirmation and signed-in evaluation remain pending. The compact revision was compared with three matched references on four previously exposed TestGenEval tasks. All four conditions failed unfiltered acceptance on all four tasks. The revision remains experimental because this study did not meet its development advancement rule. These outcomes belong to earlier revisions. The bounded search example has functional controls only. Comparative evaluation of the current guidance is pending."
     }
   }
 }

@@ -6,7 +6,7 @@
     }
   },
   "advisory_floors": {
-    "filelock": "4.2.4"
+    "filelock": "4.3.0"
   },
   "archive_bytes": 105496,
   "archive_members": 27,
@@ -499,7 +499,7 @@
   },
   "qualification_scope": "Local CPU source-bound index/search software qualification; no cloud embedding support or agent-efficacy score",
   "qualified_platform": "Windows x64 CPython 3.13.18",
-  "qualified_runtime_lock_sha256": "538d4e476d8c372a589a268b99c1859eede7716bd0e4ecfd7f8dc3ae5441dd2e",
+  "qualified_runtime_lock_sha256": "859ed452bbf7f8e1bfc92fcf67394a2ae4fabde4f47256a1fe937ff19fee9553",
   "qualified_wheel_name": "cocoindex_code-0.2.44+catalog.local1-py3-none-any.whl",
   "qualified_wheel_sha256": "1862155df5d576043ea589747e752cf05cbd6962ac9db8e66c6004cae35e5752",
   "runtime_files": [
@@ -609,7 +609,7 @@
     "colorama": "0.4.6",
     "cryptography": "50.0.2",
     "einops": "0.8.2",
-    "filelock": "4.2.10",
+    "filelock": "4.5.3",
     "fsspec": "2026.9.0",
     "h11": "0.16.0",
     "hf-xet": "1.8.0",

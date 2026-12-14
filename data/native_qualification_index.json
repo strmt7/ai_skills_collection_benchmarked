@@ -202,7 +202,6 @@
         "toolchains/crawl4ai/CATALOG_BUILD_NOTICE.txt",
         "toolchains/crawl4ai/browser.json",
         "toolchains/crawl4ai/requirements-build.txt",
-        "toolchains/crawl4ai/requirements.txt",
         "toolchains/crawl4ai/source.json"
       ]
     },
@@ -382,9 +381,7 @@
         "sha256": "8ac0ca60d596119579d6e8ac65efad5a55424bafaf817c84f449b593d7dcef63"
       },
       "sources": [
-        "toolchains/cocoindex-code/CATALOG_BUILD_NOTICE.txt",
-        "toolchains/cocoindex-code/requirements.txt",
-        "toolchains/cocoindex-code/source.json"
+        "toolchains/cocoindex-code/CATALOG_BUILD_NOTICE.txt"
       ]
     },
     {
@@ -666,8 +663,7 @@
       },
       "sources": [
         "tests/test_crawl4ai_runtime.py",
-        "artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py",
-        "toolchains/crawl4ai/linux.json"
+        "artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py"
       ]
     },
     {
@@ -968,24 +964,13 @@
       ]
     },
     {
-      "id": "locked-release-build",
-      "review": {
-        "path": "artifacts/research/2026-12-02/locked-release-build/review.json",
-        "sha256": "9f0ec77de15e3b3f53db94d9d258a5b02b36cdf7b765c24b2712f893f70f02df"
-      },
-      "sources": [
-        ".github/workflows/release.yml"
-      ]
-    },
-    {
       "id": "evidence-cli-contracts",
       "review": {
         "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
         "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc"
       },
       "sources": [
-        "tests/test_catalog_reference_validation.py",
-        "tests/test_improved_skills.py"
+        "tests/test_catalog_reference_validation.py"
       ]
     },
     {
@@ -1378,7 +1363,6 @@
         "sha256": "4a5951645906e7d8f1dc33512aba2ddc2dd979261ae160f3043146e91960e3ad"
       },
       "sources": [
-        "tests/test_package_skills.py",
         "tools/_trial_transcript.py"
       ]
     },
@@ -1907,18 +1891,6 @@
       ]
     },
     {
-      "id": "property-testing-replay",
-      "review": {
-        "path": "artifacts/research/2026-12-13/property-testing-replay/review.json",
-        "sha256": "a566fbe6fc6c279e2af95c8dd3f6276683500117651d11dcb64e1afe70460252"
-      },
-      "sources": [
-        "data/improved_skills_manifest.json",
-        "included/improved/skills/property-testing-current/SKILL.md",
-        "included/improved/skills/property-testing-current/references/controls.md"
-      ]
-    },
-    {
       "id": "testgeneval-astroid-budget-study",
       "review": {
         "path": "artifacts/research/2026-12-14/testgeneval-astroid-budget-study/review.json",
@@ -2028,7 +2000,6 @@
         "docs/documentation-guide.md",
         "docs/installation.md",
         "requirements-dev-lock.txt",
-        "requirements-lock.txt",
         "tests/test_code_review_coverage.py",
         "tests/test_semantic_corpus.py",
         "tests/test_subject_dependencies.py",
@@ -2050,7 +2021,56 @@
         "tests/test_qualify_trial_context.py",
         "tools/qualify_trial_context.py"
       ]
+    },
+    {
+      "id": "bounded-search-controls",
+      "review": {
+        "path": "artifacts/research/2026-12-14/bounded-search-controls/review.json",
+        "sha256": "348fd98a70c87c3ab8fdb8a58a7fabdf6181f9604e14c57192e1eb111463d9ea"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/references/controls.md"
+      ]
+    },
+    {
+      "id": "filelock-runtime-refresh",
+      "review": {
+        "path": "artifacts/research/2026-12-14/filelock-runtime-refresh/review.json",
+        "sha256": "dbf86214c3268c51bcaa7c7378091dc2ee7e2666cab60d4e7ff37e8559ea4cba"
+      },
+      "sources": [
+        ".github/workflows/release.yml",
+        "requirements-lock.txt",
+        "toolchains/cocoindex-code/requirements.txt",
+        "toolchains/cocoindex-code/source.json",
+        "toolchains/crawl4ai/linux.json",
+        "toolchains/crawl4ai/requirements.txt"
+      ]
+    },
+    {
+      "id": "native-skill-inventory-drift",
+      "review": {
+        "path": "artifacts/research/2026-12-14/native-skill-inventory-drift/review.json",
+        "sha256": "dcdedfb8ef6c8f0efae0fd2f189288bd883d1815e6a07fb7cc286e3e6b09c466"
+      },
+      "sources": [
+        "artifacts/research/2026-12-14/native-skill-inventory-drift/replay.py"
+      ]
+    },
+    {
+      "id": "package-git-environment",
+      "review": {
+        "path": "artifacts/research/2026-12-14/package-git-environment/review.json",
+        "sha256": "ab06cbcf72da89e832785164a6751b1463dd3f4d35483143b76f66a287b6eda0"
+      },
+      "sources": [
+        "tests/conftest.py",
+        "tests/test_improved_skills.py",
+        "tests/test_package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "52d7b85d729829340dacda322ae6d81e76e5435874e4268bfb1efcc55e618c43"
+  "history_sha256": "695d451af5c25e72f3faf3054fcf589c136f23a74785a3658757a2e2b4f9db8c"
 }

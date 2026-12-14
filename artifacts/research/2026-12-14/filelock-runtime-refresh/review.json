@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "source_sha256": {
+    ".github/workflows/release.yml": "080a4e88a19310d2664dc3e46a524f9dbee6612192c205ad5484352bf326ae7c",
+    "requirements-lock.txt": "d9e44895df98d996416afd40353a30e374274cba1be2b6e32b48d5d64ff3b81b",
+    "toolchains/cocoindex-code/requirements.txt": "e179b8a91ed52366332a0280ad114d8bf96831a801de9f63d2447adc76ae4bf3",
+    "toolchains/cocoindex-code/source.json": "bfe563f59b9473035271fb0986aa3d75703eb393511d3ff5ac2158c6c1d79e1b",
+    "toolchains/crawl4ai/linux.json": "b311fdbc8a1bb595e44a8f475f5252afb0453459d032894975e251f976ca18e3",
+    "toolchains/crawl4ai/requirements.txt": "ed1dc7bc5caa02b4b6c71d4a7a11b1c87f93cf542ddb53dcaa71859c1a92a717"
+  },
+  "artifacts": {},
+  "purpose": "Align filelock across validation, semantic search and page capture. Refresh two pinned actions in the inactive release workflow.",
+  "references": [
+    {
+      "url": "https://py-filelock.readthedocs.io/en/latest/",
+      "native_sha256": "1cef108a7e6fcabebc454dce378a5a23f672fba2c6a08a3435ae5ab73e702e1e",
+      "provider": "0.9.6+catalog.portable1"
+    }
+  ],
+  "windows": {
+    "python": "3.14.10",
+    "validation": "Hash-checked install, dependency consistency and seeded lock verification passed.",
+    "filelock_by_provider": {
+      "0.2.44+catalog.local1": "4.5.3",
+      "0.9.6+catalog.portable1": "4.5.3"
+    },
+    "search_spans": 5,
+    "browser_native_controls": 20,
+    "browser_observations": [
+      {
+        "url": "https://docs.python.org/3/library/bisect.html",
+        "native_sha256": "930eb01099a32d35ef3890aa7a2fcc30e625603a785288ae7b9c4c77a9481445",
+        "provider": "0.9.6+catalog.portable1"
+      }
+    ],
+    "pip_audit": {
+      "validation": {
+        "rows": 64,
+        "findings": 0,
+        "report_sha256": "ab59e0ee07f989321082f6f35a027d4930d2c1249f91eb1413efc44a5c9385a0"
+      },
+      "cocoindex": {
+        "rows": 76,
+        "findings": 0,
+        "report_sha256": "773e690141823d8afe90cc11cf8c91a2485714b4246c6c2b7c7028c4f9edb994"
+      },
+      "crawler": {
+        "rows": 102,
+        "findings": 0,
+        "report_sha256": "0d528e104e44823ad859bb9085c33b16ea5aa6f502719eef7ac7ef53c1cf870c"
+      }
+    }
+  },
+  "linux": "The public crawler requirements resolved to 97 packages with uv 0.13.15 targeting CPython 3.13.18 on manylinux x86_64. This dry run excludes installation and native browser execution.",
+  "limits": "Dependency audit counts describe the selected local graphs at capture time. The release workflow remains disabled. No publishing job ran."
+}

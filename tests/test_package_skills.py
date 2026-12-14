@@ -36,17 +36,16 @@ ENTRY: dict[str, Any] = {
     "benchmark_scenarios": ["fixture"],
     "benchmark_status": "artifact_gated",
 }
-ISOLATED_GIT_CONFIG = {"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
 
 
 @pytest.fixture(scope="module")
-def published_source_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+def published_source_template(
+    tmp_path_factory: pytest.TempPathFactory, package_git_environment: dict[str, str]
+) -> Path:
     """Build the committed package fixture once per pytest worker."""
     temporary = tmp_path_factory.mktemp("package-source-template")
     root = temporary / "collection"
     root.mkdir()
-    environment = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
-    environment.update(ISOLATED_GIT_CONFIG)
 
     def git(*arguments: str) -> None:
         subprocess.run(
@@ -65,7 +64,7 @@ def published_source_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
             check=True,
             capture_output=True,
             timeout=20,
-            env=environment,
+            env=package_git_environment,
         )
 
     def place(name: str, data: bytes) -> None:
@@ -118,16 +117,24 @@ def published_source_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 @pytest.fixture
-def published_source(published_source_template: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+def published_source(published_source_template: Path, tmp_path: Path, isolated_package_git: None) -> Path:
     """Give each package test an isolated copy of the committed fixture."""
-    for name in list(os.environ):
-        if name.startswith("GIT_"):
-            monkeypatch.delenv(name)
-    for name, value in ISOLATED_GIT_CONFIG.items():
-        monkeypatch.setenv(name, value)
     root = tmp_path / "collection"
     shutil.copytree(published_source_template, root)
     return root
+
+
+def test_package_git_preserves_parent_configuration(request, package_git_environment):
+    inherited = {key: value for key, value in os.environ.items() if key.upper().startswith("GIT_")}
+    checkout = request.getfixturevalue("published_source")
+    actual = {key: value for key, value in os.environ.items() if key.upper().startswith("GIT_")}
+    assert actual.keys() == inherited.keys()
+    assert all(actual[key] == inherited[key] for key in inherited)
+    assert {key for key in package_git_environment if key.upper().startswith("GIT_")} == {
+        "GIT_CONFIG_GLOBAL",
+        "GIT_CONFIG_NOSYSTEM",
+    }
+    assert package_skills.git_bytes(checkout, "rev-parse", "--is-inside-work-tree") == b"true\n"
 
 
 def test_published_package_fixture_copies_worktree_and_git_objects(

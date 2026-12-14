@@ -16,6 +16,14 @@ Use example tests for known regressions and exact format vectors alongside
 generated tests. Do not add a dependency, inverse API or production refactor
 solely to satisfy a testing template; make changes justified by the task.
 
+## Establish one working case
+
+Trace one public call from a nearby test through the installed API. Check the
+import, argument types, result shape, units and side effects. Write a complete
+test with a known answer. When execution is available, collect and run it
+before varying the inputs. If setup fails, isolate the first failing call and
+check the fixture against the contract. Keep valid failures visible.
+
 ## Check the oracle before increasing the budget
 
 Ask which plausible wrong implementation each assertion rejects. Exercise
@@ -47,6 +55,12 @@ semantics and size/depth limits to the contract. Use full-match regex generation
 when the entire value must match. Include boundary and regression examples.
 Avoid restricting inputs merely because they reproduce a real defect.
 
+Generate relationships deliberately. Independent values can miss ties, shared
+prefixes, overlapping intervals and repeated operations. Draw one value from
+another when the property depends on their relationship. Keep unrelated draws
+and explicit boundary cases too. Check which combinations actually ran before
+raising the example count. See the [bounded search example](references/controls.md#bounded-search).
+
 For controlled stateful systems, generate operation sequences against a small
 independent model. Start the implementation and model afresh for every example.
 Compare outcomes and observable state after each operation, including rejected
@@ -73,6 +87,11 @@ A replay-only run with no applicable examples exercises zero generated cases.
 Control clocks, randomness and shared state. Classify failures as implementation,
 oracle/strategy, infrastructure or unresolved contract, with evidence. Investigate
 flaky outcomes and honor supported platform contracts.
+
+Run the entire submitted test file, including the original regressions. Confirm
+that intended cases were collected and assertions ran. A passing subset can
+hide broken imports, setup errors, skipped checks or failing examples. When
+execution is unavailable, state which assumptions still need a run.
 
 Report executed domain and budget, failed/skipped/not-run work, actual versions
 and retained counterexamples. Scope conclusions to the explored inputs and

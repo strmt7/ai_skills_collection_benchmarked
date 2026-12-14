@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "c097839be93963547a327f7664ebb8a762aabeeabcddeac499aa1256afb8f611",
+    "included/improved/skills/property-testing-current/SKILL.md": "c0e97be25166ffa803fde4f7dbfead005d519784b62013c1bb0e1c28a6a8b1bb",
+    "included/improved/skills/property-testing-current/references/controls.md": "1b2e495982c06242ee8aa0eb29942a85e7a62cb07f9b049364d88cc29e104390"
+  },
+  "artifacts": {
+    "contract.json": "f02ca54c22a651b6c6f47bdbd057db74ccb1b59613469dd22ff21dfd510e4252",
+    "controls.py": "5c76d124226a7de9c751a81fb9c1978e230c4bfd25ca92ecf6014e511f927a7c",
+    "REPRODUCE.md": "e37bdf9b79415edc6857016ae3f098f0a7f9a38df616e002c5e9479b975daf7a"
+  },
+  "purpose": "Executable example qualification for the maintained experimental property testing skill.",
+  "environment": {
+    "os": "Windows",
+    "python": "3.14.10",
+    "pytest": "9.2.0"
+  },
+  "references": [
+    {
+      "url": "https://docs.python.org/3/library/bisect.html",
+      "native_sha256": "930eb01099a32d35ef3890aa7a2fcc30e625603a785288ae7b9c4c77a9481445",
+      "provider": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://hypothesis.readthedocs.io/en/latest/tutorial/introduction.html",
+      "native_sha256": "00926af22631389b1f438ce2a1fea7a4efc4c6a1e0060d8fd2432fbf62f2f2c8",
+      "provider": "0.9.6+catalog.portable1"
+    }
+  ],
+  "motivation": {
+    "path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/review.json",
+    "sha256": "11d76a6616397a50505391f88590686eb4573b474cfbc921b210cd3db073e2f7"
+  },
+  "observations": {
+    "independent": {
+      "example_sha256": "fba417b63c207fcf073d60ec4a378b050efd9a75bace3275bc47abbda5df6a29",
+      "hypothesis": "6.173.3",
+      "explicit": [
+        {
+          "defect": null,
+          "outcome": "passed",
+          "calls": 4
+        },
+        {
+          "defect": "right bias",
+          "outcome": "assertion failed",
+          "calls": 2
+        },
+        {
+          "defect": "lost lower offset",
+          "outcome": "assertion failed",
+          "calls": 3
+        },
+        {
+          "defect": "ignored upper bound",
+          "outcome": "assertion failed",
+          "calls": 3
+        },
+        {
+          "defect": "wrong key",
+          "outcome": "assertion failed",
+          "calls": 3
+        },
+        {
+          "defect": "changed input",
+          "outcome": "assertion failed",
+          "calls": 1
+        }
+      ],
+      "generated": [
+        {
+          "defect": null,
+          "outcome": "passed",
+          "calls": 100
+        },
+        {
+          "defect": "right bias",
+          "outcome": "survived",
+          "calls": 100
+        },
+        {
+          "defect": "lost lower offset",
+          "outcome": "assertion failed",
+          "calls": 7
+        },
+        {
+          "defect": "ignored upper bound",
+          "outcome": "assertion failed",
+          "calls": 4
+        },
+        {
+          "defect": "wrong key",
+          "outcome": "assertion failed",
+          "calls": 11
+        },
+        {
+          "defect": "changed input",
+          "outcome": "assertion failed",
+          "calls": 2
+        }
+      ]
+    },
+    "mixed": {
+      "example_sha256": "3361878bad3a2d02d30b22cde25e252a55d54ac080e4d3266b9d0841b5e19e5f",
+      "hypothesis": "6.173.3",
+      "explicit": [
+        {
+          "defect": null,
+          "outcome": "passed",
+          "calls": 4
+        },
+        {
+          "defect": "right bias",
+          "outcome": "assertion failed",
+          "calls": 2
+        },
+        {
+          "defect": "lost lower offset",
+          "outcome": "assertion failed",
+          "calls": 3
+        },
+        {
+          "defect": "ignored upper bound",
+          "outcome": "assertion failed",
+          "calls": 3
+        },
+        {
+          "defect": "wrong key",
+          "outcome": "assertion failed",
+          "calls": 3
+        },
+        {
+          "defect": "changed input",
+          "outcome": "assertion failed",
+          "calls": 1
+        }
+      ],
+      "generated": [
+        {
+          "defect": null,
+          "outcome": "passed",
+          "calls": 100
+        },
+        {
+          "defect": "right bias",
+          "outcome": "assertion failed",
+          "calls": 27
+        },
+        {
+          "defect": "lost lower offset",
+          "outcome": "assertion failed",
+          "calls": 7
+        },
+        {
+          "defect": "ignored upper bound",
+          "outcome": "assertion failed",
+          "calls": 4
+        },
+        {
+          "defect": "wrong key",
+          "outcome": "assertion failed",
+          "calls": 13
+        },
+        {
+          "defect": "changed input",
+          "outcome": "assertion failed",
+          "calls": 2
+        }
+      ]
+    }
+  },
+  "interpretation": "An equality fault survived independent generation in this deterministic run. The explicit examples detected it in both variants. One run cannot estimate a detection rate or a model effect.",
+  "next": "Evaluate the maintained revision on fresh tasks with identical tools, budgets and unfiltered execution for every condition. Keep the prior compact candidate and exposed tasks separate.",
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/property-testing-current/SKILL.md",
+      "sha256": "c0e97be25166ffa803fde4f7dbfead005d519784b62013c1bb0e1c28a6a8b1bb",
+      "first_line": 1,
+      "last_line": 98
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/references/controls.md",
+      "sha256": "1b2e495982c06242ee8aa0eb29942a85e7a62cb07f9b049364d88cc29e104390",
+      "first_line": 1,
+      "last_line": 107
+    },
+    {
+      "path": "artifacts/research/2026-12-14/bounded-search-controls/controls.py",
+      "sha256": "5c76d124226a7de9c751a81fb9c1978e230c4bfd25ca92ecf6014e511f927a7c",
+      "first_line": 1,
+      "last_line": 61
+    }
+  ]
+}

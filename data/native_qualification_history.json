@@ -715,6 +715,7 @@
         "docs/agent-tools.md",
         "tests/test_crawl4ai_source.py",
         "toolchains/crawl4ai/README.md",
+        "toolchains/crawl4ai/requirements.txt",
         "tools/crawl4ai_capture.py",
         "tools/prepare_crawl4ai_source.py",
         "tools/verify_crawl4ai_wheel.py"
@@ -848,6 +849,8 @@
         "tests/test_setup_cocoindex_linux.py",
         "toolchains/bootstrap/manifest.json",
         "toolchains/cocoindex-code/linux.md",
+        "toolchains/cocoindex-code/requirements.txt",
+        "toolchains/cocoindex-code/source.json",
         "tools/_agent_tool_runtime.py",
         "tools/_catalog_publication.py",
         "tools/_linux_provider_process.py",
@@ -881,6 +884,7 @@
         ".github/workflows/cocoindex-provider.yml",
         "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/uv.toml",
+        "toolchains/cocoindex-code/source.json",
         "tools/_linux_provider_process.py",
         "tools/cocoindex_linux_search.py",
         "tools/cocoindex_runtime.py",
@@ -998,6 +1002,7 @@
         ".github/workflows/cocoindex-provider.yml",
         "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/uv.toml",
+        "toolchains/cocoindex-code/source.json",
         "tools/_linux_provider_process.py",
         "tools/cocoindex_linux_search.py",
         "tools/cocoindex_runtime.py",
@@ -1422,7 +1427,9 @@
         "sha256": "8ac0ca60d596119579d6e8ac65efad5a55424bafaf817c84f449b593d7dcef63"
       },
       "superseded_sources": [
-        "toolchains/cocoindex-code/README.md"
+        "toolchains/cocoindex-code/README.md",
+        "toolchains/cocoindex-code/requirements.txt",
+        "toolchains/cocoindex-code/source.json"
       ]
     },
     {
@@ -1510,6 +1517,7 @@
       "superseded_sources": [
         "docs/agent-tools.md",
         "tests/test_crawl4ai_source.py",
+        "toolchains/crawl4ai/linux.json",
         "tools/crawl4ai_runtime.py",
         "tools/prepare_crawl4ai_source.py",
         "tools/verify_crawl4ai_wheel.py"
@@ -1555,6 +1563,7 @@
         "sha256": "9f0ec77de15e3b3f53db94d9d258a5b02b36cdf7b765c24b2712f893f70f02df"
       },
       "superseded_sources": [
+        ".github/workflows/release.yml",
         "docs/development-status.md",
         "tests/test_normalize_release_sdist.py",
         "tools/normalize_release_sdist.py"
@@ -1961,6 +1970,7 @@
         "docs/development-status.md",
         "docs/development.md",
         "docs/skill-improvement-method.md",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_native_qualification_index.py",
         "tests/test_report_publisher_cohort.py",
@@ -2146,6 +2156,7 @@
         "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/uv.toml",
         "toolchains/crawl4ai/README.md",
+        "toolchains/crawl4ai/linux.json",
         "tools/setup_cocoindex_linux.py",
         "tools/setup_crawl4ai_linux.py",
         "tools/verify_dev_lock.py"
@@ -2490,6 +2501,7 @@
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "tests/test_development_plan_report.py",
+        "tests/test_package_skills.py",
         "tools/report_development_plan.py"
       ]
     },
@@ -3096,7 +3108,10 @@
         "sha256": "a566fbe6fc6c279e2af95c8dd3f6276683500117651d11dcb64e1afe70460252"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/references/controls.md"
       ]
     },
     {
@@ -3128,6 +3143,7 @@
       "superseded_sources": [
         "docs/benchmark-expansion.md",
         "docs/development-status.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
         "tools/_native_benchmark_runtime.py",
         "tools/_windows_trial_process.py"
       ]
@@ -3139,6 +3155,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
         "tools/_native_benchmark_runtime.py",
         "tools/_windows_trial_process.py"
       ]
@@ -3150,6 +3167,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
         "tools/_native_benchmark_runtime.py",
         "tools/_windows_trial_process.py"
       ]
@@ -3161,6 +3179,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
         "tools/_native_benchmark_runtime.py",
         "tools/_windows_trial_process.py"
       ]
@@ -3172,6 +3191,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
         "tools/_native_benchmark_runtime.py",
         "tools/_windows_trial_process.py"
       ]
@@ -3183,6 +3203,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
         "tools/qualify_native_trial_boundary.py",
         "tools/run_swe_skills_trial.py"
       ]
@@ -3251,7 +3272,8 @@
       },
       "superseded_sources": [
         "docs/development-handoff.md",
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "requirements-lock.txt"
       ]
     }
   ]

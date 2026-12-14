@@ -11,6 +11,8 @@ enforced once, at collection time.
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path, PureWindowsPath
 
@@ -49,3 +51,29 @@ def native_catalog_pin():
         )
 
     return build
+
+
+@pytest.fixture(scope="module")
+def package_git_environment() -> dict[str, str]:
+    """Build a private Git environment without changing the pytest worker."""
+    environment = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
+    environment.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+    return environment
+
+
+@pytest.fixture
+def isolated_package_git(monkeypatch: pytest.MonkeyPatch, package_git_environment: dict[str, str]) -> None:
+    """Isolate Git calls from package code and fixtures, including batch reads.
+
+    Restoring an empty environment value via putenv on Windows can delete
+    it from the native environment inherited by later children.
+    """
+    run = subprocess.run
+
+    def run_with_git_environment(*args, **kwargs):
+        command = args[0] if args else kwargs.get("args")
+        if isinstance(command, (list, tuple)) and command and command[0] == "git" and kwargs.get("env") is None:
+            kwargs["env"] = package_git_environment
+        return run(*args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", run_with_git_environment)
