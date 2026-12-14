@@ -68,3 +68,42 @@ cover replay of the archived SQLFluff fixture.
 cover the earlier independent grading runs. The combined live subject and
 grader route still needs [study qualification](benchmark-subject-policy.md).
 
+## Check the test identities
+
+For SQLFluff unit tests scored with SWT-Bench 1.3.0, keep the complete
+`run_instance_swt_logs` directory. Run this check after the evaluator stops.
+Use the run ID passed to the publisher, the prediction file and SHA-256
+recorded at export, and the base commit from the frozen publisher task.
+Compute `$fixHash` in the grading environment from the exact UTF-8 bytes
+of the publisher task's `patch` string, including the final newline.
+Keep the fix and reference tests outside the subject workspace.
+
+```powershell
+.\dev.ps1 python tools/audit_swt_pytest.py --logs $logs --run-id $runId `
+  --prediction $prediction --prediction-sha256 $predictionHash `
+  --base-commit $baseCommit --fix-sha256 $fixHash
+```
+
+Check these fields in the JSON output.
+
+- `reported_resolved` and `reported_added_f2p` preserve the publisher's verdict
+  and count. Exit code 0 means the records agree. An unresolved test can pass
+  this check.
+- `distinct_tests` and `transitions` count complete pytest names. The publisher's
+  parser stops at whitespace. When several parameters share one abbreviated
+  name, `publisher_ids` can be smaller. The check rejects a shared name if its
+  tests have different transitions.
+- `reset_error_phases` identifies errors after the test runner attempted to
+  restore Git state. Preserve these logs and verify cleanup independently.
+  Never reuse a workspace after a reset error.
+
+The check requires matching pre-fix and post-fix test identities, complete
+pytest short summaries with only passes and failures, and clean application
+of the expected patches in the publisher's traced commands. A missing test,
+ambiguous failure label or conflicting outcome returns `unverified` with
+exit code 1. Keep that attempt in the study record.
+
+The check uses the publisher's reported baseline groups. It cannot certify
+the origin of the logs, baseline execution, coverage, environment isolation
+or cleanup. The [archived comparison](../artifacts/research/2026-12-14/swt-pytest-identities/review.json)
+shows why retaining both full names and the original score matters.

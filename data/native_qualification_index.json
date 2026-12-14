@@ -2051,7 +2051,6 @@
       },
       "sources": [
         "docs/development-handoff.md",
-        "docs/swt-bench.md",
         "tests/test_transfer_benchmark_submission.py",
         "tools/export_swt_prediction.py"
       ]
@@ -2187,7 +2186,19 @@
         "tools/create_repaired_skill_overlays.py",
         "tools/qualify_markdown_links.py"
       ]
+    },
+    {
+      "id": "swt-pytest-identities",
+      "review": {
+        "path": "artifacts/research/2026-12-14/swt-pytest-identities/review.json",
+        "sha256": "49003b5555117481e018639c2aa57826ab49aa940c26639681a77d3e7c1efd61"
+      },
+      "sources": [
+        "docs/swt-bench.md",
+        "tests/test_audit_swt_pytest.py",
+        "tools/audit_swt_pytest.py"
+      ]
     }
   ],
-  "history_sha256": "543b65f6da37681aab28eda98e811c2542abd15905f0a9a27655c71fe59b62a3"
+  "history_sha256": "d645d33225b87543b0b2d0d1384984323f70c9b7796b99b6c2cfa1c00e79b1c2"
 }

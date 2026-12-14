@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "SWT-Bench 1.3.0 SQLFluff test identity and resolution replay for two public development controls.",
+  "collection_base_commit": "75ffa1c7cd5dd03820a4a86f889c679ba03f8a43",
+  "source_sha256": {
+    "docs/swt-bench.md": "fd647dbdc8ece743ed768956e1e8100ea5aa8e3a29a06b382b0fb0eb8195d3f3",
+    "tests/test_audit_swt_pytest.py": "dd7f5fe275768dc2c6af64ff2d1b3616b35e6854ec5f9f975334bca948761c59",
+    "tools/audit_swt_pytest.py": "14414410eea799f4d16b6f834a47466d76ba7f1f98532b088563854fc4cefe43"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/audit_swt_pytest.py",
+      "sha256": "14414410eea799f4d16b6f834a47466d76ba7f1f98532b088563854fc4cefe43",
+      "first_line": 1,
+      "last_line": 293
+    },
+    {
+      "path": "tests/test_audit_swt_pytest.py",
+      "sha256": "dd7f5fe275768dc2c6af64ff2d1b3616b35e6854ec5f9f975334bca948761c59",
+      "first_line": 1,
+      "last_line": 278
+    },
+    {
+      "path": "docs/swt-bench.md",
+      "sha256": "fd647dbdc8ece743ed768956e1e8100ea5aa8e3a29a06b382b0fb0eb8195d3f3",
+      "first_line": 1,
+      "last_line": 109
+    }
+  ],
+  "source": {
+    "path": "artifacts/research/2026-12-14/swt-bench-sqlfluff-recovered-fixture/review.json",
+    "sha256": "fee0ad67883a9c2b034fe38527181134fb8fe3d85c6a6db9bc25e97ecd3963f1"
+  },
+  "publisher": {
+    "version": "1.3.0",
+    "commit": "443e03b385089bf8bd787fb8b79fb9a49b7bfb2a0",
+    "source_archive_sha256": "7e05c4206c9e981e068a612a729c958695b81cc444a1d200b6e91dbb4a8e87a9",
+    "evaluator_dependency_lock_sha256": "b219e12eff018a0a653fe6ecea163e16db1ebd4a50ad5415b55f6f3d2104c822"
+  },
+  "controls": {
+    "gold": {
+      "retained_job_archive_sha256": "b0378cccd6f38665801653a1596fe3e7723241f3c92d746fbcf2545e06f78f61",
+      "audit": {
+        "status": "transitions_verified",
+        "instance_id": "sqlfluff__sqlfluff-1625",
+        "model_name_or_path": "gold",
+        "run_id": "catalog-gold",
+        "base_commit": "14e1a23a3166b9a645a16de96f694c77a5d4abb7",
+        "fix_sha256": "c4f4aae4fd314580af9a3ee5bbf9f4c2819df1cbc94317bbe18eefcf84ffc86f",
+        "reported_resolved": true,
+        "full_transitions_sha256": "d1a2369c65c9948bd016a40c1fd23fac3615731592ac6b3be30a4df07afc46e6",
+        "reported_added_f2p": 1,
+        "execution_qualified": false,
+        "distinct_tests": 69,
+        "publisher_ids": 65,
+        "transitions": {
+          "PASS_TO_PASS": 68,
+          "FAIL_TO_PASS": 1
+        },
+        "reset_error_phases": [
+          "pre",
+          "post"
+        ],
+        "sha256": {
+          "prediction": "f3c0c72ec8ced23b1c02608377c117013126be2acb3276321edbd799457ed9db",
+          "pred_pre__gold/sqlfluff__sqlfluff-1625/exec_spec.json": "d47b39ef705491a3454ce604bfcd2a05fa10597e7eedec8ae361e9cbee3bb1bb",
+          "pred_pre__gold/sqlfluff__sqlfluff-1625/model_patch.diff": "42b09262ea853c68fe0080ae717edcf5bcf9ec9bdff982959f208d44511b73cb",
+          "pred_pre__gold/sqlfluff__sqlfluff-1625/test_output.txt": "11eb284e6dcd74033b6ced795aa68239bc47d730818d0b119659c9c6bbc9f9d4",
+          "pred_post__gold/sqlfluff__sqlfluff-1625/exec_spec.json": "36e21004ead36fc5c79e3fde3f205d7e0ca754e8537b78229fe3568e92b4115f",
+          "pred_post__gold/sqlfluff__sqlfluff-1625/model_patch.diff": "42b09262ea853c68fe0080ae717edcf5bcf9ec9bdff982959f208d44511b73cb",
+          "pred_post__gold/sqlfluff__sqlfluff-1625/test_output.txt": "6bccc3619fd5dcf345debe4feb762c93f46b9fa1bc1efe40911285970546ffd4",
+          "gold/sqlfluff__sqlfluff-1625/report.json": "7987be5ad9034e0411bd4ca85ba3842da5011e598a2f57818272dcca2998095e"
+        }
+      }
+    },
+    "always-pass": {
+      "retained_job_archive_sha256": "4db327095d43fd5bc7653811c3f950a33d00ec4bd3089eaaa88cdc998c1cee26",
+      "audit": {
+        "status": "transitions_verified",
+        "instance_id": "sqlfluff__sqlfluff-1625",
+        "model_name_or_path": "always-pass-control",
+        "run_id": "catalog-always-pass",
+        "base_commit": "14e1a23a3166b9a645a16de96f694c77a5d4abb7",
+        "fix_sha256": "c4f4aae4fd314580af9a3ee5bbf9f4c2819df1cbc94317bbe18eefcf84ffc86f",
+        "reported_resolved": false,
+        "full_transitions_sha256": "466cd4c5daf8da0ecade17a30e617357514f55685619249738373bf21701b4f6",
+        "reported_added_f2p": 0,
+        "execution_qualified": false,
+        "distinct_tests": 1,
+        "publisher_ids": 1,
+        "transitions": {
+          "PASS_TO_PASS": 1
+        },
+        "reset_error_phases": [
+          "pre",
+          "post"
+        ],
+        "sha256": {
+          "prediction": "aec788db80c893d8f918f7ea0d975566c4bcd22184ffe975cfbf4150336e6277",
+          "pred_pre__always-pass-control/sqlfluff__sqlfluff-1625/exec_spec.json": "70d77bad9bd8240911ef1c80967a32d7e2f71dd8842ce8123ae1571d7efb4e94",
+          "pred_pre__always-pass-control/sqlfluff__sqlfluff-1625/model_patch.diff": "480d0372561fb8f1d3a2f6d9ea181868f41153b333b04c1c70ae59760bf9376e",
+          "pred_pre__always-pass-control/sqlfluff__sqlfluff-1625/test_output.txt": "d79f688f77989f667fb278aa5575c94f7629e6f1344b0890f012f8794fa35317",
+          "pred_post__always-pass-control/sqlfluff__sqlfluff-1625/exec_spec.json": "8784da2b860f2ae974ecf568174ecc7e83bf3ca992ee65b996ed62cdd0f8fd8f",
+          "pred_post__always-pass-control/sqlfluff__sqlfluff-1625/model_patch.diff": "480d0372561fb8f1d3a2f6d9ea181868f41153b333b04c1c70ae59760bf9376e",
+          "pred_post__always-pass-control/sqlfluff__sqlfluff-1625/test_output.txt": "a204feaa155820717bdd5dda7157daa410a415e62e58224a7f10a2b7414d58e8",
+          "always-pass-control/sqlfluff__sqlfluff-1625/report.json": "4149a22749b984a04945bd5c41681793c1c26c20308dc17b8885170439e75834"
+        }
+      }
+    }
+  },
+  "method": [
+    "Read the archived native logs for the two controls. Verify the sealed control and dataset digests before reconstructing the reference prediction in temporary storage. The gold prediction digest identifies a local serialization of the original reference test. The negative control uses the retained publisher input.",
+    "Run the command from a separate working directory in normal, safe-path and isolated Python modes. Reconcile the reports with the original parse_log_pytest, get_eval_report and get_resolution_success functions from the pinned evaluator archive.",
+    "Enumerate all pass and fail assignments for three tests before and after the fix. For each of the 64 assignments, compare all 64 possible baseline assignments against the publisher resolution function. Repeat the 64 predictions with a shared first token, rendering passes before failures. Compare added failure-to-pass counts to the complete names against an empty baseline."
+  ],
+  "synthetic_checks": {
+    "reference_comparisons": 4096,
+    "accepted_equal_transitions": 4,
+    "rejected_mixed_transitions": 60,
+    "changed_added_counts": 34
+  },
+  "findings": [
+    "The reference control has 69 distinct pytest cases on each revision. Three groups share the first token of their parameterized names, leaving 65 publisher IDs. Every group has uniform transitions. A single test failed before the fix and passed afterward.",
+    "The always-passing control exercised one test and did not resolve the issue. Both verdicts and the publisher counts remain unchanged.",
+    "Both phases of both runs logged an unrecognized input error after the Git reset patch command. The runs preserve their reported outcomes. The logs do not establish that the workspace was restored."
+  ],
+  "limitations": "This audit checks SQLFluff unit test transitions and the publisher's reported baseline groups. It does not independently execute the baseline, verify coverage or qualify the execution environment. Missing identities, unsupported outcomes and mixed transitions sharing one short ID are unverified. No new model attempt or publisher grade.",
+  "model_attempts": 0,
+  "execution_qualified": false
+}

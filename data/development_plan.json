@@ -362,7 +362,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "The SQLFluff controls distinguish fail-before and pass-after behavior. Native collection and prediction replay now reproduce both complete submissions. Qualify serial subject execution with equal repository and test access, then grade fresh exports on both revisions in the pinned environment. Extend independent development to the remaining eligible rows. Qualify the official signed-in comparison and untouched confirmation separately.",
+      "next_action": "Qualify serial SQLFluff subject execution with equal repository and test access. Grade fresh exports in isolated environments. Check full pytest identities against both native logs, retain conflicting or missing results, and resolve or independently account for the reset errors observed after both historical runs. Verify fresh workspace disposal between attempts. Extend independent development to the remaining eligible rows. Qualify the official signed-in comparison and untouched confirmation separately.",
       "deliverables": [
         "Recorded hypotheses and revisions",
         "Skill/routing/tool ablations",
@@ -391,7 +391,8 @@
         {"path": "artifacts/research/2026-12-14/black-native-short-workspace-study/review.json", "sha256": "6610c433949030f8396c600d7cd088bc7a518962d5eed7464abbe568f0212388", "scope": "Matched Qwen3.5 Black development comparison, with the original publisher scores and isolated launch evidence."},
         {"path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/review.json", "sha256": "11d76a6616397a50505391f88590686eb4573b474cfbc921b210cd3db073e2f7", "scope": "Matched four-condition TestGenEval development study, native lease recovery and cold and reused robots-enforced crawler controls."},
         {"path": "artifacts/research/2026-12-14/bounded-search-controls/review.json", "sha256": "348fd98a70c87c3ab8fdb8a58a7fabdf6181f9604e14c57192e1eb111463d9ea", "scope": "A reproducible example of dependent input generation with five controlled faults. Comparative model evaluation remains pending."},
-        {"path": "artifacts/research/2026-12-14/swt-collection-export/review.json", "sha256": "0230c11993d1f2664b6c2ca2eb1745f5240040ca186d353f061a7086bab08137", "scope": "Complete capture replay and publisher preprocessing controls for the SQLFluff development fixture. No new grades or model results."}
+        {"path": "artifacts/research/2026-12-14/swt-collection-export/review.json", "sha256": "0230c11993d1f2664b6c2ca2eb1745f5240040ca186d353f061a7086bab08137", "scope": "Complete capture replay and publisher preprocessing controls for the SQLFluff development fixture. No new grades or model results."},
+        {"path": "artifacts/research/2026-12-14/swt-pytest-identities/review.json", "sha256": "49003b5555117481e018639c2aa57826ab49aa940c26639681a77d3e7c1efd61", "scope": "Full pytest identities, real publisher report reconciliation, collision controls and separate reset error observations for two archived SQLFluff runs. No new grades or model attempts."}
       ],
       "dependency_scope": "Per study"
     },

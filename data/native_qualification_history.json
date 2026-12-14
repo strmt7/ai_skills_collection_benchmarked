@@ -3386,6 +3386,15 @@
       "superseded_sources": [
         ".gitattributes"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/swt-collection-export/review.json",
+        "sha256": "0230c11993d1f2664b6c2ca2eb1745f5240040ca186d353f061a7086bab08137"
+      },
+      "superseded_sources": [
+        "docs/swt-bench.md"
+      ]
     }
   ]
 }
