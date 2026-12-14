@@ -356,7 +356,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Qualify and run the remaining 12 TestGenEval Lite conditions in frozen order. Complete mutation measurement through the verified checkpoint path and retain interrupted jobs. Keep the local output-budget study separate from the signed-in Codex comparison.",
+      "next_action": "Complete native mutation measurement for the frozen TestGenEval Lite outputs through the verified checkpoint path. Bind the exact filtered tests and evaluator configuration before sharing repeated work. Preserve unscored slots and interrupted jobs. Run the independent signed-in Codex comparison and held-out task portfolio as separately qualified studies.",
       "deliverables": [
         "Recorded hypotheses and revisions",
         "Skill/routing/tool ablations",
@@ -375,7 +375,9 @@
         {"path": "artifacts/research/2026-12-04/trial-report-chart-contracts/review.json", "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f", "scope": "Replayed report and chart evidence preserves benchmark contracts and recorded outcomes."},
         {"path": "artifacts/research/2026-12-14/testgeneval-marshmallow-qwen35/review.json", "sha256": "f33d2fe92fa09b9b35e4ba242920bdd010d8db84fa91b8620217843b1a953b76", "scope": "Matched local Qwen3.5 9B development outcomes on a public TestGenEval Lite prompt and original evaluator."},
         {"path": "artifacts/research/2026-12-14/testgeneval-pvlib-budget-study/review.json", "sha256": "91052e0a290a25f0c09eee9435c8c3d8000497b1ae3216e149a7bcecb857149e", "scope": "Six native test-acceptance and coverage observations in one frozen output-budget block; mutation and remaining cases are pending."},
-        {"path": "artifacts/research/2026-12-14/testgeneval-pydicom-budget-study/review.json", "sha256": "c560fb90ce9b1b60c0908259f6c941eca8cd5a98bc4b9689f2c7d134fa274768", "scope": "Six additional native acceptance and coverage observations and an exact publisher mutation checkpoint resumed in a fresh lease."}
+        {"path": "artifacts/research/2026-12-14/testgeneval-pydicom-budget-study/review.json", "sha256": "c560fb90ce9b1b60c0908259f6c941eca8cd5a98bc4b9689f2c7d134fa274768", "scope": "Six additional native acceptance and coverage observations and an exact publisher mutation checkpoint resumed in a fresh lease."},
+        {"path": "artifacts/research/2026-12-14/testgeneval-astroid-budget-study/review.json", "sha256": "18cbaec70db64f758e84aaf966c6d0ab026b203659c7519911617bfc3bc1372e", "scope": "6 native acceptance and coverage observations with complete prompt accounting for Astroid."},
+        {"path": "artifacts/research/2026-12-14/testgeneval-pyvista-budget-study/review.json", "sha256": "36102bb43786e88378e89a91a2aea8887eec239a2d8d18126fb011f42aee1675", "scope": "6 native acceptance and coverage observations with complete prompt accounting for PyVista."}
       ],
       "dependency_scope": "Per study"
     },

@@ -3094,6 +3094,15 @@
       "superseded_sources": [
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-pydicom-budget-study/review.json",
+        "sha256": "c560fb90ce9b1b60c0908259f6c941eca8cd5a98bc4b9689f2c7d134fa274768"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
     }
   ]
 }

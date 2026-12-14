@@ -2020,15 +2020,26 @@
       ]
     },
     {
-      "id": "testgeneval-pydicom-budget-study",
+      "id": "testgeneval-astroid-budget-study",
       "review": {
-        "path": "artifacts/research/2026-12-14/testgeneval-pydicom-budget-study/review.json",
-        "sha256": "c560fb90ce9b1b60c0908259f6c941eca8cd5a98bc4b9689f2c7d134fa274768"
+        "path": "artifacts/research/2026-12-14/testgeneval-astroid-budget-study/review.json",
+        "sha256": "18cbaec70db64f758e84aaf966c6d0ab026b203659c7519911617bfc3bc1372e"
       },
       "sources": [
+        "artifacts/research/2026-12-14/testgeneval-astroid-budget-study/replay-publisher-report.py"
+      ]
+    },
+    {
+      "id": "testgeneval-pyvista-budget-study",
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-pyvista-budget-study/review.json",
+        "sha256": "36102bb43786e88378e89a91a2aea8887eec239a2d8d18126fb011f42aee1675"
+      },
+      "sources": [
+        "artifacts/research/2026-12-14/testgeneval-pyvista-budget-study/replay-publisher-report.py",
         "docs/development-status.md"
       ]
     }
   ],
-  "history_sha256": "47008f59cf1fdf183a09049f7d00a8e62a8ec12a594d6c25b758e620abe7bc41"
+  "history_sha256": "03eea5810be2ecbf1a62a744c15b69bdca906aadd2229388237167fa6312e6ed"
 }

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "collection_source_revision": "593e7d4eba14e9b8bcd02c056e037d659d26f808",
+  "scope": "One public TestGenEval Lite development task, one paired seed and two output budgets. Full prompt accounting and the publisher's native acceptance and coverage evaluation for Astroid.",
+  "source_sha256": {
+    "docs/development-status.md": "6651617395293c6a9347a709ee9229e74e9f384dffd430588aa723b54f436c4b",
+    "artifacts/research/2026-12-14/testgeneval-astroid-budget-study/replay-publisher-report.py": "284dd11dc814e4de498a147937a21b5fd6b2a9c146f3a19391e1b0946f59a858",
+    "tools/_native_benchmark_runtime.py": "48a1e4d28835925d4562fcdd636db79fef6ba6140688d7e1b54bf2f6b11448c3",
+    "tools/_windows_trial_process.py": "ab73c62bb12bb9e255bc321694860168b1cf9f555ffa3c589192ec0ac08aa9e2",
+    "included/improved/skills/property-testing-current/SKILL.md": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370"
+  },
+  "artifacts": {
+    "cleanup.json": "8377c97b3876b2d6ec3187f22b886f713758682b362085036747563b495927f0",
+    "evidence.zip": "5bfb1ecce95f6c3ca98bcd3cb22261346461b3729244682fffb0a058eebab4f0",
+    "observations.json": "a39485c4bd07604a822530e0d7528b129e05943ebc2a430859a20807ac92a5b0",
+    "publisher-parser-sources.json": "74bda727f397a4e0ba3f27bf29ceb29c184a54d779589ad561f18f976e3a7d2f",
+    "replay-publisher-report.py": "284dd11dc814e4de498a147937a21b5fd6b2a9c146f3a19391e1b0946f59a858",
+    "REPRODUCE.md": "566b943b8a28d00f08ef18444712b4a5e956e8fed173a306a347d8847e21f90f",
+    "source-admission.json": "4fa3f4a3c7079b1d8c1b17d42e85d5af4770409e05db4df6b2d264dc6d863fc0"
+  },
+  "scheduled_model_attempts": 24,
+  "previous_recorded_model_attempts": 12,
+  "recorded_model_attempts": 6,
+  "native_acceptance_coverage_scores": 6,
+  "unfiltered_acceptance_passes": 0,
+  "qualified_context_tokens": 53248,
+  "full_mutation_scores": 0,
+  "model_efficacy_established": false,
+  "signed_in_codex_measured": false,
+  "release_readiness_established": false
+}

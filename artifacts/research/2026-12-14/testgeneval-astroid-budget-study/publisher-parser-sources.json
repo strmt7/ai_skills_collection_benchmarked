@@ -1,0 +1,20 @@
+{
+  "revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d",
+  "files": {
+    "swebench_docker/__init__.py": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "swebench_docker/constants.py": {
+      "git_blob": "e1cfaac7f8df99bf15466a20400ddc09251f376b",
+      "sha256": "38602597875f9d36f858b7b3be5e41162fdfc7bbfbb3c770a237b0eb9380846a",
+      "bytes": 27132
+    },
+    "swebench_docker/swebench_utils.py": {
+      "git_blob": "0adb523698c6a9e0cc52822f670a45c25be5cbc3",
+      "sha256": "51ecdb04c1846e631285e0c40a028f6a339f10198438ca06b4af235bc0bb8269",
+      "bytes": 20487
+    }
+  }
+}

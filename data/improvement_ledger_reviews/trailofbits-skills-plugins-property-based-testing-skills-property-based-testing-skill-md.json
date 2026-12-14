@@ -114,10 +114,18 @@
         {
           "path": "artifacts/research/2026-12-14/testgeneval-pydicom-budget-study/review.json",
           "sha256": "c560fb90ce9b1b60c0908259f6c941eca8cd5a98bc4b9689f2c7d134fa274768"
+        },
+        {
+          "path": "artifacts/research/2026-12-14/testgeneval-astroid-budget-study/review.json",
+          "sha256": "18cbaec70db64f758e84aaf966c6d0ab026b203659c7519911617bfc3bc1372e"
+        },
+        {
+          "path": "artifacts/research/2026-12-14/testgeneval-pyvista-budget-study/review.json",
+          "sha256": "36102bb43786e88378e89a91a2aea8887eec239a2d8d18126fb011f42aee1675"
         }
       ],
       "status": "in_progress",
-      "scope": "Source-bound local model development measurements on three public tasks. Complete mutation, broader tasks and signed-in models remain pending."
+      "scope": "Source-bound local model development measurements on five public tasks. Complete mutation, held-out tasks and signed-in models remain pending."
     }
   }
 }

@@ -1,0 +1,71 @@
+{
+  "task_source": {
+    "task": "pyvista__pyvista-4315-10",
+    "code_file": "pyvista/core/grid.py",
+    "test_file": "tests/test_grid.py",
+    "base": "db6ee8dd4a747b8864caae36c5d05883976a3ae5",
+    "input_blob": "6ce23688e687250b03b30f105ae2a88733eddb1a",
+    "output_blob": "5248dd3f7c8d7c3d069d3305b381753a27f0b80e",
+    "output_sha256": "5bfb05967e832ba50692899082d885b7dfc2af848623201e15d5151b2010787a",
+    "original_patch_sha256": "37217f09e7e0ac51841b398c749356ee7b3939f0a9d0e5601a700ee443a8caac",
+    "prompt_blob": "5248dd3f7c8d7c3d069d3305b381753a27f0b80e",
+    "prompt_equals_exact_publisher_patched_source": true,
+    "evaluated_to_prompt_line_differences": [],
+    "base_blob_transport": {
+      "url": "https://api.github.com/repos/pyvista/pyvista/git/blobs/6ce23688e687250b03b30f105ae2a88733eddb1a",
+      "status": 200,
+      "response_sha256": "0a4eb94ea2e3e84167b02d3b8455f54a636914a79c11ecef26740756f86d6d5f",
+      "blob_sha256": "2f51b7a2dad3a7d36e259dc39f46b7528427812df1bf15c9f58122d1bc428e21"
+    }
+  },
+  "source_binding_review": {
+    "path": "artifacts/research/2026-12-14/testgeneval-pvlib-budget-study/source-admission.json",
+    "sha256": "84a1881f842a4dbc9311dc34ecc83699c227e851330e2d31ba9c0308993931a8"
+  },
+  "reference_tests_requested": [],
+  "publisher_methods": {
+    "project": {
+      "intended_url": "https://testgeneval.github.io/index.html",
+      "native_result_sha256": "47d08d678679decc50b4765f7f4867806ec35e844c61fa5d58edc9b9772aa53d",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    "conference": {
+      "intended_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/26ded5c8ee8ec1bc4caced4e1c9b1584-Abstract-Conference.html",
+      "native_result_sha256": "e762508563d035b59e00ab87354ef6b63e0215b2d984bb862f39983941f16b0d",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  },
+  "context_documentation": {
+    "intended_url": "https://docs.ollama.com/context-length",
+    "native_result_sha256": "b2c669b867d4cfa1fdcc06ddac7f92b3b71423f226d7c336113e7dd691d0aa13",
+    "provider_version": "0.9.6+catalog.portable1",
+    "status_code": 200
+  },
+  "qwen_publisher_tokenizer": {
+    "repo": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-9B/resolve/c202236235762e1c871ad0ccb60c8ee5ba337b9a/tokenizer.json",
+    "bytes": 12807982,
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "metadata_sha256": "c87eb5bcabfb3f00e72286752e0dc32fa7b6c70e59fdee902b28decc1e83fed2",
+    "tree_sha256": "59eb4f6016ad36a433a98bf35526227fd159c7706db936d28b7911f9e6b1499f",
+    "vocabulary": 248044,
+    "merges": 247587,
+    "processor_kinds": [
+      "NFC",
+      "Sequence",
+      "ByteLevel"
+    ]
+  },
+  "native_tokenizer_matches": {
+    "vocabulary": 248044,
+    "merges": 247587,
+    "added_tokens": 26,
+    "native_show_sha256": "da405919be0c437c9432681bb56495ea4cccf20ecc720c4832a106ab595f5f6d",
+    "ollama_source_revision": "e6d2dbc2842c67bbb5d5c3fa84139e7c226fe694",
+    "renderer_git_blob": "f55e1905ef4287e59044c0fb89a8326f2f19f304",
+    "prompt_git_blob": "a257eddafc987e6b7060ff73c7badabb74def577"
+  }
+}
