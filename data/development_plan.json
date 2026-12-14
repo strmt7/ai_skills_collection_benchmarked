@@ -356,7 +356,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Qualify the signed-in Codex testing route with a clean baseline and the same project access in all arms. Measure unfiltered acceptance and resource use on prospective paired development tasks with a focused test feedback loop. Extend complete native mutation grading to the remaining distinct frozen predictions and bind exact filtered inputs before reusing work. Run the untouched confirmation portfolio after the development comparison meets its acceptance and sample requirements.",
+      "next_action": "Use the reproduced Windows process-limit failure to qualify native job-limit accounting and sustained foreground and yielded shell use at the study's normal limits. Repeat the matched coding comparison after native tool access is stable, then use behavioral failures to guide transferable skill revisions. Qualify the clean signed-in Codex baseline separately and extend native mutation grading to the remaining distinct frozen predictions. Reserve untouched confirmation until the development accuracy and sample requirements pass.",
       "deliverables": [
         "Recorded hypotheses and revisions",
         "Skill/routing/tool ablations",
@@ -378,7 +378,8 @@
         {"path": "artifacts/research/2026-12-14/testgeneval-pydicom-budget-study/review.json", "sha256": "c560fb90ce9b1b60c0908259f6c941eca8cd5a98bc4b9689f2c7d134fa274768", "scope": "Six additional native acceptance and coverage observations and an exact publisher mutation checkpoint resumed in a fresh lease."},
         {"path": "artifacts/research/2026-12-14/testgeneval-astroid-budget-study/review.json", "sha256": "18cbaec70db64f758e84aaf966c6d0ab026b203659c7519911617bfc3bc1372e", "scope": "6 native acceptance and coverage observations with complete prompt accounting for Astroid."},
         {"path": "artifacts/research/2026-12-14/testgeneval-pyvista-budget-study/review.json", "sha256": "36102bb43786e88378e89a91a2aea8887eec239a2d8d18126fb011f42aee1675", "scope": "6 native acceptance and coverage observations with complete prompt accounting for PyVista."},
-        {"path": "artifacts/research/2026-12-14/testgeneval-pydicom-full-mutation/review.json", "sha256": "558c3a28a372b9d1969fd930e3aa3e9d175db26f4b8708ba850eda54b64f7c01", "scope": "Three complete native mutation observations and an independent replay of their full mutation rosters."}
+        {"path": "artifacts/research/2026-12-14/testgeneval-pydicom-full-mutation/review.json", "sha256": "558c3a28a372b9d1969fd930e3aa3e9d175db26f4b8708ba850eda54b64f7c01", "scope": "Three complete native mutation observations and an independent replay of their full mutation rosters."},
+        {"path": "artifacts/research/2026-12-14/black-native-qwen35-comparison/review.json", "sha256": "9f07624d2b082925f277b72e5cd7812e95c1d301cc93df66c411115fad9c0deb", "scope": "Matched live native Black coding comparison and independently replayable original grader results."}
       ],
       "dependency_scope": "Per study"
     },

@@ -1,0 +1,357 @@
+{
+  "archive_sha256": "a18afc2bce5f420c690383b0ad80fd7f69532db0d7ee59d5f62e8410ed5a2898",
+  "attempts": [
+    {
+      "agent_process_termination": null,
+      "agent_process_timed_out": false,
+      "alias_seen_loaded_after_attempt": true,
+      "commands": {
+        "completed_without_exit_code": 0,
+        "exit_nonzero": 9,
+        "exit_zero": 5,
+        "longest_identical_failure_streak": 1,
+        "observed": 28,
+        "repeated_identical_failures": 0,
+        "without_completion": 14
+      },
+      "condition": "default",
+      "controller_result_sha256": "83196f63aba2f121c26e0b4e16257ca5fc0fe108f265f1eb6e8c8d4ece8862a4",
+      "elapsed_seconds": 417.74800969997887,
+      "native_counts": {
+        "errors": 0,
+        "failed": 18,
+        "passed": 1,
+        "skipped": 0,
+        "total": 19
+      },
+      "native_transcript_sha256": "566422898de7a9f8b7b839a8869b8c539e790a07f2d34a3c146d1a73ccedb841",
+      "plan_sha256": "a494ca1108e468ee07d06610900109b8bc2c3fca52c468c922629ff2828098a1",
+      "process_exit_code": 1,
+      "provider_resolved_manifest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+      "recorded_mxc_quota_launch_failures": 6,
+      "requested_model": "ai-skills-black-dev-20261214:qwen35-9b",
+      "score": 0.05263157894736842,
+      "source_capture_completed": true,
+      "stage": "complete",
+      "status": "task_failed",
+      "termination_reason": null,
+      "turn_completed": true,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 367107,
+        "input_tokens": 375087,
+        "output_tokens": 18877,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "agent_process_termination": null,
+      "agent_process_timed_out": false,
+      "alias_seen_loaded_after_attempt": true,
+      "commands": {
+        "completed_without_exit_code": 0,
+        "exit_nonzero": 9,
+        "exit_zero": 0,
+        "longest_identical_failure_streak": 1,
+        "observed": 24,
+        "repeated_identical_failures": 0,
+        "without_completion": 15
+      },
+      "condition": "collection",
+      "controller_result_sha256": "17baff5673a95bfd950aa74e38e2e099b915e6b1ff239fd85b1a5c48c3d545ce",
+      "elapsed_seconds": 267.877722300007,
+      "native_counts": {
+        "errors": 0,
+        "failed": 19,
+        "passed": 0,
+        "skipped": 0,
+        "total": 19
+      },
+      "native_transcript_sha256": "93b5f0f366edc538d563695fa542f9d869c4e19e21985233df2120e2b1086b4f",
+      "plan_sha256": "d141a178fe38e2d62039d5032682f9b677f160c4b6ee23c883012f6baa78e3d5",
+      "process_exit_code": 1,
+      "provider_resolved_manifest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+      "recorded_mxc_quota_launch_failures": 9,
+      "requested_model": "ai-skills-black-dev-20261214:qwen35-9b",
+      "score": 0.0,
+      "source_capture_completed": true,
+      "stage": "complete",
+      "status": "task_failed",
+      "termination_reason": null,
+      "turn_completed": true,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 189064,
+        "input_tokens": 197932,
+        "output_tokens": 7766,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "agent_process_termination": "timeout",
+      "agent_process_timed_out": true,
+      "alias_seen_loaded_after_attempt": true,
+      "commands": {
+        "completed_without_exit_code": 0,
+        "exit_nonzero": 14,
+        "exit_zero": 0,
+        "longest_identical_failure_streak": 1,
+        "observed": 29,
+        "repeated_identical_failures": 0,
+        "without_completion": 15
+      },
+      "condition": "karpathy",
+      "controller_result_sha256": "64f034458b3d36e6747d35b6f4fd57a3999f99e4c3454023ab13b2133681ecd7",
+      "elapsed_seconds": 480.14685350001673,
+      "native_counts": null,
+      "native_transcript_sha256": "d82b7714ba48b7a893ad1cad8041d65196090ff7f25b4f34a6c89637cf41c711",
+      "plan_sha256": "3d0647e85d16bd0eefa5d5ebf947c9fceaddcb0157b4cb579e4c77c9d4b07b0f",
+      "process_exit_code": 2,
+      "provider_resolved_manifest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+      "recorded_mxc_quota_launch_failures": 14,
+      "requested_model": "ai-skills-black-dev-20261214:qwen35-9b",
+      "score": null,
+      "source_capture_completed": false,
+      "stage": "collection",
+      "status": "harness_error",
+      "termination_reason": null,
+      "turn_completed": false,
+      "usage": null
+    }
+  ],
+  "collection_source_revision": "1b7c74ad55ee89b81226ef59b913916b51b8eef5",
+  "comparison_eligible_for_skill_efficacy": false,
+  "comparison_limitation": "All three live subjects recorded Windows MXC launch failures with Win32 error 1816. The two completed grader results remain diagnostics. The timeout remains unscored.",
+  "design": {
+    "assignment_order": [
+      "default",
+      "collection",
+      "karpathy"
+    ],
+    "default_intervention": null,
+    "freeze_sha256": "61d023fbc6cb19ee1a0a1d89f50ea8ccdad701eadbc4d0569ae56ae160696e89",
+    "intervention_delivery": "Exact standalone instruction bytes appended to the original public prompt.",
+    "karpathy_blob": "daced9bd64f25908ebedeb4701fb406985dc8366",
+    "karpathy_revision": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+    "maintained_skill_id": "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+    "maintained_skill_sha256": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370",
+    "original_freeze_sha256": "a597a69296ff8ca2a0b57a2f06c77f3e859ed2cc89df9d10fad332f5e08ac277",
+    "primary_outcome": "Publisher task acceptance at its frozen 19-case denominator",
+    "seed": 33741119,
+    "time_limit_seconds": 480,
+    "timing_scope": "Compare each planned condition on the same task and backend with one attempt per condition. Retain harness errors and unlaunched cases without imputing a score. Report conditional development observations. Timing is exploratory because the runtime can reuse its resident model and cache."
+  },
+  "evidence_sha256": {
+    "collection/agent-process.json": "88ff1639cd42577889a36f88aa07034824961a469ca215787597cf3c197b8cea",
+    "collection/grading/execution.json": "f0ad0fe42d14049131e42176dd3a71da733e0c68ac8cdc7c5fe98eb6b40a6a1d",
+    "collection/grading/publisher-result.json": "6624d7b62a0e07558e07905c5f0ed175348ca05afbcc84b12990e1994cee7432",
+    "collection/grading/pytest.stdout.native": "cf7e3da73fc733310ecdfa8a211f52ad86739a8c70e0cf4a2b437c90232d92a4",
+    "collection/grading/pytest.xml.native": "c51b0925557550366cf47713e5be9758da36e10023281dbab2f6e0142bb1277c",
+    "collection/grading/reconstruction.native.json": "0953e68bcda54210f5bc1a6d6bd143e85a5c4b8c42cdf29128f22cca3ef5e39c",
+    "collection/grading/submission-manifest.json": "7f6368c5f7b8fc33da677ed4bc8f267519984df87f4aca8740a346704edaded1",
+    "collection/launcher-process.json": "5759eeb4df24d20e4abfdb5df6abc3bf4e446e7e2b91c491ef449797b7ce37ea",
+    "default/agent-process.json": "16fb0867f7d64ea9e2274a64a777347a944bc680e5923b8653068e2044d542ab",
+    "default/grading/execution.json": "c61fa9ec5c52cdc36bf1f5a6e68be991f5a55abfa468229054ffaf2da1384088",
+    "default/grading/publisher-result.json": "5e44fba9d2b5b731e71e90a55a20a70b006c1b83c283ab2c659ff7ec6980bcc5",
+    "default/grading/pytest.stdout.native": "7a5249b4fc69253ae28d0f0055208400f11b6373d166682c981bebc6c3635be5",
+    "default/grading/pytest.xml.native": "c257e5e2c2e737e13877f3310ac643975c2d2d446eb1e9515cfc1a6d1ce83ef9",
+    "default/grading/reconstruction.native.json": "f8add75054047ac6420f0d1e8d22014e3559ffed729749e4cd9d6dfb758fcfeb",
+    "default/grading/submission-manifest.json": "258d8025f824367795e8a30504751a6efbd16354887e5262e0fc899853a02d69",
+    "default/launcher-process.json": "a73a83ae0ce3c80efb83ca84783be2e874dcd1a3aa243ee01094dbc6ac379594",
+    "karpathy/agent-process.json": "2c56639feda8bdb3f46111eca11282fb163f269d7431850ef106e3ba8dc7fa8c",
+    "karpathy/launcher-process.json": "5065528f233a729b64480fd25894cefa5451a4289dce9020d1ba140521384177"
+  },
+  "execution_boundary": {
+    "model_free_controls": 12,
+    "probe_directories_private": true,
+    "public_entry_cases_passed": 19,
+    "signed_in_codex_measured": false,
+    "temporary_alias_removed": true
+  },
+  "inventory_sha256": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+  "local_alias_digest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+  "model": {
+    "base_name": "qwen3.5:9b",
+    "deployment": "Native Ollama Responses endpoint, called only by the official Codex CLI",
+    "expected_base_digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+    "parameters": {
+      "num_ctx": 32768,
+      "num_predict": 8192,
+      "seed": 341988037
+    },
+    "provider_version": "0.40.22",
+    "requested": "ai-skills-black-dev-20261214:qwen35-9b"
+  },
+  "observed_on": "2026-12-14",
+  "official_cli_version": "0.177.4",
+  "partition": "public_development",
+  "prelaunch_infrastructure_failures": 3,
+  "reasoning_effort": "high",
+  "replay_sources_sha256": {
+    "tools/_trial_collection_manifest.py": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2",
+    "tools/_trial_collection_policy.py": "1f28c2a94c4b6bb644e7d2254e248808c5bc27734c22d6bb9bae3252156e5f26",
+    "tools/_trial_protocol.py": "086fa266058574b09c0ca72f970f9c64341a5e697f737cdd0955fb9883b351de",
+    "tools/_trial_transcript.py": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f",
+    "tools/verify_swe_skills_bench_pytest_result.py": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899"
+  },
+  "schema_version": 1,
+  "standalone_transcripts_retained": "Raw controller and subject transcripts remain in the private study directory.",
+  "suite": {
+    "base": {
+      "commit": "8dcc4865c8f9a2769411db5638927696172cdf75",
+      "repository": "psf/black"
+    },
+    "frozen_prompt_sha256": "33b0cc653382e7c5d1fe505fdfcfb8c45dfdf7806ac1d1eaf03db5d68a95b20c",
+    "min_pass_rate": 1.0,
+    "qualified_grader_image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repository": "ControllableModel/SWE-Skills-Bench",
+    "task": "swe-skills-bench/batch2/mypy-type-checking",
+    "verifier_sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf"
+  },
+  "unscored_real_transport_turns": [
+    {
+      "actual_nonbenchmark_model_turns": 1,
+      "elapsed_seconds": 12.03730899997754,
+      "matched_nonce_sha256": "d7f2b96dc90b497f661e602499731317adcd85f770e3bc86f17d147ed5540359",
+      "native_tool_round_trip": true,
+      "process_sha256": "a2ef65d864d829a2d6cf8d9b113f91f425a612106bae83da1f084ef0d9b8b364",
+      "transcript_sha256": "7d3b65c9268793e0db795e97611cc682f5cc19ebe269e6b6b37b2473919e833f",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2569,
+        "input_tokens": 5078,
+        "output_tokens": 230,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "actual_nonbenchmark_model_turns": 1,
+      "elapsed_seconds": 9.691306299995631,
+      "matched_nonce_sha256": "1daa28fe8564b2d44a9fda6177c010b84c931572bb93b439c298e3227ca66466",
+      "native_tool_round_trip": true,
+      "process_sha256": "1082574d29335bc7c90fb4e1c182fb3d3d591ccde7273b9e75588dd27845a155",
+      "transcript_sha256": "d35710c2467eef094e85ca181486781922378080f2660cdbcb7179a62515be2e",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2556,
+        "input_tokens": 5064,
+        "output_tokens": 211,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "windows_tool_launch_diagnostic": {
+    "native_code": 1816,
+    "win32_symbol": "ERROR_NOT_ENOUGH_QUOTA",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1700-3999-",
+      "native_sha256": "3d3a55b63d46aef92925e8f265feb45acb9f8911242eb68d1cfdfdc3c1677db6",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    "exhausted_resource_identified": false,
+    "post_trial_scripted_control": {
+      "observations_sha256": "960a9e6691a6d041363aca5ca6064a159a720ad34d16144e627600911b9103e4",
+      "transcript_sha256": "5bb33f464b28f22dfb1ff34d00535a1f3f715e7f3513db721f0216130f0f0bf4",
+      "tool_calls_completed": 24,
+      "tool_calls_planned": 24,
+      "windows_quota_failures": 0,
+      "elapsed_seconds": 16.233559800020885,
+      "actual_model_inferences": 0,
+      "trial_model_resident": false,
+      "owned_processes_after_cleanup": 0
+    },
+    "controlled_native_reproduction": {
+      "scope": "Scripted native Codex CLI tool calls in a private Windows job. The historical comparison did not collect job limit notifications.",
+      "actual_model_inferences": 0,
+      "direct_win32_positive_and_negative_controls_sha256": "78a812f8af414443fc7b979defe4157d2635752db4c26b30d97c4feec7c615bd",
+      "isolated_cli_controls": [
+        {
+          "condition": "small-job-yielded",
+          "process_limit": 4,
+          "first_call_yielded": true,
+          "second_shell_completed": false,
+          "second_shell_win32_error": 1816,
+          "windows_active_process_limit_notifications": 1,
+          "first_shell_output_collected": true,
+          "subsequent_shell_completed": true,
+          "owned_processes_after_cleanup": 0,
+          "transcript_sha256": "a043f454fa7303969657cb7d9b752966739c34ebf657f3585cbf58af715c7d92",
+          "observations_sha256": "66d8c1d482d7dec5f3919fe0918445678be41460a463d7eaa0bfd4bcf7893e83"
+        },
+        {
+          "condition": "small-job-foreground-delayed",
+          "process_limit": 4,
+          "first_call_yielded": false,
+          "second_shell_completed": true,
+          "second_shell_win32_error": null,
+          "windows_active_process_limit_notifications": 0,
+          "first_shell_output_collected": true,
+          "subsequent_shell_completed": true,
+          "owned_processes_after_cleanup": 0,
+          "transcript_sha256": "7cd1e84c0cf2ca01a53585324fe74cd1df2cec99e093871e392493d730f7504c",
+          "observations_sha256": "f318de388777b7732f9c829c3fcc050aeb1d9288a251e8e2bc854e17ff796215"
+        },
+        {
+          "condition": "normal-yielded",
+          "process_limit": 32,
+          "first_call_yielded": true,
+          "second_shell_completed": true,
+          "second_shell_win32_error": null,
+          "windows_active_process_limit_notifications": 0,
+          "first_shell_output_collected": true,
+          "subsequent_shell_completed": true,
+          "owned_processes_after_cleanup": 0,
+          "transcript_sha256": "bf0762d6ba4b94dd5cfd9b6c2422e77283df79f7929906a1a78d025721e18163",
+          "observations_sha256": "5d18460a1a8445927885ef83fe4db7bbc9ad3f385f57422c13e366c4204f108f"
+        }
+      ],
+      "official_source_references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information",
+          "native_sha256": "eaefebd9d43efe3f8bda71c40d8a4211e2cb8d5d933dcc72e0c429cd1a549b2d",
+          "provider_version": "0.9.6+catalog.portable1"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_associate_completion_port",
+          "native_sha256": "8799b7af2bad4d04cc5b3d080049d8e6147beeed33cc369772fd378a6807eec1",
+          "provider_version": "0.9.6+catalog.portable1"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects",
+          "native_sha256": "2f8f920074dcf9bb44213c582673534a802b97a5711b3a497c56085a1c5c1f28",
+          "provider_version": "0.9.6+catalog.portable1"
+        }
+      ],
+      "codex_windows_yield_floor_ms": 10000,
+      "codex_cli_source": {
+        "repository": "openai/codex",
+        "revision": "50c90d2e9294930c2a5ee77eb106498f1e2a096e",
+        "path": "codex-rs/core/src/unified_exec/mod.rs",
+        "git_blob_sha": "cda73a50f364592aae6e894fd13750da9fdd954f"
+      },
+      "historical_command_event_timeline": [
+        {
+          "condition": "default",
+          "command_items": 28,
+          "first_quota_failure_at_command": 23,
+          "without_completion_at_capture_end": 14,
+          "recorded_exits_zero_after_first_failure": 0
+        },
+        {
+          "condition": "collection",
+          "command_items": 24,
+          "first_quota_failure_at_command": 16,
+          "without_completion_at_capture_end": 15,
+          "recorded_exits_zero_after_first_failure": 0
+        },
+        {
+          "condition": "karpathy",
+          "command_items": 29,
+          "first_quota_failure_at_command": 16,
+          "without_completion_at_capture_end": 15,
+          "recorded_exits_zero_after_first_failure": 0
+        }
+      ]
+    }
+  }
+}

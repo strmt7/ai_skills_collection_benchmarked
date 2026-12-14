@@ -3112,6 +3112,15 @@
       "superseded_sources": [
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-pydicom-full-mutation/review.json",
+        "sha256": "558c3a28a372b9d1969fd930e3aa3e9d175db26f4b8708ba850eda54b64f7c01"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
     }
   ]
 }

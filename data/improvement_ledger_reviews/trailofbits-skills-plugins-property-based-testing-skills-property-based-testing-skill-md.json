@@ -126,10 +126,14 @@
         {
           "path": "artifacts/research/2026-12-14/testgeneval-pydicom-full-mutation/review.json",
           "sha256": "558c3a28a372b9d1969fd930e3aa3e9d175db26f4b8708ba850eda54b64f7c01"
+        },
+        {
+          "path": "artifacts/research/2026-12-14/black-native-qwen35-comparison/review.json",
+          "sha256": "9f07624d2b082925f277b72e5cd7812e95c1d301cc93df66c411115fad9c0deb"
         }
       ],
       "status": "in_progress",
-      "scope": "Source-bound local model development measurements on five public tasks and complete native mutation on one pydicom task. Remaining mutation jobs, held-out tasks and signed-in models remain pending."
+      "scope": "Source-bound local model development on five test-generation tasks and one live native Black coding task. Complete mutation is recorded for one pydicom task. Untouched confirmation and signed-in evaluation remain pending."
     }
   }
 }

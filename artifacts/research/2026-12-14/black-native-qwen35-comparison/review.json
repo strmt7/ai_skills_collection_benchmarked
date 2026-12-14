@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "collection_source_revision": "1b7c74ad55ee89b81226ef59b913916b51b8eef5",
+  "scope": "One public Black task with three frozen Qwen3.5 9B conditions via the official Codex CLI and native publisher grader.",
+  "source_sha256": {
+    "docs/development-status.md": "befe3d5c4ae5ead920be70f34406976cb9c08ecf6ea5406a2dadef02c1725046",
+    "tools/_trial_collection_manifest.py": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2",
+    "tools/_trial_collection_policy.py": "1f28c2a94c4b6bb644e7d2254e248808c5bc27734c22d6bb9bae3252156e5f26",
+    "tools/_trial_protocol.py": "086fa266058574b09c0ca72f970f9c64341a5e697f737cdd0955fb9883b351de",
+    "tools/_trial_transcript.py": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f",
+    "tools/verify_swe_skills_bench_pytest_result.py": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899",
+    "tools/run_swe_skills_trial.py": "2f638ada30014a711e7c1515e0c886cdf81fca0a4c4a1394820e16a122bf1bef",
+    "tools/qualify_native_trial_boundary.py": "471fddc52301c5e69936b6d45d6d3a83cdf7388d8401b764ed3b330cc229a551",
+    "included/improved/skills/property-testing-current/SKILL.md": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370"
+  },
+  "artifacts": {
+    "inventory.json": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+    "native-evidence.zip": "a18afc2bce5f420c690383b0ad80fd7f69532db0d7ee59d5f62e8410ed5a2898",
+    "observations.json": "d24888c869141a72e3f6e9eb6c659506ab01823b0574b7c0240bc14771e8191a",
+    "replay.py": "c7397c5268eef2c87d55a0357517899264e71d5dc41e101f4a25c0faf67928f3",
+    "REPRODUCE.md": "6d8ef8df03fbf07d3c7554a4b655eb534fe8bf75118f01980937c76b2f8052e3"
+  },
+  "scheduled_attempts": 3,
+  "native_scores": 2,
+  "publisher_acceptances": 0,
+  "model_free_shell_calls_completed_after_unload": 24,
+  "comparison_eligible_for_skill_efficacy": false,
+  "model_efficacy_established": false,
+  "signed_in_codex_measured": false,
+  "release_readiness_established": false,
+  "controlled_windows_cli_reproduction": {
+    "observations_file": "observations.json",
+    "scripted_controls": 3
+  }
+}
