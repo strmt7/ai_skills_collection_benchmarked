@@ -296,7 +296,7 @@ def controller_run(frozen, monkeypatch):
             b'{"type":"turn.completed","usage":{"input_tokens":4,"cached_input_tokens":0,"output_tokens":2}}\n'
         )
         (destination / "stderr.txt").write_bytes(b"")
-        trials.write_json(destination / "process.json", {"synthetic_unit_control": True})
+        trials.write_json(destination / "process.json", {"synthetic_unit_control": True, "termination_reason": None})
         return 0, False, 0.1
 
     def collected(workspace, destination, *args, **kwargs):

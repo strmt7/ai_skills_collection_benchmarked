@@ -295,6 +295,7 @@ def execute_agent(
                 output_limit=8 * 1024 * 1024,
                 memory_limit=2 * 1024 * 1024 * 1024,
                 process_limit=32,
+                monitor_active_process_limit=True,
                 environment=context.controller_environment,
                 write_io_limit=write_io_limit,
                 **({"space_budget": space_budget} if space_budget is not None else {}),
@@ -625,14 +626,19 @@ def _run_controller(
             credentials.close()
             stage = "transcript"
             record_attempt(output, protocol_hash, condition, "executing", stage, workspace)
+            termination_reason = strict_json((output / "process.json").read_text(encoding="utf-8"))[
+                "termination_reason"
+            ]
             transcript_error = None
             try:
-                events = read_events(output / "transcript.jsonl", allow_truncated_final=timed_out or exit_code != 0)
+                events = read_events(
+                    output / "transcript.jsonl", allow_truncated_final=exit_code != 0 or termination_reason is not None
+                )
             except ValueError as exc:
                 transcript_error = str(exc)
                 events = []
             usage = next((event.get("usage") for event in reversed(events) if event["type"] == "turn.completed"), None)
-            completed = any(event["type"] == "turn.completed" for event in events)
+            completed = termination_reason is None and any(event["type"] == "turn.completed" for event in events)
             commands = [
                 event["item"]
                 for event in events
@@ -718,6 +724,7 @@ def _run_controller(
                 "usage": usage,
                 "elapsed_seconds": elapsed,
                 "process_exit_code": exit_code,
+                "termination_reason": termination_reason,
                 "commands_completed": None if transcript_error else len(commands),
                 "transcript_error": transcript_error,
                 "changed_source_files": changes,

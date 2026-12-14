@@ -44,26 +44,14 @@
       ]
     },
     {
-      "id": "native-anonymous-boundary",
-      "review": {
-        "path": "artifacts/research/2026-11-14/native-anonymous-boundary/review.json",
-        "sha256": "2ba2e57364cdec108d7df894cd9c351e1c10bc11a2a3cadc7b53d40cfe11cc7f"
-      },
-      "sources": [
-        "tools/_windows_trial_process.py",
-        "tests/test_windows_trial_process.py"
-      ]
-    },
-    {
       "id": "native-local-model-catalog",
       "review": {
         "path": "artifacts/research/2026-11-14/local-model-catalog/review.json",
         "sha256": "428e35bfb1366f30772c0c7768986cefe4da3b8e7ff9f9188bf6b8b91bbec836"
       },
       "sources": [
-        "tools/_trial_catalog.py",
         "tests/test_trial_local_catalog.py",
-        "tests/test_trial_execution_evidence.py"
+        "tools/_trial_catalog.py"
       ]
     },
     {
@@ -427,12 +415,8 @@
         "sha256": "d5df23eff962f481ac29192e662721c043f330975b1236b7b997c31a7c3732a5"
       },
       "sources": [
-        "tests/test_agent_trial_runner.py",
-        "tests/test_trial_setup_accounting.py",
         "tests/test_trial_signin.py",
-        "tools/_trial_execution_evidence.py",
-        "tools/_trial_signin.py",
-        "tools/run_agent_trial.py"
+        "tools/_trial_signin.py"
       ]
     },
     {
@@ -1352,7 +1336,6 @@
         "docs/research-eval-harness-sampling.md",
         "tests/test_eval_harness_sampling_receipt.py",
         "tests/test_summarize_agent_trials.py",
-        "tools/summarize_agent_trials.py",
         "tools/summarize_best_of_k.py"
       ]
     },
@@ -1907,9 +1890,7 @@
         "sha256": "bfcd482371a2e9a622ae58e9ec424df68982b4fa183984268abeee47f1f0a8a8"
       },
       "sources": [
-        "docs/research-black-publisher-runtime.md",
-        "tests/test_native_trial_boundary.py",
-        "tools/qualify_native_trial_boundary.py"
+        "docs/research-black-publisher-runtime.md"
       ]
     },
     {
@@ -1951,24 +1932,12 @@
       ]
     },
     {
-      "id": "windows-native-dependency-paths",
-      "review": {
-        "path": "artifacts/research/2026-12-13/windows-native-dependency-paths/review.json",
-        "sha256": "c3ddb33f6a2861438256b20d513578dd12d05c5267167b93a7011b9841ca998f"
-      },
-      "sources": [
-        "tests/test_native_trial_runner.py",
-        "tools/run_swe_skills_trial.py"
-      ]
-    },
-    {
       "id": "uv-01315-managed",
       "review": {
         "path": "artifacts/research/2026-12-13/uv-01315-managed/review.json",
         "sha256": "2b9ba4c5f1e8cb6296106c8dd7d4b588cea9456a58c47660577fb3577eb90a2c"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "tests/test_bootstrap_runtime.py",
         "tests/test_subject_dependencies.py",
         "toolchains/bootstrap/README.md",
@@ -2051,15 +2020,28 @@
       ]
     },
     {
-      "id": "black-native-qwen35-comparison",
+      "id": "windows-agent-process-limit",
       "review": {
-        "path": "artifacts/research/2026-12-14/black-native-qwen35-comparison/review.json",
-        "sha256": "9f07624d2b082925f277b72e5cd7812e95c1d301cc93df66c411115fad9c0deb"
+        "path": "artifacts/research/2026-12-14/windows-agent-process-limit/review.json",
+        "sha256": "56d15e7043ca135b86cebb7c0500bb13bb6d70e5812fe84e4d04e62bc444615a"
       },
       "sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_agent_trial_runner.py",
+        "tests/test_native_trial_boundary.py",
+        "tests/test_native_trial_runner.py",
+        "tests/test_trial_execution_evidence.py",
+        "tests/test_trial_setup_accounting.py",
+        "tests/test_windows_trial_process.py",
+        "tools/_trial_execution_evidence.py",
+        "tools/_windows_trial_process.py",
+        "tools/qualify_native_trial_boundary.py",
+        "tools/run_agent_trial.py",
+        "tools/run_swe_skills_trial.py",
+        "tools/summarize_agent_trials.py"
       ]
     }
   ],
-  "history_sha256": "d0a4e49b56a12a3ece642f9426c6f04c40494d2d3dd2ec207b3566bb0d07ff37"
+  "history_sha256": "70d9e773d2b4dcea9f0ab8c47c53ed68bfafd14fc299d40eb0b34af19ff285bd"
 }

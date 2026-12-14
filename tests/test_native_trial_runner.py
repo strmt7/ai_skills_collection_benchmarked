@@ -100,6 +100,10 @@ def attempt(tmp_path, monkeypatch):
                 "kill_on_close": True,
                 "job_active_processes_after_cleanup": state["stopped"],
                 "termination_reason": state["termination_reason"],
+                "active_process_limit_observation": {
+                    "notification_observed": state["termination_reason"] == "active_process_limit",
+                    "error": None,
+                },
                 **(
                     {"space_budget": resource_options["space_budget"].record()}
                     if "space_budget" in resource_options
@@ -305,15 +309,16 @@ def test_unproven_subject_stop_forbids_collection_and_grading(attempt, stopped):
     assert attempt[2]["collection_calls"] == attempt[2]["grade_calls"] == 0
 
 
-@pytest.mark.parametrize("failure", ["incomplete", "resource_limit"])
+@pytest.mark.parametrize("failure", ["incomplete", "output_limit", "active_process_limit"])
 def test_stopped_but_incomplete_execution_is_collected_without_a_score(attempt, failure):
     state = attempt[2]
     if failure == "incomplete":
         state.update(exit_code=1, completed=False)
     else:
-        state["termination_reason"] = "output_limit"
+        state["termination_reason"] = failure
     result = invoke(attempt)
     assert result["status"] == "harness_error" and result["score"] is None
+    assert result["termination_reason"] == state["termination_reason"]
     assert state["collection_calls"] == 1 and state["grade_calls"] == 0
 
 

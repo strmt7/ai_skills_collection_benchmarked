@@ -30,7 +30,7 @@ from _windows_storage_budget import (
     measure_workspace,
     verify_workspace_measurement,
 )
-from _windows_trial_process import ProcessBudgetOptions, verify_write_io_budget
+from _windows_trial_process import ProcessBudgetOptions, verify_active_process_limit_observation, verify_write_io_budget
 from grade_swe_skills_submission import asset, grade
 from prepare_subject_dependencies import prepare as prepare_dependencies
 from prepare_subject_dependencies import python_import_path
@@ -242,6 +242,8 @@ def _run_controller(
             )
         report.update(process_exit_code=exit_code, elapsed_seconds=elapsed, timed_out=timed_out)
         process = strict_json((output / "process.json").read_text(encoding="utf-8"))
+        termination_reason = process["termination_reason"]
+        report["termination_reason"] = termination_reason
         if (
             process.get("windows_job") is not True
             or process.get("assigned_before_resume") is not True
@@ -250,11 +252,12 @@ def _run_controller(
             or process["job_active_processes_after_cleanup"] != 0
         ):
             raise ValueError("Subject termination is not established; collection is forbidden")
+        verify_active_process_limit_observation(process)
         if plan.get("schema_version") in (2, 3):
             verify_write_io_budget(process, plan["write_io_limit_bytes"])
         if agent_space is not None:
             if process.get("space_budget") != agent_space.record() or (
-                agent_space.reason is not None and process.get("termination_reason") is None
+                agent_space.reason is not None and termination_reason is None
             ):
                 raise ValueError("Subject space observations differ from the actual budget monitor")
             report["stage"] = "final_storage"
@@ -276,7 +279,7 @@ def _run_controller(
         report["collection_result_sha256"] = sha256((output / "collection/result.json").read_bytes())
         events = parse_events(
             (output / "transcript.jsonl").read_bytes(),
-            allow_truncated_final=exit_code != 0 or timed_out or process.get("termination_reason") is not None,
+            allow_truncated_final=exit_code != 0 or timed_out or termination_reason is not None,
         )
         report["usage"] = next(
             (event.get("usage") for event in reversed(events) if event["type"] == "turn.completed"), None
@@ -284,7 +287,7 @@ def _run_controller(
         if (
             exit_code != 0
             or timed_out
-            or process.get("termination_reason") is not None
+            or termination_reason is not None
             or not any(event["type"] == "turn.completed" for event in events)
         ):
             raise ValueError("Subject execution did not produce a completed turn")

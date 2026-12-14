@@ -120,6 +120,7 @@ def matrix(tmp_path, monkeypatch):
                 "wall_time_limit_seconds": plan["time_limit_seconds"],
                 "exit_code": int(name == "truncated"),
                 "termination_reason": reason,
+                "active_process_limit_observation": {"notification_observed": False, "error": None},
                 "write_io_limit_bytes": plan["write_io_limit_bytes"],
                 "job_write_io_bytes": None if name == "accounting" else 2,
                 "write_io_overshoot_bytes": None if name == "accounting" else int(name == "budget"),
@@ -430,6 +431,7 @@ def test_misleading_control_observation_is_rejected(matrix, case, relative, key,
         ("space", "termination_reason", "timeout"),
         ("edited", "job_active_processes_after_cleanup", 1),
         ("edited", "job_active_processes_after_cleanup", False),
+        ("edited", "active_process_limit_observation", {"notification_observed": True, "error": None}),
     ],
 )
 def test_wrong_native_mechanism_fails_even_with_consistent_digests(matrix, case, field, value):

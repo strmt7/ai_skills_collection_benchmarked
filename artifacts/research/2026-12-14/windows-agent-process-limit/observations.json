@@ -1,0 +1,215 @@
+{
+  "active_process_limit_events": 2,
+  "archive_sha256": "3673614de0368665b32075345ded0a5da3fb46cc25b89a481789a0e066363d55",
+  "attempts": [
+    {
+      "active_process_limit_observation": {
+        "error": null,
+        "notification_observed": true
+      },
+      "agent_process_termination": "active_process_limit",
+      "agent_process_timed_out": false,
+      "alias_seen_loaded_after_attempt": true,
+      "commands": {
+        "completed_without_exit_code": 0,
+        "exit_nonzero": 0,
+        "exit_zero": 0,
+        "longest_identical_failure_streak": 0,
+        "observed": 15,
+        "repeated_identical_failures": 0,
+        "without_completion": 15
+      },
+      "condition": "default",
+      "controller_result_sha256": "6335253edd9261364b0d96606341b0b28d48608ec50bf7d01b1ded8d499d0128",
+      "controller_termination_reason": null,
+      "elapsed_seconds": 211.62059539998882,
+      "native_counts": null,
+      "native_transcript_sha256": "b12380b8f90e008bd45f4b415ff015c1b6ebb1ccfaca95f31b47e309d698c990",
+      "plan_sha256": "99d615cddc6db04b32222d3cc59ab1abb60fd5529d88484d73add3427a7a7e6e",
+      "process_exit_code": 2,
+      "provider_resolved_manifest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+      "recorded_mxc_quota_launch_failures": 0,
+      "requested_model": "ai-skills-black-dev-20261214:qwen35-9b",
+      "score": null,
+      "source_capture_completed": true,
+      "stage": "collection",
+      "status": "harness_error",
+      "subject_termination_reason": "active_process_limit",
+      "turn_completed": false,
+      "usage": null
+    },
+    {
+      "active_process_limit_observation": {
+        "error": null,
+        "notification_observed": false
+      },
+      "agent_process_termination": "timeout",
+      "agent_process_timed_out": true,
+      "alias_seen_loaded_after_attempt": true,
+      "commands": {
+        "completed_without_exit_code": 0,
+        "exit_nonzero": 0,
+        "exit_zero": 0,
+        "longest_identical_failure_streak": 0,
+        "observed": 13,
+        "repeated_identical_failures": 0,
+        "without_completion": 13
+      },
+      "condition": "collection",
+      "controller_result_sha256": "9b8012c7558069fcbe8e683afaa55da0782a481f248664a5cfdc88125aa5bb18",
+      "controller_termination_reason": null,
+      "elapsed_seconds": 480.1159893999866,
+      "native_counts": null,
+      "native_transcript_sha256": "87087fed2f3072ebe7bb49ee3e1b75bf524d5dfa739bd4f2adca581a14b4937c",
+      "plan_sha256": "b92af0938c3251ed99b937e34aea220c5cbefbb5bb2877b5ff30f7dc87ff7128",
+      "process_exit_code": 2,
+      "provider_resolved_manifest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+      "recorded_mxc_quota_launch_failures": 0,
+      "requested_model": "ai-skills-black-dev-20261214:qwen35-9b",
+      "score": null,
+      "source_capture_completed": true,
+      "stage": "collection",
+      "status": "harness_error",
+      "subject_termination_reason": "timeout",
+      "turn_completed": false,
+      "usage": null
+    },
+    {
+      "active_process_limit_observation": {
+        "error": null,
+        "notification_observed": true
+      },
+      "agent_process_termination": "active_process_limit",
+      "agent_process_timed_out": false,
+      "alias_seen_loaded_after_attempt": true,
+      "commands": {
+        "completed_without_exit_code": 0,
+        "exit_nonzero": 0,
+        "exit_zero": 0,
+        "longest_identical_failure_streak": 0,
+        "observed": 15,
+        "repeated_identical_failures": 0,
+        "without_completion": 15
+      },
+      "condition": "karpathy",
+      "controller_result_sha256": "c5dd87e0e902ef75202c64ec2dcf2d687c4d1e244631bfc6e4c5bc3a2cde7476",
+      "controller_termination_reason": null,
+      "elapsed_seconds": 300.0443716000009,
+      "native_counts": null,
+      "native_transcript_sha256": "baf241dc4a22fe6955ee8e4a2d628b855e47d347d6e10c631afd415848851b9f",
+      "plan_sha256": "db75dd586f18fcc118a327754284331015130b80bbf40bc857c0cfc266ffdcc2",
+      "process_exit_code": 2,
+      "provider_resolved_manifest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+      "recorded_mxc_quota_launch_failures": 0,
+      "requested_model": "ai-skills-black-dev-20261214:qwen35-9b",
+      "score": null,
+      "source_capture_completed": true,
+      "stage": "collection",
+      "status": "harness_error",
+      "subject_termination_reason": "active_process_limit",
+      "turn_completed": false,
+      "usage": null
+    }
+  ],
+  "collection_source_revision": "06beebd34c8040785edd26f36ef1acdef0b7e8f9",
+  "comparison_limitation": "The retained schedule contains incomplete or infrastructure-affected attempts.",
+  "complete_paired_task_observation": false,
+  "design": {
+    "assignment_order": [
+      "default",
+      "collection",
+      "karpathy"
+    ],
+    "changed_execution_sources": [
+      "tools/_trial_execution_evidence.py",
+      "tools/_windows_trial_process.py",
+      "tools/run_agent_trial.py",
+      "tools/run_swe_skills_trial.py"
+    ],
+    "default_intervention": null,
+    "freeze_sha256": "1197dae6c07e527699e6fef7a7776548c9b421a2c65f8689084e9fee6eea67d8",
+    "intervention_delivery": "Exact standalone instruction bytes appended to the original public prompt.",
+    "karpathy_blob": "daced9bd64f25908ebedeb4701fb406985dc8366",
+    "karpathy_revision": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+    "maintained_skill_id": "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+    "maintained_skill_sha256": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370",
+    "primary_outcome": "Publisher task acceptance at its frozen 19-case denominator",
+    "prior_study_freeze_sha256": "61d023fbc6cb19ee1a0a1d89f50ea8ccdad701eadbc4d0569ae56ae160696e89",
+    "seed": 33741119,
+    "time_limit_seconds": 480,
+    "timing_scope": "Compare each planned condition on the same task and backend with one attempt per condition. Retain harness errors and unlaunched cases without imputing a score. Report conditional development observations. Timing is exploratory because the runtime can reuse its resident model and cache."
+  },
+  "evidence_sha256": {
+    "collection/agent-process.json": "828ac05ce3e5785e0e3802e46460d2caa2c06b0380dbbd9ba5c9bd31c9395151",
+    "collection/launcher-process.json": "b7f9f875dcf7bc1e541aea00f63739f9109f75df301bdf05e3373d560de612de",
+    "default/agent-process.json": "122881ba39ac73b27f473120b9e66ccca65b4501a03fbbbc38cfda0d71184988",
+    "default/launcher-process.json": "8d2283e898950dc741ac5036ab3d2c3a52cce77fd3fbe68ee533cf9efb0c9641",
+    "karpathy/agent-process.json": "a91c7f20d0c8c8cba54875eaf81763aee7346719a38f001d9b5cab6dea143ffa",
+    "karpathy/launcher-process.json": "e706433c6b6cc638f0b8d2e32c79bc5e602b3b6d8360d0944e5ad7d7e8b3a526"
+  },
+  "execution_boundary": {
+    "model_free_controls": 12,
+    "probe_directories_private": true,
+    "public_entry_cases_passed": 19,
+    "signed_in_codex_measured": false,
+    "temporary_alias_removed": true
+  },
+  "inventory_sha256": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+  "local_alias_digest": "b20309dba573ef44491751c95f329dcce663c7f15c4c5d11415eb2867ce25c4d",
+  "model": {
+    "base_name": "qwen3.5:9b",
+    "deployment": "Native Ollama Responses endpoint, called only by the official Codex CLI",
+    "expected_base_digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+    "parameters": {
+      "num_ctx": 32768,
+      "num_predict": 8192,
+      "seed": 341988037
+    },
+    "provider_version": "0.40.22",
+    "requested": "ai-skills-black-dev-20261214:qwen35-9b"
+  },
+  "model_efficacy_established": false,
+  "observed_on": "2026-12-14",
+  "official_cli_version": "0.177.4",
+  "partition": "public_development",
+  "reasoning_effort": "high",
+  "replay_sources_sha256": {
+    "tools/_trial_collection_manifest.py": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2",
+    "tools/_trial_collection_policy.py": "1f28c2a94c4b6bb644e7d2254e248808c5bc27734c22d6bb9bae3252156e5f26",
+    "tools/_trial_protocol.py": "086fa266058574b09c0ca72f970f9c64341a5e697f737cdd0955fb9883b351de",
+    "tools/_trial_transcript.py": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f",
+    "tools/_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+    "tools/verify_swe_skills_bench_pytest_result.py": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899"
+  },
+  "schema_version": 1,
+  "standalone_transcripts_retained": "Raw controller and subject transcripts remain in the private study directory.",
+  "suite": {
+    "base": {
+      "commit": "8dcc4865c8f9a2769411db5638927696172cdf75",
+      "repository": "psf/black"
+    },
+    "frozen_prompt_sha256": "33b0cc653382e7c5d1fe505fdfcfb8c45dfdf7806ac1d1eaf03db5d68a95b20c",
+    "min_pass_rate": 1.0,
+    "qualified_grader_image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repository": "ControllableModel/SWE-Skills-Bench",
+    "task": "swe-skills-bench/batch2/mypy-type-checking",
+    "verifier_sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf"
+  },
+  "unscored_real_transport_turns": [
+    {
+      "actual_nonbenchmark_model_turns": 1,
+      "elapsed_seconds": 11.529370800009929,
+      "matched_nonce_sha256": "fa8432de1de9cfc88ecd38fa07b7ca878d86939d80d8f5fd717c18c25fb9cb4c",
+      "native_tool_round_trip": true,
+      "process_sha256": "8935bc7f4b50407f5557acfbe86c59c316a74bb7dc37128f7394fabce13c1b44",
+      "transcript_sha256": "dea88fd2e792eed1efd0a1d0e04277368e5d29a03f52fc0961e5a7057eb6597e",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2562,
+        "input_tokens": 5078,
+        "output_tokens": 183,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

@@ -140,7 +140,7 @@ def test_execution_uses_a_bounded_job_and_retains_native_process_evidence(tmp_pa
         assert options["environment"] == context.controller_environment
         assert options["cwd"] == context.workspace
         assert options["memory_limit"] == 2 * 1024**3
-        assert options["process_limit"] == 32
+        assert options["process_limit"] == 32 and options["monitor_active_process_limit"] is True
         assert options["output_limit"] == 8 * 1024**2
         options["stdout"].write(b'{"type":"turn.started"}\n')
         options["stderr"].write(b"native diagnostic\n")
@@ -597,7 +597,8 @@ def test_native_collection_rejects_a_hardlink_before_copying_any_source(tmp_path
     assert outside.read_bytes() == b"private control\n"
 
 
-def test_invalid_trial_stream_is_recorded_without_grading(tmp_path, monkeypatch):
+@pytest.mark.parametrize("termination_reason", [None, "active_process_limit"])
+def test_invalid_or_interrupted_trial_is_recorded_without_grading(tmp_path, monkeypatch, termination_reason):
     protocol = {
         **declared_fixture(),
         "protocol_version": 4,
@@ -631,7 +632,7 @@ def test_invalid_trial_stream_is_recorded_without_grading(tmp_path, monkeypatch)
     monkeypatch.setattr(trials, "require_qualified_trial_execution", lambda: None)
 
     def unexpected_grade(*args):
-        raise AssertionError("invalid transcript must not be graded")
+        raise AssertionError("invalid or interrupted transcript must not be graded")
 
     monkeypatch.setattr(trials, "external_grade", unexpected_grade)
 
@@ -643,17 +644,24 @@ def test_invalid_trial_stream_is_recorded_without_grading(tmp_path, monkeypatch)
     monkeypatch.setattr(trials, "create_context", isolated_context)
     monkeypatch.setattr(trials, "read_workspace_file", lambda root, name, **kwargs: (root / name).read_bytes())
 
-    def invalid_stream(*args, stdout, **kwargs):
-        stdout.write(b'{"type":"turn.started"}\nnot-json\n{"type":"turn.completed"}\n')
-        return {"exit_code": 0, "termination_reason": None, "job_active_processes_after_cleanup": 0}
+    def record(*args, stdout, **kwargs):
+        if termination_reason is None:
+            stdout.write(b'{"type":"turn.started"}\nnot-json\n{"type":"turn.completed"}\n')
+        else:
+            stdout.write(b'{"type":"turn.completed"}\n{"type":')
+        return {"exit_code": 0, "termination_reason": termination_reason, "job_active_processes_after_cleanup": 0}
 
-    monkeypatch.setattr(trials, "run_owned", invalid_stream)
+    monkeypatch.setattr(trials, "run_owned", record)
     output = tmp_path / "attempt"
     result = trials.run(protocol_path, "default", output, Path("fixture"), Path("python"))
     assert result["status"] == "harness_error"
-    assert result["transcript_error"] == "transcript contains an invalid event on line 2"
-    assert result["usage"] is None and result["commands_completed"] is None
-    assert result["grader"]["status"] == "harness_error"
+    assert result["termination_reason"] == termination_reason
+    if termination_reason is None:
+        assert result["transcript_error"] == "transcript contains an invalid event on line 2"
+        assert result["commands_completed"] is None
+    else:
+        assert result["transcript_error"] is None and result["commands_completed"] == 0
+    assert result["usage"] is None and result["grader"]["status"] == "harness_error"
     summary.verify_transcript(output, result)
 
 

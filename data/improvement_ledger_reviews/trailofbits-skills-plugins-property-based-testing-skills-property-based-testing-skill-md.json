@@ -130,6 +130,10 @@
         {
           "path": "artifacts/research/2026-12-14/black-native-qwen35-comparison/review.json",
           "sha256": "9f07624d2b082925f277b72e5cd7812e95c1d301cc93df66c411115fad9c0deb"
+        },
+        {
+          "path": "artifacts/research/2026-12-14/windows-agent-process-limit/review.json",
+          "sha256": "56d15e7043ca135b86cebb7c0500bb13bb6d70e5812fe84e4d04e62bc444615a"
         }
       ],
       "status": "in_progress",

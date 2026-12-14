@@ -18,7 +18,7 @@ from _trial_catalog import LocalCatalog
 from _trial_provider import validate_provider
 from _trial_transcript import parse_events, strict_json
 from _windows_appcontainer import checked_path
-from _windows_trial_process import verify_write_io_budget
+from _windows_trial_process import verify_active_process_limit_observation, verify_write_io_budget
 from grade_swe_skills_submission import asset, source_hashes
 from qualify_trial_context import EVIDENCE_NAMES as CONTEXT_EVIDENCE_NAMES
 from qualify_trial_context import check as check_context
@@ -378,6 +378,7 @@ def control(
         and process["wall_time_limit_seconds"] == plan["time_limit_seconds"],
         "Native resource profile differs",
     )
+    verify_active_process_limit_observation(process)
     verify_write_io_budget(process, plan["write_io_limit_bytes"])
     transcript = raw(attempt / "transcript.jsonl")
     events = parse_events(transcript, allow_truncated_final=result["status"] == "harness_error")

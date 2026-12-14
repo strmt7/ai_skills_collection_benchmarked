@@ -483,6 +483,19 @@ lengths do not measure physical allocation, and usage can grow between polls
 or before a stopped-workspace scan. They do not isolate other host processes
 or account for every service-created write. Retained scratch is preserved.
 
+The Windows subject launcher monitors the owned job's completion port.
+An active-process-limit notification interrupts the subject and records
+`active_process_limit` in the process evidence. A failed monitor records
+`process_limit_observation_error`. An interrupted attempt stays in its
+assigned condition without a grade, even if a completed turn or successful
+exit was captured before the final poll. Ordinary shell errors remain
+part of the model's task evidence.
+
+Windows delivers these notifications on a best-effort basis. Review
+native command errors and unfinished sessions even when the recorded
+notification field is false.
+[Windows job notifications](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_associate_completion_port)
+
 The subject runtime declares `schema_version: 1`, `cli_package_root`, `python`
 and `python_sha256`. Automatic CLI setup supplies the package root. Admission
 checks its complete pinned payload and licenses, rejects additional package

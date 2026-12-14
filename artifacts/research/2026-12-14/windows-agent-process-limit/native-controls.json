@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "cli_version": "0.177.4",
+  "admitted_cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+  "model_inferences": 0,
+  "native_sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/ioapiset/nf-ioapiset-getqueuedcompletionstatus",
+      "source_sha256": "185beb9a7b6600010eba7bf40345503aa38d701eef5beb0b7820346cba0e18d9",
+      "crawl4ai": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_associate_completion_port",
+      "source_sha256": "96bef9c64809888d49702540fb90a0d0dbedf9f7f3d35e13cc8fa832452b0808",
+      "crawl4ai": "0.9.6+catalog.portable1"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_accounting_information",
+      "source_sha256": "f982012b551fc6149789e05342db625f0428f50541e410da7523d7f1bc4b234d",
+      "crawl4ai": "0.9.6+catalog.portable1"
+    }
+  ],
+  "counter_control": {
+    "native_limit_notification": true,
+    "observed_terminated_process_count": 0,
+    "win32_tool_launch_error": 1816,
+    "observations_sha256": "a8b1945a5763a6c17250177f27350c4533193618d54b42619c3bc85d2ef85280"
+  },
+  "scripted_shell_controls": {
+    "small-job-yielded": {
+      "process_limit": 4,
+      "termination_reason": "active_process_limit",
+      "observation": {
+        "notification_observed": true,
+        "error": null
+      },
+      "exit_code": 124,
+      "owned_processes_after_cleanup": 0,
+      "elapsed_seconds": 11.114704200008418,
+      "transcript_sha256": "540d4bf3cb4b5b3894397a5cc8638bd50628c376e2baa7c4185b52158d264bd9",
+      "process_sha256": "038501381ee073de75393156fccb554a35f086d602e91eb816caa4bdd9abf4e5",
+      "observations_sha256": "c4716bba3220cefe8ffc240a91a7324bf582ff1e343af401906af00991d7968b"
+    },
+    "small-job-foreground-delayed": {
+      "process_limit": 4,
+      "termination_reason": null,
+      "observation": {
+        "notification_observed": false,
+        "error": null
+      },
+      "exit_code": 0,
+      "owned_processes_after_cleanup": 0,
+      "elapsed_seconds": 16.423727600020356,
+      "transcript_sha256": "05951f5f1c78f9ef48394cc580600c273ad1053f6cbd596382d13673236558a1",
+      "process_sha256": "ad6656b0095799e88dd3406a95ae3fdcca637e579e392d05562992255d773f50",
+      "observations_sha256": "9c5f01cbe2511e15a00003973ce301741c3b60b7818433a4a59d7e708ac428bb"
+    },
+    "normal-yielded": {
+      "process_limit": 32,
+      "termination_reason": null,
+      "observation": {
+        "notification_observed": false,
+        "error": null
+      },
+      "exit_code": 0,
+      "owned_processes_after_cleanup": 0,
+      "elapsed_seconds": 15.920567900000606,
+      "transcript_sha256": "c697a06db868cb36ce8255366ebe08c4bc351f61f0dc390f9b26f6e81df2096d",
+      "process_sha256": "f24a9855b1073240df746d51f440b652e1c1602a04c45b2636bffa9f37c44de2",
+      "observations_sha256": "aa16197fcf99217175360711695281ac203d5f3c31957068ca5d022bcefe5f5e"
+    },
+    "normal-serial": {
+      "process_limit": 32,
+      "termination_reason": null,
+      "observation": {
+        "notification_observed": false,
+        "error": null
+      },
+      "exit_code": 0,
+      "owned_processes_after_cleanup": 0,
+      "elapsed_seconds": 16.211058700020658,
+      "transcript_sha256": "72f2287653fdbae4fac62e99505184cd2fa7bdf61f4e8412a053e04da2a970b5",
+      "process_sha256": "cf642558911d936464e63cb7f9787b88798d27b0ebee92290eeab2065e4f274c",
+      "observations_sha256": "df82f0f53b4e7df698cd21baae85ca51ba90d50d1f08dd20333a447d61f62154",
+      "completed_shell_calls": 24
+    }
+  },
+  "context_qualification": {
+    "sha256": "51b353023a2a247171af8cb51611aca7ade35632fdf75fc46c58db171922339c",
+    "checks": 21
+  },
+  "independent_black_grader_qualification": {
+    "sha256": "a67b8d33f234815535bf048ceba4bc8f9ded4fe5fb5a2825a03bfc56bfc85a42",
+    "formal_cases": 11,
+    "public_entry_cases_passed": 19,
+    "original_cases": 19,
+    "negative_cases_passed": {
+      "unchanged": 0,
+      "strict_fit_mutant": 11
+    },
+    "run_observations_sha256": "736e7be575d03f1e4486e91247e596d617dd9b7a1dc5ed3a687b286131814cfa",
+    "execution_source_sha256": {
+      "benchmarks/agent-effectiveness/graders/artifact_validator.py": "629ea3bdd915f51c7ccd628a9fa4007d7976c25e84767000a1c62469328e9356",
+      "toolchains/appcontainer-modern/source.json": "1bfb80175437905a82f00ee93e6e2ebd8918b767e69157bef1d3e511dee62e97",
+      "toolchains/appcontainer/source.json": "74aa8e69784119f58a9d443a7b004d9d2572da79541fb26e75aeb50ed2391ff3",
+      "toolchains/bootstrap/codex.json": "328c8cdec25c558685a03618fb0479e42b10d732d065f8101ee2a379692675e3",
+      "toolchains/bootstrap/manifest.json": "15633be65e7a02b77008adef9753a02efac9fb8c2fa2825055634c070d0cfa2f",
+      "tools/_bootstrap_doctor.py": "da8855605255c10ae4f43e316691bdbf1e30b04f46aad987bd287f6d5cd70c58",
+      "tools/_lib_b/__init__.py": "b4919932818ddea16dd8695b282e3c8e0708bb0c89f5ab4d41adacf3e83878f9",
+      "tools/_lib_b/io_utils.py": "f8baf361b5695bd7c1458234ba4f74a307e56ee9d1fc69dc095118010e91e31c",
+      "tools/_native_benchmark_runtime.py": "48a1e4d28835925d4562fcdd636db79fef6ba6140688d7e1b54bf2f6b11448c3",
+      "tools/_native_grader_dependencies.py": "1b841d6d3f7d8665fa570029b5a0e4dff2b64c6bc793f716cd009cd3f2068951",
+      "tools/_native_grader_go.py": "9a8d7824749361201629a762ab61a6f5e648b758cc5d3ae1e95e9f9ca96d1e83",
+      "tools/_native_image_archive.py": "9c59d6eee98a8b70ae2c263bdaf0a0df6876f6fbda76722b792a0ef3da537ea4",
+      "tools/_native_oci_image_archive.py": "b4b9018fd67c3b6c4cabd4fc23029011a2bf9cb8ec0eb62758c4afeee9379fa8",
+      "tools/_native_trial_plan.py": "048aa3df71f48e38ea402fbda3038f332964d9d7c6db6fa0e0ce5be783010dce",
+      "tools/_subject_toolchains.py": "0c6a8abf6cae14ef467a36c39b0381623f7ef49138b80f0cd78255042861858d",
+      "tools/_trial_account_readiness.py": "233c72863bdb049a68950e4c6e710d1b3ba6844f8183968c847e441aee3de29f",
+      "tools/_trial_catalog.py": "36906f720b06cda62c2bf5966ef94889f636ed020ecc0ed24612d38d5c50ac02",
+      "tools/_trial_collection.py": "5c2388bc3a2a361c4ee0a4465e73745651eb87c0baaa91066f0afc33874cb5e0",
+      "tools/_trial_collection_contract.py": "99ddd0c2a4be1ef50fd41ff91c57973b8ccf8508f9061411bd510c19ca7db676",
+      "tools/_trial_collection_manifest.py": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2",
+      "tools/_trial_collection_policy.py": "1f28c2a94c4b6bb644e7d2254e248808c5bc27734c22d6bb9bae3252156e5f26",
+      "tools/_trial_context.py": "c743403c48fd90138171b0ddb720fc189e678fcb3be5fea3614cfccfdd32e317",
+      "tools/_trial_declarations.py": "157185245b98be55d3f101c63cb39b293abf8cbc47c3673efe843d3c4dab883c",
+      "tools/_trial_execution_evidence.py": "95f14bec9ab2a9ec4270d79d5145fc8c55758c062ef82409400cb24b1087291f",
+      "tools/_trial_grading_process.py": "4694b30f3a921214ee6fac6cb4d95a8b0e1f799b5a28c40a8ee921690df3aefc",
+      "tools/_trial_manifest.py": "fb70ce24aa79bc0e7f236f23b10a5543884d0a1c26745581d41b41302c658c79",
+      "tools/_trial_patch.py": "1910d39115fac763c8869fe8ec3ad5f977463bec1d22e260a4e70b27b03f91a3",
+      "tools/_trial_protocol.py": "086fa266058574b09c0ca72f970f9c64341a5e697f737cdd0955fb9883b351de",
+      "tools/_trial_provider.py": "f8b35a67b28a8e9fdb6a83ddd6d2a5012e6e76d81965ab2fc031d5332b600894",
+      "tools/_trial_signin.py": "410275cb2b024be7736a0cd8a3a9000e86942552ba8ab73a4958141a1fba590b",
+      "tools/_trial_transcript.py": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f",
+      "tools/_trial_workspace_changes.py": "c6635829bc4a557a760901e41b5bcb85e80c0cc3a5bb5fda1e42595678f33594",
+      "tools/_validator_cases.py": "c42df082de8ad465b56c5a61c67e6a8f2a8b1b711ac68b77ef969988bd159def",
+      "tools/_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+      "tools/_windows_directory_reader.py": "35ad2ebd910a379a05177f18ac6fbd5c49b43f1c669f8844972cdcea46f5586f",
+      "tools/_windows_owned_python.py": "acf5b4e2d94758065cef125e5d6386ff741fe75e80bde2e66e0e67ac5e4a2651",
+      "tools/_windows_storage_budget.py": "3ab9e8b4e864a463280aa936e6cb1464db9a7d56710b4cec9f6dc0c8d931451a",
+      "tools/_windows_submission_reader.py": "27cd274f560c34c1101ccb1a5d0d2f1a7b4806a587ec90799475cb689bda42ba",
+      "tools/_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+      "tools/appcontainer_dependencies.py": "317b3f95063960575cd69365722393e46db485acc5e0a3c4bffde7930f8c2cf9",
+      "tools/appcontainer_runtime.py": "0798526b4ac9c82906a20898a589ed49e57e5f63849c16db3da785bb2e53efaf",
+      "tools/appcontainer_validator_worker.py": "e333bff3e8d40c07c8e2623a4d00d25e7f0f729251f02d7ec07fe93b494b5ab9",
+      "tools/appcontainer_validator_worker_modern.py": "cd0b687c96263680590cd23a3818710c97510b89ef9555a17d11e9a3d4d1bdb2",
+      "tools/check_native_trial_readiness.py": "738b671b10dfbd25e6549020cf512d7e74005c5dfaa2b99aa45dfb47d398352c",
+      "tools/collect_agent_workspace.py": "fe18ba7a2512d7ad30d5e987cc59dcdd1db3c782a6da080d082ea7755abdebc8",
+      "tools/grade_agent_submission.py": "ae0a84a8c7671bba58e84b39762e0b7f3ebf1a8899e42c5cc0fae14ae4119aa8",
+      "tools/grade_swe_skills_submission.py": "8e11abd2f547aa941ec7ac23c09ea8402d6fce0c873b4710402caaf67f5abf36",
+      "tools/grade_validator_appcontainer.py": "61b2052e8caa63eb175ac9fc10be27ada4a443fdb5a308764158df1879fa241f",
+      "tools/grade_validator_appcontainer_modern.py": "7bc40d1bd5e1854c3d5ecf1fbc01b373971380220518586ba3c9a675c02979fe",
+      "tools/prepare_subject_dependencies.py": "80882057966ee8421b01199b59cd73811971b7a93847f18f5b5c506cfc4f3c65",
+      "tools/run_agent_trial.py": "645d2059a712cb8464349b40db758d65cfb5c1810caeb27a917974cd40d66481",
+      "tools/run_swe_skills_trial.py": "582f165198a633c26861054802f254b43c90b2a017017f399cba793fcd2dfedf",
+      "tools/transfer_benchmark_submission.py": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381",
+      "tools/verify_swe_skills_bench_pytest_result.py": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899"
+    }
+  }
+}

@@ -289,6 +289,21 @@ def test_success_and_real_output_limit_failure_remain_distinct(frozen):
         verify_process(process, result, 8 * 1024**2 + 1, 10)
 
 
+def test_late_process_limit_requires_native_evidence_and_cannot_be_scored(frozen):
+    _, _, process = frozen
+    reason = "active_process_limit"
+    result = {"status": "harness_error", "process_exit_code": 0, "termination_reason": reason}
+    process["termination_reason"] = reason
+    with pytest.raises(ValueError, match="observation is missing"):
+        verify_process(process, result, 100, 10)
+    process["active_process_limit_observation"] = {"notification_observed": True, "error": None}
+    verify_process(process, result, 100, 10)
+    with pytest.raises(ValueError, match="cannot become a task score"):
+        verify_process(process, {**result, "status": "task_failed"}, 100, 10)
+    with pytest.raises(ValueError, match="contradicts the trial result"):
+        verify_process(process, {**result, "termination_reason": None}, 100, 10)
+
+
 def test_launch_error_does_not_require_fabricated_cleanup_or_exit(frozen):
     process = {"termination_reason": "launch_error", "exit_code": None, "error_type": "OSError"}
     verify_process(process, {"status": "harness_error", "process_exit_code": None}, 0, 10)

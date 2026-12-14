@@ -261,7 +261,9 @@ def verify_transcript(directory: Path, result: dict[str, Any]) -> None:
         If the transcript cannot be read.
     """
     allow_truncated = result["status"] in {"harness_error", "timed_out"} and (
-        result["status"] == "timed_out" or result.get("process_exit_code") != 0
+        result["status"] == "timed_out"
+        or result.get("process_exit_code") != 0
+        or result.get("termination_reason") is not None
     )
     raw = evidence_bytes(directory, "transcript.jsonl")
     try:
@@ -624,6 +626,7 @@ def _verify_outcome(result: dict[str, Any], grade: dict[str, Any], checks: list[
     clean_execution = (
         type(result.get("process_exit_code")) is int
         and result["process_exit_code"] == 0
+        and result.get("termination_reason") is None
         and result.get("evidence_collection_errors") == []
     )
     _verify_scored_outcome(result, grade, checks, clean_execution)

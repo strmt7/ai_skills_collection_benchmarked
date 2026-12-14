@@ -12,6 +12,7 @@ from _trial_grading_process import DRIVER_PROCESS, DRIVER_STDERR, DRIVER_STDOUT
 from _trial_protocol import relative_path
 from _trial_signin import STORES, NativeSignin, status_completed
 from _trial_transcript import parse_events, strict_json
+from _windows_trial_process import verify_active_process_limit_observation
 
 SETUP_STAGES = {"workspace", "prepare", "context", "prompt", "command", "launch_record"}
 CONTROLLER_STAGES = {"agent", "transcript", "submission", "grader", "evidence", "cleanup", "result"}
@@ -250,10 +251,18 @@ def verify_process(process: Any, result: dict[str, Any], output_bytes: int, time
     if not isinstance(process, dict) or process.get("exit_code") != result.get("process_exit_code"):
         raise ValueError("process exit record contradicts the trial result")
     reason = process.get("termination_reason")
+    if "termination_reason" in result and result["termination_reason"] != reason:
+        raise ValueError("Process termination record contradicts the trial result")
     if reason == "launch_error":
         if result["status"] != "harness_error" or process.get("exit_code") is not None:
             raise ValueError("launch failure cannot be scored or assigned an invented exit code")
         return
+    if (
+        "active_process_limit_observation" in process
+        or "termination_reason" in result
+        or reason in ("active_process_limit", "process_limit_observation_error")
+    ):
+        verify_active_process_limit_observation(process)
     expected = {
         "windows_job": True,
         "assigned_before_resume": True,

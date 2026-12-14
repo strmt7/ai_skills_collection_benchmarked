@@ -175,7 +175,9 @@
         "docs/native-benchmark-controller.md",
         "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
+        "tests/test_windows_trial_process.py",
         "tools/_native_trial_plan.py",
+        "tools/_windows_trial_process.py",
         "tools/qualify_native_trial_boundary.py",
         "tools/run_swe_skills_trial.py"
       ]
@@ -198,6 +200,7 @@
         "tests/test_native_trial_plan.py",
         "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
+        "tests/test_trial_execution_evidence.py",
         "tools/_native_trial_plan.py",
         "tools/_trial_context.py",
         "tools/_trial_execution_evidence.py",
@@ -530,6 +533,7 @@
         "toolchains/bootstrap/codex.json",
         "tools/_trial_context.py",
         "tools/_trial_signin.py",
+        "tools/_windows_trial_process.py",
         "tools/check_native_trial_readiness.py"
       ]
     },
@@ -910,11 +914,15 @@
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
         "docs/improvement-plan.md",
+        "tests/test_agent_trial_runner.py",
         "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_context.py",
+        "tests/test_trial_setup_accounting.py",
         "tools/_trial_context.py",
+        "tools/_trial_execution_evidence.py",
         "tools/qualify_trial_context.py",
+        "tools/run_agent_trial.py",
         "tools/run_swe_skills_trial.py",
         "tools/summarize_agent_trials.py"
       ]
@@ -926,6 +934,7 @@
       },
       "superseded_sources": [
         "tools/_trial_context.py",
+        "tools/_windows_trial_process.py",
         "tools/qualify_trial_profile_cleanup.py"
       ]
     },
@@ -2353,7 +2362,8 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "tools/analyze_paired_task_outcomes.py",
-        "tools/plan_paired_task_power.py"
+        "tools/plan_paired_task_power.py",
+        "tools/summarize_agent_trials.py"
       ]
     },
     {
@@ -2975,8 +2985,10 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_boundary.py",
         "tests/test_subject_dependencies.py",
-        "tools/prepare_subject_dependencies.py"
+        "tools/prepare_subject_dependencies.py",
+        "tools/qualify_native_trial_boundary.py"
       ]
     },
     {
@@ -3027,8 +3039,10 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py",
         "tests/test_subject_dependencies.py",
-        "tools/prepare_subject_dependencies.py"
+        "tools/prepare_subject_dependencies.py",
+        "tools/run_swe_skills_trial.py"
       ]
     },
     {
@@ -3037,7 +3051,8 @@
         "sha256": "2b9ba4c5f1e8cb6296106c8dd7d4b588cea9456a58c47660577fb3577eb90a2c"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md"
       ]
     },
     {
@@ -3074,7 +3089,8 @@
       },
       "superseded_sources": [
         "docs/benchmark-expansion.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/_windows_trial_process.py"
       ]
     },
     {
@@ -3083,7 +3099,8 @@
         "sha256": "f33d2fe92fa09b9b35e4ba242920bdd010d8db84fa91b8620217843b1a953b76"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/_windows_trial_process.py"
       ]
     },
     {
@@ -3092,7 +3109,8 @@
         "sha256": "91052e0a290a25f0c09eee9435c8c3d8000497b1ae3216e149a7bcecb857149e"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/_windows_trial_process.py"
       ]
     },
     {
@@ -3101,7 +3119,8 @@
         "sha256": "c560fb90ce9b1b60c0908259f6c941eca8cd5a98bc4b9689f2c7d134fa274768"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/_windows_trial_process.py"
       ]
     },
     {
@@ -3110,7 +3129,8 @@
         "sha256": "36102bb43786e88378e89a91a2aea8887eec239a2d8d18126fb011f42aee1675"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/_windows_trial_process.py"
       ]
     },
     {
@@ -3119,7 +3139,19 @@
         "sha256": "558c3a28a372b9d1969fd930e3aa3e9d175db26f4b8708ba850eda54b64f7c01"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/_windows_trial_process.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/black-native-qwen35-comparison/review.json",
+        "sha256": "9f07624d2b082925f277b72e5cd7812e95c1d301cc93df66c411115fad9c0deb"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "tools/qualify_native_trial_boundary.py",
+        "tools/run_swe_skills_trial.py"
       ]
     }
   ]

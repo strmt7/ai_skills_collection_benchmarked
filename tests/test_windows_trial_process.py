@@ -156,6 +156,7 @@ def test_invalid_output_limit_never_launches(tmp_path, limit):
         {"process_limit": False},
         {"process_limit": 0},
         {"process_limit": 129},
+        {"monitor_active_process_limit": 1},
         {"environment": {}},
         {"environment": {"CONTROL": "value\0suffix"}},
         {"environment": {"BAD=NAME": "value"}},
@@ -207,6 +208,55 @@ def test_active_process_limit_denies_a_second_process(tmp_path):
     assert result["exit_code"] == 0
     assert stdout == b"child denied\r\n"
     assert result["active_process_limit"] == 1
+
+
+def test_owned_job_process_limit_interrupts_active_execution(tmp_path):
+    result, _, _ = run_fixture(
+        tmp_path,
+        "import subprocess,sys,time\ntry:\n subprocess.Popen([sys.executable,'-I','-c','pass'])\n"
+        "except OSError:\n time.sleep(20)",
+        process_limit=1,
+        monitor_active_process_limit=True,
+        executable=Path(getattr(sys, "_base_executable", sys.executable)),
+    )
+    assert result["exit_code"] == 124 and result["termination_reason"] == "active_process_limit"
+    assert result["job_active_processes_after_cleanup"] == 0
+    assert result["active_process_limit_observation"] == {"notification_observed": True, "error": None}
+
+
+def test_child_exit_and_printed_quota_error_remain_ordinary_tool_results(tmp_path):
+    result, stdout, _ = run_fixture(
+        tmp_path,
+        "import subprocess,sys; p=subprocess.run([sys.executable,'-I','-c','raise SystemExit(7)']); "
+        "print('quota error 1816',p.returncode)",
+        process_limit=4,
+        monitor_active_process_limit=True,
+        executable=Path(getattr(sys, "_base_executable", sys.executable)),
+    )
+    assert result["exit_code"] == 0 and result["termination_reason"] is None
+    assert stdout == b"quota error 1816 7\r\n"
+    assert result["job_active_processes_after_cleanup"] == 0
+    assert result["active_process_limit_observation"] == {"notification_observed": False, "error": None}
+
+
+def test_process_limit_observation_failure_stops_and_keeps_native_error(tmp_path, monkeypatch):
+    original = Native.function
+
+    def function(self, library, name, *arguments):
+        if library == "kernel" and name == "GetQueuedCompletionStatus":
+
+            def receive(*_):
+                set_last_error(6)
+                return False
+
+            return receive
+        return original(self, library, name, *arguments)
+
+    monkeypatch.setattr(Native, "function", function)
+    result, _, _ = run_fixture(tmp_path, "import time; time.sleep(20)", monitor_active_process_limit=True)
+    assert result["termination_reason"] == "process_limit_observation_error"
+    assert result["job_active_processes_after_cleanup"] == 0
+    assert result["active_process_limit_observation"] == {"notification_observed": False, "error": 6}
 
 
 def child_source(started: Path, escaped: Path) -> str:

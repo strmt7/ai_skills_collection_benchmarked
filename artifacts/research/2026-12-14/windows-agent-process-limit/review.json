@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Native Windows process-limit handling, original Black grader qualification, and one frozen local-model rerun.",
+  "collection_source_revision": "06beebd34c8040785edd26f36ef1acdef0b7e8f9",
+  "source_sha256": {
+    "docs/development-status.md": "795c1edd92ed28d4ae13bc79b7a0a2da0f6a31c5d46909e1c8fe4d36a1c1759e",
+    "docs/native-benchmark-controller.md": "0eadb25b07c206a2dd57098dd0ddc94204dcb37c2a0df3b2e9ca2590bc3656d3",
+    "tests/test_agent_trial_runner.py": "b6e749080a9e4cb07d783fd70d88bf0292b326906ec37b9c81f5cc8b96460501",
+    "tests/test_native_trial_boundary.py": "510a846bb13b5240d9d88f9dc297f35b21670134cd33be55654d1d51b5e2e8cf",
+    "tests/test_native_trial_runner.py": "5744e58ebc8fab9ff25184bc6da0e169ff64a522b203031bd4f069d64115ed0d",
+    "tests/test_trial_execution_evidence.py": "239bde8c79eb8e59288eb97c0ae58972f13c546a4ee6e6aacf3c3b4b3e7cbdd0",
+    "tests/test_trial_setup_accounting.py": "51d2ba4cda5d2ca16e3f5d9b4f76f1c7fd7126a2c6e634840b8cb14bd7d1432a",
+    "tests/test_windows_trial_process.py": "4475d13d3e89231f26baca848d4e60c717069f079827e1be07d8efce5337628f",
+    "tools/_trial_execution_evidence.py": "95f14bec9ab2a9ec4270d79d5145fc8c55758c062ef82409400cb24b1087291f",
+    "tools/_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+    "tools/qualify_native_trial_boundary.py": "8228856384365c2045af0d3929b9d0956ddb43ebe75a6e91ebbb2d847d0ac313",
+    "tools/run_agent_trial.py": "645d2059a712cb8464349b40db758d65cfb5c1810caeb27a917974cd40d66481",
+    "tools/run_swe_skills_trial.py": "582f165198a633c26861054802f254b43c90b2a017017f399cba793fcd2dfedf",
+    "tools/summarize_agent_trials.py": "79f576175e655616871997843047d813838e4609418f2e80fe27ea7832ad8809"
+  },
+  "artifacts": {
+    "inventory.json": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+    "native-controls.json": "b600ac60fbcdedcb17bbba80de500a8fa1c04ee625ccfe400679943831f20148",
+    "native-evidence.zip": "3673614de0368665b32075345ded0a5da3fb46cc25b89a481789a0e066363d55",
+    "observations.json": "6e6d8ace65ad01c216744ebeb0d543b525408fb2c8157c811b16d25949fa6a6b",
+    "replay.py": "526cc415dece843c4f08997bdd34d670ae99f9cd24d7d2f48387c7d7b04ea0eb",
+    "REPRODUCE.md": "26e20dfb2369d6b7795cae3844d4b42acaba31ba5972a3c864ad6e5f82d1d263"
+  },
+  "scheduled_attempts": 3,
+  "publisher_grades": 0,
+  "publisher_acceptances": 0,
+  "active_process_limit_observations": 2,
+  "complete_paired_task_observation": false,
+  "model_efficacy_established": false,
+  "signed_in_codex_measured": false
+}

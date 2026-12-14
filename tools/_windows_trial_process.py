@@ -27,6 +27,11 @@ from _windows_owned_python import Accounting, Counters, ExtendedLimits
 from _windows_storage_budget import SpaceBudget
 
 MAX_JOB_MEMORY_BYTES = 16 * 1024**3
+JOB_OBJECT_ASSOCIATE_COMPLETION_PORT = 7
+JOB_OBJECT_MSG_ACTIVE_PROCESS_LIMIT = 3
+WAIT_TIMEOUT = 258
+COMPLETION_KEY = 1
+MAX_COMPLETIONS_PER_POLL = 256
 
 
 class ProcessBudgetOptions(TypedDict, total=False):
@@ -38,6 +43,91 @@ class IoAccounting(c.Structure):
     """JOBOBJECT_BASIC_AND_IO_ACCOUNTING_INFORMATION, including exited members."""
 
     _fields_ = [("basic", Accounting), ("io", Counters)]
+
+
+class _CompletionAssociation(c.Structure):
+    _fields_ = [("key", c.c_void_p), ("port", w.HANDLE)]
+
+
+class _ActiveProcessLimitMonitor:
+    """Observe the private job's native process-limit notification."""
+
+    def __init__(self, native: Native, job: w.HANDLE, resources: ExitStack) -> None:
+        create = native.function(
+            "kernel", "CreateIoCompletionPort", [w.HANDLE, w.HANDLE, c.c_size_t, w.DWORD], w.HANDLE
+        )
+        self.port = create(w.HANDLE(-1), None, 0, 1)
+        require(self.port)
+        resources.callback(native.close, self.port)
+        associate = native.function(
+            "kernel", "SetInformationJobObject", [w.HANDLE, c.c_int, c.c_void_p, w.DWORD], w.BOOL
+        )
+        binding = _CompletionAssociation(COMPLETION_KEY, self.port)
+        require(associate(job, JOB_OBJECT_ASSOCIATE_COMPLETION_PORT, c.byref(binding), c.sizeof(binding)))
+        self.receive = native.function(
+            "kernel",
+            "GetQueuedCompletionStatus",
+            [w.HANDLE, c.POINTER(w.DWORD), c.POINTER(c.c_size_t), c.POINTER(c.c_void_p), w.DWORD],
+            w.BOOL,
+        )
+        self.message, self.key, self.payload = w.DWORD(), c.c_size_t(), c.c_void_p()
+        self.notification_observed = False
+        self.error: int | str | None = None
+
+    def poll(self) -> str | None:
+        """Drain a bounded batch without waiting for a notification."""
+        if self.notification_observed:
+            return "active_process_limit"
+        if self.error is not None:
+            return "process_limit_observation_error"
+        for _ in range(MAX_COMPLETIONS_PER_POLL):
+            if not self.receive(self.port, c.byref(self.message), c.byref(self.key), c.byref(self.payload), 0):
+                code = last_error()
+                if code == WAIT_TIMEOUT:
+                    return None
+                self.error = code
+                return "process_limit_observation_error"
+            if self.key.value != COMPLETION_KEY:
+                self.error = "unexpected_completion_key"
+                return "process_limit_observation_error"
+            if self.message.value == JOB_OBJECT_MSG_ACTIVE_PROCESS_LIMIT:
+                if self.payload.value is not None:
+                    self.error = "unexpected_completion_payload"
+                    return "process_limit_observation_error"
+                self.notification_observed = True
+                return "active_process_limit"
+        return None
+
+    def record(self) -> dict[str, Any]:
+        """Report whether a signal was seen and whether polling failed."""
+        return {
+            "notification_observed": self.notification_observed,
+            "error": self.error,
+        }
+
+
+def verify_active_process_limit_observation(record: dict[str, Any]) -> None:
+    """Check that the recorded native process-limit signal agrees with execution."""
+    observation = record.get("active_process_limit_observation")
+    if not isinstance(observation, dict) or set(observation) != {"notification_observed", "error"}:
+        raise ValueError("Native process-limit observation is missing or malformed")
+    observed, error = observation["notification_observed"], observation["error"]
+    if type(observed) is not bool or (
+        error is not None
+        and not (
+            (type(error) is int and 0 <= error < 2**32)
+            or error in ("unexpected_completion_key", "unexpected_completion_payload")
+        )
+    ):
+        raise ValueError("Native process-limit diagnostic is invalid")
+    reason = record.get("termination_reason")
+    if (
+        (observed and error is not None)
+        or ((observed or error is not None) and not reason)
+        or (reason == "active_process_limit" and not observed)
+        or (reason == "process_limit_observation_error" and error is None)
+    ):
+        raise ValueError("Native process-limit observation contradicts the termination reason")
 
 
 def verify_write_io_budget(record: dict[str, Any], expected_limit: int) -> None:
@@ -113,6 +203,7 @@ def run_owned(
     environment: dict[str, str] | None = None,
     memory_limit: int = 1024 * 1024 * 1024,
     process_limit: int = 32,
+    monitor_active_process_limit: bool = False,
     write_io_limit: int | None = None,
     space_budget: SpaceBudget | None = None,
 ) -> dict[str, Any]:
@@ -125,6 +216,9 @@ def run_owned(
     An optional cumulative write-transfer budget is polled during collection
     and checked again after job termination. Overshoot is recorded; this is
     not a hard filesystem quota or a measure of allocated disk space.
+    With active-process monitoring enabled, a native process-limit notification
+    interrupts execution and is recorded. Windows delivers these notifications
+    on a best-effort basis.
     """
     if sys.platform != "win32":
         raise ValueError("Owned trial execution requires Windows")
@@ -148,6 +242,7 @@ def run_owned(
         or not 32 * 1024 * 1024 <= memory_limit <= MAX_JOB_MEMORY_BYTES
         or type(process_limit) is not int
         or not 1 <= process_limit <= 128
+        or type(monitor_active_process_limit) is not bool
         or (write_io_limit is not None and (type(write_io_limit) is not int or not 0 < write_io_limit <= 1024**3))
     ):
         raise ValueError("Finite positive time and bounded output, memory, process and write-I/O limits are required")
@@ -222,9 +317,12 @@ def run_owned(
             return None
 
         def monitor_resources() -> str | None:
+            process_reason = process_monitor.poll() if process_monitor is not None else None
             write_reason = monitor_writes() if write_io_limit is not None else None
             space_reason = space_budget.check() if space_budget is not None else None
-            return write_reason or space_reason
+            return process_reason or write_reason or space_reason
+
+        process_monitor = _ActiveProcessLimitMonitor(native, job, resources) if monitor_active_process_limit else None
 
         limits = ExtendedLimits()
         limits.basic.flags = 0x2000 | 0x200 | 0x8  # Kill on close, total job memory and active process count.
@@ -324,7 +422,9 @@ def run_owned(
             [stdout, stderr],
             timeout,
             output_limit,
-            monitor=monitor_resources if write_io_limit is not None or space_budget is not None else None,
+            monitor=monitor_resources
+            if process_monitor is not None or write_io_limit is not None or space_budget is not None
+            else None,
         )
         exit_status = w.DWORD()
         get_exit = native.function("kernel", "GetExitCodeProcess", [w.HANDLE, c.POINTER(w.DWORD)], w.BOOL)
@@ -342,6 +442,9 @@ def run_owned(
             if time.monotonic() > deadline:
                 raise RuntimeError("Trial job processes did not terminate")
             time.sleep(0.01)
+        if process_monitor is not None:
+            final_process_reason = process_monitor.poll()
+            reason = reason or final_process_reason
         if write_io_limit is not None:
             final_reason = monitor_writes()
             reason = reason or final_reason
@@ -350,7 +453,11 @@ def run_owned(
             reason = reason or final_space_reason
         observed_limits = ExtendedLimits()
         require(query(job, 9, c.byref(observed_limits), c.sizeof(observed_limits), None))
-        if observed_limits.job_memory != memory_limit or observed_limits.basic.flags & 0x2208 != 0x2208:
+        if (
+            observed_limits.job_memory != memory_limit
+            or observed_limits.basic.active_limit != process_limit
+            or observed_limits.basic.flags & 0x2208 != 0x2208
+        ):
             raise RuntimeError("Native job resource limits differ from the requested limits")
         return {
             "windows_job": True,
@@ -367,6 +474,7 @@ def run_owned(
             "job_peak_memory_used_bytes": observed_limits.peak_job_memory,
             "active_process_limit": process_limit,
             "explicit_environment": environment is not None,
+            **({"active_process_limit_observation": process_monitor.record()} if process_monitor is not None else {}),
             **({"space_budget": space_budget.record()} if space_budget is not None else {}),
             **(
                 {
