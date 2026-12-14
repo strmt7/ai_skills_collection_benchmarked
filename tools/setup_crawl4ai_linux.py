@@ -280,21 +280,24 @@ class Crawler:
         return observed
 
     def capture(self, profile: Path, args: argparse.Namespace) -> dict[str, Any]:
+        arguments = owned.script_command(
+            ROOT,
+            checked_path(profile, "runtime/bin/python"),
+            "crawl4ai_capture.py",
+            "--home",
+            profile,
+            "--url",
+            args.url,
+            "--output",
+            args.output.absolute(),
+            "--metadata",
+            args.metadata.absolute(),
+        )
+        if args.check_robots:
+            arguments.append("--check-robots")
         result = self.phase(
             "public-capture",
-            owned.script_command(
-                ROOT,
-                checked_path(profile, "runtime/bin/python"),
-                "crawl4ai_capture.py",
-                "--home",
-                profile,
-                "--url",
-                args.url,
-                "--output",
-                args.output.absolute(),
-                "--metadata",
-                args.metadata.absolute(),
-            ),
+            arguments,
             native_environment(profile),
             timeout=90,
             memory=CHROMIUM_ADDRESS_SPACE_LIMIT,
@@ -396,6 +399,7 @@ def main(argv: list[str] | None = None) -> int:
     capture.add_argument("--url", required=True)
     capture.add_argument("--output", type=Path, required=True)
     capture.add_argument("--metadata", type=Path, required=True)
+    capture.add_argument("--check-robots", action="store_true", help="Enforce robots.txt for this capture")
     try:
         result = execute(parser.parse_args(argv))
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:

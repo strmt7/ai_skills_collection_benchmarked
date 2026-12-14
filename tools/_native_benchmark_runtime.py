@@ -14,6 +14,7 @@ import uuid
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from textwrap import dedent
 from typing import Any, BinaryIO, Protocol, cast
 
 from _native_image_archive import validate_image_archive
@@ -388,6 +389,55 @@ class DockerClient:
 
 CONTROL_DIRECTORY = "/run/benchmark-lease"
 CONTROL_MOUNT = "rw,nosuid,nodev,noexec,size=65536,mode=0700"
+HEARTBEAT_INTERVAL_SECONDS = 2
+HEARTBEAT_COMMAND_TIMEOUT_SECONDS = 4
+# Allow two full renewal cycles and one command timeout of scheduling margin.
+HEARTBEAT_GRACE_SECONDS = (
+    2 * (HEARTBEAT_INTERVAL_SECONDS + HEARTBEAT_COMMAND_TIMEOUT_SECONDS) + HEARTBEAT_COMMAND_TIMEOUT_SECONDS
+)
+
+
+def _lease_watchdog_program(seconds: int) -> str:
+    return dedent(
+        f"""
+        import json
+        import os
+        import time
+        from pathlib import Path
+
+        heartbeat = Path({CONTROL_DIRECTORY!r}) / "heartbeat"
+        started = time.monotonic()
+        maximum_seconds = {seconds}
+        grace_seconds = {HEARTBEAT_GRACE_SECONDS}
+        if not heartbeat.exists():
+            heartbeat.write_text(str(started))
+            heartbeat.chmod(0o600)
+        print(json.dumps({{
+            "pid": os.getpid(),
+            "uid": os.getuid(),
+            "lease_seconds": maximum_seconds,
+            "heartbeat_grace_seconds": grace_seconds,
+        }}), flush=True)
+
+        while True:
+            now = time.monotonic()
+            elapsed = now - started
+            age = now - float(heartbeat.read_text())
+            if elapsed >= maximum_seconds:
+                reason = "maximum_expired"
+            elif age >= grace_seconds or age < 0:
+                reason = "heartbeat_expired"
+            else:
+                time.sleep(0.1)
+                continue
+            print(json.dumps({{
+                "reason": reason,
+                "elapsed_seconds": elapsed,
+                "heartbeat_age_seconds": age,
+            }}), flush=True)
+            break
+        """
+    )
 
 
 @dataclass(frozen=True)
@@ -545,18 +595,6 @@ class ContainerLease:
     def create(self) -> str:
         if self.identity is not None or self.record["stage"] != "planned":
             raise RuntimeError("Lease has already created a container")
-        program = (
-            "import json,os,time;from pathlib import Path\n"
-            f"directory=Path({CONTROL_DIRECTORY!r});heartbeat=directory/'heartbeat'\n"
-            "started=time.monotonic();maximum=" + str(self.seconds) + ";grace=8\n"
-            "if not heartbeat.exists():heartbeat.write_text(str(started));heartbeat.chmod(0o600)\n"
-            "print(json.dumps({'pid':os.getpid(),'uid':os.getuid(),'lease_seconds':maximum,'heartbeat_grace_seconds':grace}),flush=True)\n"
-            "while True:\n"
-            " now=time.monotonic();last=float(heartbeat.read_text());age=now-last;elapsed=now-started\n"
-            " reason='maximum_expired' if elapsed>=maximum else ('heartbeat_expired' if age>=grace or age<0 else None)\n"
-            " if reason:print(json.dumps({'reason':reason,'elapsed_seconds':elapsed,'heartbeat_age_seconds':age}),flush=True);break\n"
-            " time.sleep(0.1)"
-        )
         mounts = self.resources.mounts()
         raw = self.client.run(
             "create-lease",
@@ -596,7 +634,7 @@ class ContainerLease:
                 "utf8",
                 "-B",
                 "-c",
-                program,
+                _lease_watchdog_program(self.seconds),
             ],
         )
         self.identity = raw.decode("ascii").strip()
@@ -653,9 +691,9 @@ class ContainerLease:
                 self.client.run(
                     "renew-lease",
                     ["container", "exec", "--user=0:0", identity, "python", "-I", "-X", "utf8", "-B", "-c", program],
-                    timeout=4,
+                    timeout=HEARTBEAT_COMMAND_TIMEOUT_SECONDS,
                 )
-                if self._heartbeat_stop.wait(2):
+                if self._heartbeat_stop.wait(HEARTBEAT_INTERVAL_SECONDS):
                     break
         except BaseException as error:
             self._heartbeat_error = repr(error)

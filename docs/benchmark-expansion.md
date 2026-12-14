@@ -30,13 +30,18 @@ assess tool-call behavior, browser frameworks provide environments, and ML
 competitions assess particular outputs. Do not average their scores into an
 unqualified universal skill score.
 
-The [SWT-Bench 1.3.0 calibration](../artifacts/research/2026-11-25/swt-bench-calibration/review.json)
+The [SWT-Bench calibration](../artifacts/research/2026-11-25/swt-bench-calibration/review.json)
 ran the official evaluator on one public SymPy issue. The always-passing
 control ran on both revisions and remained unresolved. The publisher's
 reference test failed before the fix, passed afterward and resolved the case.
 Both fresh attempts left the cached-completion counter at zero. The native
 per-case reports and test logs establish what ran. Both logs also record a
 post-test empty-patch reset error. The calibration used no model.
+
+The SWT-Bench Lite development frame shares five issues and their base commits
+with the TestGenEval pilots. The five SQLFluff rows form one separate
+repository cluster for development. Use a separate repository population for
+independent confirmation. [Dataset overlap](../artifacts/research/2026-12-14/testgeneval-property-guidance-revision/swt-lite-development-overlap.json)
 
 The [TestEval calibration](../artifacts/research/2026-11-25/testeval-grader-calibration/manifest.json)
 ran one public development task through the publisher's evaluator and an

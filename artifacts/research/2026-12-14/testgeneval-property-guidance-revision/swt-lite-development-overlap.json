@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "scope": "Metadata-only overlap analysis for TestGenEval and SWT-Bench Lite development cohorts.",
+  "publisher_method": {
+    "url": "https://github.com/logic-star-ai/swt-bench",
+    "native_sha256": "67d1aeeec942fd4b493eb227548b60624388026ee0484410be76bdd2d1088db9",
+    "provider_version": "0.9.6+catalog.portable1",
+    "scope_reviewed": true,
+    "paper": "https://arxiv.org/abs/2406.12952"
+  },
+  "publisher_dataset": {
+    "dataset": "princeton-nlp/SWE-bench_Lite",
+    "revision": "6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2",
+    "split": "dev",
+    "url": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite/tree/6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2/data",
+    "projection_columns": [
+      "repo",
+      "instance_id",
+      "base_commit",
+      "version"
+    ],
+    "transported_bytes": 17536,
+    "full_file_bytes": 119551,
+    "transported_ranges": [
+      {
+        "offset": 0,
+        "bytes": 4,
+        "purpose": "format header",
+        "sha256": "fbc62d3b511368ee275ddc74117d8689b430e1427220e25d30816201d89ca7b6"
+      },
+      {
+        "offset": 119543,
+        "bytes": 8,
+        "purpose": "footer length and format marker",
+        "sha256": "95963fac1d19fc5c442851acdd5f66bb1d814ebacbeb0ae9282b02b4c19e1955"
+      },
+      {
+        "offset": 103949,
+        "bytes": 15594,
+        "purpose": "opaque structural metadata",
+        "sha256": "e0245731289947a28c44eb65eb483e90e3ab5e5041741ec688a1091d26fee4db"
+      },
+      {
+        "offset": 4,
+        "bytes": 217,
+        "purpose": "row group 0, repo",
+        "sha256": "bd0ab50924bf0c9ed187072e903e6bac937ce51daf191379ab3319bba27d0475"
+      },
+      {
+        "offset": 325,
+        "bytes": 392,
+        "purpose": "row group 0, instance_id",
+        "sha256": "b11672ff265058c46c96b2069ebe0a8d249efaf399a55bf72d356fc9f31aa619"
+      },
+      {
+        "offset": 841,
+        "bytes": 1163,
+        "purpose": "row group 0, base_commit",
+        "sha256": "2d6dddb10ceebbae40be3e673cdbe315208f77dce02bd99784b2fb0ea8b52f26"
+      },
+      {
+        "offset": 79523,
+        "bytes": 158,
+        "purpose": "row group 0, version",
+        "sha256": "c904726666a850944a20966260c3717d123a4ed160aaeb3a1b471e433e486b60"
+      }
+    ],
+    "patch_or_issue_body_column_chunks_requested": false
+  },
+  "prior_task_scope": {
+    "test_generation_frame_sha256": "19a85d6122e67e620acec1dd871adbfda0c815f0596a0b6e4e535ea916536edf",
+    "first_calibration_plan_sha256": "58488338e86708be98a70e20cbf98b8c7cf8444f88f84556f2d949876221f7ad"
+  },
+  "development_rows": [
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "instance_id": "marshmallow-code__marshmallow-1343",
+      "base_commit": "2be2d83a1a9a6d3d9b85804f3ab545cecc409bb0",
+      "version": "2.20"
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "instance_id": "marshmallow-code__marshmallow-1359",
+      "base_commit": "b40a0f4e33823e6d0f341f7e8684e359a99060d1",
+      "version": "3.0"
+    },
+    {
+      "repo": "pvlib/pvlib-python",
+      "instance_id": "pvlib__pvlib-python-1072",
+      "base_commit": "04a523fafbd61bc2e49420963b84ed8e2bd1b3cf",
+      "version": "0.7"
+    },
+    {
+      "repo": "pvlib/pvlib-python",
+      "instance_id": "pvlib__pvlib-python-1154",
+      "base_commit": "0b8f24c265d76320067a5ee908a57d475cd1bb24",
+      "version": "0.8"
+    },
+    {
+      "repo": "pvlib/pvlib-python",
+      "instance_id": "pvlib__pvlib-python-1606",
+      "base_commit": "c78b50f4337ecbe536a961336ca91a1176efc0e8",
+      "version": "0.8"
+    },
+    {
+      "repo": "pvlib/pvlib-python",
+      "instance_id": "pvlib__pvlib-python-1707",
+      "base_commit": "40e9e978c170bdde4eeee1547729417665dbc34c",
+      "version": "0.9"
+    },
+    {
+      "repo": "pvlib/pvlib-python",
+      "instance_id": "pvlib__pvlib-python-1854",
+      "base_commit": "27a3a07ebc84b11014d3753e4923902adf9a38c0",
+      "version": "0.9"
+    },
+    {
+      "repo": "pydicom/pydicom",
+      "instance_id": "pydicom__pydicom-1139",
+      "base_commit": "b9fb05c177b685bf683f7f57b2d57374eb7d882d",
+      "version": "2.0"
+    },
+    {
+      "repo": "pydicom/pydicom",
+      "instance_id": "pydicom__pydicom-1256",
+      "base_commit": "49a3da4a3d9c24d7e8427a25048a1c7d5c4f7724",
+      "version": "2.1"
+    },
+    {
+      "repo": "pydicom/pydicom",
+      "instance_id": "pydicom__pydicom-1413",
+      "base_commit": "f909c76e31f759246cec3708dadd173c5d6e84b1",
+      "version": "2.1"
+    },
+    {
+      "repo": "pydicom/pydicom",
+      "instance_id": "pydicom__pydicom-1694",
+      "base_commit": "f8cf45b6c121e5a4bf4a43f71aba3bc64af3db9c",
+      "version": "2.3"
+    },
+    {
+      "repo": "pydicom/pydicom",
+      "instance_id": "pydicom__pydicom-901",
+      "base_commit": "3746878d8edf1cbda6fbcf35eec69f9ba79301ca",
+      "version": "1.3"
+    },
+    {
+      "repo": "pylint-dev/astroid",
+      "instance_id": "pylint-dev__astroid-1196",
+      "base_commit": "39c2a9805970ca57093d32bbaf0e6a63e05041d8",
+      "version": "2.12"
+    },
+    {
+      "repo": "pylint-dev/astroid",
+      "instance_id": "pylint-dev__astroid-1268",
+      "base_commit": "ce5cbce5ba11cdc2f8139ade66feea1e181a7944",
+      "version": "2.9"
+    },
+    {
+      "repo": "pylint-dev/astroid",
+      "instance_id": "pylint-dev__astroid-1333",
+      "base_commit": "d2a5b3c7b1e203fec3c7ca73c30eb1785d3d4d0a",
+      "version": "2.10"
+    },
+    {
+      "repo": "pylint-dev/astroid",
+      "instance_id": "pylint-dev__astroid-1866",
+      "base_commit": "6cf238d089cf4b6753c94cfc089b4a47487711e5",
+      "version": "2.13"
+    },
+    {
+      "repo": "pylint-dev/astroid",
+      "instance_id": "pylint-dev__astroid-1978",
+      "base_commit": "0c9ab0fe56703fa83c73e514a1020d398d23fa7f",
+      "version": "2.14"
+    },
+    {
+      "repo": "pyvista/pyvista",
+      "instance_id": "pyvista__pyvista-4315",
+      "base_commit": "db6ee8dd4a747b8864caae36c5d05883976a3ae5",
+      "version": "0.39"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1517",
+      "base_commit": "304a197829f98e7425a46d872ada73176137e5ae",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1625",
+      "base_commit": "14e1a23a3166b9a645a16de96f694c77a5d4abb7",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1733",
+      "base_commit": "a1579a16b1d8913d9d7c7d12add374a290bcc78c",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1763",
+      "base_commit": "a10057635e5b2559293a676486f0b730981f037a",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-2419",
+      "base_commit": "f1dba0e1dd764ae72d67c3d5e1471cf14d3db030",
+      "version": "0.8"
+    }
+  ],
+  "repository_overlap": [
+    "marshmallow-code/marshmallow",
+    "pvlib/pvlib-python",
+    "pydicom/pydicom",
+    "pylint-dev/astroid",
+    "pyvista/pyvista"
+  ],
+  "exact_issue_and_base_commit_overlap": [
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "instance_id": "marshmallow-code__marshmallow-1343"
+    },
+    {
+      "repo": "pvlib/pvlib-python",
+      "instance_id": "pvlib__pvlib-python-1072"
+    },
+    {
+      "repo": "pydicom/pydicom",
+      "instance_id": "pydicom__pydicom-1139"
+    },
+    {
+      "repo": "pylint-dev/astroid",
+      "instance_id": "pylint-dev__astroid-1196"
+    },
+    {
+      "repo": "pyvista/pyvista",
+      "instance_id": "pyvista__pyvista-4315"
+    }
+  ],
+  "remaining_repository_clusters": [
+    "sqlfluff/sqlfluff"
+  ],
+  "remaining_development_candidates": [
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1625",
+      "base_commit": "14e1a23a3166b9a645a16de96f694c77a5d4abb7",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1763",
+      "base_commit": "a10057635e5b2559293a676486f0b730981f037a",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1733",
+      "base_commit": "a1579a16b1d8913d9d7c7d12add374a290bcc78c",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-1517",
+      "base_commit": "304a197829f98e7425a46d872ada73176137e5ae",
+      "version": "0.6"
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "instance_id": "sqlfluff__sqlfluff-2419",
+      "base_commit": "f1dba0e1dd764ae72d67c3d5e1471cf14d3db030",
+      "version": "0.8"
+    }
+  ],
+  "decision": "Use the shared issues only for a change-of-method development comparison. The five remaining SQLFluff rows form one optional development cluster. Scope independent confirmation to a separate repository population."
+}

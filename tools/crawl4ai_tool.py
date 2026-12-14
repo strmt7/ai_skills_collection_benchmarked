@@ -368,6 +368,7 @@ def build_parser() -> argparse.ArgumentParser:
     crawl.add_argument("--url", required=True)
     crawl.add_argument("--output", type=Path, required=True, help="New native result under workspace .venv")
     crawl.add_argument("--metadata", type=Path, required=True, help="New metadata receipt under workspace .venv")
+    crawl.add_argument("--check-robots", action="store_true", help="Enforce robots.txt for this capture")
     return parser
 
 
@@ -379,25 +380,21 @@ def execute(args: argparse.Namespace, home: Path, result: dict[str, Any]) -> dic
         raise ValueError("Native result and metadata must be distinct new paths")
     for path in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
-    capture = phase(
+    arguments = script_command(
+        home / "runtime/Scripts/python.exe",
+        "crawl4ai_capture.py",
+        "--url",
+        args.url,
+        "--output",
+        outputs[0],
+        "--metadata",
+        outputs[1],
+        "--home",
         home,
-        "capture",
-        [
-            home / "runtime/Scripts/python.exe",
-            "-I",
-            "-B",
-            ROOT / "tools/crawl4ai_capture.py",
-            "--url",
-            args.url,
-            "--output",
-            outputs[0],
-            "--metadata",
-            outputs[1],
-            "--home",
-            home,
-        ],
-        timeout=120,
     )
+    if args.check_robots:
+        arguments.append("--check-robots")
+    capture = phase(home, "capture", arguments, timeout=120)
     return {**result, "capture": capture, "output": str(outputs[0]), "metadata": str(outputs[1])}
 
 

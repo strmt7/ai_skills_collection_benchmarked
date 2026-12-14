@@ -358,7 +358,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Evaluate more independent publisher tasks from distinct development families with room to improve above the unguided baseline. Freeze comparisons before new predictions and use recurring failures to guide transferable skill revisions. Qualify the clean signed-in Codex baseline separately and extend native mutation grading to remaining distinct predictions. Reserve untouched confirmation until the development accuracy and sample requirements pass.",
+      "next_action": "Qualify issue-driven test generation through the original SWT-Bench evaluator with equal tool access. Evaluate execution feedback on independent public development issues. Extend native mutation grading for remaining distinct TestGenEval predictions, and qualify the clean signed-in comparison and untouched confirmation separately.",
       "deliverables": [
         "Recorded hypotheses and revisions",
         "Skill/routing/tool ablations",
@@ -384,7 +384,8 @@
         {"path": "artifacts/research/2026-12-14/black-native-qwen35-comparison/review.json", "sha256": "9f07624d2b082925f277b72e5cd7812e95c1d301cc93df66c411115fad9c0deb", "scope": "Matched live native Black coding comparison and independently replayable original grader results."},
         {"path": "artifacts/research/2026-12-14/windows-agent-process-limit/review.json", "sha256": "56d15e7043ca135b86cebb7c0500bb13bb6d70e5812fe84e4d04e62bc444615a", "scope": "Frozen Black development rerun with native job interruption evidence and original grader replay."},
         {"path": "artifacts/research/2026-12-14/windows-native-shell-paths/review.json", "sha256": "214ff43187cfe5113fd785303cfcb3339956ca3f5561a63cbe303aa48e4bbf5b", "scope": "Root cause isolation for prior Black launcher interruptions and one unscored default-condition diagnostic."},
-        {"path": "artifacts/research/2026-12-14/black-native-short-workspace-study/review.json", "sha256": "6610c433949030f8396c600d7cd088bc7a518962d5eed7464abbe568f0212388", "scope": "Matched Qwen3.5 Black development comparison, with the original publisher scores and isolated launch evidence."}
+        {"path": "artifacts/research/2026-12-14/black-native-short-workspace-study/review.json", "sha256": "6610c433949030f8396c600d7cd088bc7a518962d5eed7464abbe568f0212388", "scope": "Matched Qwen3.5 Black development comparison, with the original publisher scores and isolated launch evidence."},
+        {"path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/review.json", "sha256": "11d76a6616397a50505391f88590686eb4573b474cfbc921b210cd3db073e2f7", "scope": "Matched four-condition TestGenEval development study, native lease recovery and cold and reused robots-enforced crawler controls."}
       ],
       "dependency_scope": "Per study"
     },

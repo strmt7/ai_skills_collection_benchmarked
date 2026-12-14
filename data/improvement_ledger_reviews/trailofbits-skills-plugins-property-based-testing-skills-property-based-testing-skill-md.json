@@ -134,10 +134,14 @@
         {
           "path": "artifacts/research/2026-12-14/windows-agent-process-limit/review.json",
           "sha256": "56d15e7043ca135b86cebb7c0500bb13bb6d70e5812fe84e4d04e62bc444615a"
+        },
+        {
+          "path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/review.json",
+          "sha256": "11d76a6616397a50505391f88590686eb4573b474cfbc921b210cd3db073e2f7"
         }
       ],
       "status": "in_progress",
-      "scope": "Source-bound local model development on five test-generation tasks and one live native Black coding task. Complete mutation is recorded for one pydicom task. Untouched confirmation and signed-in evaluation remain pending."
+      "scope": "Source-bound local model development on five test-generation tasks and one live native Black coding task. Complete mutation is recorded for one pydicom task. Untouched confirmation and signed-in evaluation remain pending. The compact revision was compared with three matched references on four previously exposed TestGenEval tasks. All four conditions failed unfiltered acceptance on all four tasks. The revision remains experimental because this study did not meet its development advancement rule."
     }
   }
 }

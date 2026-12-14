@@ -388,16 +388,6 @@
       ]
     },
     {
-      "id": "crawl4ai-public-page-policy",
-      "review": {
-        "path": "artifacts/research/2026-11-26/crawl4ai-public-page-policy/review.json",
-        "sha256": "9c1214617d96045515507a5cf775316464242d0335f5ba206e9c11d81cb383f9"
-      },
-      "sources": [
-        ".agents/skills/crawl4ai-research/SKILL.md"
-      ]
-    },
-    {
       "id": "testeval-native-output-budget",
       "review": {
         "path": "artifacts/research/2026-11-26/native-output-budget/review.json",
@@ -1032,7 +1022,6 @@
         "tests/test_agent_tool_policy.py",
         "tests/test_publisher_build_contract_artifacts.py",
         "tests/test_swe_skills_build_result.py",
-        "tools/crawl4ai_capture.py",
         "tools/verify_swe_skills_bench_results.py"
       ]
     },
@@ -1178,16 +1167,6 @@
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
         "included/improved/skills/makefile-generator-cpp/generate.py",
         "included/improved/skills/makefile-generator-cpp/test_generator.py"
-      ]
-    },
-    {
-      "id": "uv-shared-pin",
-      "review": {
-        "path": "artifacts/research/2026-12-04/uv-shared-pin/review.json",
-        "sha256": "e7a0e8321f77cb5543f7df9c82645013841d5dc6737dba661176f99586273200"
-      },
-      "sources": [
-        "toolchains/crawl4ai/README.md"
       ]
     },
     {
@@ -1519,7 +1498,6 @@
       },
       "sources": [
         "docs/agent-tool-reference.md",
-        "tests/test_crawl4ai_launcher.py",
         "tools/_agent_tool_runtime.py"
       ]
     },
@@ -1767,12 +1745,10 @@
         "tests/test_normalize_release_sdist.py",
         "tools/cocoindex_tool.py",
         "tools/crawl4ai_runtime.py",
-        "tools/crawl4ai_tool.py",
         "tools/normalize_release_sdist.py",
         "tools/prepare_cocoindex_source.py",
         "tools/prepare_crawl4ai_source.py",
-        "tools/setup_cocoindex_linux.py",
-        "tools/setup_crawl4ai_linux.py"
+        "tools/setup_cocoindex_linux.py"
       ]
     },
     {
@@ -1897,8 +1873,6 @@
         "sha256": "5e51ccbe2169431d2a2d3808a7e2b9cf0aa5ec160835ef121babff21f7ebb3cf"
       },
       "sources": [
-        "tests/test_native_benchmark_runtime.py",
-        "tools/_native_benchmark_runtime.py",
         "tools/grade_swe_skills_submission.py"
       ]
     },
@@ -1974,16 +1948,6 @@
       ]
     },
     {
-      "id": "testgeneval-marshmallow-qwen35",
-      "review": {
-        "path": "artifacts/research/2026-12-14/testgeneval-marshmallow-qwen35/review.json",
-        "sha256": "f33d2fe92fa09b9b35e4ba242920bdd010d8db84fa91b8620217843b1a953b76"
-      },
-      "sources": [
-        "docs/benchmark-expansion.md"
-      ]
-    },
-    {
       "id": "testgeneval-astroid-budget-study",
       "review": {
         "path": "artifacts/research/2026-12-14/testgeneval-astroid-budget-study/review.json",
@@ -2039,8 +2003,6 @@
         "sha256": "214ff43187cfe5113fd785303cfcb3339956ca3f5561a63cbe303aa48e4bbf5b"
       },
       "sources": [
-        "docs/development-status.md",
-        "docs/native-benchmark-controller.md",
         "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_context.py",
@@ -2050,7 +2012,45 @@
         "tools/run_agent_trial.py",
         "tools/run_swe_skills_trial.py"
       ]
+    },
+    {
+      "id": "managed-crawl-robots-policy",
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/qualification.json",
+        "sha256": "d56cf0867adc8edc3d583bad179b245680f02e3e379f33d18fa76efbe0aa3584"
+      },
+      "sources": [
+        ".agents/skills/crawl4ai-research/SKILL.md",
+        "tests/test_crawl4ai_launcher.py",
+        "toolchains/crawl4ai/README.md",
+        "tools/crawl4ai_capture.py",
+        "tools/crawl4ai_tool.py",
+        "tools/setup_crawl4ai_linux.py"
+      ]
+    },
+    {
+      "id": "native-lease-renewal-resilience",
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/qualification.json",
+        "sha256": "d56cf0867adc8edc3d583bad179b245680f02e3e379f33d18fa76efbe0aa3584"
+      },
+      "sources": [
+        "tests/test_native_benchmark_runtime.py",
+        "tools/_native_benchmark_runtime.py"
+      ]
+    },
+    {
+      "id": "test-generation-study-documentation",
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/qualification.json",
+        "sha256": "d56cf0867adc8edc3d583bad179b245680f02e3e379f33d18fa76efbe0aa3584"
+      },
+      "sources": [
+        "docs/benchmark-expansion.md",
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md"
+      ]
     }
   ],
-  "history_sha256": "91d887864ae7730c8d6fc6a092d3c86779ebdf078618a7cdcab7b3aa1000e0ac"
+  "history_sha256": "b60ecc7b73eed765f5a676180863b8532bab4e1900787b4f1ad0b90258c96716"
 }

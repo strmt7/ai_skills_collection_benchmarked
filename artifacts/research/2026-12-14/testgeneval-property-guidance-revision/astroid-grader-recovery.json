@@ -1,0 +1,47 @@
+{
+  "delay_control": {
+    "lease_seconds": 40,
+    "renewed_after_seconds": 10.498,
+    "exit_after_seconds": 26.915,
+    "exit_after_renewal_seconds": 16.277,
+    "ordinary_exit_status": 0,
+    "configured_grace_seconds": 16,
+    "expiry": "renewal grace",
+    "owned_containers_after_cleanup": 0
+  },
+  "maximum_control": {
+    "lease_seconds": 7,
+    "renewed_after_seconds": 3.871,
+    "exit_after_seconds": 7.671,
+    "exit_after_renewal_seconds": 3.676,
+    "ordinary_exit_status": 0,
+    "configured_grace_seconds": 16,
+    "expiry": "absolute lifetime",
+    "owned_containers_after_cleanup": 0
+  },
+  "runtime_implementation_sha256": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+  "original_engine_events_sha256": "d9d1cc912335845986a96d594e2868881eaa4ac419395d39d7cd9c023eb7f963",
+  "original_failure_sha256": "6b143791cb29f119c1c3d219f06f75c084123015fa89b8c8a16e007184e9156c",
+  "original_grading_exit_code": 137,
+  "original_measurement_completed": false,
+  "recovery_cleanup": {
+    "initial_ref_present": false,
+    "initial_config_present": false,
+    "owned_reference_removed": true,
+    "image": "docker.io/aorwall/swe-bench-pylint-dev_astroid-testbed@sha256:56bbccb1223db239954d51cf9194490fa0aa25d395da96f108dd478bc21fcfd2",
+    "compressed_layer_bytes": 770421787
+  },
+  "same_prediction_sha256": "5f91c38b3961e027b0013ad483d6dbaa669f458f18191d32a9f248f2c56b6560",
+  "recovery_native_result": {
+    "tests_passed": true,
+    "tests_compiled": true,
+    "coverage": 56.45645645645646,
+    "test_time": 0.8596949577331543,
+    "test_error": "Success",
+    "unfiltered_tests_passed": false,
+    "unfiltered_tests_compiled": true,
+    "mutation_score": -1,
+    "mutation_uncertainty": -1,
+    "mutation_num": -1
+  }
+}

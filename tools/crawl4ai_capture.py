@@ -19,7 +19,6 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENT = "AI-Skills-Research/0.9.6 (+https://github.com/strmt7/ai_skills_collection_benchmarked)"
-CHECK_ROBOTS_TXT = False
 
 
 def admit_sources() -> dict[str, Any]:
@@ -200,7 +199,7 @@ def browser_evidence(home: Path) -> dict[str, Any]:
     return {"browser_processes": len(commands), "profile_sha256": sorted(set(profiles)), "forbidden_flags": []}
 
 
-async def capture(url: str, home: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+async def capture(url: str, home: Path, *, check_robots: bool = False) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Capture native page JSON and the browser observations from that request.
 
     Parameters
@@ -209,6 +208,8 @@ async def capture(url: str, home: Path) -> tuple[dict[str, Any], list[dict[str, 
         Explicit public HTTPS document URL.
     home : Path
         Owned crawler home for checking the live browser profile.
+    check_robots : bool
+        Enforce the site's robots rules for this capture.
 
     Returns
     -------
@@ -234,7 +235,7 @@ async def capture(url: str, home: Path) -> tuple[dict[str, Any], list[dict[str, 
         accept_downloads=False,
     )
     run = CrawlerRunConfig(
-        check_robots_txt=CHECK_ROBOTS_TXT,
+        check_robots_txt=check_robots,
         page_timeout=45000,
         cache_mode=CacheMode.BYPASS,
         verbose=False,
@@ -283,6 +284,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--metadata", type=Path, required=True)
     parser.add_argument("--home", type=Path, required=True)
+    parser.add_argument("--check-robots", action="store_true", help="Enforce robots.txt for this capture")
     return parser
 
 
@@ -313,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
     if os.environ.get("CRAWL4AI_CHROMIUM_SANDBOX") != "true":
         raise ValueError("Chromium sandbox opt-in is mandatory")
     pin = admit_sources()
-    native, observations = asyncio.run(capture(args.url, args.home))
+    native, observations = asyncio.run(capture(args.url, args.home, check_robots=args.check_robots))
     data = (json.dumps(native, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     with args.output.open("xb") as stream:
         stream.write(data)
@@ -343,7 +345,7 @@ def main(argv: list[str] | None = None) -> int:
         "capture_implementation_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "browser_observations": observations,
         "strict_policy": {
-            "robots": CHECK_ROBOTS_TXT,
+            "robots": args.check_robots,
             "tls_verification": True,
             "sandbox": True,
             "stealth": False,

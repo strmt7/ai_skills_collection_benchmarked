@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import builtins
 import hashlib
 import io
 import json
@@ -400,3 +401,33 @@ def test_local_replay_loads_only_a_verified_archive_without_registry_access(
 def test_owner_identity_rejects_invalid_process_incarnations(pid: Any, birth: Any) -> None:
     with pytest.raises(ValueError):
         runtime.ProcessIdentity(pid, birth)
+
+
+@pytest.mark.parametrize(
+    ("lease_seconds", "clock", "reason"),
+    [
+        (40, [0.0, 10.0, 16.0], "heartbeat_expired"),
+        (12, [0.0, 10.0, 12.0], "maximum_expired"),
+    ],
+)
+def test_watchdog_tolerates_renewal_delay_and_preserves_expiry(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], lease_seconds: int, clock: list[float], reason: str
+) -> None:
+    times = iter(clock)
+    simulated = {
+        "time": SimpleNamespace(monotonic=lambda: next(times), sleep=lambda _: None),
+        "os": SimpleNamespace(getpid=lambda: 1, getuid=lambda: 0),
+    }
+
+    def controlled_import(name: str, *args: Any, **kwargs: Any) -> Any:
+        if name in simulated:
+            return simulated[name]
+        return builtins.__import__(name, *args, **kwargs)
+
+    program = runtime._lease_watchdog_program(lease_seconds)
+    isolated_program = program.replace(repr(runtime.CONTROL_DIRECTORY), repr(str(tmp_path)), 1)
+    exec(isolated_program, {"__builtins__": {**vars(builtins), "__import__": controlled_import}})
+    ready, expired = map(json.loads, capsys.readouterr().out.splitlines())
+    assert ready["lease_seconds"] == lease_seconds
+    assert ready["heartbeat_grace_seconds"] == 16
+    assert expired == {"reason": reason, "elapsed_seconds": clock[-1], "heartbeat_age_seconds": clock[-1]}

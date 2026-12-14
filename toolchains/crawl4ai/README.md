@@ -145,7 +145,9 @@ pages. Local Linux qualification covers fresh offline setup, browser download,
 profile reuse and recreation after relocation, and a public page capture.
 [Linux setup replay](../../artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py)
 
-Public-page captures treat `robots.txt` as advisory and honor HTTP access denials.
+Public-page captures treat `robots.txt` as advisory by default. Add
+`--check-robots` to enforce it in either managed command. The capture receipt
+records the selected mode in `strict_policy.robots`. Both modes honor HTTP access denials.
 Captures use TLS verification, Chromium sandbox opt-in, `enable_stealth=False`,
 an identifying user agent, a temporary profile and bounded deadlines. The launcher
 disables external LLMs, retries and fallback. A live check must

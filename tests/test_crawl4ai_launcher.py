@@ -13,6 +13,7 @@ from typing import Any
 import crawl4ai_capture as capture
 import crawl4ai_tool as launcher
 import pytest
+import setup_crawl4ai_linux as linux_launcher
 
 
 def test_isolated_cli_imports_trusted_tools_from_a_foreign_working_directory(tmp_path):
@@ -243,17 +244,21 @@ def test_native_denial_is_retained_without_claiming_source_review(tmp_path, monk
     url = "https://example.org/denied"
     denied = {"url": url, "success": False, "status_code": 403, "error_message": "fixture denial", "markdown": None}
 
-    async def operation(*_args):
+    async def operation(*_args, check_robots):
+        assert check_robots is True
         return denied, []
 
     monkeypatch.setattr(capture, "capture", operation)
     monkeypatch.setattr(capture, "admit_sources", lambda: {"version": "test", "runtime_files": []})
     monkeypatch.setenv("CRAWL4AI_CHROMIUM_SANDBOX", "true")
     output, metadata = tmp_path / "native.json", tmp_path / "metadata.json"
-    status = capture.main(["--url", url, "--output", str(output), "--metadata", str(metadata), "--home", str(tmp_path)])
+    status = capture.main(
+        ["--url", url, "--output", str(output), "--metadata", str(metadata), "--home", str(tmp_path), "--check-robots"]
+    )
     assert status == 1 and json.loads(output.read_bytes()) == denied
     receipt = json.loads(metadata.read_bytes())
     assert not receipt["eligible_for_scope_review"] and not receipt["scope_reviewed"]
+    assert receipt["strict_policy"]["robots"] is True
     assert receipt["native_result_sha256"] == hashlib.sha256(output.read_bytes()).hexdigest()
 
 
@@ -286,8 +291,9 @@ def test_source_admission_rejects_modified_or_external_provider_bytes(tmp_path, 
 @pytest.mark.parametrize(
     "change", [None, "webdriver", "automation", "sandbox", "profile", "missing-browser", "plaintext-redirect"]
 )
+@pytest.mark.parametrize("check_robots", [False, True])
 def test_live_browser_policy_rejects_hidden_automation_sandbox_bypass_and_foreign_profiles(
-    tmp_path, monkeypatch, change
+    tmp_path, monkeypatch, change, check_robots
 ):
     home = tmp_path / "provider"
     settings = {}
@@ -340,7 +346,7 @@ def test_live_browser_policy_rejects_hidden_automation_sandbox_bypass_and_foreig
             CacheMode=SimpleNamespace(BYPASS="bypass"),
         ),
     )
-    operation = capture.capture("https://example.org", home)
+    operation = capture.capture("https://example.org", home, check_robots=check_robots)
     if change:
         with pytest.raises(ValueError):
             asyncio.run(operation)
@@ -349,7 +355,7 @@ def test_live_browser_policy_rejects_hidden_automation_sandbox_bypass_and_foreig
         assert native["success"] and observations[0]["navigator_webdriver"] is True
         assert observations[0]["browser_processes"] == 1 and observations[0]["forbidden_flags"] == []
     assert settings["enable_stealth"] is False and settings["ignore_https_errors"] is False
-    assert settings["check_robots_txt"] is False and settings["max_retries"] == 0
+    assert settings["check_robots_txt"] is check_robots and settings["max_retries"] == 0
     assert settings["fallback_fetch_function"] is None and settings["extraction_strategy"] is None
 
 
@@ -386,8 +392,8 @@ def test_public_capture_keeps_native_status_without_automatically_admitting_cont
     elif change == "invalid-markdown":
         content["markdown"] = {"raw_markdown": 42}
 
-    async def result(requested_url, provider_home):
-        assert requested_url == url and provider_home == tmp_path
+    async def result(requested_url, provider_home, *, check_robots):
+        assert requested_url == url and provider_home == tmp_path and check_robots is False
         return content, [{"navigator_webdriver": True, "final_page_url": final}]
 
     monkeypatch.setattr(capture, "capture", result)
@@ -407,3 +413,38 @@ def test_public_capture_keeps_native_status_without_automatically_admitting_cont
     assert report["strict_policy"]["robots"] is False
     assert report["eligible_for_scope_review"] is (exit_code == 0)
     assert report["scope_reviewed"] is False
+
+
+@pytest.mark.parametrize("check_robots", [False, True])
+def test_managed_crawl_commands_forward_robots_mode(tmp_path, monkeypatch, check_robots):
+    output = tmp_path / "capture.json"
+    metadata = tmp_path / "metadata.json"
+    command = ["crawl", "--url", "https://example.org", "--output", str(output), "--metadata", str(metadata)]
+    if check_robots:
+        command.append("--check-robots")
+
+    def windows_phase(_profile, name, arguments, *, timeout):
+        assert name == "capture" and timeout == 120
+        assert ("--check-robots" in arguments) is check_robots
+        return {"ok": True}
+
+    monkeypatch.setattr(launcher, "home_path", lambda _root, path: path)
+    monkeypatch.setattr(launcher, "phase", windows_phase)
+    args = launcher.build_parser().parse_args(command)
+    assert launcher.execute(args, tmp_path, {"ok": True})["capture"]["ok"] is True
+
+    def linux_phase(_crawler, name, arguments, _environment, **_limits):
+        assert name == "public-capture"
+        assert ("--check-robots" in arguments) is check_robots
+        output.write_text(json.dumps({"eligible_for_scope_review": True}), encoding="utf-8")
+        return output
+
+    def linux_execute(args):
+        crawler = object.__new__(linux_launcher.Crawler)
+        return {"ok": True, **crawler.capture(tmp_path, args)}
+
+    monkeypatch.setattr(linux_launcher, "checked_path", lambda root, name: root / name)
+    monkeypatch.setattr(linux_launcher, "native_environment", lambda _profile: {})
+    monkeypatch.setattr(linux_launcher.Crawler, "phase", linux_phase)
+    monkeypatch.setattr(linux_launcher, "execute", linux_execute)
+    assert linux_launcher.main(command) == 0

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "scope": "Public development test generation plus two verified runner improvements.",
+  "source_files": {
+    "tools/_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "tools/crawl4ai_capture.py": "49a777295f0f4069d363b91d5e18a6eb30331dd7922a9e2c4b1e932d63e9d2a7",
+    "tools/crawl4ai_tool.py": "cb54c1e5c6d0c3863035733628d23b007caf36aea11a6fa5e27ed112f8c1dd98",
+    "tools/setup_crawl4ai_linux.py": "85e6bb62df70d0e8b917a845a4b18feca13a2419ee4f55f369697d94b78e5cc9",
+    "tests/test_native_benchmark_runtime.py": "738db502917a5b48c86fb3d00ef8d05f48f3f587dc7759011cbcc94b8b650fc7",
+    "tests/test_crawl4ai_launcher.py": "4fc2a315c9fece10391fa058abff0fd1369324fa150bcc45ac710eb9f4a78a8f"
+  },
+  "subject_attempts": 16,
+  "native_measurements": 16,
+  "unfiltered_acceptance": {
+    "B0": 0,
+    "BK": 0,
+    "BC": 0,
+    "BR": 0
+  },
+  "candidate_advanced": false,
+  "mutation_measured": false,
+  "signed_in_model_used": false,
+  "native_recovery": {
+    "path": "astroid-grader-recovery.json",
+    "sha256": "a95ac80e09b6bb65705c06fb328212e3b99e09f89ead2cbe305e4bd057d65d85"
+  },
+  "observations_sha256": "73b7e5dab9a59444f7657ad4f9a6ab2df85b5d311fe8f1d7171fa27144f8eafe",
+  "manifest_sha256": "3f36a64c2df7f354a11506cccff020d05ed14fff3e9992a5d934708a5abdbbe9",
+  "crawl_frontend_controls": {
+    "live": {
+      "url": "https://testgeneval.github.io/",
+      "http_status": 200,
+      "native_result_sha256": "2ae12c4f40721e0ab1ff5accefd65bf77c56177942e183dc26e215bcf9243c8f",
+      "bytes": 70140,
+      "checked_robots": true,
+      "provider_version": "0.9.6+catalog.portable1",
+      "new_install": true,
+      "owned_processes_after_cleanup": 0
+    },
+    "reuse": {
+      "url": "https://arxiv.org/abs/2402.09171",
+      "http_status": 200,
+      "native_result_sha256": "7e9c4837c151904b312bdf384ef0b2d704898a63a757df2f38eac031a46f1a0e",
+      "bytes": 141338,
+      "checked_robots": true,
+      "provider_version": "0.9.6+catalog.portable1",
+      "new_install": false,
+      "owned_processes_after_cleanup": 0
+    }
+  },
+  "upstream_crawl4ai_release": "0.9.6",
+  "transfer_intake": {
+    "publisher": "SWT-Bench",
+    "paper": "https://arxiv.org/abs/2406.12952",
+    "control_scope": "Fail-before and pass-after issue reproduction",
+    "evaluated_transfer_tasks": 0
+  },
+  "evidence_distribution": {
+    "publisher_source_license": "CC-BY-NC-4.0",
+    "publisher_prompt_source": "Pinned publisher checkout",
+    "benchmark_request_bytes": "Reference earlier archives or reconstruct the revised request from local instruction snapshots",
+    "native_evidence_archive": "Model-generated responses and original grader logs"
+  }
+}

@@ -771,6 +771,7 @@
         "sha256": "9c1214617d96045515507a5cf775316464242d0335f5ba206e9c11d81cb383f9"
       },
       "superseded_sources": [
+        ".agents/skills/crawl4ai-research/SKILL.md",
         "docs/agent-tools.md",
         "tests/test_crawl4ai_launcher.py",
         "toolchains/crawl4ai/README.md",
@@ -1997,6 +1998,7 @@
         "docs/development-status.md",
         "tests/test_crawl4ai_launcher.py",
         "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/crawl4ai_capture.py",
         "tools/validate_agent_tool_policy.py",
         "tools/verify_swe_skills_bench_aggregate.py",
         "tools/verify_swe_skills_bench_build_result.py",
@@ -2139,6 +2141,7 @@
         "docs/development-status.md",
         "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/uv.toml",
+        "toolchains/crawl4ai/README.md",
         "tools/setup_cocoindex_linux.py",
         "tools/setup_crawl4ai_linux.py",
         "tools/verify_dev_lock.py"
@@ -2584,7 +2587,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_crawl4ai_launcher.py"
       ]
     },
     {
@@ -2867,7 +2871,9 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/crawl4ai_tool.py",
+        "tools/setup_crawl4ai_linux.py"
       ]
     },
     {
@@ -3002,7 +3008,9 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_benchmark_runtime.py",
+        "tools/_native_benchmark_runtime.py"
       ]
     },
     {
@@ -3096,6 +3104,7 @@
       "superseded_sources": [
         "docs/benchmark-expansion.md",
         "docs/development-status.md",
+        "tools/_native_benchmark_runtime.py",
         "tools/_windows_trial_process.py"
       ]
     },
@@ -3105,7 +3114,9 @@
         "sha256": "f33d2fe92fa09b9b35e4ba242920bdd010d8db84fa91b8620217843b1a953b76"
       },
       "superseded_sources": [
+        "docs/benchmark-expansion.md",
         "docs/development-status.md",
+        "tools/_native_benchmark_runtime.py",
         "tools/_windows_trial_process.py"
       ]
     },
@@ -3116,6 +3127,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "tools/_native_benchmark_runtime.py",
         "tools/_windows_trial_process.py"
       ]
     },
@@ -3126,6 +3138,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "tools/_native_benchmark_runtime.py",
         "tools/_windows_trial_process.py"
       ]
     },
@@ -3136,6 +3149,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "tools/_native_benchmark_runtime.py",
         "tools/_windows_trial_process.py"
       ]
     },
@@ -3146,6 +3160,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "tools/_native_benchmark_runtime.py",
         "tools/_windows_trial_process.py"
       ]
     },
@@ -3191,6 +3206,16 @@
       },
       "superseded_sources": [
         "tools/_trial_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/windows-native-shell-paths/review.json",
+        "sha256": "214ff43187cfe5113fd785303cfcb3339956ca3f5561a63cbe303aa48e4bbf5b"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md"
       ]
     }
   ]

@@ -24,8 +24,10 @@ Read the selected provider's installation, version, dependency and cache rules.
 Configure its path and compatible interpreter explicitly. Reuse an admitted
 hash-locked environment; never silently install unpinned extras or alter another
 task's provider. Use the native headless CLI or public API with an isolated
-profile and external LLM and stealth disabled. Treat `robots.txt` as advisory
-for public pages. Honor access denials and browser challenges.
+profile and external LLM and stealth disabled. Use `--check-robots` when the
+active research policy requires robots enforcement. Confirm the selected mode in
+`strict_policy.robots` in the capture receipt. Honor access denials and browser
+challenges.
 
 Before invocation, select the research question, exact URL, bounded page timeout
 and new output destination. Keep captures outside Git until reviewed. Retain the
