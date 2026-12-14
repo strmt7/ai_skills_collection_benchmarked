@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Offline audit details for the exact mirrors in a detached skill package",
+  "collection_base_commit": "5e7bb1e6d608c61b619aae9e2899da7236a9cccb",
+  "source_sha256": {
+    "docs/installation.md": "e856180377bc660cea35bf4d8004dd1738926c076b8583c9a41f7086fa69cdaf",
+    "tests/test_package_skills.py": "5229eb5cfbbb99b29947be830b4ac112731e7490dbd8676ac838546056b630a7",
+    "tools/_skill_risk.py": "ef1eaf0feea795291d8a5bdc46fe1c3b41a0f86b48d6cd11eabb3edf2dfc5665",
+    "tools/audit_skill_quality.py": "c27bb5b1696ee04d766001c9a0522989ba7de891c080ddf4e9a2be2d62970d88",
+    "tools/package_skills.py": "1b8388f1497eb0dde7bbd619682e06b9d67c941b94027c441d6da84671adc646"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "1b8388f1497eb0dde7bbd619682e06b9d67c941b94027c441d6da84671adc646",
+      "first_line": 164,
+      "last_line": 170
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "1b8388f1497eb0dde7bbd619682e06b9d67c941b94027c441d6da84671adc646",
+      "first_line": 800,
+      "last_line": 831
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "1b8388f1497eb0dde7bbd619682e06b9d67c941b94027c441d6da84671adc646",
+      "first_line": 879,
+      "last_line": 887
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "1b8388f1497eb0dde7bbd619682e06b9d67c941b94027c441d6da84671adc646",
+      "first_line": 985,
+      "last_line": 994
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "5229eb5cfbbb99b29947be830b4ac112731e7490dbd8676ac838546056b630a7",
+      "first_line": 89,
+      "last_line": 102
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "5229eb5cfbbb99b29947be830b4ac112731e7490dbd8676ac838546056b630a7",
+      "first_line": 208,
+      "last_line": 267
+    },
+    {
+      "path": "tools/audit_skill_quality.py",
+      "sha256": "c27bb5b1696ee04d766001c9a0522989ba7de891c080ddf4e9a2be2d62970d88",
+      "first_line": 75,
+      "last_line": 128
+    },
+    {
+      "path": "tools/_skill_risk.py",
+      "sha256": "ef1eaf0feea795291d8a5bdc46fe1c3b41a0f86b48d6cd11eabb3edf2dfc5665",
+      "first_line": 1,
+      "last_line": 30
+    }
+  ],
+  "inputs": {
+    "data/skills_catalog.json": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+    "data/source_lock.json": "1b3a8c2615f839fbc8d1af9fbc115e6bdd15c050d90c2ceec3111c76efaf74e1",
+    "data/skill_risk_audit.json": "8045c3b46167dad61cc764447dda03c2a67556c90ff177f85be5535672807485",
+    "data/improved_skills_manifest.json": "c097839be93963547a327f7664ebb8a762aabeeabcddeac499aa1256afb8f611"
+  },
+  "cause": "Original package reports listed the catalog status artifact_gated for all 44 likely non-working entries. This status gives no indication of missing local links or incomplete frontmatter.",
+  "checks": [
+    "Validate all 673 unique installation routes and rebase their wrappers. Compare the selected mirror findings to all 673 committed audit rows. The shared classifier leaves the published audit and report unchanged.",
+    "On Windows, export separate Linux-enabled ZIPs for the 44 likely non-working originals and all 33 ZIP-eligible maintained skills. Verify the archive and extract to a fresh Unicode path. Compare every relative path, byte count and SHA-256 with the package inventory. Remove temporary installations.",
+    "Require all 44 static failure labels and all their finding details in the original package report. Check that the maintained package has 33 unbenchmarked statuses and no mirror classifications."
+  ],
+  "scope_limits": "Both exporters read the inputs at the collection base commit. These ZIP digests identify local observations for that input revision. A different commit or toolchain can change the bytes. Extraction does not establish runtime behavior, redistribution permission or comparative performance.",
+  "literal_links": "The 44 flagged mirrors produced 108 distinct missing paths counted within each skill. For 44 paths across nine skills, substituting the skill directory for {baseDir} reached an existing file in both the checkout and extracted source. This does not establish client expansion. All static findings remain visible.",
+  "packages": {
+    "maintained": {
+      "ids": 33,
+      "files": 326,
+      "baseline_zip_sha256": "7b31a9a00a948a2dca1e904ed56c85be0d3a14ef17b9023ca58dcfbc8a9598b0",
+      "candidate_zip_sha256": "c6a939ed52541854a677da9f8d33b53df885b32140c9bc245bf79ad0f6d281ac"
+    },
+    "mirrors": {
+      "ids": 44,
+      "files": 550,
+      "baseline_zip_sha256": "3daecee4498635a598a04ed1c4c6a73f931484be91cfeb1697f881ac491ac95f",
+      "candidate_zip_sha256": "8ad6d3a9464226647961c5f1bb814f10d32e385cd7c4cbdfd0ea375b6ad8a7ff"
+    }
+  }
+}

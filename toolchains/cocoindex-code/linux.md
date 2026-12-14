@@ -44,8 +44,10 @@ python3 tools/cocoindex_linux_search.py search --corpus .venv/semantic/task-a \
 Each command checks the provider offline, starts a private daemon, and closes
 its listener when the operation completes. The process supervisor allocates
 the socket on a Linux filesystem that supports Unix sockets and removes its
-temporary directory after reaping the workers. The corpus and diagnostics
-stay in the selected checkout, including on a WSL Windows mount. Search
+temporary directory after reaping the workers. The full report records its
+original path in `socket_runtime`. A successful operation requires a clean
+daemon exit and removal of that directory. The corpus and diagnostics stay
+in the selected checkout, including on a WSL Windows mount. Search
 verifies each hit against exact source bytes.
 Hits from the same file can share one verified read within a response. The
 cache is limited to 4 MiB and ends with that response. Supply a

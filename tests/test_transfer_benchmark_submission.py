@@ -3,9 +3,13 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
+import shutil
+import subprocess
 import tarfile
 from pathlib import Path
 
+import export_swt_prediction as swt
 import pytest
 from _trial_collection_policy import default_collection_policy
 from transfer_benchmark_submission import main, plan_handoff, restore, seal
@@ -197,3 +201,139 @@ def test_cli_refuses_output_inside_collected_source(tmp_path: Path, capsys: pyte
     assert status == 2
     assert json.loads(capsys.readouterr().out)["status"] == "handoff_unverified"
     assert not output.exists()
+
+
+@pytest.fixture
+def swt_export(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Supply closed test captures while exercising real Git generation and replay."""
+    executable = shutil.which("git")
+    assert executable
+    before = {"test/existing.py": b"def test_existing():\n    assert True\n", "src/module.py": b"unchanged\n"}
+    captures: dict[Path, tuple[bytes, Path]] = {}
+
+    def completed(directory, policy):
+        assert policy == default_collection_policy()
+        return captures[directory]
+
+    monkeypatch.setattr(swt, "completed_capture", completed)
+
+    def prepare(changes, **overrides):
+        after = {**before, **changes}
+        for role, files in (("base", before), ("trial", after)):
+            folder = tmp_path / role
+            folder.mkdir()
+            tree = folder / "submission"
+            captures[folder / "collection"] = (
+                _snapshot(tree, {name: raw for name, raw in files.items() if raw is not None}),
+                tree,
+            )
+        raw = captures[tmp_path / "base/collection"][0]
+        task = {
+            "instance_id": "project__library-123",
+            "model_name_or_path": "condition-a",
+            "test_roots": ["test"],
+            "baseline_manifest_sha256": hashlib.sha256(raw).hexdigest(),
+            "collection_policy": default_collection_policy(),
+            **overrides,
+        }
+        declaration = tmp_path / "task.json"
+        declaration.write_text(json.dumps(task), encoding="utf-8")
+        return [
+            "--task",
+            str(declaration),
+            "--baseline-collection",
+            str(tmp_path / "base/collection"),
+            "--submission-collection",
+            str(tmp_path / "trial/collection"),
+            "--output",
+            str(tmp_path / "prediction.json"),
+            "--git",
+            executable,
+        ]
+
+    return prepare
+
+
+def test_swt_export_round_trips_every_changed_file(swt_export, tmp_path, capsys, monkeypatch):
+    data = b"# Large test\n" * 12000 + "value = 'Ω'\nassert value".encode()
+    changes = {"test/new.py": data, "test/existing.py": b"def test_existing():\n    assert 1 == 1\n"}
+    args = swt_export(changes)
+    monkeypatch.setenv("GIT_DIR", str(tmp_path / "absent"))
+    assert swt.main(args) == 0
+    receipt = json.loads(capsys.readouterr().out)
+    path = tmp_path / "prediction.json"
+    assert receipt["prediction_sha256"] == _digest(path)
+    assert receipt["paths"] == sorted(changes)
+    [prediction] = json.loads(path.read_bytes())
+    assert set(prediction) == {"instance_id", "model_name_or_path", "model_patch"}
+    assert prediction["instance_id"] == "project__library-123"
+    assert prediction["model_name_or_path"] == "condition-a"
+    patch = prediction["model_patch"].encode()
+    assert hashlib.sha256(patch).hexdigest() == receipt["patch_sha256"]
+    assert patch.count(b"diff --git ") == 2
+    assert b"No newline at end of file" in patch
+    # Independently apply the export to the complete baseline with normal worktree Git.
+    checkout = tmp_path / "base/submission"
+    environment = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
+    environment.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+    subprocess.run(
+        [args[-1], "-c", "core.autocrlf=false", "apply", "--no-index", "--whitespace=nowarn", "-"],
+        input=patch,
+        cwd=checkout,
+        env=environment,
+        timeout=30,
+        check=True,
+    )
+    for name, expected in changes.items():
+        assert (checkout / name).read_bytes() == expected
+    assert (checkout / "src/module.py").read_bytes() == b"unchanged\n"
+    assert swt.main(args) == 1
+    assert _digest(path) == receipt["prediction_sha256"]
+
+
+@pytest.mark.parametrize(
+    ("changes", "error"),
+    [
+        ({}, "added or modified"),
+        ({"test/existing.py": None, "test/new.py": b"pass"}, "no deletions"),
+        ({"test/new.py": b"pass", "src/module.py": b"modified"}, "test path"),
+        ({"test2/new.py": b"pass"}, "test path"),
+        ({"test/space name.py": b"pass"}, "test path"),
+        ({"test/new.py": b"\x00"}, "Binary"),
+        ({"test/new.py": b"# first\r\npass\n"}, "preprocessing"),
+        ({"test/new.py": "x = 'line\u2028break'\n".encode()}, "preprocessing"),
+        ({"test/new.py": b"msg = 'Binary files'\n", "test/sibling.py": b"pass"}, "preprocessing"),
+        ({"test/new.py": b"\xff"}, "utf-8"),
+        ({"test/new.py": b"# diff --git a/a b/b\n"}, "directives"),
+        ({"test/new.py": b"#" * (swt.MAX_INPUT + 1)}, "2 MiB"),
+    ],
+)
+def test_swt_rejects_unrepresentable_submissions_whole(swt_export, tmp_path, capsys, changes, error):
+    assert swt.main(swt_export(changes)) == 1
+    assert error in json.loads(capsys.readouterr().out)["error"]
+    assert not (tmp_path / "prediction.json").exists()
+
+
+@pytest.mark.parametrize("role", ["base", "trial"])
+def test_swt_checks_unchanged_files_on_both_sides(swt_export, tmp_path, capsys, role):
+    args = swt_export({"test/new.py": b"pass"})
+    (tmp_path / role / "submission/src/module.py").write_bytes(b"drift")
+    assert swt.main(args) == 1
+    assert "differ from the receipt" in json.loads(capsys.readouterr().out)["error"]
+    assert not (tmp_path / "prediction.json").exists()
+
+
+@pytest.mark.parametrize(
+    ("override", "error"),
+    [
+        ({"baseline_manifest_sha256": "0" * 64}, "frozen task"),
+        ({"test_roots": []}, "test directories"),
+        ({"test_roots": ["../outside"]}, "canonical"),
+        ({"model_name_or_path": "role/a"}, "model_name_or_path"),
+        ({"unknown": True}, "task fields"),
+    ],
+)
+def test_swt_validates_frozen_inputs(swt_export, tmp_path, capsys, override, error):
+    assert swt.main(swt_export({"test/new.py": b"pass"}, **override)) == 1
+    assert error in json.loads(capsys.readouterr().out)["error"]
+    assert not (tmp_path / "prediction.json").exists()

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Native Linux provider lifecycle on Ubuntu 24.04 under WSL with the checkout on a Windows mount",
+  "collection_base_commit": "5e7bb1e6d608c61b619aae9e2899da7236a9cccb",
+  "source_sha256": {
+    ".github/workflows/cocoindex-provider.yml": "f916bb13350c579dd8ad60b6de74e97d2a4556e72c84335a5d265d20523e90b5",
+    "tests/test_setup_cocoindex_linux.py": "24eecac5449cf10cb5aaa50767565ab50a7ad8eb9bc488b5887ac43bf771c850",
+    "toolchains/cocoindex-code/linux.md": "133d9db9ec8c21e9a3783552d76cf57f0016659a2b9e9198d4e635e5a4660736",
+    "tools/cocoindex_linux_search.py": "31d3643abb13f8ccd9b97f315cfc1062f978f5b73ad7ec646a2f293a45264b9d"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/cocoindex_linux_search.py",
+      "sha256": "31d3643abb13f8ccd9b97f315cfc1062f978f5b73ad7ec646a2f293a45264b9d",
+      "first_line": 165,
+      "last_line": 197
+    },
+    {
+      "path": "tools/cocoindex_linux_search.py",
+      "sha256": "31d3643abb13f8ccd9b97f315cfc1062f978f5b73ad7ec646a2f293a45264b9d",
+      "first_line": 265,
+      "last_line": 316
+    },
+    {
+      "path": "tests/test_setup_cocoindex_linux.py",
+      "sha256": "24eecac5449cf10cb5aaa50767565ab50a7ad8eb9bc488b5887ac43bf771c850",
+      "first_line": 319,
+      "last_line": 342
+    },
+    {
+      "path": ".github/workflows/cocoindex-provider.yml",
+      "sha256": "f916bb13350c579dd8ad60b6de74e97d2a4556e72c84335a5d265d20523e90b5",
+      "first_line": 208,
+      "last_line": 255
+    }
+  ],
+  "original_failure": "GitHub job 151668715202 checked for a retired runtime directory under diagnostics after index and search. The supervisor now allocates and removes a private Linux socket directory.",
+  "change": "Require the worker and command to report the same absolute socket path and successful exit, then check absence with lstat after reaping.",
+  "provider": {
+    "python": "3.13.18",
+    "runtime_lock_sha256": "f61051c0da0f3bb738e1650728e563d33efde1d7ead2d5cd16d708a50c87526c",
+    "fresh_setup": true,
+    "offline_reuse": true,
+    "temporary_provider_removed": true
+  },
+  "native_receipt_sha256": {
+    "setup": "a592e7d065795b3ec2a2a3af37d09a7337b868b3e2931c719d27f874607a9565",
+    "check": "833c549cf4ab4a59392a14591ed8a8b11bc6869e2f1f8ee6de3c555e573b3385",
+    "tests": "ddfefc4fdf4d0dcc0c99eaffa959488188989901cc703d654f65f680d8313a07",
+    "index": "089ca2ff401fd70906cdbc1979fe33a8ad9c0c74899790a73822e6591e2883f4",
+    "search": "b71f9b0dfa18148f9f6ed7e2e304377a928378106fb5fe0fb35d130692486e8a",
+    "search-command": "b71f9b0dfa18148f9f6ed7e2e304377a928378106fb5fe0fb35d130692486e8a"
+  },
+  "corpus_manifest_sha256": "f680138083acda0bd5ed0477ea33b098a1d1fd68026cbcd449e00e5c87b84a4a",
+  "verified_source_spans": 5,
+  "operations": {
+    "index": {
+      "worker_sha256": "988245b7c8b2e76c597389fe42cd7e7894c8e22b133fda060557fd7d6d200f1a",
+      "process_sha256": "6b40709c32f3723cf767e8640acb54c6b4d44f58cebe6cf44c1d974eb5ff4139",
+      "daemon_exit_code": 0,
+      "worker_exit_code": 0,
+      "socket_path_absent_after_reaping": true
+    },
+    "search": {
+      "worker_sha256": "9a33d06d3fc3f9dedd120e694978c8a4982e0636f73f4bdac06d4b7c6a398fc9",
+      "process_sha256": "022582e51093594ce4e2bce3d5c87908b5f9f092a5ad783b3977eed390f20e7c",
+      "daemon_exit_code": 0,
+      "worker_exit_code": 0,
+      "socket_path_absent_after_reaping": true
+    }
+  },
+  "linux_tests_passed": 25,
+  "workflow_replay": "Extract the lifecycle block from the workflow and run it against both native receipts. With copies, rebase diagnostic paths in a temporary directory, confirm the healthy pair and perturb the index receipt in isolation.",
+  "rejected_controls": [
+    "surviving directory",
+    "different worker and command paths",
+    "nonzero worker exit",
+    "missing process receipt",
+    "boolean daemon exit",
+    "dangling link",
+    "missing worker socket path"
+  ],
+  "limits": "This exercises the changed workflow block locally. Hosted checkout and artifact upload remain separate checks."
+}

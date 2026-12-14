@@ -1010,7 +1010,6 @@
         ".github/workflows/anndata-io-controls.yml",
         ".github/workflows/census-ml-streaming.yml",
         ".github/workflows/census-summary-mean-controls.yml",
-        ".github/workflows/cocoindex-provider.yml",
         ".github/workflows/crawl4ai-provider.yml",
         ".github/workflows/dataframe-controls.yml",
         ".github/workflows/design-search.yml",
@@ -1260,8 +1259,7 @@
         "sha256": "2df6e3930cd2976c8204283d072695d69081b0ee9cb374266d97f08ca169f0c1"
       },
       "sources": [
-        "tests/test_audit_skill_quality_publication.py",
-        "tools/audit_skill_quality.py"
+        "tests/test_audit_skill_quality_publication.py"
       ]
     },
     {
@@ -1435,8 +1433,7 @@
         "sha256": "5201458b773956022e140743a9466d21a3f1376aa63bb5efc984c122144ca305"
       },
       "sources": [
-        "tools/_bootstrap_paths.py",
-        "tools/package_skills.py"
+        "tools/_bootstrap_paths.py"
       ]
     },
     {
@@ -1881,11 +1878,8 @@
         "sha256": "bc1538ed5b357a9f1ea7ab7ae9ee15e64441f6340188acc7bf80c0d31aa901de"
       },
       "sources": [
-        "tests/test_setup_cocoindex_linux.py",
         "toolchains/cocoindex-code/README.md",
-        "toolchains/cocoindex-code/linux.md",
         "tools/_linux_provider_process.py",
-        "tools/cocoindex_linux_search.py",
         "tools/prepare_semantic_corpus.py",
         "tools/search_semantic_corpus.py"
       ]
@@ -1998,7 +1992,6 @@
         "docs/benchmark-expansion.md",
         "docs/development-implementation-guide.md",
         "docs/documentation-guide.md",
-        "docs/installation.md",
         "requirements-dev-lock.txt",
         "tests/test_code_review_coverage.py",
         "tests/test_semantic_corpus.py",
@@ -2016,7 +2009,6 @@
         "sha256": "9a386b6a59831d2a8da56b329ed6eaaa20de4f62ede3b8d75a255f19787eff0f"
       },
       "sources": [
-        "docs/development-handoff.md",
         "docs/native-benchmark-controller.md",
         "tests/test_qualify_trial_context.py",
         "tools/qualify_trial_context.py"
@@ -2067,10 +2059,49 @@
       },
       "sources": [
         "tests/conftest.py",
-        "tests/test_improved_skills.py",
-        "tests/test_package_skills.py"
+        "tests/test_improved_skills.py"
+      ]
+    },
+    {
+      "id": "swt-collection-export",
+      "review": {
+        "path": "artifacts/research/2026-12-14/swt-collection-export/review.json",
+        "sha256": "0230c11993d1f2664b6c2ca2eb1745f5240040ca186d353f061a7086bab08137"
+      },
+      "sources": [
+        "docs/development-handoff.md",
+        "docs/swt-bench.md",
+        "tests/test_transfer_benchmark_submission.py",
+        "tools/export_swt_prediction.py"
+      ]
+    },
+    {
+      "id": "linux-socket-cleanup",
+      "review": {
+        "path": "artifacts/research/2026-12-14/linux-socket-cleanup/review.json",
+        "sha256": "a398d8a8039dffee820a238d47c857a2f1344d03b6cba509a2c1636e314142cf"
+      },
+      "sources": [
+        ".github/workflows/cocoindex-provider.yml",
+        "tests/test_setup_cocoindex_linux.py",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/cocoindex_linux_search.py"
+      ]
+    },
+    {
+      "id": "offline-mirror-findings",
+      "review": {
+        "path": "artifacts/research/2026-12-14/offline-mirror-findings/review.json",
+        "sha256": "6e901ea4c746b8f02b60307dd2785dc24ed1cbd58fb95edf1880ecf7b64bfb36"
+      },
+      "sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/_skill_risk.py",
+        "tools/audit_skill_quality.py",
+        "tools/package_skills.py"
       ]
     }
   ],
-  "history_sha256": "695d451af5c25e72f3faf3054fcf589c136f23a74785a3658757a2e2b4f9db8c"
+  "history_sha256": "7a1fe71390a0a736bc8a8d2e151cd42a892908d9df0bdf32b8194f0961b9e77a"
 }

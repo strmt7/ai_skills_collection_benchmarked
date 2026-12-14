@@ -94,6 +94,16 @@ the manifest. The CLI reports verification errors, including ZIP versions
 or features the current Python cannot read, and returns status `1`. A change
 to the archive size or modification time during reading stops verification.
 
+Before using an extracted skill, read its entry in `docs/benchmark-results.md`
+inside the installation. Original mirrors include static findings from the
+same revision as the packaged files. A blocking finding can mean a missing
+local resource or incomplete skill metadata. The link check uses literal
+paths. For example, a file listed under `{baseDir}/references/` may exist
+in the original skill directory. Confirm that your client expands the
+placeholder and that the file is present in the extracted copy. Maintained
+packages carry their own evaluation status.
+Archive verification alone cannot establish that the skill works.
+
 Create the parent directory before exporting a new ZIP or extracting an
 installation. `extract` verifies the archive before moving the complete files
 into the new destination. POSIX extraction preserves executable permissions.

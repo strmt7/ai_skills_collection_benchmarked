@@ -236,10 +236,22 @@ jobs:
               assert item["source_span_verified"] is True
               assert hashlib.sha256((root / item["path"]).read_bytes()).hexdigest() == item["sha256"]
           for result in (index, search):
-              assert result["daemon_exit_code"] == 0
-              runtime = Path(result["diagnostics"]) / "runtime"
-              assert runtime.is_dir()
-              assert not (runtime / "daemon.sock").exists() and not (runtime / "daemon.pid").exists()
+              diagnostics = Path(result["diagnostics"]).resolve(strict=True)
+              assert diagnostics.parent == evidence / "corpus/operations"
+              worker = json.loads((diagnostics / "result.json").read_bytes())
+              process = json.loads((diagnostics / "process.json").read_bytes())
+              assert worker["ok"] is True and process["termination_reason"] is None
+              for code in (process["exit_code"], worker["daemon_exit_code"], result["daemon_exit_code"]):
+                  assert type(code) is int and code == 0
+              assert worker["socket_runtime"] == result["socket_runtime"]
+              runtime = Path(worker["socket_runtime"])
+              assert runtime.is_absolute() and runtime.name.startswith("ai-skills-coco-")
+              assert runtime.parent.resolve(strict=True) / runtime.name == runtime
+              try:
+                  runtime.lstat()
+              except FileNotFoundError:
+                  continue
+              raise RuntimeError("The Linux socket directory survived the operation")
           assert (evidence / "search.json").read_bytes() == (evidence / "search-command.json").read_bytes()
           receipts = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(evidence.glob("*.json"))}
           record = {"commit": commit, "manifest_sha256": digest, "receipt_sha256": receipts}

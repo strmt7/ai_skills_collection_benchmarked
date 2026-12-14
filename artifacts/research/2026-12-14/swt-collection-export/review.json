@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Windows workspace capture and SWT-Bench 1.3.0 vanilla prediction replay",
+  "collection_base_commit": "5e7bb1e6d608c61b619aae9e2899da7236a9cccb",
+  "source_sha256": {
+    "docs/development-handoff.md": "754f61c316d28d390b110ab3b9ad74aceeb77c809e3c66e448716e5792481174",
+    "docs/swt-bench.md": "71930723a4b99cf293703e23e335d68e287e4b8c77c100b11c177e52d056a4d8",
+    "tests/test_transfer_benchmark_submission.py": "bb33b44f52c42fa7de108ed9d3a39fa93309e8b7390f61ff0a31371382ba5a30",
+    "tools/export_swt_prediction.py": "a661b9fc8ac6096abb26b3c6f98457dca4ce0a51ec785889ebba1c5cef890677"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/export_swt_prediction.py",
+      "sha256": "a661b9fc8ac6096abb26b3c6f98457dca4ce0a51ec785889ebba1c5cef890677",
+      "first_line": 1,
+      "last_line": 226
+    },
+    {
+      "path": "tests/test_transfer_benchmark_submission.py",
+      "sha256": "bb33b44f52c42fa7de108ed9d3a39fa93309e8b7390f61ff0a31371382ba5a30",
+      "first_line": 206,
+      "last_line": 339
+    }
+  ],
+  "publisher_controls": {
+    "path": "artifacts/research/2026-12-14/swt-bench-sqlfluff-recovered-fixture/review.json",
+    "sha256": "fee0ad67883a9c2b034fe38527181134fb8fe3d85c6a6db9bc25e97ecd3963f1"
+  },
+  "source_page": {
+    "url": "https://swtbench.com/?results=verified",
+    "provider_version": "0.9.6+catalog.portable1",
+    "native_result_sha256": "e44b0a64fdf7b3dc04902b16ad954b36414296b52c576025ab46b56647c37913",
+    "status": 200,
+    "scope_note": "The initial homepage redirected. Only the direct verified-results URL was accepted."
+  },
+  "baseline": {
+    "commit": "14e1a23a3166b9a645a16de96f694c77a5d4abb7",
+    "archive_sha256": "d2cca0c7238c1088feef8a3dea1602c292499d37213f84491459d991fd67a3a2",
+    "files": 1727,
+    "mode": "100644",
+    "checks": "Matched all paths, sizes and Git blob identities against the complete recursive tree before native capture."
+  },
+  "replay_method": [
+    "Recover the two original model patches from the referenced publisher controls. Check the original report and archive digests and require the same patch on both revisions.",
+    "Apply each control to a separate copy of the exact source. Capture the baseline and submissions using the Windows collector and its default policy.",
+    "With test as the only test root, export each completed capture to a fresh prediction. Compare the output to the archived publisher functions and apply the emitted patch with git apply --no-index in another full copy.",
+    "Compare every path, byte size and SHA-256 against the captured submission. A separate reconstruction of the always-pass submission produced the same manifest and prediction. It is counted once."
+  ],
+  "publisher_function_sha256": {
+    "remove_binary_diffs": "fd11609d9ff698704b3b95015ff1849d0a7c48eed62dceb7c1ed899fa892c5fb",
+    "get_test_directives": "855acf53e3f9974c524000114cf45ee600c323d9e06d3bd1c3640dbd51c79641"
+  },
+  "archive_verification": {
+    "archive-gold": {
+      "native_archive_sha256": "b0378cccd6f38665801653a1596fe3e7723241f3c92d746fbcf2545e06f78f61",
+      "publisher_patch_sha256": "42b09262ea853c68fe0080ae717edcf5bcf9ec9bdff982959f208d44511b73cb",
+      "manifest_sha256": "2a99f41e697df662361f1712749f914df5aa2cce7028f9f01dba9fec19ada794",
+      "original_report_sha256": "7987be5ad9034e0411bd4ca85ba3842da5011e598a2f57818272dcca2998095e",
+      "temporary_workspace_removed": true
+    },
+    "archive-always-pass": {
+      "native_archive_sha256": "4db327095d43fd5bc7653811c3f950a33d00ec4bd3089eaaa88cdc998c1cee26",
+      "publisher_patch_sha256": "480d0372561fb8f1d3a2f6d9ea181868f41153b333b04c1c70ae59760bf9376e",
+      "manifest_sha256": "0ba4e2ecc15ddee1a6ef5a590197578397ddba74fcb004e74b82520ad3b5cee8",
+      "original_report_sha256": "4149a22749b984a04945bd5c41681793c1c26c20308dc17b8885170439e75834",
+      "temporary_workspace_removed": true
+    }
+  },
+  "observations": {
+    "archive-gold": {
+      "status": "prediction_exported",
+      "canonical_task_sha256": "5f5b2458a8856490cc8786761c222a76bfee13b6504c7d159f8df574781f65c8",
+      "instance_id": "sqlfluff__sqlfluff-1625",
+      "model_name_or_path": "gold-control",
+      "baseline_manifest_sha256": "446631ae0fdaa418301ec158ff1fa418b2aed04c846e1fe7570b8ff03244fa9f",
+      "submission_manifest_sha256": "2a99f41e697df662361f1712749f914df5aa2cce7028f9f01dba9fec19ada794",
+      "patch_sha256": "69ce752cd0f2cc3a098192b7dc5c31f3537231b2446d2e284f02b43b181c02ea",
+      "prediction_sha256": "b9b8fc75523f264cd58e8882809f559df5093e0e0b6e6744c668cd1d5a696e51",
+      "changed_files": 1,
+      "verified_files": 1727,
+      "native_preprocessing_preserves_patch": true,
+      "publisher_directives_match": true,
+      "worktree_replay_matches": true
+    },
+    "archive-always-pass": {
+      "status": "prediction_exported",
+      "canonical_task_sha256": "ea17f1b42e327a9cbde34918ae0fdf05722a1c5563ef1049635254eaf4587ee3",
+      "instance_id": "sqlfluff__sqlfluff-1625",
+      "model_name_or_path": "always-pass-control",
+      "baseline_manifest_sha256": "446631ae0fdaa418301ec158ff1fa418b2aed04c846e1fe7570b8ff03244fa9f",
+      "submission_manifest_sha256": "0ba4e2ecc15ddee1a6ef5a590197578397ddba74fcb004e74b82520ad3b5cee8",
+      "patch_sha256": "621fd265d0725e0f45ff964e635b7a64b2bdc0454db4df8f50aa37738ae353cd",
+      "prediction_sha256": "56b71389172ba4dd3ac8a934703538a4f4f48f9fd83608cde671c74591014894",
+      "changed_files": 1,
+      "verified_files": 1728,
+      "native_preprocessing_preserves_patch": true,
+      "publisher_directives_match": true,
+      "worktree_replay_matches": true
+    },
+    "always-fail": {
+      "status": "prediction_exported",
+      "canonical_task_sha256": "dcea8334467ada1fadb5855488c14d007c36b722e55b6e74db2367a35478da43",
+      "instance_id": "sqlfluff__sqlfluff-1625",
+      "model_name_or_path": "always-fail-control",
+      "baseline_manifest_sha256": "446631ae0fdaa418301ec158ff1fa418b2aed04c846e1fe7570b8ff03244fa9f",
+      "submission_manifest_sha256": "dca93672364df2dbf422ad1a19a85ba966d6afe15fa0dea4056c218e7f89e749",
+      "patch_sha256": "e1f57d3fad9b7118700ed3f2956075d76def331f1bbcfcd606640f963adc61e2",
+      "prediction_sha256": "4c7da34ffc0b57a4021641e46b808e6b0bcbd0bd631426a47226b847be716ae2",
+      "changed_files": 1,
+      "verified_files": 1728,
+      "native_preprocessing_preserves_patch": true,
+      "publisher_directives_match": true,
+      "worktree_replay_matches": true
+    },
+    "large": {
+      "status": "export_failed",
+      "error": "Publisher preprocessing would change the patch"
+    }
+  },
+  "mixed_line_endings": "Git replay preserved the initial 156358-byte patch. Publisher preprocessing returned 156357 bytes. The exporter now rejects this input without creating a prediction.",
+  "limits": "The always-fail case is synthetic. No live model or fresh publisher grading ran here. The original publisher scores apply only to the earlier controls. Validate complete serial subject execution and fresh grading before comparisons.",
+  "model_attempts": 0
+}

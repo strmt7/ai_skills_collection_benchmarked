@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import _catalog_publication as publication
 import build_catalog
+from _skill_risk import audit_record
 
 AUDIT_DATA = "data/skill_risk_audit.json"
 AUDIT_REPORT = "docs/skill-risk-findings.md"
@@ -124,31 +125,7 @@ def audit_entry(entry: dict[str, Any], manifest_entry: dict[str, Any]) -> dict[s
             "Mirrored source mentions delegated AI work; repository AGENTS.md overrides it with single-session execution.",
         )
 
-    blocking = sum(1 for item in findings if item["severity"] == "blocking")
-    warnings = sum(1 for item in findings if item["severity"] == "warning")
-    infos = sum(1 for item in findings if item["severity"] == "info")
-    if blocking:
-        risk_level = "likely_non_working"
-    elif warnings:
-        risk_level = "subpar_needs_review"
-    elif infos:
-        risk_level = "usable_with_listing_gaps"
-    else:
-        risk_level = "no_static_risk_found"
-    return {
-        "skill_id": entry["id"],
-        "name": entry["name"],
-        "category": entry["category"],
-        "source_repo": entry["source_repo"],
-        "source_path": entry["source_path"],
-        "mirrored_path": entry["mirrored_path"],
-        "agent_ready_path": entry["agent_ready_path"],
-        "risk_level": risk_level,
-        "blocking_count": blocking,
-        "warning_count": warnings,
-        "info_count": infos,
-        "findings": findings,
-    }
+    return audit_record(entry, findings)
 
 
 def render_report(results: dict[str, Any]) -> str:

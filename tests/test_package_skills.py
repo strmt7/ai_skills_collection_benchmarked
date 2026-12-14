@@ -87,6 +87,20 @@ def published_source_template(
     notice_bytes = b"Recorded upstream notice\n"
     place(notice, notice_bytes)
     place("data/skills_catalog.json", json.dumps([ENTRY]).encode())
+    audit = {
+        "skill_id": ENTRY["id"],
+        **{
+            key: ENTRY[key]
+            for key in ("name", "category", "source_repo", "source_path", "mirrored_path", "agent_ready_path")
+        },
+        "risk_level": "likely_non_working",
+        "blocking_count": 1,
+        "warning_count": 0,
+        "info_count": 0,
+        "findings": [{"severity": "blocking", "detail": "Missing [guide](missing.md)\n# source text"}],
+    }
+    place("data/skill_risk_audit.json", json.dumps({"audit_version": 1, "skills": [audit]}).encode())
+
     place(
         "data/source_lock.json",
         json.dumps(
@@ -191,6 +205,39 @@ def test_snapshot_reads_separate_blobs_under_the_batch_budget(published_source, 
     assert calls == [(oid + "\n").encode("ascii") for _, _, oid, _ in expected]
 
 
+@pytest.mark.parametrize(
+    "defect", ["absent", "duplicate", "wrong-source", "missing-detail", "wrong-level", "wrong-count"]
+)
+def test_export_requires_matching_committed_audit(published_source, tmp_path, monkeypatch, defect):
+    git_bytes = package_skills.git_bytes
+
+    def read(root, *arguments):
+        data = git_bytes(root, *arguments)
+        if not arguments[-1].endswith(":data/skill_risk_audit.json"):
+            return data
+        audit = json.loads(data)
+        [row] = audit["skills"]
+        if defect == "absent":
+            audit["skills"] = []
+        elif defect == "duplicate":
+            audit["skills"].append(row)
+        elif defect == "wrong-source":
+            row["source_path"] = "another/SKILL.md"
+        elif defect == "missing-detail":
+            row["findings"][0]["detail"] = ""
+        elif defect == "wrong-level":
+            row["risk_level"] = "no_static_risk_found"
+        else:
+            row["blocking_count"] = 0
+        return json.dumps(audit).encode()
+
+    monkeypatch.setattr(package_skills, "git_bytes", read)
+    target = tmp_path / "misleading.zip"
+    with pytest.raises(ValueError, match="mirror audit"):
+        package_skills.export(published_source, [ENTRY["id"]], target)
+    assert not target.exists()
+
+
 def test_export_uses_lock_and_resolves_all_delivered_routes(
     published_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -203,6 +250,7 @@ def test_export_uses_lock_and_resolves_all_delivered_routes(
         pytest.fail("Export must use the committed wrapper")
 
     monkeypatch.setattr(package_skills.build_catalog, "render_agent_ready_skill", reject_live_renderer)
+    (published_source / "data/skill_risk_audit.json").write_bytes(b"unpublished")
     first, second = tmp_path / "one.zip", tmp_path / "another path.zip"
     scratch = tmp_path / "detached workspace"
     report = package_skills.export(published_source, ["example-skill"], first)
@@ -213,6 +261,10 @@ def test_export_uses_lock_and_resolves_all_delivered_routes(
         manifest = json.loads(package.read("package-manifest.json"))
         [skill] = manifest["skills"]
         assert package.read(skill["entrypoint"]) == expected
+        status = package.read("docs/benchmark-results.md").decode()
+        assert "Static audit `likely_non_working`" in status
+        assert b"{baseDir}" in package.read("README.md")
+        assert "\n    [blocking] Missing [guide](missing.md) # source text" in status
         assert skill["source_entrypoint"] == "sources/example-skill/SKILL.md"
         assert package.read(skill["source_entrypoint"]).startswith(b"---\n")
         assert not any(name.endswith("untracked.txt") for name in package.namelist())

@@ -27,6 +27,7 @@ from _lib_b.frontmatter_utils import parse
 from _lib_b.source_lock import GITHUB_HTTPS, canonical_origin, normalize_origin
 from _overlay_inventory import MANIFEST_PATH as OVERLAY_MANIFEST
 from _overlay_inventory import committed_overlay, verified_overlay_files
+from _skill_risk import audit_record
 from _source_admission import require_admitted_source
 from _source_history import HISTORY_PATH, version_records
 from _trial_protocol import relative_path
@@ -163,8 +164,11 @@ providers. The launcher installs locked dependencies into owned caches.
 
 Read the [agent-tool policy](docs/agent-tools.md) before using a skill. Follow
 the linked source requirements when running its resources. The
-[benchmark status](docs/benchmark-results.md) describes the evidence for the
-included skills.
+[benchmark status](docs/benchmark-results.md) describes the evidence for each
+skill. For original mirrors, review the listed static findings before use.
+Static link checks use literal paths. If a link contains a placeholder such
+as `{baseDir}`, confirm that your client expands it and check the target in
+the installed source directory.
 """
 
 MAINTAINED_README = """
@@ -793,6 +797,38 @@ def _resolve_package_commit(root: Path, revision: str) -> str:
     return commit
 
 
+def _mirror_findings(
+    root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]]
+) -> dict[str, list[str]]:
+    """Render the selected mirrors' committed findings as offline plain text.
+
+    The archive may be assembled with unpublished edits in the checkout.
+    Read the audit once from the same commit as the catalog and wrappers.
+    Keep missing paths and other source-derived details literal in Markdown.
+    """
+    audit = strict_json(git_bytes(root, "show", f"{revision}:data/skill_risk_audit.json"))
+    if audit["audit_version"] != 1 or not isinstance(audit["skills"], list):
+        raise ValueError("Unsupported mirror audit format")
+    entries = {entry["id"]: entry for entry, _ in rows}
+    notes: dict[str, list[str]] = {}
+    for record in audit["skills"]:
+        identity = record["skill_id"]
+        if identity not in entries:
+            continue
+        entry = entries[identity]
+        findings = record["findings"]
+        if not isinstance(findings, list):
+            raise ValueError(f"{identity}: invalid mirror audit findings")
+        expected = audit_record(entry, findings)
+        if identity in notes or record != expected:
+            raise ValueError(f"{identity}: duplicate or mismatched mirror audit")
+        lines = [f"    [{item['severity']}] {' '.join(item['detail'].split())}" for item in findings]
+        notes[identity] = [f"Static audit `{expected['risk_level']}`", "", *lines]
+    if missing := entries.keys() - notes.keys():
+        raise ValueError(f"Missing mirror audit for {', '.join(sorted(missing))}")
+    return notes
+
+
 def assemble(
     root: Path,
     revision: str,
@@ -843,6 +879,7 @@ def assemble(
         revision = _resolve_package_commit(root, revision)
     rows = selected_rows(root, revision, identifiers)
     overlays = _select_maintained(root, revision, rows) if maintained else {}
+    findings = {} if maintained else _mirror_findings(root, revision, rows)
     files: dict[str, Any] = {}
     portable_paths: set[str] = set()
     skills: list[dict[str, Any]] = []
@@ -950,6 +987,8 @@ def assemble(
                     f"Catalog ID `{entry['id']}`",
                     f"Source revision `{entry['commit_sha']}`",
                     f"Recorded catalog status `{entry['benchmark_status']}`",
+                    "",
+                    *findings[entry["id"]],
                     "",
                     f"[Pinned upstream instructions]({entry['immutable_source_url']})",
                     "",

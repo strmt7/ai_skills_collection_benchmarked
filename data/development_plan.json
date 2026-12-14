@@ -360,7 +360,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "The original SWT-Bench evaluator distinguished the always-pass control from the genuine fail-before and pass-after control on the recovered SQLFluff fixture. Preserve the environment identity and qualify its serial subject execution and collection with equal repository and test access. Extend independent development to the remaining eligible rows. Qualify the official signed-in comparison and untouched confirmation separately.",
+      "next_action": "The SQLFluff controls distinguish fail-before and pass-after behavior. Native collection and prediction replay now reproduce both complete submissions. Qualify serial subject execution with equal repository and test access, then grade fresh exports on both revisions in the pinned environment. Extend independent development to the remaining eligible rows. Qualify the official signed-in comparison and untouched confirmation separately.",
       "deliverables": [
         "Recorded hypotheses and revisions",
         "Skill/routing/tool ablations",
@@ -388,7 +388,8 @@
         {"path": "artifacts/research/2026-12-14/windows-native-shell-paths/review.json", "sha256": "214ff43187cfe5113fd785303cfcb3339956ca3f5561a63cbe303aa48e4bbf5b", "scope": "Root cause isolation for prior Black launcher interruptions and one unscored default-condition diagnostic."},
         {"path": "artifacts/research/2026-12-14/black-native-short-workspace-study/review.json", "sha256": "6610c433949030f8396c600d7cd088bc7a518962d5eed7464abbe568f0212388", "scope": "Matched Qwen3.5 Black development comparison, with the original publisher scores and isolated launch evidence."},
         {"path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/review.json", "sha256": "11d76a6616397a50505391f88590686eb4573b474cfbc921b210cd3db073e2f7", "scope": "Matched four-condition TestGenEval development study, native lease recovery and cold and reused robots-enforced crawler controls."},
-        {"path": "artifacts/research/2026-12-14/bounded-search-controls/review.json", "sha256": "348fd98a70c87c3ab8fdb8a58a7fabdf6181f9604e14c57192e1eb111463d9ea", "scope": "A reproducible example of dependent input generation with five controlled faults. Comparative model evaluation remains pending."}
+        {"path": "artifacts/research/2026-12-14/bounded-search-controls/review.json", "sha256": "348fd98a70c87c3ab8fdb8a58a7fabdf6181f9604e14c57192e1eb111463d9ea", "scope": "A reproducible example of dependent input generation with five controlled faults. Comparative model evaluation remains pending."},
+        {"path": "artifacts/research/2026-12-14/swt-collection-export/review.json", "sha256": "0230c11993d1f2664b6c2ca2eb1745f5240040ca186d353f061a7086bab08137", "scope": "Complete capture replay and publisher preprocessing controls for the SQLFluff development fixture. No new grades or model results."}
       ],
       "dependency_scope": "Per study"
     },
@@ -529,7 +530,9 @@
         {"path": "artifacts/research/2026-12-13/uv-01315-managed/review.json", "sha256": "2b9ba4c5f1e8cb6296106c8dd7d4b588cea9456a58c47660577fb3577eb90a2c", "scope": "Managed Windows uv setup, Linux offline graphs, and native Black subject installs with temporary cache cleanup."},
         {"path": "artifacts/research/2026-12-13/scoped-semantic-inventory/review.json", "sha256": "bc1538ed5b357a9f1ea7ab7ae9ee15e64441f6340188acc7bf80c0d31aa901de", "scope": "Native Windows and mounted Linux source inventory, indexing, search, and reaper cleanup."},
         {"path": "artifacts/research/2026-12-14/filelock-runtime-refresh/review.json", "sha256": "dbf86214c3268c51bcaa7c7378091dc2ee7e2666cab60d4e7ff37e8559ea4cba", "scope": "Windows lock installation, three local audits, native search and browser controls, and a Linux dependency resolution check."},
-        {"path": "artifacts/research/2026-12-14/package-git-environment/review.json", "sha256": "ab06cbcf72da89e832785164a6751b1463dd3f4d35483143b76f66a287b6eda0", "scope": "Two Windows ordering failures reproduced and resolved by isolating the Git environment of package fixtures."}
+        {"path": "artifacts/research/2026-12-14/package-git-environment/review.json", "sha256": "ab06cbcf72da89e832785164a6751b1463dd3f4d35483143b76f66a287b6eda0", "scope": "Two Windows ordering failures reproduced and resolved by isolating the Git environment of package fixtures."},
+        {"path": "artifacts/research/2026-12-14/linux-socket-cleanup/review.json", "sha256": "a398d8a8039dffee820a238d47c857a2f1344d03b6cba509a2c1636e314142cf", "scope": "Native Linux index and search confirmed socket cleanup after reaping. The revised workflow block accepted real receipts and rejected seven invalid controls."},
+        {"path": "artifacts/research/2026-12-14/offline-mirror-findings/review.json", "sha256": "6e901ea4c746b8f02b60307dd2785dc24ed1cbd58fb95edf1880ecf7b64bfb36", "scope": "The offline mirror report includes the committed static findings. ZIP extraction exercised all 44 flagged originals and all 33 eligible maintained packages."}
       ]
     },
     {

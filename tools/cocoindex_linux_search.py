@@ -169,10 +169,30 @@ def worker(arguments: list[str]) -> int:
                     )
                 result = json.loads(native.read_bytes())
         result["daemon_exit_code"] = daemon.returncode
+        result["socket_runtime"] = str(runtime)
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         result = {"ok": False, "errors": [str(error), *getattr(error, "__notes__", [])]}
     write_json(diagnostics / "result.json", result)
     return int(not result["ok"])
+
+
+def verify_socket_cleanup(report: dict[str, Any]) -> None:
+    """Require the worker's private socket directory to be gone after reaping."""
+    value = report.get("socket_runtime")
+    if type(report.get("daemon_exit_code")) is not int or report["daemon_exit_code"] != 0:
+        raise ValueError("Missing or unsuccessful CocoIndex daemon exit")
+    if not isinstance(value, str):
+        raise ValueError("Missing CocoIndex socket directory evidence")
+    runtime = Path(value)
+    if not runtime.is_absolute() or not runtime.name.startswith(process.SOCKET_RUNTIME_PREFIX):
+        raise ValueError("Unexpected CocoIndex socket directory")
+    if runtime.parent.resolve(strict=True) / runtime.name != runtime:
+        raise ValueError("Unexpected CocoIndex socket directory parent")
+    try:
+        runtime.lstat()
+    except FileNotFoundError:
+        return
+    raise ValueError("The private CocoIndex socket directory survived shutdown")
 
 
 def prepared_corpus(root: Path, base: Path, home: Path, args: argparse.Namespace) -> tuple[dict[str, Any], list[str]]:
@@ -280,6 +300,7 @@ def operate(
     if status["exit_code"] != 0 or report.get("ok") is not True:
         detail = "\n".join(report.get("errors", [])) or status["termination_reason"] or f"exit {status['exit_code']}"
         raise ValueError(f"Native CocoIndex {args.command} failed ({detail}). Diagnostics are in {diagnostics}")
+    verify_socket_cleanup(report)
     after = corpus.prepare(root, base, prefixes, check=True)
     if not after["ok"] or corpus.regular_file(base, "manifest.json").read_bytes() != manifest:
         raise ValueError("Source binding changed during the native operation")

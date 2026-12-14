@@ -87,9 +87,10 @@ Continue in this order where work is independent.
   accepts. The revised property guidance saved 302 prompt tokens per task and
   had lower filtered coverage than the current revision in all four cases.
   [Development study](../artifacts/research/2026-12-14/testgeneval-property-guidance-revision/REPRODUCE.md) · [Benchmark subject policy](benchmark-subject-policy.md)
-- The first SQLFluff SWT-Bench fixture now distinguishes a genuine fail-before
-  and pass-after control from an always-passing test. Its subject execution
-  and collection still need a scoped qualification.
+- The [SWT-Bench exporter](swt-bench.md) reproduced the full submitted trees
+  of both archived SQLFluff controls after native collection and patch replay.
+  Qualify a live subject and the complete route to a fresh publisher grade
+  before running comparisons. Preserve the test identity in both phases.
   [Fixture controls and replay](../artifacts/research/2026-12-14/swt-bench-sqlfluff-recovered-fixture/REPRODUCE.md)
 - Codex 0.177.4 discovered the four declared skills in each detached Windows
   package and 35 enabled user skills in the empty workspace. The maintained

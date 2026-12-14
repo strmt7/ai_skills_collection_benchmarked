@@ -2363,7 +2363,8 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/development.md",
-        "tools/_catalog_publication.py"
+        "tools/_catalog_publication.py",
+        "tools/audit_skill_quality.py"
       ]
     },
     {
@@ -2585,6 +2586,7 @@
         "docs/development-status.md",
         "tests/test_semantic_corpus.py",
         "toolchains/cocoindex-code/linux.md",
+        "tools/package_skills.py",
         "tools/prepare_semantic_corpus.py"
       ]
     },
@@ -3099,7 +3101,10 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "tests/test_semantic_corpus.py"
+        "tests/test_semantic_corpus.py",
+        "tests/test_setup_cocoindex_linux.py",
+        "toolchains/cocoindex-code/linux.md",
+        "tools/cocoindex_linux_search.py"
       ]
     },
     {
@@ -3272,8 +3277,36 @@
       },
       "superseded_sources": [
         "docs/development-handoff.md",
+        "docs/installation.md",
         "docs/native-benchmark-controller.md",
         "requirements-lock.txt"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/setup-uv-action-refresh/review.json",
+        "sha256": "c09b0e43a6e1de6eaa14d0d931f156c58f74ab08de2393b781d7b7b84a3b60b4"
+      },
+      "superseded_sources": [
+        ".github/workflows/cocoindex-provider.yml"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/native-user-skill-scope/review.json",
+        "sha256": "9a386b6a59831d2a8da56b329ed6eaaa20de4f62ede3b8d75a255f19787eff0f"
+      },
+      "superseded_sources": [
+        "docs/development-handoff.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/package-git-environment/review.json",
+        "sha256": "ab06cbcf72da89e832785164a6751b1463dd3f4d35483143b76f66a287b6eda0"
+      },
+      "superseded_sources": [
+        "tests/test_package_skills.py"
       ]
     }
   ]

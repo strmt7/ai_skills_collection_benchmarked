@@ -314,3 +314,29 @@ with Path('phase.lock').open('rb') as lock:
         check=True,
         timeout=25,
     )
+
+
+def test_socket_cleanup_checks_the_actual_temporary_directory(tmp_path):
+    with process._unix_socket_runtime() as runtime:
+        report = {"daemon_exit_code": 0, "socket_runtime": str(runtime)}
+        with pytest.raises(ValueError, match="survived"):
+            search.verify_socket_cleanup(report)
+    search.verify_socket_cleanup(report)
+    # A dangling link at the retired path is still a remaining object.
+    leftover = tmp_path / "ai-skills-coco-leftover"
+    leftover.symlink_to(tmp_path / "absent")
+    with pytest.raises(ValueError, match="survived"):
+        search.verify_socket_cleanup({**report, "socket_runtime": str(leftover)})
+
+
+@pytest.mark.parametrize("exit_code", [1, False, None])
+def test_socket_cleanup_requires_exact_daemon_exit(tmp_path, exit_code):
+    report = {"daemon_exit_code": exit_code, "socket_runtime": str(tmp_path / "ai-skills-coco-gone")}
+    with pytest.raises(ValueError, match="daemon exit"):
+        search.verify_socket_cleanup(report)
+
+
+@pytest.mark.parametrize("value", [None, "runtime", "/tmp/runtime", "ai-skills-coco-relative"])
+def test_socket_cleanup_refuses_missing_or_unrelated_paths(value):
+    with pytest.raises(ValueError, match="socket directory"):
+        search.verify_socket_cleanup({"daemon_exit_code": 0, "socket_runtime": value})
