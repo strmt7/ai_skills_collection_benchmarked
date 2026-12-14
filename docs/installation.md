@@ -98,11 +98,28 @@ Before using an extracted skill, read its entry in `docs/benchmark-results.md`
 inside the installation. Original mirrors include static findings from the
 same revision as the packaged files. A blocking finding can mean a missing
 local resource or incomplete skill metadata. The link check uses literal
-paths. For example, a file listed under `{baseDir}/references/` may exist
-in the original skill directory. Confirm that your client expands the
-placeholder and that the file is present in the extracted copy. Maintained
-packages carry their own evaluation status.
+paths. Maintained packages carry their own evaluation status.
 Archive verification alone cannot establish that the skill works.
+
+### Open a referenced file
+
+For an original mirror, the entrypoint under `.agents/skills/` points to
+`SKILL.md` under `sources/`. Use the original file's directory for its
+[relative references](https://agentskills.io/specification#file-references).
+Some instructions use the [OpenClaw placeholder](https://docs.openclaw.ai/tools/skills)
+`{baseDir}`. If the client leaves it unresolved or selects the wrapper folder,
+use the source directory named by the wrapper. For example, a link to
+`{baseDir}/references/guide.md` in `sources/example/SKILL.md` refers to
+`sources/example/references/guide.md`.
+
+In `docs/benchmark-results.md`, search for the catalog ID. The **Packaged
+references** section links to Markdown files and lists other files by path
+from the installation root. It covers matching files in the original mirror
+for simple inline targets containing ASCII letters, digits, dots, underscores,
+slashes and hyphens. Static findings stay visible. Check remaining paths
+against the source before use.
+
+### Extract and load
 
 Create the parent directory before exporting a new ZIP or extracting an
 installation. `extract` verifies the archive before moving the complete files

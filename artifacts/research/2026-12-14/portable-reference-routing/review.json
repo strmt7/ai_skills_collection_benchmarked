@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Full-catalog mirror export on Windows x64 with Linux support included",
+  "collection_base_commit": "dd4188d1c67caf856097abf9e6f400d7008c9481",
+  "source_sha256": {
+    "docs/installation.md": "ba6251f5a61a7f6705993df2da0476cf765852a23ccc19f80cd0d94afb5bca4f",
+    "tests/test_package_skills.py": "1e10a729213ca8403e37a0bed72eddc9163dab654b767b56bb80c026de5483e8",
+    "tools/package_skills.py": "e089f21444a1862d042985f1e92f9d4fe87c218e19e337b530749c97ed24101c"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "e089f21444a1862d042985f1e92f9d4fe87c218e19e337b530749c97ed24101c",
+      "first_line": 170,
+      "last_line": 174
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "e089f21444a1862d042985f1e92f9d4fe87c218e19e337b530749c97ed24101c",
+      "first_line": 237,
+      "last_line": 400
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "e089f21444a1862d042985f1e92f9d4fe87c218e19e337b530749c97ed24101c",
+      "first_line": 856,
+      "last_line": 869
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "e089f21444a1862d042985f1e92f9d4fe87c218e19e337b530749c97ed24101c",
+      "first_line": 990,
+      "last_line": 990
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "e089f21444a1862d042985f1e92f9d4fe87c218e19e337b530749c97ed24101c",
+      "first_line": 1014,
+      "last_line": 1041
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "e089f21444a1862d042985f1e92f9d4fe87c218e19e337b530749c97ed24101c",
+      "first_line": 1061,
+      "last_line": 1078
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "1e10a729213ca8403e37a0bed72eddc9163dab654b767b56bb80c026de5483e8",
+      "first_line": 706,
+      "last_line": 798
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "git": "git version 2.56.0.windows.4",
+    "zlib": "1.3.1.zlib-ng"
+  },
+  "source_pages": [
+    {
+      "url": "https://agentskills.io/specification",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "539afcb23363ba06a8e0669865853bf00729ec49f1fe250a7ee4b9e9843ca06a",
+      "status": 200
+    },
+    {
+      "url": "https://docs.openclaw.ai/tools/skills",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "0fe27bbfadb91a047054378b394ac0a46c2c14c60857d5140571e2a224603608",
+      "status": 200
+    }
+  ],
+  "problem": "The discovery wrapper lives in a separate directory from its original source. Relative references belong to the source directory. A client can leave {baseDir} intact or interpret it relative to the wrapper.",
+  "method": [
+    "Use the same committed collection as the input to each implementation. In a new Python process call package_skills.export on all sorted catalog IDs with linux_cocoindex=True and a new ZIP path. Count Git subprocess launches and time the export including its built-in verification using time.monotonic. Repeat in reverse order.",
+    "Verify each ZIP again outside the timer. Compare all member metadata and require the complete archive SHA-256 to match between the original and the batching-only control. The control changed only Git reads, before the presentation changes.",
+    "For the final implementation, keep source members, skill declarations and inventories identical. Compare every generated wrapper to the original. Resolve its placeholder directory relative to the relocated entrypoint. Independently enumerate the original inline placeholder targets and compare each distinct target with the report by catalog ID. Check each resulting package member against its previous SHA-256."
+  ],
+  "controls": {
+    "original_exporter_sha256": "1b8388f1497eb0dde7bbd619682e06b9d67c941b94027c441d6da84671adc646",
+    "batching_only_exporter_sha256": "f5b9e28363b7502b6b375d2c6197b453d0a404062332e69f8a0898ea1b0cf274",
+    "observations": [
+      {
+        "implementation": "original",
+        "sha": "474f602e0ce3e9d8059d87e6221beddba6348d7ab95646b483dfe914d1cd8ef3",
+        "export_seconds": 116.149,
+        "git_calls": {
+          "rev-parse": 1,
+          "show": 3,
+          "ls-tree": 1349,
+          "cat-file": 1371
+        },
+        "files": 18420,
+        "zip_size": 178879564
+      },
+      {
+        "implementation": "batched",
+        "sha": "474f602e0ce3e9d8059d87e6221beddba6348d7ab95646b483dfe914d1cd8ef3",
+        "export_seconds": 15.639,
+        "git_calls": {
+          "rev-parse": 1,
+          "show": 3,
+          "ls-tree": 13,
+          "cat-file": 41
+        },
+        "files": 18420,
+        "zip_size": 178879564,
+        "changed_entries": 0
+      },
+      {
+        "implementation": "batched",
+        "sha": "474f602e0ce3e9d8059d87e6221beddba6348d7ab95646b483dfe914d1cd8ef3",
+        "export_seconds": 15.609,
+        "git_calls": {
+          "rev-parse": 1,
+          "show": 3,
+          "ls-tree": 13,
+          "cat-file": 41
+        },
+        "files": 18420,
+        "zip_size": 178879564,
+        "changed_entries": 0
+      },
+      {
+        "implementation": "original",
+        "sha": "474f602e0ce3e9d8059d87e6221beddba6348d7ab95646b483dfe914d1cd8ef3",
+        "export_seconds": 116.268,
+        "git_calls": {
+          "rev-parse": 1,
+          "show": 3,
+          "ls-tree": 1349,
+          "cat-file": 1371
+        },
+        "files": 18420,
+        "zip_size": 178879564
+      }
+    ]
+  },
+  "final_export": {
+    "sha": "10244fdc19df5e6a4986af91e4927e68ec3d27d08a21563f9c8657a97a0c768e",
+    "export_seconds": 16.016,
+    "git_calls": {
+      "rev-parse": 1,
+      "show": 3,
+      "ls-tree": 13,
+      "cat-file": 41
+    },
+    "files": 18420,
+    "zip_size": 178881236,
+    "changed_entries": 25,
+    "wrappers": 23,
+    "matched_references": 44,
+    "markdown_links": 43,
+    "affected_link_owners": 9
+  },
+  "findings": "23 wrappers now identify the original directory. Nine mirrors contain 60 inline placeholder links to 44 distinct packaged targets counted within a skill. The first link renderer omitted one Python file. The final version links 43 Markdown files and lists the other file by path. The other two changed entries are README.md and docs/benchmark-results.md. All original files and static findings are retained.",
+  "limitations": "The ZIP hashes refer to inputs at the stated base revision. Timing and launch counts describe two local pairs, with no cache reset. This does not measure native client expansion, tool execution, model improvement or general cross-host performance."
+}

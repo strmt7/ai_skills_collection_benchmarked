@@ -39,6 +39,7 @@ MANIFEST = "package-manifest.json"
 MAINTAINED_ROOT = "included/improved/skills"
 MAX_BYTES = 512 * 1024**2
 MAX_GIT_BATCH_BYTES = 8 * 1024**2
+MAX_GIT_PATH_BYTES = 16 * 1024
 MAX_FILES = 32768
 GIT_MODES = {"100644", "100755"}
 TOOL_SKILLS = ("caveman", "cocoindex-code-search", "crawl4ai-research")
@@ -166,9 +167,10 @@ Read the [agent-tool policy](docs/agent-tools.md) before using a skill. Follow
 the linked source requirements when running its resources. The
 [benchmark status](docs/benchmark-results.md) describes the evidence for each
 skill. For original mirrors, review the listed static findings before use.
-Static link checks use literal paths. If a link contains a placeholder such
-as `{baseDir}`, confirm that your client expands it and check the target in
-the installed source directory.
+For a `{baseDir}` placeholder in an original skill, use the directory
+containing its source mirror. The installed wrapper identifies that directory.
+The report links to matched Markdown files and lists other files by path.
+Check unresolved targets before relying on them.
 """
 
 MAINTAINED_README = """
@@ -261,7 +263,7 @@ def _blob_batches(
         yield batch
 
 
-def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str, str, bytes]]:
+def snapshot(root: Path, revision: str, *paths: str, ordered: bool = False) -> Iterator[tuple[str, str, str, bytes]]:
     """Read exact regular-file Git objects from a committed tree.
 
     Parameters
@@ -272,6 +274,8 @@ def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str,
         Git revision from which to read the package inputs.
     *paths : str
         Repository-relative files or directories required in that revision.
+    ordered : bool
+        Stream disjoint roots in argument order, retaining Git order within each root.
 
     Yields
     ------
@@ -288,7 +292,9 @@ def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str,
         If Git cannot complete a bounded tree or object read.
     """
     expected: dict[str, tuple[str, str, int]] = {}
-    for record in git_bytes(root, "ls-tree", "-r", "-l", "-z", revision, "--", *paths).split(b"\0"):
+    for record in git_bytes(root, "--literal-pathspecs", "ls-tree", "-r", "-l", "-z", revision, "--", *paths).split(
+        b"\0"
+    ):
         if not record:
             continue
         header, raw_path = record.split(b"\t", 1)
@@ -297,12 +303,34 @@ def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str,
         if mode not in GIT_MODES or kind != "blob" or path in expected:
             raise ValueError(f"Unsupported or duplicate Git resource: {path}")
         expected[path] = (mode, oid, int(size_text))
-    if not expected or any(
-        name not in expected and not any(path.startswith(name + "/") for path in expected) for name in paths
-    ):
+    if not expected:
         raise ValueError("A required package input is missing at the catalog revision")
     if len(expected) > MAX_FILES or sum(row[2] for row in expected.values()) > MAX_BYTES:
         raise ValueError("Package input exceeds the resource budget")
+
+    if ordered:
+        # Assign in path-depth time, retaining Git order within each directory.
+        groups: dict[str, list[str]] = {path: [] for path in paths}
+        if len(groups) != len(paths):
+            raise ValueError("Duplicate ordered Git path")
+        for name in expected:
+            owner = name
+            while owner and owner not in groups:
+                owner = owner.rpartition("/")[0]
+            if not owner:
+                raise ValueError(f"Unrequested Git resource: {name}")
+            groups[owner].append(name)
+        for path, group in groups.items():
+            parent = path.rpartition("/")[0]
+            while parent:
+                if parent in groups:
+                    raise ValueError(f"Overlapping ordered Git paths: {path}")
+                parent = parent.rpartition("/")[0]
+            if not group:
+                raise ValueError("A required package input is missing at the catalog revision")
+        expected = {name: expected[name] for group in groups.values() for name in group}
+    elif any(name not in expected and not any(p.startswith(name + "/") for p in expected) for name in paths):
+        raise ValueError("A required package input is missing at the catalog revision")
 
     time_budget = 60.0
     for batch in _blob_batches(expected):
@@ -340,6 +368,34 @@ def snapshot(root: Path, revision: str, *paths: str) -> Iterator[tuple[str, str,
             raise ValueError("Git returned unexpected package object bytes")
         # Release this capture before starting the next Git process.
         del result, raw, view
+
+
+def _mirror_stream(
+    root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]]
+) -> Iterator[tuple[str, str, str, bytes]]:
+    """Read each mirror followed by its wrapper in bounded Git argument groups."""
+    paths: list[str] = []
+    size = 0
+    for entry, _ in rows:
+        mirror = relative_path(entry["mirrored_path"])
+        if not mirror.startswith("included/skills/by-category/"):
+            raise ValueError("The source mirror lies outside the catalog mirrors")
+        wrapper = build_catalog.skill_agent_ready_path(entry["category"], entry["subcategory"], entry["install_name"])
+        if entry["agent_ready_path"] != wrapper:
+            raise ValueError(f"Agent-ready path differs from the canonical catalog route: {entry['id']}")
+        # Allow quoting and a separator for each path. Bound UTF-8 bytes
+        # conservatively for Windows and leave room for the checkout path.
+        cost = len(mirror.encode()) + len(wrapper.encode()) + 6
+        if cost > MAX_GIT_PATH_BYTES:
+            raise ValueError("Skill paths exceed the Git argument budget")
+        if size + cost > MAX_GIT_PATH_BYTES:
+            yield from snapshot(root, revision, *paths, ordered=True)
+            paths.clear()
+            size = 0
+        paths.extend((mirror, wrapper))
+        size += cost
+    if paths:
+        yield from snapshot(root, revision, *paths, ordered=True)
 
 
 def selected_rows(root: Path, revision: str, identifiers: list[str]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
@@ -797,6 +853,20 @@ def _resolve_package_commit(root: Path, revision: str) -> str:
     return commit
 
 
+def _source_references(source: bytes, folder: str, files: dict[str, Any]) -> list[str]:
+    """List only simple inline targets present in this exact mirror's ZIP inventory."""
+    targets = set(re.findall(rb"\]\(\{baseDir\}/([A-Za-z0-9_./-]+)\)", source))
+    links = []
+    for target in sorted(targets):
+        name = target.decode("ascii")
+        if f"{folder}/{name}" in files:
+            if name.endswith(".md"):
+                links.append(f"- [`{name}`](../{folder}/{name})")
+            else:
+                links.append(f"- File `{folder}/{name}`")
+    return ["Packaged references for `{baseDir}` links", "", *links, ""] if links else []
+
+
 def _mirror_findings(
     root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]]
 ) -> dict[str, list[str]]:
@@ -917,6 +987,7 @@ def assemble(
         write("docs/agent-tools.md", policy.encode())
 
         notices: dict[str, str] = {}
+        resources = _mirror_stream(root, revision, [] if maintained else rows)
         for entry, source in rows:
             if maintained:
                 item, details = overlays[entry["id"]]
@@ -942,23 +1013,29 @@ def assemble(
                 continue
             alias = build_catalog.agent_ready_name(entry["install_name"])
             prefix = f".agents/skills/{alias}"
-            mirror = relative_path(entry["mirrored_path"])
-            if not mirror.startswith("included/skills/by-category/"):
-                raise ValueError("The source mirror lies outside the catalog mirrors")
+            mirror = entry["mirrored_path"] + "/"
             mirror_target = f"sources/{alias}"
             expected_entrypoint = mirror_target + "/SKILL.md"
-            for name, mode, oid, data in snapshot(root, revision, mirror):
-                write(mirror_target + "/" + name.removeprefix(mirror + "/"), data, mode, git_blob=oid)
+            source_text = b""
+            for name, mode, oid, data in resources:
+                if name == entry["agent_ready_path"]:
+                    archived = data
+                    break
+                if not name.startswith(mirror):
+                    raise ValueError(f"Unexpected mirror resource: {name}")
+                if name == mirror + "SKILL.md":
+                    source_text = data
+                write(mirror_target + "/" + name.removeprefix(mirror), data, mode, git_blob=oid)
+            else:
+                raise ValueError(f"Missing agent-ready file: {entry['id']}")
             if expected_entrypoint not in files:
                 raise ValueError(f"Source mirror entrypoint is missing: {entry['id']}")
-            checkout_entrypoint = build_catalog.skill_agent_ready_path(
-                entry["category"], entry["subcategory"], entry["install_name"]
-            )
-            if entry["agent_ready_path"] != checkout_entrypoint:
-                raise ValueError(f"Agent-ready path differs from the canonical catalog route: {entry['id']}")
-            [(_, _, _, archived)] = snapshot(root, revision, checkout_entrypoint)
             installed_entrypoint = prefix + "/SKILL.md"
-            write(installed_entrypoint, _rebase_agent_ready(archived, entry, installed_entrypoint, expected_entrypoint))
+            wrapper = _rebase_agent_ready(archived, entry, installed_entrypoint, expected_entrypoint)
+            if b"{baseDir}" in source_text:
+                folder = posixpath.relpath(mirror_target, prefix)
+                wrapper += f"\nResolve the original skill's `baseDir` placeholder from `{folder}` relative to this file.\n".encode()
+            write(installed_entrypoint, wrapper)
             details = _source_details(entry) | {
                 "entrypoint": installed_entrypoint,
                 "source_entrypoint": expected_entrypoint,
@@ -990,11 +1067,15 @@ def assemble(
                     "",
                     *findings[entry["id"]],
                     "",
+                    *_source_references(source_text, mirror_target, files),
                     f"[Pinned upstream instructions]({entry['immutable_source_url']})",
                     "",
                 ]
             )
 
+        # Exhaust the final Git batch so its framing and trailing bytes are checked.
+        if next(resources, None) is not None:
+            raise ValueError("Unexpected trailing package resource")
         results.extend(
             [
                 "Catalog records describe the pinned skill. Package integrity and discovery are separate from",

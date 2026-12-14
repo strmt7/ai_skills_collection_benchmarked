@@ -2095,13 +2095,22 @@
         "sha256": "6e901ea4c746b8f02b60307dd2785dc24ed1cbd58fb95edf1880ecf7b64bfb36"
       },
       "sources": [
+        "tools/_skill_risk.py",
+        "tools/audit_skill_quality.py"
+      ]
+    },
+    {
+      "id": "portable-reference-routing",
+      "review": {
+        "path": "artifacts/research/2026-12-14/portable-reference-routing/review.json",
+        "sha256": "e91a01e9d2f7020bf9e84c4f49bffa3ff9692698f9cc65e2d71af87bd333008e"
+      },
+      "sources": [
         "docs/installation.md",
         "tests/test_package_skills.py",
-        "tools/_skill_risk.py",
-        "tools/audit_skill_quality.py",
         "tools/package_skills.py"
       ]
     }
   ],
-  "history_sha256": "7a1fe71390a0a736bc8a8d2e151cd42a892908d9df0bdf32b8194f0961b9e77a"
+  "history_sha256": "26be0b3d774c5c0daff8c48fb6a52b4bc3c90f6603ecef6249035aaedae0c605"
 }

@@ -3308,6 +3308,17 @@
       "superseded_sources": [
         "tests/test_package_skills.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/offline-mirror-findings/review.json",
+        "sha256": "6e901ea4c746b8f02b60307dd2785dc24ed1cbd58fb95edf1880ecf7b64bfb36"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ]
 }

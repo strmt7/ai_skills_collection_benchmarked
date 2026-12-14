@@ -703,6 +703,99 @@ def _commit_fixture_paths(root: Path, paths: list[str], executable: str | None =
         )
 
 
+def test_export_routes_placeholders_to_the_original_directory(published_source, tmp_path):
+    mirror = ENTRY["mirrored_path"]
+    source = (
+        b"[existing]({baseDir}/references/example.md) [again]({baseDir}/references/example.md)\n"
+        b"[missing]({baseDir}/references/only-in-draft.md) [escape]({baseDir}/../../README.md)\n"
+        b"[script]({baseDir}/scripts/run.sh) [external](https://example.org/ref.md)\n"
+    )
+    folder = published_source / mirror / "references"
+    folder.mkdir()
+    (folder / "example.md").write_bytes(b"packaged reference\n")
+    (published_source / mirror / "SKILL.md").write_bytes(source)
+    _commit_fixture_paths(published_source, [mirror + "/SKILL.md", mirror + "/references/example.md"])
+    (folder / "only-in-draft.md").write_bytes(b"uncommitted")
+    (folder / "example.md").unlink()
+    package, installation = tmp_path / "example.zip", tmp_path / "relocated installation"
+    package_skills.export(published_source, [ENTRY["id"]], package)
+    package_skills.extract(package, installation)
+    wrapper = installation / ".agents/skills/example-skill/SKILL.md"
+    root = installation / "sources/example-skill"
+    assert (root / "SKILL.md").read_bytes() == source
+    relative = "../../../sources/example-skill"
+    assert f"`{relative}` relative to this file" in wrapper.read_text(encoding="utf-8")
+    assert (wrapper.parent / relative).samefile(root)
+    report = installation / "docs/benchmark-results.md"
+    links = [line for line in report.read_text(encoding="utf-8").splitlines() if line.startswith("- [`")]
+    assert "- File `sources/example-skill/scripts/run.sh`" in report.read_text(encoding="utf-8")
+    assert links == ["- [`references/example.md`](../sources/example-skill/references/example.md)"]
+    assert (report.parent / links[0].split("](")[1][:-1]).read_bytes() == b"packaged reference\n"
+
+
+def test_ordered_snapshot_round_trips_git_order_and_rejects_ambiguous_paths(published_source):
+    mirror, wrapper = ENTRY["mirrored_path"], ENTRY["agent_ready_path"]
+    snapshot = package_skills.snapshot
+    expected = [*snapshot(published_source, "HEAD", mirror), *snapshot(published_source, "HEAD", wrapper)]
+    assert list(snapshot(published_source, "HEAD", mirror, wrapper, ordered=True)) == expected
+    for extra, error in ((mirror, "Duplicate"), (mirror + "/scripts", "Overlapping"), ("absent", "missing")):
+        with pytest.raises(ValueError, match=error):
+            list(snapshot(published_source, "HEAD", mirror, extra, ordered=True))
+
+
+def test_mirror_stream_limits_command_size_without_reordering(published_source, monkeypatch):
+    entries: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    changes = []
+    for alias in ("z-last", "a-first"):
+        entry = dict(ENTRY, id=alias, install_name=alias)
+        for key in ("mirrored_path", "agent_ready_path"):
+            entry[key] = ENTRY[key].replace("example-skill", alias)
+            path = entry[key] + ("/SKILL.md" if key == "mirrored_path" else "")
+            target = published_source / path
+            target.parent.mkdir(parents=True)
+            target.write_bytes(f"{alias} {key}".encode())
+            changes.append(path)
+        entries.append((entry, {}))
+    _commit_fixture_paths(published_source, changes)
+    calls = []
+    original = package_skills.git_bytes
+
+    def observe(root, *args):
+        if "ls-tree" in args:
+            calls.append(args[args.index("--") + 1 :])
+        return original(root, *args)
+
+    monkeypatch.setattr(package_skills, "git_bytes", observe)
+    combined = list(package_skills._mirror_stream(published_source, "HEAD", entries))
+    assert [row[0] for row in combined] == changes
+    assert len(calls) == 1
+    limit = max(sum(len(path.encode()) + 3 for path in pair) for pair in (calls[0][:2], calls[0][2:]))
+    calls.clear()
+    monkeypatch.setattr(package_skills, "MAX_GIT_PATH_BYTES", limit)
+    assert list(package_skills._mirror_stream(published_source, "HEAD", entries)) == combined
+    assert len(calls) == 2
+    monkeypatch.setattr(package_skills, "MAX_GIT_PATH_BYTES", 1)
+    with pytest.raises(ValueError, match="argument budget"):
+        list(package_skills._mirror_stream(published_source, "HEAD", entries))
+
+
+def test_export_checks_git_framing_after_the_last_wrapper(published_source, tmp_path, monkeypatch):
+    run = subprocess.run
+    wrapper = package_skills.git_bytes(published_source, "rev-parse", "HEAD:" + ENTRY["agent_ready_path"]).strip()
+
+    def corrupt(command, **kwargs):
+        result = run(command, **kwargs)
+        if command[-2:] == ["cat-file", "--batch"] and wrapper in kwargs["input"].splitlines():
+            result.stdout += b"unexpected"
+        return result
+
+    monkeypatch.setattr(subprocess, "run", corrupt)
+    package = tmp_path / "broken.zip"
+    with pytest.raises(ValueError, match="unexpected package object bytes"):
+        package_skills.export(published_source, [ENTRY["id"]], package)
+    assert not package.exists()
+
+
 def _maintained_fixture(root: Path, historical: bool = False, upstream: str | None = None) -> dict[str, Any]:
     git = package_skills.git_bytes
     digest = package_skills.build_catalog.sha256_normalized_bytes
