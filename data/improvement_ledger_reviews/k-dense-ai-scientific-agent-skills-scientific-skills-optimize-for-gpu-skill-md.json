@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "eb20fb0dcb0b1dadaa3db2737188f0755bbc4770",
+    "skill_dir_sha256": "683f0db19cc835323fffa7bf7f45011e7368921921c8b7df7cb9568b4a97e9fc",
+    "skill_file_sha256": "4b78e472412220006b7639f437c69cde89029912607f616df37c4f1a75c8abed"
+  },
+  "base_phases_sha256": "1419443b5ae3cfdd9ecfc7ff749c66e8c58d23b8115b1afadc227dda6737a7eb",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-10-28/scientific-upstream-relocation-delta.json",
+          "scope": "Verified raw Git resource delta under an explicit candidate path mapping; identity, content, licensing, runtime and agent effectiveness remain unverified.",
+          "sha256": "18d2206f73571787a992e4b3c95fd41027dbce423fa8880029d73e7889551aab"
+        },
+        {
+          "path": "artifacts/research/2026-12-14/gpu-workload-evaluation/review.json",
+          "sha256": "c0f8526370d41d1c9c0015da8dc608be7d96e9ea8c7148613141c9eb8333274b",
+          "scope": "Checked all 13 resources structurally, compared CUDA excerpts and measured the maintained FP64 example on one device."
+        }
+      ],
+      "status": "in_progress",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "4b78e472412220006b7639f437c69cde89029912607f616df37c4f1a75c8abed",
+          "status": "reviewed",
+          "review_scope": "Checked the entrypoint, links and Python syntax. Exercised the CUDA launch excerpt with matching and mismatched extents in simulation."
+        },
+        "references/cucim.md": {
+          "sha256": "e48a46e85a4f52f250aa88034abf681b564535e4605d66885bcc3c323947a270",
+          "status": "pending"
+        },
+        "references/cudf.md": {
+          "sha256": "a9d7091a07c995b54a9461c554f4755f41a75614b60d7d0fbae7815d5d3424b9",
+          "status": "pending"
+        },
+        "references/cugraph.md": {
+          "sha256": "d0db8b3ca776d7c13ec8fba42c32a2b2926180b6a5f049ee8a9ae63c41083d17",
+          "status": "pending"
+        },
+        "references/cuml.md": {
+          "sha256": "d30e601364b20ab2ec006790e0ddccfef18242a531d45c18f42be05e55f5787c",
+          "status": "pending"
+        },
+        "references/cupy.md": {
+          "sha256": "d3bf80d9ce29e331dee20b71b01b9f5a206c86bd56830c83c991b4c341cc9e94",
+          "status": "pending"
+        },
+        "references/cuspatial.md": {
+          "sha256": "689983c53215ba8c91105f3c5f5aa1fce35afc9ec337f5298633d0a33422c9e6",
+          "status": "pending"
+        },
+        "references/cuvs.md": {
+          "sha256": "9c32b6a8c80a84da5270242fa32e61990de56807da723d91f15f61993e8d446f",
+          "status": "pending"
+        },
+        "references/cuxfilter.md": {
+          "sha256": "ecfedef1d944010081c7303d807c257b7d99bfd8b2c58b1b415e03662c06466b",
+          "status": "pending"
+        },
+        "references/kvikio.md": {
+          "sha256": "a02084a5fdfe1bc7ed3bdb0fe2646ef7266145a951b76f7b3df6c6d7f2036485",
+          "status": "pending"
+        },
+        "references/numba.md": {
+          "sha256": "7a368623d584619842a66808e32a31ecbfeff4d6258f97235f87eb6c0e219af2",
+          "status": "pending"
+        },
+        "references/raft.md": {
+          "sha256": "40f36f7bb9165b654f6f45ea78899a1698d910541d739ef30b36d7d38b32ad40",
+          "status": "pending"
+        },
+        "references/warp.md": {
+          "sha256": "a32a920a9694b2c94edbd7cde4d378467a290060c07ee3ca4b66bf7e32b68a2e",
+          "status": "pending"
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/gpu-workload-evaluation/SKILL.md",
+          "sha256": "7dfc61f39b3790448a90b522b70292d6f82ea4fe318dad7b9392c9767dfe21d1"
+        },
+        {
+          "path": "artifacts/research/2026-12-14/gpu-workload-evaluation/review.json",
+          "sha256": "c0f8526370d41d1c9c0015da8dc608be7d96e9ea8c7148613141c9eb8333274b"
+        }
+      ]
+    }
+  }
+}

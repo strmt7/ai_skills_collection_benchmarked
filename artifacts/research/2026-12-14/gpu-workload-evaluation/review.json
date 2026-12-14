@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Portable GPU workload evaluation, precision checks and end-to-end timing on one host.",
+  "collection_base_commit": "0894f104736319ff72e920c711939fc5603a6e19",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "6cf44055f3fc37995f5c28f8f42499d3a363b66f328d2a0305c7d6332e1028c2",
+    "docs/development-status.md": "be97a7db91121addd6074a6f40d3cf89773efe7475a8f2c8b804b713ccf73a0d",
+    "included/improved/skills/gpu-workload-evaluation/LICENSE": "0207337e5ae2b28c15c647054fafaddafb159be533f9723825d7a5aa2610f21d",
+    "included/improved/skills/gpu-workload-evaluation/NOTICE.md": "41fc8f61b4dd988a77744e7fca3e2f203e5f4dfc8586a13f6961ace418675078",
+    "included/improved/skills/gpu-workload-evaluation/SKILL.md": "7dfc61f39b3790448a90b522b70292d6f82ea4fe318dad7b9392c9767dfe21d1",
+    "included/improved/skills/gpu-workload-evaluation/provenance/original-SKILL.md": "4b78e472412220006b7639f437c69cde89029912607f616df37c4f1a75c8abed",
+    "included/improved/skills/gpu-workload-evaluation/references/diagnostics.md": "3b3d92024d78ca24e93ee13fbc60e425edb8704fd327618306a5c1ff1b286fd7",
+    "included/improved/skills/gpu-workload-evaluation/scripts/check_cuda.py": "d888e7ca43b0a2394a635dfa23c5d3b693b4f77ce219c995edc9c0d66f38f3a2",
+    "included/improved/skills/gpu-workload-evaluation/scripts/compare_opencl.py": "705eeb623ebf54cde6befed0e24d389e0cf550c3648078c7b6491f20cfe9e31a",
+    "tests/test_gpu_workload.py": "4c4e4e0f0bf629b6dbb9d834e1b35761d977301167f2d454b09f8de62c3f9685"
+  },
+  "artifacts": {
+    "measurements.json": "7f2af96351dc34db4b0493267547d1464a2db2f6374d982a1f20ace3ab500cf9"
+  },
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/gpu-workload-evaluation/SKILL.md",
+      "sha256": "7dfc61f39b3790448a90b522b70292d6f82ea4fe318dad7b9392c9767dfe21d1",
+      "first_line": 1,
+      "last_line": 66
+    },
+    {
+      "path": "included/improved/skills/gpu-workload-evaluation/references/diagnostics.md",
+      "sha256": "3b3d92024d78ca24e93ee13fbc60e425edb8704fd327618306a5c1ff1b286fd7",
+      "first_line": 1,
+      "last_line": 63
+    },
+    {
+      "path": "included/improved/skills/gpu-workload-evaluation/scripts/check_cuda.py",
+      "sha256": "d888e7ca43b0a2394a635dfa23c5d3b693b4f77ce219c995edc9c0d66f38f3a2",
+      "first_line": 1,
+      "last_line": 99
+    },
+    {
+      "path": "included/improved/skills/gpu-workload-evaluation/scripts/compare_opencl.py",
+      "sha256": "705eeb623ebf54cde6befed0e24d389e0cf550c3648078c7b6491f20cfe9e31a",
+      "first_line": 1,
+      "last_line": 151
+    },
+    {
+      "path": "tests/test_gpu_workload.py",
+      "sha256": "4c4e4e0f0bf629b6dbb9d834e1b35761d977301167f2d454b09f8de62c3f9685",
+      "first_line": 1,
+      "last_line": 96
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "be97a7db91121addd6074a6f40d3cf89773efe7475a8f2c8b804b713ccf73a0d",
+      "first_line": 1,
+      "last_line": 8
+    }
+  ],
+  "skill_id": "k-dense-ai-scientific-agent-skills-scientific-skills-optimize-for-gpu-skill-md",
+  "upstream_delta": {
+    "from": "eb20fb0dcb0b1dadaa3db2737188f0755bbc4770",
+    "to": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+    "from_category": "Game, mobile & visual QA",
+    "source_verified": 13,
+    "changed": [
+      "SKILL.md",
+      "references/cucim.md",
+      "references/cudf.md",
+      "references/cugraph.md",
+      "references/cuml.md",
+      "references/cupy.md",
+      "references/cuspatial.md",
+      "references/cuvs.md",
+      "references/cuxfilter.md",
+      "references/kvikio.md",
+      "references/numba.md",
+      "references/raft.md",
+      "references/warp.md"
+    ],
+    "added_within_skill": [
+      "references/code_transformation_patterns.md",
+      "references/decision_framework.md",
+      "references/installation.md"
+    ],
+    "separate_upstream_tests": "tests/optimize-for-gpu/test_documented_algorithms.py"
+  },
+  "upstream_license": {
+    "git_blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+    "packaged_change": "Added a terminal newline to the MIT notice."
+  },
+  "source_inventory": {
+    "references/cucim.md": {
+      "sha256": "14be537264c0d61b1643bb377add7bfc1a1e056e215ecea83b68dbb4a689400e",
+      "lines": 672,
+      "python_blocks": 26,
+      "syntax_issues": [],
+      "local_references": {
+        "linked": [],
+        "examples": []
+      },
+      "git_sha256": "e48a46e85a4f52f250aa88034abf681b564535e4605d66885bcc3c323947a270"
+    },
+    "references/cudf.md": {
+      "sha256": "63a15e06ed343b3402caebb5b09bd7f1a9008817365f88bf91debef7a7b030ab",
+      "lines": 758,
+      "python_blocks": 39,
+      "syntax_issues": [
+        [
+          64,
+          "invalid syntax"
+        ],
+        [
+          90,
+          "invalid syntax"
+        ],
+        [
+          686,
+          "invalid syntax"
+        ]
+      ],
+      "local_references": {
+        "linked": [],
+        "examples": []
+      },
+      "git_sha256": "a9d7091a07c995b54a9461c554f4755f41a75614b60d7d0fbae7815d5d3424b9"
+    },
+    "references/cugraph.md": {
+      "sha256": "3a2aa4d6c4ddd0e9f3188db50404245bafa179329f29e5d1b2343b06e92cbb96",
+      "lines": 747,
+      "python_blocks": 26,
+      "syntax_issues": [],
+      "local_references": {
+        "linked": [],
+        "examples": []
+      },
+      "git_sha256": "d0db8b3ca776d7c13ec8fba42c32a2b2926180b6a5f049ee8a9ae63c41083d17"
+    },
+    "references/cuml.md": {
+      "sha256": "63763a8286c6883ff5d1e7aa08c2a7405850d9a84b3e727702b8ce717a78cb7d",
+      "lines": 695,
+      "python_blocks": 25,
+      "syntax_issues": [
+        [
+          70,
+          "invalid syntax"
+        ],
+        [
+          639,
+          "invalid syntax"
+        ]
+      ],
+      "local_references": {
+        "linked": [],
+        "examples": []
+      },
+      "git_sha256": "d30e601364b20ab2ec006790e0ddccfef18242a531d45c18f42be05e55f5787c"
+    },
+    "references/cupy.md": {
+      "sha256": "b362d2f7e164d6f127b5ec3801f76076932b8834c49e5812db87dc659fc88775",
+      "lines": 658,
+      "python_blocks": 33,
+      "syntax_issues": [
+        [
+          264,
+          "invalid syntax. Perhaps you forgot a comma?"
+        ],
+        [
+          481,
+          "invalid syntax"
+        ]
+      ],
+      "local_references": {
+        "linked": [],
+        "examples": [
+          "a, b",
+          "x, y, n"
+        ]
+      },
+      "git_sha256": "d3bf80d9ce29e331dee20b71b01b9f5a206c86bd56830c83c991b4c341cc9e94"
+    },
+    "references/cuspatial.md": {
+      "sha256": "27123aea58c8256a15917e4c663fb8e09500bd3fe6a11cf32897b22a70460539",
+      "lines": 415,
+      "python_blocks": 25,
+      "syntax_issues": [],
+      "local_references": {
+        "linked": [],
+        "examples": []
+      },
+      "git_sha256": "689983c53215ba8c91105f3c5f5aa1fce35afc9ec337f5298633d0a33422c9e6"
+    },
+    "references/cuvs.md": {
+      "sha256": "1ce7d2a569448cb4bd627c67c9b770f10da8145cf9a7febbe46fd446d73acc0d",
+      "lines": 642,
+      "python_blocks": 30,
+      "syntax_issues": [],
+      "local_references": {
+        "linked": [],
+        "examples": []
+      },
+      "git_sha256": "9c32b6a8c80a84da5270242fa32e61990de56807da723d91f15f61993e8d446f"
+    },
+    "references/cuxfilter.md": {
+      "sha256": "96257dc3916b387229b48d0905c5df52940cc2844df56121c6fced56a9425599",
+      "lines": 596,
+      "python_blocks": 38,
+      "syntax_issues": [],
+      "local_references": {
+        "linked": [],
+        "examples": []
+      },
+      "git_sha256": "ecfedef1d944010081c7303d807c257b7d99bfd8b2c58b1b415e03662c06466b"
+    },
+    "references/kvikio.md": {
+      "sha256": "9ae3d8403861f7ba6d05bc95f2387ce9e6f1c6c8381661bacef0ba90ec40285b",
+      "lines": 607,
+      "python_blocks": 28,
+      "syntax_issues": [],
+      "local_references": {
+        "linked": [],
+        "examples": []
+      },
+      "git_sha256": "a02084a5fdfe1bc7ed3bdb0fe2646ef7266145a951b76f7b3df6c6d7f2036485"
+    },
+    "references/numba.md": {
+      "sha256": "682aafa243ff736c22b4e2b21310d629fd91e3060a7836da6f7aed5f34d59d4b",
+      "lines": 775,
+      "python_blocks": 32,
+      "syntax_issues": [],
+      "local_references": {
+        "linked": [],
+        "examples": [
+          "...args",
+          "a, b, out",
+          "d_chunk1, d_out1",
+          "d_chunk2, d_out2",
+          "d_data, d_out",
+          "d_matrix, d_output",
+          "data",
+          "rng_states, 10000, d_out"
+        ]
+      },
+      "git_sha256": "7a368623d584619842a66808e32a31ecbfeff4d6258f97235f87eb6c0e219af2"
+    },
+    "references/raft.md": {
+      "sha256": "d2e8f559f5be4e0d94a97ac7263c86ce3fceab45bbd7cd095ee362f7bdca8dd2",
+      "lines": 307,
+      "python_blocks": 9,
+      "syntax_issues": [],
+      "local_references": {
+        "linked": [],
+        "examples": []
+      },
+      "git_sha256": "40f36f7bb9165b654f6f45ea78899a1698d910541d739ef30b36d7d38b32ad40"
+    },
+    "references/warp.md": {
+      "sha256": "439c0b6c04486702b57b25d7b9b8d9b2c4e8cf7b44a157c12692b393d563bf9b",
+      "lines": 613,
+      "python_blocks": 30,
+      "syntax_issues": [],
+      "local_references": {
+        "linked": [],
+        "examples": []
+      },
+      "git_sha256": "a32a920a9694b2c94edbd7cde4d378467a290060c07ee3ca4b66bf7e32b68a2e"
+    },
+    "SKILL.md": {
+      "sha256": "eee9c0cbf762c17ac49579ac175993cbcd12def326da76a26fc00a00efbd676e",
+      "lines": 700,
+      "python_blocks": 14,
+      "syntax_issues": [],
+      "local_references": {
+        "linked": [],
+        "examples": [
+          "d_data, d_out"
+        ]
+      },
+      "git_sha256": "4b78e472412220006b7639f437c69cde89029912607f616df37c4f1a75c8abed"
+    }
+  },
+  "documentation": [
+    {
+      "native_url": "https://documen.tician.de/pyopencl/runtime_queue.html",
+      "native_result_sha256": "f73bd5c699ad29e32c1ea0b3f061482a9462901bfbcfa393ae000f0555d9dcae",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://documen.tician.de/pyopencl/runtime_memory.html",
+      "native_result_sha256": "b81e0c36c7e2e51d2def0356c4f3400505b808410fbcd0b6aeed6626227f9593",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://nvidia.github.io/numba-cuda/user/memory.html",
+      "native_result_sha256": "7c459e0a7e279e137dc3711490e70398358c51c4f2104fb6fd9b9b880bf3d57e",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "audit_method": "Parsed all 13 Markdown files with CommonMark and checked the 355 Python fences with Python 3.14. Runtime checks cover only the specified examples. The seven syntax exceptions comprise six notebook cells and one placeholder. SHA-256 values describe checkout bytes and git_sha256 describes pinned Git bytes.",
+  "findings": [
+    "The apparent d_data, d_out link is a CUDA kernel call. All 13 documents passed the navigable local link check. File-like strings in code examples remain listed separately.",
+    "The pinned launch excerpt needs three bindings. With matching buffers, five float64 sizes passed in simulation. With 256 host items and 257 device items the last result remained unwritten.",
+    "The relocated example allocates both buffers. It preserved the integer input dtype and truncated both fractional results to zero. The maintained example converts to float64 before allocating the output and sizes the launch from the transferred input.",
+    "The simulator validated eleven cases and rejected six invalid inputs. A long Windows uv cache path triggered an import failure. The same pinned packages worked in a short isolated cache.",
+    "The OpenCL CLI rejected zero and oversized vectors, odd and excessive pair counts and both invalid device indices tested. Device-free tests also cover unavailable and ambiguous selection, missing FP64 support, timing arithmetic and failed verification."
+  ],
+  "hardware_method": "Three serial passes in ascending, descending and mixed size order. Each invocation used two warmup pairs followed by twelve alternating pairs on identical inputs. Sample order is retained. The host clock includes upload and blocking readback. Device event time covers only the kernel. Setup, warmups and validation are excluded from paired ratios. Both paths reuse allocations. Every pair was checked against NumPy at rtol=atol=1e-12.",
+  "results": [
+    {
+      "elements": 257,
+      "pass_median_ratios": [
+        0.01628,
+        0.01371,
+        0.01972
+      ],
+      "max_absolute_error": 8.881784197001252e-16,
+      "numpy_ns": {
+        "median": 3900.0,
+        "minimum": 2100,
+        "maximum": 10600
+      },
+      "opencl_ns": {
+        "median": 218300.0,
+        "minimum": 190500,
+        "maximum": 606800
+      },
+      "kernel_ns": {
+        "median": 7080.0,
+        "minimum": 6240,
+        "maximum": 8280
+      }
+    },
+    {
+      "elements": 65536,
+      "pass_median_ratios": [
+        1.21077,
+        0.95462,
+        1.19163
+      ],
+      "max_absolute_error": 8.881784197001252e-16,
+      "numpy_ns": {
+        "median": 470400.0,
+        "minimum": 451100,
+        "maximum": 730300
+      },
+      "opencl_ns": {
+        "median": 487100.0,
+        "minimum": 348200,
+        "maximum": 757900
+      },
+      "kernel_ns": {
+        "median": 30940.0,
+        "minimum": 6040,
+        "maximum": 35720
+      }
+    },
+    {
+      "elements": 262144,
+      "pass_median_ratios": [
+        2.89371,
+        2.9879,
+        3.24547
+      ],
+      "max_absolute_error": 8.881784197001252e-16,
+      "numpy_ns": {
+        "median": 2094150.0,
+        "minimum": 1835500,
+        "maximum": 2860100
+      },
+      "opencl_ns": {
+        "median": 737100.0,
+        "minimum": 538700,
+        "maximum": 1089400
+      },
+      "kernel_ns": {
+        "median": 48560.0,
+        "minimum": 48000,
+        "maximum": 48760
+      }
+    },
+    {
+      "elements": 1048576,
+      "pass_median_ratios": [
+        4.36325,
+        3.98114,
+        4.23653
+      ],
+      "max_absolute_error": 8.881784197001252e-16,
+      "numpy_ns": {
+        "median": 10602850.0,
+        "minimum": 7666600,
+        "maximum": 12125800
+      },
+      "opencl_ns": {
+        "median": 2538050.0,
+        "minimum": 2015500,
+        "maximum": 3366100
+      },
+      "kernel_ns": {
+        "median": 307980.0,
+        "minimum": 181720,
+        "maximum": 434200
+      }
+    }
+  ],
+  "interpretation": "Each pass ratio is the median paired NumPy time divided by OpenCL time. NumPy was faster at 257 elements. The ordering switched at 65536. OpenCL was faster at 262144 and 1048576 in every pass.",
+  "limitations": "One Windows host and a synthetic float64 operation. No application memory measurement, CUDA hardware validation, independent task score, agent comparison or general crossover threshold. Other reference examples remain unevaluated.",
+  "model_attempts": 0
+}

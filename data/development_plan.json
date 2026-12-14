@@ -302,7 +302,8 @@
         {"path": "artifacts/research/2026-12-04/strategic-compact-handoff-and-tokens/review.json", "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec", "scope": "Reduce default checkpoint context and document how to trace source review and release readiness."},
         {"path": "artifacts/research/2026-12-04/llms-txt-documentation-index/review.json", "sha256": "0bc998d46c0008c2d737eb331f7f83a5974265c40394b2dec2e297a91fa2d2e7", "scope": "Qualify an offline llms.txt formatter and a smaller portable documentation navigation entrypoint."},
         {"path": "artifacts/research/2026-12-04/wiki-changelog-evidence/review.json", "sha256": "5a18feebfa490bd1a2685a8ace44adc1bc3063da6fc4204b2703467ea0bccf44", "scope": "Qualify a compact changelog skill with bounded local Git evidence, exact commit links and retained source attribution."},
-        {"path": "artifacts/research/2026-12-13/property-testing-replay/review.json", "sha256": "a566fbe6fc6c279e2af95c8dd3f6276683500117651d11dcb64e1afe70460252", "scope": "Property-testing fixture isolation and durable replay on current Python and JavaScript runtimes."}
+        {"path": "artifacts/research/2026-12-13/property-testing-replay/review.json", "sha256": "a566fbe6fc6c279e2af95c8dd3f6276683500117651d11dcb64e1afe70460252", "scope": "Property-testing fixture isolation and durable replay on current Python and JavaScript runtimes."},
+        {"path": "artifacts/research/2026-12-14/gpu-workload-evaluation/review.json", "sha256": "c0f8526370d41d1c9c0015da8dc608be7d96e9ea8c7148613141c9eb8333274b", "scope": "Portable GPU decision guide with 11 simulated CUDA cases, six rejected inputs and 144 measured NumPy/OpenCL pairs across four sizes on one Windows host. No agent efficacy claim."}
       ]
     },
     {

@@ -1958,16 +1958,6 @@
       ]
     },
     {
-      "id": "test-generation-study-documentation",
-      "review": {
-        "path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/qualification.json",
-        "sha256": "d56cf0867adc8edc3d583bad179b245680f02e3e379f33d18fa76efbe0aa3584"
-      },
-      "sources": [
-        "docs/development-status.md"
-      ]
-    },
-    {
       "id": "architecture-audit-and-locks",
       "review": {
         "path": "artifacts/research/2026-12-14/architecture-audit-and-locks/review.json",
@@ -2003,7 +1993,6 @@
         "sha256": "348fd98a70c87c3ab8fdb8a58a7fabdf6181f9604e14c57192e1eb111463d9ea"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "included/improved/skills/property-testing-current/SKILL.md",
         "included/improved/skills/property-testing-current/references/controls.md"
       ]
@@ -2198,7 +2187,26 @@
         "tests/test_audit_swt_pytest.py",
         "tools/audit_swt_pytest.py"
       ]
+    },
+    {
+      "id": "gpu-workload-evaluation",
+      "review": {
+        "path": "artifacts/research/2026-12-14/gpu-workload-evaluation/review.json",
+        "sha256": "c0f8526370d41d1c9c0015da8dc608be7d96e9ea8c7148613141c9eb8333274b"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "included/improved/skills/gpu-workload-evaluation/LICENSE",
+        "included/improved/skills/gpu-workload-evaluation/NOTICE.md",
+        "included/improved/skills/gpu-workload-evaluation/SKILL.md",
+        "included/improved/skills/gpu-workload-evaluation/provenance/original-SKILL.md",
+        "included/improved/skills/gpu-workload-evaluation/references/diagnostics.md",
+        "included/improved/skills/gpu-workload-evaluation/scripts/check_cuda.py",
+        "included/improved/skills/gpu-workload-evaluation/scripts/compare_opencl.py",
+        "tests/test_gpu_workload.py"
+      ]
     }
   ],
-  "history_sha256": "d645d33225b87543b0b2d0d1384984323f70c9b7796b99b6c2cfa1c00e79b1c2"
+  "history_sha256": "1b5cbf130853cfa7f7346871f3c67c0fb7dd92a1f08f3682b7a9f2014434bd77"
 }

@@ -3275,6 +3275,7 @@
       },
       "superseded_sources": [
         "docs/benchmark-expansion.md",
+        "docs/development-status.md",
         "docs/native-benchmark-controller.md"
       ]
     },
@@ -3394,6 +3395,15 @@
       },
       "superseded_sources": [
         "docs/swt-bench.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/bounded-search-controls/review.json",
+        "sha256": "348fd98a70c87c3ab8fdb8a58a7fabdf6181f9604e14c57192e1eb111463d9ea"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
       ]
     }
   ]
