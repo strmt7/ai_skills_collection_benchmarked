@@ -7,6 +7,8 @@ import io
 import json
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
+from typing import cast
 
 import pytest
 import report_code_review_coverage as report
@@ -263,6 +265,19 @@ def test_review_gaps_page_uses_literal_committed_sources_and_matching_ranges(tmp
     (tmp_path / first).write_bytes(b"workspace edits cannot change the report\n")
     (tmp_path / guide).write_bytes(b"Uncommitted guide text.\n")
 
+    queue = report.census(commit, root=tmp_path, review_queue=True)
+    by_name = {r["path"]: r for r in queue["files"]}
+    assert len(by_name) == queue["totals"]["tracked_blobs"]
+    assert by_name[first]["sha256"] == digest
+    assert by_name[first]["unreviewed_ranges"] == [[1, 1], [5, 6]]
+    assert by_name[complete]["unreviewed_ranges"] == []
+    assert by_name[last]["unreviewed_ranges"] == [[1, 6]]
+    assert by_name[guide]["unreviewed_ranges"] == [[1, 1], [6, 6]]
+    assert by_name[f"{scope}/empty.py"]["unreviewed_ranges"] == []
+    assert by_name[f"{scope}/binary.py"]["unreviewed_ranges"] is None
+    assert by_name[f"{scope}/binary.py"]["sha256"] == hashlib.sha256(b"\x00").hexdigest()
+    assert queue["reviews"]["breakdown"]["recognized_source"]["matching_lines"] == 9
+    assert queue["reviews"]["breakdown"]["other_text"]["matching_lines"] == 4
     page = report.review_gaps(commit, scope, root=tmp_path, limit=1)
     assert page == {
         "schema_version": 1,
@@ -339,3 +354,48 @@ def test_review_breakdown_separates_recognized_source_from_other_text(tmp_path: 
     assert expanded == default
     with pytest.raises(ValueError, match="requires matching review counts"):
         report.census(commit, root=tmp_path, review_breakdown=True)
+
+
+@pytest.mark.parametrize(
+    ("payload", "lines"),
+    [
+        (b"", 0),
+        (b"\n", 1),
+        ("Ω\n🧪\nend".encode(), 3),
+        (b"partial\xe2\x82", None),
+        (b"\x00\nstill hashed", None),
+        (b"\xffinvalid\n", None),
+    ],
+)
+def test_streamed_measurement_is_independent_of_chunk_boundaries(payload: bytes, lines: int | None) -> None:
+    for size in (1, 2, 5, 256 * 1024):
+        for fingerprint in (True, False):
+            chunks = (payload[i : i + size] for i in range(0, len(payload), size))
+            expected = hashlib.sha256(payload).hexdigest() if fingerprint else ""
+            assert report._measure(chunks, fingerprint=fingerprint) == (len(payload), lines, expected)
+
+
+def test_git_batch_drains_large_binary_before_following_text() -> None:
+    payload = b"\x00" + b"x" * 300_000
+    framed = b"a blob 300001\n" + payload + b"\nb blob 3\nabc\n"
+    worker = cast(subprocess.Popen[bytes], SimpleNamespace(stdin=io.BytesIO(), stdout=io.BytesIO(framed)))
+    assert report._measure(report._blob_chunks(worker, "file", "a"), fingerprint=True) == (
+        len(payload),
+        None,
+        hashlib.sha256(payload).hexdigest(),
+    )
+    assert report._read_blob(worker, "next", "b") == b"abc"
+
+
+@pytest.mark.parametrize("framed", [b"a blob 3\nab", b"a blob 3\nabc!", b"b blob 2\nab\n"])
+def test_framing_errors_cannot_yield_a_completed_measurement(framed: bytes) -> None:
+    worker = cast(subprocess.Popen[bytes], SimpleNamespace(stdin=io.BytesIO(), stdout=io.BytesIO(framed)))
+    with pytest.raises(ValueError):
+        report._measure(report._blob_chunks(worker, "file", "a"), fingerprint=True)
+
+
+@pytest.mark.parametrize("flag", ["--summary", "--files", "--review-breakdown", "--reviewed", "--callable-contracts"])
+def test_review_queue_rejects_conflicting_reports(flag: str) -> None:
+    with pytest.raises(SystemExit) as exc:
+        report.main(["--review-queue", flag])
+    assert exc.value.code == 2

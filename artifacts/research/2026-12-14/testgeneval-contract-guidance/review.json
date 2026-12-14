@@ -1,0 +1,143 @@
+{
+  "windows_replay_python_versions": [
+    "3.11.18",
+    "3.12.16",
+    "3.13.18",
+    "3.14.10"
+  ],
+  "method_abstracts": [
+    {
+      "native_url": "https://arxiv.org/abs/2603.15401",
+      "native_result_sha256": "0b58c2e8279a510742d8f6ab0d0a492249ce20bf8cf0aaf909b19734907ec11d",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://arxiv.org/abs/2602.12670",
+      "native_result_sha256": "327d46770e89c4b31c76a39471ef25cc51fc95ede838f91fa2fb5169a27a464b",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://arxiv.org/abs/2608.23067",
+      "native_result_sha256": "12dc6a2d68dc6f383c5b2e5689f08fc74a01e6665550c863923ee50ae6d1b4c5",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://arxiv.org/abs/2606.17819",
+      "native_result_sha256": "10cbc2965271b1b20f1f8fdd8bb66031dcd346291b027c2f554bc7be3ae14d54",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "review_queue_comparison": {
+    "revision": "148e7e91d9773df0771b32d448fdbda325388c7a",
+    "files": 23882,
+    "total_bytes": 356858054,
+    "largest_bytes": 17707145,
+    "largest_git_blob": "c72365e0464a0aa7f9fe48937b8997c5fe271b1a",
+    "peaks_python_bytes": {
+      "previous": [
+        17708408,
+        17708360,
+        17709466
+      ],
+      "chunked": [
+        525742,
+        525742,
+        525742
+      ]
+    },
+    "scope": "Every tracked file, line count and review gap matched the earlier two-pass inventory. Peak Python allocations for reading, classifying and hashing one binary Git blob with tracemalloc. Three paired observations in balanced order in one process. Excludes Git memory and whole-inventory storage."
+  },
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Full-generation development comparison, offline verification of two matched studies and exact review queue.",
+  "collection_base_commit": "148e7e91d9773df0771b32d448fdbda325388c7a",
+  "source_sha256": {
+    "AGENTS.md": "d014726c261140922b1c2a60ba68d1a448e5dc9c4b5110a783d399dfb9723d46",
+    "README.md": "317aa72cf39956786ab67f060c3cf2ffc92c404e60965a13bcaa3f4c242f127c",
+    "docs/README.md": "d39763a5cef781e562abc819b3edacc7b4a6faa9a037a616a3dbfd1dead87900",
+    "docs/development-handoff.md": "1a638acc10e61037e987b352dcfa7a3962f49a48e8ee5ade1631535cc337ebed",
+    "docs/development-status.md": "cca23464eef03ea1ce3ff20433c71cb51c320ca4b1adb6c080a9df8b91acd0b6",
+    "docs/improvement-plan.md": "9122c0d8124fb07933098d48559772c4193f276148283e45ef8d927a06fe5feb",
+    "tests/test_code_review_coverage.py": "0ee5c365e4273c027b995ff54e9a4f98d21b68dd656ef4dc21798b3fbba13deb",
+    "tests/test_testgeneval_guidance.py": "52ffc62160826e902722450d075f558ca68c20895b9b54c403bc9b036366df27",
+    "tools/report_code_review_coverage.py": "03d6f86a53ed838caec2b898601060b1f5532ced0e507135faab36efee9f02ab",
+    "tools/validate_testgeneval_guidance.py": "e209b7c37a0d3c1b66220d57cb2a77895fe486a6f0e1921ab78b6d5313bed3ea"
+  },
+  "artifacts": {
+    "experimental-skill.md": "fe4a60d4034ad039524825b9466cc3f0ec0e8182afaf2204cd5f152421314fa7",
+    "LICENSE-property-testing.txt": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+    "maintained-skill.md": "c0e97be25166ffa803fde4f7dbfead005d519784b62013c1bb0e1c28a6a8b1bb",
+    "manifest.json": "37c9b5665fce148032d646c9a5755959b0300fb7bea7c65ed205bb77eea2bc4d",
+    "native-evidence.zip": "d8bdd37212e0744a3937b12269eaeef8b4218a21af081d2be7ece93fc82f62b6",
+    "NOTICE.md": "7b1d50aa397c20cff7e709a93e8a56cee52f2e6d17660489d6021c0a6498fde8",
+    "observations.json": "a360beac55db4103099a4e0dbb614763399988f6d120628faad5f7b8424ddd2e",
+    "references/controls.md": "1b2e495982c06242ee8aa0eb29942a85e7a62cb07f9b049364d88cc29e104390",
+    "replay.py": "c3a8a36fca4335163f35f2fcae83ed177b0b578e46c373a0929030698c95c084",
+    "REPRODUCE.md": "f01574b6b68f3ef7d92ac6dfbe695bc70b1b91e0256530c0b82866e9ef3c387c"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/validate_testgeneval_guidance.py",
+      "sha256": "e209b7c37a0d3c1b66220d57cb2a77895fe486a6f0e1921ab78b6d5313bed3ea",
+      "first_line": 1,
+      "last_line": 314
+    },
+    {
+      "path": "tests/test_testgeneval_guidance.py",
+      "sha256": "52ffc62160826e902722450d075f558ca68c20895b9b54c403bc9b036366df27",
+      "first_line": 1,
+      "last_line": 135
+    },
+    {
+      "path": "tools/report_code_review_coverage.py",
+      "sha256": "03d6f86a53ed838caec2b898601060b1f5532ced0e507135faab36efee9f02ab",
+      "first_line": 1,
+      "last_line": 736
+    },
+    {
+      "path": "tests/test_code_review_coverage.py",
+      "sha256": "0ee5c365e4273c027b995ff54e9a4f98d21b68dd656ef4dc21798b3fbba13deb",
+      "first_line": 1,
+      "last_line": 401
+    },
+    {
+      "path": "artifacts/research/2026-12-14/testgeneval-contract-guidance/replay.py",
+      "sha256": "c3a8a36fca4335163f35f2fcae83ed177b0b578e46c373a0929030698c95c084",
+      "first_line": 1,
+      "last_line": 85
+    }
+  ],
+  "upstream": {
+    "repo": "multica-ai/andrej-karpathy-skills",
+    "branch": "main",
+    "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2"
+  },
+  "same_repository": {
+    "names": [
+      "affaan-m/ECC",
+      "affaan-m/everything-claude-code"
+    ],
+    "github_id": 1136590548
+  },
+  "native_measurements": 16,
+  "unfiltered_acceptance": {
+    "B0": 0,
+    "BK": 0,
+    "BC": 0,
+    "BR": 0
+  },
+  "candidate_advanced": false,
+  "study_checks": {
+    "transport_controls": 36,
+    "native_calibration_replays": 4,
+    "publisher_reparsed": 16,
+    "offline_comparisons": 2,
+    "unloaded_blocks": 4,
+    "owned_image_references_removed": 4
+  },
+  "limits": "Reused public inputs and one model. No confirmation, mutation, signed-in or cross-model claim."
+}

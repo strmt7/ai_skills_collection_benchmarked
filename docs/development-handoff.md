@@ -39,10 +39,12 @@ tasks as the repository rules allow.
 
 ## Revision review and work order
 
-Git contained 23,829 tracked files at the audited revision. Recorded reviews
-matched 29,644 of its 558,322 recognized source and build-configuration
-lines and 1,534 other text lines. Use these measured gaps to plan manual review.
-[Audited revision](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/fe8c683e42084233235380e46e6983df61823e4a) · [Inventory and controls](../artifacts/research/2026-12-14/architecture-audit-and-locks/review.json)
+At [`148e7e91`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/148e7e91d9773df0771b32d448fdbda325388c7a),
+Git contained 23,882 tracked files. Recorded reviews matched 34,584 of
+562,817 recognized source and build lines. Refresh the inventory for your
+checkout with `python tools/report_code_review_coverage.py --revision HEAD --review-queue`.
+Use `--review-gaps tools --limit 12` instead of `--review-queue` for one
+page. Record exact ranges only after inspecting the source and its callers.
 
 Continue in this order where work is independent.
 
@@ -82,11 +84,12 @@ Continue in this order where work is independent.
   original publisher verifier ran all 19 cases on the starting tree, with two
   passes and 17 failures. [Prometheus component evidence](../artifacts/research/2026-11-30/prometheus-publisher-components/review.json)
 - The signed-in comparison target is **GPT-6.2 Sol at `max`** across the default,
-  Karpathy-derived and collection conditions. The public Qwen study recorded
-  16 completed publisher grades over four TestGenEval tasks and zero unfiltered
-  accepts. The revised property guidance saved 302 prompt tokens per task and
-  had lower filtered coverage than the current revision in all four cases.
-  [Development study](../artifacts/research/2026-12-14/testgeneval-property-guidance-revision/REPRODUCE.md) · [Benchmark subject policy](benchmark-subject-policy.md)
+  Karpathy-derived and collection conditions. Two Qwen3.5 9B studies each graded 16 requests on the
+  same four public tasks. In the latest study, all 16 suites failed unfiltered
+  acceptance and 15 passed after filtering. The maintained skill remains
+  unchanged.
+  Verify both with `python tools/validate_testgeneval_guidance.py --check --json`.
+  [Contract guidance study](../artifacts/research/2026-12-14/testgeneval-contract-guidance/REPRODUCE.md) · [Benchmark subject policy](benchmark-subject-policy.md)
 - The [SWT-Bench exporter](swt-bench.md) reproduced the full submitted trees
   of both archived SQLFluff controls after native collection and patch replay.
   Qualify a live subject and the complete route to a fresh publisher grade

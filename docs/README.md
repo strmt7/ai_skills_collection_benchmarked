@@ -10,7 +10,8 @@ establish that a skill improves your agent.
 | Browse by category | [Catalog](catalog/index.md) |
 | Start with a compact agent entrypoint | [Agent-ready skills](../included/agent-ready/README.md) |
 | Inspect original source and provenance | [Source mirrors](../included/skills/README.md) |
-| Understand measured results | [Benchmark results](benchmark-results.md) and [measurement guide](coverage.md) |
+| Compare test-generation instructions | [Contract guidance study](../artifacts/research/2026-12-14/testgeneval-contract-guidance/REPRODUCE.md) |
+| Check package structure and recorded runs | [Catalog checks](benchmark-results.md) and [measurement guide](coverage.md) |
 | Check requirements for your agent | [Mandatory agent tools](agent-tools.md) |
 | Assess release readiness | [Release readiness](improvement-plan.md) |
 

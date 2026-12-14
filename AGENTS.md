@@ -86,8 +86,11 @@ model attempts. Preserve original task and grader contracts, freeze comparisons
 before observing outcomes, and retain failures and missing attempts. Design for
 transferable task behavior. Exclude benchmark answers and verifier-specific exceptions
 from candidates. Reserve untouched confirmation tasks and qualify revised candidates
-separately. Scope claims to validated evidence and distinguish functional controls
-from comparative results.
+separately. When repeating a study, compare the archived instructions with the
+current skill bytes. Identify each revision, check unchanged inputs against the
+frozen requests and recompute paired outcomes from the native records. Keep
+reused development tasks separate from untouched confirmation. Scope claims
+to validated evidence and distinguish functional controls from comparative results.
 
 For OpenAI model runs in this goal, use the official signed-in harness or app. Keep
 personal profiles, credentials and development history out of test contexts.

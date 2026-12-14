@@ -508,16 +508,6 @@
       ]
     },
     {
-      "id": "release-distribution-scope",
-      "review": {
-        "path": "artifacts/research/2026-12-01/release-distribution-scope/review.json",
-        "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2"
-      },
-      "sources": [
-        "AGENTS.md"
-      ]
-    },
-    {
       "id": "setup-node-action-pins",
       "review": {
         "path": "artifacts/research/2026-12-02/setup-node-action/review.json",
@@ -785,17 +775,6 @@
       "sources": [
         "tools/_trial_comparisons.py",
         "artifacts/research/2026-12-03/matched-trial-report-publication/reproduce.py"
-      ]
-    },
-    {
-      "id": "readme-entrypoints",
-      "review": {
-        "path": "artifacts/research/2026-12-03/readme-entrypoints/review.json",
-        "sha256": "cfa94d48fb9713094a8c18a3e6cf5f19c37c337ebbf744d388629f3bc9348171"
-      },
-      "sources": [
-        "README.md",
-        "docs/README.md"
       ]
     },
     {
@@ -1754,16 +1733,6 @@
       ]
     },
     {
-      "id": "final-cpu-continuation",
-      "review": {
-        "path": "artifacts/research/2026-12-05/final-cpu-continuation/review.json",
-        "sha256": "ec249c6abd9a69a619524d0186322e5aec4e3edaa3ee2dc23d126aefb6d10d75"
-      },
-      "sources": [
-        "docs/improvement-plan.md"
-      ]
-    },
-    {
       "id": "catalog-name-projection-contracts",
       "review": {
         "path": "artifacts/research/2026-12-05/catalog-name-projection-contracts/review.json",
@@ -1967,12 +1936,10 @@
         "docs/benchmark-expansion.md",
         "docs/development-implementation-guide.md",
         "docs/documentation-guide.md",
-        "tests/test_code_review_coverage.py",
         "tests/test_semantic_corpus.py",
         "tests/test_subject_dependencies.py",
         "tools/_trial_context.py",
         "tools/prepare_subject_dependencies.py",
-        "tools/report_code_review_coverage.py",
         "tools/run_swe_skills_trial.py"
       ]
     },
@@ -2039,7 +2006,6 @@
         "sha256": "0230c11993d1f2664b6c2ca2eb1745f5240040ca186d353f061a7086bab08137"
       },
       "sources": [
-        "docs/development-handoff.md",
         "tests/test_transfer_benchmark_submission.py",
         "tools/export_swt_prediction.py"
       ]
@@ -2183,7 +2149,6 @@
       },
       "sources": [
         "data/improved_skills_manifest.json",
-        "docs/development-status.md",
         "included/improved/skills/gpu-workload-evaluation/LICENSE",
         "included/improved/skills/gpu-workload-evaluation/NOTICE.md",
         "included/improved/skills/gpu-workload-evaluation/SKILL.md",
@@ -2206,7 +2171,26 @@
         "tools/_trial_rpc.py",
         "tools/qualify_skill_inventory.py"
       ]
+    },
+    {
+      "id": "testgeneval-contract-guidance",
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-contract-guidance/review.json",
+        "sha256": "455af034d5f40274725d7635a5a8de7ecded1fd52c1c601f57f35eb00cb19a6e"
+      },
+      "sources": [
+        "AGENTS.md",
+        "README.md",
+        "docs/README.md",
+        "docs/development-handoff.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "tests/test_code_review_coverage.py",
+        "tests/test_testgeneval_guidance.py",
+        "tools/report_code_review_coverage.py",
+        "tools/validate_testgeneval_guidance.py"
+      ]
     }
   ],
-  "history_sha256": "30528b680670b9bfe3820bf5d0d1da5256c179eb7c8061341da2c3945d8e091d"
+  "history_sha256": "ab80d4fc86eee729a57662e4e5dc3003425cf5e97724c7bda2a5492290b13e8e"
 }

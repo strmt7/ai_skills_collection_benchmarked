@@ -16,8 +16,8 @@ preserves its original findings. Development uses one worker on `main`.
 
 ### Product, evidence and architecture
 
-Inventory counts refreshed on **5 December 2026** from published
-[`80aeb178`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/80aeb1782161ab2885defedec43171bf6289b8db).
+Inventory counts refreshed on **14 December 2026** from published
+[`148e7e91`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/148e7e91d9773df0771b32d448fdbda325388c7a).
 
 The useful product is a searchable collection of task-focused skill packages,
 with source provenance, explicit maintained overlays and evidence about their
@@ -28,8 +28,8 @@ and evaluates artifacts. These functions must remain distinguishable to users.
 | Area | Present state | What remains to establish |
 | --- | --- | --- |
 | Catalog | 673 skills, 15 categories, 30 contributing repositories, 80 selected entries | Complete source, resource, currentness and supported-scope dispositions for every entry |
-| Locked sources | 31 locked sources with original mirrors and deterministic generation | Review all upstream changes; inclusion does not certify quality or safety |
-| Maintained candidates | 35 records and 230 declared files in the maintained-overlay manifest | Whole-skill readiness and independent model benefit; an overlay record is not a measured improvement |
+| Locked sources | 31 lock records. The two affaan-m repository names resolve to GitHub repository 1136590548. | Review all upstream changes; inclusion does not certify quality or safety |
+| Maintained candidates | 36 records and 237 declared files in the maintained-overlay manifest | Whole-skill readiness and independent model benefit; an overlay record is not a measured improvement |
 | Packaging repairs | 34 repair-manifest records plus two separate native-testing experiments | Keep packaging repair, functional correctness and model efficacy separate |
 | Scenario definitions | 718 templates across 19 dataset tracks | Independent executable tasks, original evaluators and actual runs |
 | Benchmark discovery | 18 registry methods at declared-source-probe stage | Qualified adapters and suite executions; historical smoke results are not suite scores |
@@ -538,6 +538,27 @@ A null or ceiling result can complete the pilot; it cannot establish superiority
 
 ## P5 — iterate from general failures and test transfer
 
+On four reused TestGenEval tasks, all 16 generated suites failed unfiltered acceptance. Fifteen passed after filtering. The experimental skill did not meet the criteria for adoption. [Contract guidance study](../artifacts/research/2026-12-14/testgeneval-contract-guidance/REPRODUCE.md)
+
+Run `python tools/validate_testgeneval_guidance.py --check --json` to audit
+both studies. The comparisons share four tasks and one seed per task. Avoid
+treating the second run as a larger independent sample. Separate failures
+in discovery, imports, setup and assertions before changing instructions
+again. Use an independent task family to test whether a proposed change
+transfers. Keep the signed-in comparison and untouched sample separate.
+
+Choose the next comparison according to the question it answers.
+
+| Question | Independent check | Research basis |
+| --- | --- | --- |
+| Does the procedure help? | Freeze a single focused module and a complete package. Compare each against the same unguided and Karpathy runs. | [SkillsBench](https://arxiv.org/abs/2602.12670) |
+| Can it interfere with the user’s request? | Include tasks with explicit project constraints that override a generic default. Score the requested outcome. | [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) |
+| Is the effect specific to the text? | Compare equal token budgets with an unrelated instruction of matched length, then repeat by model. Report both gains and losses. | [Signal or Noise?](https://arxiv.org/abs/2608.23067) |
+| Did the agent follow the procedure? | Measure adherence separately. A task derived from the skill can diagnose activation but cannot independently prove utility. | [A Framework for Evaluating Agentic Skills at Scale](https://arxiv.org/abs/2606.17819) |
+
+The cited studies inform experimental design. Their scores describe different
+systems and cannot be combined with this collection’s results.
+
 The [runner and fixture controls](../artifacts/research/2026-11-17/fixture-lifecycle/review-v2.json)
 justify the current test-driven development instructions. They exercise reused
 Python and Node runners, distinguish assertion failures from absent tooling,
@@ -796,7 +817,14 @@ independent change sets and keep release publication disabled.
    catalog and package interfaces, and the authored user and developer
    guides. Start with a bounded gap page; read each exact uncovered range
    and trace its consumers, tests, and error contracts. Resume at the
-   reported file boundary rather than reopening the entire inventory.
+   reported file boundary. For a full handoff, run
+   `python tools/report_code_review_coverage.py --revision HEAD --review-queue`
+   and redirect its JSON to an owned location outside tracked files. Keep the
+   revision with the queue. Each blob has a SHA-256 and one-based inclusive
+   unreviewed line intervals. An empty list means no remaining text lines.
+   A null list marks a non-text file. Only a review of the same path and
+   digest counts. The command reads large objects in bounded chunks and
+   retains per-file metadata. Use the paged form for individual sessions.
 
    ```sh
    python tools/report_code_review_coverage.py --revision HEAD --review-gaps tools --limit 12

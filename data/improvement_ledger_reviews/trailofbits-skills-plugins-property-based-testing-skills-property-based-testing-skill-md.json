@@ -146,10 +146,14 @@
         {
           "path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/review.json",
           "sha256": "11d76a6616397a50505391f88590686eb4573b474cfbc921b210cd3db073e2f7"
+        },
+        {
+          "path": "artifacts/research/2026-12-14/testgeneval-contract-guidance/review.json",
+          "sha256": "455af034d5f40274725d7635a5a8de7ecded1fd52c1c601f57f35eb00cb19a6e"
         }
       ],
       "status": "in_progress",
-      "scope": "Source-bound local model development on five test-generation tasks and one live native Black coding task. Complete mutation is recorded for one pydicom task. Untouched confirmation and signed-in evaluation remain pending. The compact revision was compared with three matched references on four previously exposed TestGenEval tasks. All four conditions failed unfiltered acceptance on all four tasks. The revision remains experimental because this study did not meet its development advancement rule. These outcomes belong to earlier revisions. The bounded search example has functional controls only. Comparative evaluation of the current guidance is pending."
+      "scope": "Source-bound local model development on five test-generation tasks and one live native Black coding task. Complete mutation is recorded for one pydicom task. Untouched confirmation and signed-in evaluation remain pending. The compact revision was compared with three matched references on four previously exposed TestGenEval tasks. All four conditions failed unfiltered acceptance on all four tasks. The revision remains experimental because this study did not meet its development advancement rule. These outcomes belong to earlier revisions. The bounded search example has functional controls only. A second study compared the maintained snapshot at 148e7e91 with two baselines and a new experimental revision. On four reused TestGenEval tasks, all 16 generated suites failed unfiltered acceptance. Fifteen passed after filtering. The experimental skill did not meet the criteria for adoption."
     }
   }
 }

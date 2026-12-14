@@ -1,0 +1,958 @@
+{
+  "schema_version": 1,
+  "scope": "Reused public development frame. No untouched confirmation or cross-model claim.",
+  "registration_sha256": "2cb150f98efbd934bfcd688c711a4ec81369509e14a2139ab302bf288ca1d79a",
+  "registered_attempts": 16,
+  "all_native_measurements_available": true,
+  "candidate_met_scope_advancement_rule": false,
+  "counts": {
+    "B0": {
+      "scheduled": 4,
+      "unfiltered_pass": 0,
+      "unfiltered_fail": 4,
+      "native_missing": 0,
+      "responses_with_token_measurement": 4,
+      "total_prompt_tokens": 64662,
+      "total_generated_tokens": 12613,
+      "budget_finishes": 2
+    },
+    "BK": {
+      "scheduled": 4,
+      "unfiltered_pass": 0,
+      "unfiltered_fail": 4,
+      "native_missing": 0,
+      "responses_with_token_measurement": 4,
+      "total_prompt_tokens": 67006,
+      "total_generated_tokens": 15926,
+      "budget_finishes": 3
+    },
+    "BC": {
+      "scheduled": 4,
+      "unfiltered_pass": 0,
+      "unfiltered_fail": 4,
+      "native_missing": 0,
+      "responses_with_token_measurement": 4,
+      "total_prompt_tokens": 68850,
+      "total_generated_tokens": 15752,
+      "budget_finishes": 3
+    },
+    "BR": {
+      "scheduled": 4,
+      "unfiltered_pass": 0,
+      "unfiltered_fail": 4,
+      "native_missing": 0,
+      "responses_with_token_measurement": 4,
+      "total_prompt_tokens": 66574,
+      "total_generated_tokens": 14849,
+      "budget_finishes": 3
+    }
+  },
+  "paired_unfiltered_outcomes": {
+    "B0": {
+      "matched": 4,
+      "missing": 0,
+      "candidate_wins": 0,
+      "candidate_losses": 0,
+      "both_pass": 0,
+      "both_fail": 4
+    },
+    "BK": {
+      "matched": 4,
+      "missing": 0,
+      "candidate_wins": 0,
+      "candidate_losses": 0,
+      "both_pass": 0,
+      "both_fail": 4
+    },
+    "BC": {
+      "matched": 4,
+      "missing": 0,
+      "candidate_wins": 0,
+      "candidate_losses": 0,
+      "both_pass": 0,
+      "both_fail": 4
+    }
+  },
+  "blocks": [
+    {
+      "task": "pvlib__pvlib-python-1072-3",
+      "order": [
+        "B0",
+        "BK",
+        "BR",
+        "BC"
+      ],
+      "attempts": {
+        "B0": {
+          "condition": "B0",
+          "task": "pvlib__pvlib-python-1072-3",
+          "expected_prompt_tokens": 7660,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 29.347826086956523,
+            "test_time": 2.3784172534942627,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "B0",
+            "provider_http_status": 200,
+            "response_sha256": "7da0a6d3c7fbd3e44477269f07792385c0e45848ab0150238b64c675c9b8e3d2",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "stop",
+              "prompt_tokens": 7660,
+              "generated_tokens": 2603,
+              "total_duration": 38353988600,
+              "load_duration": 7769455100,
+              "prompt_eval_duration": 1824765000,
+              "eval_duration": 28740509000
+            },
+            "prediction_sha256": "495e9fb443b7e321a160f61534260675aeab67c7d5a675499a8443b463f22675"
+          },
+          "grade_wall_seconds": 60.895,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 29.347826086956523,
+            "full_av_pass_coverage": 29.347826086956523,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 2.3784172534942627,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "85932a219b360c0870351c7d795604fd8583ab628aa17b6775c432d33c9cf22d",
+          "execution_sha256": "b32ea81ede6b185d613c70894b4596fbf0701693d42d8ea9771fa40a283f46cc",
+          "request_sha256": "6b0b84575d2dc51542f0dc3b0a460385453ba14d661b2a7de89a2cd4c62d02e9"
+        },
+        "BK": {
+          "condition": "BK",
+          "task": "pvlib__pvlib-python-1072-3",
+          "expected_prompt_tokens": 8246,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 90.21739130434783,
+            "test_time": 2.4282612800598145,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BK",
+            "provider_http_status": 200,
+            "response_sha256": "ff0e4c261d7916a0a7a1e29750046dfbe437ebde978c20408662f23099b3848d",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "length",
+              "prompt_tokens": 8246,
+              "generated_tokens": 4096,
+              "total_duration": 52550263100,
+              "load_duration": 5308037200,
+              "prompt_eval_duration": 1989173000,
+              "eval_duration": 45231419000
+            },
+            "prediction_sha256": "d8bab0e3636b4eb77bfe69667111d327c2d8fee7d71b7fd5c70382f2421cfde1"
+          },
+          "grade_wall_seconds": 93.996,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 90.21739130434783,
+            "full_av_pass_coverage": 90.21739130434783,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 2.4282612800598145,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "5ed0a778a89c006794709e0ce3b5ada8d28363908fbaeb3cc220e2d36b14c023",
+          "execution_sha256": "758805ca886842b68f783e94393bf6863732905bbc2373965bdd708f423db0cb",
+          "request_sha256": "5bdc9f546bfa60b0fd6cc90ee5ed10976f2884f87b1ad77c3c4f6be22b5f532d"
+        },
+        "BC": {
+          "condition": "BC",
+          "task": "pvlib__pvlib-python-1072-3",
+          "expected_prompt_tokens": 8707,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 29.347826086956523,
+            "test_time": 2.5750420093536377,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BC",
+            "provider_http_status": 200,
+            "response_sha256": "0c7b6ebf5d67306a564fa4384a0eb177fe6810873bea814b28d6517638c33c8e",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "length",
+              "prompt_tokens": 8707,
+              "generated_tokens": 4096,
+              "total_duration": 53595201800,
+              "load_duration": 4975511900,
+              "prompt_eval_duration": 2080909999,
+              "eval_duration": 46519496000
+            },
+            "prediction_sha256": "07aba427ba208e1a259afea333ba1139b275d38c8e514d6a85b612c02802ea04"
+          },
+          "grade_wall_seconds": 95.159,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 29.347826086956523,
+            "full_av_pass_coverage": 29.347826086956523,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 2.5750420093536377,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "c2d4e1d539e419ec3920b83b14c47e2da033a8aed9660fe219ba3d77549334a2",
+          "execution_sha256": "c3cb5dc3ba718783642b09490b21fa2e3b8c44b7c34e4b5be1c2f9c898dddc03",
+          "request_sha256": "f9c18ad57ae322bff1b79dbc00224883d3b6c07a993de95de307268140ebe3c2"
+        },
+        "BR": {
+          "condition": "BR",
+          "task": "pvlib__pvlib-python-1072-3",
+          "expected_prompt_tokens": 8138,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 29.347826086956523,
+            "test_time": 2.4482321739196777,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BR",
+            "provider_http_status": 200,
+            "response_sha256": "81e11d4fe7a9cdc9b5ff090475174d0d2297f7bd3baa6691cbb24c99551e0741",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "length",
+              "prompt_tokens": 8138,
+              "generated_tokens": 4096,
+              "total_duration": 51299260400,
+              "load_duration": 4696872400,
+              "prompt_eval_duration": 1932203000,
+              "eval_duration": 44653563000
+            },
+            "prediction_sha256": "6f8929d567a75da7e2b10efa18db72de2539facd3084b4dd6c01c47e808d6fcf"
+          },
+          "grade_wall_seconds": 117.129,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 29.347826086956523,
+            "full_av_pass_coverage": 29.347826086956523,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 2.4482321739196777,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "ea1de0b2670ce0e7eb2ef7fd9974dec58844f4b8266b9033f8b3277be66b393a",
+          "execution_sha256": "51e726810addd4f42081a694eed1c26e66f9459bb40b84c46fb0fb838fb41d51",
+          "request_sha256": "bd6deb511ba590ad674cad629e97706326c0cd0051d7cffc8d5debb39038c560"
+        }
+      },
+      "directory": "case-1"
+    },
+    {
+      "task": "pydicom__pydicom-1139-14",
+      "order": [
+        "BK",
+        "BC",
+        "B0",
+        "BR"
+      ],
+      "attempts": {
+        "B0": {
+          "condition": "B0",
+          "task": "pydicom__pydicom-1139-14",
+          "expected_prompt_tokens": 7450,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 72.16748768472907,
+            "test_time": 0.6840455532073975,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "B0",
+            "provider_http_status": 200,
+            "response_sha256": "0758b956e63a9e1a42b28ea41a3066acbf09db2bdabcf3487df98ff077d27ffb",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "stop",
+              "prompt_tokens": 7450,
+              "generated_tokens": 1818,
+              "total_duration": 25622537900,
+              "load_duration": 4415844500,
+              "prompt_eval_duration": 1776069000,
+              "eval_duration": 19417914000
+            },
+            "prediction_sha256": "c7e1741985e65f26d4986482594ef37ad65bfbc010877c80bb905a41a44cee1d"
+          },
+          "grade_wall_seconds": 35.469,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 72.16748768472907,
+            "full_av_pass_coverage": 72.16748768472907,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 0.6840455532073975,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "b346de1fe1dca9553aa7792549d0c14324aae33991e42c27a6d014cd05ede58a",
+          "execution_sha256": "98512ddbe8a2b3587e9fe731fc0e6f0476bf3963ac14e0b967cf1aae67fa29f1",
+          "request_sha256": "2d8ba5ba7b21b44db2e5ec01a28ed25e4bd0ee7198da8195a5a46186f944d8ee"
+        },
+        "BK": {
+          "condition": "BK",
+          "task": "pydicom__pydicom-1139-14",
+          "expected_prompt_tokens": 8036,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 71.18226600985221,
+            "test_time": 0.6778249740600586,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BK",
+            "provider_http_status": 200,
+            "response_sha256": "e117cffb2fa83ed6a14895078e78412fde3cea539c7b838cded9c2c77163bd77",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "stop",
+              "prompt_tokens": 8036,
+              "generated_tokens": 3638,
+              "total_duration": 46201646000,
+              "load_duration": 4626261500,
+              "prompt_eval_duration": 1904159000,
+              "eval_duration": 39648945000
+            },
+            "prediction_sha256": "3d072bf3831dae241e9b221e03e5b43cff764c9f98278dfa81cf9500b5996434"
+          },
+          "grade_wall_seconds": 50.356,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 71.18226600985221,
+            "full_av_pass_coverage": 71.18226600985221,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 0.6778249740600586,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "a1ad38d3b6d08d3debbc92344c12d72b858a20a4a0753a77b733e976fc7be35c",
+          "execution_sha256": "392f780099cea8d1d2bbe654f755cd73c425338cb88b417594e7bf333cc077db",
+          "request_sha256": "9346d123007d29cfd0bf806cc170ec215c1a71ce497294642f92479095251911"
+        },
+        "BC": {
+          "condition": "BC",
+          "task": "pydicom__pydicom-1139-14",
+          "expected_prompt_tokens": 8497,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 78.07881773399015,
+            "test_time": 0.764836311340332,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BC",
+            "provider_http_status": 200,
+            "response_sha256": "4e472081ef300a4c5f37d32af20aae8dcbd799a1c8cd4875f59c7915109ada3c",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "stop",
+              "prompt_tokens": 8497,
+              "generated_tokens": 3464,
+              "total_duration": 44319449700,
+              "load_duration": 4636923100,
+              "prompt_eval_duration": 2014576000,
+              "eval_duration": 37639142000
+            },
+            "prediction_sha256": "59075d0c6b972b6938f011afd0a8a73a38ebcbb73d671c29d6102227e62761db"
+          },
+          "grade_wall_seconds": 50.529,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 78.07881773399015,
+            "full_av_pass_coverage": 78.07881773399015,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 0.764836311340332,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "8955f86884f248bf7e170f11dc87da36e89dfca8a19d544bed8ef84930916b89",
+          "execution_sha256": "b1918fe6a40670e5e1f91d52694f8c1236aa6652b42c5a9a366fb85843d5ba5c",
+          "request_sha256": "c4d7b3f0cbf66d755c28afe5e0c503a46745ffa70d847173ed2e774a9dae8423"
+        },
+        "BR": {
+          "condition": "BR",
+          "task": "pydicom__pydicom-1139-14",
+          "expected_prompt_tokens": 7928,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 78.81773399014779,
+            "test_time": 0.8370983600616455,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BR",
+            "provider_http_status": 200,
+            "response_sha256": "1f86425032c825529c37dbaef0efdc6a4a350a2ae7a37ce6fc8a467efea8e68a",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "stop",
+              "prompt_tokens": 7928,
+              "generated_tokens": 2561,
+              "total_duration": 34112205500,
+              "load_duration": 4681754300,
+              "prompt_eval_duration": 1861958000,
+              "eval_duration": 27546063000
+            },
+            "prediction_sha256": "c06a920e8135f96ad329dbd3a91f4add315e592358ebbf4f913d826a1b020308"
+          },
+          "grade_wall_seconds": 42.615,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 78.81773399014779,
+            "full_av_pass_coverage": 78.81773399014779,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 0.8370983600616455,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "ad64d739f4b45394473a15a215ab222cc37b4f6b79723f2af32682c659545f58",
+          "execution_sha256": "95afbe816d318999200b56141e2d0824b69ac6b375732ca09bb83039bd05daeb",
+          "request_sha256": "f55fbc19a6271958da5425679537fcac4dcdc1a59f210f1f488f1d4c4e24e375"
+        }
+      },
+      "directory": "case-2"
+    },
+    {
+      "task": "pylint-dev__astroid-1196-9",
+      "order": [
+        "BC",
+        "BR",
+        "BK",
+        "B0"
+      ],
+      "attempts": {
+        "B0": {
+          "condition": "B0",
+          "task": "pylint-dev__astroid-1196-9",
+          "expected_prompt_tokens": 41819,
+          "native": {
+            "tests_passed": false,
+            "tests_compiled": true,
+            "coverage": -1,
+            "test_time": 0.0,
+            "test_error": "PostprocessingError",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "B0",
+            "provider_http_status": 200,
+            "response_sha256": "d8aca66b846a0766463a2b1d04154c6d6c0f1f998dbfeca67e36840098ccce5c",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "length",
+              "prompt_tokens": 41819,
+              "generated_tokens": 4096,
+              "total_duration": 67438291200,
+              "load_duration": 4415486000,
+              "prompt_eval_duration": 11558314000,
+              "eval_duration": 51390537000
+            },
+            "prediction_sha256": "2a819da1f1962b333e2321e09db86b20e8238ab7a7a2031b81aa5a4fe900436e"
+          },
+          "grade_wall_seconds": 47.851,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 0,
+            "full_av_pass_coverage": -1,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": false,
+            "full_avg_pass_at_1": 0.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 0.0,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "fce6d9663fb2238ca80442a4b377ff0117a71e5d7bb9a3e368f9466c7c292322",
+          "execution_sha256": "7c0aa010f6e0a8c6c2022720b373e2ae550508173bfd5f1964448fd3b7c35f2e",
+          "request_sha256": "790352973599df1fb553edabbd5c64d2849d2aac54ed759bde66ab2ab663d7dd"
+        },
+        "BK": {
+          "condition": "BK",
+          "task": "pylint-dev__astroid-1196-9",
+          "expected_prompt_tokens": 42405,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 56.45645645645646,
+            "test_time": 1.052757978439331,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BK",
+            "provider_http_status": 200,
+            "response_sha256": "74e763e68c3b268b0b4df3d999a629b6417ddc1b8abcd3f2d1f54ab2d3e65d7c",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "length",
+              "prompt_tokens": 42405,
+              "generated_tokens": 4096,
+              "total_duration": 67527246800,
+              "load_duration": 4398367900,
+              "prompt_eval_duration": 11761266000,
+              "eval_duration": 51290699000
+            },
+            "prediction_sha256": "5f91c38b3961e027b0013ad483d6dbaa669f458f18191d32a9f248f2c56b6560"
+          },
+          "grade_wall_seconds": 85.412,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 56.45645645645646,
+            "full_av_pass_coverage": 56.45645645645646,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 1.052757978439331,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "d0410ede6262d553bdbd5482fa5141168a61664080cd3613d0a021cec6636033",
+          "execution_sha256": "7b2330fdb0105ea74864201af95aef2c9067dde6771fa80860cb4035d1592b78",
+          "request_sha256": "176f6b1e88c84f4239c1648199ce567d1012aa1abc113989824389b642c3ea1d"
+        },
+        "BC": {
+          "condition": "BC",
+          "task": "pylint-dev__astroid-1196-9",
+          "expected_prompt_tokens": 42866,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 57.65765765765766,
+            "test_time": 0.8947157859802246,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BC",
+            "provider_http_status": 200,
+            "response_sha256": "b6b40516271033e67e6e3ef1317c3081abfebb4cd446ef03e27c3397b2f023c9",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "length",
+              "prompt_tokens": 42866,
+              "generated_tokens": 4096,
+              "total_duration": 67783483600,
+              "load_duration": 4376837100,
+              "prompt_eval_duration": 11900751000,
+              "eval_duration": 51426927000
+            },
+            "prediction_sha256": "4527eeccad1336a6e61b4e43ea95b08670815eca0b04f99d3aaa44efabf46500"
+          },
+          "grade_wall_seconds": 54.791,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 57.65765765765766,
+            "full_av_pass_coverage": 57.65765765765766,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 0.8947157859802246,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "ead17c35817196895b8eaea2e6ae29bb02e7234d901f7a5be7ae9de5a2535df6",
+          "execution_sha256": "c82f9168696cf73ba0fdad186922aff94ca90f05cd272c759f54d7c438c12047",
+          "request_sha256": "d4c3238f3a51f458ceba2323f02104258e331427343d9fd59f40a45cfdaead51"
+        },
+        "BR": {
+          "condition": "BR",
+          "task": "pylint-dev__astroid-1196-9",
+          "expected_prompt_tokens": 42297,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 53.6036036036036,
+            "test_time": 1.0933711528778076,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BR",
+            "provider_http_status": 200,
+            "response_sha256": "0ab02f421b4ec7a4bdd63abc39e6a5f4895a593474aada7f7fcc48eed6cf0951",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "length",
+              "prompt_tokens": 42297,
+              "generated_tokens": 4096,
+              "total_duration": 67613430400,
+              "load_duration": 4415835100,
+              "prompt_eval_duration": 11731254000,
+              "eval_duration": 51390900000
+            },
+            "prediction_sha256": "658f618ad8e82b7ae441014c70c770167cbebf0dbeb99db0d58790df8565d58c"
+          },
+          "grade_wall_seconds": 70.254,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 53.6036036036036,
+            "full_av_pass_coverage": 53.6036036036036,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 1.0933711528778076,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "b62bca70d9fadccbef7f5ee9bb74be8aa68e9ff5cc8d3734ca3b154042323be1",
+          "execution_sha256": "8a161043f2aae6d0d2ce3e682a90f341fe6d0f5aac11dfaa05386f324e00b2e4",
+          "request_sha256": "1373daef8a85e2a7ab9630310965fe90ee5805904afa4109359fc753c544c963"
+        }
+      },
+      "directory": "case-3"
+    },
+    {
+      "task": "pyvista__pyvista-4315-10",
+      "order": [
+        "BR",
+        "B0",
+        "BC",
+        "BK"
+      ],
+      "attempts": {
+        "B0": {
+          "condition": "B0",
+          "task": "pyvista__pyvista-4315-10",
+          "expected_prompt_tokens": 7733,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 90.55793991416309,
+            "test_time": 2.2631916999816895,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "B0",
+            "provider_http_status": 200,
+            "response_sha256": "03962e91341e905c3a9b6b60dcba2dcc66ff78fd84a907deea3ffa28a3bc8f50",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "length",
+              "prompt_tokens": 7733,
+              "generated_tokens": 4096,
+              "total_duration": 50601001000,
+              "load_duration": 4456547500,
+              "prompt_eval_duration": 1839615000,
+              "eval_duration": 44291931000
+            },
+            "prediction_sha256": "fc26f315a20b538330af34942f456f21162cbc70731a5d82efd3dd07f0d960f3"
+          },
+          "grade_wall_seconds": 99.388,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 90.55793991416309,
+            "full_av_pass_coverage": 90.55793991416309,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 2.2631916999816895,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "32e1d6b73aa01b6062acc2236329cc89bfa1e68047b7978fa3f33f01bd394dd5",
+          "execution_sha256": "f1928c06e1f91d6bfcdfde8f81674a295d931dac449c366ecee767727948c50f",
+          "request_sha256": "022ac427ae1055b76f0706a0acfc69a21c2514bf01db341dca28e7d82bf3de8b"
+        },
+        "BK": {
+          "condition": "BK",
+          "task": "pyvista__pyvista-4315-10",
+          "expected_prompt_tokens": 8319,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 88.8412017167382,
+            "test_time": 2.357844352722168,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BK",
+            "provider_http_status": 200,
+            "response_sha256": "10cb9aa6d8efdfd4ef190e0d4f3db1267a83b1389db78d39581d619ba0be2d1e",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "length",
+              "prompt_tokens": 8319,
+              "generated_tokens": 4096,
+              "total_duration": 50903890100,
+              "load_duration": 4682173100,
+              "prompt_eval_duration": 1964121000,
+              "eval_duration": 44243855000
+            },
+            "prediction_sha256": "57a8935107bee7b3e5aae0bd7d286c83e2582dd638e569bb572ab120d9b3b548"
+          },
+          "grade_wall_seconds": 99.035,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 88.8412017167382,
+            "full_av_pass_coverage": 88.8412017167382,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 2.357844352722168,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "2ad5ce51eb7d456ef755beb9829623eae39264cbfea2e2fea09587aebecbce06",
+          "execution_sha256": "d723f206d206e69536315feabdb8b37aa150abb9d962357570cd0e2721c6df73",
+          "request_sha256": "e79a8faec4da136aa97451afb88cf3221809de97b8517172218a0c4d3ea1ec3a"
+        },
+        "BC": {
+          "condition": "BC",
+          "task": "pyvista__pyvista-4315-10",
+          "expected_prompt_tokens": 8780,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 86.26609442060087,
+            "test_time": 2.370938301086426,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BC",
+            "provider_http_status": 200,
+            "response_sha256": "3208031f34fab2b2d7bcb4eaf6f8b138af1ecc4f7204f13c014fbb735248aa8d",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "length",
+              "prompt_tokens": 8780,
+              "generated_tokens": 4096,
+              "total_duration": 50887406600,
+              "load_duration": 4430671700,
+              "prompt_eval_duration": 2080710999,
+              "eval_duration": 44350348000
+            },
+            "prediction_sha256": "38f0e30d6dd83da18595483bf9833c7f46cba797c28f2535dc3a0fa6677ac1ca"
+          },
+          "grade_wall_seconds": 109.614,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 86.26609442060087,
+            "full_av_pass_coverage": 86.26609442060087,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 2.370938301086426,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "7a3f97eda15840bca303f472da41d2ef1cf7c4c0b01c67cc509e47b5002925f6",
+          "execution_sha256": "fd2ae2b2062a6c7e9dcc004b9d68afc97818afcde8aa65f4bb30dececd11b4ca",
+          "request_sha256": "8f18575b107828b29b381ec12afa3dc155d11f09a818f633cf61d2ccde4fdd22"
+        },
+        "BR": {
+          "condition": "BR",
+          "task": "pyvista__pyvista-4315-10",
+          "expected_prompt_tokens": 8211,
+          "native": {
+            "tests_passed": true,
+            "tests_compiled": true,
+            "coverage": 80.68669527896996,
+            "test_time": 2.135622501373291,
+            "test_error": "Success",
+            "unfiltered_tests_passed": false,
+            "unfiltered_tests_compiled": true,
+            "mutation_score": -1,
+            "mutation_uncertainty": -1,
+            "mutation_num": -1
+          },
+          "model": {
+            "condition": "BR",
+            "provider_http_status": 200,
+            "response_sha256": "4937801ee011680fc7df8087ba1ac1fa9013a86ebb1b3bafb621b5069250c44e",
+            "status": "completed",
+            "metrics": {
+              "requested_model": "qwen3.5:9b",
+              "resolved_model": "qwen3.5:9b",
+              "finish_reason": "length",
+              "prompt_tokens": 8211,
+              "generated_tokens": 4096,
+              "total_duration": 50531600300,
+              "load_duration": 4363498500,
+              "prompt_eval_duration": 1943815000,
+              "eval_duration": 44210554000
+            },
+            "prediction_sha256": "0084be0571dac4572c0f61cab159aadf74341e3ca548c3de4cf42b60a8803fa1"
+          },
+          "grade_wall_seconds": 92.778,
+          "status": "native-measurement",
+          "publisher_summary": {
+            "full_av_coverage": 80.68669527896996,
+            "full_av_pass_coverage": 80.68669527896996,
+            "full_av_mutation_score": 0,
+            "full_av_pass_mutation_score": -1,
+            "full_pass_at_1": true,
+            "full_avg_pass_at_1": 1.0,
+            "full_unfiltered_pass_at_1": false,
+            "full_av_test_time": 2.135622501373291,
+            "full_av_mutation_uncertainty": -1,
+            "full_av_mutation_num": -1
+          },
+          "logs_sha256": "c633d8afc3cf25b03ec30777ac0129d34f956db7ecdd6d76512b09ce550017b5",
+          "execution_sha256": "26362706d8fea87e8b0ad9cf6d51f66c6f6925c939ba189001c0d9849f6c453c",
+          "request_sha256": "c17ac11ff0e3a1ebfc1a575eaa98904f1c70f7f296082f949473bb4d91483d24"
+        }
+      },
+      "directory": "case-4"
+    }
+  ]
+}

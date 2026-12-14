@@ -1220,6 +1220,7 @@
         "sha256": "7237008fb59ddf09655f0a160f7e3b5e3195887bc1d3993c6f3f646e381b9bf2"
       },
       "superseded_sources": [
+        "AGENTS.md",
         "CONTRIBUTING.md",
         "data/improved_skills_manifest.json",
         "docs/coverage.md",
@@ -1718,6 +1719,8 @@
         "sha256": "cfa94d48fb9713094a8c18a3e6cf5f19c37c337ebbf744d388629f3bc9348171"
       },
       "superseded_sources": [
+        "README.md",
+        "docs/README.md",
         "docs/development-history.md",
         "docs/development-status.md",
         "tests/test_catalog_reference_validation.py",
@@ -2974,7 +2977,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/improvement-plan.md"
       ]
     },
     {
@@ -3285,12 +3289,15 @@
         "sha256": "844dc9d56f9788206a8207879ebd3b1c5ede7c6a24c7d422554fd08257635632"
       },
       "superseded_sources": [
+        "AGENTS.md",
         "docs/development-handoff.md",
         "docs/installation.md",
         "docs/native-benchmark-controller.md",
         "pyproject.toml",
         "requirements-dev-lock.txt",
-        "requirements-lock.txt"
+        "requirements-lock.txt",
+        "tests/test_code_review_coverage.py",
+        "tools/report_code_review_coverage.py"
       ]
     },
     {
@@ -3394,6 +3401,7 @@
         "sha256": "0230c11993d1f2664b6c2ca2eb1745f5240040ca186d353f061a7086bab08137"
       },
       "superseded_sources": [
+        "docs/development-handoff.md",
         "docs/swt-bench.md"
       ]
     },
@@ -3416,6 +3424,15 @@
         "tests/test_skill_inventory.py",
         "tools/_trial_rpc.py",
         "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/gpu-workload-evaluation/review.json",
+        "sha256": "c0f8526370d41d1c9c0015da8dc608be7d96e9ea8c7148613141c9eb8333274b"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
       ]
     }
   ]

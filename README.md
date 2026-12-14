@@ -18,9 +18,9 @@
 **Security notice:** Avoid running the `ppt-master` local SVG editor until its
 [browser-origin issue](docs/ppt-master-security.md) has a qualified repair.
 
-Browse AI agent skills from pinned public GitHub sources. The collection
-pairs its catalog with scenarios built from real datasets and repositories.
-Results link to the run artifacts that support them.
+Find a skill for a specific task, inspect its source and load it in your agent.
+Each entry links to a pinned upstream revision. Maintained versions and packaging
+repairs are separate choices.
 
 ## Use the collection
 
@@ -30,10 +30,12 @@ Results link to the run artifacts that support them.
 
 ## Review the evidence
 
-The catalog records the source repository, path, selected ref, immutable
-commit, category and readiness for each entry. Repository and web discoveries
-are checked against local checkouts. Selection follows the source policy and
-locks. [Source policy](docs/source-policy.md) · [Methodology](docs/methodology.md)
+Start with the [test-generation comparison](artifacts/research/2026-12-14/testgeneval-contract-guidance/REPRODUCE.md)
+to see one model’s results with and without guidance. Check the
+unfiltered results first. A filtered score can exclude failing tests.
+A general advantage over an unguided agent remains unproven.
+
+[Source policy](docs/source-policy.md) · [Methodology](docs/methodology.md)
 
 | Collection snapshot | Count |
 | --- | ---: |
@@ -46,7 +48,7 @@ locks. [Source policy](docs/source-policy.md) · [Methodology](docs/methodology.
 | Experimental LLVM overlays | 2 |
 | External benchmark adapters with smoke artifacts | 14 |
 
-[Benchmark suite](docs/benchmarks.md) · [Benchmark results](docs/benchmark-results.md) · [Readiness and research](docs/README.md#evidence-and-references)
+[Benchmark suite](docs/benchmarks.md) · [Catalog checks](docs/benchmark-results.md) · [Readiness and research](docs/README.md#evidence-and-references)
 
 ## Contribute
 

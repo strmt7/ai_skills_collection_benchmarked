@@ -1,0 +1,287 @@
+{
+  "preceding_request_archives": {
+    "case-1": {
+      "study_directory": "testgeneval-pvlib-budget-study",
+      "archive_sha256": "6d3839a72db05ebaf50d5ff56671458b028053ac1be01a1b12f9bfe2396ec73a"
+    },
+    "case-2": {
+      "study_directory": "testgeneval-pydicom-budget-study",
+      "archive_sha256": "f522b4ad934ccc9591b19d63a53ee7d2b625ddeca6d813ad93e878e47ef0b162"
+    },
+    "case-3": {
+      "study_directory": "testgeneval-astroid-budget-study",
+      "archive_sha256": "5bfb1ecce95f6c3ca98bcd3cb22261346461b3729244682fffb0a058eebab4f0"
+    },
+    "case-4": {
+      "study_directory": "testgeneval-pyvista-budget-study",
+      "archive_sha256": "eaacd4c00fde49251851dc50400ace7f695da344f980b2098d70157b26b0a288"
+    }
+  },
+  "publisher_prompt_source": {
+    "publisher_revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d",
+    "path": "inference/configs/instruct_prompt.py",
+    "git_blob": "e6a9ab4eb497fd8fa13073083bb79769890219d6",
+    "native_inventory_sha256": "30a52a1ae1128989133b85cdc582a94afba02921e792b0a55319bd2ebb9dfc84",
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://github.com/facebookresearch/testgeneval/blob/67ea3ff37643b3078413d6e4fadaae00ce8d9e5d/LICENSE",
+    "publisher_license_sha256": "3711f963c05d0be80d53e5923308a6dee31b203da23435c9cfb7c7b6e4dd5e19"
+  },
+  "earlier_skill_sha256": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370",
+  "primary": "Original publisher unfiltered acceptance for each scheduled task-condition attempt.",
+  "missing_policy": "Retain the complete 16-slot roster. Report missing native measurements separately from native failures.",
+  "schema_version": 1,
+  "collection_base": "148e7e91d9773df0771b32d448fdbda325388c7a",
+  "study_registration_sha256": "2cb150f98efbd934bfcd688c711a4ec81369509e14a2139ab302bf288ca1d79a",
+  "original_frame_sha256": "19a85d6122e67e620acec1dd871adbfda0c815f0596a0b6e4e535ea916536edf",
+  "publisher_revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d",
+  "model": {
+    "name": "qwen3.5:9b",
+    "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+    "model_metadata": [
+      "general.architecture=qwen35",
+      "qwen35.context_length=262144"
+    ],
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "quantization": "Q4_K_M",
+    "native_think_options": null,
+    "stored_system_present": false
+  },
+  "provider_version": "0.40.22",
+  "publisher_parser": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "constants.py": "38602597875f9d36f858b7b3be5e41162fdfc7bbfbb3c770a237b0eb9380846a",
+    "swebench_utils.py": "51ecdb04c1846e631285e0c40a028f6a339f10198438ca06b4af235bc0bb8269"
+  },
+  "fresh_transport_controls": 36,
+  "publisher_calibration_replays": 4,
+  "maintained_skill_sha256": "c0e97be25166ffa803fde4f7dbfead005d519784b62013c1bb0e1c28a6a8b1bb",
+  "revised_skill_sha256": "fe4a60d4034ad039524825b9466cc3f0ec0e8182afaf2204cd5f152421314fa7",
+  "publisher_guidance_scope": "Text intervention through the original TestGenEval full-generation prompt and scoring lane.",
+  "mutation_scope": "The original acceptance and coverage lane uses SKIP_MUTATION. Mutation outcomes are unavailable in this study.",
+  "observations_sha256": "a360beac55db4103099a4e0dbb614763399988f6d120628faad5f7b8424ddd2e",
+  "member_sha256": {
+    "case-1/B0/publisher.eval.log": "85932a219b360c0870351c7d795604fd8583ab628aa17b6775c432d33c9cf22d",
+    "case-1/B0/response.json": "7da0a6d3c7fbd3e44477269f07792385c0e45848ab0150238b64c675c9b8e3d2",
+    "case-1/BC/publisher.eval.log": "c2d4e1d539e419ec3920b83b14c47e2da033a8aed9660fe219ba3d77549334a2",
+    "case-1/BC/response.json": "0c7b6ebf5d67306a564fa4384a0eb177fe6810873bea814b28d6517638c33c8e",
+    "case-1/BK/publisher.eval.log": "5ed0a778a89c006794709e0ce3b5ada8d28363908fbaeb3cc220e2d36b14c023",
+    "case-1/BK/response.json": "ff0e4c261d7916a0a7a1e29750046dfbe437ebde978c20408662f23099b3848d",
+    "case-1/BR/publisher.eval.log": "ea1de0b2670ce0e7eb2ef7fd9974dec58844f4b8266b9033f8b3277be66b393a",
+    "case-1/BR/response.json": "81e11d4fe7a9cdc9b5ff090475174d0d2297f7bd3baa6691cbb24c99551e0741",
+    "case-2/B0/publisher.eval.log": "b346de1fe1dca9553aa7792549d0c14324aae33991e42c27a6d014cd05ede58a",
+    "case-2/B0/response.json": "0758b956e63a9e1a42b28ea41a3066acbf09db2bdabcf3487df98ff077d27ffb",
+    "case-2/BC/publisher.eval.log": "8955f86884f248bf7e170f11dc87da36e89dfca8a19d544bed8ef84930916b89",
+    "case-2/BC/response.json": "4e472081ef300a4c5f37d32af20aae8dcbd799a1c8cd4875f59c7915109ada3c",
+    "case-2/BK/publisher.eval.log": "a1ad38d3b6d08d3debbc92344c12d72b858a20a4a0753a77b733e976fc7be35c",
+    "case-2/BK/response.json": "e117cffb2fa83ed6a14895078e78412fde3cea539c7b838cded9c2c77163bd77",
+    "case-2/BR/publisher.eval.log": "ad64d739f4b45394473a15a215ab222cc37b4f6b79723f2af32682c659545f58",
+    "case-2/BR/response.json": "1f86425032c825529c37dbaef0efdc6a4a350a2ae7a37ce6fc8a467efea8e68a",
+    "case-3/B0/publisher.eval.log": "fce6d9663fb2238ca80442a4b377ff0117a71e5d7bb9a3e368f9466c7c292322",
+    "case-3/B0/response.json": "d8aca66b846a0766463a2b1d04154c6d6c0f1f998dbfeca67e36840098ccce5c",
+    "case-3/BC/publisher.eval.log": "ead17c35817196895b8eaea2e6ae29bb02e7234d901f7a5be7ae9de5a2535df6",
+    "case-3/BC/response.json": "b6b40516271033e67e6e3ef1317c3081abfebb4cd446ef03e27c3397b2f023c9",
+    "case-3/BK/publisher.eval.log": "d0410ede6262d553bdbd5482fa5141168a61664080cd3613d0a021cec6636033",
+    "case-3/BK/response.json": "74e763e68c3b268b0b4df3d999a629b6417ddc1b8abcd3f2d1f54ab2d3e65d7c",
+    "case-3/BR/publisher.eval.log": "b62bca70d9fadccbef7f5ee9bb74be8aa68e9ff5cc8d3734ca3b154042323be1",
+    "case-3/BR/response.json": "0ab02f421b4ec7a4bdd63abc39e6a5f4895a593474aada7f7fcc48eed6cf0951",
+    "case-4/B0/publisher.eval.log": "32e1d6b73aa01b6062acc2236329cc89bfa1e68047b7978fa3f33f01bd394dd5",
+    "case-4/B0/response.json": "03962e91341e905c3a9b6b60dcba2dcc66ff78fd84a907deea3ffa28a3bc8f50",
+    "case-4/BC/publisher.eval.log": "7a3f97eda15840bca303f472da41d2ef1cf7c4c0b01c67cc509e47b5002925f6",
+    "case-4/BC/response.json": "3208031f34fab2b2d7bcb4eaf6f8b138af1ecc4f7204f13c014fbb735248aa8d",
+    "case-4/BK/publisher.eval.log": "2ad5ce51eb7d456ef755beb9829623eae39264cbfea2e2fea09587aebecbce06",
+    "case-4/BK/response.json": "10cb9aa6d8efdfd4ef190e0d4f3db1267a83b1389db78d39581d619ba0be2d1e",
+    "case-4/BR/publisher.eval.log": "c633d8afc3cf25b03ec30777ac0129d34f956db7ecdd6d76512b09ce550017b5",
+    "case-4/BR/response.json": "4937801ee011680fc7df8087ba1ac1fa9013a86ebb1b3bafb621b5069250c44e"
+  },
+  "source_research": [
+    {
+      "url": "https://arxiv.org/abs/2410.00752",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_sha256": "d18fc2db19f85150ccac1e0d066c194f7df9f64505e865576b110cfdd35709b2",
+      "metadata_sha256": "2215eff8264a903cec615285c6e31a3bac38b2f81dda20c6023ab6c68ed668bb",
+      "scope_reviewed": true,
+      "applicable_finding": "Execution reasoning and assertion errors matter in full test authoring. Examine acceptance separately from coverage."
+    },
+    {
+      "url": "https://docs.pytest.org/en/stable/how-to/unittest.html",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_sha256": "7a9a3ca625966a916130d7049e1630cd2511540e273576449f47e83303ce1169",
+      "metadata_sha256": "2cc6fdb81e74b2790e82f0924ad7a9c4acdb9d7c0c4721ecfc156e65b77f9800",
+      "scope_reviewed": true,
+      "applicable_finding": "Use the project's existing test discovery rules. TestCase methods do not accept ordinary pytest fixture injection."
+    }
+  ],
+  "context_tokenizer": {
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "version": "0.23.3",
+    "historical_controls": 12
+  },
+  "initial_eligible_attempts": 16,
+  "case_bindings": [
+    {
+      "task": "pvlib__pvlib-python-1072-3",
+      "directory": "case-1",
+      "context_tokens": 32768,
+      "serial_order": [
+        "B0",
+        "BK",
+        "BR",
+        "BC"
+      ],
+      "plan_sha256": "0ff1db4708d828d9323a2533fd0fabca0d45e350206f09ff7fead530785072b7",
+      "native_control": {
+        "log_sha256": "9dcd010d57e222585221d4b14c1396ce1c894b8de86a9fc356922e6852346701",
+        "image": "docker.io/aorwall/swe-bench-pvlib_pvlib-python-testbed@sha256:60d902b7b7d5e466283766d8a0c040b096e159837e6ff8277fbe94f4d150ecb6",
+        "launcher_sha256": "1def65dfa622db624c2384eb90b441c1e56fd6fddbeb7321244e7940a5433e07",
+        "setup_seal_sha256": "19d72667a4e83b3d9e1e1b50de1d5e4ebb8eff1a282e7cf0f5a18d46211eca72",
+        "control_sha256": "f5e1b45850b76303b4e0d8a9341226994a8708baa33632b1378775af2e00e4d5",
+        "publisher_revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d"
+      },
+      "graded_image_cleanup": {
+        "initial_ref_present": false,
+        "initial_config_present": false,
+        "owned_reference_removed": true,
+        "image": "docker.io/aorwall/swe-bench-pvlib_pvlib-python-testbed@sha256:60d902b7b7d5e466283766d8a0c040b096e159837e6ff8277fbe94f4d150ecb6",
+        "compressed_layer_bytes": 1488524257
+      }
+    },
+    {
+      "task": "pydicom__pydicom-1139-14",
+      "directory": "case-2",
+      "context_tokens": 32768,
+      "serial_order": [
+        "BK",
+        "BC",
+        "B0",
+        "BR"
+      ],
+      "plan_sha256": "618e93f25f53314e807e18d997c1cb400812b5e0bfa280b857b1bf5c299c2d9d",
+      "native_control": {
+        "log_sha256": "4df6189121e37c3bb24d46e4f89703628614d32d5d18abfd731eb35afb49262b",
+        "image": "docker.io/aorwall/swe-bench-pydicom_pydicom-testbed@sha256:24a533016b652ddec2529b86bdef1bb4a93f8e415f05ab73bfe79b0011c78f26",
+        "launcher_sha256": "f4017da561638488073c7a0c9edd5525431f7f9fc1bd3f6976cb965e18c37c67",
+        "setup_seal_sha256": "a100db00dea5bec81d715ec678f87fb0002f7e22112b3243b3e9d15b85c2030c",
+        "control_sha256": "739eb2dbb7e47bcf63383ee30d462df4de885213ad41fa7f76792ff1d435d58e",
+        "publisher_revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d"
+      },
+      "graded_image_cleanup": {
+        "initial_ref_present": false,
+        "initial_config_present": false,
+        "owned_reference_removed": true,
+        "image": "docker.io/aorwall/swe-bench-pydicom_pydicom-testbed@sha256:24a533016b652ddec2529b86bdef1bb4a93f8e415f05ab73bfe79b0011c78f26",
+        "compressed_layer_bytes": 1344943557
+      }
+    },
+    {
+      "task": "pylint-dev__astroid-1196-9",
+      "directory": "case-3",
+      "context_tokens": 53248,
+      "serial_order": [
+        "BC",
+        "BR",
+        "BK",
+        "B0"
+      ],
+      "plan_sha256": "3a802fedf2afad2425f25eee797db2b049af646dd7ae77dfe67730ef050eb2ec",
+      "native_control": {
+        "log_sha256": "8a4cbcf45c5ab675a13ab905c8a41bbf00bdbf9ef0475a4a016c87fbd7484a82",
+        "image": "docker.io/aorwall/swe-bench-pylint-dev_astroid-testbed@sha256:56bbccb1223db239954d51cf9194490fa0aa25d395da96f108dd478bc21fcfd2",
+        "launcher_sha256": "a763a8e67a7faa24d511fa8ed7167d71f4f50242b68ecf5e8c8057b9687f1fda",
+        "setup_seal_sha256": "6aa4089113743df83025182dc6b1594db6fd32415a2ea39c4741595a0e37f94c",
+        "control_sha256": "4b84ae821c0555469425b428904bbefbeb3e32a9b27e94e03e8457f1ed01ff94",
+        "publisher_revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d"
+      },
+      "graded_image_cleanup": {
+        "initial_ref_present": false,
+        "initial_config_present": false,
+        "owned_reference_removed": true,
+        "image": "docker.io/aorwall/swe-bench-pylint-dev_astroid-testbed@sha256:56bbccb1223db239954d51cf9194490fa0aa25d395da96f108dd478bc21fcfd2",
+        "compressed_layer_bytes": 770421787
+      }
+    },
+    {
+      "task": "pyvista__pyvista-4315-10",
+      "directory": "case-4",
+      "context_tokens": 32768,
+      "serial_order": [
+        "BR",
+        "B0",
+        "BC",
+        "BK"
+      ],
+      "plan_sha256": "2d29385f4d4c02129064a0cdd91c35c78e60f67c82bca68c39d5a0581278559b",
+      "native_control": {
+        "log_sha256": "fef844df1e4003b25bbf84f0014bdc5c3b3388f502571a8bfa8e8342216ef4bf",
+        "image": "docker.io/aorwall/swe-bench-pyvista_pyvista-testbed@sha256:d17960ca1c5fd0d522a7af93828c1401defb5ab7688ecc32d87f604c369ff6be",
+        "launcher_sha256": "a763a8e67a7faa24d511fa8ed7167d71f4f50242b68ecf5e8c8057b9687f1fda",
+        "setup_seal_sha256": "c684b361e3b9d2e908816b756d97bd4651717e5288d75c6d3ce3f9d7829b145c",
+        "control_sha256": "cf34e259c5100c01666d40209c6f9271b7ec851240f651b1f462a4bfa337a367",
+        "publisher_revision": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d"
+      },
+      "graded_image_cleanup": {
+        "initial_ref_present": false,
+        "initial_config_present": false,
+        "owned_reference_removed": true,
+        "image": "docker.io/aorwall/swe-bench-pyvista_pyvista-testbed@sha256:d17960ca1c5fd0d522a7af93828c1401defb5ab7688ecc32d87f604c369ff6be",
+        "compressed_layer_bytes": 1801490496
+      }
+    }
+  ],
+  "historical_prediction_diagnostics": [
+    {
+      "task": "pvlib__pvlib-python-1072-3",
+      "condition": "B0",
+      "prior_request_sha256": "6b0b84575d2dc51542f0dc3b0a460385453ba14d661b2a7de89a2cd4c62d02e9",
+      "exact_prediction_reproduced": true
+    },
+    {
+      "task": "pvlib__pvlib-python-1072-3",
+      "condition": "BK",
+      "prior_request_sha256": "5bdc9f546bfa60b0fd6cc90ee5ed10976f2884f87b1ad77c3c4f6be22b5f532d",
+      "exact_prediction_reproduced": true
+    },
+    {
+      "task": "pydicom__pydicom-1139-14",
+      "condition": "BK",
+      "prior_request_sha256": "9346d123007d29cfd0bf806cc170ec215c1a71ce497294642f92479095251911",
+      "exact_prediction_reproduced": true
+    },
+    {
+      "task": "pydicom__pydicom-1139-14",
+      "condition": "B0",
+      "prior_request_sha256": "2d8ba5ba7b21b44db2e5ec01a28ed25e4bd0ee7198da8195a5a46186f944d8ee",
+      "exact_prediction_reproduced": true
+    },
+    {
+      "task": "pylint-dev__astroid-1196-9",
+      "condition": "BK",
+      "prior_request_sha256": "176f6b1e88c84f4239c1648199ce567d1012aa1abc113989824389b642c3ea1d",
+      "exact_prediction_reproduced": true
+    },
+    {
+      "task": "pylint-dev__astroid-1196-9",
+      "condition": "B0",
+      "prior_request_sha256": "790352973599df1fb553edabbd5c64d2849d2aac54ed759bde66ab2ab663d7dd",
+      "exact_prediction_reproduced": true
+    },
+    {
+      "task": "pyvista__pyvista-4315-10",
+      "condition": "B0",
+      "prior_request_sha256": "022ac427ae1055b76f0706a0acfc69a21c2514bf01db341dca28e7d82bf3de8b",
+      "exact_prediction_reproduced": true
+    },
+    {
+      "task": "pyvista__pyvista-4315-10",
+      "condition": "BK",
+      "prior_request_sha256": "e79a8faec4da136aa97451afb88cf3221809de97b8517172218a0c4d3ea1ec3a",
+      "exact_prediction_reproduced": true
+    }
+  ],
+  "analysis_rule": "Compare candidate with each matched baseline at task level. Protect acceptance before considering resource gains. Report the small exposed cohort descriptively.",
+  "advance_rule": "A complete paired frame, no observed unfiltered regression versus either unguided or Karpathy, and an unfiltered win versus each are required to advance this revision based on this study."
+}

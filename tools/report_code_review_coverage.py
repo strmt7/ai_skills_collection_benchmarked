@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import argparse
 import ast
+import codecs
 import hashlib
 import json
 import re
 import subprocess
+import sys
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -82,17 +84,6 @@ SOURCE_NAMES = frozenset(
 def _git(root: Path, *args: str) -> bytes:
     """Read an exact Git result from the supplied checkout."""
     return subprocess.check_output(["git", "-C", str(root), *args], timeout=30)
-
-
-def _text_lines(data: bytes) -> int | None:
-    """Count physical UTF-8 lines or return None for non-text data."""
-    if b"\0" in data:
-        return None
-    try:
-        data.decode("utf-8")
-    except UnicodeError:
-        return None
-    return data.count(b"\n") + int(bool(data and not data.endswith(b"\n")))
 
 
 def review_ranges(root: Path, commit: str) -> dict[str, list[tuple[str, int, int]]]:
@@ -251,8 +242,10 @@ def _git_blobs(root: Path, purpose: str) -> Iterator[subprocess.Popen[bytes]]:
             raise ValueError(f"Git did not complete the {purpose}")
 
 
-def _read_blob(worker: subprocess.Popen[bytes], name: str, reference: str, *, exact_oid: bool = True) -> bytes:
-    """Read and validate a single Git batch response for an object or revision path."""
+def _blob_chunks(
+    worker: subprocess.Popen[bytes], name: str, reference: str, *, exact_oid: bool = True
+) -> Iterator[bytes]:
+    """Drain one framed Git response, including the delimiter after the last byte."""
     assert worker.stdin is not None and worker.stdout is not None
     if "\n" in reference or "\0" in reference:
         raise ValueError(f"Invalid Git object reference for {name}")
@@ -268,11 +261,48 @@ def _read_blob(worker: subprocess.Popen[bytes], name: str, reference: str, *, ex
     observed, _, length = parts
     if exact_oid and observed != request:
         raise ValueError(f"Git returned different object bytes for {name}")
-    size = int(length)
-    data = worker.stdout.read(size)
-    if len(data) != size or worker.stdout.read(1) != b"\n":
+    remaining = int(length)
+    while remaining:
+        chunk = worker.stdout.read(min(remaining, 256 * 1024))
+        if not chunk:
+            raise ValueError(f"Truncated Git object for {name}")
+        remaining -= len(chunk)
+        yield chunk
+    if worker.stdout.read(1) != b"\n":
         raise ValueError(f"Git returned different object bytes for {name}")
-    return data
+
+
+def _read_blob(worker: subprocess.Popen[bytes], name: str, reference: str, *, exact_oid: bool = True) -> bytes:
+    """Collect a document whose parser requires the complete payload."""
+    return b"".join(_blob_chunks(worker, name, reference, exact_oid=exact_oid))
+
+
+def _measure(chunks: Iterator[bytes], *, fingerprint: bool) -> tuple[int, int | None, str]:
+    """Measure a blob in bounded memory, even after finding non-text bytes."""
+    decoder = codecs.getincrementaldecoder("utf-8")()
+    hasher = hashlib.sha256() if fingerprint else None
+    size = lines = 0
+    is_text = True
+    trailing = False
+    for chunk in chunks:
+        size += len(chunk)
+        if hasher is not None:
+            hasher.update(chunk)
+        if is_text:
+            try:
+                is_text = b"\0" not in chunk
+                if is_text:
+                    decoder.decode(chunk)
+                    lines += chunk.count(b"\n")
+                    trailing = not chunk.endswith(b"\n")
+            except UnicodeDecodeError:
+                is_text = False
+    if is_text:
+        try:
+            decoder.decode(b"", final=True)
+        except UnicodeDecodeError:
+            is_text = False
+    return size, lines + trailing if is_text else None, hasher.hexdigest() if hasher is not None else ""
 
 
 def census(
@@ -283,6 +313,7 @@ def census(
     include_reviews: bool = False,
     summary: bool = False,
     review_breakdown: bool = False,
+    review_queue: bool = False,
 ) -> dict[str, Any]:
     """Inventory files and optionally compare recorded reviews at a commit.
 
@@ -301,6 +332,9 @@ def census(
     review_breakdown : bool
         With include_reviews, separate recognized source from other reviewed
         text, while retaining the existing all-text review totals.
+    review_queue : bool
+        Include all file identities, exact unreviewed line intervals, and the
+        breakdown without additional passes over the tracked objects.
 
     Returns
     -------
@@ -314,6 +348,12 @@ def census(
     subprocess.SubprocessError
         If Git cannot read the selected commit and its objects.
     """
+    if type(review_queue) is not bool:
+        raise ValueError("Review queue must be a boolean")
+    if review_queue:
+        if summary:
+            raise ValueError("A review queue requires individual files")
+        include_files = include_reviews = review_breakdown = True
     if type(review_breakdown) is not bool or (review_breakdown and not include_reviews):
         raise ValueError("Review breakdown requires matching review counts")
     commit = _resolve_commit(root, revision)
@@ -321,10 +361,14 @@ def census(
     by_directory: dict[str, Counter[str]] = defaultdict(Counter)
     contents: dict[str, tuple[int, int | None, str]] = {}
     ranges = review_ranges(root, commit) if include_reviews else {}
-    reviewed_blobs = {oid for name, _, kind, oid in objects if kind == "blob" and name in ranges}
+    reviewed_blobs = (
+        {oid for name, _, kind, oid in objects if kind == "blob" and name in ranges}
+        if ranges and not review_queue
+        else set()
+    )
     reviewed = {}
     recognized_reviewed: set[str] = set()
-    files = []
+    files: list[dict[str, Any]] = []
     with _git_blobs(root, "exact source inventory") as worker:
         for name, mode, kind, oid in objects:
             path = PurePosixPath(name)
@@ -334,11 +378,8 @@ def census(
                 tally["other_paths"] += 1
                 continue
             if oid not in contents:
-                data = _read_blob(worker, name, oid)
-                contents[oid] = (
-                    len(data),
-                    _text_lines(data),
-                    hashlib.sha256(data).hexdigest() if oid in reviewed_blobs else "",
+                contents[oid] = _measure(
+                    _blob_chunks(worker, name, oid), fingerprint=review_queue or oid in reviewed_blobs
                 )
             size, lines, digest = contents[oid]
             source = _is_source(path, mode)
@@ -349,23 +390,30 @@ def census(
                 if source:
                     tally["source_files"] += 1
                     tally["source_lines"] += lines
-            if lines is not None and name in ranges:
-                matched = covered_lines(ranges[name], digest, lines)
+            gaps = None
+            if lines is not None and (review_queue or name in ranges):
+                records = ranges.get(name, [])
+                if review_queue:
+                    gaps = [list(pair) for pair in _unreviewed_ranges(records, digest, lines)]
+                    matched = lines - sum(last - first + 1 for first, last in gaps)
+                else:
+                    matched = covered_lines(records, digest, lines)
                 if matched:
                     reviewed[name] = {"lines": matched, "source_lines": lines, "complete": matched == lines}
                     if review_breakdown and source:
                         recognized_reviewed.add(name)
             if include_files:
-                files.append(
-                    {
-                        "path": name,
-                        "git_blob": oid,
-                        "mode": mode,
-                        "bytes": size,
-                        "lines": lines,
-                        "source_or_build_configuration": source and lines is not None,
-                    }
-                )
+                row: dict[str, Any] = {
+                    "path": name,
+                    "git_blob": oid,
+                    "mode": mode,
+                    "bytes": size,
+                    "lines": lines,
+                    "source_or_build_configuration": source and lines is not None,
+                }
+                if review_queue:
+                    row.update(sha256=digest, unreviewed_ranges=gaps)
+                files.append(row)
     report = {
         "schema_version": 1,
         "baseline_revision": commit,
@@ -466,11 +514,9 @@ def review_gaps(
                 return None
             if not include_other_text and not _is_source(PurePosixPath(name), mode):
                 return None
-            data = _read_blob(worker, name, oid)
-            lines = _text_lines(data)
+            _, lines, digest = _measure(_blob_chunks(worker, name, oid), fingerprint=True)
             if not lines:
                 return None
-            digest = hashlib.sha256(data).hexdigest()
             gaps = list(_unreviewed_ranges(ranges.get(name, []), digest, lines))
             if not gaps:
                 return None
@@ -594,19 +640,13 @@ def callable_census(revision: str, *, root: Path = ROOT, summary: bool = False) 
     return result
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Print the selected committed inventory and its requested detail.
-
-    Parameters
-    ----------
-    argv : list[str] or None
-        Command arguments without the script name. None reads the process
-        argument list.
+def build_parser() -> argparse.ArgumentParser:
+    """Build the committed review inventory command.
 
     Returns
     -------
-    int
-        Zero for a report or one for unreadable or inconsistent inputs.
+    argparse.ArgumentParser
+        Parser for counts, review queues, callable contracts and scoped gaps.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", default="HEAD", help="Git revision to inspect")
@@ -629,7 +669,30 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--include-other-text", action="store_true", help="Include guides and other tracked UTF-8 text in review gaps"
     )
+    report_type.add_argument(
+        "--review-queue", action="store_true", help="Report every tracked blob, SHA-256 and uncovered line intervals"
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Print the selected committed inventory and its requested detail.
+
+    Parameters
+    ----------
+    argv : list[str] or None
+        Command arguments without the script name. None reads the process
+        argument list.
+
+    Returns
+    -------
+    int
+        Zero for a report or one for unreadable or inconsistent inputs.
+    """
+    parser = build_parser()
     args = parser.parse_args(argv)
+    if args.review_queue and (args.summary or args.files or args.review_breakdown):
+        parser.error("--review-queue includes files and a review breakdown")
     if args.review_gaps is not None and (args.files or args.summary):
         parser.error("--review-gaps has its own page format")
     if args.review_gaps is None:
@@ -659,11 +722,13 @@ def main(argv: list[str] | None = None) -> int:
                 include_reviews=args.reviewed,
                 summary=args.summary,
                 review_breakdown=args.review_breakdown,
+                review_queue=args.review_queue,
             )
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         print(json.dumps({"errors": [str(error)]}))
         return 1
-    print(json.dumps(result, indent=2))
+    json.dump(result, sys.stdout, indent=2)
+    print()
     return 0
 
 
