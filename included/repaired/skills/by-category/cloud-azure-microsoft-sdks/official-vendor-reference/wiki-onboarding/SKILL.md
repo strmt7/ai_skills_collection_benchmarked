@@ -17,7 +17,7 @@ Before generating any guides, you MUST determine the source repository context:
 
 1. **Check for git remote**: Run `git remote get-url origin` to detect if a remote exists
 2. **Ask the user**: _"Is this a local-only repository, or do you have a source repository URL (e.g., GitHub, Azure DevOps)?"_
-   - Remote URL provided → store as `REPO_URL`, use **linked citations**: `file:line (unavailable local link target: `REPO_URL/blob/BRANCH/file#Lline`)`
+   - Remote URL provided → store as `REPO_URL`, use **linked citations**: `[file:line](REPO_URL/blob/BRANCH/file#Lline)`
    - Local-only → use **local citations**: `(file_path:line_number)`
 3. **Determine default branch**: Run `git rev-parse --abbrev-ref HEAD`
 4. **Do NOT proceed** until source repo context is resolved
@@ -49,10 +49,10 @@ A landing page with:
 
 | Guide | Audience | What You'll Learn | Time |
 |-------|----------|-------------------|------|
-| Contributor Guide (unavailable local link target: `./contributor-guide.md`) | New contributors with Python/JS experience | Setup, first PR, codebase patterns | ~30 min |
-| Staff Engineer Guide (unavailable local link target: `./staff-engineer-guide.md`) | Staff/principal engineers | Architecture, design decisions, system boundaries | ~45 min |
-| Executive Guide (unavailable local link target: `./executive-guide.md`) | VP/directors of engineering | Capabilities, risks, team topology, investment thesis | ~20 min |
-| Product Manager Guide (unavailable local link target: `./product-manager-guide.md`) | Product managers | Features, user journeys, constraints, data model | ~20 min |
+| Contributor Guide (unavailable local link target: ./contributor-guide.md) | New contributors with Python/JS experience | Setup, first PR, codebase patterns | ~30 min |
+| Staff Engineer Guide (unavailable local link target: ./staff-engineer-guide.md) | Staff/principal engineers | Architecture, design decisions, system boundaries | ~45 min |
+| Executive Guide (unavailable local link target: ./executive-guide.md) | VP/directors of engineering | Capabilities, risks, team topology, investment thesis | ~20 min |
+| Product Manager Guide (unavailable local link target: ./product-manager-guide.md) | Product managers | Features, user journeys, constraints, data model | ~20 min |
 
 ## Language Detection
 

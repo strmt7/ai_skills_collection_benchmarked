@@ -23,7 +23,7 @@ Before generating any page, you MUST determine the source repository context:
 
 1. **Check for git remote**: Run `git remote get-url origin` to detect if a remote exists
 2. **Ask the user**: _"Is this a local-only repository, or do you have a source repository URL (e.g., GitHub, Azure DevOps)?"_
-   - Remote URL provided → store as `REPO_URL`, use **linked citations**: `file:line (unavailable local link target: `REPO_URL/blob/BRANCH/file#Lline`)`
+   - Remote URL provided → store as `REPO_URL`, use **linked citations**: `[file:line](REPO_URL/blob/BRANCH/file#Lline)`
    - Local-only → use **local citations**: `(file_path:line_number)`
 3. **Determine default branch**: Run `git rev-parse --abbrev-ref HEAD`
 4. **Do NOT proceed** until source repo context is resolved
@@ -66,9 +66,9 @@ description: "One-line description"
 
 ### Citations
 - Every non-trivial claim needs a citation with the resolved format:
-  - **Remote repo**: `src/path/file.ts:42 (unavailable local link target: `REPO_URL/blob/BRANCH/src/path/file.ts#L42`)`
+  - **Remote repo**: `[src/path/file.ts:42](REPO_URL/blob/BRANCH/src/path/file.ts#L42)`
   - **Local repo**: `(src/path/file.ts:42)`
-  - **Line ranges**: `src/path/file.ts:42-58 (unavailable local link target: `REPO_URL/blob/BRANCH/src/path/file.ts#L42-L58`)`
+  - **Line ranges**: `[src/path/file.ts:42-58](REPO_URL/blob/BRANCH/src/path/file.ts#L42-L58)`
 - Minimum 5 different source files cited per page
 - If evidence is missing: `(Unknown – verify in path/to/check)`
 - **Mermaid diagrams**: Add a `<!-- Sources: file_path:line, file_path:line -->` comment block immediately after each diagram
@@ -85,19 +85,19 @@ description: "One-line description"
 - **Progressive disclosure**: Start with the big picture, then drill into specifics — don't front-load details
 
 ### Cross-References Between Wiki Pages
-- **Inline links**: When mentioning a concept, component, or pattern covered on another wiki page, link to it inline using relative Markdown links: `Component Name (unavailable local link target: `../NN-section/page-name.md`)` or `Section Title (unavailable local link target: `../NN-section/page-name.md#heading-anchor`)`
+- **Inline links**: When mentioning a concept, component, or pattern covered on another wiki page, link to it inline using relative Markdown links: `[Component Name](../NN-section/page-name.md)` or `[Section Title](../NN-section/page-name.md#heading-anchor)`
 - **Related Pages section**: End every page with a "Related Pages" section listing connected wiki pages:
   ```markdown
   ## Related Pages
 
   | Page | Relationship |
   |------|-------------|
-  | Authentication (unavailable local link target: `../02-architecture/authentication.md`) | Handles token validation used by this API |
-  | Data Models (unavailable local link target: `../03-data-layer/models.md`) | Defines the entities processed here |
-  | Contributor Guide (unavailable local link target: `../onboarding/contributor-guide.md`) | Setup instructions for this module |
+  | [Authentication](../02-architecture/authentication.md) | Handles token validation used by this API |
+  | [Data Models](../03-data-layer/models.md) | Defines the entities processed here |
+  | [Contributor Guide](../onboarding/contributor-guide.md) | Setup instructions for this module |
   ```
 - **Link format**: Use relative paths from the current file — VitePress resolves `.md` links to routes automatically
-- **Anchor links**: Link to specific sections with `#kebab-case-heading` anchors (e.g., `error handling (unavailable local link target: `../02-architecture/overview.md#error-handling`)`)
+- **Anchor links**: Link to specific sections with `#kebab-case-heading` anchors (e.g., `[error handling](../02-architecture/overview.md#error-handling)`)
 - **Bidirectional where possible**: If page A links to page B, page B should link back to page A
 
 ### VitePress Compatibility

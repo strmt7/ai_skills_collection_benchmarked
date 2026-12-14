@@ -143,7 +143,7 @@ Rules:
 - Write in active voice, short sentences, contractions allowed
 - Do not use: incredible, amazing, leveraging, game-changing, delve, groundbreaking, cutting-edge, revolutionize
 - No em dashes, no semicolons, no hashtags
-- Include Source: Name (unavailable local link target: `URL`) attribution after each major claim
+- Include [Source: Name](URL) attribution after each major claim
 - Output plain text with HTML heading tags only (no markdown asterisks)
 ```
 

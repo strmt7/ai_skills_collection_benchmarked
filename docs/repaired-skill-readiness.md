@@ -1,8 +1,16 @@
-# Repaired Skill Readiness
+# Repaired skills and historical readiness
 
-This report covers separate repaired overlays for runtime-readiness failures. It does not modify the immutable source mirrors and does not erase the original failing artifacts.
+These overlays preserve a copy of the original instructions. Choose a skill by its source ID, open the overlay’s `repair.json` and check its source revision and actions before use.
 
-## Summary
+Version 2 records restore examples that the earlier repair treated as links. These revisions are unscored. Review their example targets for placeholders or required inputs. Use the [original findings](skill-risk-findings.md) when assessing the source.
+
+Run `python tools/create_repaired_skill_overlays.py --check --json` from a prepared checkout to verify the retained sources, current instructions and repair records.
+
+To check the Markdown repair rules independently, save the [CommonMark 0.31.2 examples](https://spec.commonmark.org/0.31.2/spec.json) outside the checkout. Run `python tools/qualify_markdown_links.py --corpus <path-to-spec.json> --json`. The tool verifies the downloaded file before comparing rendered code and destinations. Complex links that cannot be changed safely remain in the document for review.
+
+## Historical packaging checks
+
+The table and both manifest copies describe the recorded run only. Its checker could pass after rewriting a code sample. The scores do not establish that an example executes or that an agent performs better.
 
 - Run: `2026-04-19-runtime-failure-repairs`
 - Repaired overlays: `34`
@@ -10,7 +18,7 @@ This report covers separate repaired overlays for runtime-readiness failures. It
 - Repaired readiness failed: `0`
 - Average repaired score: `100.0`
 
-## Results
+## Recorded results
 
 | Skill | Original failures | Repaired verdict | Repaired score | Actions | Artifact |
 |---|---|---|---:|---:|---|
@@ -49,6 +57,6 @@ This report covers separate repaired overlays for runtime-readiness failures. It
 | `varnan-tech-opendirectory-packages-cli-skills-newsletter-digest-skill-md` | local_markdown_links_resolve | `passed` | 100.0 | 1 | `artifacts/repaired-skill-readiness/2026-04-19-runtime-failure-repairs/varnan-tech-opendirectory-packages-cli-skills-newsletter-digest-skill-md/communication-productivity-and-support-enron-email/artifact.json` |
 | `varnan-tech-opendirectory-packages-cli-skills-reddit-icp-monitor-skill-md` | local_markdown_links_resolve | `passed` | 100.0 | 1 | `artifacts/repaired-skill-readiness/2026-04-19-runtime-failure-repairs/varnan-tech-opendirectory-packages-cli-skills-reddit-icp-monitor-skill-md/devops-cloud-and-operations-kubernetes-examples/artifact.json` |
 
-## Use Policy
+## Original sources
 
 Use `included/repaired/skills/` only when an explicit repaired-overlay workflow is desired. The original mirrors remain the audit baseline under `included/skills/`.

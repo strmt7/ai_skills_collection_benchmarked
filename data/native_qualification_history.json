@@ -2036,6 +2036,7 @@
         "docs/skill-improvement-method.md",
         "tests/test_coverage_bundle.py",
         "tests/test_package_skills.py",
+        "tools/create_repaired_skill_overlays.py",
         "tools/package_skills.py",
         "tools/validate_coverage_bundle.py"
       ]
@@ -3372,7 +3373,18 @@
       "superseded_sources": [
         "docs/installation.md",
         "tests/test_package_skills.py",
-        "tools/package_skills.py"
+        "tests/test_skill_links.py",
+        "tools/package_skills.py",
+        "tools/qualify_markdown_links.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-03/ledger-review-byte-transport/review.json",
+        "sha256": "41e9453655cc01c3e2d0ab243d36509dc3836ae88cf91ab115e5c7f97eac2e86"
+      },
+      "superseded_sources": [
+        ".gitattributes"
       ]
     }
   ]

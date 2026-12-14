@@ -235,7 +235,7 @@ Present the full report:
 ---
 
 ### Match 1 — Score [N]/5
-**Post:** title (unavailable local link target: `url`)
+**Post:** [title](url)
 **Subreddit:** r/[subreddit] | [N] upvotes | [N] comments
 **Signal quote:** "[relevant excerpt from post body]"
 **Matched keyword:** [phrase]

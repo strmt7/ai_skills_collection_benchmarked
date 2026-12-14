@@ -11,15 +11,14 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import re
 import shutil
 import sys
 from pathlib import Path, PurePosixPath
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import unquote
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
+if __name__ == "__main__" and sys.flags.safe_path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import audit_skill_quality
 import build_catalog
@@ -30,15 +29,16 @@ from _lib_b import io_utils as _io
 from _lib_b import logging_utils as _logging
 from _lib_b.hashing import sha256_file as _sha256_file
 from _lib_b.hashing import sha256_text as _sha256_text
+from _repair_markdown import literal_examples, repair_markdown_links
+from _skill_links import local_urls, review_links
 from _source_history import resolve_entry
 
+ROOT = Path(__file__).resolve().parents[1]
 RUNNER_ID = "tools/create_repaired_skill_overlays.py"
 RUN_NAME = "2026-04-19-runtime-failure-repairs"
 REPAIRED_ROOT = ROOT / "included" / "repaired" / "skills"
 ARTIFACT_ROOT = ROOT / "artifacts" / "repaired-skill-readiness" / RUN_NAME
 _LOG = logging.getLogger(RUNNER_ID)
-
-LOCAL_LINK = re.compile(r"(?P<image>!)?\[(?P<label>[^\]]+)\]\((?P<target>[^)]+)\)")
 
 
 def load_json(path: Path) -> Any:
@@ -90,83 +90,6 @@ def yaml_scalar(value: Any) -> str:
         Quoted scalar with Unicode preserved.
     """
     return json.dumps(str(value or ""), ensure_ascii=False)
-
-
-def is_external_link(target: str) -> bool:
-    """Identify scheme-qualified links and document fragments.
-
-    Parameters
-    ----------
-    target : str
-        Original Markdown link destination.
-
-    Returns
-    -------
-    bool
-        True for a URL scheme or a fragment-only target.
-    """
-    parsed = urlparse(target)
-    return bool(parsed.scheme) or target.startswith("#") or target.startswith("mailto:")
-
-
-def target_missing(skill_dir: Path, raw_target: str) -> bool:
-    """Check whether a local link resolves within the skill directory.
-
-    Parameters
-    ----------
-    skill_dir : Path
-        Original skill directory.
-    raw_target : str
-        Link destination, optionally followed by a fragment.
-
-    Returns
-    -------
-    bool
-        True when the local path is absent or resolves outside the skill directory.
-    """
-    target = raw_target.split("#", 1)[0].strip()
-    if not target or is_external_link(target):
-        return False
-    candidate = (skill_dir / target).resolve()
-    try:
-        candidate.relative_to(skill_dir.resolve())
-    except ValueError:
-        return True
-    return not candidate.exists()
-
-
-def repair_markdown_links(text: str, skill_dir: Path) -> tuple[str, list[dict[str, str]]]:
-    """Replace unresolved local links and images with explanatory text.
-
-    Parameters
-    ----------
-    text : str
-        Markdown source to inspect.
-    skill_dir : Path
-        Directory supplying its local link targets.
-
-    Returns
-    -------
-    tuple[str, list[dict]]
-        Updated Markdown and ordered repair actions.
-    """
-    actions: list[dict[str, str]] = []
-
-    def replace(match: re.Match[str]) -> str:
-        target = match.group("target").strip()
-        label = match.group("label").strip() or target
-        if not target_missing(skill_dir, target):
-            return match.group(0)
-        if match.group("image"):
-            replacement = f"{label} (unavailable local image target: `{target}`)"
-            action_type = "replaced-missing-image-link"
-        else:
-            replacement = f"{label} (unavailable local link target: `{target}`)"
-            action_type = "replaced-missing-markdown-link"
-        actions.append({"type": action_type, "label": label, "target": target})
-        return replacement
-
-    return LOCAL_LINK.sub(replace, text), actions
 
 
 def ensure_frontmatter(text: str, entry: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
@@ -340,16 +263,16 @@ def copy_linked_local_targets(text: str, original_dir: Path, repaired_dir: Path)
         Recorded copy operations in link order.
     """
     actions: list[dict[str, str]] = []
-    for match in LOCAL_LINK.finditer(text):
-        target = match.group("target").split("#", 1)[0].split("?", 1)[0].strip()
-        if not target or is_external_link(target):
+    for raw, example in local_urls(text):
+        target = unquote(raw.partition("#")[0].partition("?")[0])
+        if example or not target or target.startswith("/") or "\\" in target or "\x00" in target:
             continue
         source = (original_dir / target).resolve()
         try:
             relative_source = source.relative_to(original_dir.resolve())
         except ValueError:
             continue
-        if not source.exists():
+        if not source.exists() or not relative_source.parts:
             continue
         destination = repaired_dir / relative_source
         if source.is_dir():
@@ -490,7 +413,7 @@ def evaluate_repaired_skill(
             "Copied the immutable mirrored skill into a separate repaired overlay.",
             "Preserved the original SKILL.md text under provenance/original.SKILL.md.",
             "Added required frontmatter only when missing or incomplete.",
-            "Replaced unresolved local Markdown links in the repaired SKILL.md with explicit unavailable-target text.",
+            "Explained missing inline links and retained literal code for separate review.",
             "Ran the same readiness checks against the repaired overlay without changing the original mirror.",
         ],
         "outputs": {
@@ -674,11 +597,29 @@ def render_manifest_doc(manifest: dict[str, Any]) -> str:
         Deterministic Markdown document.
     """
     lines = [
-        "# Repaired Skill Readiness",
+        "# Repaired skills and historical readiness",
         "",
-        "This report covers separate repaired overlays for runtime-readiness failures. It does not modify the immutable source mirrors and does not erase the original failing artifacts.",
+        "These overlays preserve a copy of the original instructions. Choose a skill by its source ID, "
+        "open the overlay’s `repair.json` and check its source revision and actions before use.",
         "",
-        "## Summary",
+        "Version 2 records restore examples that the earlier repair treated as links. "
+        "These revisions are unscored. Review their example targets for placeholders or required inputs. "
+        "Use the [original findings](skill-risk-findings.md) when assessing the source.",
+        "",
+        "Run `python tools/create_repaired_skill_overlays.py --check --json` from a prepared checkout "
+        "to verify the retained sources, current instructions and repair records.",
+        "",
+        "To check the Markdown repair rules independently, save the "
+        "[CommonMark 0.31.2 examples](https://spec.commonmark.org/0.31.2/spec.json) outside the checkout. "
+        "Run `python tools/qualify_markdown_links.py --corpus <path-to-spec.json> --json`. "
+        "The tool verifies the downloaded file before comparing rendered code and destinations. "
+        "Complex links that cannot be changed safely remain in the document for review.",
+        "",
+        "## Historical packaging checks",
+        "",
+        "The table and both manifest copies describe the recorded run only. "
+        "Its checker could pass after rewriting a code sample. "
+        "The scores do not establish that an example executes or that an agent performs better.",
         "",
         f"- Run: `{manifest['run_name']}`",
         f"- Repaired overlays: `{manifest['summary']['overlay_count']}`",
@@ -686,7 +627,7 @@ def render_manifest_doc(manifest: dict[str, Any]) -> str:
         f"- Repaired readiness failed: `{manifest['summary']['failed']}`",
         f"- Average repaired score: `{manifest['summary']['average_score_percent']}`",
         "",
-        "## Results",
+        "## Recorded results",
         "",
         "| Skill | Original failures | Repaired verdict | Repaired score | Actions | Artifact |",
         "|---|---|---|---:|---:|---|",
@@ -700,7 +641,7 @@ def render_manifest_doc(manifest: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## Use Policy",
+            "## Original sources",
             "",
             "Use `included/repaired/skills/` only when an explicit repaired-overlay workflow is desired. The original mirrors remain the audit baseline under `included/skills/`.",
         ]
@@ -905,52 +846,124 @@ def run() -> dict[str, Any]:
     return manifest
 
 
-def check_outputs() -> None:
+def restored_overlay(directory: Path, entry: dict[str, Any], archived: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    """Replay from the exact failed source. Keep its benchmark record historical."""
+    original = (directory / "provenance/original.SKILL.md").read_text(encoding="utf-8")
+    if sha256_text(original) != archived["original_skill_text_sha256"]:
+        raise ValueError(f"Original repair text differs for {entry['id']}")
+    prepared, actions = ensure_frontmatter(original, entry)
+    revised, changes = repair_markdown_links(prepared, directory)
+    remaining = review_links(directory, revised)
+    if remaining.linked:
+        raise ValueError(f"Unresolved links in {entry['id']}: {remaining.linked}")
+    copies = [action for action in archived["actions"] if action["type"] == "copied-linked-local-target"]
+    return revised, {
+        **archived,
+        "repair_record_version": 2,
+        "archived_skill_file_sha256": archived["repaired_skill_file_sha256"],
+        "repaired_skill_file_sha256": sha256_text(revised),
+        "readiness": "unscored",
+        "example_targets": remaining.examples,
+        "actions": [*actions, *changes, *copies, {"type": "restored-literal-examples"}],
+    }
+
+
+def verify_overlay(directory: Path, entry: dict[str, Any], archived: dict[str, Any]) -> bool:
+    """Verify the installed output and return whether this is an unscored restoration."""
+    text = (directory / "SKILL.md").read_text(encoding="utf-8")
+    record = load_json(directory / "repair.json")
+    if record == archived:
+        if sha256_text(text) != archived["repaired_skill_file_sha256"]:
+            raise ValueError(f"Changed historical repair for {entry['id']}")
+        # Earlier prose annotations added inline code. Every original literal
+        # must still occur in order, even when the same sample occurs twice.
+        original = (directory / "provenance/original.SKILL.md").read_text(encoding="utf-8")
+        actual = iter(literal_examples(text))
+        if not all(sample in actual for sample in literal_examples(original)):
+            raise ValueError(f"Historical repair changed literal examples for {entry['id']}")
+        if review_links(directory, text).targets():
+            raise ValueError(f"Unresolved historical repair targets for {entry['id']}")
+        return False
+    expected, metadata = restored_overlay(directory, entry, archived)
+    if record != metadata or text != expected:
+        raise ValueError(f"Restored overlay differs from source replay for {entry['id']}")
+    return True
+
+
+def _check_item(item: dict[str, Any], catalog: dict[str, Any]) -> bool:
+    """Bind the overlay to its source revision, archived identity and measured result."""
+    repaired_dir = owned_overlay_target(item["repaired_path"])
+    if not (repaired_dir / "SKILL.md").is_file():
+        raise ValueError(f"missing repaired SKILL.md for {item['skill_id']}")
+    provenance_copy = repaired_dir / "provenance" / "original.SKILL.md"
+    if not provenance_copy.is_file():
+        raise ValueError(f"missing preserved original for {item['skill_id']}")
+    original_artifact = load_json(ROOT / item["original_runtime_artifact"])
+    entry, _ = resolve_entry(ROOT, catalog.get(item["skill_id"]), item["skill_id"], original_artifact["source_commit"])
+    if entry["skill_file_sha256"] != build_catalog.sha256_file(provenance_copy):
+        raise ValueError(
+            f"provenance integrity failure for {item['skill_id']}: "
+            "provenance/original.SKILL.md diverges from the mirrored upstream"
+        )
+    # The repair manifest must exist alongside the overlay.
+    if not (repaired_dir / "repair.json").is_file():
+        raise ValueError(f"missing repair manifest for {item['skill_id']}")
+    artifact_path = ROOT / item["artifact_path"]
+    artifact = load_json(artifact_path)
+    archived = load_json(artifact_path.with_name("repair.json"))
+    if (
+        artifact["skill_id"] != item["skill_id"]
+        or artifact["scenario_id"] != item["scenario_id"]
+        or artifact["source_commit"] != original_artifact["source_commit"]
+        or archived["original_runtime_artifact"] != item["original_runtime_artifact"]
+        or archived["skill_id"] != item["skill_id"]
+        or archived["repaired_path"] != item["repaired_path"]
+        or archived["original_skill_file_sha256"] != entry["skill_file_sha256"]
+        or archived["repaired_skill_file_sha256"] != artifact["input_snapshot"]["repaired_skill_file_sha256"]
+    ):
+        raise ValueError(f"archived repair identity differs for {item['skill_id']}")
+    if any(
+        artifact["metrics"][key] != item[key] for key in ("benchmark_verdict", "score_percent", "repair_action_count")
+    ):
+        raise ValueError(f"stale repaired readiness summary for {item['skill_id']}")
+    return verify_overlay(repaired_dir, entry, archived)
+
+
+def check_outputs() -> dict[str, int]:
     """Verify both retained manifests, their rendered guide, and overlay evidence."""
     manifest_path = REPAIRED_ROOT / "manifest.json"
     artifact_manifest_path = ARTIFACT_ROOT / "manifest.json"
     doc_path = ROOT / "docs" / "repaired-skill-readiness.md"
     manifest = load_json(manifest_path)
     if load_json(artifact_manifest_path) != manifest:
-        raise SystemExit("repaired skill artifact manifest differs from included manifest")
+        raise ValueError("repaired skill artifact manifest differs from included manifest")
     if doc_path.read_text(encoding="utf-8") != render_manifest_doc(manifest):
-        raise SystemExit("docs/repaired-skill-readiness.md is stale")
-    original_count = len(failed_runtime_artifacts())
-    if manifest["summary"]["overlay_count"] != original_count:
-        raise SystemExit("repaired overlay count does not match failed runtime artifact count")
+        raise ValueError("docs/repaired-skill-readiness.md is stale")
+    failures = failed_runtime_artifacts()
+    actual = [
+        (item["skill_id"], item["scenario_id"], item["original_runtime_artifact"]) for item in manifest["repairs"]
+    ]
+    expected = [
+        (f["artifact"]["skill_id"], f["artifact"]["scenario_id"], f["artifact_path"].relative_to(ROOT).as_posix())
+        for f in failures
+    ]
+    if manifest["summary"]["overlay_count"] != len(failures) or sorted(actual) != sorted(expected):
+        raise ValueError("repair inventory differs from recorded runtime failures")
     catalog = {entry["id"]: entry for entry in load_json(ROOT / "data" / "skills_catalog.json")}
+    restored = 0
+    errors = []
     for item in manifest["repairs"]:
-        repaired_dir = ROOT / item["repaired_path"]
-        if not (repaired_dir / "SKILL.md").is_file():
-            raise SystemExit(f"missing repaired SKILL.md for {item['skill_id']}")
-        provenance_copy = repaired_dir / "provenance" / "original.SKILL.md"
-        if not provenance_copy.is_file():
-            raise SystemExit(f"missing preserved original for {item['skill_id']}")
-        original_artifact = load_json(ROOT / item["original_runtime_artifact"])
-        entry, _ = resolve_entry(
-            ROOT, catalog.get(item["skill_id"]), item["skill_id"], original_artifact["source_commit"]
-        )
-        if entry["skill_file_sha256"] != build_catalog.sha256_file(provenance_copy):
-            raise SystemExit(
-                f"provenance integrity failure for {item['skill_id']}: "
-                "provenance/original.SKILL.md diverges from the mirrored upstream"
-            )
-        # The repair manifest must exist alongside the overlay.
-        if not (repaired_dir / "repair.json").is_file():
-            raise SystemExit(f"missing repair manifest for {item['skill_id']}")
-        artifact = load_json(ROOT / item["artifact_path"])
-        if artifact["metrics"]["benchmark_verdict"] != item["benchmark_verdict"]:
-            raise SystemExit(f"stale repaired readiness summary for {item['skill_id']}")
+        try:
+            restored += int(_check_item(item, catalog))
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            errors.append(f"{item['skill_id']}: {error}")
+    if errors:
+        raise ValueError("\n".join(errors))
+    return {"checked": len(actual), "restored_unscored": restored}
 
 
-def main() -> int:
-    """Run the requested repair regeneration or read-only verification.
-
-    Returns
-    -------
-    int
-        Zero after successful generation or verification.
-    """
+def build_parser() -> argparse.ArgumentParser:
+    """Set up repair generation and verification."""
     parser = argparse.ArgumentParser(
         description=(
             "Create repaired skill overlays for failed runtime-readiness "
@@ -968,19 +981,32 @@ def main() -> int:
             "integrity, and rendered docs. Exits non-zero on drift."
         ),
     )
+    parser.add_argument("--json", action="store_true", help="Print machine-readable results.")
     parser.add_argument("--verbose", action="store_true", help="Enable DEBUG-level logging.")
-    args = parser.parse_args()
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run the requested repair regeneration or read-only verification."""
+    args = build_parser().parse_args(argv)
     _logging.setup_cli_logging(RUNNER_ID, verbose=args.verbose)
-    if args.check:
-        check_outputs()
-        print("Repaired skill overlays are current.")
-        return 0
-    manifest = run()
-    print(
-        "Repaired skill overlays: "
-        f"{manifest['summary']['overlay_count']} created, "
-        f"{manifest['summary']['passed']} passed, {manifest['summary']['failed']} failed."
-    )
+    try:
+        if args.check:
+            counts = check_outputs()
+            message = (
+                f"Verified {counts['checked']} repair records, "
+                f"including {counts['restored_unscored']} unscored restorations."
+            )
+        else:
+            counts = run()["summary"]
+            message = (
+                f"Repaired skill overlays: {counts['overlay_count']} created, "
+                f"{counts['passed']} passed, {counts['failed']} failed."
+            )
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        print(json.dumps({"ok": False, "errors": str(error).splitlines()}) if args.json else str(error))
+        return 1
+    print(json.dumps({"ok": True, **counts, "errors": []}) if args.json else message)
     return 0
 
 

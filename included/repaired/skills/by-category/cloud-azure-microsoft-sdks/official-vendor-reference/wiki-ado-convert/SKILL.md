@@ -36,7 +36,7 @@ Azure DevOps Wikis use a markdown dialect that differs from GFM and VitePress in
 | `<br>` in Mermaid labels | `Node[Label<br>Text]` | Not supported | Strip `<br>` variants (replace with space) |
 | Long arrows `---->` | `A ---->B` | Not supported | Replace with `-->` |
 | YAML front matter | `---` ... `---` at file start | Rendered as visible raw text | Strip entirely |
-| Parent-relative source links | `text (unavailable local link target: `../../src/file.cs`)` | Broken (wiki is separate) | Convert to plain text |
+| Parent-relative source links | `[text](../../src/file.cs)` | Broken (wiki is separate) | Convert to plain text |
 | VitePress container directives | `::: tip` / `::: warning` | Not supported | Convert to ADO alert blockquotes `> [!TIP]` / `> [!WARNING]` |
 
 ### MODERATE — May Not Render Optimally
@@ -135,7 +135,7 @@ function convertMermaidBlocks(content) {
 
 #### 3. Convert Parent-Relative Source Links
 
-Convert `text (unavailable local link target: `../path`)` to plain text. Preserves same-directory `.md` links and external URLs.
+Convert `[text](../path)` to plain text. Preserves same-directory `.md` links and external URLs.
 
 ```javascript
 function convertSourceLinks(content) {
@@ -233,7 +233,7 @@ Generate `.order` files in each directory to control sidebar ordering:
 
 The converted ADO wiki must maintain the same quality standards:
 
-- **Linked citations** (`file:line (unavailable local link target: `URL`)`) are standard markdown — preserve them as-is
+- **Linked citations** (`[file:line](URL)`) are standard markdown — preserve them as-is
 - **`<!-- Sources: ... -->` comment blocks** after Mermaid diagrams — preserve (HTML comments work in ADO)
 - **Tables with "Source" columns** — preserve as-is (standard markdown tables)
 - **Mermaid diagrams** — convert fences only; diagram content, types, and structure are preserved

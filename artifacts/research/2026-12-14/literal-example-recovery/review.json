@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Separate historical packaging scores from current unscored repairs. Reconstruct damaged examples from the preserved source revision and check delivery through a real client.",
+  "collection_base_commit": "d536223038885e8ca630a8479650bceddbc4750e",
+  "source_sha256": {
+    ".gitattributes": "0266e9f095fd98edcff9b4a33145e9e5587d4e6ce339f1dc00b184decdf2d94f",
+    "docs/repaired-skill-readiness.md": "37d2c4b2ae3c2a0ae105986c13439396eab31295c25dd464c505dbce35a41238",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/github-issue-creator/SKILL.md": "2a2ebc85ef158cd190563434119d8424884569fb3d4f1154f6bd084cda583758",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/github-issue-creator/repair.json": "ca6edd35f1e43e4deb13f2388cdc2475989fdc1088a1ca263274a9e2916686b6",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/m365-agents-py/SKILL.md": "464284d0a60f7166577b93c721732b25878ceb7a8e7f7b127f4cfb37c4c55e14",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/m365-agents-py/repair.json": "940a8354d6501afd07bafe5a4532146bcc0f21a73be417f6a5964aa7f6bdb241",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/skill-creator-microsoft/SKILL.md": "e829b8a78c84ef9d7beab18956cc565a2bcd854e38aa12a8f91a20816d24fc08",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/skill-creator-microsoft/repair.json": "17a0a222a7272bc803714ea93668e0fbf5d84c787c76d6e117c05d5897e168d8",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-ado-convert/SKILL.md": "afb330d4d5b43c470e83693ef73caee21f99c149dd5011f8543c424a751cebc3",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-ado-convert/repair.json": "e480e9b05bc24346f0cd5aefa2f6049de95e22474aeca42e041192f88085a0ae",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-architect/SKILL.md": "e439354d8a650cf147ef008222b80e28414c1e295381616639890f901a653226",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-architect/repair.json": "077df13b7f90fc14d7baa50ea93fcb54e6573ef75209cfecbf37a0cf1b648165",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-changelog/SKILL.md": "c2c5da0e585855d44f831859a163ef1fa931df56ec3fb9d6d86ff6929f0a4e9a",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-changelog/repair.json": "931071358413a7ccd9916550ae05fe0fed5da4a5f5316a941256fb84c7b7669f",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-llms-txt/SKILL.md": "62f14490deb8e0713eca06ab576f6fe45d081f1cbb9452a45389a9540f39ab69",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-llms-txt/repair.json": "d8ff12121f7e957528ef67a8babce46ddd1a5d547b34a66f84a25a6758dfe50e",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-onboarding/SKILL.md": "fdd29bf7c3caadb3290642932c6be83f120537d088b0dd4479ca3b13137c4ac7",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-onboarding/repair.json": "8b29a66f107c59d282fd6c4d246926af6cc5b40ae5be425e6d3d201cc4f368a5",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-page-writer/SKILL.md": "f1270ea4123116e846bf2dc7a53a9e396ed43d694cdb7be22b9a35da9a40feb6",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-page-writer/repair.json": "d08899d41b0b1ac8a1d6a12e0d6645c6ba80b29f49eb5b55732862a9f9102efc",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-qa/SKILL.md": "e509864c9561b98dc3f6e9d8bf80824f07a1fe78978dea9ed849959c34b6f7b4",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-qa/repair.json": "60a9a325a77a3e84684f1bdcc41f114e6a5a54b0ae6d7adcbb2adf748c070e25",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-researcher/SKILL.md": "3793d737ccb3e2c24d2de919f19ef59c35cc73598be8fdc8eb69693820ae29b5",
+    "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-researcher/repair.json": "115086d705c5a6a4f860340a4220ccdc4877ed1a2cbd9f89f1b6830a1b4aed27",
+    "included/repaired/skills/by-category/coding-refactoring-repository-automation/security-reference/dimensional-analysis/SKILL.md": "b242d48524650768e57d7a85f3a8ad2ec4f6680ca01a4eea357accc11f1696ac",
+    "included/repaired/skills/by-category/coding-refactoring-repository-automation/security-reference/dimensional-analysis/repair.json": "9d2fe606c83a38ec42999e49dd2d03acb059df684d24b8236b51d093b1ffa9ed",
+    "included/repaired/skills/by-category/communication-productivity-support/reddit-verified-gtm-registry/newsletter-digest/SKILL.md": "1964a22798f3b34e06f37b158d64d7bd33c4c6ce6cb28677c37817663bb5bcde",
+    "included/repaired/skills/by-category/communication-productivity-support/reddit-verified-gtm-registry/newsletter-digest/repair.json": "ba77543c6abce83b75ee200a4c96ef9b13555a0b03f94ac483faab0fb20fe425",
+    "included/repaired/skills/by-category/devops-cloud-operations/latest-release-devops/promql-generator/SKILL.md": "e0ef53892d987ab969149a47499ea8fc205e467ccf20dc4dacb2df463ed06ba9",
+    "included/repaired/skills/by-category/devops-cloud-operations/latest-release-devops/promql-generator/repair.json": "fc5d049b4808c8716c8fc5fde9ccf3697089471bdd55ba44d1ee7777337c3e10",
+    "included/repaired/skills/by-category/devops-cloud-operations/reddit-verified-gtm-registry/reddit-icp-monitor/SKILL.md": "45ac8dbad3ea46b3346384a4166bfa5deb3aca47a0f51fdfaeb2dbb4cdd87f3b",
+    "included/repaired/skills/by-category/devops-cloud-operations/reddit-verified-gtm-registry/reddit-icp-monitor/repair.json": "be6fe9cf07e5c30e2b7ec1099feb981c90f6c4afc66d12d191a1066a31939c0f",
+    "included/repaired/skills/by-category/science-research-data-analysis/latest-release-community/datamol/SKILL.md": "f685a31610997e174ebda5239cb7bc37e0b27ed4990dbaf97273b112c02e8848",
+    "included/repaired/skills/by-category/science-research-data-analysis/latest-release-community/datamol/repair.json": "2dcb386e3468a19bd9a3f82b653a782207830cd7275803faa12b1ff2b61fca77",
+    "included/repaired/skills/by-category/search-retrieval-web-automation/selected-structure-reference/deep-research/SKILL.md": "2d631427fc9aba27a318735f930bdb49f5c6ce416506340025eac01648f1df09",
+    "included/repaired/skills/by-category/search-retrieval-web-automation/selected-structure-reference/deep-research/repair.json": "dec706f17e9531c8e0f7a8ec5f3a8f984047defb74e427340088731ecf31fba7",
+    "included/repaired/skills/by-category/testing-qa-benchmarking/security-reference/property-based-testing/SKILL.md": "9dff5227ab9990659d66257f8ac9152404bed79ea23e8a19dc2c291593df2456",
+    "included/repaired/skills/by-category/testing-qa-benchmarking/security-reference/property-based-testing/repair.json": "c861c9dda8da0e9d3c44480b05e00c0fe9be796a148135b152120423f153d641",
+    "tests/test_repair_markdown.py": "53258cddc99cc10830396eb43fe55ad09ddd4dbcdcc282a11531092ca1f6436a",
+    "tests/test_repaired_skills_and_external_benchmarks.py": "456221676b0ed34252dc9921a90817c8b371a5bea35231491e69d6574f4db5ab",
+    "tests/test_skill_links.py": "b40456fe9aab0904c675b6e461b369626df7da42224f0426299398e0e514fee2",
+    "tools/_repair_markdown.py": "20432a53dad879c93920c14180b72d34b56cb7c2c2542959f5574d824c259cf6",
+    "tools/create_repaired_skill_overlays.py": "09ee01fc03941ca9e7b2af0f4dccb538afe35b485fa5005e897ebe6b38ee4de7",
+    "tools/qualify_markdown_links.py": "72bd8d0b1d3c800dc015b70f53858c95db9b6ae052c9a9a4297a6fea909b2389"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/_repair_markdown.py",
+      "sha256": "20432a53dad879c93920c14180b72d34b56cb7c2c2542959f5574d824c259cf6",
+      "first_line": 1,
+      "last_line": 91
+    },
+    {
+      "path": "tools/create_repaired_skill_overlays.py",
+      "sha256": "09ee01fc03941ca9e7b2af0f4dccb538afe35b485fa5005e897ebe6b38ee4de7",
+      "first_line": 1,
+      "last_line": 39
+    },
+    {
+      "path": "tools/create_repaired_skill_overlays.py",
+      "sha256": "09ee01fc03941ca9e7b2af0f4dccb538afe35b485fa5005e897ebe6b38ee4de7",
+      "first_line": 245,
+      "last_line": 285
+    },
+    {
+      "path": "tools/create_repaired_skill_overlays.py",
+      "sha256": "09ee01fc03941ca9e7b2af0f4dccb538afe35b485fa5005e897ebe6b38ee4de7",
+      "first_line": 583,
+      "last_line": 642
+    },
+    {
+      "path": "tools/create_repaired_skill_overlays.py",
+      "sha256": "09ee01fc03941ca9e7b2af0f4dccb538afe35b485fa5005e897ebe6b38ee4de7",
+      "first_line": 840,
+      "last_line": 1014
+    },
+    {
+      "path": "tests/test_repair_markdown.py",
+      "sha256": "53258cddc99cc10830396eb43fe55ad09ddd4dbcdcc282a11531092ca1f6436a",
+      "first_line": 1,
+      "last_line": 182
+    },
+    {
+      "path": "tests/test_repaired_skills_and_external_benchmarks.py",
+      "sha256": "456221676b0ed34252dc9921a90817c8b371a5bea35231491e69d6574f4db5ab",
+      "first_line": 63,
+      "last_line": 121
+    },
+    {
+      "path": "docs/repaired-skill-readiness.md",
+      "sha256": "37d2c4b2ae3c2a0ae105986c13439396eab31295c25dd464c505dbce35a41238",
+      "first_line": 1,
+      "last_line": 18
+    },
+    {
+      "path": "tools/qualify_markdown_links.py",
+      "sha256": "72bd8d0b1d3c800dc015b70f53858c95db9b6ae052c9a9a4297a6fea909b2389",
+      "first_line": 1,
+      "last_line": 149
+    },
+    {
+      "path": "tests/test_skill_links.py",
+      "sha256": "b40456fe9aab0904c675b6e461b369626df7da42224f0426299398e0e514fee2",
+      "first_line": 213,
+      "last_line": 248
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "0266e9f095fd98edcff9b4a33145e9e5587d4e6ce339f1dc00b184decdf2d94f",
+      "first_line": 1,
+      "last_line": 16
+    }
+  ],
+  "references": [
+    {
+      "native_url": "https://spec.commonmark.org/0.31.2/",
+      "native_result_sha256": "f28b5303cec6b1e2a10010877ef930acf5d5841f5f1f46c42a1319f737fa6d39",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://agentskills.io/specification",
+      "native_result_sha256": "e447bd0885bb4ce16f6d0f307cb5201f18614831286afe6534c020447e97a237",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "methodology": [
+    "The initial Windows verification found missing LF checkout rules. Replayed all changed files and the historical entrypoint and record pairs through Git with core.autocrlf set to true, false and input. Both public commands were also tested from outside the checkout with Python isolated mode.",
+    "Compared all 34 original repair records with their dated artifacts, preserved source text and installed examples. The earlier substitution interpreted code as Markdown. Its recorded packaging checks missed damaged instructions.",
+    "Restored only affected overlays. Used CommonMark to compare ordered code tokens including their language, kind and content. Continued checking all live Markdown destinations, and recorded possible example targets separately.",
+    "Replayed the repair against 616 original skill documents in memory. Left 57 entries in the held category out of that replay. Verified unchanged literal examples, no unresolved active local links after a change and byte stability on the second application. The 14 changed simulations did not modify any mirror.",
+    "An initial pass against CommonMark exposed a second edit and two cases of changed parsing in nested labels. The corrected transformation leaves ambiguous documents intact. The verifier compares rendered code and nonlocal URLs against expected HTML and checks repeat application. Retained links in the empty fixture remain visible for review.",
+    "Parsed all Python-labelled code blocks with the standard library AST on Python 3.14.10. Did not execute any code supplied by the skills.",
+    "Compared dated and restored entrypoints in six groups of three. Alternated order, using a fresh temporary Git fixture and independent controller directory per request. Used each declared name and disabled 35 unrelated user skills. Rechecked skill lists around each prompt, and checked complete decoded instruction bodies in requests to a local scripted peer."
+  ],
+  "external_markdown_control": {
+    "ok": true,
+    "examples": 652,
+    "local_destinations": 130,
+    "errors": [],
+    "repairs": {
+      "ok": true,
+      "changed": 18,
+      "retained": 103,
+      "code_elements": 123,
+      "errors": []
+    },
+    "corpus": "https://spec.commonmark.org/0.31.2/spec.json",
+    "sha256": "d431b29d97b6f73e69d547109cf5081578fac931e72afe95639ebe766c1b2a20"
+  },
+  "in_memory_catalog_replay": {
+    "stable": 602,
+    "changed": 14,
+    "held": 57
+  },
+  "measurements": {
+    "preserved_examples": 878,
+    "overlay_pairs": 18,
+    "exact_source_text": 16,
+    "active_link_notices": 5,
+    "remaining_example_targets": 43,
+    "python_blocks": 45,
+    "python_parsed_before": 42,
+    "python_parsed_after": 44,
+    "native": {
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "requests": 12,
+      "complete_instruction_bodies": 36,
+      "request_sha256": [
+        "d36324990c56ec5a532e1dc3cd134fb8ed53dd96216e5a9d61a0788e66763702",
+        "d177789dd1d20a894da664b8db9359033cbd844c9092f8bed4af82a6c4a52c2c",
+        "162a5bd810990e46e9e6d374d245acc6850d3c65471aa08d2471d8f3055c72d6",
+        "4a8c6c84de448a33bfd1048aa8a68bc89e8b94a07d9cfe0cf64f2d7858a07774",
+        "8318c8c61d7173983b6959482b3c4235e6ba1c367eeee0147fc51419dc97f84c",
+        "3f50035b62046f055c572a8bf97566498b73844554817180c4637c1c718b2378",
+        "12677b01d925658dd07b3d038948d4d4207caa537a50a29948a9fb4745afeb67",
+        "01104cb0713fd5c909f3665bca8736334a00fd9b422e398f2d454dd54e456a67",
+        "e1bf19b561fd3fc2cb289ae4735517dea8063841794a423ad18e808fb059bc09",
+        "ac2265ac7670e1458c090f65d492349c0148084319b008cce8a3f29c920b3cf5",
+        "e8a25eafdfd1e4f02807323891017c37faf445cb0cf2242be8a16d9d4677df8e",
+        "3577d97fc530aa3b50722b0c64e8bff8a81d2c078500bd125fe2dfeea93794fc"
+      ],
+      "model_inferences": 0
+    }
+  },
+  "limitations": [
+    "Two Python examples in the Microsoft agent skill regained valid syntax. One source excerpt in datamol ends an if statement with only a comment. That example still does not parse as a standalone program.",
+    "All measured bodies reached the client request, including the earlier damaged examples. Discovery alone cannot establish functional correctness. This test did not install dependencies, execute workflows or measure skill choice or model efficacy.",
+    "The retained benchmark scores apply only to the historical outputs. The revised overlays are unscored and may include examples with unresolved inputs or placeholders. The original source risk findings remain unchanged."
+  ]
+}

@@ -444,7 +444,7 @@ Refer to `references/reactions_data.md` for reactions documentation.
 from rdkit.Chem import rdChemReactions
 
 # Define reaction from SMARTS
-rxn_smarts = 'C:1 (unavailable local link target: `=[O:2]`)[OH:3]>>C:1 (unavailable local link target: `=[O:2]`)[Cl:3]'
+rxn_smarts = '[C:1](=[O:2])[OH:3]>>[C:1](=[O:2])[Cl:3]'
 rxn = rdChemReactions.ReactionFromSmarts(rxn_smarts)
 
 # Apply to molecule

@@ -94,8 +94,8 @@ Structure the report:
 
 ## 1. [First Major Theme]
 [Findings with inline citations]
-- Key point (Source Name (unavailable local link target: `url`))
-- Supporting data (Source Name (unavailable local link target: `url`))
+- Key point ([Source Name](url))
+- Supporting data ([Source Name](url))
 
 ## 2. [Second Major Theme]
 ...
@@ -109,7 +109,7 @@ Structure the report:
 - [Actionable insight 3]
 
 ## Sources
-1. Title (unavailable local link target: `url`) — [one-line summary]
+1. [Title](url) — [one-line summary]
 2. ...
 
 ## Methodology

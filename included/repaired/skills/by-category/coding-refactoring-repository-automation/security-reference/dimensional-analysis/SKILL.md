@@ -117,7 +117,7 @@ If cached artifacts cannot be reused, delegate repository scanning to `arithmeti
 
 ### Step 2: Anchor Annotation
 
-The main skill context must not add annotations itself. Use the `Task` tool to spawn `dimension-annotator` agents for all anchor-point annotation work. For full examples and annotation format details, see `{baseDir}/references/annotate.md (unavailable local link target: `{baseDir}/references/annotate.md`)`.
+The main skill context must not add annotations itself. Use the `Task` tool to spawn `dimension-annotator` agents for all anchor-point annotation work. For full examples and annotation format details, see `[{baseDir}/references/annotate.md]({baseDir}/references/annotate.md)`.
 
 - Read `DIMENSIONAL_SCOPE.json` and build batches from `in_scope_files`. Every in-scope file, including MEDIUM and LOW priority files, must receive a Step 2 outcome.
 - Batch files instead of spawning one agent per file:
@@ -142,7 +142,7 @@ The main skill context must not add annotations itself. Use the `Task` tool to s
 
 ### Step 3: Dimension Propagation
 
-The main skill context must not perform propagation reasoning itself. Use the `Task` tool to spawn `dimension-propagator` agents to extend annotations through arithmetic, function calls, and assignments. For algebra details, see `{baseDir}/references/dimension-algebra.md (unavailable local link target: `{baseDir}/references/dimension-algebra.md`)`.
+The main skill context must not perform propagation reasoning itself. Use the `Task` tool to spawn `dimension-propagator` agents to extend annotations through arithmetic, function calls, and assignments. For algebra details, see `[{baseDir}/references/dimension-algebra.md]({baseDir}/references/dimension-algebra.md)`.
 
 - Read `DIMENSIONAL_SCOPE.json` and build propagation batches from `in_scope_files`. Every in-scope file must receive a Step 3 outcome.
 - Use the same batching rules and category ordering as Step 2.
@@ -168,7 +168,7 @@ The main skill context must not perform propagation reasoning itself. Use the `T
 
 ### Step 4: Bug Detection
 
-The main skill context must not perform bug detection itself. Use the `Task` tool to spawn `dimension-validator` agents to detect dimensional bugs in annotated code. For examples, red flags, rationalization checks, and standard vocabulary, see `{baseDir}/references/bug-patterns.md (unavailable local link target: `{baseDir}/references/bug-patterns.md`)`, `{baseDir}/references/common-dimensions.md (unavailable local link target: `{baseDir}/references/common-dimensions.md`)`, and `{baseDir}/references/dimension-algebra.md (unavailable local link target: `{baseDir}/references/dimension-algebra.md`)`. DO NOT DETECT BUGS IN ANY OTHER STEP.
+The main skill context must not perform bug detection itself. Use the `Task` tool to spawn `dimension-validator` agents to detect dimensional bugs in annotated code. For examples, red flags, rationalization checks, and standard vocabulary, see `[{baseDir}/references/bug-patterns.md]({baseDir}/references/bug-patterns.md)`, `[{baseDir}/references/common-dimensions.md]({baseDir}/references/common-dimensions.md)`, and `[{baseDir}/references/dimension-algebra.md]({baseDir}/references/dimension-algebra.md)`. DO NOT DETECT BUGS IN ANY OTHER STEP.
 
 - Validate every file in `DIMENSIONAL_SCOPE.json.in_scope_files`.
 - Use this priority order without skipping lower tiers:
@@ -200,10 +200,10 @@ The main skill context must not perform bug detection itself. Use the `Task` too
 ## Reference Documentation
 
 Pass these references to the relevant subagent when a step needs them:
-- `{baseDir}/references/dimension-algebra.md (unavailable local link target: `{baseDir}/references/dimension-algebra.md`)` - Propagator and validator algebra rules
-- `{baseDir}/references/common-dimensions.md (unavailable local link target: `{baseDir}/references/common-dimensions.md`)` - Validator vocabulary reference
-- `{baseDir}/references/bug-patterns.md (unavailable local link target: `{baseDir}/references/bug-patterns.md`)` - Validator bug-pattern and red-flag reference
-- `{baseDir}/references/annotate.md (unavailable local link target: `{baseDir}/references/annotate.md`)` - Annotator format and example reference
+- `[{baseDir}/references/dimension-algebra.md]({baseDir}/references/dimension-algebra.md)` - Propagator and validator algebra rules
+- `[{baseDir}/references/common-dimensions.md]({baseDir}/references/common-dimensions.md)` - Validator vocabulary reference
+- `[{baseDir}/references/bug-patterns.md]({baseDir}/references/bug-patterns.md)` - Validator bug-pattern and red-flag reference
+- `[{baseDir}/references/annotate.md]({baseDir}/references/annotate.md)` - Annotator format and example reference
 
 ## Final Output
 

@@ -947,7 +947,6 @@
         "sha256": "41e9453655cc01c3e2d0ab243d36509dc3836ae88cf91ab115e5c7f97eac2e86"
       },
       "sources": [
-        ".gitattributes",
         "tests/test_ci_transport.py"
       ]
     },
@@ -1033,7 +1032,6 @@
         "docs/benchmarks.md",
         "tests/test_create_source_proof_batch.py",
         "tests/test_repair_cleanup.py",
-        "tools/create_repaired_skill_overlays.py",
         "tools/create_source_proof_batch.py"
       ]
     },
@@ -2094,11 +2092,9 @@
         "requirements-dev-lock.txt",
         "requirements-lock.txt",
         "requirements-reports-lock.txt",
-        "tests/test_skill_links.py",
         "tools/_package_citations.py",
         "tools/_skill_links.py",
-        "tools/audit_skill_quality.py",
-        "tools/qualify_markdown_links.py"
+        "tools/audit_skill_quality.py"
       ]
     },
     {
@@ -2138,7 +2134,60 @@
         "tools/_package_library.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "literal-example-recovery",
+      "review": {
+        "path": "artifacts/research/2026-12-14/literal-example-recovery/review.json",
+        "sha256": "63fde11642b5f140c47b526250fc11e57bfb741d556b27003754289145f3e8da"
+      },
+      "sources": [
+        ".gitattributes",
+        "docs/repaired-skill-readiness.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/github-issue-creator/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/github-issue-creator/repair.json",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/m365-agents-py/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/m365-agents-py/repair.json",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/skill-creator-microsoft/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/skill-creator-microsoft/repair.json",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-ado-convert/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-ado-convert/repair.json",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-architect/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-architect/repair.json",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-changelog/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-changelog/repair.json",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-llms-txt/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-llms-txt/repair.json",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-onboarding/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-onboarding/repair.json",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-page-writer/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-page-writer/repair.json",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-qa/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-qa/repair.json",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-researcher/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/wiki-researcher/repair.json",
+        "included/repaired/skills/by-category/coding-refactoring-repository-automation/security-reference/dimensional-analysis/SKILL.md",
+        "included/repaired/skills/by-category/coding-refactoring-repository-automation/security-reference/dimensional-analysis/repair.json",
+        "included/repaired/skills/by-category/communication-productivity-support/reddit-verified-gtm-registry/newsletter-digest/SKILL.md",
+        "included/repaired/skills/by-category/communication-productivity-support/reddit-verified-gtm-registry/newsletter-digest/repair.json",
+        "included/repaired/skills/by-category/devops-cloud-operations/latest-release-devops/promql-generator/SKILL.md",
+        "included/repaired/skills/by-category/devops-cloud-operations/latest-release-devops/promql-generator/repair.json",
+        "included/repaired/skills/by-category/devops-cloud-operations/reddit-verified-gtm-registry/reddit-icp-monitor/SKILL.md",
+        "included/repaired/skills/by-category/devops-cloud-operations/reddit-verified-gtm-registry/reddit-icp-monitor/repair.json",
+        "included/repaired/skills/by-category/science-research-data-analysis/latest-release-community/datamol/SKILL.md",
+        "included/repaired/skills/by-category/science-research-data-analysis/latest-release-community/datamol/repair.json",
+        "included/repaired/skills/by-category/search-retrieval-web-automation/selected-structure-reference/deep-research/SKILL.md",
+        "included/repaired/skills/by-category/search-retrieval-web-automation/selected-structure-reference/deep-research/repair.json",
+        "included/repaired/skills/by-category/testing-qa-benchmarking/security-reference/property-based-testing/SKILL.md",
+        "included/repaired/skills/by-category/testing-qa-benchmarking/security-reference/property-based-testing/repair.json",
+        "tests/test_repair_markdown.py",
+        "tests/test_repaired_skills_and_external_benchmarks.py",
+        "tests/test_skill_links.py",
+        "tools/_repair_markdown.py",
+        "tools/create_repaired_skill_overlays.py",
+        "tools/qualify_markdown_links.py"
+      ]
     }
   ],
-  "history_sha256": "7090a337695294943c6d739269e86bf97638fde1fe973965492f8462315ebbd2"
+  "history_sha256": "543b65f6da37681aab28eda98e811c2542abd15905f0a9a27655c71fe59b62a3"
 }

@@ -11,6 +11,9 @@
 /included/skills/README.md text eol=lf
 /included/skills/manifest.json text eol=lf
 /included/improved/** text eol=lf
+# Preserve source-bound repair outputs across checkouts. Exclude nested provenance.
+/included/repaired/skills/by-category/*/*/*/SKILL.md text eol=lf
+/included/repaired/skills/by-category/*/*/*/repair.json text eol=lf
 # This repair is generated from canonical locked source bytes on every host.
 /included/repaired/skills/citation-management-security/** text eol=lf
 /included/repaired/skills/citation-management-security/provenance/** -text

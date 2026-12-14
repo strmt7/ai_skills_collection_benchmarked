@@ -153,7 +153,7 @@ Based on your requirements, here's what the query will do:
 **Query Structure**:
 1. Start with metric: `[metric_name]`
 2. Filter by labels: `{label1="value1", label2="value2"}`
-3. Apply function: `function_name (unavailable local link target: `[metric][time_range]`)`
+3. Apply function: `[function_name]([metric][time_range])`
 4. Aggregate: `[aggregation] by ([label_list])`
 5. Additional operations: [any calculations, ratios, or transformations]
 

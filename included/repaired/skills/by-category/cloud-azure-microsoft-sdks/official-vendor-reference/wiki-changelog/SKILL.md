@@ -39,4 +39,4 @@ Before generating any changelog, you MUST determine the source repository contex
 - Merge related commits into coherent descriptions
 - Use project terminology from README
 - Highlight breaking changes prominently with migration notes
-- When `REPO_URL` is available, link commit hashes: `abc1234 (unavailable local link target: `REPO_URL/commit/abc1234`)` and changed files: `file_path (unavailable local link target: `REPO_URL/blob/BRANCH/file_path`)`
+- When `REPO_URL` is available, link commit hashes: `[abc1234](REPO_URL/commit/abc1234)` and changed files: `[file_path](REPO_URL/blob/BRANCH/file_path)`

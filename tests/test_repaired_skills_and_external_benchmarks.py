@@ -5,6 +5,8 @@ import audit_skill_quality
 import build_catalog
 import create_repaired_skill_overlays
 import evaluate_external_benchmark_methods
+from _repair_markdown import literal_examples
+from _skill_links import review_links
 from _source_history import resolve_entry
 from helpers import ROOT, load
 
@@ -87,9 +89,19 @@ def test_repaired_overlays_cover_failed_runtime_artifacts_without_changing_origi
             assert original_copy.read_text(encoding="utf-8") == (ROOT / entry["mirrored_path"] / "SKILL.md").read_text(
                 encoding="utf-8"
             )
-        assert (
-            audit_skill_quality.missing_markdown_links(repaired_dir, repaired_skill.read_text(encoding="utf-8")) == []
-        )
+        text = repaired_skill.read_text(encoding="utf-8")
+        original = original_copy.read_text(encoding="utf-8")
+        unresolved = audit_skill_quality.missing_markdown_links(repaired_dir, text)
+        assert review_links(repaired_dir, text).linked == []
+        if repair_record["repair_record_version"] == 2:
+            assert repair_record["readiness"] == "unscored"
+            assert unresolved == repair_record["example_targets"]
+            assert literal_examples(text) == literal_examples(original)
+            assert repair_record["archived_skill_file_sha256"] != repair_record["repaired_skill_file_sha256"]
+        else:
+            assert repair_record["repair_record_version"] == 1
+            assert unresolved == []
+        assert repair_record["repaired_skill_file_sha256"] == build_catalog.sha256_file(repaired_skill)
         assert repair_record["original_skill_file_sha256"] == entry["skill_file_sha256"]
         assert repair_record["repaired_path"] == item["repaired_path"]
         assert repair_record["actions"]
@@ -99,6 +111,11 @@ def test_repaired_readiness_artifacts_are_complete_and_docs_current():
     manifest = load("included/repaired/skills/manifest.json")
     artifact_manifest = load("artifacts/repaired-skill-readiness/2026-04-19-runtime-failure-repairs/manifest.json")
 
+    counts = create_repaired_skill_overlays.check_outputs()
+    assert counts["checked"] == len(manifest["repairs"])
+    assert counts["restored_unscored"] == sum(
+        load(item["repaired_path"] + "/repair.json").get("readiness") == "unscored" for item in manifest["repairs"]
+    )
     assert artifact_manifest == manifest
     assert (ROOT / "docs" / "repaired-skill-readiness.md").read_text(
         encoding="utf-8"

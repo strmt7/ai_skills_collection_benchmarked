@@ -208,3 +208,41 @@ def test_public_comparison_requires_exact_corpus_bytes(tmp_path: Path, capsys: p
         assert qualification.main(["--corpus", str(path), "--json"]) == 1
         report = json.loads(capsys.readouterr().out)
         assert not report["ok"] and qualification.CORPUS in report["errors"][0]
+
+
+def test_repair_qualification_tracks_supported_and_retained_syntax(tmp_path):
+    examples = [
+        {"example": 1, "markdown": "[x](gone.md)", "html": '<a href="gone.md">x</a>'},
+        {"example": 2, "markdown": "[outer [x](a)](b)", "html": '[outer <a href="a">x</a>](b)'},
+        {"example": 3, "markdown": "`[x](a)`", "html": "<code>[x](a)</code>"},
+    ]
+    assert qualification.compare_repairs(examples, tmp_path) == {
+        "ok": True,
+        "changed": 1,
+        "retained": 1,
+        "code_elements": 1,
+        "errors": [],
+    }
+
+
+def test_repair_qualification_detects_content_and_accounting_errors(tmp_path, monkeypatch):
+    cases = [
+        {"example": 1, "markdown": "`sample`", "html": "<code>sample</code>"},
+        {"example": 2, "markdown": "[x](https://example.org/a)", "html": '<a href="https://example.org/a">x</a>'},
+        {"example": 3, "markdown": "[x](local)", "html": '<a href="local">x</a>'},
+        {"example": 4, "markdown": "untouched", "html": "<p>untouched</p>"},
+    ]
+
+    def faulty(text, directory):
+        if text == "untouched":
+            return text, [{"type": "unexpected"}]
+        return "modified", []
+
+    monkeypatch.setattr(qualification, "repair_markdown_links", faulty)
+    report = qualification.compare_repairs(cases, tmp_path)
+    assert not report["ok"]
+    first, second, third, fourth = report["errors"]
+    assert "rendered code" in first["differences"]
+    assert "nonlocal URLs" in second["differences"]
+    assert "unrecorded edit" in third["differences"]
+    assert set(fourth["differences"]) == {"repair accounting", "second pass"}
