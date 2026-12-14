@@ -10,7 +10,7 @@ From an intact clone on **Windows x64**:
 
 ```powershell
 ./dev.ps1 crawl4ai check
-./dev.ps1 crawl4ai crawl --url https://docs.crawl4ai.com/core/browser-crawler-config/ --output .venv/research/config.native.json --metadata .venv/research/config.metadata.json
+./dev.ps1 crawl4ai crawl --check-robots --url https://docs.crawl4ai.com/core/browser-crawler-config/ --output .venv/research/config.native.json --metadata .venv/research/config.metadata.json
 ```
 
 Missing dependencies install automatically. No preinstalled Python, Python
@@ -145,8 +145,8 @@ pages. Local Linux qualification covers fresh offline setup, browser download,
 profile reuse and recreation after relocation, and a public page capture.
 [Linux setup replay](../../artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py)
 
-Public-page captures treat `robots.txt` as advisory by default. Add
-`--check-robots` to enforce it in either managed command. The capture receipt
+The example above enforces `robots.txt`. Without the flag the launcher uses
+advisory mode. Both managed commands support `--check-robots`. The capture receipt
 records the selected mode in `strict_policy.robots`. Both modes honor HTTP access denials.
 Captures use TLS verification, Chromium sandbox opt-in, `enable_stealth=False`,
 an identifying user agent, a temporary profile and bounded deadlines. The launcher

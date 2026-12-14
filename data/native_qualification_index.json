@@ -1418,7 +1418,6 @@
         "sha256": "72260c493cc324ae8c62a6dd2a3381689e01bb64cad2931efda3526268ec0912"
       },
       "sources": [
-        "docs/agent-tool-reference.md",
         "tools/_agent_tool_runtime.py"
       ]
     },
@@ -1907,7 +1906,6 @@
       "sources": [
         ".agents/skills/crawl4ai-research/SKILL.md",
         "tests/test_crawl4ai_launcher.py",
-        "toolchains/crawl4ai/README.md",
         "tools/crawl4ai_capture.py",
         "tools/crawl4ai_tool.py",
         "tools/setup_crawl4ai_linux.py"
@@ -2174,14 +2172,8 @@
         "sha256": "455af034d5f40274725d7635a5a8de7ecded1fd52c1c601f57f35eb00cb19a6e"
       },
       "sources": [
-        "docs/README.md",
-        "docs/development-handoff.md",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
         "tests/test_code_review_coverage.py",
-        "tests/test_testgeneval_guidance.py",
-        "tools/report_code_review_coverage.py",
-        "tools/validate_testgeneval_guidance.py"
+        "tools/report_code_review_coverage.py"
       ]
     },
     {
@@ -2207,7 +2199,6 @@
       },
       "sources": [
         "AGENTS.md",
-        "README.md",
         "docs/installation.md",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
@@ -2215,7 +2206,29 @@
         "tools/_package_search.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "testgeneval-file-integrity",
+      "review": {
+        "path": "artifacts/research/2026-12-15/testgeneval-file-integrity/review.json",
+        "sha256": "bf1f8a887ac8363e0dddb722131726eaf07a4f3e3c4d848fb0af4786473a97da"
+      },
+      "sources": [
+        "README.md",
+        "docs/README.md",
+        "docs/agent-tool-reference.md",
+        "docs/development-handoff.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/testgeneval.md",
+        "tests/test_pytest_feedback.py",
+        "tests/test_testgeneval_guidance.py",
+        "tests/test_tools_cli_contract.py",
+        "toolchains/crawl4ai/README.md",
+        "tools/_pytest_feedback.py",
+        "tools/validate_testgeneval_guidance.py"
+      ]
     }
   ],
-  "history_sha256": "050da9730a7b84be718984aca008e9c2061b1a6d626fd01b5ac8ecb75111ad2e"
+  "history_sha256": "530fe95d34ffe5b62a990cea9114ac6d170cf535ea1cf3eeef026e818b2ed03e"
 }

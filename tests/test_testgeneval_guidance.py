@@ -81,6 +81,11 @@ def test_checked_in_comparisons(capsys: pytest.CaptureFixture[str]) -> None:
     assert report["ok"] and not report["errors"]
     assert [row["study"] for row in report["studies"]] == list(audit.STUDIES)
     assert all(row["registered_attempts"] == 16 for row in report["studies"])
+    for row, compiled in zip(report["studies"], (12, 10), strict=True):
+        files = list(row["diagnostics"].values())
+        assert len(files) == 16
+        assert sum(file["file_compiles"] for file in files) == compiled
+        assert all(file["intact_file_execution"] is None for file in files)
 
 
 @pytest.fixture
@@ -104,6 +109,7 @@ def study(tmp_path: Path) -> Path:
         (("counts", "BC", "budget_finishes"), "counts"),
         (("blocks", 0, "attempts", "BK", "model", "metrics", "prompt_tokens"), "provider metrics"),
         (("blocks", 0, "attempts", "BR", "request_sha256"), "request"),
+        (("blocks", 0, "attempts", "B0", "model", "prediction_sha256"), "prediction digest"),
         (("blocks", 0, "attempts", "B0", "logs_sha256"), "log"),
         (("blocks", 0, "attempts", "BC", "native", "unfiltered_tests_passed"), "unfiltered verdict"),
         (("blocks", 0, "attempts", "BC", "task"), "attempt task"),
@@ -133,3 +139,82 @@ def test_cli_reports_all_unavailable_studies(
     monkeypatch.setattr(audit, "ROOT", tmp_path)
     assert audit.main(["--check", "--json"]) == 1
     assert len(json.loads(capsys.readouterr().out)["errors"]) == len(audit.STUDIES)
+
+
+@pytest.mark.parametrize(
+    ("text", "source", "closed", "valid"),
+    [
+        ("no code", "compilation error", False, False),
+        ("```python\nif (\n```", "\nif (\n", True, False),
+        ("```\nvalue = 1", "\nvalue = 1", False, True),
+        ("```python\nraise RuntimeError\n```\n```\nif (", "\nraise RuntimeError\n", True, True),
+    ],
+)
+def test_whole_prediction_is_checked_without_execution(text, source, closed, valid):
+    result = audit.inspect_prediction(text, audit.digest(source.encode()))
+    assert result["file_compiles"] is valid
+    assert (result["syntax_error_line"] is None) is valid
+    assert result["intact_file_execution"] is None
+    assert result["closed_fence"] is closed
+
+
+def test_reject_oversized_source_before_compilation():
+    source = "x" * (128 * 1024 + 1)
+    with pytest.raises(ValueError, match="Oversized prediction"):
+        audit.inspect_prediction("```" + source, audit.digest(source.encode()))
+
+
+def _session(status: str, code: int) -> bytes:
+    count = "0 items / 1 error" if status == "ERROR" else "1 item"
+    return (
+        "[runner] Command: coverage run -m pytest test_example.py\n"
+        "=== test session starts ===\n"
+        f"collected {count}\n"
+        "=== short test summary info ===\n"
+        f"{status} test_example.py::test_example\n"
+        f"[runner] Return Code: {code}\n"
+    ).encode()
+
+
+def test_filtering_separates_file_execution_collection_and_failed_assertions():
+    passing = _session("PASSED", 0)
+    failed = _session("FAILED", 1)
+    error = _session("ERROR", 2)
+    rebuilt = b">>>>> Tests configfull pred\n" + passing + b">>>>> All Tests Passed\n"
+    native = {"tests_passed": True, "unfiltered_tests_passed": False}
+    assert audit.inspect_sessions(passing + failed + error + rebuilt, native) == {
+        "isolated_passed": 1,
+        "isolated_failed": 1,
+        "isolated_errors": 1,
+        "rebuilt_items": 1,
+    }
+    with pytest.raises(ValueError, match="isolated verdict"):
+        audit.inspect_sessions(passing + rebuilt, native)
+    assert audit.inspect_sessions(passing + rebuilt, dict.fromkeys(native, True))["isolated_passed"] == 1
+    empty = b">>>>> Tests configfull pred\n>>>>> Some Tests Failed\n"
+    assert audit.inspect_sessions(error + empty, dict.fromkeys(native, False))["rebuilt_items"] is None
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "error"),
+    [
+        (b"Return Code: 0", b"Return Code: 1", "pytest exit"),
+        (b"collected 1 item", b"collected 2 items", "collection count"),
+        (b"PASSED ", b"SKIPPED ", "pytest exit"),
+        (b"test session starts", b"test session missing", "invocation count"),
+        (b"Return Code: 0", b"", "Missing pytest exit"),
+        (b"Return Code: 0", b"Return Code: 3", "Unexpected pytest exit"),
+        (b"All Tests Passed", b"", "filtered verdict"),
+    ],
+)
+def test_reject_incomplete_or_conflicting_sessions(before, after, error):
+    one = _session("PASSED", 0)
+    log = one + b">>>>> Tests configfull pred\n" + one + b">>>>> All Tests Passed\n"
+    with pytest.raises(ValueError, match=error):
+        audit.inspect_sessions(log.replace(before, after, 1), {"tests_passed": True, "unfiltered_tests_passed": True})
+
+
+def test_reject_conflicting_publisher_markers():
+    log = b">>>>> Tests config full\n>>>>> Unfiltered Tests Failed\n>>>>> Unfiltered Tests Passed\n"
+    with pytest.raises(ValueError, match="conflicting publisher verdict"):
+        audit.check_log(log, {}, {})

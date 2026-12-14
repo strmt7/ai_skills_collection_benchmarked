@@ -538,7 +538,7 @@ A null or ceiling result can complete the pilot; it cannot establish superiority
 
 ## P5 — iterate from general failures and test transfer
 
-On four reused TestGenEval tasks, all 16 generated suites failed unfiltered acceptance. Fifteen passed after filtering. The experimental skill did not meet the criteria for adoption. [Contract guidance study](../artifacts/research/2026-12-14/testgeneval-contract-guidance/REPRODUCE.md)
+Ten of the latest 16 TestGenEval files compiled. None passed the publisher's unfiltered rule. Fifteen rebuilt suites passed. Neither study measured intact execution. [File checks and the next comparison](testgeneval.md)
 
 Run `python tools/validate_testgeneval_guidance.py --check --json` to audit
 both studies. The comparisons share four tasks and one seed per task. Avoid

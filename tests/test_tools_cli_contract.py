@@ -4,7 +4,8 @@ Every user-facing tool under ``tools/`` must:
 
 1. Accept ``--help`` and produce non-empty output that exits 0.
 2. Be a self-contained script invocable by Python directly (no missing imports).
-3. Where a ``--check`` mode exists, it must exit 0 on the current committed state.
+3. Keep host paths out of both help streams.
+4. Return success for the selected validation commands on the committed state.
 
 These tests run the real tool via ``subprocess`` so shebang/entry-point breakage
 surfaces here rather than in a human reviewer's terminal.
@@ -58,6 +59,25 @@ def test_every_tool_prints_help(tool):
     )
     assert result.returncode == 0, f"--help returned {result.returncode}; stderr={result.stderr[:400]}"
     assert "usage:" in result.stdout.lower(), f"{tool}: help text missing 'usage:'"
+    _check_portable_help(tool, result.stdout, result.stderr)
+
+
+def _check_portable_help(tool: str, *streams: str) -> None:
+    for stream in streams:
+        text = stream.replace("\\", "/").casefold()
+        for prefix in ("/home/", "/users/", ROOT.as_posix().casefold() + "/"):
+            assert prefix not in text, f"{tool} help text contains a host-specific path"
+
+
+@pytest.mark.parametrize("stream", [0, 1], ids=["stdout", "stderr"])
+@pytest.mark.parametrize(
+    "path", ["/home/example/tool", "/Users/example/tool", r"C:\Users\example\tool", str(ROOT / "tools")]
+)
+def test_host_path_in_either_help_stream_is_rejected(stream: int, path: str) -> None:
+    streams = ["usage: tool", ""]
+    streams[stream] += f" default={path}"
+    with pytest.raises(AssertionError, match="host-specific path"):
+        _check_portable_help("example", *streams)
 
 
 @pytest.mark.parametrize("tool", TOOLS_WITH_CHECK)
@@ -77,8 +97,6 @@ def test_tool_check_mode_exits_zero(tool):
 
 @pytest.mark.parametrize("tool", TOOLS_NO_ARGS_RUN)
 def test_tool_runs_without_arguments(tool):
-    # The secret scanner is CI-sensitive; we still expect exit 0 on the
-    # committed tree. The link reporter may report failures but must not crash.
     result = subprocess.run(
         [PYTHON, str(TOOL_DIR / tool)],
         capture_output=True,
@@ -87,31 +105,9 @@ def test_tool_runs_without_arguments(tool):
         cwd=ROOT,
         timeout=180,
     )
-    # Link reporter emits findings but still returns 0 on well-formed input;
-    # if this ever changes, update the contract here deliberately.
-    assert result.returncode in (0, 1), f"{tool}: unexpected exit {result.returncode}; stderr={result.stderr[:400]}"
-
-
-def test_no_tool_leaks_host_paths_in_help():
-    """Help output must not hard-code absolute host paths from the build machine.
-
-    This guards against ``default=str(ROOT / 'data')`` leaking something like
-    ``/home/berfarto54/work/...`` into help text — which would make the tool
-    feel host-specific even when the behaviour is portable.
-    """
-    forbidden_prefixes = ("/home/berfarto54/", "/Users/")  # seen in prior slips
-    for tool in ALL_TOOLS:
-        result = subprocess.run(
-            [PYTHON, str(TOOL_DIR / tool), "--help"],
-            capture_output=True,
-            check=False,
-            text=True,
-            cwd=ROOT,
-            timeout=30,
-        )
-        combined = result.stdout + result.stderr
-        for forbidden in forbidden_prefixes:
-            assert forbidden not in combined, f"{tool} help text contains host-specific path prefix: {forbidden}"
+    assert result.returncode == 0, (
+        f"{tool} returned {result.returncode}\nstdout={result.stdout[:800]}\nstderr={result.stderr[:800]}"
+    )
 
 
 # ---------------------------------------------------------------------------

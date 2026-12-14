@@ -41,10 +41,10 @@ to search the original collection, or [browse online](docs/catalog/index.md).
 
 The [skill retrieval study](artifacts/research/2026-12-14/skillret-discovery/REPRODUCE.md)
 measures whether the right instructions appear in the first five results.
-Read the [test-generation comparison](artifacts/research/2026-12-14/testgeneval-contract-guidance/REPRODUCE.md)
-to see one model’s results with and without guidance. Check the
-unfiltered results first. A filtered score can exclude failing tests.
-A general advantage over an unguided agent remains unproven.
+The [test-generation comparison](docs/testgeneval.md) separates whole-file
+compilation from the publisher’s filtered results. Six of 16 files failed
+compilation, even though 15 rebuilt suites passed. An advantage over an
+unguided coding agent remains unproven.
 
 [Source policy](docs/source-policy.md) · [Methodology](docs/methodology.md)
 

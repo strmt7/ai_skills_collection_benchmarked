@@ -85,11 +85,12 @@ Continue in this order where work is independent.
   passes and 17 failures. [Prometheus component evidence](../artifacts/research/2026-11-30/prometheus-publisher-components/review.json)
 - The signed-in comparison target is **GPT-6.2 Sol at `max`** across the default,
   Karpathy-derived and collection conditions. Two Qwen3.5 9B studies each graded 16 requests on the
-  same four public tasks. In the latest study, all 16 suites failed unfiltered
-  acceptance and 15 passed after filtering. The maintained skill remains
-  unchanged.
+  same four public tasks. In the latest study, 10 of 16 complete files
+  compiled. None passed the publisher's unfiltered rule and 15 rebuilt suites
+  passed. Intact execution remains unmeasured. Qualify the isolated feedback
+  collector on public fixtures before any new trial.
   Verify both with `python tools/validate_testgeneval_guidance.py --check --json`.
-  [Contract guidance study](../artifacts/research/2026-12-14/testgeneval-contract-guidance/REPRODUCE.md) · [Benchmark subject policy](benchmark-subject-policy.md)
+  [Test generation and file checks](testgeneval.md) · [Benchmark subject policy](benchmark-subject-policy.md)
 - The [SWT-Bench exporter](swt-bench.md) reproduced the full submitted trees
   of both archived SQLFluff controls after native collection and patch replay.
   Qualify a live subject and the complete route to a fresh publisher grade

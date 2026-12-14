@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Re-extraction and compilation of 32 stored TestGenEval predictions from two studies on four shared tasks. Publisher verdicts retained separately. The pytest feedback plugin has fixture evidence only. No new model runs or intact-file execution scores.",
+  "collection_base_commit": "be77494312ad95ac331d92cd29ef1bab3deaa273",
+  "source_sha256": {
+    "README.md": "42bf659af5a1ecae68188db8aa0119b50b513d41759c52dfbc3d36c69c41c905",
+    "docs/README.md": "977c852bfbb1fc68fe176ba77da053aec5cade65a78c1ba83bf7009350f8d8f7",
+    "docs/agent-tool-reference.md": "3c12fb211eeb821d9ab8dfee3427bbcc8e418fd6217f22f4abf2cf981154dab8",
+    "docs/development-handoff.md": "767ca1df5daf3afdbe6944b3869a6ec1e183ed5eadc70c57a2abb4ef9a34a577",
+    "docs/development-status.md": "f8aa7adb36f01a471662c429ee8c81093ead773cd8a694b8ab285434ed4ac6df",
+    "docs/improvement-plan.md": "74fef775da7416765db4104a03120064cd4663e9a20a8646fbbe8aa5e45eb48c",
+    "docs/testgeneval.md": "642a1c3e568c1acbe9d10ddff86434907d828f1d63e62cd952e942c7e3ba23bb",
+    "tests/test_pytest_feedback.py": "215ab514fe45642217e15d8e3af77a788dbcb5d4a06131411086b677bcbaa7f0",
+    "tests/test_testgeneval_guidance.py": "b43ae56441c23ba6f586f32d9694527996cbe9bc7a0fbf9af30dcead4689e7b7",
+    "tests/test_tools_cli_contract.py": "9f9457c68b97636f46db743439f0343e8a4b7a5a4195eb75bae2727fc29e8159",
+    "toolchains/crawl4ai/README.md": "624b40d4c1d167971abe687650e1bafed0879d7c21ea89d127a0e29359c46d3b",
+    "tools/_pytest_feedback.py": "2dd41aaea962bf8e5836e622c21dc3fb7609072238aa8c6afa007787a77dce1f",
+    "tools/validate_testgeneval_guidance.py": "83a8edb9dc805ea9138e7426b8e6faaf83a3a275e991738eb9b70a571cb43dab"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/_pytest_feedback.py",
+      "sha256": "2dd41aaea962bf8e5836e622c21dc3fb7609072238aa8c6afa007787a77dce1f",
+      "first_line": 1,
+      "last_line": 103
+    },
+    {
+      "path": "tests/test_pytest_feedback.py",
+      "sha256": "215ab514fe45642217e15d8e3af77a788dbcb5d4a06131411086b677bcbaa7f0",
+      "first_line": 1,
+      "last_line": 130
+    },
+    {
+      "path": "tools/validate_testgeneval_guidance.py",
+      "sha256": "83a8edb9dc805ea9138e7426b8e6faaf83a3a275e991738eb9b70a571cb43dab",
+      "first_line": 156,
+      "last_line": 429
+    },
+    {
+      "path": "tests/test_testgeneval_guidance.py",
+      "sha256": "b43ae56441c23ba6f586f32d9694527996cbe9bc7a0fbf9af30dcead4689e7b7",
+      "first_line": 58,
+      "last_line": 220
+    },
+    {
+      "path": "tests/test_tools_cli_contract.py",
+      "sha256": "9f9457c68b97636f46db743439f0343e8a4b7a5a4195eb75bae2727fc29e8159",
+      "first_line": 1,
+      "last_line": 114
+    }
+  ],
+  "windows_replay_python_versions": [
+    "3.11.18",
+    "3.12.16",
+    "3.13.18",
+    "3.14.10"
+  ],
+  "diagnostics": {
+    "testgeneval-property-guidance-revision": {
+      "file_compiles": 12,
+      "isolated_passed": 600,
+      "isolated_failed": 192,
+      "isolated_errors": 4,
+      "rebuilt_runs": 15,
+      "filtered_pass_despite_syntax_error": 3,
+      "same_text_inputs": 0
+    },
+    "testgeneval-contract-guidance": {
+      "file_compiles": 10,
+      "isolated_passed": 533,
+      "isolated_failed": 208,
+      "isolated_errors": 6,
+      "rebuilt_runs": 15,
+      "filtered_pass_despite_syntax_error": 5,
+      "same_text_inputs": 0
+    }
+  },
+  "method_sources": [
+    {
+      "native_url": "https://arxiv.org/abs/2403.16218",
+      "native_result_sha256": "5fdcebd12ba7e6d0f190afd0ab4fd063f983f4df8115c2bd52fafe6dfa4c96b3",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://docs.pytest.org/en/stable/reference/reference.html",
+      "native_result_sha256": "838ac30ae8753439f9c42cffbae02ccc00850189ec4ab0ad52d9f4b31ae54085",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "publisher": {
+    "repository": "facebookresearch/testgeneval",
+    "commit": "67ea3ff37643b3078413d6e4fadaae00ce8d9e5d",
+    "sources": {
+      "LICENSE": "c657cab45c850057a63b3605897f5195f3c4ac02",
+      "inference/configs/instruct_prompt.py": "e6a9ab4eb497fd8fa13073083bb79769890219d6",
+      "swebench_docker/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "swebench_docker/constants.py": "e1cfaac7f8df99bf15466a20400ddc09251f376b",
+      "swebench_docker/context_manager.py": "067dda2756038854a9ef4265921fa3f6b738e69b",
+      "swebench_docker/evaluate_instance.py": "ea357df600296a799fd621f433d5069826d70d5d",
+      "swebench_docker/run_docker.py": "635c7066eb864a56ee3226c8effbebb017f95e15",
+      "swebench_docker/swebench_utils.py": "0adb523698c6a9e0cc52822f670a45c25be5cbc3",
+      "swebench_docker/utils.py": "2a084b6ede5c3a9460bed7edf0452e5061b558a7"
+    },
+    "replay": "Run InstructPrompt on stored responses and full_processing on each prediction with a stand-in for run_tests_task. Supply the archived pytest command exits in order. Count reconstructed files equal to the original after LF normalization. No generated code is executed."
+  },
+  "controls": [
+    "Replayed the original parser on both studies under all four Windows runtimes. The Linux diagnostic report matched all four Windows results.",
+    "Verified the feedback collector with authored pytest fixtures on Windows and Linux including empty collection, collection errors, setup, call, teardown, skipped and deselected cases, expected failures, unexpected passes and a 31-failure run. The publisher container and model feedback route are unqualified."
+  ]
+}

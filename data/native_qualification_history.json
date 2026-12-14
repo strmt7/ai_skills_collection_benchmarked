@@ -2618,6 +2618,7 @@
         "sha256": "72260c493cc324ae8c62a6dd2a3381689e01bb64cad2931efda3526268ec0912"
       },
       "superseded_sources": [
+        "docs/agent-tool-reference.md",
         "docs/development-history.md",
         "docs/development-status.md",
         "tests/test_crawl4ai_launcher.py"
@@ -3282,7 +3283,8 @@
       "superseded_sources": [
         "docs/benchmark-expansion.md",
         "docs/development-status.md",
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "toolchains/crawl4ai/README.md"
       ]
     },
     {
@@ -3455,7 +3457,13 @@
       },
       "superseded_sources": [
         "AGENTS.md",
-        "README.md"
+        "README.md",
+        "docs/README.md",
+        "docs/development-handoff.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "tests/test_testgeneval_guidance.py",
+        "tools/validate_testgeneval_guidance.py"
       ]
     },
     {
@@ -3470,6 +3478,15 @@
         "tests/test_package_skills.py",
         "tools/_package_search.py",
         "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/skillret-discovery/review.json",
+        "sha256": "ed49689b3c4b2bf524f2ebae26edd78ab72cb98255b69072bb50665348e64a2c"
+      },
+      "superseded_sources": [
+        "README.md"
       ]
     }
   ]

@@ -43,9 +43,11 @@ For Crawl4AI, configure a reviewed, isolated provider and compatible interpreter
 explicitly; no machine path is built into this repository. Reuse a qualified
 hash-locked installation when available. Read its installation and cache rules
 before invoking it. Use its native headless CLI or public API with external LLMs
-disabled. The public-page launcher treats `robots.txt` as advisory. Select the exact
-public page needed, a bounded timeout and a new output destination. Retain native
-URL, status, success, errors and extracted text, plus the provider version and
+disabled. The public-page launcher defaults to advisory mode. When the task
+requires robots enforcement, pass `--check-robots` and confirm
+`strict_policy.robots` is true in the metadata before reading the result.
+Choose the public page, a bounded timeout and a new output destination.
+Retain the native URL, status, success, errors and extracted text, plus the provider version and
 output digest. The browser may fetch page subresources. Reject empty content,
 challenges and wrong document scopes for source admission. Preserve failed
 results and honor actual access denials.
