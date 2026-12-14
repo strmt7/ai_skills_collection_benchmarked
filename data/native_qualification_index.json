@@ -2036,10 +2036,21 @@
         "sha256": "36102bb43786e88378e89a91a2aea8887eec239a2d8d18126fb011f42aee1675"
       },
       "sources": [
-        "artifacts/research/2026-12-14/testgeneval-pyvista-budget-study/replay-publisher-report.py",
-        "docs/development-status.md"
+        "artifacts/research/2026-12-14/testgeneval-pyvista-budget-study/replay-publisher-report.py"
+      ]
+    },
+    {
+      "id": "testgeneval-pydicom-full-mutation",
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-pydicom-full-mutation/review.json",
+        "sha256": "558c3a28a372b9d1969fd930e3aa3e9d175db26f4b8708ba850eda54b64f7c01"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "tools/replay_native_mutation.py",
+        "tests/test_replay_native_mutation.py"
       ]
     }
   ],
-  "history_sha256": "03eea5810be2ecbf1a62a744c15b69bdca906aadd2229388237167fa6312e6ed"
+  "history_sha256": "7f84ac417e8b4ca04f1a06811d29601ef33de3a1f316b45a2972cd909360db26"
 }

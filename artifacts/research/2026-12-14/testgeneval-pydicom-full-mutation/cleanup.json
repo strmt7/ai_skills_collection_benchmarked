@@ -1,0 +1,11 @@
+{
+  "platform": "Windows host, pinned Linux amd64 publisher lease",
+  "admission_sha256": "caf5638811244493185fc24422b8c8f6a1ec2e65353eb011102c4c4b7aeb7fab",
+  "image_reference": "docker.io/aorwall/swe-bench-pydicom_pydicom-testbed@sha256:24a533016b652ddec2529b86bdef1bb4a93f8e415f05ab73bfe79b0011c78f26",
+  "image_id": "sha256:65a2405a5d93cd27b2fd95f602b2a4ab623190b4c826a23ec5e6368ffe906122",
+  "owned_image_reference_removed": true,
+  "owned_containers_after_cleanup": 0,
+  "owned_client_processes_after_cleanup": 0,
+  "closed_mutation_stages": 6,
+  "model_requests": 0
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "collection_source_revision": "3e5f4bd574b333b90f110494048b4d366882d3bd",
+  "scope": "Native complete-set mutation replay for three previously recorded outputs on one public development task.",
+  "source_sha256": {
+    "docs/development-status.md": "16873deb9da5b3c55b406c3680141b580810ce228f6f4521db0aae871ef0e1a9",
+    "tools/replay_native_mutation.py": "a1864e51181ef51b680641fb4f262570fcdc9af75ed8f58305b8e8f2d98eb65b",
+    "tests/test_replay_native_mutation.py": "6c186fa6b6cdf69194c0a09301f7a41dcbc6a35843d1aab57e34f89a64368c9d",
+    "tools/_native_benchmark_runtime.py": "48a1e4d28835925d4562fcdd636db79fef6ba6140688d7e1b54bf2f6b11448c3",
+    "tools/_windows_trial_process.py": "ab73c62bb12bb9e255bc321694860168b1cf9f555ffa3c589192ec0ac08aa9e2",
+    "included/improved/skills/property-testing-current/SKILL.md": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370"
+  },
+  "artifacts": {
+    "cleanup.json": "851bba3f42fea261ddad90f3b392af47f075b308a861545375e31232a2ef07de",
+    "observations.json": "dbcd5a926a3d815c8b3903f3cc1ec17a00988c4bd70f33ed93c22e74877815db",
+    "REPRODUCE.md": "bee558f107e667d017b122417a4d97d702e45d39ecc960bf52c673aefa489df4",
+    "slot-06-evidence.zip": "5abc69c8157b2d0b0d8424fa2ffd70a280f906e7bb0c7e72d47f06b7b9dca3cc",
+    "slot-07-evidence.zip": "87a0f1c3c9fd977d1ca7cda8c654f806bd434fff1ec5d0f9b77167d714dabde6",
+    "slot-08-evidence.zip": "7ac3a122aec689dfb9ebf8a785ba064b68149262276b0ac94054b4470ac31c8b"
+  },
+  "full_mutation_scores": 3,
+  "new_model_requests": 0,
+  "unfiltered_acceptance_passes": 0,
+  "model_efficacy_established": false,
+  "signed_in_codex_measured": false,
+  "release_readiness_established": false
+}
