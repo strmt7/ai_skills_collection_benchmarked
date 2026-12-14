@@ -6,6 +6,9 @@ import argparse
 import hashlib
 import json
 import tempfile
+from collections.abc import Iterator
+from contextlib import ExitStack, contextmanager
+from ctypes import wintypes as w
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -13,8 +16,11 @@ from uuid import UUID
 
 from _trial_context import TrialContext, command, create_context
 from _trial_prompt_peer import prompt_peer
-from _trial_rpc import check_invocation, disabled_skills, skill_inventory_control
+from _trial_rpc import check_invocation, skill_control_options, skill_inventory_control
 from _trial_transcript import strict_json
+from _windows_appcontainer import Native, last_error, require, win_error
+from _windows_submission_reader import WorkspaceReader
+from _windows_trial_process import WAIT_TIMEOUT
 from qualify_trial_context import (
     MODEL,
     REASONING_EFFORT,
@@ -26,6 +32,11 @@ from qualify_trial_context import (
     semantic_messages,
 )
 
+# File names, directory names, attributes, size and last write.
+NAME_CHANGES = 0x01 | 0x02
+CHANGE_FILTER = NAME_CHANGES | 0x04 | 0x08 | 0x10
+TRANSIENT = "inventory-unmentioned-389a"
+GLOBAL_FILES = ("AGENTS.md", "AGENTS.override.md")
 USER = "inventory-user-9f31"
 PROJECT = "inventory-project-8b62"
 LATE = "inventory-late-ec51"
@@ -150,27 +161,93 @@ def comparable(raw: bytes, profile: Path, prompt: str) -> str:
     return json.dumps(body, sort_keys=True)
 
 
-def request(context: TrialContext, output: Path, frozen: Inventory | None, prompt: str) -> str:
-    """Capture a scripted request and withhold the result on preflight or postflight drift."""
+class InstructionDirectoryChanged(InventoryChanged):
+    """A watched instruction directory changed, even if both snapshots agree."""
+
+    def __init__(self, directory: Path) -> None:
+        super().__init__("An instruction directory changed during the request")
+        self.directory = directory
+
+
+def skill_roots(context: TrialContext) -> tuple[Path, ...]:
+    """Select only the anonymous controller's own fixture directories."""
+    profile = context.home / "profile"
+    if context.signin is not None or context.controller_environment.get("CODEX_HOME") != str(profile):
+        raise ValueError("Skill qualification requires an anonymous profile")
+    return profile / "skills", profile / ".agents", context.workspace / ".agents"
+
+
+@contextmanager
+def unchanged_trees(roots: tuple[Path, ...], *, recursive: bool = True) -> Iterator[None]:
+    """Latch native changes until both snapshots and the scripted request finish."""
+    native = Native()
+    start = native.function("kernel", "FindFirstChangeNotificationW", [w.LPCWSTR, w.BOOL, w.DWORD], w.HANDLE)
+    close = native.function("kernel", "FindCloseChangeNotification", [w.HANDLE], w.BOOL)
+    wait = native.function("kernel", "WaitForSingleObject", [w.HANDLE, w.DWORD], w.DWORD)
+
+    def release(handle: int) -> None:
+        require(close(handle))
+
+    with ExitStack() as stack:
+        handles = []
+        for root in roots:
+            # Notifications cover descendants. Hold the root against replacement.
+            stack.enter_context(WorkspaceReader(root))
+            handle = start(str(root), recursive, CHANGE_FILTER if recursive else NAME_CHANGES)
+            require(handle and handle != w.HANDLE(-1).value)
+            stack.callback(release, handle)
+            handles.append(handle)
+        yield
+        for root, handle in zip(roots, handles, strict=True):
+            status = wait(handle, 0)
+            if status == 0:
+                raise InstructionDirectoryChanged(root)
+            if status != WAIT_TIMEOUT:
+                raise win_error(last_error())
+
+
+@contextmanager
+def guarded_inventory(context: TrialContext, parent: Path, frozen: Inventory) -> Iterator[None]:
+    """Keep the disposable roots under observation across both native reloads."""
+    roots = skill_roots(context)
+    profile = context.home / "profile"
+    with unchanged_trees((profile,), recursive=False), unchanged_trees(roots):
+        # A global instruction has to appear by name. Ordinary profile state
+        # can receive writes even when no instruction has been installed.
+        for name in GLOBAL_FILES:
+            try:
+                (profile / name).lstat()
+            except FileNotFoundError:
+                continue
+            raise InventoryChanged("An anonymous profile contains global instructions")
+        frozen.require_disabled(discover(context, parent, frozen.names))
+        yield
+        frozen.require_disabled(discover(context, parent, frozen.names))
+
+
+def capture_prompt(context: TrialContext, output: Path, names: tuple[str, ...], prompt: str) -> bytes:
+    """Capture a single anonymous client request at the local scripted endpoint."""
     if context.signin is not None:
         raise ValueError("Skill qualification requires an anonymous profile")
-    if frozen is not None:
-        frozen.require_disabled(discover(context, output.parent, frozen.names))
     with prompt_peer(MODEL) as peer:
         call = command(context, MODEL, REASONING_EFFORT, provider={"authentication": "none", "base_url": peer.endpoint})
-        if frozen is not None:
-            position = call.index("exec")
-            call[position:position] = disabled_skills(frozen.names)
+        position = call.index("exec")
+        call[position:position] = skill_control_options(context, names)
         call[-1] = prompt
         check_invocation(call)
         process = capture(context, call, output)
     if not exited_cleanly(process) or peer.rejected or not peer.request:
         raise ValueError("Native prompt capture failed")
-    if frozen is not None:
-        frozen.require_disabled(discover(context, output.parent, frozen.names))
+    return peer.request
+
+
+def request(context: TrialContext, output: Path, frozen: Inventory | None, prompt: str) -> str:
+    """Withhold the captured request on either inventory or directory drift."""
     if frozen is None:
-        return json.dumps(strict_json(peer.request.decode())["input"])
-    return comparable(peer.request, Path(context.controller_environment["CODEX_HOME"]), prompt)
+        return json.dumps(strict_json(capture_prompt(context, output, (), prompt).decode())["input"])
+    with guarded_inventory(context, output.parent, frozen):
+        raw = capture_prompt(context, output, frozen.names, prompt)
+    return comparable(raw, Path(context.controller_environment["CODEX_HOME"]), prompt)
 
 
 def put_skill(root: Path, name: str, marker: str) -> Path:
@@ -182,8 +259,57 @@ def put_skill(root: Path, name: str, marker: str) -> Path:
     return file
 
 
+def exercise_transient(context: TrialContext, parent: Path, frozen: Inventory, baseline: str) -> int:
+    """Require rejection when a temporary, unmentioned skill leaves no catalog delta."""
+    roots = skill_roots(context)
+    for index, root in enumerate(roots):
+        try:
+            with guarded_inventory(context, parent, frozen):
+                folder = root / "skills" if root.name == ".agents" else root
+                temporary = put_skill(folder, TRANSIENT, "Temporary control")
+                try:
+                    raw = capture_prompt(context, parent / f"temporary-{index}", frozen.names, PROMPT)
+                finally:
+                    temporary.unlink()
+                    temporary.parent.rmdir()
+                if comparable(raw, context.home / "profile", PROMPT) != baseline:
+                    raise ValueError("The transient control changed the request itself")
+        except InstructionDirectoryChanged as error:
+            if error.directory != root:
+                raise
+            continue
+        raise ValueError("A transient skill escaped detection")
+    return len(roots)
+
+
+def exercise_global(context: TrialContext, parent: Path, frozen: Inventory) -> list[str]:
+    """Confirm each transient global instruction reaches the client and invalidates capture."""
+    marker = "INVENTORY_TEMPORARY_GLOBAL_f27c"
+    profile = context.home / "profile"
+    rejected = []
+    for name in GLOBAL_FILES:
+        path = profile / name
+        try:
+            with guarded_inventory(context, parent, frozen):
+                with path.open("x", encoding="utf-8") as file:
+                    file.write(marker + "\n")
+                try:
+                    raw = capture_prompt(context, parent / f"temporary-{name}", frozen.names, PROMPT)
+                finally:
+                    path.unlink()
+                if marker not in comparable(raw, profile, PROMPT):
+                    raise ValueError("The temporary global instruction did not activate")
+        except InstructionDirectoryChanged as error:
+            if error.directory != profile:
+                raise
+            rejected.append(name)
+        else:
+            raise ValueError("A temporary global instruction escaped detection")
+    return rejected
+
+
 def qualify(qualification: Path) -> dict[str, Any]:
-    """Run the positive, paired, replacement and inventory drift controls.
+    """Run positive, paired, transient, replacement and inventory drift controls.
 
     Parameters
     ----------
@@ -211,10 +337,21 @@ def qualify(qualification: Path) -> dict[str, Any]:
             scratch / "ctrl", workspace, cli, python, tuple(dict.fromkeys((cli.parent, python.parent)))
         )
         profile = Path(context.controller_environment["CODEX_HOME"]) / "skills"
+        (context.home / "sqlite").mkdir()
+        for root in skill_roots(context):
+            root.mkdir(exist_ok=True)
+            if root.name == ".agents":
+                (root / "skills").mkdir(exist_ok=True)
         original = discover(context, scratch)
-        if set(original.names).intersection({USER, PROJECT, LATE}):
+        if set(original.names).intersection({USER, PROJECT, LATE, TRANSIENT}):
             raise ValueError("Fixture names collide with an existing skill")
+        # The first exec initializes client state in the disposable profile.
+        # Compare its complete normalized request to a fully guarded replay.
+        original.require_disabled(discover(context, scratch, original.names))
+        startup = capture_prompt(context, scratch / "startup", original.names, PROMPT)
         empty = request(context, scratch / "empty", original, PROMPT)
+        if comparable(startup, context.home / "profile", PROMPT) != empty:
+            raise ValueError("The initial client request differs from the guarded replay")
         user = put_skill(profile, USER, MARKERS[0])
         put_skill(workspace / ".agents/skills", PROJECT, MARKERS[1])
         frozen = discover(context, scratch)
@@ -229,6 +366,8 @@ def qualify(qualification: Path) -> dict[str, Any]:
             raise ValueError("A disabled skill contaminated the comparison")
         if intervention != baseline:
             raise ValueError("Matched prompts differ outside the intervention")
+        transient = exercise_transient(context, scratch, frozen, baseline)
+        globals_rejected = exercise_global(context, scratch, frozen)
         # A body edit need not change skills/list metadata. Test actual suppression.
         user.write_bytes(user.read_bytes().replace(MARKERS[0].encode(), MARKERS[3].encode()))
         if MARKERS[3] not in request(context, scratch / "replacement-positive", None, PROMPT):
@@ -265,7 +404,9 @@ def qualify(qualification: Path) -> dict[str, Any]:
         "initial_names": len(frozen.names),
         "updated_names": len(updated.names),
         "drift_rejected_before_launch": ["relocated", "added"],
-        "matched_requests": ["empty", "baseline", "intervention", "replacement", "refrozen"],
+        "transient_changes_rejected": transient,
+        "global_changes_rejected": globals_rejected,
+        "matched_requests": ["startup", "empty", "baseline", "intervention", "replacement", "refrozen"],
         "cli_sha256": admission["cli_sha256"],
         "context_sha256": initial,
         "controller_sha256": controller,

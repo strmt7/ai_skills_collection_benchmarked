@@ -2097,19 +2097,6 @@
       ]
     },
     {
-      "id": "native-skill-inventory-controls",
-      "review": {
-        "path": "artifacts/research/2026-12-14/native-skill-inventory-controls/review.json",
-        "sha256": "66e0381dcf94c6832d3d934f4a18d90dc580a52bc742f060d0342474716437a0"
-      },
-      "sources": [
-        "docs/native-benchmark-controller.md",
-        "tests/test_skill_inventory.py",
-        "tools/_trial_rpc.py",
-        "tools/qualify_skill_inventory.py"
-      ]
-    },
-    {
       "id": "portable-name-index",
       "review": {
         "path": "artifacts/research/2026-12-14/portable-name-index/review.json",
@@ -2206,7 +2193,20 @@
         "included/improved/skills/gpu-workload-evaluation/scripts/compare_opencl.py",
         "tests/test_gpu_workload.py"
       ]
+    },
+    {
+      "id": "native-transient-skills",
+      "review": {
+        "path": "artifacts/research/2026-12-14/native-transient-skills/review.json",
+        "sha256": "8c0b6c7f104f41f51d3a27c873adefb29864e99273635cf315dc36dbe9eb6209"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tools/_trial_rpc.py",
+        "tools/qualify_skill_inventory.py"
+      ]
     }
   ],
-  "history_sha256": "1b5cbf130853cfa7f7346871f3c67c0fb7dd92a1f08f3682b7a9f2014434bd77"
+  "history_sha256": "30528b680670b9bfe3820bf5d0d1da5256c179eb7c8061341da2c3945d8e091d"
 }

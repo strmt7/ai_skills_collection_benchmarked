@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Transient changes to skill directories and global instruction files during anonymous Windows comparison controls.",
+  "collection_base_commit": "626274a11a27af34ade4516ef9df8c90b1a13f3d",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "febcb29851eecab97ee6a01e47d788057e7120ab6a0dbe3b36948b255d3b41c5",
+    "tests/test_skill_inventory.py": "6c35590a6c077ef79bca0f1549359d79f81aa6f10b2483721a87f64103783add",
+    "tools/_trial_rpc.py": "8c5865c823b30d60caa80d0c0021de63fa4dc41ab4f2e25074746400b75e3ce9",
+    "tools/qualify_skill_inventory.py": "9eed911b793713093bdb05f3af274ce88a7dc97fc41ff0e2da327acc3fdc8061"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "sha256": "9eed911b793713093bdb05f3af274ce88a7dc97fc41ff0e2da327acc3fdc8061",
+      "first_line": 1,
+      "last_line": 457
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "sha256": "6c35590a6c077ef79bca0f1549359d79f81aa6f10b2483721a87f64103783add",
+      "first_line": 1,
+      "last_line": 428
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "febcb29851eecab97ee6a01e47d788057e7120ab6a0dbe3b36948b255d3b41c5",
+      "first_line": 740,
+      "last_line": 796
+    },
+    {
+      "path": "tools/_trial_rpc.py",
+      "sha256": "8c5865c823b30d60caa80d0c0021de63fa4dc41ab4f2e25074746400b75e3ce9",
+      "first_line": 1,
+      "last_line": 184
+    }
+  ],
+  "documentation": [
+    {
+      "native_url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "native_result_sha256": "2eb15aab6f335370d48406cbd7c122a673c3cdc9fae78ec64874cd0af1854947",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.chatgpt.com/docs/build-skills",
+      "native_result_sha256": "3943c43fe5aebc441e12aa9d13047f0757e4ef9e5d60a85517240ac2220890d3",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.chatgpt.com/docs/app-server",
+      "native_result_sha256": "71957699d1c39a097d83d8a6b48b47eb66746f74f9fd0d41ad510f271b8f0871",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findfirstchangenotificationw",
+      "native_result_sha256": "17354c5c8aa65d9ff48264d54f5d29db8c699c5cdc9e0fcd9a83ec3a5fb1d2c8",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findclosechangenotification",
+      "native_result_sha256": "df7c7e9d4a7b8c90ef8972e90d3ef79fc4d43b2c4ac053c12aa31e1c1c676d6e",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject",
+      "native_result_sha256": "33ca01f362b89724d1aa5218d371bb106bcfaa306728fb5e21afe3518ae6a4a0",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "model_attempts": 0,
+  "execution_qualified": false,
+  "before": {
+    "source_sha256": "ae880173a7d9a139b77b1f49962d7ef408a89129c73027b325dfaa285fe77ddf",
+    "method": "Added a skill after preflight, ran the actual anonymous client against a scripted local response, then removed the skill before postflight. Repeated for the private user and workspace fixtures.",
+    "observed": "Both listings matched. In each scope an explicitly named skill appeared in the request and failed the existing final-message check. An unmentioned skill escaped both inventory checks and produced the same normalized request as the empty control."
+  },
+  "after": {
+    "codex_cli": "0.177.4",
+    "command": "./dev.ps1 python tools/qualify_skill_inventory.py --qualification <context-output> --json",
+    "observed": {
+      "ok": true,
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "initial_names": 37,
+      "updated_names": 38,
+      "drift_rejected_before_launch": [
+        "relocated",
+        "added"
+      ],
+      "transient_changes_rejected": 3,
+      "global_changes_rejected": [
+        "AGENTS.md",
+        "AGENTS.override.md"
+      ],
+      "matched_requests": [
+        "startup",
+        "empty",
+        "baseline",
+        "intervention",
+        "replacement",
+        "refrozen"
+      ],
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "context_sha256": "1ad7fa20e520eda628cfc78ae557dcb2661a48b57c45583d1b4497654f379fbe",
+      "controller_sha256": "9eed911b793713093bdb05f3af274ce88a7dc97fc41ff0e2da327acc3fdc8061"
+    },
+    "matching_runs": 3,
+    "context_digests": [
+      "cff2217408f11498ef124b014089d6a83c0f4a54513c89feb9e049d818bd6fa8",
+      "10f2bdbbec450424549a26e25a51fbdb3af563f0160de711a57c7f152cc5ee22",
+      "1ad7fa20e520eda628cfc78ae557dcb2661a48b57c45583d1b4497654f379fbe"
+    ],
+    "method": "Hold verified fixture roots open from before the first reload through completion of the second. Reject a signaled recursive notification even when the normalized request and both listings still match. Fail on setup, wait and close errors. Compare an independent pre-installation request and retain normal positive activation."
+  },
+  "profile_experiment": {
+    "method": "Alternate a quiet capture with a temporary AGENTS.md or AGENTS.override.md between identical native skill listings. A signal in the profile root records filename changes. Each temporary file appeared in the normalized request and disappeared before the second listing.",
+    "default_state": {
+      "quiet_signals": 3,
+      "global_file_signals": 2
+    },
+    "separate_sqlite_home": {
+      "quiet_signals": 0,
+      "global_file_signals": 2
+    },
+    "design": "The official sqlite_home option separates routine database creation from the disposable profile. A first exec created a migration file. Monitoring all metadata also flagged a last-write event without a name change. Match the first request with a guarded replay. Reject preexisting global instructions and monitor new names at the root. Monitor names, attributes, size and writes recursively under the three skill directories."
+  },
+  "archived_black_replay": {
+    "context_checks": 30,
+    "controls": 11,
+    "counted_model_trials": 0,
+    "execution_boundary_qualified": true,
+    "model_inferences": 0,
+    "model_transport_qualified": false,
+    "ok": true,
+    "profile": "windows-native-black-anonymous-v1"
+  },
+  "native_checks": "The operating system reported transient files, atomic replacement, equal-length edits and directory renames. Each test restored the original bytes. A held root resisted replacement and could be renamed after cleanup.",
+  "lifetime_method": "In a fresh process for each Python version, warm the three recursive watches and one nonrecursive root watch and compare GetProcessHandleCount before and after 120 serial contexts. Alternate quiet reads, a temporary file, an interrupted body and setup failure at a missing extra directory. Verify temporary directory removal.",
+  "lifecycle": [
+    {
+      "python": "3.11.18",
+      "initial": 162,
+      "final": 162,
+      "counts": {
+        "accepted": 30,
+        "transient": 30,
+        "interrupted": 30,
+        "incomplete": 30
+      },
+      "removed": true
+    },
+    {
+      "python": "3.12.16",
+      "initial": 165,
+      "final": 165,
+      "counts": {
+        "accepted": 30,
+        "transient": 30,
+        "interrupted": 30,
+        "incomplete": 30
+      },
+      "removed": true
+    },
+    {
+      "python": "3.13.18",
+      "initial": 142,
+      "final": 142,
+      "counts": {
+        "accepted": 30,
+        "transient": 30,
+        "interrupted": 30,
+        "incomplete": 30
+      },
+      "removed": true
+    },
+    {
+      "python": "3.14.10",
+      "initial": 145,
+      "final": 145,
+      "counts": {
+        "accepted": 30,
+        "transient": 30,
+        "interrupted": 30,
+        "incomplete": 30
+      },
+      "removed": true
+    }
+  ],
+  "limitations": "Anonymous scripted requests on a single Windows host. The initial client setup request is compared to a monitored replay. Only guarded requests monitor the four disposable directories. The Black boundary replay rechecks retained execution controls with new context evidence. Notifications may be delayed by write caching. No monitoring of personal folders, profile-wide isolation, signed-in model qualification, grading or efficacy claim."
+}

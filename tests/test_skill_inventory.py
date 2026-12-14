@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import json
+import sys
 import tomllib
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -178,6 +179,8 @@ def test_comparison_checks_final_message_and_preserves_every_other_setting(tmp_p
 @pytest.mark.parametrize("post", [False, True])
 def test_snapshot_drift_prevents_launch_or_invalidates_result(tmp_path, monkeypatch, post):
     ctx = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
+    ctx.controller_environment["CODEX_HOME"] = str(ctx.home / "profile")
+    monkeypatch.setattr(probe, "unchanged_trees", lambda roots, **kwargs: nullcontext())
     original = probe.Inventory(("a",), "before", 1)
     results = iter([probe.Inventory(("a",), "before", 0)] * int(post) + [probe.Inventory(("a", "b"), "after", 1)])
     launched = []
@@ -197,7 +200,7 @@ def test_snapshot_drift_prevents_launch_or_invalidates_result(tmp_path, monkeypa
     monkeypatch.setattr(probe, "discover", lambda *a: next(results))
     with pytest.raises(probe.InventoryChanged):
         probe.request(ctx, tmp_path / "capture", original, "prompt")
-    assert launched == ([["cli", *rpc.disabled_skills(original.names), "exec", "prompt"]] if post else [])
+    assert launched == ([["cli", *rpc.skill_control_options(ctx, original.names), "exec", "prompt"]] if post else [])
 
 
 def test_cli_refuses_missing_qualification_without_claiming_admission(tmp_path, capsys):
@@ -211,7 +214,7 @@ def test_anonymous_inventory_negotiates_a_reload_and_removes_host_metadata(tmp_p
     context = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
 
     def server(invocation, **streams):
-        assert invocation[-4:] == [*rpc.disabled_skills(("owned",)), "app-server", "--stdio"]
+        assert invocation[-6:] == [*rpc.skill_control_options(context, ("owned",)), "app-server", "--stdio"]
         assert json.loads(streams["stdin"].readline())["method"] == "initialize"
         streams["stdout"].write(b'{"id":1,"result":{}}\n')
         assert json.loads(streams["stdin"].readline())["method"] == "initialized"
@@ -228,3 +231,198 @@ def test_anonymous_inventory_negotiates_a_reload_and_removes_host_metadata(tmp_p
     snapshot = probe.discover(context, tmp_path, ("owned",))
     assert snapshot.names == ("owned",) and snapshot.enabled == 0
     assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("event", ["quiet", "start", "drift", "wait", "close", "interrupted"])
+def test_watches_cover_both_snapshots_and_release_on_all_exits(tmp_path, monkeypatch, event):
+    ctx = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
+    profile = ctx.home / "profile"
+    ctx.controller_environment["CODEX_HOME"] = str(profile)
+    roots = (profile, profile / "skills", profile / ".agents", ctx.workspace / ".agents")
+    active = []
+    opened = []
+    calls: list[str] = []
+
+    @contextmanager
+    def hold(root):
+        opened.append(root)
+        try:
+            yield
+        finally:
+            assert opened.pop() == root
+
+    def start(path, recursive, mask):
+        assert path == str(opened[-1]) and recursive == (opened[-1] != profile) and mask == (31 if recursive else 3)
+        if event == "start" and len(opened) == 2:
+            return probe.w.HANDLE(-1).value
+        active.append(len(opened))
+        return active[-1]
+
+    def wait(handle, timeout):
+        assert timeout == 0 and handle in active and calls == ["read", "launch", "read"]
+        if event == "drift" and handle == 2:
+            return 0
+        return 0xFFFFFFFF if event == "wait" else 258
+
+    def close(handle):
+        assert active.pop() == len(opened) == handle
+        return event != "close" or handle != 2
+
+    def require(ok):
+        if not ok:
+            raise OSError("notification failed")
+
+    def function(library, name, args, restype):
+        assert library == "kernel"
+        return {
+            "FindFirstChangeNotificationW": start,
+            "WaitForSingleObject": wait,
+            "FindCloseChangeNotification": close,
+        }[name]
+
+    frozen = probe.Inventory(("a",), "digest", 0)
+
+    def discover(context, parent, names):
+        assert tuple(opened) == roots and len(active) == 4 and names == frozen.names
+        calls.append("read")
+        return frozen
+
+    monkeypatch.setattr(probe, "Native", lambda: SimpleNamespace(function=function))
+    monkeypatch.setattr(probe, "WorkspaceReader", hold)
+    monkeypatch.setattr(probe, "require", require)
+    monkeypatch.setattr(probe, "last_error", lambda: 5)
+    monkeypatch.setattr(probe, "win_error", OSError)
+    monkeypatch.setattr(probe, "discover", discover)
+    expected = {"quiet": None, "interrupted": KeyboardInterrupt, "drift": probe.InstructionDirectoryChanged}.get(
+        event, OSError
+    )
+    with pytest.raises(expected) if expected else nullcontext(), probe.guarded_inventory(ctx, tmp_path, frozen):
+        calls.append("launch")
+        if event == "interrupted":
+            raise KeyboardInterrupt
+    assert not active and not opened
+    if event == "start":
+        assert not calls
+    elif event == "interrupted":
+        assert calls == ["read", "launch"]
+    else:
+        assert calls == ["read", "launch", "read"]
+
+
+def test_reject_external_skill_profile_before_observation(tmp_path):
+    ctx = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
+    ctx.controller_environment["CODEX_HOME"] = str(tmp_path / "external")
+    with pytest.raises(ValueError, match="anonymous"):
+        probe.skill_roots(ctx)
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Native directory notifications")
+@pytest.mark.parametrize("change", ["temporary", "replace", "same_size", "rename"])
+def test_native_transient_writes_and_root_lifetime(tmp_path, change):
+    root = tmp_path / "skill root Ω"
+    path = probe.put_skill(root, "example", "ALPHA")
+    before = path.read_bytes()
+    with probe.unchanged_trees((root,)):
+        assert path.read_bytes() == before
+        with pytest.raises(OSError):
+            root.rename(tmp_path / "moved")
+    with pytest.raises(probe.InstructionDirectoryChanged), probe.unchanged_trees((root,)):
+        if change == "temporary":
+            transient = probe.put_skill(root, "temporary", "BETA")
+            transient.unlink()
+            transient.parent.rmdir()
+        elif change == "replace":
+            target = path.with_suffix(".tmp")
+            target.write_bytes(before)
+            target.replace(path)
+        elif change == "same_size":
+            for marker in (b"OMEGA", b"ALPHA"):
+                with path.open("r+b") as skill_file:
+                    skill_file.seek(before.index(b"ALPHA"))
+                    skill_file.write(marker)
+        else:
+            renamed = path.parent.rename(root / "relocated")
+            renamed.rename(path.parent)
+    assert path.read_bytes() == before
+    root.rename(tmp_path / "released")
+
+
+@pytest.mark.parametrize("event", ["quiet", "different_prompt", "request_failed"])
+def test_transient_control_requires_a_native_signal_and_cleans_up(tmp_path, monkeypatch, event):
+    ctx = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
+    ctx.controller_environment["CODEX_HOME"] = str(ctx.home / "profile")
+    roots = probe.skill_roots(ctx)
+    frozen = probe.Inventory(("disabled",), "hash", 0)
+    monkeypatch.setattr(probe, "guarded_inventory", lambda *args: nullcontext())
+
+    def capture(*args):
+        assert (roots[0] / probe.TRANSIENT / "SKILL.md").is_file()
+        if event == "request_failed":
+            raise ValueError("request failed")
+        return json.dumps(message(probe.PROMPT)).encode()
+
+    monkeypatch.setattr(probe, "capture_prompt", capture)
+    baseline = probe.comparable(json.dumps(message(probe.PROMPT)).encode(), ctx.home / "profile", probe.PROMPT)
+    expected = {
+        "quiet": "escaped detection",
+        "different_prompt": "changed the request",
+        "request_failed": "request failed",
+    }
+    with pytest.raises(ValueError, match=expected[event]):
+        probe.exercise_transient(ctx, tmp_path, frozen, "" if event == "different_prompt" else baseline)
+    assert not list(roots[0].iterdir())
+
+
+def test_state_directory_is_distinct_from_instruction_profile(tmp_path):
+    ctx = TrialContext(tmp_path / "owner Ω", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
+    flag, option = rpc.skill_control_options(ctx, ())
+    assert flag == "-c" and tomllib.loads(option) == {"sqlite_home": str(ctx.home / "sqlite")}
+    assert rpc.skill_control_options(ctx, ("example",)) == [flag, option, *rpc.disabled_skills(("example",))]
+
+
+@pytest.mark.parametrize("filename", ["AGENTS.override.md", "AGENTS.md"])
+def test_unexpected_global_file_stops_discovery_and_stays_intact(tmp_path, monkeypatch, filename):
+    ctx = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
+    profile = ctx.home / "profile"
+    ctx.controller_environment["CODEX_HOME"] = str(profile)
+    profile.mkdir(parents=True)
+    file = profile / filename
+    file.write_bytes(b"untouched")
+    monkeypatch.setattr(probe, "unchanged_trees", lambda *args, **kwargs: nullcontext())
+    monkeypatch.setattr(probe, "discover", lambda *args: pytest.fail("unexpected discovery"))
+    with pytest.raises(probe.InventoryChanged, match="global instructions"):
+        probe.request(ctx, tmp_path / "attempt", probe.Inventory((), "empty", 0), probe.PROMPT)
+    assert file.read_bytes() == b"untouched"
+
+
+@pytest.mark.parametrize("event", ["missing_marker", "missing_signal", "wrong_root"])
+def test_global_control_requires_both_activation_and_detection(tmp_path, monkeypatch, event):
+    ctx = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
+    profile = ctx.home / "profile"
+    ctx.controller_environment["CODEX_HOME"] = str(profile)
+    profile.mkdir(parents=True)
+
+    @contextmanager
+    def guard(*args):
+        yield
+        if event == "wrong_root":
+            raise probe.InstructionDirectoryChanged(ctx.workspace / ".agents")
+
+    monkeypatch.setattr(probe, "guarded_inventory", guard)
+
+    def capture(*args):
+        body = message(probe.PROMPT)
+        if event != "missing_marker":
+            body["instructions"] = (profile / "AGENTS.md").read_text(encoding="utf-8")
+        return json.dumps(body).encode()
+
+    monkeypatch.setattr(probe, "capture_prompt", capture)
+    expected = {
+        "missing_marker": "did not activate",
+        "missing_signal": "escaped detection",
+        "wrong_root": "instruction directory changed",
+    }
+    with pytest.raises(ValueError, match=expected[event]):
+        probe.exercise_global(ctx, tmp_path, probe.Inventory((), "empty", 0))
+    assert not list(profile.iterdir())

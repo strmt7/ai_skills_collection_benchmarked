@@ -81,6 +81,12 @@ def disabled_skills(names: tuple[str, ...]) -> list[str]:
     return ["-c", "skills.config=[" + rules + "]"]
 
 
+def skill_control_options(context: TrialContext, names: tuple[str, ...]) -> list[str]:
+    """Route mutable SQLite state outside the anonymous instruction directory."""
+    state = json.dumps(str(context.home / "sqlite"), ensure_ascii=False)
+    return ["-c", f"sqlite_home={state}", *disabled_skills(names)]
+
+
 def check_invocation(arguments: list[str]) -> None:
     """Check the complete quoted Windows command including the terminating NUL."""
     if len(subprocess.list2cmdline(arguments).encode("utf-16-le")) // 2 + 1 > 32767:
@@ -94,7 +100,7 @@ def skill_inventory_control(
     return _exchange(
         context,
         output,
-        [*options(context, model, effort), *disabled_skills(names)],
+        [*options(context, model, effort), *skill_control_options(context, names)],
         5,
         {"id": 2, "method": "skills/list", "params": {"cwds": [str(context.workspace)], "forceReload": True}},
     )

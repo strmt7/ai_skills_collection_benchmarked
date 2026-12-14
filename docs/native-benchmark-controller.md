@@ -756,16 +756,44 @@ fixture existed. A paired prompt may add only its declared final instruction.
 The comparison accounts for session identifiers, timestamps and the private
 launcher directory. It retains tool declarations and model settings.
 
-The controller reloads the catalog immediately before and after each guarded
-request. A changed listing or an enabled entry invalidates the observation.
-The controls exercise relocation, an added name and a same-path body edit.
-Only the aggregate result survives cleanup. The probe checks the disabled
-skill body through its effect on the request. Discovery metadata alone cannot
-detect every content change.
+### What the comparison checks
 
-A pass applies to this anonymous test. It cannot exclude a transient change
-between observations, guarantee a stable signed-in profile or authorize
-a counted trial. A fresh qualification is required after a source change.
+The first scripted request initializes client state. Its normalized contents
+must match a second request under observation. Both the app server and the
+command-line client use the same private
+[`sqlite_home`](https://learn.chatgpt.com/docs/config-file/config-reference)
+outside the instruction directory. This keeps routine database creation and
+cleanup separate from changes to the filenames in the profile.
+
+The controller requests [fresh skill listings](https://learn.chatgpt.com/docs/app-server)
+before and after each guarded request. An enabled skill, a changed listing or a
+different request outside the declared intervention invalidates the comparison.
+
+A skill can appear and disappear between listings. On Windows, the controller
+holds the disposable directories open and registers
+[change notifications](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findfirstchangenotificationw)
+before the first listing. The check covers two cases.
+
+- **Skill files.** Watch the anonymous profile’s `skills` and `.agents`
+  directories and the fixture workspace’s `.agents` directory recursively.
+  Add an unmentioned skill in each tree during a scripted request and remove
+  it before the second listing. All three changes must be detected even when
+  the listings and normalized requests match.
+- **Global instructions.** Verify that neither `AGENTS.md` nor
+  `AGENTS.override.md` exists before discovery. Watch file and directory names
+  at the profile root. Each temporary file must reach the captured request
+  and invalidate the observation after its removal.
+
+A successful result includes `transient_changes_rejected: 3` and lists both
+filenames under `global_changes_rejected`. A signal from the wrong directory,
+a failed setup, a wait error or a failed handle close invalidates the test.
+Only the aggregate result survives cleanup.
+
+This test covers observed events in disposable folders. Windows can defer
+write notifications until data reaches disk. Shared skill directories,
+other instruction sources and signed-in sessions remain outside this check.
+A pass does not authorize a counted trial. Repeat qualification after a
+source change.
 
 ### Other instruction sources
 

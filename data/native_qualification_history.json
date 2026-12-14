@@ -3405,6 +3405,18 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/native-skill-inventory-controls/review.json",
+        "sha256": "66e0381dcf94c6832d3d934f4a18d90dc580a52bc742f060d0342474716437a0"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tools/_trial_rpc.py",
+        "tools/qualify_skill_inventory.py"
+      ]
     }
   ]
 }
