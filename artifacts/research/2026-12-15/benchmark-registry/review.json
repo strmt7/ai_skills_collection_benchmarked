@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Assignment and scenario integrity for the generated catalog and static report. These checks do not execute workflow tasks or estimate a skill effect.",
+  "collection_base_commit": "0b64d9a25cc652f1f1ad4c7a5406db1ca6be7cb2",
+  "source_sha256": {
+    "docs/benchmark-results.md": "39ca90191d3adae33dac91ebc0af4265247cbd4a943ed3a72691713df22daa1e",
+    "tests/test_benchmark_registry.py": "9b7828513133ec46ce7d0fdd09cc68d800d4af9b3b45c516b0ab6fc1349488ab",
+    "tools/run_static_benchmarks.py": "17cde5e2e0094113cf9ab147ee32ddf296562dfa36cfb859e613ce8f880a5ae3",
+    "tools/validate_catalog.py": "d33dba8763811675a4baa8cf9d9283dae5f772e48ad2b62e6d1f3dba1cd20387"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "docs/benchmark-results.md",
+      "first_line": 21,
+      "last_line": 28,
+      "sha256": "39ca90191d3adae33dac91ebc0af4265247cbd4a943ed3a72691713df22daa1e"
+    },
+    {
+      "path": "tests/test_benchmark_registry.py",
+      "first_line": 1,
+      "last_line": 122,
+      "sha256": "9b7828513133ec46ce7d0fdd09cc68d800d4af9b3b45c516b0ab6fc1349488ab"
+    },
+    {
+      "path": "tools/run_static_benchmarks.py",
+      "first_line": 57,
+      "last_line": 92,
+      "sha256": "17cde5e2e0094113cf9ab147ee32ddf296562dfa36cfb859e613ce8f880a5ae3"
+    },
+    {
+      "path": "tools/run_static_benchmarks.py",
+      "first_line": 186,
+      "last_line": 239,
+      "sha256": "17cde5e2e0094113cf9ab147ee32ddf296562dfa36cfb859e613ce8f880a5ae3"
+    },
+    {
+      "path": "tools/run_static_benchmarks.py",
+      "first_line": 320,
+      "last_line": 403,
+      "sha256": "17cde5e2e0094113cf9ab147ee32ddf296562dfa36cfb859e613ce8f880a5ae3"
+    },
+    {
+      "path": "tools/run_static_benchmarks.py",
+      "first_line": 445,
+      "last_line": 486,
+      "sha256": "17cde5e2e0094113cf9ab147ee32ddf296562dfa36cfb859e613ce8f880a5ae3"
+    },
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 289,
+      "last_line": 385,
+      "sha256": "d33dba8763811675a4baa8cf9d9283dae5f772e48ad2b62e6d1f3dba1cd20387"
+    }
+  ],
+  "registry": {
+    "entries": 673,
+    "categories": 15,
+    "workflow_templates": 45,
+    "workflow_assignments": 2019,
+    "proof_assignments": 673
+  },
+  "procedure": [
+    "Use the original revision and the candidate with the same generated input files. Load the registry into memory. For the first catalog entry, keep every ID and dataset track fixed while making the four changes in test_matching_totals_do_not_qualify_substituted_workflows.",
+    "Present the same scenario rows to validate_catalog and run_static_benchmarks --check. Preserve all remaining inputs. Compare the diagnostics and exit code with the unmodified registry.",
+    "On the clean registry, compare the recomputed static data with the committed JSON and inspect the regenerated Markdown. Run the tests in tests/test_benchmark_registry.py, including read-only and publishing paths."
+  ],
+  "controls": {
+    "before": {
+      "catalog_errors": [],
+      "static_check_exit": 0,
+      "static_messages": [
+        "Static benchmark outputs are current."
+      ]
+    },
+    "after": {
+      "catalog_errors": [
+        "devops-cloud-and-operations-kubernetes-examples differs from generated scenario in category, objective_checks, title, workflow",
+        "devops-cloud-and-operations-opentelemetry-demo differs from generated scenario in agent_task, category, dataset_snapshot_policy, environment_requirements, evaluator_path, expected_output_schema, input_selector, objective_checks, required_artifacts, title, workflow",
+        "devops-cloud-and-operations-local-omero-compose-workflows differs from generated scenario in real_data_or_workflow",
+        "skill-proof-strmt7-simple-ai-bitcoin-trading-binance-agents-skills-context-budget-skill-md differs from generated scenario in input_selector"
+      ],
+      "static_check_exit": 1,
+      "static_messages": [
+        "Invalid benchmark registry",
+        "devops-cloud-and-operations-kubernetes-examples differs from generated scenario in category, objective_checks, title, workflow",
+        "devops-cloud-and-operations-opentelemetry-demo differs from generated scenario in agent_task, category, dataset_snapshot_policy, environment_requirements, evaluator_path, expected_output_schema, input_selector, objective_checks, required_artifacts, title, workflow",
+        "devops-cloud-and-operations-local-omero-compose-workflows differs from generated scenario in real_data_or_workflow",
+        "skill-proof-strmt7-simple-ai-bitcoin-trading-binance-agents-skills-context-budget-skill-md differs from generated scenario in input_selector"
+      ]
+    },
+    "isolated_tests_passed": 8,
+    "unchanged_static_data_sha256": "a5028fdbc7205e93567ae708276084211af18be9e699a92ffc7fe7b52349f5bf",
+    "model_inferences": 0
+  },
+  "method_note": "SkillsBench uses matched conditions and deterministic verification. The local scenario registry supplies possible tasks and provenance only. No SkillsBench result or task execution is attributed to the collection.",
+  "references": [
+    {
+      "native_url": "https://arxiv.org/abs/2602.12670",
+      "native_result_sha256": "b7fa7264ef6a416e8b5ae6d59aff5aa11ac4549a4d08f19ba63cce361bb18505",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ]
+}

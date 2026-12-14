@@ -42,7 +42,6 @@ from _source_history import historical_entries  # noqa: E402
 from report_local_markdown_link_failures import extract_local_links  # noqa: E402
 
 MIN_CATALOG = 200
-MIN_SCENARIOS = 3
 HEX64 = re.compile(r"[0-9a-f]{64}")
 SHA1_40 = re.compile(r"[0-9a-f]{40}")
 PACKAGE_LOCK_MINIMUMS = {
@@ -265,7 +264,7 @@ def validate_readme(report: Report, readme: str, catalog: list[dict[str, Any]], 
         ),
         "Selected repository entries": str(sum(1 for entry in catalog if entry.get("selected_subset"))),
         "Scenario templates": str(scenario_count),
-        "Minimum scenarios per covered skill": str(MIN_SCENARIOS),
+        "Minimum scenarios per covered skill": str(build_catalog.MIN_SCENARIOS),
     }
     for label, count in expected.items():
         report.require(row_counts.get(label, 0) <= 1, f"README {label} is duplicated")
@@ -285,6 +284,105 @@ def validate_readme(report: Report, readme: str, catalog: list[dict[str, Any]], 
         }
     report.require(ROOT / "docs/skill-risk-findings.md" in reachable, "README missing skill risk link")
     report.require(ROOT / "docs/immutable-audit-model.md" in reachable, "README missing immutable audit model link")
+
+
+def _check_assignment(report: Report, entry: dict[str, Any], row: dict[str, Any]) -> list[str]:
+    """Count only distinct workflow templates belonging to this category."""
+    identity = entry["id"]
+    assigned = row.get("scenario_ids")
+    if not isinstance(assigned, list) or any(not isinstance(value, str) or not value.strip() for value in assigned):
+        report.fail(f"assignment {identity} requires a list of nonempty scenario IDs")
+        return []
+    report.require(entry.get("scenario_covered_candidate") is True, f"{identity} invalid scenario_covered_candidate")
+    report.require(assigned == entry.get("benchmark_scenarios"), f"{identity} assignment does not match catalog")
+    report.require(len(set(assigned)) == len(assigned), f"{identity} repeats a benchmark scenario")
+    proof = f"skill-proof-{identity}"
+    report.require(assigned[:1] == [proof], f"{identity} missing source-grounded first scenario")
+    category = entry.get("category")
+    if not isinstance(category, str) or category not in build_catalog.SCENARIO_TRACKS:
+        report.fail(f"{identity} has no declared workflow tracks")
+        return assigned
+    workflows = build_catalog.scenario_ids(category)
+    report.require(
+        len(set(assigned[1:]).intersection(workflows)) >= build_catalog.MIN_SCENARIOS,
+        f"{identity} has insufficient distinct scenarios",
+    )
+    report.require(assigned[1:] == workflows, f"{identity} workflow assignments differ from the category templates")
+    return assigned
+
+
+def _check_definitions(
+    report: Report,
+    catalog: list[dict[str, Any]],
+    scenarios: dict[str, dict[str, Any]],
+    tracks: dict[str, dict[str, Any]],
+) -> None:
+    """Check each definition once, including provenance selectors and nested grading fields."""
+    required = ("category", "name", "immutable_source_url", "source_repo", "source_path", "commit_sha")
+    complete = [row for row in catalog if _required_text_fields(report, row, required, f"scenario source {row['id']}")]
+    expected = _index_rows(report, build_catalog.build_scenarios(complete), "id", "generated scenario")
+    _compare_membership(report, set(scenarios), set(expected), "scenario registry")
+    evaluators: set[str] = set()
+    for identity, template in expected.items():
+        report.require(template["dataset_track_id"] in tracks, f"{identity} unknown track")
+        report.require(template["real_data_or_workflow"] is True, f"{identity} not real-data/workflow")
+        for key in ("expected_output_schema", "environment_requirements", "input_selector", "dataset_snapshot_policy"):
+            report.require(bool(template.get(key)), f"{identity} missing {key}")
+        evaluators.add(template["evaluator_path"])
+        if identity not in scenarios:
+            continue
+        observed = scenarios[identity]
+        # JSON booleans and numbers compare equal in Python. Preserve their wire types.
+        fields = template.keys() ^ observed.keys()
+        fields.update(
+            key
+            for key in template.keys() & observed.keys()
+            if json.dumps(template[key], sort_keys=True) != json.dumps(observed[key], sort_keys=True)
+        )
+        if fields:
+            report.fail(f"{identity} differs from generated scenario in {', '.join(sorted(fields))}")
+    for path in sorted(evaluators):
+        report.require((ROOT / path).is_file(), f"missing evaluator file {path}")
+
+
+def validate_benchmark_registry(
+    report: Report, catalog: Any, track_items: Any, scenario_items: Any, assignment_items: Any
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Validate the shared registry before catalog inspection or static reporting."""
+    catalog_by_id = _index_rows(report, catalog, "id", "catalog")
+    tracks = _index_rows(report, track_items, "id", "track")
+    scenarios = _index_rows(report, scenario_items, "id", "scenario")
+    assignments = _index_rows(report, assignment_items, "skill_id", "assignment")
+    report.catalog_entries = len(catalog_by_id)
+    report.tracks = len(tracks)
+    report.scenarios = len(scenarios)
+    report.require(len(catalog_by_id) >= MIN_CATALOG, f"catalog has {len(catalog_by_id)} entries")
+    for identity in sorted(assignments.keys() - catalog_by_id.keys()):
+        report.fail(f"assignment for unknown skill id {identity}")
+    assigned: set[str] = set()
+    for identity, entry in catalog_by_id.items():
+        if identity not in assignments:
+            report.fail(f"missing assignment for {identity}")
+        else:
+            assigned.update(_check_assignment(report, entry, assignments[identity]))
+    for scenario_id in sorted(scenarios.keys() - assigned):
+        report.fail(f"unassigned scenario {scenario_id}")
+    for scenario_id in sorted(assigned - scenarios.keys()):
+        report.fail(f"unknown scenario {scenario_id}")
+    _check_definitions(report, list(catalog_by_id.values()), scenarios, tracks)
+    expected_tracks = [
+        {
+            "id": t[0],
+            "title": t[1],
+            "url": t[2],
+            "kind": "real dataset or repository workflow",
+            "problem": t[3],
+            "metrics": t[4],
+        }
+        for t in build_catalog.TRACKS
+    ]
+    report.require(track_items == expected_tracks, "benchmark_tracks.json is stale against build_catalog.TRACKS")
+    return catalog_by_id, scenarios
 
 
 def validate_catalog(report: Report) -> None:
@@ -320,33 +418,14 @@ def validate_catalog(report: Report) -> None:
     best_practice_sources = load("data/best_practice_sources.json")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    catalog_by_id = _index_rows(report, catalog, "id", "catalog")
-    tracks = _index_rows(report, track_items, "id", "track")
-    scenarios = _index_rows(report, scenario_items, "id", "scenario")
-    assignment_rows = _index_rows(report, assignment_items, "skill_id", "assignment")
+    catalog_by_id, scenarios = validate_benchmark_registry(
+        report, catalog, track_items, scenario_items, assignment_items
+    )
     selected_by_id = _index_rows(report, selected_manifest, "id", "selected manifest")
     skills_manifest_by_id = _index_rows(report, skills_manifest, "id", "skills manifest")
     agent_ready_by_id = _index_rows(report, agent_ready_manifest, "id", "agent-ready manifest")
 
-    assignments = {}
-    for identity, item in assignment_rows.items():
-        assigned = item.get("scenario_ids")
-        if not isinstance(assigned, list) or any(not isinstance(value, str) or not value.strip() for value in assigned):
-            report.fail(f"assignment {identity} requires a list of nonempty scenario IDs")
-            continue
-        assignments[identity] = assigned
-    assigned_scenario_ids = {scenario_id for scenario_ids in assignments.values() for scenario_id in scenario_ids}
-
     catalog = list(catalog_by_id.values())
-    report.catalog_entries = len(catalog)
-    report.tracks = len(tracks)
-    report.scenarios = len(scenarios)
-    report.require(len(catalog) >= MIN_CATALOG, f"catalog has {len(catalog)} entries")
-    for identity in sorted(assignment_rows.keys() - catalog_by_id.keys()):
-        report.fail(f"assignment for unknown skill id {identity}")
-    for scenario_id in sorted(scenarios.keys() - assigned_scenario_ids):
-        report.fail(f"unassigned scenario {scenario_id}")
-
     missing_required = REQUIRED_REPOS - {
         entry["source_repo"] for entry in catalog if isinstance(entry.get("source_repo"), str)
     }
@@ -358,25 +437,12 @@ def validate_catalog(report: Report) -> None:
     for forbidden in README_FORBIDDEN_SOURCES:
         report.require(forbidden not in readme, f"README reveals direct source {forbidden}")
 
-    expected_tracks = [
-        {
-            "id": t[0],
-            "title": t[1],
-            "url": t[2],
-            "kind": "real dataset or repository workflow",
-            "problem": t[3],
-            "metrics": t[4],
-        }
-        for t in build_catalog.TRACKS
-    ]
-    report.require(track_items == expected_tracks, "benchmark_tracks.json is stale against build_catalog.TRACKS")
     report.require(
         best_practice_sources == build_catalog.BEST_PRACTICE_SOURCES,
         "best_practice_sources.json is stale against build_catalog.BEST_PRACTICE_SOURCES",
     )
     benchmarks_doc = (ROOT / "docs" / "benchmarks.md").read_text(encoding="utf-8")
-    for track in expected_tracks:
-        url = str(track["url"])
+    for _, _, url, _, _ in build_catalog.TRACKS:
         report.require(url in benchmarks_doc, f"benchmarks.md missing track URL {url}")
 
     _compare_membership(report, set(skills_manifest_by_id), set(catalog_by_id), "included skills manifest")
@@ -492,9 +558,6 @@ def validate_catalog(report: Report) -> None:
                 skills_manifest_by_id,
                 agent_ready_by_id,
                 locked_skills,
-                assignments,
-                scenarios,
-                tracks,
             )
             for e in catalog
         ]
@@ -507,9 +570,6 @@ def validate_catalog(report: Report) -> None:
                         skills_manifest_by_id,
                         agent_ready_by_id,
                         locked_skills,
-                        assignments,
-                        scenarios,
-                        tracks,
                     ),
                     catalog,
                 )
@@ -554,9 +614,6 @@ def _collect_entry_errors(
     skills_manifest_by_id: dict[str, Any],
     agent_ready_by_id: dict[str, Any],
     locked_skills: dict[str, Any],
-    assignments: dict[str, Any],
-    scenarios: dict[str, Any],
-    tracks: dict[str, Any],
 ) -> list[str]:
     """Run `_validate_entry` into a scratch Report and return just its errors.
 
@@ -571,9 +628,6 @@ def _collect_entry_errors(
         skills_manifest_by_id,
         agent_ready_by_id,
         locked_skills,
-        assignments,
-        scenarios,
-        tracks,
     )
     return local.errors
 
@@ -610,9 +664,6 @@ def _validate_entry(
     skills_manifest_by_id: dict[str, Any],
     agent_ready_by_id: dict[str, Any],
     locked_skills: dict[str, Any],
-    assignments: dict[str, Any],
-    scenarios: dict[str, Any],
-    tracks: dict[str, Any],
 ) -> None:
     identity = entry["id"]
     if not _required_text_fields(report, entry, CATALOG_TEXT_FIELDS, f"catalog {identity}"):
@@ -734,41 +785,6 @@ def _validate_entry(
             report.require(tree_hash == entry["skill_dir_sha256"], f"{entry['id']} mirrored directory hash mismatch")
         except (OSError, ValueError) as exc:
             report.require(False, f"{entry['id']} mirrored resource/mode validation failed: {exc}")
-    covered = entry.get("scenario_covered_candidate")
-    report.require(type(covered) is bool, f"{identity} invalid scenario_covered_candidate")
-    if covered is True:
-        scenario_ids = assignments.get(entry["id"], [])
-        report.require(
-            scenario_ids == entry.get("benchmark_scenarios"), f"{identity} assignment does not match catalog"
-        )
-        unique_scenarios = dict.fromkeys(scenario_ids)
-        report.require(len(unique_scenarios) == len(scenario_ids), f"{identity} repeats a benchmark scenario")
-        report.require(len(unique_scenarios) >= MIN_SCENARIOS, f"{identity} has insufficient distinct scenarios")
-        report.require(
-            scenario_ids and scenario_ids[0] == f"skill-proof-{entry['id']}",
-            f"{entry['id']} missing source-grounded first scenario",
-        )
-        for scenario_id in unique_scenarios:
-            scenario = scenarios.get(scenario_id)
-            report.require(scenario is not None, f"{entry['id']} unknown scenario {scenario_id}")
-            if scenario is None:
-                continue
-            report.require(scenario.get("real_data_or_workflow"), f"{scenario_id} not real-data/workflow")
-            track = scenario.get("dataset_track_id")
-            report.require(isinstance(track, str) and track in tracks, f"{scenario_id} unknown track")
-            for scenario_key in (
-                "expected_output_schema",
-                "environment_requirements",
-                "evaluator_path",
-                "input_selector",
-                "dataset_snapshot_policy",
-            ):
-                report.require(scenario.get(scenario_key), f"{scenario_id} missing {scenario_key}")
-            evaluator = scenario.get("evaluator_path")
-            if isinstance(evaluator, str) and evaluator:
-                report.require((ROOT / evaluator).is_file(), f"{scenario_id} missing evaluator file {evaluator}")
-            else:
-                report.fail(f"{scenario_id} requires an evaluator path")
 
 
 def build_parser() -> argparse.ArgumentParser:

@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import build_catalog
 import check_benchmark_artifact
+import validate_catalog
 from _lib_c import (
     describe_data_drift,
     describe_text_drift,
@@ -53,7 +54,7 @@ QUALITY_DOC = ROOT / "docs" / "skill-quality-findings.md"
 # --------------------------------------------------------------------------- #
 
 
-def _iter_artifacts(artifact_kind: str | None) -> list[dict[str, Any]]:
+def _iter_artifacts() -> list[dict[str, Any]]:
     root = ROOT / "artifacts" / "benchmark-runs"
     if not root.exists():
         return []
@@ -65,8 +66,6 @@ def _iter_artifacts(artifact_kind: str | None) -> list[dict[str, Any]]:
         try:
             artifact = load_json(artifact_path)
         except Exception:  # pragma: no cover - validator would have caught this
-            continue
-        if artifact_kind and artifact.get("artifact_kind") != artifact_kind:
             continue
         records.append(
             {
@@ -185,6 +184,10 @@ def _evidence_kind(artifact: dict[str, Any]) -> str:
 
 
 def render_results(results: dict[str, Any]) -> str:
+    categories = {item["category"] for item in results["skills"]}
+    workflows = {scenario for category in categories for scenario in build_catalog.scenario_ids(category)}
+    assigned = {track["id"]: track["assigned_scenarios"] for track in results["tracks"]}
+    proofs = assigned.pop("source-skill-repository")
     readiness = [item for item in results["runtime_artifacts"] if _evidence_kind(item) == "Package readiness"]
     lines = [
         "# Benchmark Results",
@@ -216,7 +219,15 @@ def render_results(results: dict[str, Any]) -> str:
         "",
         "## Assigned Tracks",
         "",
-        "| Track | Assigned scenarios | Independent artifacts |",
+        f"The catalog assigns {len(workflows)} distinct workflow templates across {len(categories)} categories. "
+        f"Reusing those templates produces {sum(assigned.values()):,} skill assignments. "
+        f"The {proofs:,} source proofs check provenance separately.",
+        "",
+        "An assignment links a skill to a possible task. The workflow schema checks the shape of the result. "
+        "To measure success, freeze a specific input, run an independent grader on the complete output "
+        "and compare matched attempts with and without the skill.",
+        "",
+        "| Track | Skill assignments | Independent artifacts |",
         "|---|---:|---:|",
     ]
     for track in results["tracks"]:
@@ -306,16 +317,26 @@ def render_quality_findings(results: dict[str, Any]) -> str:
 # --------------------------------------------------------------------------- #
 
 
+class InvalidRegistry(ValueError):
+    """The scenario definitions or assignments differ from the catalog contract."""
+
+
 def run(*, verbose: bool = False) -> dict[str, Any]:
     catalog = load_json(ROOT / "data" / "skills_catalog.json")
-    catalog_ids = {entry["id"] for entry in catalog}
-    scenarios = {item["id"]: item for item in load_json(ROOT / "data" / "benchmark_scenarios.json")}
+    scenario_items = load_json(ROOT / "data" / "benchmark_scenarios.json")
     assignments = load_json(ROOT / "data" / "benchmark_assignments.json")
     tracks = load_json(ROOT / "data" / "benchmark_tracks.json")
+    report = validate_catalog.Report()
+    catalog_by_id, scenarios = validate_catalog.validate_benchmark_registry(
+        report, catalog, tracks, scenario_items, assignments
+    )
+    if report.errors:
+        raise InvalidRegistry("\n".join(report.errors))
     if verbose:
         log_progress(f"[static-benchmarks] catalog size: {len(catalog)}")
-    runtime_artifacts = _iter_artifacts("independent_benchmark")
-    provenance_artifacts = _iter_artifacts("provenance_check")
+    artifacts = _iter_artifacts()
+    runtime_artifacts = [row for row in artifacts if row["artifact_kind"] == "independent_benchmark"]
+    provenance_artifacts = [row for row in artifacts if row["artifact_kind"] == "provenance_check"]
     if verbose:
         log_progress(
             f"[static-benchmarks] runtime artifacts: {len(runtime_artifacts)}, "
@@ -370,7 +391,9 @@ def run(*, verbose: bool = False) -> dict[str, Any]:
         },
         "tracks": track_results,
         "runtime_artifacts": runtime_artifacts,
-        "retired_skill_runtime_artifacts": [item for item in runtime_artifacts if item["skill_id"] not in catalog_ids],
+        "retired_skill_runtime_artifacts": [
+            item for item in runtime_artifacts if item["skill_id"] not in catalog_by_id
+        ],
         "provenance_artifacts": provenance_artifacts,
         "skills": skill_results,
     }
@@ -419,6 +442,24 @@ def _check_all(results: dict[str, Any]) -> int:
 # --------------------------------------------------------------------------- #
 
 
+def build_parser() -> argparse.ArgumentParser:
+    """Create the static reporting command parser."""
+    parser = argparse.ArgumentParser(
+        description="Validate benchmark assignments and report package checks and recorded evidence.",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Do not write files; emit a compact drift report and exit 1 if outputs are stale.",
+    )
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="Log per-phase progress on stderr. Stdout remains machine-consumable.",
+    )
+    return parser
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run local static checks and compare or write the result tables.
 
@@ -433,21 +474,12 @@ def main(argv: list[str] | None = None) -> int:
         Zero after writing results or confirming freshness, or one when the
         read-only check detects drift.
     """
-    parser = argparse.ArgumentParser(
-        description="Run offline static benchmarks and write real benchmark result tables.",
-    )
-    parser.add_argument(
-        "--check",
-        action="store_true",
-        help="Do not write files; emit a compact drift report and exit 1 if outputs are stale.",
-    )
-    parser.add_argument(
-        "--verbose",
-        action="store_true",
-        help="Log per-phase progress on stderr. Stdout remains machine-consumable.",
-    )
-    args = parser.parse_args(argv)
-    results = run(verbose=args.verbose)
+    args = build_parser().parse_args(argv)
+    try:
+        results = run(verbose=args.verbose)
+    except InvalidRegistry as error:
+        print(f"Invalid benchmark registry\n{error}", file=sys.stderr)
+        return 1
     if args.check:
         return _check_all(results)
     _write_all(results)

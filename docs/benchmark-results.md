@@ -20,7 +20,11 @@ The deterministic package-readiness runner checks package structure and records 
 
 ## Assigned Tracks
 
-| Track | Assigned scenarios | Independent artifacts |
+The catalog assigns 45 distinct workflow templates across 15 categories. Reusing those templates produces 2,019 skill assignments. The 673 source proofs check provenance separately.
+
+An assignment links a skill to a possible task. The workflow schema checks the shape of the result. To measure success, freeze a specific input, run an independent grader on the complete output and compare matched attempts with and without the skill.
+
+| Track | Skill assignments | Independent artifacts |
 |---|---:|---:|
 | `source-skill-repository` | 673 | 0 |
 | `swe-bench-lite` | 57 | 5 |

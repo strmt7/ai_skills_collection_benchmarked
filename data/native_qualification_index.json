@@ -1024,7 +1024,6 @@
       "sources": [
         "tests/test_native_qualification_index.py",
         "tools/evaluate_external_benchmark_methods.py",
-        "tools/run_static_benchmarks.py",
         "tools/validate_agent_tool_policy.py"
       ]
     },
@@ -1736,8 +1735,7 @@
       },
       "sources": [
         "docs/development-history.md",
-        "tests/test_catalog_validator_contracts.py",
-        "tools/validate_catalog.py"
+        "tests/test_catalog_validator_contracts.py"
       ]
     },
     {
@@ -2238,7 +2236,20 @@
         "tests/test_skill_inventory.py",
         "tools/qualify_skill_inventory.py"
       ]
+    },
+    {
+      "id": "benchmark-registry",
+      "review": {
+        "path": "artifacts/research/2026-12-15/benchmark-registry/review.json",
+        "sha256": "13e464a57ebbb09f7f5bc022995a9e876abac36d3e19a8f06ea91fd3aa30531c"
+      },
+      "sources": [
+        "docs/benchmark-results.md",
+        "tests/test_benchmark_registry.py",
+        "tools/run_static_benchmarks.py",
+        "tools/validate_catalog.py"
+      ]
     }
   ],
-  "history_sha256": "675f603afdfaf40482ed4464fc381ca9e8cebed033fd1656d950fbb157cf7c67"
+  "history_sha256": "d505cabe5f7daa6bbc14991c4432da118bcbf39d58de5702264009ee08710831"
 }

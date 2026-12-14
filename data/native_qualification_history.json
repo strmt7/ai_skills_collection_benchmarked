@@ -2079,6 +2079,7 @@
         "tools/archive_catalog_source.py",
         "tools/build_catalog.py",
         "tools/report_local_markdown_link_failures.py",
+        "tools/run_static_benchmarks.py",
         "tools/validate_native_qualification_index.py",
         "tools/validate_source_lock.py",
         "tools/verify_dependency_lock.py",
@@ -3025,7 +3026,8 @@
         "sha256": "7af83053273872392ef40d66898c5e452760aaf3075dce93805e612fccadfa79"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/validate_catalog.py"
       ]
     },
     {
