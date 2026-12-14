@@ -1975,10 +1975,8 @@
       },
       "sources": [
         "tests/test_native_trial_runner.py",
-        "tests/test_qualify_trial_context.py",
         "tests/test_trial_context.py",
         "tools/check_native_trial_readiness.py",
-        "tools/qualify_trial_context.py",
         "tools/run_agent_trial.py"
       ]
     },
@@ -2026,11 +2024,9 @@
       },
       "sources": [
         "docs/benchmark-expansion.md",
-        "docs/development-handoff.md",
         "docs/development-implementation-guide.md",
         "docs/documentation-guide.md",
         "docs/installation.md",
-        "docs/native-benchmark-controller.md",
         "requirements-dev-lock.txt",
         "requirements-lock.txt",
         "tests/test_code_review_coverage.py",
@@ -2041,7 +2037,20 @@
         "tools/report_code_review_coverage.py",
         "tools/run_swe_skills_trial.py"
       ]
+    },
+    {
+      "id": "native-user-skill-scope",
+      "review": {
+        "path": "artifacts/research/2026-12-14/native-user-skill-scope/review.json",
+        "sha256": "9a386b6a59831d2a8da56b329ed6eaaa20de4f62ede3b8d75a255f19787eff0f"
+      },
+      "sources": [
+        "docs/development-handoff.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_qualify_trial_context.py",
+        "tools/qualify_trial_context.py"
+      ]
     }
   ],
-  "history_sha256": "3fe01bc3a38efe149a65c3634b4eb1e8ab7e58e94e091238ebf09a983784b9fa"
+  "history_sha256": "52d7b85d729829340dacda322ae6d81e76e5435874e4268bfb1efcc55e618c43"
 }

@@ -64,18 +64,21 @@ def observation(tmp_path):
         path.write_text(json.dumps(value), encoding="utf-8")
 
     process = {"exit_code": 0, "termination_reason": None, "job_active_processes_after_cleanup": 0}
-    for condition in ("positive", "baseline", "intervention"):
+    for condition in controls.PROMPT_CONDITIONS:
         text = "common coding context"
         if condition == "positive":
             text += " ".join(controls.MARKERS.values())
         prompt = controls.PROMPT + ("\n" + controls.INTERVENTION if condition == "intervention" else "")
+        messages = [
+            {"role": "developer", "content": [{"type": "input_text", "text": text}]},
+            {"role": "user", "content": [{"type": "input_text", "text": prompt}]},
+        ]
+        if condition == "profile-skill-present":
+            messages.append(controls.profile_skill_message(home))
         put(
             condition + "-prompt/request.native.json",
             {
-                "input": [
-                    {"role": "developer", "content": [{"type": "input_text", "text": text}]},
-                    {"role": "user", "content": [{"type": "input_text", "text": prompt}]},
-                ],
+                "input": messages,
                 "model": controls.MODEL,
                 "reasoning": {"effort": controls.REASONING_EFFORT},
                 "stream": True,
@@ -136,6 +139,7 @@ def observation(tmp_path):
     probe.parent.mkdir(parents=True, exist_ok=True)
     probe.write_bytes(controls.PROBE.encode("utf-8"))
     (tmp_path / "native-command/probe-after.native").write_bytes(controls.PROBE.encode("utf-8"))
+    (tmp_path / "profile-skill.native.md").write_bytes(controls.PROFILE_SKILL)
     for name in controls.EVIDENCE_NAMES:
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -147,7 +151,7 @@ def observation(tmp_path):
     checks = controls.observed_checks(tmp_path)
     checks["sources_unchanged"] = True
     record = {
-        "schema_version": 2,
+        "schema_version": 3,
         "complete_trial_boundary_qualified": False,
         "model_inferences": 0,
         "ok": True,
@@ -231,11 +235,17 @@ def test_incomplete_or_changed_records_never_pass(observation, change):
         "changed_text",
         "unexpected_skill",
         "rejected_request",
+        "unsuppressed_profile_skill",
+        "missing_profile_skill",
     ],
 )
 def test_rehashed_native_prompt_mismatch_still_fails(observation, fault):
     path, record, put = observation
-    relative = "intervention-prompt/request.native.json"
+    condition = {
+        "unsuppressed_profile_skill": "profile-skill-disabled",
+        "missing_profile_skill": "profile-skill-present",
+    }.get(fault, "intervention")
+    relative = condition + "-prompt/request.native.json"
     changed = json.loads((path / relative).read_bytes())
     if fault == "wrong_model":
         changed["model"] = "different-model"
@@ -249,6 +259,10 @@ def test_rehashed_native_prompt_mismatch_still_fails(observation, fault):
         changed["text"] = {"verbosity": "high"}
     elif fault == "unexpected_skill":
         changed["input"][0]["content"][0]["text"] += controls.MARKERS["skill"]
+    elif fault == "unsuppressed_profile_skill":
+        changed["input"][0]["content"][0]["text"] += controls.PROFILE_SKILL_MARKER
+    elif fault == "missing_profile_skill":
+        changed["input"].pop()
     else:
         relative = "intervention-prompt/transport.json"
         changed = {"listener_stopped": True, "rejected_requests": 1}

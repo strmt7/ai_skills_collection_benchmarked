@@ -3228,7 +3228,9 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
+        "tests/test_qualify_trial_context.py",
         "tools/_trial_context.py",
+        "tools/qualify_trial_context.py",
         "tools/run_swe_skills_trial.py"
       ]
     },
@@ -3239,6 +3241,16 @@
       },
       "superseded_sources": [
         "docs/benchmark-expansion.md",
+        "docs/native-benchmark-controller.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/architecture-audit-and-locks/review.json",
+        "sha256": "844dc9d56f9788206a8207879ebd3b1c5ede7c6a24c7d422554fd08257635632"
+      },
+      "superseded_sources": [
+        "docs/development-handoff.md",
         "docs/native-benchmark-controller.md"
       ]
     }

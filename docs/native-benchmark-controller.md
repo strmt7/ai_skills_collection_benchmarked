@@ -729,6 +729,14 @@ same runtime options, and the intervention adds only its declared prompt suffix.
 The qualifier checks the recorded request and verifies process cleanup.
 [Codex CLI 0.177.4 qualification](../artifacts/research/2026-12-13/codex-0177-runtime/review.json)
 
+The qualifier also installs one synthetic skill in its private user profile. The
+current native options let the client append that skill body to the request.
+Disabling its exact `SKILL.md` path through `skills.config` restores the
+baseline request. A separate inventory and activation control confirmed
+that the native snapshot flag leaves user-scope skills enabled when the client
+needs discovery. Disabling one entry leaves other enabled user skills available.
+[User-scope controls and replay](../artifacts/research/2026-12-14/native-user-skill-scope/REPRODUCE.md)
+
 This addresses an observed channel: `--ignore-user-config` alone still permits
 matching cached model instructions when online catalog refresh fails. Three
 scripted controls exercise the maintained repair, an actual edit graded by the

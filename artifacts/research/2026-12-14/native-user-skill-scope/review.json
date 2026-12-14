@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Native Windows skill inventory, explicit skill activation, and source-bound anonymous context qualification.",
+  "collection_source_revision": "03bb79dd683690f74e3521603fa76f49ef024497",
+  "source_sha256": {
+    "docs/development-handoff.md": "90f21ec64a2c279cb5ac29c483df6767203db79b1d04f50eb96027b996448482",
+    "docs/native-benchmark-controller.md": "aa3f8bfbff8f11c5cb05a41036055cd509040ef6fbd3c2c4ad90ee09823f84f9",
+    "tests/test_qualify_trial_context.py": "ff6ec02dff4b26d780276acee1ab1717fa2a346fd091fd4c993b73a30955e937",
+    "tools/_trial_context.py": "1985a4da7786b2e57d49902a73750f5316cb7a51b8bbf195598472e9c3638ad9",
+    "tools/qualify_trial_context.py": "09b6fe37e4a65ae3d897ef1aaf6c53d06039636d18d80a1ce440711859e6b474"
+  },
+  "artifacts": {
+    "REPRODUCE.md": "e16a32a86971d2df81cfb132fe633fa422b81c5573f00ce961112b93e0e2cbaf"
+  },
+  "codex": {
+    "version": "0.177.4",
+    "sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "source_commit": "50c90d2e9294930c2a5ee77eb106498f1e2a096e"
+  },
+  "official_document_captures": {
+    "native-app-server-discovery": {
+      "native_url": "https://learn.chatgpt.com/docs/app-server",
+      "native_result_sha256": "d07bd84a61fded9c805409b75b6f36bad8d9a33a84e6977f9c6830a60e80dbab",
+      "status_code": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    "codex-discovery-official": {
+      "native_url": "https://learn.chatgpt.com/docs/build-skills",
+      "native_result_sha256": "6e469cdf507ce1c75890081e780dfc6eb8f80004c1c8c81d72508c940e2995f7",
+      "status_code": 200,
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  },
+  "model_free_discovery_controls": {
+    "production-flags": {
+      "app_server": {
+        "owned_user": {
+          "enabled": true,
+          "scope": "user"
+        },
+        "owned_repo": {
+          "enabled": true,
+          "scope": "repo"
+        },
+        "other_enabled_user_skill_count": 35,
+        "native_stdout_sha256": "a2ca2b0e64c3934c5170366a758bd5f68209949c9b39a77000860c429130ef4f",
+        "remaining_processes": 0
+      },
+      "exec": {
+        "completed": true,
+        "owned_user_body": true,
+        "owned_repo_body": true,
+        "request_sha256": "8164c4f425921b76bce6be2848a4a9fba2865d6352fd58e7ee0f05cb61d624a5",
+        "remaining_processes": 0
+      },
+      "matched_hypothesis": true
+    },
+    "flag-disabled": {
+      "app_server": {
+        "owned_user": {
+          "enabled": true,
+          "scope": "user"
+        },
+        "owned_repo": {
+          "enabled": true,
+          "scope": "repo"
+        },
+        "other_enabled_user_skill_count": 35,
+        "native_stdout_sha256": "0a18f8da2d2487043aaf16b312f885b9d05b63d8f518b5c632528bdcefbb03b4",
+        "remaining_processes": 0
+      },
+      "exec": {
+        "completed": true,
+        "owned_user_body": true,
+        "owned_repo_body": true,
+        "request_sha256": "98d5ca99cbee17aa025908499399d88ef76f8042b1f947987df1dbe2b96bbd29",
+        "remaining_processes": 0
+      },
+      "matched_hypothesis": true
+    },
+    "disable-exact-user-path": {
+      "app_server": {
+        "owned_user": {
+          "enabled": false,
+          "scope": "user"
+        },
+        "owned_repo": {
+          "enabled": true,
+          "scope": "repo"
+        },
+        "other_enabled_user_skill_count": 35,
+        "native_stdout_sha256": "6c976514b236e3fb7a0057a04280bb35f7622918b2b465a0bc55eb4ac2748d52",
+        "remaining_processes": 0
+      },
+      "exec": {
+        "completed": true,
+        "owned_user_body": false,
+        "owned_repo_body": true,
+        "request_sha256": "cd16b5dd058ce698016092c9ea43098431759f2e93b1b2a48ec31dbdeab092f0",
+        "remaining_processes": 0
+      },
+      "matched_hypothesis": true
+    },
+    "disable-unrelated-user-path": {
+      "app_server": {
+        "owned_user": {
+          "enabled": true,
+          "scope": "user"
+        },
+        "owned_repo": {
+          "enabled": true,
+          "scope": "repo"
+        },
+        "other_enabled_user_skill_count": 35,
+        "native_stdout_sha256": "345c64996187a7160b21fa2b7cd8cc17b75028aba5f642970790a7e7e397b048",
+        "remaining_processes": 0
+      },
+      "exec": {
+        "completed": true,
+        "owned_user_body": true,
+        "owned_repo_body": true,
+        "request_sha256": "96be9b4199c79a89de27c622c69d925d2e902736ac55605402c0be54f7a49ce1",
+        "remaining_processes": 0
+      },
+      "matched_hypothesis": true
+    }
+  },
+  "maintained_context_replays": {
+    "original-temp": {
+      "qualified_context_checks": {
+        "baseline_markers": true,
+        "baseline_process": true,
+        "baseline_transport": true,
+        "declared_command_only": true,
+        "declared_intervention_only": true,
+        "declared_probe": true,
+        "explicit_git_initialization": true,
+        "git_identity_unchanged": true,
+        "host_countercontrol": true,
+        "intervention_markers": true,
+        "intervention_process": true,
+        "intervention_transport": true,
+        "matched_disabled_profile_context": true,
+        "matched_prefix": true,
+        "matched_request_options": true,
+        "model_free_methods": true,
+        "native_cleanup": true,
+        "native_command": true,
+        "positive_markers": true,
+        "positive_process": true,
+        "positive_transport": true,
+        "profile-skill-disabled_markers": true,
+        "profile-skill-disabled_process": true,
+        "profile-skill-disabled_transport": true,
+        "profile-skill-present_markers": true,
+        "profile-skill-present_process": true,
+        "profile-skill-present_transport": true,
+        "profile_skill_addition": true,
+        "profile_skill_fixture": true,
+        "sources_unchanged": true
+      },
+      "qualification_sha256": "3821d02fb9ceffaa922dce6d367e7cc16dd2d071dfe99814fa14a0aa750f7169",
+      "workspace_and_profile_removed": true
+    },
+    "special-temp": {
+      "qualified_context_checks": {
+        "baseline_markers": true,
+        "baseline_process": true,
+        "baseline_transport": true,
+        "declared_command_only": true,
+        "declared_intervention_only": true,
+        "declared_probe": true,
+        "explicit_git_initialization": true,
+        "git_identity_unchanged": true,
+        "host_countercontrol": true,
+        "intervention_markers": true,
+        "intervention_process": true,
+        "intervention_transport": true,
+        "matched_disabled_profile_context": true,
+        "matched_prefix": true,
+        "matched_request_options": true,
+        "model_free_methods": true,
+        "native_cleanup": true,
+        "native_command": true,
+        "positive_markers": true,
+        "positive_process": true,
+        "positive_transport": true,
+        "profile-skill-disabled_markers": true,
+        "profile-skill-disabled_process": true,
+        "profile-skill-disabled_transport": true,
+        "profile-skill-present_markers": true,
+        "profile-skill-present_process": true,
+        "profile-skill-present_transport": true,
+        "profile_skill_addition": true,
+        "profile_skill_fixture": true,
+        "sources_unchanged": true
+      },
+      "qualification_sha256": "33b7139ea31411c2225d07eb1eb15f7b96886b977eb06e827f4c87a40de2aa22",
+      "workspace_and_profile_removed": true
+    }
+  },
+  "qualified_anonymous_boundary": {
+    "context_checks": 30,
+    "controls": 11,
+    "counted_model_trials": 0,
+    "execution_boundary_qualified": true,
+    "model_inferences": 0,
+    "model_transport_qualified": false,
+    "ok": true,
+    "profile": "windows-native-black-anonymous-v1",
+    "qualification_sha256": "e8c9c598dfe9df472f712e27bef2b1cbc85e9dfa622c70f17093794054c656f5"
+  },
+  "rejected_attempts": [
+    {
+      "stage": "experimental RPC initialization",
+      "outcome": "No initialize response before the 26-second deadline. No native exec probe ran.",
+      "diagnostic_sha256": "166d44e106f7a770c9cf7ade56af721d743d9691ee6335f07bbf9cb448525a18"
+    },
+    {
+      "stage": "maintained context verification",
+      "outcome": "Initial verifier expected the prompt as the final item. The native CLI appended the activated skill as a separate user item.",
+      "qualification_sha256": "7f97de6391eb78a4667a3963e4a488d9ea2e2d6b732da83c95d2b62b77c1a4bf"
+    }
+  ],
+  "model_inferences": 0,
+  "signed_in_codex_measured": false,
+  "model_efficacy_established": false
+}
