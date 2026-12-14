@@ -106,10 +106,14 @@
         {
           "path": "artifacts/research/2026-12-14/testgeneval-marshmallow-qwen35/review.json",
           "sha256": "f33d2fe92fa09b9b35e4ba242920bdd010d8db84fa91b8620217843b1a953b76"
+        },
+        {
+          "path": "artifacts/research/2026-12-14/testgeneval-pvlib-budget-study/review.json",
+          "sha256": "91052e0a290a25f0c09eee9435c8c3d8000497b1ae3216e149a7bcecb857149e"
         }
       ],
       "status": "in_progress",
-      "scope": "One matched, source-bound local model development case. Broader tasks, models and confirmation remain pending."
+      "scope": "Source-bound local model development measurements on two public tasks. Mutation on pvlib, broader tasks and signed-in models remain pending."
     }
   }
 }

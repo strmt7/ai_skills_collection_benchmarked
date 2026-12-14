@@ -2016,10 +2016,19 @@
         "sha256": "f33d2fe92fa09b9b35e4ba242920bdd010d8db84fa91b8620217843b1a953b76"
       },
       "sources": [
-        "docs/benchmark-expansion.md",
+        "docs/benchmark-expansion.md"
+      ]
+    },
+    {
+      "id": "testgeneval-pvlib-budget-study",
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-pvlib-budget-study/review.json",
+        "sha256": "91052e0a290a25f0c09eee9435c8c3d8000497b1ae3216e149a7bcecb857149e"
+      },
+      "sources": [
         "docs/development-status.md"
       ]
     }
   ],
-  "history_sha256": "c846962c67962d4a1c04804dc3a93e7e48ae9e772aaad21ac6a076cb3033d06f"
+  "history_sha256": "4e9b1508f5dfd0b07f7cebbf118f5e5af17edd30e2b737c145cf7e13610d28bf"
 }

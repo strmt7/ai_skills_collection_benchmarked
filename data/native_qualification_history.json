@@ -3076,6 +3076,15 @@
         "docs/benchmark-expansion.md",
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/testgeneval-marshmallow-qwen35/review.json",
+        "sha256": "f33d2fe92fa09b9b35e4ba242920bdd010d8db84fa91b8620217843b1a953b76"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
     }
   ]
 }

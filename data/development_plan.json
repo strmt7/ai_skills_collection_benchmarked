@@ -356,7 +356,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Qualify the four frozen TestGenEval Lite development cases and use the scheduled matched output-budget blocks. Preserve unfiltered, filtered, and capped outcomes. Keep this local-model study separate from the signed-in Codex comparison.",
+      "next_action": "Qualify and run the remaining 18 TestGenEval Lite conditions in frozen order. Complete mutation measurement as a separate stage and retain interrupted jobs. Keep the local output-budget study separate from the signed-in Codex comparison.",
       "deliverables": [
         "Recorded hypotheses and revisions",
         "Skill/routing/tool ablations",
@@ -373,7 +373,8 @@
       "evidence": [
         {"path": "artifacts/research/2026-11-17/fixture-lifecycle/review-v2.json", "sha256": "3e3df833247abccf8ddbf98e70d400336b285745e57edcb4d19c8b7c50621753", "scope": "Independent functional runner and fixture checks qualify the instructions before new model tests. Current revision efficacy remains unmeasured."},
         {"path": "artifacts/research/2026-12-04/trial-report-chart-contracts/review.json", "sha256": "b99cd28dc6fb246b13381e70bdce3fd484a20fb47e4846f4a868f2d3a1dfb10f", "scope": "Replayed report and chart evidence preserves benchmark contracts and recorded outcomes."},
-        {"path": "artifacts/research/2026-12-14/testgeneval-marshmallow-qwen35/review.json", "sha256": "f33d2fe92fa09b9b35e4ba242920bdd010d8db84fa91b8620217843b1a953b76", "scope": "Matched local Qwen3.5 9B development outcomes on a public TestGenEval Lite prompt and original evaluator."}
+        {"path": "artifacts/research/2026-12-14/testgeneval-marshmallow-qwen35/review.json", "sha256": "f33d2fe92fa09b9b35e4ba242920bdd010d8db84fa91b8620217843b1a953b76", "scope": "Matched local Qwen3.5 9B development outcomes on a public TestGenEval Lite prompt and original evaluator."},
+        {"path": "artifacts/research/2026-12-14/testgeneval-pvlib-budget-study/review.json", "sha256": "91052e0a290a25f0c09eee9435c8c3d8000497b1ae3216e149a7bcecb857149e", "scope": "Six native test-acceptance and coverage observations in one frozen output-budget block; mutation and remaining cases are pending."}
       ],
       "dependency_scope": "Per study"
     },

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "collection_source_revision": "3d172dbc77d6af9f61f490fc5cf1b1b4915f670e",
+  "scope": "One public TestGenEval Lite development task, one paired seed, two output budgets, six native acceptance and coverage scores.",
+  "source_sha256": {
+    "docs/development-status.md": "03610f386d803235445cd44e2cdf731ec3d200e93d2c744a2391306da4775031",
+    "tools/_native_benchmark_runtime.py": "48a1e4d28835925d4562fcdd636db79fef6ba6140688d7e1b54bf2f6b11448c3",
+    "tools/_windows_trial_process.py": "ab73c62bb12bb9e255bc321694860168b1cf9f555ffa3c589192ec0ac08aa9e2",
+    "included/improved/skills/property-testing-current/SKILL.md": "3d07afa98b55326f6c99203fe7f4bbe2814183f1cb2adc71213ecb96fb637370"
+  },
+  "artifacts": {
+    "cleanup.json": "bc0579e92b73b52cff1f605ff72bee2b4299db62d03ddacdd460c7dc8c19474e",
+    "evidence.zip": "6d3839a72db05ebaf50d5ff56671458b028053ac1be01a1b12f9bfe2396ec73a",
+    "observations.json": "81e8832226bc7f6e196fe93cf806b92047a0eb11fead7a68b640ea5a916b3bfc",
+    "publisher-parser-sources.json": "74bda727f397a4e0ba3f27bf29ceb29c184a54d779589ad561f18f976e3a7d2f",
+    "replay-publisher-report.py": "375a9870af8cd53478853b7981cb16dc4935546c6005205f7eddf4c82c0571f5",
+    "REPRODUCE.md": "31281a5d94315a40615bde93554bd1a71747cb523004af815c3067b2af6ad269",
+    "source-admission.json": "84a1881f842a4dbc9311dc34ecc83699c227e851330e2d31ba9c0308993931a8"
+  },
+  "scheduled_model_attempts": 24,
+  "recorded_model_attempts": 6,
+  "native_acceptance_coverage_scores": 6,
+  "full_mutation_scores": 0,
+  "project_patches_verified": 4,
+  "model_efficacy_established": false,
+  "signed_in_codex_measured": false,
+  "release_readiness_established": false
+}

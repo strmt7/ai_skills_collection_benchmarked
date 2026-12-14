@@ -1,0 +1,167 @@
+{
+  "four_original_project_patches": {
+    "frozen_frame_sha256": "19a85d6122e67e620acec1dd871adbfda0c815f0596a0b6e4e535ea916536edf",
+    "dataset_lfs_sha256": "0b9cd9da446135632e3b1ea57bb438b025cdc13a7633816a4f48ae41ba0985d7",
+    "previous_projection_sha256": "7bf6b7affcde086c2c12c63e92d35d06f188a7c13bf3d59774c9c3edd176d999",
+    "previous_projection_proof_sha256": "c7c79844005e7ed53bb5e8bdcc75e515f98e881bd68352f254fe7792a44341ee",
+    "only_new_native_range": {
+      "resolver_url": "https://huggingface.co/datasets/kjain14/testgenevallite/resolve/15321b4dea8a26ce80f1c29c6b7ea8f64a82a943/data/dev-00000-of-00001.parquet",
+      "resolver_status": 302,
+      "storage_host": "us.aws.cdn.hf.co",
+      "status": 206,
+      "column": "patch",
+      "offset": 1895,
+      "bytes": 11060,
+      "sha256": "9b6c309ee604a1d535eee4ffa800e025fc826f74c35c6b95af1c894a5a8fdceb"
+    },
+    "decoded_columns": [
+      "id",
+      "patch"
+    ],
+    "reference_test_columns_requested": [],
+    "model_attempts": 0,
+    "cases": [
+      {
+        "task": "pvlib__pvlib-python-1072-3",
+        "patch_sha256": "d18c3f99799433eb709ff9c4153b1d5e846e487d3a2b25443b64dfd1b4b35bcd",
+        "patch_bytes": 820,
+        "paths": [
+          "pvlib/temperature.py"
+        ],
+        "admission": "original-project-patch-paths-reviewed"
+      },
+      {
+        "task": "pylint-dev__astroid-1196-9",
+        "patch_sha256": "7b792b116c841e5efe20500b3362fc08213a9531ab04c8d1901526c1735b2330",
+        "patch_bytes": 1623,
+        "paths": [
+          "astroid/nodes/node_classes.py"
+        ],
+        "admission": "original-project-patch-paths-reviewed"
+      },
+      {
+        "task": "pyvista__pyvista-4315-10",
+        "patch_sha256": "37217f09e7e0ac51841b398c749356ee7b3939f0a9d0e5601a700ee443a8caac",
+        "patch_bytes": 2046,
+        "paths": [
+          "pyvista/core/grid.py"
+        ],
+        "admission": "original-project-patch-paths-reviewed"
+      },
+      {
+        "task": "pydicom__pydicom-1139-14",
+        "patch_sha256": "061145e48f902830c6246266cbab0cdb8d42814dcd7a4694baebb03450cb8caa",
+        "patch_bytes": 1061,
+        "paths": [
+          "pydicom/valuerep.py"
+        ],
+        "admission": "original-project-patch-paths-reviewed"
+      }
+    ]
+  },
+  "project_source_verification": {
+    "frame_sha256": "19a85d6122e67e620acec1dd871adbfda0c815f0596a0b6e4e535ea916536edf",
+    "reference_test_files_requested": [],
+    "external_model_attempts": 0,
+    "source_admissions": [
+      {
+        "task": "pvlib__pvlib-python-1072-3",
+        "code_file": "pvlib/temperature.py",
+        "test_file": "pvlib/tests/test_temperature.py",
+        "base": "04a523fafbd61bc2e49420963b84ed8e2bd1b3cf",
+        "input_blob": "1d98736b4f2f398eb1f5bd1ebb923133533953ba",
+        "output_blob": "1dd32fecf8866abbd2821a0d0828fe982216ff4f",
+        "output_sha256": "9bed784a2d0599f58604268b613e579a5074061890787670ad7a52ef776f79a2",
+        "original_patch_sha256": "d18c3f99799433eb709ff9c4153b1d5e846e487d3a2b25443b64dfd1b4b35bcd",
+        "prompt_blob": "1dd32fecf8866abbd2821a0d0828fe982216ff4f",
+        "prompt_equals_exact_publisher_patched_source": true,
+        "evaluated_to_prompt_line_differences": [],
+        "base_blob_transport": {
+          "url": "https://api.github.com/repos/pvlib/pvlib-python/git/blobs/1d98736b4f2f398eb1f5bd1ebb923133533953ba",
+          "status": 200,
+          "response_sha256": "cf6db78fa567361ecc5b10b8bf902ae44cb84be24dd8ede2f4fe33e1a64f3cfe",
+          "blob_sha256": "b1279cc95ab020053e8f085694b03eefb0ec9d1c05bba123933b6249f4650f70"
+        }
+      },
+      {
+        "task": "pydicom__pydicom-1139-14",
+        "code_file": "pydicom/valuerep.py",
+        "test_file": "pydicom/tests/test_valuerep.py",
+        "base": "b9fb05c177b685bf683f7f57b2d57374eb7d882d",
+        "input_blob": "e992f78722118a783fb645ae6416e93d03264a2a",
+        "output_blob": "6527e69de30533f918d84dec0d29fcfeb39c93e9",
+        "output_sha256": "76791efed4968646446b99daeb80fb3fd438f78216fc093b7fc661e24c31c5c0",
+        "original_patch_sha256": "061145e48f902830c6246266cbab0cdb8d42814dcd7a4694baebb03450cb8caa",
+        "prompt_blob": "6527e69de30533f918d84dec0d29fcfeb39c93e9",
+        "prompt_equals_exact_publisher_patched_source": true,
+        "evaluated_to_prompt_line_differences": [],
+        "base_blob_transport": {
+          "url": "https://api.github.com/repos/pydicom/pydicom/git/blobs/e992f78722118a783fb645ae6416e93d03264a2a",
+          "status": 200,
+          "response_sha256": "52087ca77d4393e69266ee7bbe86d49b2dc5b31558355185b17e910900ae572d",
+          "blob_sha256": "d219b72c30bfe5a64e3ec8d0ef29ffc10dc2bddb8435e05dbe5a3827e32458a2"
+        }
+      },
+      {
+        "task": "pylint-dev__astroid-1196-9",
+        "code_file": "astroid/nodes/node_classes.py",
+        "test_file": "tests/unittest_python3.py",
+        "base": "39c2a9805970ca57093d32bbaf0e6a63e05041d8",
+        "input_blob": "11136f8c773758e1f6e46ec848ca17211344a885",
+        "output_blob": "c97be2dfba05bd8f4b55c42fd945f01536fa112e",
+        "output_sha256": "d930ebf97b963a5cd133cc86611fb4b5c65eb7886429ca12734bc1dc9b73859a",
+        "original_patch_sha256": "7b792b116c841e5efe20500b3362fc08213a9531ab04c8d1901526c1735b2330",
+        "prompt_blob": "c97be2dfba05bd8f4b55c42fd945f01536fa112e",
+        "prompt_equals_exact_publisher_patched_source": true,
+        "evaluated_to_prompt_line_differences": [],
+        "base_blob_transport": {
+          "url": "https://api.github.com/repos/pylint-dev/astroid/git/blobs/11136f8c773758e1f6e46ec848ca17211344a885",
+          "status": 200,
+          "response_sha256": "2b11cefeb567879e2c2a2b7f8e71ac677232d22d1c4b41f8b770946b5c371b8a",
+          "blob_sha256": "e6a3184f30cd3e158b1e32640f53c6745d87326a79dde6952ee2e9a427665ffb"
+        }
+      },
+      {
+        "task": "pyvista__pyvista-4315-10",
+        "code_file": "pyvista/core/grid.py",
+        "test_file": "tests/test_grid.py",
+        "base": "db6ee8dd4a747b8864caae36c5d05883976a3ae5",
+        "input_blob": "6ce23688e687250b03b30f105ae2a88733eddb1a",
+        "output_blob": "5248dd3f7c8d7c3d069d3305b381753a27f0b80e",
+        "output_sha256": "5bfb05967e832ba50692899082d885b7dfc2af848623201e15d5151b2010787a",
+        "original_patch_sha256": "37217f09e7e0ac51841b398c749356ee7b3939f0a9d0e5601a700ee443a8caac",
+        "prompt_blob": "5248dd3f7c8d7c3d069d3305b381753a27f0b80e",
+        "prompt_equals_exact_publisher_patched_source": true,
+        "evaluated_to_prompt_line_differences": [],
+        "base_blob_transport": {
+          "url": "https://api.github.com/repos/pyvista/pyvista/git/blobs/6ce23688e687250b03b30f105ae2a88733eddb1a",
+          "status": 200,
+          "response_sha256": "0a4eb94ea2e3e84167b02d3b8455f54a636914a79c11ecef26740756f86d6d5f",
+          "blob_sha256": "2f51b7a2dad3a7d36e259dc39f46b7528427812df1bf15c9f58122d1bc428e21"
+        }
+      }
+    ]
+  },
+  "historical_marshmallow_patch_verification": {
+    "task": "marshmallow-code__marshmallow-1343-1",
+    "original_code_patch_sha256": "fb93d3650801b4da32dce01c6f7cc72194236aa7445189dd5edfb9d5081d3ecf",
+    "evaluated_code_git_blob": "826d2749d8e735c8c1aaa4fc3a4515988508b5b3",
+    "historical_code_blob_matches_publisher_patch": true,
+    "extra_paths_in_historical_reconstruction": [
+      "CHANGELOG.rst"
+    ],
+    "transport": {
+      "resolver_url": "https://huggingface.co/datasets/kjain14/testgenevallite/resolve/15321b4dea8a26ce80f1c29c6b7ea8f64a82a943/data/dev-00000-of-00001.parquet",
+      "resolver_status": 302,
+      "storage_host": "us.aws.cdn.hf.co",
+      "status": 206,
+      "column": "patch",
+      "offset": 1895,
+      "bytes": 11060,
+      "sha256": "9b6c309ee604a1d535eee4ffa800e025fc826f74c35c6b95af1c894a5a8fdceb"
+    },
+    "reference_test_columns_requested": [],
+    "historic_scores_replayed_with_original_patch": false,
+    "model_attempts": 0
+  }
+}
