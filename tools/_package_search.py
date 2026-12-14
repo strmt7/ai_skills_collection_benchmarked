@@ -14,13 +14,28 @@ def _words(text: str) -> set[str]:
     return set(re.findall(r"[^\W_]+(?:\+{1,2}|#)?", normalized))
 
 
+def check_window(limit: int, offset: int) -> None:
+    """Reject invalid pages before reading package contents."""
+    if not 1 <= limit <= 25 or offset < 0:
+        raise ValueError("Use a limit of 1 to 25 and a nonnegative offset")
+
+
+def window(items: list[dict[str, Any]], limit: int, offset: int) -> dict[str, Any]:
+    """Build the same paged response for metadata and task discovery."""
+    end = offset + limit
+    return {
+        "total": len(items),
+        "next_offset": end if end < len(items) else None,
+        "matches": items[offset:end],
+    }
+
+
 def page(entries: Iterable[dict[str, Any]], query: str, *, maintained: bool, limit: int, offset: int) -> dict[str, Any]:
     """Match all query words and paginate in stable order, independent of input order."""
     terms = _words(query)
     if query and not terms:
         raise ValueError("Enter at least one word or omit the query to browse")
-    if not 1 <= limit <= 25 or offset < 0:
-        raise ValueError("Use a limit of 1 to 25 and a nonnegative offset")
+    check_window(limit, offset)
     exact = query.strip().casefold()
     hits = []
     for item in entries:
@@ -45,9 +60,4 @@ def page(entries: Iterable[dict[str, Any]], query: str, *, maintained: bool, lim
             continue
         hits.append((rank, item["id"], item))
     hits.sort(key=lambda hit: (hit[0], hit[1]))
-    end = offset + limit
-    return {
-        "total": len(hits),
-        "next_offset": end if end < len(hits) else None,
-        "matches": [item for _, _, item in hits[offset:end]],
-    }
+    return window([item for _, _, item in hits], limit, offset)

@@ -1236,3 +1236,44 @@ def test_lookup_rejects_mismatched_metadata(published_source, path):
     _commit_fixture_paths(published_source, [path])
     with pytest.raises(ValueError, match="source lock|mirror audit|provenance"):
         package_skills.find(published_source, "example")
+
+
+def test_task_lookup_reads_only_committed_variant_and_reports_the_original_audit(published_source, monkeypatch, capsys):
+    _maintained_fixture(published_source)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    for path in (ENTRY["mirrored_path"], OVERLAY):
+        (published_source / path / "SKILL.md").write_text("private unpublished input", encoding="utf-8")
+    assert package_skills.main(["find", "--task", "Could you follow the fixture?", "--maintained"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    (result,) = payload["matches"]
+    assert payload["ranked_by"] == "maintained"
+    assert result["maintained"]["description"] == "Check maintained instructions."
+    assert result["mirror_risk"] == "likely_non_working"
+    assert package_skills.find(published_source, "fixture", task=True)["matches"] == []
+    assert package_skills.find(published_source, "private unpublished", task=True, maintained=True)["matches"] == []
+    assert package_skills.find(published_source, "private unpublished", task=True)["matches"] == []
+    assert package_skills.find(published_source, "portable", task=True)["matches"][0]["id"] == ENTRY["id"]
+    assert package_skills.find(published_source, "portable", task=True, offset=1)["matches"] == []
+
+
+@pytest.mark.parametrize("maintained", [False, True])
+def test_task_lookup_rejects_source_drift(published_source, maintained):
+    _maintained_fixture(published_source)
+    path = (OVERLAY if maintained else ENTRY["mirrored_path"]) + "/SKILL.md"
+    (published_source / path).write_bytes(b"Changed after recording\n")
+    _commit_fixture_paths(published_source, [path])
+    with pytest.raises(ValueError, match="Instruction digest"):
+        package_skills.find(published_source, "test", task=True, maintained=maintained)
+
+
+@pytest.mark.parametrize("query", ["", "  ", "X" * 4097], ids=["missing", "blank", "overlong"])
+def test_invalid_task_stops_before_reading_any_repository(tmp_path, query):
+    with pytest.raises(ValueError, match="Task search"):
+        package_skills.find(tmp_path, query, task=True)
+
+
+def test_git_path_batches_preserve_groups_and_count_utf8(monkeypatch):
+    monkeypatch.setattr(package_skills, "MAX_GIT_PATH_BYTES", 10)
+    assert list(package_skills._path_batches([("a", "b"), ("c",), ("d",)])) == [["a", "b"], ["c", "d"]]
+    with pytest.raises(ValueError, match="argument budget"):
+        list(package_skills._path_batches([("é" * 4,)]))

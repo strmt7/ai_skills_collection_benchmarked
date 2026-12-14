@@ -30,6 +30,7 @@ from _lib_b.frontmatter_utils import parse
 from _lib_b.source_lock import GITHUB_HTTPS, canonical_origin, normalize_origin
 from _overlay_inventory import MANIFEST_PATH as OVERLAY_MANIFEST
 from _overlay_inventory import committed_overlay, has_supported_manifest_version, verified_overlay_files
+from _package_ranking import Document, TaskIndex
 from _skill_risk import audit_record
 from _source_admission import require_admitted_source, require_admitted_sources
 from _source_history import HISTORY_PATH, version_records
@@ -376,31 +377,43 @@ def snapshot(root: Path, revision: str, *paths: str, ordered: bool = False) -> I
         del result, raw, view
 
 
+def _path_batches(groups: Iterable[tuple[str, ...]]) -> Iterator[list[str]]:
+    """Bound Windows Git arguments in UTF-8 bytes, keeping related paths together."""
+    paths: list[str] = []
+    size = 0
+    for group in groups:
+        cost = sum(len(name.encode()) + 3 for name in group)
+        if cost > MAX_GIT_PATH_BYTES:
+            raise ValueError("Skill paths exceed the Git argument budget")
+        if size + cost > MAX_GIT_PATH_BYTES:
+            yield paths
+            paths = []
+            size = 0
+        paths.extend(group)
+        size += cost
+    if paths:
+        yield paths
+
+
+def _mirror_path(entry: dict[str, Any]) -> str:
+    mirror = relative_path(entry["mirrored_path"])
+    if not mirror.startswith("included/skills/by-category/"):
+        raise ValueError("The source mirror lies outside the catalog mirrors")
+    return mirror
+
+
 def _mirror_stream(
     root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]]
 ) -> Iterator[tuple[str, str, str, bytes]]:
     """Read each mirror followed by its wrapper in bounded Git argument groups."""
-    paths: list[str] = []
-    size = 0
+    groups = []
     for entry, _ in rows:
-        mirror = relative_path(entry["mirrored_path"])
-        if not mirror.startswith("included/skills/by-category/"):
-            raise ValueError("The source mirror lies outside the catalog mirrors")
+        mirror = _mirror_path(entry)
         wrapper = build_catalog.skill_agent_ready_path(entry["category"], entry["subcategory"], entry["install_name"])
         if entry["agent_ready_path"] != wrapper:
             raise ValueError(f"Agent-ready path differs from the canonical catalog route: {entry['id']}")
-        # Allow quoting and a separator for each path. Bound UTF-8 bytes
-        # conservatively for Windows and leave room for the checkout path.
-        cost = len(mirror.encode()) + len(wrapper.encode()) + 6
-        if cost > MAX_GIT_PATH_BYTES:
-            raise ValueError("Skill paths exceed the Git argument budget")
-        if size + cost > MAX_GIT_PATH_BYTES:
-            yield from snapshot(root, revision, *paths, ordered=True)
-            paths.clear()
-            size = 0
-        paths.extend((mirror, wrapper))
-        size += cost
-    if paths:
+        groups.append((mirror, wrapper))
+    for paths in _path_batches(groups):
         yield from snapshot(root, revision, *paths, ordered=True)
 
 
@@ -932,8 +945,54 @@ def _mirror_findings(
     return notes
 
 
-def find(root: Path, query: str, *, maintained: bool = False, limit: int = 5, offset: int = 0) -> dict[str, Any]:
-    """Look up package metadata at a single HEAD without reading skill payloads."""
+def _task_documents(
+    root: Path,
+    revision: str,
+    rows: list[tuple[dict[str, Any], dict[str, Any]]],
+    packages: dict[str, tuple[dict[str, Any], dict[str, Any]]],
+    maintained: bool,
+) -> Iterator[Document]:
+    """Read only the chosen variant's instructions. Bound Git argument length on Windows."""
+    requested: dict[str, tuple[dict[str, Any], str]] = {}
+    for entry, _ in rows:
+        identity = entry["id"]
+        if maintained:
+            if identity not in packages:
+                continue
+            item, details = packages[identity]
+            path = details["maintained_entrypoint"]
+            digest = item["package_file_sha256"]["SKILL.md"]
+        else:
+            path = _mirror_path(entry) + "/SKILL.md"
+            digest = entry["skill_file_sha256"]
+        if path in requested:
+            raise ValueError(f"Duplicate instruction path: {path}")
+        requested[path] = (entry, digest)
+
+    total = 0
+    for paths in _path_batches((path,) for path in requested):
+        for name, _, _, raw in snapshot(root, revision, *paths):
+            entry, digest = requested[name]
+            if build_catalog.sha256_normalized_bytes(raw) != digest:
+                raise ValueError(f"Instruction digest mismatch: {name}")
+            total += len(raw)
+            if total > 64 * 1024**2:
+                raise ValueError("Skill instructions exceed the search budget")
+            title, summary = entry["name"], entry["description"]
+            if maintained:
+                item, details = packages[entry["id"]]
+                title = PurePosixPath(item["overlay_path"]).name
+                _, summary = _maintained_wrapper(raw, details)
+            yield Document(entry["id"], title, summary, raw.decode("utf-8"))
+
+
+def find(
+    root: Path, query: str, *, maintained: bool = False, limit: int = 5, offset: int = 0, task: bool = False
+) -> dict[str, Any]:
+    """Look up metadata or rank a task against verified instructions from one HEAD."""
+    if task and (not query.strip() or len(query) > 4096):
+        raise ValueError("Task search requires a description of 1 to 4096 characters")
+    _package_search.check_window(limit, offset)
     revision = _resolve_package_commit(root, "HEAD")
     rows = selected_rows(root, revision, None)
     audits = _mirror_audits(root, revision, rows)
@@ -960,6 +1019,22 @@ def find(root: Path, query: str, *, maintained: bool = False, limit: int = 5, of
                 "maintained": overlay,
             }
         )
+    if task:
+        documents = _task_documents(root, revision, rows, packages, maintained)
+        by_id = {item["id"]: item for item in entries}
+
+        def indexed() -> Iterator[Document]:
+            for doc in documents:
+                if maintained:
+                    by_id[doc.identifier]["maintained"]["description"] = doc.description
+                yield doc
+
+        ranking = TaskIndex(indexed()).rank(query)
+        return {
+            "collection_commit": revision,
+            "ranked_by": "maintained" if maintained else "original",
+            **_package_search.window([by_id[key] for key in ranking], limit, offset),
+        }
     return {
         "collection_commit": revision,
         **_package_search.page(entries, query, maintained=maintained, limit=limit, offset=offset),
@@ -1651,6 +1726,9 @@ def build_parser() -> argparse.ArgumentParser:
     lookup = operation.add_parser("find", help="Find skill IDs, installed names and mirror findings before export")
     lookup.add_argument("query", nargs="?", default="", help="Exact ID, installed name or quoted keywords")
     lookup.add_argument("--maintained", action="store_true", help="Only show skills with portable maintained packages")
+    lookup.add_argument(
+        "--task", action="store_true", help="Rank a task description using committed skill instructions"
+    )
     lookup.add_argument("--limit", type=int, default=5, help="Results per page, 1 to 25 (default 5)")
     lookup.add_argument("--offset", type=int, default=0, help="Skip this many matches")
     builder = operation.add_parser("export", help="Export selected published skills into a new ZIP")
@@ -1698,7 +1776,9 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--skill is required unless exporting a library of all original mirrors")
     try:
         if args.operation == "find":
-            result = find(ROOT, args.query, maintained=args.maintained, limit=args.limit, offset=args.offset)
+            result = find(
+                ROOT, args.query, maintained=args.maintained, limit=args.limit, offset=args.offset, task=args.task
+            )
         elif args.operation == "export":
             result = export(
                 ROOT,

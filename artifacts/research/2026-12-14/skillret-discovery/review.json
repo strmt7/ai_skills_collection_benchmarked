@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Two rounds of lexical skill retrieval on SkillRet training requests. Group-disjoint samples share the skill pool. Independent metric checks and replay of the second-round task ranker. No model or official test score.",
+  "collection_base_commit": "714a11fcdd8c5987bc2e7ebcab96b7b49ab9438e",
+  "source_sha256": {
+    "AGENTS.md": "584c5c8e241ccc0ee30a73866462ee2c777c99a7d10e79268a575fd3150c9e33",
+    "README.md": "f763b56e0cb79a870c05d0b599822853ad0e068a30fcbb8b6cf63e033f6376ea",
+    "docs/installation.md": "3071446c396368e702b779ab165b2c6cba351b44f0ac4b417ad43035eb92852b",
+    "tests/test_package_ranking.py": "05c73aeb557680d52ddba64931ad695994c2ca4441909cd8b77e8b751334620a",
+    "tests/test_package_skills.py": "63714a7db9857a2d3cae9133fe00e0492bf6b72b33b891acc861e7594960b15d",
+    "tools/_package_ranking.py": "09f64ab49c75dca359352c4a1e8ca2ec1acea422641257de3839292f4d0102c1",
+    "tools/_package_search.py": "025feef1cc75d46af82cdfa976f155977bfbad8acb694e81de7f3bd8a71d71d7",
+    "tools/package_skills.py": "1e1cd2472815e865698f6246621008241d9af9a1504f48302e5540ed6e3ec71a"
+  },
+  "artifacts": {
+    "pilot.json": "fdaa1e84e51be9624fb72d11c822a473626f9b5c9331fbd280fcff9fd2421e8d",
+    "pilot.tsv": "44f16a4fe6c47cc1d3f14698a7e134b8c0ade1e1600d026eda7f70c309e6511d",
+    "REPRODUCE.md": "25d0b6a5191ff67708b3e0848c75ad017865ab8a0469ab66aae38d6a0a7a9b9c",
+    "transfer.json": "2b49ba1f54859c5b6d660f9ee2a3f7844811675a3a4719f830bb4366241abddb",
+    "transfer.tsv": "d2409418dcf9a4f630225673a837aa0e453a056de39ebfebdd87818953e78bce",
+    "verify.py": "d05e70f13a348bf2cb499b49c0bfd3196e695a8ccee716f20da8af9b321f0ecb"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "1e1cd2472815e865698f6246621008241d9af9a1504f48302e5540ed6e3ec71a",
+      "first_line": 380,
+      "last_line": 419
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "1e1cd2472815e865698f6246621008241d9af9a1504f48302e5540ed6e3ec71a",
+      "first_line": 948,
+      "last_line": 1043
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "1e1cd2472815e865698f6246621008241d9af9a1504f48302e5540ed6e3ec71a",
+      "first_line": 1716,
+      "last_line": 1814
+    },
+    {
+      "path": "tools/_package_ranking.py",
+      "sha256": "09f64ab49c75dca359352c4a1e8ca2ec1acea422641257de3839292f4d0102c1",
+      "first_line": 1,
+      "last_line": 217
+    },
+    {
+      "path": "tools/_package_search.py",
+      "sha256": "025feef1cc75d46af82cdfa976f155977bfbad8acb694e81de7f3bd8a71d71d7",
+      "first_line": 1,
+      "last_line": 63
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "05c73aeb557680d52ddba64931ad695994c2ca4441909cd8b77e8b751334620a",
+      "first_line": 1,
+      "last_line": 85
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "63714a7db9857a2d3cae9133fe00e0492bf6b72b33b891acc861e7594960b15d",
+      "first_line": 1241,
+      "last_line": 1279
+    },
+    {
+      "path": "artifacts/research/2026-12-14/skillret-discovery/verify.py",
+      "sha256": "d05e70f13a348bf2cb499b49c0bfd3196e695a8ccee716f20da8af9b321f0ecb",
+      "first_line": 1,
+      "last_line": 157
+    }
+  ],
+  "windows_controls": {
+    "pilot1": {
+      "exit_code": 0,
+      "job_active_processes_after_cleanup": 0,
+      "wall_time_limit_seconds": 600.0,
+      "job_peak_memory_used_bytes": 980164608,
+      "job_memory_limit_bytes": 4294967296
+    },
+    "pilot2": {
+      "exit_code": 0,
+      "job_active_processes_after_cleanup": 0,
+      "wall_time_limit_seconds": 600.0,
+      "job_peak_memory_used_bytes": 947359744,
+      "job_memory_limit_bytes": 4294967296
+    },
+    "transfer1": {
+      "exit_code": 0,
+      "job_active_processes_after_cleanup": 0,
+      "wall_time_limit_seconds": 600.0,
+      "job_peak_memory_used_bytes": 1144213504,
+      "job_memory_limit_bytes": 4294967296
+    },
+    "recheck": {
+      "exit_code": 0,
+      "job_active_processes_after_cleanup": 0,
+      "wall_time_limit_seconds": 600.0,
+      "job_peak_memory_used_bytes": 509100032,
+      "job_memory_limit_bytes": 4294967296
+    },
+    "replayed": {
+      "pilot": 512,
+      "transfer": 4096,
+      "ranker_replayed": true
+    }
+  },
+  "method_sources": [
+    {
+      "intended_url": "https://arxiv.org/abs/2605.05726",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "371653c0581427e739a5efd972b384ee554d664c65e2c7304f0a052cf188dbad"
+    },
+    {
+      "intended_url": "https://arxiv.org/abs/2603.22455",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "108a69e8b17a3571dd66b7b87f62225bc83d9b97560fce735d7466881a754e4a"
+    }
+  ],
+  "publisher": {
+    "dataset": "anonymous-ed-benchmark/SKILLRET",
+    "dataset_revision": "2952a620e1ed7cd7037934d96ac918f44da03e1e",
+    "evaluator": "skillretbenchmark/SKILLRET",
+    "evaluator_revision": "9830c5d639147145494868a0a67b69210e213a10",
+    "eval_py_sha256": "3f29deac3b84e77abdf3335df07d33ab23d96a1d4bcbc50df5dcecfba28df25e",
+    "uv_lock_sha256": "bd8a94980aa4a0f17ff92300394c55fda045fcf60704bb9a20a60ddf3612ac2f",
+    "split": "train",
+    "official_test_accessed": false,
+    "loaded_skills": 10123,
+    "training_queries": 63259,
+    "unique_groups": 55402,
+    "relevance_assignments": 127190
+  },
+  "limits": [
+    "Timing starts after indexing for task search and includes indexing for the publisher. Native bm25s indicated that the resource module was unavailable on Windows. The controller used Windows Job Objects for memory accounting and cleanup.",
+    "The two samples share the same skills. No conclusion about a model, training-free generalization or the collection's own relevance labels follows."
+  ]
+}

@@ -3457,6 +3457,20 @@
         "AGENTS.md",
         "README.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/package-discovery/review.json",
+        "sha256": "3d4634ea409b9a48322ab5f82c27f93188852f737eff13ff255e2c38209130f5"
+      },
+      "superseded_sources": [
+        "AGENTS.md",
+        "README.md",
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/_package_search.py",
+        "tools/package_skills.py"
+      ]
     }
   ]
 }

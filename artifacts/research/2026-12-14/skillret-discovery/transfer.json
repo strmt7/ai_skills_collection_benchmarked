@@ -1,0 +1,226 @@
+{
+  "paired": {
+    "publisher-full": {
+      "Completeness@5": {
+        "change": 0.050049,
+        "losses": 62,
+        "normal_95": [
+          0.041505,
+          0.058593
+        ],
+        "ties": 3767,
+        "wins": 267
+      },
+      "NDCG@5": {
+        "change": 0.045199,
+        "losses": 399,
+        "normal_95": [
+          0.039098,
+          0.0513
+        ],
+        "ties": 2767,
+        "wins": 930
+      },
+      "Recall@5": {
+        "change": 0.048177,
+        "losses": 141,
+        "normal_95": [
+          0.041388,
+          0.054966
+        ],
+        "ties": 3388,
+        "wins": 567
+      }
+    },
+    "publisher-metadata": {
+      "Completeness@5": {
+        "change": 0.129639,
+        "losses": 48,
+        "normal_95": [
+          0.118332,
+          0.140945
+        ],
+        "ties": 3469,
+        "wins": 579
+      },
+      "NDCG@5": {
+        "change": 0.201952,
+        "losses": 206,
+        "normal_95": [
+          0.192462,
+          0.211443
+        ],
+        "ties": 1953,
+        "wins": 1937
+      },
+      "Recall@5": {
+        "change": 0.172038,
+        "losses": 99,
+        "normal_95": [
+          0.161878,
+          0.182197
+        ],
+        "ties": 2751,
+        "wins": 1246
+      }
+    },
+    "strict": {
+      "Completeness@5": {
+        "change": 0.394043,
+        "losses": 0,
+        "normal_95": [
+          0.379076,
+          0.40901
+        ],
+        "ties": 2482,
+        "wins": 1614
+      },
+      "NDCG@5": {
+        "change": 0.671577,
+        "losses": 0,
+        "normal_95": [
+          0.662768,
+          0.680387
+        ],
+        "ties": 267,
+        "wins": 3829
+      },
+      "Recall@5": {
+        "change": 0.651652,
+        "losses": 0,
+        "normal_95": [
+          0.641941,
+          0.661363
+        ],
+        "ties": 267,
+        "wins": 3829
+      }
+    }
+  },
+  "protocol": {
+    "cohort": "transfer",
+    "controls": {
+      "Completeness@10": 0.0,
+      "Completeness@15": 0.0,
+      "Completeness@5": 0.0,
+      "MAP@10": 0.25,
+      "MAP@15": 0.25,
+      "MAP@5": 0.25,
+      "NDCG@10": 0.30657,
+      "NDCG@15": 0.30657,
+      "NDCG@5": 0.30657,
+      "Precision@10": 0.05,
+      "Precision@15": 0.03333,
+      "Precision@5": 0.1,
+      "Recall@10": 0.25,
+      "Recall@15": 0.25,
+      "Recall@5": 0.25
+    },
+    "count": 4096,
+    "groups": [
+      512,
+      4608
+    ],
+    "ids_sha256": "1588f831f51abd0949a18cbec54d4ba17c3f3c75ad6366e3cd9165cf03925c29",
+    "inputs": {
+      "qrels": "7480dbf936eeee9905c752a681b029bae8e13f67dcacdf4b716684ca21da83e1",
+      "queries": "e1189e402c74d11ba57af3bbc60308cc4a9b51f29f2de265e541d0599067624c",
+      "skills": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b"
+    },
+    "method": "09f64ab49c75dca359352c4a1e8ca2ec1acea422641257de3839292f4d0102c1",
+    "primary": "NDCG@5",
+    "prior": "6dacb51fd056ae04c1a7ac913a0bad53769ce8f90f45f8217fd105f7b5719c63",
+    "promotion": "NDCG@5 and Recall@5 higher than strict lookup and publisher metadata BM25 on transfer; no claim of improved model task completion.",
+    "secondary": [
+      "Recall@5",
+      "Completeness@5"
+    ],
+    "source": "57a0655dd36a433150f2cf0113a6ea4be94dea84d31101a12640963ce1072bf8"
+  },
+  "reports": {
+    "publisher-full": {
+      "digest": "e77f04a7308026b6acae0381e90a80e0ef870373e34de64d98254d9bbd4d27ee",
+      "empty": 0,
+      "metrics": {
+        "Completeness@10": 0.37915,
+        "Completeness@15": 0.39819,
+        "Completeness@5": 0.34399,
+        "MAP@10": 0.55396,
+        "MAP@15": 0.55645,
+        "MAP@5": 0.5454,
+        "NDCG@10": 0.64218,
+        "NDCG@15": 0.64834,
+        "NDCG@5": 0.62638,
+        "Precision@10": 0.11475,
+        "Precision@15": 0.07913,
+        "Precision@5": 0.21279,
+        "Recall@10": 0.64266,
+        "Recall@15": 0.66154,
+        "Recall@5": 0.60347
+      }
+    },
+    "publisher-metadata": {
+      "digest": "16530880ad995e4deb2a43ba3ecc9d9c96fb3b337a8f1d1aa7ff2abafb232358",
+      "empty": 0,
+      "metrics": {
+        "Completeness@10": 0.31226,
+        "Completeness@15": 0.33765,
+        "Completeness@5": 0.2644,
+        "MAP@10": 0.40872,
+        "MAP@15": 0.4122,
+        "MAP@5": 0.39733,
+        "NDCG@10": 0.49271,
+        "NDCG@15": 0.50231,
+        "NDCG@5": 0.46963,
+        "Precision@10": 0.09978,
+        "Precision@15": 0.07052,
+        "Precision@5": 0.17588,
+        "Recall@10": 0.53833,
+        "Recall@15": 0.56812,
+        "Recall@5": 0.47961
+      }
+    },
+    "strict": {
+      "digest": "951a3773c59fa1927136d1968a746a9502ac56e1693fc5b4fbbee0b91b8062d6",
+      "empty": 4096,
+      "metrics": {
+        "Completeness@10": 0.0,
+        "Completeness@15": 0.0,
+        "Completeness@5": 0.0,
+        "MAP@10": 0.0,
+        "MAP@15": 0.0,
+        "MAP@5": 0.0,
+        "NDCG@10": 0.0,
+        "NDCG@15": 0.0,
+        "NDCG@5": 0.0,
+        "Precision@10": 0.0,
+        "Precision@15": 0.0,
+        "Precision@5": 0.0,
+        "Recall@10": 0.0,
+        "Recall@15": 0.0,
+        "Recall@5": 0.0
+      }
+    },
+    "task": {
+      "digest": "9f3f34977256614f9ba669f58274063a9be71c352e9c1a1f43be9d701328398b",
+      "empty": 0,
+      "metrics": {
+        "Completeness@10": 0.44214,
+        "Completeness@15": 0.46582,
+        "Completeness@5": 0.39404,
+        "MAP@10": 0.60349,
+        "MAP@15": 0.60649,
+        "MAP@5": 0.59299,
+        "NDCG@10": 0.68958,
+        "NDCG@15": 0.69663,
+        "NDCG@5": 0.67158,
+        "Precision@10": 0.12744,
+        "Precision@15": 0.08815,
+        "Precision@5": 0.2354,
+        "Recall@10": 0.69564,
+        "Recall@15": 0.71663,
+        "Recall@5": 0.65165
+      }
+    }
+  }
+}

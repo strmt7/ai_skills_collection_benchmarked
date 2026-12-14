@@ -2191,20 +2191,31 @@
         "sha256": "3d4634ea409b9a48322ab5f82c27f93188852f737eff13ff255e2c38209130f5"
       },
       "sources": [
+        "tests/test_archive_catalog_source.py",
+        "tests/test_package_search.py",
+        "tests/test_source_admission.py",
+        "tools/_source_admission.py",
+        "tools/_source_history.py",
+        "tools/archive_catalog_source.py"
+      ]
+    },
+    {
+      "id": "skillret-discovery",
+      "review": {
+        "path": "artifacts/research/2026-12-14/skillret-discovery/review.json",
+        "sha256": "ed49689b3c4b2bf524f2ebae26edd78ab72cb98255b69072bb50665348e64a2c"
+      },
+      "sources": [
         "AGENTS.md",
         "README.md",
         "docs/installation.md",
-        "tests/test_archive_catalog_source.py",
-        "tests/test_package_search.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
-        "tests/test_source_admission.py",
+        "tools/_package_ranking.py",
         "tools/_package_search.py",
-        "tools/_source_admission.py",
-        "tools/_source_history.py",
-        "tools/archive_catalog_source.py",
         "tools/package_skills.py"
       ]
     }
   ],
-  "history_sha256": "011ed5c827ed050954f7025380d0f86747e3870b2ec8b6b0138a4c31924c7bb2"
+  "history_sha256": "050da9730a7b84be718984aca008e9c2061b1a6d626fd01b5ac8ecb75111ad2e"
 }

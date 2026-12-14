@@ -37,15 +37,38 @@ cd ai_skills_collection_benchmarked
 
 ## Find a skill before exporting
 
-Search by task, installed name or catalog ID. For example, to find guidance
-on property testing, run one command from the collection checkout.
+### Search by task or by name
+
+Use `--task` to describe the job. This Windows example searches the portable
+maintained skills for a way to test a parser.
+
+```powershell
+.\dev.ps1 python tools/package_skills.py find --task "Test a parser with generated inputs and round-trip properties" --maintained
+```
+
+On Linux, use the [locked environment](development.md#set-up-validation-from-a-fresh-clone)
+and replace `.\dev.ps1 python` with `python3`.
+
+Task search ranks matches across names, descriptions and committed
+`SKILL.md` text. It reads instructions locally without executing them,
+sending them to a model or writing an index. Original and maintained
+versions can cover different tasks. In this example, the maintained
+search puts property-based testing first. Omit `--maintained` to search
+the original skills. The same request can return a different shortlist.
+
+The search uses word overlap. A result can match part of your request
+and miss a constraint or negation. Read the top suggestions and check
+the supported platforms and required inputs. If no skill fits, you can
+proceed without one. [Retrieval study and limitations](../artifacts/research/2026-12-14/skillret-discovery/REPRODUCE.md)
+
+For a known ID, installed name or a few keywords, omit `--task`.
+This faster lookup reads metadata only.
 
 ```powershell
 .\dev.ps1 python tools/package_skills.py find "property testing"
 ```
 
-On Linux, use the [locked environment](development.md#set-up-validation-from-a-fresh-clone)
-and run `python3 tools/package_skills.py find "property testing"`.
+### Read the results
 
 - Read `description` and `mirror_risk` before choosing. Both describe the
   original skill. Open `agent_ready_path` to inspect its wrapper. Check
@@ -58,9 +81,10 @@ and run `python3 tools/package_skills.py find "property testing"`.
   pass `--expect-commit <collection_commit>` with the full hash from the
   lookup. If the checkout has advanced, repeat the lookup.
 
-Exact IDs and installed names come first. Keyword searches require all
+Without `--task`, IDs and installed names come first. Keyword searches require all
 words across names, category, source repository and description. Case and
-slug separators do not matter. Omit the query to browse. The default page
+slug separators do not matter. Omit the query to browse. Task descriptions
+can contain up to 4,096 characters. The default page
 contains up to five results. Use `--limit` (1–25) and pass a non-null
 `next_offset` as `--offset` for the next page at the same commit.
 

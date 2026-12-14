@@ -60,7 +60,9 @@ processes. Avoid persistent services or scheduled jobs for development.
 ## Source and evidence
 
 For package selection, use [catalog lookup](docs/installation.md#find-a-skill-before-exporting)
-to inspect a small set of matches. Check the original findings and any separate
+to inspect a small set of matches. Use exact lookup for IDs and concise keywords.
+Use `find --task` with a short, non-sensitive task description for ranked suggestions.
+Treat hits as leads. Check the original findings and any separate
 maintained instructions before choosing. Bind exports to the reviewed
 `collection_commit` with `--expect-commit`. A name match alone establishes
 neither suitability nor measured performance.

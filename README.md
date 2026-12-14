@@ -24,10 +24,11 @@ repairs are separate choices.
 
 ## Use the collection
 
-Search by task from a Windows checkout, or [browse without installing tools](docs/catalog/index.md).
+Search the maintained skills from a Windows checkout. Omit `--maintained`
+to search the original collection, or [browse online](docs/catalog/index.md).
 
 ```powershell
-.\dev.ps1 python tools/package_skills.py find "property testing"
+.\dev.ps1 python tools/package_skills.py find --task "Test a parser with generated inputs and round-trip properties" --maintained
 ```
 
 [Read the results and choose a version](docs/installation.md#find-a-skill-before-exporting)
@@ -38,7 +39,9 @@ Search by task from a Windows checkout, or [browse without installing tools](doc
 
 ## Review the evidence
 
-Start with the [test-generation comparison](artifacts/research/2026-12-14/testgeneval-contract-guidance/REPRODUCE.md)
+The [skill retrieval study](artifacts/research/2026-12-14/skillret-discovery/REPRODUCE.md)
+measures whether the right instructions appear in the first five results.
+Read the [test-generation comparison](artifacts/research/2026-12-14/testgeneval-contract-guidance/REPRODUCE.md)
 to see one model’s results with and without guidance. Check the
 unfiltered results first. A filtered score can exclude failing tests.
 A general advantage over an unguided agent remains unproven.
