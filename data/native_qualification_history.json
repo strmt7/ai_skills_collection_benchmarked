@@ -3307,6 +3307,7 @@
       },
       "superseded_sources": [
         "docs/development-handoff.md",
+        "docs/native-benchmark-controller.md",
         "tests/test_qualify_trial_context.py"
       ]
     },

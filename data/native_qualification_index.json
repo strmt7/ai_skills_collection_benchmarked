@@ -1995,7 +1995,6 @@
         "sha256": "9a386b6a59831d2a8da56b329ed6eaaa20de4f62ede3b8d75a255f19787eff0f"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "tools/qualify_trial_context.py"
       ]
     },
@@ -2125,7 +2124,20 @@
         "tests/test_qualify_trial_context.py",
         "tools/_trial_prompt_peer.py"
       ]
+    },
+    {
+      "id": "native-skill-inventory-controls",
+      "review": {
+        "path": "artifacts/research/2026-12-14/native-skill-inventory-controls/review.json",
+        "sha256": "66e0381dcf94c6832d3d934f4a18d90dc580a52bc742f060d0342474716437a0"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tools/_trial_rpc.py",
+        "tools/qualify_skill_inventory.py"
+      ]
     }
   ],
-  "history_sha256": "5582176776e3ddfa10c64482ffbcf315b395558ddcc42d184ec19e4cc773d22e"
+  "history_sha256": "cbe33a0a514a9c3cd2b2e299eb4aa8f9a8a11374b10627c04dda347a8d986057"
 }

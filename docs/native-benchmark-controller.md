@@ -737,7 +737,39 @@ that the native snapshot flag leaves user-scope skills enabled when the client
 needs discovery. Disabling one entry leaves other enabled user skills available.
 [User-scope controls and replay](../artifacts/research/2026-12-14/native-user-skill-scope/REPRODUCE.md)
 
-This addresses an observed channel: `--ignore-user-config` alone still permits
+### Check the baseline for unrelated skills
+
+Run the following command on Windows with a fresh, trusted local result from
+`qualify_trial_context.py`. Use the same checkout and toolchain. Substitute
+the directory containing `qualification.json` for `<context-output>`.
+
+```powershell
+./dev.ps1 python tools/qualify_skill_inventory.py --qualification <context-output> --json
+```
+
+The check uses an anonymous profile and a scripted local response. It asks
+the native client to [disable each discovered skill by name](https://learn.chatgpt.com/docs/config-file/config-reference)
+for that invocation. It leaves installed skills and configuration untouched.
+A positive control must load both a user skill and a project skill. With all
+skills disabled, the same prompt must match the request made before either
+fixture existed. A paired prompt may add only its declared final instruction.
+The comparison accounts for session identifiers, timestamps and the private
+launcher directory. It retains tool declarations and model settings.
+
+The controller reloads the catalog immediately before and after each guarded
+request. A changed listing or an enabled entry invalidates the observation.
+The controls exercise relocation, an added name and a same-path body edit.
+Only the aggregate result survives cleanup. The probe checks the disabled
+skill body through its effect on the request. Discovery metadata alone cannot
+detect every content change.
+
+A pass applies to this anonymous test. It cannot exclude a transient change
+between observations, guarantee a stable signed-in profile or authorize
+a counted trial. A fresh qualification is required after a source change.
+
+### Other instruction sources
+
+The catalog control addresses an observed channel: `--ignore-user-config` alone still permits
 matching cached model instructions when online catalog refresh fails. Three
 scripted controls exercise the maintained repair, an actual edit graded by the
 original external verifier, and deliberate removal of the catalog option.

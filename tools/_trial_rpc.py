@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import threading
 import time
 from pathlib import Path
@@ -49,20 +50,13 @@ def command_control(
     """
     if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 300:
         raise ValueError("Native command timeout must be an integer from 1 to 300 seconds")
-    if context.signin is not None:
-        raise ValueError("Model-free RPC controls require a separate credential-free profile")
     if type(output_bytes) is not int or not 1 <= output_bytes <= 1024**2:
         raise ValueError("Native command output must be an integer from 1 byte to one MiB")
-    output = checked_path(output)
-    if any(
-        output.is_relative_to(root) or root.is_relative_to(output)
-        for root in (context.workspace, context.home, *context.readable_roots)
-    ):
-        raise ValueError("Control observations must be separate from runtime, controller and subject paths")
-    output.mkdir(parents=True, exist_ok=False)
-    requests = [
-        {"id": 1, "method": "initialize", "params": {"clientInfo": {"name": "trial-qualification", "version": "1"}}},
-        {"method": "initialized", "params": {}},
+    return _exchange(
+        context,
+        output,
+        options(context, "gpt-6.1-sol", "high"),
+        timeout_seconds,
         {
             "id": 2,
             "method": "command/exec",
@@ -74,9 +68,60 @@ def command_control(
                 "env": environment_overrides or {},
             },
         },
+    )
+
+
+def disabled_skills(names: tuple[str, ...]) -> list[str]:
+    """Build deterministic, process-local name rules for anonymous controls."""
+    if not names:
+        return []
+    if any(not isinstance(n, str) or not n.strip() or not n.isprintable() for n in names):
+        raise ValueError("Invalid skill name in native inventory")
+    rules = ",".join("{name=" + json.dumps(n, ensure_ascii=False) + ",enabled=false}" for n in sorted(set(names)))
+    return ["-c", "skills.config=[" + rules + "]"]
+
+
+def check_invocation(arguments: list[str]) -> None:
+    """Check the complete quoted Windows command including the terminating NUL."""
+    if len(subprocess.list2cmdline(arguments).encode("utf-16-le")) // 2 + 1 > 32767:
+        raise ValueError("Skill controls exceed the Windows command line budget")
+
+
+def skill_inventory_control(
+    context: TrialContext, output: Path, model: str, effort: str, names: tuple[str, ...]
+) -> dict[str, Any]:
+    """Force fresh discovery in the anonymous workspace without starting a turn."""
+    return _exchange(
+        context,
+        output,
+        [*options(context, model, effort), *disabled_skills(names)],
+        5,
+        {"id": 2, "method": "skills/list", "params": {"cwds": [str(context.workspace)], "forceReload": True}},
+    )
+
+
+def _exchange(
+    context: TrialContext, output: Path, arguments: list[str], timeout_seconds: int, request: dict[str, Any]
+) -> dict[str, Any]:
+    """Wait for initialization before sending one request to an owned native process."""
+    if context.signin is not None:
+        raise ValueError("Model-free RPC controls require a separate credential-free profile")
+    invocation = [str(context.cli), *arguments, "app-server", "--stdio"]
+    check_invocation(invocation)
+    output = checked_path(output)
+    if any(
+        output.is_relative_to(root) or root.is_relative_to(output)
+        for root in (context.workspace, context.home, *context.readable_roots)
+    ):
+        raise ValueError("Control observations must be separate from runtime, controller and subject paths")
+    output.mkdir(parents=True, exist_ok=False)
+    requests = [
+        {"id": 1, "method": "initialize", "params": {"clientInfo": {"name": "trial-qualification", "version": "1"}}},
+        {"method": "initialized", "params": {}},
+        request,
     ]
     write_json(output / "requests.json", requests)
-    invocation = [str(context.cli), *options(context, "gpt-6.1-sol", "high"), "app-server", "--stdio"]
+    result_key = "inventory" if request["method"] == "skills/list" else "command"
     read_fd, write_fd = os.pipe()
     observed: dict[str, Any] = {}
 
@@ -116,9 +161,9 @@ def command_control(
             observed["initialize"] = response(output / "stdout.native", 1, worker, deadline)
             if "error" in observed["initialize"]:
                 raise ValueError("Native control rejected initialization")
-            for request in requests[1:]:
-                writer.write((json.dumps(request) + "\n").encode("utf-8"))
-            observed["command"] = response(output / "stdout.native", 2, worker, deadline)
+            for message in requests[1:]:
+                writer.write((json.dumps(message) + "\n").encode("utf-8"))
+            observed[result_key] = response(output / "stdout.native", 2, worker, deadline)
     except (OSError, RuntimeError, ValueError, TimeoutError) as exc:
         observed["client_error"] = {"type": type(exc).__name__, "message": str(exc)}
     except BaseException as exc:

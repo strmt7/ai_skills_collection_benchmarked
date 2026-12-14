@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Anonymous Windows skill discovery and request comparisons with the admitted Codex CLI.",
+  "collection_base_commit": "b1c4067e666b8b3992ec80aa6b85c0ac4bec312d",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "6abd29dc71dfce73ee0a55344149c12a5a1a1d60563f382ea2d60469aaabbfa2",
+    "tests/test_skill_inventory.py": "17ed14a9a065e7b429fd48a89b8b21a4b8a6f406eb42978b7510445bff867075",
+    "tools/_trial_rpc.py": "3ceea0b177c39d2b33d27bec03fb252f1a6a937860578bf86515c9346fc1427c",
+    "tools/qualify_skill_inventory.py": "ae880173a7d9a139b77b1f49962d7ef408a89129c73027b325dfaa285fe77ddf"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/_trial_rpc.py",
+      "sha256": "3ceea0b177c39d2b33d27bec03fb252f1a6a937860578bf86515c9346fc1427c",
+      "first_line": 1,
+      "last_line": 178
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "sha256": "ae880173a7d9a139b77b1f49962d7ef408a89129c73027b325dfaa285fe77ddf",
+      "first_line": 1,
+      "last_line": 316
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "sha256": "17ed14a9a065e7b429fd48a89b8b21a4b8a6f406eb42978b7510445bff867075",
+      "first_line": 1,
+      "last_line": 230
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "6abd29dc71dfce73ee0a55344149c12a5a1a1d60563f382ea2d60469aaabbfa2",
+      "first_line": 724,
+      "last_line": 774
+    }
+  ],
+  "references": [
+    {
+      "intended_url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200,
+      "native_result_sha256": "7f4b7fad78aaa20aa7d43aec07ddccc169b7c8f92ad3169a2521a854009824bc"
+    },
+    {
+      "intended_url": "https://learn.chatgpt.com/docs/build-skills",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200,
+      "native_result_sha256": "60166e601cb4e0e91eb12f90e1141b6f00b35ca848a6e24acf10ba4ba41457f3"
+    },
+    {
+      "intended_url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200,
+      "native_result_sha256": "ac68415dd14e752edd52208e6cbeb1235c748bcf43a3ed676611f91fbf4a3ee2"
+    }
+  ],
+  "cli_version": "0.177.4",
+  "runs": {
+    "current": {
+      "ok": true,
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "initial_names": 37,
+      "updated_names": 38,
+      "drift_rejected_before_launch": [
+        "relocated",
+        "added"
+      ],
+      "matched_requests": [
+        "empty",
+        "baseline",
+        "intervention",
+        "replacement",
+        "refrozen"
+      ],
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "context_sha256": "71a59a85f8e0ecc64cad595f5c81703c65c96f7d91de04a9ce4362894ba66e40",
+      "controller_sha256": "ae880173a7d9a139b77b1f49962d7ef408a89129c73027b325dfaa285fe77ddf",
+      "context_checks": 30
+    },
+    "relocated": {
+      "ok": true,
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "initial_names": 37,
+      "updated_names": 38,
+      "drift_rejected_before_launch": [
+        "relocated",
+        "added"
+      ],
+      "matched_requests": [
+        "empty",
+        "baseline",
+        "intervention",
+        "replacement",
+        "refrozen"
+      ],
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "context_sha256": "8662b6112281991c6622c8fc133a2d8b3885fe854338c3d2fddbd0ebe31b1b6f",
+      "controller_sha256": "ae880173a7d9a139b77b1f49962d7ef408a89129c73027b325dfaa285fe77ddf",
+      "context_checks": 30
+    }
+  },
+  "validation_method": [
+    "Use the same explicit skill request before and after creating a synthetic user skill and project skill. Confirm that both can activate. Require zero enabled entries on both sides of each guarded capture.",
+    "Compare the normalized requests including messages, tool declarations and request settings. Normalize the declared suffix only at the final user message. Check the client session identities against the corresponding turn metadata before removing changing identifiers and the turn timestamp. Apply the existing native message normalization.",
+    "Replace a skill body at the same path and verify activation in a positive control. The guarded request must match the initial prompt. Reject relocation and an added name before launch. Freeze the updated catalog separately and require a matching request.",
+    "Repeat under a different temporary root containing a space, Unicode and an ampersand. Recheck the existing eleven Black development controls against current context evidence without changing the execution inputs."
+  ],
+  "failed_experiments": [
+    "Sending the entire RPC exchange before waiting for initialization left the listing unanswered in five of five trials. Reuse the negotiated command transport.",
+    "Disabling all observed user names suppressed the relocated synthetic skill but a newly introduced name still reached the request. Name overrides alone do not establish inventory stability.",
+    "The first full request comparison rejected the native session identifiers and timestamps. The revised comparison validates matching identifiers and retains nonvolatile client metadata."
+  ],
+  "anonymous_boundary": {
+    "context_checks": 30,
+    "controls": 11,
+    "counted_model_trials": 0,
+    "execution_boundary_qualified": true,
+    "model_inferences": 0,
+    "model_transport_qualified": false,
+    "ok": true,
+    "profile": "windows-native-black-anonymous-v1"
+  },
+  "limitations": "These observations qualify a scripted local experiment only. Two samples cannot detect every transient change. No signed-in model was exercised. The benchmark launch guard remains closed."
+}
