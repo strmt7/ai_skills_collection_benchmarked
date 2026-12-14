@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "749ed52133b85606cf402b7fda95949542cbb8f8",
+    "skill_dir_sha256": "044a62cf62a7ed05363b72202d251b819d96c05461b6643c651cd0b44c14a708",
+    "skill_file_sha256": "523fa8ec50ba4d8dc04ab94b4651db893723f6138a0d1caee08f44673d7d801a"
+  },
+  "base_phases_sha256": "704bde0d0b2a6bbba2c6eb39bcfea85b8b3e84463126b2da38ea32dc3fc51a18",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-02/nonsecurity-upstream-v1/manifest.json",
+          "sha256": "7c897dc02abd823703f7acb2468f3c8021d7c2f3ccf2e64db82897ad8b8450ea"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/browseract-source-review/review.json",
+          "sha256": "4ca05ad37713c748886d798bd2a0b5f1ebc4b3b5ac26798802ed4e9727fa17aa"
+        }
+      ],
+      "scope": "At 593316aa, solutions/search-research/google-news-api-skill/SKILL.md has the same Git resource tree as the lock. The pinned script can exit zero after a failed submission. Verify the task and returned data. Static inspection only. Service behavior and agent efficacy are untested.",
+      "status": "in_progress",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "523fa8ec50ba4d8dc04ab94b4651db893723f6138a0d1caee08f44673d7d801a",
+          "status": "pending"
+        },
+        "scripts/google_news_api.py": {
+          "sha256": "0187ce79c0ea560c48b205189cb59d93e4ae152e914bd35409147ada50ae37a7",
+          "status": "pending"
+        }
+      }
+    }
+  }
+}

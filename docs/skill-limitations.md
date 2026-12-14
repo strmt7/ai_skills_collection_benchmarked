@@ -2,6 +2,15 @@
 
 Some reviewed instructions have known limitations:
 
+- **BrowserAct** can finish with exit status zero after a failed request.
+  The [source review](../artifacts/research/2026-12-15/browseract-source-review/review.json)
+  traces this path in 29 pinned scripts. Check the task's final state and
+  verify the requested records before reporting success. If submission may
+  have succeeded, check the existing task before retrying. An empty response
+  alone cannot distinguish a failed request from a search with no matches.
+  The pinned WeChat script sends March 11 when the date is omitted. Supply an
+  explicit date for a dated search. Avoid this default for unrestricted searches.
+
 - The Biopython sequence reference can leave qualities and feature coordinates
   unchanged during reversal and assumes automatic gzip decoding. A
   [record I/O repair](../included/repaired/skills/by-category/science-research-data-analysis/latest-release-community/biopython-record-io/SKILL.md)

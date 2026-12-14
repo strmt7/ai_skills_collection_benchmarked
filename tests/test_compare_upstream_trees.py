@@ -7,14 +7,14 @@ import json
 import os
 import shutil
 import subprocess
-from pathlib import Path
 
 import compare_upstream_trees as comparison
 import pytest
 
 
-@pytest.fixture
-def git_history(tmp_path: Path):
+@pytest.fixture(scope="module")
+def _captured_history(tmp_path_factory: pytest.TempPathFactory):
+    tmp_path = tmp_path_factory.mktemp("upstream")
     repo = tmp_path / "source"
     repo.mkdir()
     environment = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
@@ -60,7 +60,17 @@ def git_history(tmp_path: Path):
     put("skills/alpha/a/nested.txt", "ordered directory\n")
     put("skills/beta/SKILL.md", "old beta\n")
     put("skills/gamma/SKILL.md", "same gamma\n")
+    put("before/moved/SKILL.md", "same entrypoint\n")
+    put("before/moved/script.py", "1\n")
+    put("before/stable/SKILL.md", "unchanged\n")
+    put("before/several/SKILL.md", "ambiguous\n")
     old = commit("old")
+    shutil.rmtree(repo / "before")
+    put("group1/moved/SKILL.md", "same entrypoint\n")
+    put("group1/moved/script.py", "2\n")
+    put("group2/stable/SKILL.md", "unchanged\n")
+    put("group1/several/SKILL.md", "ambiguous\n")
+    put("group2/several/SKILL.md", "ambiguous\n")
     put("skills/alpha/SKILL.md", "new alpha\n")
     put("skills/alpha/new.txt", "new reference\n")
     (repo / "skills/alpha/reference.txt").unlink()
@@ -90,6 +100,11 @@ def git_history(tmp_path: Path):
         "sources": [{"repo": "example/skills", "commit_sha": old, "skill_count": len(skills), "skills": skills}],
     }
     return lock, old_commit, old_tree, new_commit, new_tree
+
+
+@pytest.fixture
+def git_history(_captured_history):
+    return copy.deepcopy(_captured_history)
 
 
 @pytest.mark.parametrize("lock_version", [1, 2])
@@ -272,6 +287,14 @@ def test_cli_is_deterministic_and_never_overwrites_inputs(git_history, tmp_path,
     assert comparison.main(argv) == 0
     assert json.loads(capsys.readouterr().out)["missing_entrypoints"] == 1
     assert comparison.main([*argv, "--check"]) == 0
+    candidates = tmp_path / "candidates.json"
+    moves_argv = [*argv, "--output", str(candidates), "--match-moves"]
+    assert comparison.main(moves_argv) == 0
+    assert json.loads(candidates.read_bytes())["candidate_moves"] == 0
+    assert comparison.main([*moves_argv, "--check"]) == 0
+    with pytest.raises(SystemExit) as conflict:
+        comparison.build_parser().parse_args([*moves_argv, "--relocate", "skills", "relocated"])
+    assert conflict.value.code == 2
     relocated = tmp_path / "relocated.json"
     mapped_argv = [*argv, "--output", str(relocated), "--relocate", "skills", "relocated"]
     assert comparison.main(mapped_argv) == 0
@@ -355,3 +378,58 @@ def test_single_skill_comparison_does_not_build_unused_path_indexes(git_history,
     monkeypatch.setattr(comparison, "resources", record)
     report = comparison.compare(lock, "example/skills", old_commit, old_tree, new_commit, new_tree, {})
     assert report["skill_count"] == 1 and observed == [None, None]
+
+
+def test_move_candidates_preserve_identity_and_measure_scripts(git_history):
+    lock, old_commit, old_tree, new_commit, new_tree = git_history
+    source = lock["sources"][0]
+    source["skills"] = [
+        {"id": "pinned-" + name, "source_path": f"before/{name}/SKILL.md"} for name in ("stable", "moved", "several")
+    ] + [{"id": "alpha", "source_path": "skills/alpha/SKILL.md"}]
+    source["skill_count"] = len(source["skills"])
+    inputs = (lock, "example/skills", old_commit, old_tree, new_commit, new_tree, dict[str, str]())
+    assert comparison.compare(*inputs)["missing_new_entrypoints"] == 3
+    report = comparison.compare(*inputs, match_moves=True)
+    assert (report["candidate_moves"], report["missing_new_entrypoints"], report["changed_skills"]) == (2, 1, 3)
+    alpha, moved, ambiguous, stable = report["skills"]
+    assert alpha["target_source_path"] == alpha["source_path"] == "skills/alpha/SKILL.md"
+    assert moved["skill_id"] == "pinned-moved" and moved["source_path"] == "before/moved/SKILL.md"
+    assert moved["target_source_path"] == "group1/moved/SKILL.md"
+    assert [item["path"] for item in moved["changes"]] == ["script.py"]
+    assert stable["target_source_path"] == "group2/stable/SKILL.md" and not stable["changed"]
+    assert not ambiguous["new_entrypoint_present"] and ambiguous["target_source_path"] == ambiguous["source_path"]
+    with pytest.raises(ValueError, match="either"):
+        comparison.compare(*inputs, match_moves=True, relocation=("before", "group1"))
+
+
+def test_move_candidates_exclude_conflicts_nonfiles_and_reused_directories():
+    file = {"type": "blob", "mode": "100644"}
+    folder = {"type": "tree", "mode": "040000"}
+    old = {f"old/{name}/SKILL.md": file for name in ("one", "two", "three", "four", "five", "six")}
+    new = {key.replace("old/", "new/"): file for key in old}
+    old["elsewhere/one/SKILL.md"] = file
+    new["new/two/SKILL.md"] = {"type": "blob", "mode": "120000"}
+    new["new/three/SKILL.md"] = folder
+    old["new/four"] = folder
+    new["old/five"] = folder
+    old["SKILL.md"] = file
+    new["new/six/SKILL.md"] = {"type": "blob", "mode": "100755"}
+    assert comparison._candidate_moves(old, new) == {"old/six/SKILL.md": "new/six/SKILL.md"}
+
+
+def test_commit_addressed_trees_still_require_the_exact_reconstructed_root(git_history):
+    lock, old_commit, old_tree, new_commit, new_tree = git_history
+    old_tree["sha"] = old_commit["sha"]
+    new_tree["sha"] = new_commit["sha"]
+    inputs = (lock, "example/skills", old_commit, old_tree, new_commit, new_tree, dict[str, str]())
+    report = comparison.compare(*inputs)
+    assert report["new_tree"] == new_commit["tree"]["sha"]
+    with pytest.raises(ValueError, match="different root"):
+        comparison.verify_tree(old_tree, old_commit["tree"]["sha"])
+    old_tree["sha"] = new_commit["sha"]
+    with pytest.raises(ValueError, match="different root"):
+        comparison.compare(*inputs)
+    old_tree["sha"] = old_commit["sha"]
+    old_commit["tree"]["sha"] = new_commit["tree"]["sha"]
+    with pytest.raises(ValueError, match="does not match its identity"):
+        comparison.compare(*inputs)

@@ -1186,6 +1186,7 @@
         "docs/installation.md",
         "docs/repository-architecture-review.md",
         "docs/skill-improvement-method.md",
+        "docs/skill-limitations.md",
         "tests/test_dependency_lock.py",
         "tests/test_improved_skills.py",
         "tests/test_package_skills.py",
@@ -2833,7 +2834,9 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_compare_upstream_trees.py",
+        "tools/compare_upstream_trees.py"
       ]
     },
     {

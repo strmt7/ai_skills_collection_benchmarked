@@ -122,7 +122,9 @@ def git_path(value: Any) -> str:
     return value
 
 
-def verify_tree(tree: dict[str, Any], expected_root: str) -> dict[str, dict[str, str]]:
+def verify_tree(
+    tree: dict[str, Any], expected_root: str, *, commit_sha: str | None = None
+) -> dict[str, dict[str, str]]:
     """Reconstruct every tree object and verify its recorded identity.
 
     Parameters
@@ -131,6 +133,8 @@ def verify_tree(tree: dict[str, Any], expected_root: str) -> dict[str, dict[str,
         Complete, nontruncated recursive tree capture.
     expected_root : str
         Recorded Git object identity of the root.
+    commit_sha : str or None, default=None
+        A request made by commit can echo its SHA. Always reconstruct the declared root.
 
     Returns
     -------
@@ -143,7 +147,14 @@ def verify_tree(tree: dict[str, Any], expected_root: str) -> dict[str, dict[str,
         If the capture, entry or reconstructed tree identity differs.
     """
     expected_root = git_id(expected_root)
-    if tree.get("sha") != expected_root or tree.get("truncated") is not False or not isinstance(tree.get("tree"), list):
+    allowed = {expected_root}
+    if commit_sha is not None:
+        allowed.add(git_id(commit_sha))
+    if (
+        git_id(tree.get("sha")) not in allowed
+        or tree.get("truncated") is not False
+        or not isinstance(tree.get("tree"), list)
+    ):
         raise ValueError("Git tree is truncated, malformed, or bound to a different root")
     entries: dict[str, dict[str, str]] = {}
     children: dict[str, list[dict[str, str]]] = {"": []}
@@ -249,6 +260,44 @@ def resources(
     }
 
 
+def _unique_entrypoints(entries: dict[str, dict[str, str]]) -> dict[str, str]:
+    """Index unambiguous skill folder names across the whole tree, including unselected skills."""
+    unique: dict[str, str] = {}
+    repeated: set[str] = set()
+    for path in entries:
+        if path.endswith("/SKILL.md"):
+            name = path.split("/")[-2]
+            if name in unique:
+                repeated.add(name)
+            else:
+                unique[name] = path
+    for name in repeated:
+        del unique[name]
+    return unique
+
+
+def _regular_entrypoint(entries: dict[str, dict[str, str]], path: str) -> bool:
+    entry = entries.get(path)
+    return entry is not None and entry["type"] == "blob" and entry["mode"] in {"100644", "100755"}
+
+
+def _candidate_moves(old: dict[str, dict[str, str]], new: dict[str, dict[str, str]]) -> dict[str, str]:
+    """Pair disappeared directories with newly added directories for comparison only."""
+    destinations = _unique_entrypoints(new)
+    moves = {}
+    for name, source in _unique_entrypoints(old).items():
+        target = destinations.get(name)
+        if (
+            target is not None
+            and source.rpartition("/")[0] not in new
+            and target.rpartition("/")[0] not in old
+            and _regular_entrypoint(old, source)
+            and _regular_entrypoint(new, target)
+        ):
+            moves[source] = target
+    return moves
+
+
 def compare(
     lock: dict[str, Any],
     repo: str,
@@ -259,6 +308,7 @@ def compare(
     input_sha256: dict[str, str],
     *,
     relocation: tuple[str, str] | None = None,
+    match_moves: bool = False,
     release: dict[str, Any] | None = None,
     tag: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -278,6 +328,8 @@ def compare(
         Exact digests of the supplied native capture bytes.
     relocation : tuple[str, str] or None, default=None
         Optional explicit mapping between old and new directory prefixes.
+    match_moves : bool, default=False
+        Compare unique, same-named folders at new locations when the original folder disappeared.
     release, tag : dict[str, Any] or None, default=None
         Optional paired upstream release and tag metadata.
 
@@ -338,7 +390,11 @@ def compare(
         raise ValueError("Old commit does not match the selected source lock")
     if "tree_sha" in source and source["tree_sha"] != old_root:
         raise ValueError("Old tree does not match the selected source lock")
-    old, new = verify_tree(old_tree, old_root), verify_tree(new_tree, new_root)
+    if relocation is not None and match_moves:
+        raise ValueError("Choose either explicit relocation or matching moved folders")
+    old = verify_tree(old_tree, old_root, commit_sha=old_id)
+    new = verify_tree(new_tree, new_root, commit_sha=new_id)
+    moves = _candidate_moves(old, new) if match_moves else {}
     if relocation is not None:
         if not isinstance(relocation, tuple) or len(relocation) != 2:
             raise ValueError("invalid relocation mapping")
@@ -373,8 +429,8 @@ def compare(
                 raise ValueError("relocation must cover every locked entrypoint")
             target_path = git_path(new_prefix + path[len(old_prefix) :])
         else:
-            target_path = path
-        if path not in old or old[path]["type"] != "blob" or old[path]["mode"] not in {"100644", "100755"}:
+            target_path = moves.get(path, path)
+        if not _regular_entrypoint(old, path):
             raise ValueError(f"Locked entrypoint is absent from its source tree: {path}")
         parent = PurePosixPath(path).parent
         prefix = "" if parent == PurePosixPath(".") else str(parent) + "/"
@@ -395,12 +451,10 @@ def compare(
                 "source_path": path,
                 "old_resource_count": len(before),
                 "new_resource_count": len(after),
-                "new_entrypoint_present": target_path in new
-                and new[target_path]["type"] == "blob"
-                and new[target_path]["mode"] in {"100644", "100755"},
+                "new_entrypoint_present": _regular_entrypoint(new, target_path),
                 "changed": bool(changes),
                 "changes": changes,
-                **({"target_source_path": target_path} if relocation is not None else {}),
+                **({"target_source_path": target_path} if relocation is not None or match_moves else {}),
             }
         )
     records.sort(key=lambda item: item["skill_id"])
@@ -427,6 +481,11 @@ def compare(
     if relocation is not None:
         report["relocation"] = {"old_prefix": old_prefix, "new_prefix": new_prefix}
         report["limitations"].append("Relocation is an explicit candidate path mapping, not proof of skill identity.")
+    if match_moves:
+        report["candidate_moves"] = sum(row["target_source_path"] != row["source_path"] for row in records)
+        report["limitations"].append(
+            "Unique folder names suggest moves only. Changes and missing entrypoints use the candidate paths."
+        )
     if release_evidence is not None:
         report["release_evidence"] = release_evidence
     return report
@@ -443,7 +502,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lock", type=Path, required=True)
     parser.add_argument("--repo", required=True)
-    parser.add_argument("--relocate", nargs=2, metavar=("OLD_PREFIX", "NEW_PREFIX"))
+    layout = parser.add_mutually_exclusive_group()
+    layout.add_argument("--match-moves", action="store_true", help="Compare unambiguous same-named moved folders")
+    layout.add_argument("--relocate", nargs=2, metavar=("OLD_PREFIX", "NEW_PREFIX"))
     parser.add_argument("--release", type=Path)
     parser.add_argument("--tag", type=Path)
     for name in ("old-commit", "old-tree", "new-commit", "new-tree"):
@@ -488,6 +549,7 @@ def main(argv: list[str] | None = None) -> int:
                 **{name: value[1] for name, value in inputs.items()},
                 "tool": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             },
+            match_moves=args.match_moves,
             relocation=tuple(args.relocate) if args.relocate is not None else None,
             release=inputs["release"][0] if "release" in inputs else None,
             tag=inputs["tag"][0] if "tag" in inputs else None,
@@ -509,6 +571,7 @@ def main(argv: list[str] | None = None) -> int:
                     "skills": report["skill_count"],
                     "changed": report["changed_skills"],
                     "missing_entrypoints": report["missing_new_entrypoints"],
+                    **({"candidate_moves": report["candidate_moves"]} if args.match_moves else {}),
                 }
             )
         )

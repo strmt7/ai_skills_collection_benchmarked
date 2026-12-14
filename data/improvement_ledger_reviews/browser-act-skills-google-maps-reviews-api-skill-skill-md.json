@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "749ed52133b85606cf402b7fda95949542cbb8f8",
+    "skill_dir_sha256": "e30102d594ef9eb3c42d03590cf93c2eff01be8777a3c70c8c5ed2647ad14613",
+    "skill_file_sha256": "85e9be824c9107821bf93eb9b3c188573b2d8cab14327dde79664f94acc84f22"
+  },
+  "base_phases_sha256": "704bde0d0b2a6bbba2c6eb39bcfea85b8b3e84463126b2da38ea32dc3fc51a18",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-02/nonsecurity-upstream-v1/manifest.json",
+          "sha256": "7c897dc02abd823703f7acb2468f3c8021d7c2f3ccf2e64db82897ad8b8450ea"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/browseract-source-review/review.json",
+          "sha256": "4ca05ad37713c748886d798bd2a0b5f1ebc4b3b5ac26798802ed4e9727fa17aa"
+        }
+      ],
+      "scope": "At 593316aa, solutions/lead-generation/google-maps-reviews-api-skill/SKILL.md has the same Git resource tree as the lock. The pinned script can exit zero after a failed submission. Verify the task and returned data. Static inspection only. Service behavior and agent efficacy are untested.",
+      "status": "in_progress",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "85e9be824c9107821bf93eb9b3c188573b2d8cab14327dde79664f94acc84f22",
+          "status": "pending"
+        },
+        "scripts/google_maps_reviews_api.py": {
+          "sha256": "7865cf901b48f4e5855d3b2161250cf0475246dcee4f86c8364b7629841c2143",
+          "status": "pending"
+        }
+      }
+    }
+  }
+}

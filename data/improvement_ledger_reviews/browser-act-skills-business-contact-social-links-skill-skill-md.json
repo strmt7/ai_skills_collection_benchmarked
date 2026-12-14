@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "749ed52133b85606cf402b7fda95949542cbb8f8",
+    "skill_dir_sha256": "5f529f1936bbd1f3e40ed3a0768fb6293fbe534a1bc9220d864ca5f7cb69e908",
+    "skill_file_sha256": "f65c888b862e8e0ddd7b170dcf1f8a02f93e42230819b076db23cf92667fdf77"
+  },
+  "base_phases_sha256": "704bde0d0b2a6bbba2c6eb39bcfea85b8b3e84463126b2da38ea32dc3fc51a18",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-02/nonsecurity-upstream-v1/manifest.json",
+          "sha256": "7c897dc02abd823703f7acb2468f3c8021d7c2f3ccf2e64db82897ad8b8450ea"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/browseract-source-review/review.json",
+          "sha256": "4ca05ad37713c748886d798bd2a0b5f1ebc4b3b5ac26798802ed4e9727fa17aa"
+        }
+      ],
+      "scope": "At 593316aa, solutions/lead-generation/business-contact-social-links-skill/SKILL.md has the same Git resource tree as the lock. The pinned script can exit zero after a failed submission. Verify the task and returned data. Static inspection only. Service behavior and agent efficacy are untested.",
+      "status": "in_progress",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "f65c888b862e8e0ddd7b170dcf1f8a02f93e42230819b076db23cf92667fdf77",
+          "status": "pending"
+        },
+        "scripts/business_contact_social_links.py": {
+          "sha256": "f5123d385370b0c101f892a97bbc624765f2a0ae515b5ed15242c4f5eeeb35ae",
+          "status": "pending"
+        }
+      }
+    }
+  }
+}

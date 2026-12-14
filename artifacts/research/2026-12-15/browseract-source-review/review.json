@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Compare 32 BrowserAct selections after a folder reorganization and trace failure handling in the pinned scripts. No mirror changes or model scores.",
+  "collection_base_commit": "7714ad619edf38d5953a6e78f24ccd559edbcefe",
+  "source_sha256": {
+    "docs/skill-limitations.md": "fd521f0d5f7aecc68b5cc7f38f171d8529bf7a2731e4b010015385f10ce82ce0",
+    "docs/upstream-tree-comparison.md": "cdb87441bf0124c9ad14ab7634e4b46a79d87a7070c376f2be1f18400c1a6b37",
+    "tests/test_compare_upstream_trees.py": "3dbb8940341e6ca2b6fc99ed4018fec1348021bce4519c9f1b43bd20ef8b9306",
+    "tools/compare_upstream_trees.py": "35debb44990b54553d84cf8c75d82d8e23bd73ff2bc57090098a79b51e0bac4e"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/compare_upstream_trees.py",
+      "first_line": 1,
+      "last_line": 585,
+      "sha256": "35debb44990b54553d84cf8c75d82d8e23bd73ff2bc57090098a79b51e0bac4e"
+    },
+    {
+      "path": "tests/test_compare_upstream_trees.py",
+      "first_line": 1,
+      "last_line": 435,
+      "sha256": "3dbb8940341e6ca2b6fc99ed4018fec1348021bce4519c9f1b43bd20ef8b9306"
+    }
+  ],
+  "windows_replay_python_versions": [
+    "3.11.18",
+    "3.12.16",
+    "3.13.18",
+    "3.14.10"
+  ],
+  "reference": {
+    "native_url": "https://agentskills.io/specification",
+    "native_result_sha256": "3275d987e293e1d9d2ac2bba11117b086a239dd6b8db7a0aa35fee27a4807300",
+    "provider_version": "0.9.6+catalog.portable1",
+    "status_code": 200
+  },
+  "upstream": {
+    "repository": "browser-act/skills",
+    "old_commit": "749ed52133b85606cf402b7fda95949542cbb8f8",
+    "old_tree": "d858a0010fea64b8f735b4854aeec045e87eb63a",
+    "new_commit": "593316aa0f8ccd88bdf745c92b24a50641701973",
+    "new_tree": "a4af600d687afaf015170bcf8791c2f112fafc84",
+    "input_sha256": {
+      "lock": "1b3a8c2615f839fbc8d1af9fbc115e6bdd15c050d90c2ceec3111c76efaf74e1",
+      "new_commit": "edd8e46d4bfe57434487d2de4cb6621b02a4aab479d7a6261e540e19e51ebde6",
+      "new_tree": "8d7985918a5d753f3f71fe9e78ae07d7db52314fa5083e246938a0b2843a9503",
+      "old_commit": "3a569e4b49b1db2703af1bcbbdecf158ab14849b4dab139c9af98be010acca3e",
+      "old_tree": "0acf7c8e07afcba5d41675b5b2130ef86ff234a0f2189ed495f36aa9a85c2b9f",
+      "tool": "35debb44990b54553d84cf8c75d82d8e23bd73ff2bc57090098a79b51e0bac4e"
+    },
+    "skill_count": 32
+  },
+  "recorded_paths": {
+    "changed_skills": 32,
+    "missing_new_entrypoints": 31
+  },
+  "matched_paths": {
+    "changed_skills": 2,
+    "missing_new_entrypoints": 0,
+    "candidate_moves": 31
+  },
+  "review_method": [
+    "Capture Git Data commits and recursive trees by exact commit ID. Run tools/compare_upstream_trees.py on the base lock with and without --match-moves. Reconstruct both root trees. Compare the parent tree IDs independently. Native responses retained outside Git. Their bytes can vary between requests.",
+    "Only 32 locked selections were compared. No candidate was installed. Names alone cannot prove continuity. The core workflow now requires the CLI. The new WeChat script changes date handling and failure exits. Both require separate qualification.",
+    "Inspect the pinned mirror under each ID in the catalog. Each failure_paths triple gives one-based lines for an exception handler returning None after a submission error, the caller assigning the result and the truth test that skips output without exiting nonzero. Check both YouTube transcript modes. No provider scripts were executed.",
+    "Of 31 Python scripts, 28 share the final assignment and conditional print pattern. One more has separate single and batch branches. No conclusion of correctness for unlisted paths. Runtime, package adoption and agent effectiveness remain open."
+  ],
+  "skills": {
+    "browser-act-skills-amazon-asin-lookup-api-skill-skill-md": {
+      "candidate": "solutions/ecommerce/amazon-asin-lookup-api-skill/SKILL.md",
+      "pinned_tree": "4db90baf93f8a388d1acdc59520a8fca1a0f976c",
+      "candidate_tree": "4db90baf93f8a388d1acdc59520a8fca1a0f976c",
+      "script": "scripts/amazon_asin_lookup_api.py",
+      "failure_paths": [
+        [
+          37,
+          115,
+          116
+        ]
+      ]
+    },
+    "browser-act-skills-amazon-best-selling-products-finder-api-skill-skill-md": {
+      "candidate": "solutions/ecommerce/amazon-best-selling-products-finder-api-skill/SKILL.md",
+      "pinned_tree": "9f4e72d6067a62da1b64b710ab134622932fe333",
+      "candidate_tree": "9f4e72d6067a62da1b64b710ab134622932fe333",
+      "script": "scripts/amazon_best_selling_products_finder_api.py",
+      "failure_paths": [
+        [
+          34,
+          105,
+          106
+        ]
+      ]
+    },
+    "browser-act-skills-amazon-buy-box-monitor-api-skill-skill-md": {
+      "candidate": "solutions/ecommerce/amazon-buy-box-monitor-api-skill/SKILL.md",
+      "pinned_tree": "1a57e185ba2f3364b2b1ebf5dba38cacc11ee5ca",
+      "candidate_tree": "1a57e185ba2f3364b2b1ebf5dba38cacc11ee5ca",
+      "script": "scripts/amazon_buy_box_monitor_api.py",
+      "failure_paths": [
+        [
+          36,
+          110,
+          111
+        ]
+      ]
+    },
+    "browser-act-skills-amazon-competitor-analyzer-skill-md": {
+      "candidate": "solutions/ecommerce/amazon-competitor-analyzer/SKILL.md",
+      "pinned_tree": "a6b14b92ca6e11b045641481c7c04f47bfb4bb9b",
+      "candidate_tree": "a6b14b92ca6e11b045641481c7c04f47bfb4bb9b"
+    },
+    "browser-act-skills-amazon-listing-competitor-analysis-skill-skill-md": {
+      "candidate": "solutions/ecommerce/amazon-listing-competitor-analysis-skill/SKILL.md",
+      "pinned_tree": "95d0874ea8f3f87b61bb544f9e9698a3b5cabf78",
+      "candidate_tree": "95d0874ea8f3f87b61bb544f9e9698a3b5cabf78",
+      "script": "scripts/amazon_listing_competitor_analysis.py",
+      "failure_paths": [
+        [
+          41,
+          124,
+          125
+        ]
+      ]
+    },
+    "browser-act-skills-amazon-product-api-skill-skill-md": {
+      "candidate": "solutions/ecommerce/amazon-product-api-skill/SKILL.md",
+      "pinned_tree": "cac2c147feb357d480feb4559ba02de58342cdcf",
+      "candidate_tree": "cac2c147feb357d480feb4559ba02de58342cdcf",
+      "script": "scripts/amazon_product_api.py",
+      "failure_paths": [
+        [
+          40,
+          116,
+          117
+        ]
+      ]
+    },
+    "browser-act-skills-amazon-product-search-api-skill-skill-md": {
+      "candidate": "solutions/ecommerce/amazon-product-search-api-skill/SKILL.md",
+      "pinned_tree": "86b0f215bd30656c435dfa800f75f0eb7100ae78",
+      "candidate_tree": "86b0f215bd30656c435dfa800f75f0eb7100ae78",
+      "script": "scripts/amazon_product_search_api.py",
+      "failure_paths": [
+        [
+          35,
+          110,
+          111
+        ]
+      ]
+    },
+    "browser-act-skills-amazon-reviews-api-skill-skill-md": {
+      "candidate": "solutions/ecommerce/amazon-reviews-api-skill/SKILL.md",
+      "pinned_tree": "c50e04f3e1859380224269360b48ec381b41edcb",
+      "candidate_tree": "c50e04f3e1859380224269360b48ec381b41edcb",
+      "script": "scripts/amazon_reviews_api.py",
+      "failure_paths": [
+        [
+          32,
+          103,
+          104
+        ]
+      ]
+    },
+    "browser-act-skills-browser-act-skill-md": {
+      "candidate": "browser-act/SKILL.md",
+      "pinned_tree": "89c7ce60fda3d735ec4c20a745ee93fe4068d52b",
+      "candidate_tree": "fa4f5a3b13b847d22e01c1c8a34d5f2e85402620"
+    },
+    "browser-act-skills-business-contact-social-links-skill-skill-md": {
+      "candidate": "solutions/lead-generation/business-contact-social-links-skill/SKILL.md",
+      "pinned_tree": "ed8d8833ad74c94c62be911e84d879a7d7004755",
+      "candidate_tree": "ed8d8833ad74c94c62be911e84d879a7d7004755",
+      "script": "scripts/business_contact_social_links.py",
+      "failure_paths": [
+        [
+          56,
+          139,
+          140
+        ]
+      ]
+    },
+    "browser-act-skills-github-project-contributor-finder-api-skill-skill-md": {
+      "candidate": "solutions/lead-generation/github-project-contributor-finder-api-skill/SKILL.md",
+      "pinned_tree": "67bbed37fda06c6f4c94b5b0567cb4c39629007d",
+      "candidate_tree": "67bbed37fda06c6f4c94b5b0567cb4c39629007d",
+      "script": "scripts/github_project_contributor_finder_api.py",
+      "failure_paths": [
+        [
+          44,
+          130,
+          131
+        ]
+      ]
+    },
+    "browser-act-skills-google-image-api-skill-skill-md": {
+      "candidate": "solutions/search-research/google-image-api-skill/SKILL.md",
+      "pinned_tree": "796a971112f8f25e01edfb66bffa7fc6cd0dab46",
+      "candidate_tree": "796a971112f8f25e01edfb66bffa7fc6cd0dab46",
+      "script": "scripts/google_image_api.py",
+      "failure_paths": [
+        [
+          36,
+          109,
+          110
+        ]
+      ]
+    },
+    "browser-act-skills-google-maps-api-skill-skill-md": {
+      "candidate": "solutions/lead-generation/google-maps-api-skill/SKILL.md",
+      "pinned_tree": "6ebc4124120501cd0fe69c144ab93f368d44e96e",
+      "candidate_tree": "6ebc4124120501cd0fe69c144ab93f368d44e96e",
+      "script": "scripts/google_maps_api.py",
+      "failure_paths": [
+        [
+          34,
+          108,
+          109
+        ]
+      ]
+    },
+    "browser-act-skills-google-maps-reviews-api-skill-skill-md": {
+      "candidate": "solutions/lead-generation/google-maps-reviews-api-skill/SKILL.md",
+      "pinned_tree": "9f6e89379af7f5061a4e241d6ab0d0d6a3d4e110",
+      "candidate_tree": "9f6e89379af7f5061a4e241d6ab0d0d6a3d4e110",
+      "script": "scripts/google_maps_reviews_api.py",
+      "failure_paths": [
+        [
+          38,
+          111,
+          112
+        ]
+      ]
+    },
+    "browser-act-skills-google-maps-search-api-skill-skill-md": {
+      "candidate": "solutions/lead-generation/google-maps-search-api-skill/SKILL.md",
+      "pinned_tree": "534a71cb76daf416e49edafb05680323804bf702",
+      "candidate_tree": "534a71cb76daf416e49edafb05680323804bf702",
+      "script": "scripts/google_maps_search_api.py",
+      "failure_paths": [
+        [
+          35,
+          109,
+          110
+        ]
+      ]
+    },
+    "browser-act-skills-google-news-api-skill-skill-md": {
+      "candidate": "solutions/search-research/google-news-api-skill/SKILL.md",
+      "pinned_tree": "5cd0a6b41df55e78f030f8d7f7d74c66e8d366ab",
+      "candidate_tree": "5cd0a6b41df55e78f030f8d7f7d74c66e8d366ab",
+      "script": "scripts/google_news_api.py",
+      "failure_paths": [
+        [
+          45,
+          124,
+          125
+        ]
+      ]
+    },
+    "browser-act-skills-industry-key-contact-radar-api-skill-skill-md": {
+      "candidate": "solutions/lead-generation/industry-key-contact-radar-api-skill/SKILL.md",
+      "pinned_tree": "947b286491f7cfa05e4141694508eea13b888c60",
+      "candidate_tree": "947b286491f7cfa05e4141694508eea13b888c60",
+      "script": "scripts/industry_key_contact_radar_api.py",
+      "failure_paths": [
+        [
+          49,
+          140,
+          141
+        ]
+      ]
+    },
+    "browser-act-skills-reddit-competitor-analysis-api-skill-skill-md": {
+      "candidate": "solutions/social-listening/reddit-competitor-analysis-api-skill/SKILL.md",
+      "pinned_tree": "103edfbeeb6b703199c00183abf1c6bc46306985",
+      "candidate_tree": "103edfbeeb6b703199c00183abf1c6bc46306985",
+      "script": "scripts/reddit_competitor_analysis_api.py",
+      "failure_paths": [
+        [
+          36,
+          110,
+          111
+        ]
+      ]
+    },
+    "browser-act-skills-social-media-finder-skill-skill-md": {
+      "candidate": "solutions/lead-generation/social-media-finder-skill/SKILL.md",
+      "pinned_tree": "2c23c85d099a25422aa017c8b2c4be8cd5141703",
+      "candidate_tree": "2c23c85d099a25422aa017c8b2c4be8cd5141703",
+      "script": "scripts/social_media_finder.py",
+      "failure_paths": [
+        [
+          40,
+          123,
+          124
+        ]
+      ]
+    },
+    "browser-act-skills-web-research-assistant-skill-md": {
+      "candidate": "solutions/search-research/web-research-assistant/SKILL.md",
+      "pinned_tree": "901b618724cac49dc71bb17f6ed44506d23e665e",
+      "candidate_tree": "901b618724cac49dc71bb17f6ed44506d23e665e"
+    },
+    "browser-act-skills-web-search-scraper-api-skill-skill-md": {
+      "candidate": "solutions/search-research/web-search-scraper-api-skill/SKILL.md",
+      "pinned_tree": "f835b94d2066e8ad4f7849d37d77dd92c0470bbf",
+      "candidate_tree": "f835b94d2066e8ad4f7849d37d77dd92c0470bbf",
+      "script": "scripts/web_search_scraper_api.py",
+      "failure_paths": [
+        [
+          32,
+          102,
+          103
+        ]
+      ]
+    },
+    "browser-act-skills-wechat-article-search-api-skill-skill-md": {
+      "candidate": "solutions/social-listening/wechat-article-search-api-skill/SKILL.md",
+      "pinned_tree": "2da63b2851ff46fa6a2a0f8cceb9c068eb934cf6",
+      "candidate_tree": "99806d6614418de9ee92161b995a054bee75afb3",
+      "script": "scripts/wechat_article_search_api.py",
+      "failure_paths": [
+        [
+          34,
+          106,
+          107
+        ]
+      ]
+    },
+    "browser-act-skills-youtube-api-skill-skill-md": {
+      "candidate": "solutions/video-platforms/youtube-api-skill/SKILL.md",
+      "pinned_tree": "aa17cbc635f4a98c487741b8ba9e0519d549f53c",
+      "candidate_tree": "aa17cbc635f4a98c487741b8ba9e0519d549f53c",
+      "script": "scripts/youtube_api.py",
+      "failure_paths": [
+        [
+          33,
+          104,
+          105
+        ]
+      ]
+    },
+    "browser-act-skills-youtube-batch-transcript-extractor-api-skill-skill-md": {
+      "candidate": "solutions/video-platforms/youtube-batch-transcript-extractor-api-skill/SKILL.md",
+      "pinned_tree": "359d1b8565f502f13b20c57d527f1a64eea20718",
+      "candidate_tree": "359d1b8565f502f13b20c57d527f1a64eea20718",
+      "script": "scripts/youtube_batch_transcript_extractor_api.py",
+      "failure_paths": [
+        [
+          37,
+          112,
+          113
+        ]
+      ]
+    },
+    "browser-act-skills-youtube-channel-api-skill-skill-md": {
+      "candidate": "solutions/video-platforms/youtube-channel-api-skill/SKILL.md",
+      "pinned_tree": "f28b307f770358b003426d93809cb20b9ba9bc06",
+      "candidate_tree": "f28b307f770358b003426d93809cb20b9ba9bc06",
+      "script": "scripts/youtube_channel_api.py",
+      "failure_paths": [
+        [
+          33,
+          104,
+          105
+        ]
+      ]
+    },
+    "browser-act-skills-youtube-comments-api-skill-skill-md": {
+      "candidate": "solutions/video-platforms/youtube-comments-api-skill/SKILL.md",
+      "pinned_tree": "bf049f7df9fc092ef540af8acd40c50f75c36301",
+      "candidate_tree": "bf049f7df9fc092ef540af8acd40c50f75c36301",
+      "script": "scripts/youtube_comments_api.py",
+      "failure_paths": [
+        [
+          34,
+          106,
+          107
+        ]
+      ]
+    },
+    "browser-act-skills-youtube-influencer-finder-api-skill-skill-md": {
+      "candidate": "solutions/video-platforms/youtube-influencer-finder-api-skill/SKILL.md",
+      "pinned_tree": "be7e0e1b52a1b2a1bd7b65007b2ed4082b7cfca1",
+      "candidate_tree": "be7e0e1b52a1b2a1bd7b65007b2ed4082b7cfca1",
+      "script": "scripts/youtube_influencer_finder_api.py",
+      "failure_paths": [
+        [
+          33,
+          104,
+          105
+        ]
+      ]
+    },
+    "browser-act-skills-youtube-search-api-skill-skill-md": {
+      "candidate": "solutions/video-platforms/youtube-search-api-skill/SKILL.md",
+      "pinned_tree": "62183d3db2ca2fc95842d66fd10ba0ab6be3b738",
+      "candidate_tree": "62183d3db2ca2fc95842d66fd10ba0ab6be3b738",
+      "script": "scripts/youtube_search_api.py",
+      "failure_paths": [
+        [
+          34,
+          106,
+          107
+        ]
+      ]
+    },
+    "browser-act-skills-youtube-transcript-analysis-api-skill-skill-md": {
+      "candidate": "solutions/video-platforms/youtube-transcript-analysis-api-skill/SKILL.md",
+      "pinned_tree": "1e6279476aad6e58335fa3d2b4fe5d6e37af6aa2",
+      "candidate_tree": "1e6279476aad6e58335fa3d2b4fe5d6e37af6aa2",
+      "script": "scripts/youtube_transcript_analysis_api.py",
+      "failure_paths": [
+        [
+          41,
+          217,
+          218
+        ],
+        [
+          131,
+          231,
+          232
+        ]
+      ]
+    },
+    "browser-act-skills-youtube-transcript-extractor-api-skill-skill-md": {
+      "candidate": "solutions/video-platforms/youtube-transcript-extractor-api-skill/SKILL.md",
+      "pinned_tree": "98bbe09dbf93305e3ceaf1f804641749cf6c8b4f",
+      "candidate_tree": "98bbe09dbf93305e3ceaf1f804641749cf6c8b4f",
+      "script": "scripts/youtube_transcript_extractor_api.py",
+      "failure_paths": [
+        [
+          35,
+          108,
+          109
+        ]
+      ]
+    },
+    "browser-act-skills-youtube-video-api-skill-skill-md": {
+      "candidate": "solutions/video-platforms/youtube-video-api-skill/SKILL.md",
+      "pinned_tree": "f421e840dd7c36759e3147dd1db45529fcb95492",
+      "candidate_tree": "f421e840dd7c36759e3147dd1db45529fcb95492",
+      "script": "scripts/youtube_video_api.py",
+      "failure_paths": [
+        [
+          33,
+          104,
+          105
+        ]
+      ]
+    },
+    "browser-act-skills-zhihu-search-api-skill-skill-md": {
+      "candidate": "solutions/social-listening/zhihu-search-api-skill/SKILL.md",
+      "pinned_tree": "39d4a6f1387a0cd7aec2de4ff7574a32f668e13e",
+      "candidate_tree": "39d4a6f1387a0cd7aec2de4ff7574a32f668e13e",
+      "script": "scripts/zhihu_search_api.py",
+      "failure_paths": [
+        [
+          34,
+          106,
+          107
+        ]
+      ]
+    }
+  }
+}

@@ -17,6 +17,43 @@ explicit `scientific-skills` to `skills` directory mapping. It finds 129
 candidate entrypoints and five missing paths; all 134 mapped resource sets
 differ. These are raw source differences, not validated skill replacements.
 
+## Comparing a move across several folders
+
+Run the comparison once with the recorded paths. Then repeat with
+`--match-moves` and a separate output file. Use this option when upstream
+splits a collection across categories. Keep `--relocate` for one known prefix
+change. The two options are mutually exclusive.
+
+The second report preserves each locked ID and source path. It proposes a
+`target_source_path` only when a folder disappears and a new folder has the
+same exact name. The name must identify just one `SKILL.md` in each complete
+tree, including unselected packages. Both entrypoints must be regular files.
+An ambiguous name, a surviving folder or a root skill stays at its recorded
+path. Check the original report for removals and the second for changes to
+the proposed packages, including scripts, references and file modes.
+
+A tree request by commit may return the requested commit ID in `sha`. In
+that case the verifier still reconstructs every tree and checks the root
+against the paired commit's tree ID. A different commit ID is rejected.
+
+### BrowserAct example
+
+The [December review](../artifacts/research/2026-12-15/browseract-source-review/review.json)
+compares all 32 locked selections at
+[`749ed521`](https://github.com/browser-act/skills/tree/749ed52133b85606cf402b7fda95949542cbb8f8)
+with [`593316aa`](https://github.com/browser-act/skills/tree/593316aa0f8ccd88bdf745c92b24a50641701973).
+At the recorded paths 31 entrypoints disappeared. Across five destination
+groups, 30 candidates have identical resource inventories. The WeChat
+instructions and script both changed. The core skill stayed in place but
+removed its local notes and now requests workflow content from a separate
+CLI. The 71 additional entrypoints fall outside this comparison.
+
+Keep the current pin while reviewing the CLI dependency and testing WeChat
+input and failure handling. A direct rebuild would derive new IDs from moved
+paths and discover additional packages. Before adoption, select the reviewed
+paths explicitly, preserve old IDs and installation names, and verify historical
+evidence and exported resources independently. See the [usage limits](skill-limitations.md).
+
 ## Reproduce a comparison
 
 The recorded comparison includes its exact verifier, GitHub API responses, and source lock

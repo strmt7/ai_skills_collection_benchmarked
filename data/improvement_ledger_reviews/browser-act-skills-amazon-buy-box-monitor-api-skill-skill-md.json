@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "749ed52133b85606cf402b7fda95949542cbb8f8",
+    "skill_dir_sha256": "90f91c8116fa753270ab0418efdad7019bf33d7760c2ad868987c41827dad437",
+    "skill_file_sha256": "e12f284f445defdc83ab4a13ed8032a19e904f6ae880d293d8406df410e9bf59"
+  },
+  "base_phases_sha256": "704bde0d0b2a6bbba2c6eb39bcfea85b8b3e84463126b2da38ea32dc3fc51a18",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-02/nonsecurity-upstream-v1/manifest.json",
+          "sha256": "7c897dc02abd823703f7acb2468f3c8021d7c2f3ccf2e64db82897ad8b8450ea"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/browseract-source-review/review.json",
+          "sha256": "4ca05ad37713c748886d798bd2a0b5f1ebc4b3b5ac26798802ed4e9727fa17aa"
+        }
+      ],
+      "scope": "At 593316aa, solutions/ecommerce/amazon-buy-box-monitor-api-skill/SKILL.md has the same Git resource tree as the lock. The pinned script can exit zero after a failed submission. Verify the task and returned data. Static inspection only. Service behavior and agent efficacy are untested.",
+      "status": "in_progress",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "e12f284f445defdc83ab4a13ed8032a19e904f6ae880d293d8406df410e9bf59",
+          "status": "pending"
+        },
+        "scripts/amazon_buy_box_monitor_api.py": {
+          "sha256": "3c8141630b3b1be54d32bb5705a656880ceb1b507881110a3df843d48eca4e9b",
+          "status": "pending"
+        }
+      }
+    }
+  }
+}

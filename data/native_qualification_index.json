@@ -487,16 +487,6 @@
       ]
     },
     {
-      "id": "repository-architecture-review",
-      "review": {
-        "path": "artifacts/research/2026-12-01/repository-architecture-review/review.json",
-        "sha256": "64c96761706d90e026a412876bae6e4b16ab466608a9a8c48cd7070ae42a7126"
-      },
-      "sources": [
-        "docs/skill-limitations.md"
-      ]
-    },
-    {
       "id": "publisher-aggregate",
       "review": {
         "path": "artifacts/research/2026-12-01/publisher-aggregate/review.json",
@@ -1591,8 +1581,6 @@
         "sha256": "a3431764da9b5bbec110a1c6668473a926f70854c331253bb41067b8b88014f6"
       },
       "sources": [
-        "tests/test_compare_upstream_trees.py",
-        "tools/compare_upstream_trees.py",
         "tools/inspect_upstream_sources.py"
       ]
     },
@@ -2228,7 +2216,20 @@
         "tools/_pytest_feedback.py",
         "tools/validate_testgeneval_guidance.py"
       ]
+    },
+    {
+      "id": "browseract-source-review",
+      "review": {
+        "path": "artifacts/research/2026-12-15/browseract-source-review/review.json",
+        "sha256": "4ca05ad37713c748886d798bd2a0b5f1ebc4b3b5ac26798802ed4e9727fa17aa"
+      },
+      "sources": [
+        "docs/skill-limitations.md",
+        "docs/upstream-tree-comparison.md",
+        "tests/test_compare_upstream_trees.py",
+        "tools/compare_upstream_trees.py"
+      ]
     }
   ],
-  "history_sha256": "530fe95d34ffe5b62a990cea9114ac6d170cf535ea1cf3eeef026e818b2ed03e"
+  "history_sha256": "259635894d84d41c99173f6256f63aa5bda43722be6eacca828f4fa0ceb34786"
 }
