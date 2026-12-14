@@ -1001,6 +1001,7 @@ def test_library_cli_installs_a_single_router(published_source, tmp_path, monkey
     assert found == {"skill-library", *package_skills.TOOL_SKILLS}
     manifest = json.loads((install / package_skills.MANIFEST).read_bytes())
     assert manifest["schema_version"] == 3
+    assert manifest["routing_version"] == 2
     [skill] = manifest["skills"]
     alias = "example-maintained" if maintained else "example-skill"
     assert skill["entrypoint"] == f"library/skills/{alias}/SKILL.md"
@@ -1054,6 +1055,24 @@ def test_directory_sorts_splits_and_quotes_descriptions():
             library_layout.directory([{**rows[0], field: value}])
 
 
+def test_library_verifies_and_extracts_before_routing_version(published_source, tmp_path):
+    current = tmp_path / "current.zip"
+    legacy = tmp_path / "legacy.zip"
+    package_skills.export(published_source, None, current, library=True)
+    with zipfile.ZipFile(current) as source, zipfile.ZipFile(legacy, "x") as archive:
+        manifest = json.loads(source.read(package_skills.MANIFEST))
+        del manifest["routing_version"]
+        original = library_layout.directory(manifest["skills"], version=1)
+        for name, metadata in manifest["files"].items():
+            data = original[name] if name in original else source.read(name)
+            metadata.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+            package_skills.put(archive, name, data, metadata["mode"])
+        package_skills.put(archive, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
+    install = tmp_path / "legacy"
+    assert package_skills.verify(legacy) == package_skills.extract(legacy, install)
+    assert (install / "library/index.md").read_bytes() == original["library/index.md"]
+
+
 def test_library_rejects_rehashed_routing_changes(published_source, tmp_path):
     output = tmp_path / "valid.zip"
     package_skills.export(published_source, None, output, library=True)
@@ -1068,6 +1087,8 @@ def test_library_rejects_rehashed_routing_changes(published_source, tmp_path):
                 ("duplicate", "inconsistent source"),
                 ("missing", "library routing"),
                 ("downgrade", "inconsistent source"),
+                ("drop-routing", "library routing"),
+                ("unknown-routing", "routing version"),
             )
         ):
             manifest = json.loads(source.read(package_skills.MANIFEST))
@@ -1075,6 +1096,10 @@ def test_library_rejects_rehashed_routing_changes(published_source, tmp_path):
             with zipfile.ZipFile(changed, "x") as archive:
                 if path == "duplicate":
                     manifest["skills"].append(dict(manifest["skills"][0], id="another"))
+                elif path == "drop-routing":
+                    del manifest["routing_version"]
+                elif path == "unknown-routing":
+                    manifest["routing_version"] = 27
                 elif path == "downgrade":
                     manifest["schema_version"] = 1
                     del manifest["variant"]

@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Find installed skill names without opening every description. Keep the existing preview links and support previously exported libraries.",
+  "collection_base_commit": "4e4f08e2b628d4851a0f679ef44ec516ada717d6",
+  "source_sha256": {
+    "docs/installation.md": "fe53f9ead8e172ae0890144852f4f70beff2bd413b3c6fbe2758a7168727554a",
+    "tests/test_package_library.py": "d9d8efa80e2637c5dc6a38b8213100bd2016e17ec6a8a6f8df2bf64cc329f9ad",
+    "tests/test_package_skills.py": "e7a4b44ce8dfbe406ae3dd171490a857cc9b2bebd40cc53570a93ad93432582b",
+    "tools/_package_library.py": "1294d93ba03c74b6c61ffed915b54ea006793de8ec25dc1e63f2c7bed9d400e7",
+    "tools/package_skills.py": "cf8a058c9d10f19349b45762494faedccc9946b2feb51d751a6de454e2f52b4d"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "1294d93ba03c74b6c61ffed915b54ea006793de8ec25dc1e63f2c7bed9d400e7",
+      "first_line": 1,
+      "last_line": 147
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "cf8a058c9d10f19349b45762494faedccc9946b2feb51d751a6de454e2f52b4d",
+      "first_line": 974,
+      "last_line": 1056
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "cf8a058c9d10f19349b45762494faedccc9946b2feb51d751a6de454e2f52b4d",
+      "first_line": 1060,
+      "last_line": 1144
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "cf8a058c9d10f19349b45762494faedccc9946b2feb51d751a6de454e2f52b4d",
+      "first_line": 1264,
+      "last_line": 1390
+    },
+    {
+      "path": "tests/test_package_library.py",
+      "sha256": "d9d8efa80e2637c5dc6a38b8213100bd2016e17ec6a8a6f8df2bf64cc329f9ad",
+      "first_line": 1,
+      "last_line": 80
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "e7a4b44ce8dfbe406ae3dd171490a857cc9b2bebd40cc53570a93ad93432582b",
+      "first_line": 979,
+      "last_line": 1121
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "fe53f9ead8e172ae0890144852f4f70beff2bd413b3c6fbe2758a7168727554a",
+      "first_line": 40,
+      "last_line": 107
+    }
+  ],
+  "references": [
+    {
+      "native_url": "https://learn.chatgpt.com/docs/build-skills",
+      "native_result_sha256": "95893a6b48ef5eb51b089934ca71090b94f10716a65867e237d06b01d93605f5",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://agentskills.io/specification",
+      "native_result_sha256": "ad5ea23dbe7b66916adc5641a8c5869d2be383a19750fa04ce5953df45bb2d16",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "archives": {
+    "maintained": {
+      "reports": [
+        {
+          "collection_commit": "4e4f08e2b628d4851a0f679ef44ec516ada717d6",
+          "skills": 33,
+          "files": 339,
+          "sha256": "afa6b4ca6cd701633b91799e48bb6dd4dc2acf85a65920afec8ce5f74afc118f",
+          "library": true,
+          "variant": "maintained"
+        },
+        {
+          "collection_commit": "4e4f08e2b628d4851a0f679ef44ec516ada717d6",
+          "skills": 33,
+          "files": 339,
+          "sha256": "672a48d1e9e6c739525e8cbe1fed71f47f855bf9961593545000bc0ec537ca6f",
+          "library": true,
+          "variant": "maintained"
+        }
+      ],
+      "pages": 7,
+      "names": 0,
+      "skills": 33,
+      "index_bytes": 1157,
+      "router_bytes": 652,
+      "old_router_bytes": 1046,
+      "old_index_bytes": 793,
+      "summaries": {
+        "old": [
+          2115,
+          3423,
+          5186
+        ],
+        "names": [
+          1809,
+          1809,
+          1809
+        ],
+        "details": [
+          2085,
+          3393,
+          5156
+        ]
+      },
+      "full_detail_savings_range": [
+        30,
+        30
+      ]
+    },
+    "original": {
+      "reports": [
+        {
+          "collection_commit": "4e4f08e2b628d4851a0f679ef44ec516ada717d6",
+          "skills": 673,
+          "files": 18471,
+          "sha256": "e18a38a91d3462787972be39d889cd14fc719db98d94271df8018b4569287e79",
+          "linux_cocoindex": true,
+          "library": true,
+          "variant": "original"
+        },
+        {
+          "collection_commit": "4e4f08e2b628d4851a0f679ef44ec516ada717d6",
+          "skills": 673,
+          "files": 18490,
+          "sha256": "aa1a1bbc9769fc1120209865dd0aac563e87b13eb6a03b4b839a6614e8360e4f",
+          "linux_cocoindex": true,
+          "library": true,
+          "variant": "original"
+        }
+      ],
+      "pages": 49,
+      "names": 19,
+      "skills": 673,
+      "index_bytes": 1433,
+      "router_bytes": 652,
+      "old_router_bytes": 1046,
+      "old_index_bytes": 4062,
+      "summaries": {
+        "old": [
+          5582,
+          8366,
+          9148
+        ],
+        "names": [
+          2219,
+          3264,
+          4002
+        ],
+        "details": [
+          2708,
+          6544,
+          7818
+        ]
+      },
+      "full_detail_savings_range": [
+        1106,
+        2889
+      ]
+    }
+  },
+  "native": {
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "model_inferences": 0,
+    "captured": {
+      "layouts": {
+        "direct": {
+          "repetitions": 6,
+          "project_skills": 36,
+          "input_text_bytes": 31881,
+          "skill_list_bytes": 2926
+        },
+        "prior": {
+          "repetitions": 6,
+          "project_skills": 4,
+          "input_text_bytes": 29615,
+          "skill_list_bytes": 660
+        },
+        "library": {
+          "repetitions": 6,
+          "project_skills": 4,
+          "input_text_bytes": 29615,
+          "skill_list_bytes": 660
+        }
+      },
+      "request_digests_in_permutation_order": [
+        "eae593efde51b9fbe9ee5dea618a6bc828a6a29f96379623b51f0342403dbc72",
+        "b50654234656de0041f38fd845171ad51111483c77a6e7d315cd9c4e636ba252",
+        "6086026ba2fb18eefde4ec31677e7083e27079125143569be81ed52ac3907489",
+        "74dd467dcb1aaff3932bfb6647bee9553a5f9b4a221f302c07dcec134faebd10",
+        "173db9bfa36b421c0ebb84a5c0c890cd6af14a7b7ee3656d8b9db33b1d5d85cc",
+        "d2021a50005af6bf0f72ae655f98991c95b9ff48f81146cbad2778d37d3f857b",
+        "eae58600d9d55fbc8856cb17694c20b2f7bb126e70822d21adf548353dd8fef4",
+        "455eeb379672c2c9f02018be162c6703fc51c4286db008e136f703c708d2bc88",
+        "6c09bbc7ba3a8c95631fe3fee1696f51cf90c6367853b349b27d026536bedcc6",
+        "d624362d1ad3d7c1b4997bae3a778a7777479045d91b13ca8be07e7d8726ba16",
+        "1e8b14ef4baa76415ccc1b6d8e79ca656d8768ded9af61e393d9dca226b73d6a",
+        "e9bc6ad0bbb1b8d08bf43b0fad18a2bd188cd79bedfaa8a3e14010155b475a23",
+        "fcd56f2b6f09f375c161ec0aa8e187cacda48fdef3148b48fdb33b0ebca99c34",
+        "0bbfc0a6ccbcb0df0d2630b0f4e3d2074ca89999ec9481d9a18d1ca9c7d31fce",
+        "69e88903647fffb8337358fe803fd213cf6279cf1ea3749ba965f659f11ecc22",
+        "a86328e84d8df2fdb890c6d81a64d3a12902de8bdba65c5d3fa21fc1fe53cd19",
+        "408988639b0be203dd69a305718687204a76a4acca1e95dd875662b2d74e6267",
+        "1bb7784d8e4cf2d26d711c02d6991fb516bde99efe24d732228967084b8ff50e"
+      ]
+    },
+    "activated": {
+      "layouts": {
+        "direct": {
+          "repetitions": 6,
+          "project_skills": 36,
+          "input_text_bytes": 31867,
+          "skill_list_bytes": 2926
+        },
+        "prior": {
+          "repetitions": 6,
+          "project_skills": 4,
+          "input_text_bytes": 30821,
+          "skill_list_bytes": 660
+        },
+        "library": {
+          "repetitions": 6,
+          "project_skills": 4,
+          "input_text_bytes": 30427,
+          "skill_list_bytes": 660
+        }
+      },
+      "request_digests_in_permutation_order": [
+        "db68d5838d2ba36cb289b52680d6eefaef50df33f1e8aed4357fea44ea386870",
+        "ba5c1fb5c21960ac5b1e5840b86c152bcc99200f8bea9d4499d97543abeefc14",
+        "c8133589a0224a76572ff8f28e3cc210ef4b3c762bbd4e1b80137831a6e4f793",
+        "e289351d3746adb4be264fb7f1ba8362e0bb3368d0957e5c358ce2346f05449b",
+        "46944a11269a570548498de6dfa065444151a0e8550caa4de5af96fc833f02b0",
+        "4c4e62eca5c8b59b8177c34de8672baaf86ad59ffba2b11163a567ff7a49ac69",
+        "ebfc148bf8216224372b70d7556d41eff107ec4adee6b0b1aeae868dcd2fc57c",
+        "fb1ccb0c5cf853759fdbffe1b673fda133b908d7b948835916fe0a4d07aa8247",
+        "b875fd25f360a6a3897ca4da246db0a5d5c192b32f170bc7d9771e25d6d160b3",
+        "ea0ccf10cee9b8141e642eee401b58723c1ba24ecf76be211eb70b2ba8279f36",
+        "d805e9566c346c351802b762591875cd73fb31c01a0e7066f3658d795bc37502",
+        "36975ed57b0589f073ff528a9e447a9677c58e696933bc0129bf987d94785e8a",
+        "86278b1974a64d284e33e5323adb77c50fa8f1f88f82f60ccfe9708ea17ddbfd",
+        "342305d81053dae614bb6b899905e7e74465bc09af3d34cdd821edb3e6debccb",
+        "a736233bf7b25d50fb8e79d1b630dbf9d69b2ab088c7c7cd16398a0ad608cd1d",
+        "9dfa4408a2de16e2d13f6ab799411f2105ebdda9500b4136c0ed6ffec6d34d01",
+        "b5611aa42cc19607504f477452b70e02bc03ac79a8a2b372d59d8cde1b53510d",
+        "6619525b898fa6569403b8c0c377f6b99ad33fafc52df920559cc9a063af5c54"
+      ]
+    }
+  },
+  "methodology": [
+    "Export both libraries at the base revision, first with its exporter, then with the revised sources. Verify both with the revised reader. Extract both maintained packages. The original collection includes Linux search support.",
+    "Follow CommonMark links and compare the selected paths and bytes. Each route assumes the correct category and page on the first attempt. Report minimum, median and maximum UTF-8 bytes over skills.",
+    "Old includes the router, index and description page. Names includes the revised router, index and any required name list. Details adds the same description page. No wrapper or subsequent tool reads are included.",
+    "For the 33 maintained skills, use all permutations of direct, library and prior in that order per prompt, each with a fresh project and controller. Disable 35 unrelated user skills and compare inventories before and after each request.",
+    "Use an anonymous Codex CLI with a local scripted peer. Capture the first request with a neutral task and then separately with an explicit $skill-library reference. Match the discovered paths, request options and neutral non-catalog input after normalizing temporary paths. Confirm that each requested router body appears in the explicit library request."
+  ],
+  "limitations": [
+    "The original index reconstruction initially added a newline. A byte comparison caught the error. The corrected output matches both previous archives and a fixed test vector.",
+    "These are first-request input text and file sizes. Skill choice, tool calls, token cost, task completion and model improvement remain unmeasured.",
+    "Opening the 1,157-byte maintained index after explicit activation leaves a 283-byte advantage over the direct request before tool framing. Reading descriptions can exceed that difference. No direct comparison was run for all 673 originals.",
+    "The 2,048-byte limit applies to name lists. The category directory can grow with the number of categories and ranges."
+  ]
+}

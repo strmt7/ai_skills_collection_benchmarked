@@ -1128,7 +1128,11 @@ def assemble(
         write("docs/benchmark-results.md", "\n".join(results).encode())
         record: dict[str, Any] = {"schema_version": 1, "collection_commit": revision, "skills": skills, "files": files}
         if library:
-            record.update(schema_version=3, variant="maintained" if maintained else "original")
+            record.update(
+                schema_version=3,
+                variant="maintained" if maintained else "original",
+                routing_version=library_layout.ROUTING_VERSION,
+            )
             for name, data in library_layout.directory(skills).items():
                 write(name, data)
         elif maintained:
@@ -1324,13 +1328,15 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
         expected_library: set[str] = set()
         if library:
             discovery.add(library_layout.ROUTER)
-            generated = library_layout.directory(skills)
+            generated = library_layout.directory(skills, version=manifest.get("routing_version", 1))
             expected_library = entrypoints | (generated.keys() - discovery)
             for name, payload in generated.items():
                 metadata = files.get(name)
                 if not isinstance(metadata, dict) or metadata.get("sha256") != hashlib.sha256(payload).hexdigest():
                     raise ValueError(f"Package library routing differs: {name}")
         else:
+            if "routing_version" in manifest:
+                raise ValueError("Direct packages cannot declare library routing")
             discovery.update(entrypoints)
         if {name for name in files if name.casefold().startswith("library/")} != expected_library:
             raise ValueError("Package library inventory differs from the selected skills")

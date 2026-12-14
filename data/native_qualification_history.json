@@ -3360,6 +3360,18 @@
       "superseded_sources": [
         "docs/installation.md",
         "tests/test_package_skills.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/portable-link-audit/review.json",
+        "sha256": "f84de0fcf9561e3acf3df4faba5da54bd2bf8bb2668f4f28be42abbda4b15c9e"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
     }

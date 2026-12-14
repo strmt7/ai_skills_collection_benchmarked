@@ -63,16 +63,28 @@ catalog from Windows into a new ZIP in the current directory, run
 .\dev.ps1 python tools/package_skills.py export --library --output ./library.zip
 ```
 
-Verify and extract that ZIP as shown below, using its actual path. Open
-the extracted directory and ask the agent to use `skill-library` for a
-specific task. In a file-only client, open `library/index.md` and follow
-the category and name links. If you already know the installed name, go
-straight to `library/skills/<name>/SKILL.md`.
+Verify and extract the ZIP using its actual path. Open the extracted
+directory and ask the agent to use `skill-library` for your task. A library
+registers four project skills, including the three required tools. It keeps
+all selected resources. Individual skills are available by path.
 
-A library registers four project skills in `.agents/skills/` including
-the three required tools. Individual selections are available by path
-and won't appear as separate shortcuts. This reduces discovery work.
-The archive still includes every selected resource.
+- **Know the installed name?** Open `library/skills/<name>/SKILL.md` directly.
+- **Choosing a skill?** Open `library/index.md` or
+  search the descriptions in `library/pages/`. Check the wrapper before use.
+- **Have a catalog ID?** Look up its `entrypoint` in `package-manifest.json`.
+
+### Browse an extracted library
+
+Open `library/index.md` in any Markdown reader. Small selections list the
+installed names beside each category link. Larger selections link to name
+lists grouped by category. If a category spans several lists, the link shows
+the first and last names in each range. Follow the link on the matching row
+to compare descriptions and open a skill. Each description page covers at
+most 16 skills.
+
+The library reduces the number of shortcuts a client discovers. Browsing
+can require extra reads. For a small set you use often, direct installation
+can be simpler.
 
 ### Check the manifest version
 
@@ -80,6 +92,10 @@ Use the exporter and verifier from the same checkout when possible.
 This verifier supports direct installations (versions 1 and 2), libraries
 (version 3), and maintained exports with pinned citations (version 4 in
 either layout).
+
+New library manifests include `routing_version: 2`. Use the current verifier
+to check the name lists and their links. It also reads older libraries that
+show only name ranges on the index. Direct installations have no routing version.
 
 Some maintained skills cite research files in this collection. During export,
 those links point to the exact collection commit on GitHub. They work online

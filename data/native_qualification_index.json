@@ -2082,16 +2082,6 @@
       ]
     },
     {
-      "id": "portable-skill-library",
-      "review": {
-        "path": "artifacts/research/2026-12-14/portable-skill-library/review.json",
-        "sha256": "86a54050dab2e9e3f3f624b6b04a56bf2dce5cfa3c7d87f7bcc1ae9ab45bfb55"
-      },
-      "sources": [
-        "tools/_package_library.py"
-      ]
-    },
-    {
       "id": "portable-link-audit",
       "review": {
         "path": "artifacts/research/2026-12-14/portable-link-audit/review.json",
@@ -2099,18 +2089,15 @@
       },
       "sources": [
         "data/skill_risk_audit.json",
-        "docs/installation.md",
         "docs/skill-risk-findings.md",
         "pyproject.toml",
         "requirements-dev-lock.txt",
         "requirements-lock.txt",
         "requirements-reports-lock.txt",
-        "tests/test_package_skills.py",
         "tests/test_skill_links.py",
         "tools/_package_citations.py",
         "tools/_skill_links.py",
         "tools/audit_skill_quality.py",
-        "tools/package_skills.py",
         "tools/qualify_markdown_links.py"
       ]
     },
@@ -2137,7 +2124,21 @@
         "tools/_trial_rpc.py",
         "tools/qualify_skill_inventory.py"
       ]
+    },
+    {
+      "id": "portable-name-index",
+      "review": {
+        "path": "artifacts/research/2026-12-14/portable-name-index/review.json",
+        "sha256": "e6f70cbd64152751014bd5adc4c24291bc47776d06a0b5bff80bc1d3eed6b84a"
+      },
+      "sources": [
+        "docs/installation.md",
+        "tests/test_package_library.py",
+        "tests/test_package_skills.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "cbe33a0a514a9c3cd2b2e299eb4aa8f9a8a11374b10627c04dda347a8d986057"
+  "history_sha256": "7090a337695294943c6d739269e86bf97638fde1fe973965492f8462315ebbd2"
 }
