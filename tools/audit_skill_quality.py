@@ -6,18 +6,16 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
+from html import escape
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
 
 import _catalog_publication as publication
 import build_catalog
+from _skill_links import review_links
 from _skill_risk import audit_record
 
+ROOT = Path(__file__).resolve().parents[1]
 AUDIT_DATA = "data/skill_risk_audit.json"
 AUDIT_REPORT = "docs/skill-risk-findings.md"
 
@@ -35,8 +33,6 @@ SUBAGENT_PATTERNS = [
     re.compile(r"\bTask subagents?\b", re.IGNORECASE),
 ]
 
-MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
-
 
 def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -48,29 +44,13 @@ def write_json(path: Path, data: Any) -> None:
 
 
 def table_cell(value: Any) -> str:
-    return str(value).replace("|", "\\|").replace("\n", " ")
-
-
-def is_external_link(target: str) -> bool:
-    parsed = urlparse(target)
-    return bool(parsed.scheme) or target.startswith("#") or target.startswith("mailto:")
+    text = escape(" ".join(str(value).splitlines()), quote=False)
+    return re.sub(r"([\\|`\[\]*_])", r"\\\1", text)
 
 
 def missing_markdown_links(skill_dir: Path, text: str) -> list[str]:
-    missing: list[str] = []
-    for match in MARKDOWN_LINK.finditer(text):
-        target = match.group(1).split("#", 1)[0].strip()
-        if not target or is_external_link(target):
-            continue
-        candidate = (skill_dir / target).resolve()
-        try:
-            candidate.relative_to(skill_dir.resolve())
-        except ValueError:
-            missing.append(target)
-            continue
-        if not candidate.exists():
-            missing.append(target)
-    return sorted(set(missing))
+    """Return all unresolved candidates, including code examples, for readiness checks."""
+    return review_links(skill_dir, text).targets()
 
 
 def audit_entry(entry: dict[str, Any], manifest_entry: dict[str, Any]) -> dict[str, Any]:
@@ -93,12 +73,21 @@ def audit_entry(entry: dict[str, Any], manifest_entry: dict[str, Any]) -> dict[s
         )
     if manifest_entry.get("name_conflict_group"):
         add("warning", "duplicate-skill-name", "This skill name collides with another source; bulk install is unsafe.")
-    missing_links = missing_markdown_links(mirror, text) if text else []
-    if missing_links:
-        add(
-            "blocking",
-            "missing-local-link",
-            f"Markdown links point to missing local files: {', '.join(missing_links[:8])}.",
+    links = review_links(mirror, text)
+    if links.linked or links.examples:
+        details = []
+        if links.linked:
+            details.append("Local links or images unavailable inside this skill: " + ", ".join(links.linked) + ".")
+        if links.examples:
+            details.append("Check code examples for required files or placeholders: " + ", ".join(links.examples) + ".")
+        findings.append(
+            {
+                "severity": "blocking",
+                "code": "missing-local-link" if links.linked else "unresolved-example-target",
+                "detail": " ".join(details),
+                "linked_targets": links.linked,
+                "example_targets": links.examples,
+            }
         )
     if entry.get("line_count", 0) > 500:
         add(
@@ -130,10 +119,14 @@ def audit_entry(entry: dict[str, Any], manifest_entry: dict[str, Any]) -> dict[s
 
 def render_report(results: dict[str, Any]) -> str:
     summary = results["summary"]
+    targets = [finding for item in results["skills"] for finding in item["findings"] if "linked_targets" in finding]
+    linked = sum(len(item["linked_targets"]) for item in targets)
+    examples = sum(len(item["example_targets"]) for item in targets)
+    examples_only = sum(not item["linked_targets"] for item in targets)
     lines = [
         "# Skill Risk Findings",
         "",
-        "This report flags likely subpar or non-working skills from static, source-backed evidence. It does not replace runtime scenario execution; it identifies candidates that need human or benchmark follow-up.",
+        "Use this static, source-backed evidence to check a skill before installation. Read its findings and verify required files in your environment. A skill can still fail at runtime even when no static risk was found.",
         "",
         "## Summary",
         "",
@@ -143,6 +136,19 @@ def render_report(results: dict[str, Any]) -> str:
         f"- Usable with listing gaps: `{summary['usable_with_listing_gaps']}`",
         f"- No static risk found: `{summary['no_static_risk_found']}`",
         "",
+        "## Check local resources",
+        "",
+        f"The audit found **{linked} unresolved link or image targets** and **{examples} additional candidates "
+        f"inside code examples**. For {examples_only} skills, every flagged path came from an example.",
+        "",
+        "Each target counts once per skill. A linked destination takes precedence over an example. "
+        "Paths outside the individual mirror are unavailable even if a sibling skill contains the file. "
+        "Check the original directory before relying on a link.",
+        "",
+        "[CommonMark](https://spec.commonmark.org/0.31.2/#fenced-code-blocks) treats code as literal text. "
+        "Examples can still refer to required resources, placeholders or files the user must generate. "
+        "Both groups stay blocking until reviewed. The audit checks HTML anchors and images. Dynamic paths and other embedded resources need separate checks.",
+        "",
         "## Findings",
         "",
         "| Risk | Skill | Category | Blocking | Warnings | Key findings |",
@@ -151,7 +157,7 @@ def render_report(results: dict[str, Any]) -> str:
     for item in results["skills"]:
         if item["risk_level"] == "no_static_risk_found":
             continue
-        key_findings = "; ".join(f"{finding['code']}: {finding['detail']}" for finding in item["findings"][:4])
+        key_findings = " ".join(f"{finding['code']}: {finding['detail']}" for finding in item["findings"])
         lines.append(
             f"| `{item['risk_level']}` | `{item['skill_id']}` | {table_cell(item['category'])} | "
             f"{item['blocking_count']} | {item['warning_count']} | {table_cell(key_findings)} |"
@@ -215,6 +221,24 @@ def _publish_audit(results: dict[str, Any], rendered: str) -> None:
     publication.publish(ROOT, transaction, journal)
 
 
+def build_parser() -> argparse.ArgumentParser:
+    """Declare generation, verification and reporting options for the skill audit."""
+    parser = argparse.ArgumentParser(description="Audit mirrored skill quality and likely usability risks.")
+    parser.add_argument("--check", action="store_true", help="Fail if generated audit artifacts are stale.")
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Emit the audit results JSON envelope to stdout instead of the human summary line.",
+    )
+    parser.add_argument(
+        "--severity",
+        choices=["blocking", "warning", "info", "any"],
+        default="any",
+        help="When used with --json, restrict the 'skills' array to entries with a finding at or above this severity.",
+    )
+    return parser
+
+
 def main(argv: list[str] | None = None) -> int:
     """Generate the mirrored-skill audit or check its recorded copies.
 
@@ -235,20 +259,7 @@ def main(argv: list[str] | None = None) -> int:
     SystemExit
         If argument parsing exits or a freshness check finds stale output.
     """
-    parser = argparse.ArgumentParser(description="Audit mirrored skill quality and likely usability risks.")
-    parser.add_argument("--check", action="store_true", help="Fail if generated audit artifacts are stale.")
-    parser.add_argument(
-        "--json",
-        action="store_true",
-        help="Emit the audit results JSON envelope to stdout instead of the human summary line.",
-    )
-    parser.add_argument(
-        "--severity",
-        choices=["blocking", "warning", "info", "any"],
-        default="any",
-        help="When used with --json, restrict the 'skills' array to entries with a finding at or above this severity.",
-    )
-    args = parser.parse_args(argv)
+    args = build_parser().parse_args(argv)
     results = run()
     data_path = ROOT / AUDIT_DATA
     doc_path = ROOT / AUDIT_REPORT

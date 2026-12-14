@@ -1094,3 +1094,65 @@ def test_library_rejects_rehashed_routing_changes(published_source, tmp_path):
                 package_skills.put(archive, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
             with pytest.raises(ValueError, match=error):
                 package_skills.verify(changed)
+
+
+@pytest.mark.parametrize("library", [False, True])
+def test_export_pins_checkout_citations_and_replays_adjusted_bytes(published_source, tmp_path, library):
+    item = _maintained_fixture(published_source)
+    report = "docs/research-component.md"
+    name = f"{OVERLAY}/references/readme.md"
+    source = b"[evidence](../../../../../docs/research-component.md#result)\r\n[same](../SKILL.md)\r\n"
+    manifest_path = published_source / package_skills.OVERLAY_MANIFEST
+    item["package_file_sha256"]["references/readme.md"] = package_skills.build_catalog.sha256_normalized_bytes(source)
+    manifest_path.write_bytes(package_skills.json_bytes({"manifest_version": 1, "skills": [item]}))
+    document = published_source / name
+    document.parent.mkdir(exist_ok=True)
+    document.write_bytes(source)
+    _commit_fixture_paths(published_source, [name, package_skills.OVERLAY_MANIFEST])
+    output = tmp_path / "cited.zip"
+    with pytest.raises(ValueError, match="required package input"):
+        package_skills.export(published_source, [ENTRY["id"]], output, library=library, maintained=True)
+    assert not output.exists()
+    research = published_source / report
+    research.parent.mkdir(exist_ok=True)
+    research.write_text("# Result\n", encoding="utf-8")
+    _commit_fixture_paths(published_source, [report])
+    document.write_bytes(b"Uncommitted content")
+    outcome = package_skills.export(published_source, [ENTRY["id"]], output, library=library, maintained=True)
+    copy = f"{OVERLAY}/provenance/checkout/references/readme.md"
+    with zipfile.ZipFile(output) as archive:
+        manifest = json.loads(archive.read(package_skills.MANIFEST))
+        assert manifest["schema_version"] == 4 and manifest["library"] is library
+        assert report not in manifest["files"]
+        raw = package_skills.git_bytes(published_source, "show", f"HEAD:{name}")
+        assert archive.read(copy) == raw
+        target = f"{package_skills.citations.COLLECTION}/blob/{outcome['collection_commit']}/{report}#result"
+        assert archive.read(name) == raw.replace(b"../../../../../docs/research-component.md#result", target.encode())
+        assert b"[same](../SKILL.md)" in archive.read(name)
+        tampered = tmp_path / "wrong.zip"
+        data = b"[changed](../SKILL.md)\n"
+        manifest["files"][name].update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+        with zipfile.ZipFile(tampered, "x") as changed:
+            for path, row in manifest["files"].items():
+                package_skills.put(changed, path, data if name == path else archive.read(path), row["mode"])
+            package_skills.put(changed, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
+        with pytest.raises(ValueError, match="Installed citations differ"):
+            package_skills.verify(tampered)
+    destination = tmp_path / "moved"
+    assert package_skills.extract(output, destination) == outcome
+    assert (destination / copy).read_bytes() == raw
+
+
+def test_checkout_citations_leave_code_policy_and_remote_links_alone():
+    safe = (
+        b"[policy](../../../../docs/agent-tools.md)\n[site](https://example.org)\n`[sample](../../../../docs/file.md)`"
+    )
+    assert package_skills.citations.render(OVERLAY, OVERLAY + "/SKILL.md", safe, "a" * 40) == (safe, set())
+    for ambiguous in (
+        b"[doc](../../../../docs/file.md)\n" + safe,
+        b"[doc][id]\n\n[id]: ../../../../docs/file.md",
+        b"[doc][id]\n\n[id]: ../../../../docs/file.md\n\n" + safe,
+        b"[doc](../../../../unrelated/file.txt)",
+    ):
+        with pytest.raises(ValueError, match="citation"):
+            package_skills.citations.render(OVERLAY, OVERLAY + "/SKILL.md", ambiguous, "a" * 40)

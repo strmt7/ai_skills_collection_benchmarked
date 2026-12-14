@@ -44,7 +44,12 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ../../../docs/android-visual-qa.md, ../../../docs/reference/android-visual-qa-sources.md.",
+          "detail": "Local links or images unavailable inside this skill: ../../../docs/android-visual-qa.md, ../../../docs/reference/android-visual-qa-sources.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "../../../docs/android-visual-qa.md",
+            "../../../docs/reference/android-visual-qa-sources.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -414,7 +419,15 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ../../android/assets/ATTRIBUTION.md, ../../docs/android-visual-qa.md, ../../docs/level-asset-pipeline.md, ../../docs/level-asset-source-map.md, ../../docs/reference/ai-agent-context-routing.md.",
+          "detail": "Local links or images unavailable inside this skill: ../../android/assets/ATTRIBUTION.md, ../../docs/android-visual-qa.md, ../../docs/level-asset-pipeline.md, ../../docs/level-asset-source-map.md, ../../docs/reference/ai-agent-context-routing.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "../../android/assets/ATTRIBUTION.md",
+            "../../docs/android-visual-qa.md",
+            "../../docs/level-asset-pipeline.md",
+            "../../docs/level-asset-source-map.md",
+            "../../docs/reference/ai-agent-context-routing.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -2256,7 +2269,11 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: references/policies.md.",
+          "detail": "Local links or images unavailable inside this skill: references/policies.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "references/policies.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -3021,7 +3038,11 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ../query/SKILL.md.",
+          "detail": "Local links or images unavailable inside this skill: ../query/SKILL.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "../query/SKILL.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -3955,8 +3976,12 @@
       "category": "Cloud, Azure & Microsoft SDKs",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: storage=STORAGE, adapter=ADAPTER, authorization=AUTHORIZATION, **agents_sdk_config.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: storage=STORAGE, adapter=ADAPTER, authorization=AUTHORIZATION, **agents_sdk_config.",
+          "example_targets": [
+            "storage=STORAGE, adapter=ADAPTER, authorization=AUTHORIZATION, **agents_sdk_config"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -5071,7 +5096,11 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: models/deploy-model/SKILL.md.",
+          "detail": "Local links or images unavailable inside this skill: models/deploy-model/SKILL.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "models/deploy-model/SKILL.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -5096,7 +5125,14 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ../../quota/quota.md, capacity/SKILL.md, customize/SKILL.md, preset/SKILL.md.",
+          "detail": "Local links or images unavailable inside this skill: ../../quota/quota.md, capacity/SKILL.md, customize/SKILL.md, preset/SKILL.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "../../quota/quota.md",
+            "capacity/SKILL.md",
+            "customize/SKILL.md",
+            "preset/SKILL.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -5121,7 +5157,14 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ../../../quota/quota.md, ../SKILL.md, ../customize/SKILL.md, ../preset/SKILL.md.",
+          "detail": "Local links or images unavailable inside this skill: ../../../quota/quota.md, ../SKILL.md, ../customize/SKILL.md, ../preset/SKILL.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "../../../quota/quota.md",
+            "../SKILL.md",
+            "../customize/SKILL.md",
+            "../preset/SKILL.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -5146,7 +5189,11 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ../../../quota/quota.md.",
+          "detail": "Local links or images unavailable inside this skill: ../../../quota/quota.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "../../../quota/quota.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -5171,7 +5218,11 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ../../../quota/quota.md.",
+          "detail": "Local links or images unavailable inside this skill: ../../../quota/quota.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "../../../quota/quota.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -5195,8 +5246,14 @@
       "category": "Cloud, Azure & Microsoft SDKs",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ../../src/file.cs, ../path, URL.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: ../../src/file.cs, ../path, URL.",
+          "example_targets": [
+            "../../src/file.cs",
+            "../path",
+            "URL"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -5240,8 +5297,12 @@
       "category": "Cloud, Azure & Microsoft SDKs",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: REPO_URL/blob/BRANCH/file.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: REPO_URL/blob/BRANCH/file.",
+          "example_targets": [
+            "REPO_URL/blob/BRANCH/file"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -5265,8 +5326,13 @@
       "category": "Cloud, Azure & Microsoft SDKs",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: REPO_URL/blob/BRANCH/file_path, REPO_URL/commit/abc1234.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: REPO_URL/blob/BRANCH/file_path, REPO_URL/commit/abc1234.",
+          "example_targets": [
+            "REPO_URL/blob/BRANCH/file_path",
+            "REPO_URL/commit/abc1234"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -5290,8 +5356,16 @@
       "category": "Cloud, Azure & Microsoft SDKs",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ./onboarding/contributor-guide.md, ./wiki/onboarding/contributor-guide.md, URL, url, {relative-path-to-md}.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: ./onboarding/contributor-guide.md, ./wiki/onboarding/contributor-guide.md, URL, url, {relative-path-to-md}.",
+          "example_targets": [
+            "./onboarding/contributor-guide.md",
+            "./wiki/onboarding/contributor-guide.md",
+            "URL",
+            "url",
+            "{relative-path-to-md}"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -5316,7 +5390,16 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ./contributor-guide.md, ./executive-guide.md, ./product-manager-guide.md, ./staff-engineer-guide.md, REPO_URL/blob/BRANCH/file.",
+          "detail": "Local links or images unavailable inside this skill: ./contributor-guide.md, ./executive-guide.md, ./product-manager-guide.md, ./staff-engineer-guide.md. Check code examples for required files or placeholders: REPO_URL/blob/BRANCH/file.",
+          "example_targets": [
+            "REPO_URL/blob/BRANCH/file"
+          ],
+          "linked_targets": [
+            "./contributor-guide.md",
+            "./executive-guide.md",
+            "./product-manager-guide.md",
+            "./staff-engineer-guide.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -5340,8 +5423,18 @@
       "category": "Cloud, Azure & Microsoft SDKs",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ../02-architecture/authentication.md, ../02-architecture/overview.md, ../03-data-layer/models.md, ../NN-section/page-name.md, ../onboarding/contributor-guide.md, REPO_URL/blob/BRANCH/file, REPO_URL/blob/BRANCH/src/path/file.ts.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: ../02-architecture/authentication.md, ../02-architecture/overview.md, ../03-data-layer/models.md, ../NN-section/page-name.md, ../onboarding/contributor-guide.md, REPO_URL/blob/BRANCH/file, REPO_URL/blob/BRANCH/src/path/file.ts.",
+          "example_targets": [
+            "../02-architecture/authentication.md",
+            "../02-architecture/overview.md",
+            "../03-data-layer/models.md",
+            "../NN-section/page-name.md",
+            "../onboarding/contributor-guide.md",
+            "REPO_URL/blob/BRANCH/file",
+            "REPO_URL/blob/BRANCH/src/path/file.ts"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -5365,8 +5458,13 @@
       "category": "Cloud, Azure & Microsoft SDKs",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: REPO_URL/blob/BRANCH/file, REPO_URL/blob/BRANCH/src/path/file.ts.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: REPO_URL/blob/BRANCH/file, REPO_URL/blob/BRANCH/src/path/file.ts.",
+          "example_targets": [
+            "REPO_URL/blob/BRANCH/file",
+            "REPO_URL/blob/BRANCH/src/path/file.ts"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -5390,8 +5488,13 @@
       "category": "Cloud, Azure & Microsoft SDKs",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: REPO_URL/blob/BRANCH/file, REPO_URL/blob/BRANCH/file_path.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: REPO_URL/blob/BRANCH/file, REPO_URL/blob/BRANCH/file_path.",
+          "example_targets": [
+            "REPO_URL/blob/BRANCH/file",
+            "REPO_URL/blob/BRANCH/file_path"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -5540,8 +5643,12 @@
       "category": "Cloud, Azure & Microsoft SDKs",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: attachment-name.png.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: attachment-name.png.",
+          "example_targets": [
+            "attachment-name.png"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -5655,8 +5762,13 @@
           "severity": "warning"
         },
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: references/streaming.md, references/tools.md.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: references/streaming.md, references/tools.md.",
+          "example_targets": [
+            "references/streaming.md",
+            "references/tools.md"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -6061,8 +6173,15 @@
       "category": "Coding, refactoring & repository automation",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: {baseDir}/references/annotate.md, {baseDir}/references/bug-patterns.md, {baseDir}/references/common-dimensions.md, {baseDir}/references/dimension-algebra.md.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: {baseDir}/references/annotate.md, {baseDir}/references/bug-patterns.md, {baseDir}/references/common-dimensions.md, {baseDir}/references/dimension-algebra.md.",
+          "example_targets": [
+            "{baseDir}/references/annotate.md",
+            "{baseDir}/references/bug-patterns.md",
+            "{baseDir}/references/common-dimensions.md",
+            "{baseDir}/references/dimension-algebra.md"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -6132,7 +6251,11 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: {baseDir}/references/INTERPRETATION_GUIDE.md.",
+          "detail": "Local links or images unavailable inside this skill: {baseDir}/references/INTERPRETATION_GUIDE.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "{baseDir}/references/INTERPRETATION_GUIDE.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -6391,8 +6514,12 @@
       "category": "Communication, productivity & support",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: URL.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: URL.",
+          "example_targets": [
+            "URL"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -7559,7 +7686,11 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ../bria-ai/SKILL.md.",
+          "detail": "Local links or images unavailable inside this skill: ../bria-ai/SKILL.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "../bria-ai/SKILL.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -8130,8 +8261,12 @@
       "category": "DevOps, cloud & operations",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: url.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: url.",
+          "example_targets": [
+            "url"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -8530,8 +8665,12 @@
       "category": "DevOps, cloud & operations",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: [metric][time_range].",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: [metric][time_range].",
+          "example_targets": [
+            "[metric][time_range]"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -9343,8 +9482,12 @@
       "category": "Game, mobile & visual QA",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: d_data, d_out.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: d_data, d_out.",
+          "example_targets": [
+            "d_data, d_out"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -10008,8 +10151,12 @@
       "category": "Science, research & data analysis",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: =[O:2].",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: =[O:2].",
+          "example_targets": [
+            "=[O:2]"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -11244,7 +11391,11 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: url.",
+          "detail": "Local links or images unavailable inside this skill: url.",
+          "example_targets": [],
+          "linked_targets": [
+            "url"
+          ],
           "severity": "blocking"
         },
         {
@@ -12838,8 +12989,12 @@
       "category": "Search, retrieval & web automation",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: url.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: url.",
+          "example_targets": [
+            "url"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -13618,7 +13773,22 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: {baseDir}/references/action-profiles.md, {baseDir}/references/cross-file-resolution.md, {baseDir}/references/foundations.md, {baseDir}/references/vector-a-env-var-intermediary.md, {baseDir}/references/vector-b-direct-expression-injection.md, {baseDir}/references/vector-c-cli-data-fetch.md, {baseDir}/references/vector-d-pr-target-checkout.md, {baseDir}/references/vector-e-error-log-injection.md.",
+          "detail": "Local links or images unavailable inside this skill: {baseDir}/references/action-profiles.md, {baseDir}/references/cross-file-resolution.md, {baseDir}/references/foundations.md, {baseDir}/references/vector-a-env-var-intermediary.md, {baseDir}/references/vector-b-direct-expression-injection.md, {baseDir}/references/vector-c-cli-data-fetch.md, {baseDir}/references/vector-d-pr-target-checkout.md, {baseDir}/references/vector-e-error-log-injection.md, {baseDir}/references/vector-f-subshell-expansion.md, {baseDir}/references/vector-g-eval-of-ai-output.md, {baseDir}/references/vector-h-dangerous-sandbox-configs.md, {baseDir}/references/vector-i-wildcard-allowlists.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "{baseDir}/references/action-profiles.md",
+            "{baseDir}/references/cross-file-resolution.md",
+            "{baseDir}/references/foundations.md",
+            "{baseDir}/references/vector-a-env-var-intermediary.md",
+            "{baseDir}/references/vector-b-direct-expression-injection.md",
+            "{baseDir}/references/vector-c-cli-data-fetch.md",
+            "{baseDir}/references/vector-d-pr-target-checkout.md",
+            "{baseDir}/references/vector-e-error-log-injection.md",
+            "{baseDir}/references/vector-f-subshell-expansion.md",
+            "{baseDir}/references/vector-g-eval-of-ai-output.md",
+            "{baseDir}/references/vector-h-dangerous-sandbox-configs.md",
+            "{baseDir}/references/vector-i-wildcard-allowlists.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -13923,7 +14093,17 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: {baseDir}/references/cosmwasm.md, {baseDir}/references/move-aptos.md, {baseDir}/references/move-sui.md, {baseDir}/references/solana.md, {baseDir}/references/solidity.md, {baseDir}/references/ton.md, {baseDir}/references/vyper.md.",
+          "detail": "Local links or images unavailable inside this skill: {baseDir}/references/cosmwasm.md, {baseDir}/references/move-aptos.md, {baseDir}/references/move-sui.md, {baseDir}/references/solana.md, {baseDir}/references/solidity.md, {baseDir}/references/ton.md, {baseDir}/references/vyper.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "{baseDir}/references/cosmwasm.md",
+            "{baseDir}/references/move-aptos.md",
+            "{baseDir}/references/move-sui.md",
+            "{baseDir}/references/solana.md",
+            "{baseDir}/references/solidity.md",
+            "{baseDir}/references/ton.md",
+            "{baseDir}/references/vyper.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -13953,7 +14133,16 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: {baseDir}/references/bug-class-verification.md, {baseDir}/references/deep-verification.md, {baseDir}/references/evidence-templates.md, {baseDir}/references/false-positive-patterns.md, {baseDir}/references/gate-reviews.md, {baseDir}/references/standard-verification.md.",
+          "detail": "Local links or images unavailable inside this skill: {baseDir}/references/bug-class-verification.md, {baseDir}/references/deep-verification.md, {baseDir}/references/evidence-templates.md, {baseDir}/references/false-positive-patterns.md, {baseDir}/references/gate-reviews.md, {baseDir}/references/standard-verification.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "{baseDir}/references/bug-class-verification.md",
+            "{baseDir}/references/deep-verification.md",
+            "{baseDir}/references/evidence-templates.md",
+            "{baseDir}/references/false-positive-patterns.md",
+            "{baseDir}/references/gate-reviews.md",
+            "{baseDir}/references/standard-verification.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -14033,7 +14222,12 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: {baseDir}/references/quick-reference.md, {baseDir}/references/workflow.md.",
+          "detail": "Local links or images unavailable inside this skill: {baseDir}/references/quick-reference.md, {baseDir}/references/workflow.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "{baseDir}/references/quick-reference.md",
+            "{baseDir}/references/workflow.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -14063,7 +14257,13 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: {baseDir}/references/applicability-analysis.md, {baseDir}/references/language-syntax-guide.md, {baseDir}/references/workflow.md.",
+          "detail": "Local links or images unavailable inside this skill: {baseDir}/references/applicability-analysis.md, {baseDir}/references/language-syntax-guide.md, {baseDir}/references/workflow.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "{baseDir}/references/applicability-analysis.md",
+            "{baseDir}/references/language-syntax-guide.md",
+            "{baseDir}/references/workflow.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -14168,7 +14368,12 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: {baseDir}/resources/jq-queries.md, {baseDir}/resources/sarif_helpers.py.",
+          "detail": "Local links or images unavailable inside this skill: {baseDir}/resources/jq-queries.md, {baseDir}/resources/sarif_helpers.py.",
+          "example_targets": [],
+          "linked_targets": [
+            "{baseDir}/resources/jq-queries.md",
+            "{baseDir}/resources/sarif_helpers.py"
+          ],
           "severity": "blocking"
         },
         {
@@ -14327,8 +14532,15 @@
       "category": "Security, compliance & risk",
       "findings": [
         {
-          "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: plugins/testing-handbook-skills/, plugins/testing-handbook-skills/skills/aflpp/, plugins/testing-handbook-skills/skills/libfuzzer/, plugins/testing-handbook-skills/skills/semgrep/.",
+          "code": "unresolved-example-target",
+          "detail": "Check code examples for required files or placeholders: plugins/testing-handbook-skills/, plugins/testing-handbook-skills/skills/aflpp/, plugins/testing-handbook-skills/skills/libfuzzer/, plugins/testing-handbook-skills/skills/semgrep/.",
+          "example_targets": [
+            "plugins/testing-handbook-skills/",
+            "plugins/testing-handbook-skills/skills/aflpp/",
+            "plugins/testing-handbook-skills/skills/libfuzzer/",
+            "plugins/testing-handbook-skills/skills/semgrep/"
+          ],
+          "linked_targets": [],
           "severity": "blocking"
         },
         {
@@ -14483,7 +14695,11 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: ../../README.md.",
+          "detail": "Local links or images unavailable inside this skill: ../../README.md.",
+          "example_targets": [],
+          "linked_targets": [
+            "../../README.md"
+          ],
           "severity": "blocking"
         },
         {
@@ -14773,7 +14989,18 @@
       "findings": [
         {
           "code": "missing-local-link",
-          "detail": "Markdown links point to missing local files: {baseDir}/references/design.md, {baseDir}/references/generating.md, {baseDir}/references/interpreting-failures.md, {baseDir}/references/libraries.md, {baseDir}/references/refactoring.md, {baseDir}/references/reviewing.md, {baseDir}/references/strategies.md.",
+          "detail": "Local links or images unavailable inside this skill: {baseDir}/references/interpreting-failures.md. Check code examples for required files or placeholders: {baseDir}/references/design.md, {baseDir}/references/generating.md, {baseDir}/references/libraries.md, {baseDir}/references/refactoring.md, {baseDir}/references/reviewing.md, {baseDir}/references/strategies.md.",
+          "example_targets": [
+            "{baseDir}/references/design.md",
+            "{baseDir}/references/generating.md",
+            "{baseDir}/references/libraries.md",
+            "{baseDir}/references/refactoring.md",
+            "{baseDir}/references/reviewing.md",
+            "{baseDir}/references/strategies.md"
+          ],
+          "linked_targets": [
+            "{baseDir}/references/interpreting-failures.md"
+          ],
           "severity": "blocking"
         },
         {

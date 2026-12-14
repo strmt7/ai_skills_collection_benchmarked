@@ -4,7 +4,8 @@ import copy
 import json
 import os
 import sys
-from http.client import HTTPConnection
+from http.client import HTTPConnection, parse_headers
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -12,7 +13,7 @@ from xml.sax.saxutils import escape
 
 import pytest
 import qualify_trial_context as controls
-from _trial_prompt_peer import prompt_peer
+from _trial_prompt_peer import MAX_REQUEST_BYTES, PromptPeer, _PromptRequest, prompt_peer
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="The context qualifier uses the Windows command paths")
@@ -272,6 +273,36 @@ def test_rehashed_native_prompt_mismatch_still_fails(observation, fault):
     assert controls.check(path)["ok"] is False
 
 
+@pytest.mark.parametrize(
+    ("framing", "consumed"),
+    [
+        ("Content-Length: 2", 2),
+        ("Content-Length: 2\r\nContent-Length: 2", 0),
+        ("Content-Length: 2\r\nTransfer-Encoding: chunked", 0),
+        (f"Content-Length: {MAX_REQUEST_BYTES + 1}", 0),
+        ("Content-Length: +2", 0),
+        ("Content-Length: 0", 0),
+        ("", 0),
+    ],
+)
+def test_prompt_peer_reads_only_a_bounded_frame_before_rejecting(monkeypatch, framing, consumed):
+    # Check ordering at the error response itself, independent of OS packet timing.
+    request = object.__new__(_PromptRequest)
+    request.headers = parse_headers(BytesIO(f"Authorization: owned canary\r\n{framing}\r\n\r\n".encode()))
+    request.path = "/v1/responses"
+    request.rfile = BytesIO(b"{}extra")
+    replies = []
+    monkeypatch.setattr(request, "send_error", lambda code: replies.append((code, request.rfile.tell())))
+    monkeypatch.setattr("_trial_prompt_peer.strict_json", lambda raw: pytest.fail("Parsed a rejected body"))
+    peer = object.__new__(PromptPeer)
+    peer.request = None
+    peer.rejected = 0
+    request.server = peer
+    request.do_POST()
+    assert replies == [(400, consumed)]
+    assert peer.rejected == 1 and peer.request is None
+
+
 def test_prompt_peer_accepts_only_one_credential_free_request():
     def post(url: str, raw: bytes, headers: dict[str, str]) -> tuple[int, bytes]:
         endpoint = urlsplit(url)
@@ -373,7 +404,7 @@ def test_consistently_rehashed_changed_probe_still_fails_behavioral_recheck(obse
     assert controls.check(path)["ok"] is False
 
 
-@pytest.mark.parametrize(("path_name", "xml_escaped"), [("private", False), ("private ' Ω &", True)])
+@pytest.mark.parametrize(("path_name", "xml_escaped"), [("private", False), ("private ' Î© &", True)])
 def test_nuisance_comparison_preserves_meaning_and_other_runtime_paths(tmp_path, path_name, xml_escaped):
     home = tmp_path / path_name
 

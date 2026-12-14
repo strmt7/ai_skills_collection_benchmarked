@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Loopback prompt capture during split header and body delivery.",
+  "collection_base_commit": "7ba04e2706061e8c64f2e0a7eb4d7f72447e15c6",
+  "source_sha256": {
+    "tests/test_qualify_trial_context.py": "d7c5ee7c61bc4118588ae33c9d5d264677b72e268691c582f156c2ad6048a251",
+    "tools/_trial_prompt_peer.py": "7b068765042eb371f6af3950d622bbf3e8b17af26a9fb2eca72f3f2ea3ec4fa5"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/_trial_prompt_peer.py",
+      "sha256": "7b068765042eb371f6af3950d622bbf3e8b17af26a9fb2eca72f3f2ea3ec4fa5",
+      "first_line": 1,
+      "last_line": 150
+    },
+    {
+      "path": "tests/test_qualify_trial_context.py",
+      "sha256": "d7c5ee7c61bc4118588ae33c9d5d264677b72e268691c582f156c2ad6048a251",
+      "first_line": 276,
+      "last_line": 326
+    }
+  ],
+  "reproduction": "The initial Windows suite failed at HTTPConnection.getresponse with WinError 10053 on a rejected POST. Send 100 requests to one scripted listener on separate loopback connections. For each, finish the headers with a synthetic Authorization marker and a fixed length, poll readability for 20 ms, then send the JSON body. Count premature replies independently of final status. Confirm 100 rejections and zero stored requests in each run.",
+  "before": {
+    "source": "b23d2f3efc51128263871eb001e475eec4f56691dc5496adba032f40be06c5d5",
+    "python": "3.14.10",
+    "observations": {
+      "premature": 100,
+      "400": 97,
+      "ConnectionAbortedError": 3
+    }
+  },
+  "after": {
+    "source": "7b068765042eb371f6af3950d622bbf3e8b17af26a9fb2eca72f3f2ea3ec4fa5",
+    "python": "3.14.10",
+    "observations": {
+      "400": 100
+    }
+  },
+  "regression": "Observe the input stream offset at send_error. The old implementation fails the valid-length case. The new reader consumes exactly the two declared bytes, leaves the suffix untouched and skips JSON decoding. Duplicate, transferred, oversized, signed, zero and absent lengths consume no body bytes.",
+  "limitations": "These are local transport observations on Windows. The timing-sensitive counts can vary. The stream-order assertions are deterministic. No model was invoked or scored."
+}

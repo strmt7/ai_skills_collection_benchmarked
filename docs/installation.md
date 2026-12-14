@@ -72,8 +72,23 @@ straight to `library/skills/<name>/SKILL.md`.
 A library registers four project skills in `.agents/skills/` including
 the three required tools. Individual selections are available by path
 and won't appear as separate shortcuts. This reduces discovery work.
-The archive still includes every selected resource. Use this version
-of the verifier or one supporting manifest version 3 for library ZIPs.
+The archive still includes every selected resource.
+
+### Check the manifest version
+
+Use the exporter and verifier from the same checkout when possible.
+This verifier supports direct installations (versions 1 and 2), libraries
+(version 3), and maintained exports with pinned citations (version 4 in
+either layout).
+
+Some maintained skills cite research files in this collection. During export,
+those links point to the exact collection commit on GitHub. They work online
+once that commit is available in the catalog repository. Offline, use the
+same revision of the checkout. The ZIP retains the original form of each
+adjusted document in the skill's `provenance/checkout/` folder. Verification
+rebuilds the installed document from that copy and checks its digest.
+The exporter checks the cited paths in Git without bundling the referenced
+test scripts or research files.
 
 ### Windows x64
 
@@ -125,7 +140,10 @@ Before using an extracted skill, read its entry in `docs/benchmark-results.md`
 inside the installation. Original mirrors include static findings from the
 same revision as the packaged files. A blocking finding can mean a missing
 local resource or incomplete skill metadata. The link check uses literal
-paths. Maintained packages carry their own evaluation status.
+paths. In the [skill risk report](skill-risk-findings.md), check both
+unavailable links and code examples. An example can name a placeholder
+or a file the skill expects you to supply. Maintained packages carry
+their own evaluation status.
 Archive verification alone cannot establish that the skill works.
 
 ### Open a referenced file

@@ -95,20 +95,24 @@ class _PromptRequest(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         peer = cast("PromptPeer", self.server)
         try:
+            lengths = self.headers.get_all("Content-Length", [])
+            if "Transfer-Encoding" in self.headers or len(lengths) != 1:
+                raise ValueError("Expected one fixed-length prompt request")
+            length = lengths[0]
+            if not length.isascii() or not length.isdecimal() or not 0 < (size := int(length)) <= MAX_REQUEST_BYTES:
+                raise ValueError("Invalid prompt request size")
+
+            # Closing with unread bytes can abort the connection before the client receives its 400.
+            # Consume only a bounded frame. Never decode or record a rejected request.
+            raw = self.rfile.read(size)
             if (
-                self.path != "/v1/responses"
+                len(raw) != size
+                or self.path != "/v1/responses"
                 or peer.request is not None
-                or any(self.headers.get(name) is not None for name in CREDENTIAL_HEADERS)
-                or self.headers.get("Transfer-Encoding") is not None
+                or any(name in self.headers for name in CREDENTIAL_HEADERS)
                 or self.headers.get("Content-Encoding") not in (None, "identity")
             ):
                 raise ValueError("Unexpected prompt fixture request")
-            size = int(self.headers.get("Content-Length", "0"))
-            if not 0 < size <= MAX_REQUEST_BYTES:
-                raise ValueError("Prompt request exceeds its byte budget")
-            raw = self.rfile.read(size)
-            if len(raw) != size:
-                raise ValueError("Incomplete prompt request")
             body = strict_json(raw.decode("utf-8"))
             if (
                 not isinstance(body, dict)

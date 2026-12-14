@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-14",
+  "scope": "Classifying resource references and delivering maintained citations",
+  "collection_base_commit": "7ba04e2706061e8c64f2e0a7eb4d7f72447e15c6",
+  "source_sha256": {
+    "data/skill_risk_audit.json": "45933f016f52f7df3d7f05a2ed86e08867751738650d13ad164d0199c8f4839d",
+    "docs/installation.md": "f82d5f3c5bfcc43501cc347a086b09d65f5fc3522567331fec1671508cde8b9c",
+    "docs/skill-risk-findings.md": "d0fd551103bc6e71d78269329dc6d7f1e414fc2b2f9b22b0b06e301675f98bf3",
+    "pyproject.toml": "ed6648f6fa4d4bb1fbd4ce0302a9c5f833fa320221ac15921ddef80dac1cd893",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-lock.txt": "298d30c50f36ba8eecd2d03cbba47cc112f53cba4b5ee87da8a99725455e8e4d",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tests/test_package_skills.py": "3d339dc2ecbbc1e793a1da6a845d0566cb648fa864b6d4f5c514e1eb15c41b97",
+    "tests/test_skill_links.py": "c26f096646ac908a24a558df42e0d30db5f26f30649a0794c4b0450d230c6144",
+    "tools/_package_citations.py": "35f55e03473422a0a97e739b3f8e61645e4ef100e66be065c2875e1e5bd7b7d1",
+    "tools/_skill_links.py": "9176b3932719ac994170cacd7d431475cbea3a052bf44bd23102880c5009bf99",
+    "tools/audit_skill_quality.py": "0e9ea45c8add14c14a738c7143671cc40a578fb358aaaa20516a8fddfca1a339",
+    "tools/package_skills.py": "882105c752c5622e182821f903dd39f4ed515af4914cfbe064a1f18f4fd598d1",
+    "tools/qualify_markdown_links.py": "18f77c1dddf87425bb0dfda11f2463b5f96ccdba926151c8b3ba5d7c52f12282"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/audit_skill_quality.py",
+      "sha256": "0e9ea45c8add14c14a738c7143671cc40a578fb358aaaa20516a8fddfca1a339",
+      "first_line": 1,
+      "last_line": 297
+    },
+    {
+      "path": "tools/_skill_links.py",
+      "sha256": "9176b3932719ac994170cacd7d431475cbea3a052bf44bd23102880c5009bf99",
+      "first_line": 1,
+      "last_line": 119
+    },
+    {
+      "path": "tools/_package_citations.py",
+      "sha256": "35f55e03473422a0a97e739b3f8e61645e4ef100e66be065c2875e1e5bd7b7d1",
+      "first_line": 1,
+      "last_line": 79
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "882105c752c5622e182821f903dd39f4ed515af4914cfbe064a1f18f4fd598d1",
+      "first_line": 1,
+      "last_line": 1654
+    },
+    {
+      "path": "tests/test_skill_links.py",
+      "sha256": "c26f096646ac908a24a558df42e0d30db5f26f30649a0794c4b0450d230c6144",
+      "first_line": 1,
+      "last_line": 210
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "3d339dc2ecbbc1e793a1da6a845d0566cb648fa864b6d4f5c514e1eb15c41b97",
+      "first_line": 1099,
+      "last_line": 1158
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "f82d5f3c5bfcc43501cc347a086b09d65f5fc3522567331fec1671508cde8b9c",
+      "first_line": 75,
+      "last_line": 91
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "ed6648f6fa4d4bb1fbd4ce0302a9c5f833fa320221ac15921ddef80dac1cd893",
+      "first_line": 17,
+      "last_line": 25
+    },
+    {
+      "path": "tools/qualify_markdown_links.py",
+      "sha256": "18f77c1dddf87425bb0dfda11f2463b5f96ccdba926151c8b3ba5d7c52f12282",
+      "first_line": 1,
+      "last_line": 82
+    }
+  ],
+  "runtime": {
+    "python": "3.14.10",
+    "git": "git version 2.56.0.windows.4",
+    "uv": "0.13.15",
+    "markdown_it_py": "4.3.0",
+    "mdurl": "0.1.2"
+  },
+  "source_pages": [
+    {
+      "url": "https://spec.commonmark.org/0.31.2/",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "f2032562a412b56dc7b8bb7c1ba87ed7d9e04de02bf9e41d2437ec05492f9bf7",
+      "status": 200
+    }
+  ],
+  "problem": "The previous inline-link expression treated examples as links and truncated the displayed inventory at eight. Separately, a maintained ZIP could refer to resources available only in the full collection checkout.",
+  "audit_checks": [
+    "Check the catalog SHA-256 against each of the 673 committed SKILL.md blobs. Compare the earlier expression with CommonMark link and image tokens against the inventory of the individual mirror. Compare the parser results with and without 668 recognized header blocks. The sets were unchanged.",
+    "Repeat the independent classification with markdown-it-py 4.2.0 and 4.3.0. All 673 records agreed. Confirm that each disputed target appears inside a code token. Compare the proposed audit arrays with this inventory, retaining blocking severity and checking every per-skill risk level.",
+    "The 108 unique skill and destination pairs comprise 61 unresolved link or image targets and 47 further candidates from literal examples. Of the 39 affected skills, 19 have only links, 18 only examples and two have both. The five other blocking skills lack required frontmatter. All 34 repaired entrypoints returned no unresolved targets.",
+    "Check reference definitions, code blocks, titles, images, aliases, URL decoding, path scope, duplicate targets, stale data and display of twelve targets in a synthetic skill. A syntactic classification alone cannot determine whether an example describes required input.",
+    "Render the report as a Markdown table. Compare all six columns on all 652 rows with findings and confirm all 983 finding codes and full details are present. The 21 entries without findings remain in JSON."
+  ],
+  "dependency_checks": "Recompile the development, reports and audit locks against the new direct dependency. Check all three with their resolvers. Install the combined four-lock graph including coverage with verified hashes. Check all 67 installed packages, dry-run the hosted combination and exercise schema validation and a rendered plot.",
+  "method": [
+    "Export all 33 ZIP-eligible maintained skills in both layouts with the candidate code and the recorded base commit as Git input. Inspect every public Markdown document outside provenance. Compare each original payload with its normalized manifest hash and resolve every local link against the actual archive.",
+    "For adjusted documents, retain the exact Git bytes and reconstruct the installed view during verification. Check all 13 pinned links across ten documents against nine regular Git blobs. Keep the local agent policy and skill resources relative. Exercise missing and ambiguous citations and a modified installed document with a recomputed hash.",
+    "Use the prior exporter to produce four legacy archives, including all 673 originals in a library. Verify each using the candidate reader and extract the three smaller cases."
+  ],
+  "maintained_exports": [
+    {
+      "collection_commit": "7ba04e2706061e8c64f2e0a7eb4d7f72447e15c6",
+      "skills": 33,
+      "files": 330,
+      "sha256": "0d68d5717c6eaac895331e9c9edd617efaed6e79c3a32d585a4d0276c9923e3c",
+      "variant": "maintained",
+      "checked_documents": 99,
+      "local_links": 110,
+      "citations": 13,
+      "targets": 9,
+      "copies": 10
+    },
+    {
+      "collection_commit": "7ba04e2706061e8c64f2e0a7eb4d7f72447e15c6",
+      "skills": 33,
+      "files": 339,
+      "sha256": "d69e4577bd25abe0848e352a6f436da7c92aeb397a426f81dd3a546ba56a763f",
+      "library": true,
+      "variant": "maintained",
+      "checked_documents": 99,
+      "local_links": 110,
+      "citations": 13,
+      "targets": 9,
+      "copies": 10
+    }
+  ],
+  "legacy_archives": [
+    {
+      "schema": 1,
+      "extracted": true,
+      "collection_commit": "7ba04e2706061e8c64f2e0a7eb4d7f72447e15c6",
+      "skills": 1,
+      "files": 71,
+      "sha256": "e90799cc3ef06c4824e1ccd4ca95ff5df0e3dfffb1cb4599ea7734b9a38bf9df"
+    },
+    {
+      "schema": 2,
+      "extracted": true,
+      "collection_commit": "7ba04e2706061e8c64f2e0a7eb4d7f72447e15c6",
+      "skills": 33,
+      "files": 320,
+      "sha256": "21f043c22323ebf99e92d748a12eb18422eb2f3f12f20b29c1a58ffd51dd23f0",
+      "variant": "maintained"
+    },
+    {
+      "schema": 3,
+      "extracted": true,
+      "collection_commit": "7ba04e2706061e8c64f2e0a7eb4d7f72447e15c6",
+      "skills": 33,
+      "files": 329,
+      "sha256": "a5ae76caaa4c8fe06216751a8ae89aa69e7306b4f577e6d65001fe1d49b18727",
+      "library": true,
+      "variant": "maintained"
+    },
+    {
+      "schema": 3,
+      "extracted": false,
+      "collection_commit": "7ba04e2706061e8c64f2e0a7eb4d7f72447e15c6",
+      "skills": 673,
+      "files": 18466,
+      "sha256": "366958d78a6be91e19f6cd436e6ffa738f65104ba774ebe8b1205d5f3f1d3b1d",
+      "library": true,
+      "variant": "original"
+    }
+  ],
+  "limitations": "Hashes describe archives assembled before publication. Online citation availability requires the exported revision on the catalog remote. Pins identify repository files and do not execute or qualify them. Only explicit inline checkout references in the supported documentation, research and benchmark paths are rewritten. HTML, dynamic resources and model effectiveness are outside these checks.",
+  "specification_check": {
+    "corpus": "https://spec.commonmark.org/0.31.2/spec.json",
+    "sha256": "d431b29d97b6f73e69d547109cf5081578fac931e72afe95639ebe766c1b2a20",
+    "command": "python tools/qualify_markdown_links.py --corpus <unmodified-spec.json> --json",
+    "runtimes": {
+      "3.11.18": {
+        "examples": 652,
+        "local_destinations": 130,
+        "mismatches": 0
+      },
+      "3.12.16": {
+        "examples": 652,
+        "local_destinations": 130,
+        "mismatches": 0
+      },
+      "3.13.18": {
+        "examples": 652,
+        "local_destinations": 130,
+        "mismatches": 0
+      },
+      "3.14.10": {
+        "examples": 652,
+        "local_destinations": 130,
+        "mismatches": 0
+      }
+    },
+    "initial": "The first comparison missed 13 examples with literal HTML and traversed nested image descriptions in three more. The revised parser reads anchor and image attributes and treats image descriptions as alt text.",
+    "scope": "Compare ordered local anchor and image destinations to the expected HTML in every official example, including examples without links. This measures a narrow property of resource extraction. It is neither full renderer conformance nor a model benchmark."
+  }
+}

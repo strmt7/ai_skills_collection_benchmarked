@@ -413,7 +413,6 @@
         "sha256": "99e0528e69f4f86f1ce0e2a365d88de8d276c6b60c5d8c1699c4a2b20921bd8d"
       },
       "sources": [
-        "data/skill_risk_audit.json",
         "data/skills_catalog.json",
         "data/static_benchmark_results.json",
         "docs/catalog/skills/by-category/omero-django-docker-lab-infrastructure/selected-omero-reference/ai-regression-testing-third-party-ecc-v1-10-0-ai-regression-testing.md",
@@ -559,16 +558,6 @@
       ]
     },
     {
-      "id": "portable-report-lock",
-      "review": {
-        "path": "artifacts/research/2026-12-02/portable-report-lock/review.json",
-        "sha256": "997dce1d5c1bdcd97bfdd526c694152cbcc03f31bc3029d21dcadf199a8e5a4f"
-      },
-      "sources": [
-        "requirements-reports-lock.txt"
-      ]
-    },
-    {
       "id": "compact-category-discovery",
       "review": {
         "path": "artifacts/research/2026-12-02/compact-category-discovery/review.json",
@@ -612,7 +601,6 @@
         "sha256": "a8dd66b6ff0c50b298d0bbbf77c503240e72a8dbc5bc812c8339b45fa7599806"
       },
       "sources": [
-        "pyproject.toml",
         "artifacts/research/2026-12-02/detached-package-boundaries/reproduce.py"
       ]
     },
@@ -1851,8 +1839,7 @@
       },
       "sources": [
         "docs/research-codex-authentication.md",
-        "toolchains/bootstrap/codex.json",
-        "tools/_trial_prompt_peer.py"
+        "toolchains/bootstrap/codex.json"
       ]
     },
     {
@@ -1992,7 +1979,6 @@
         "docs/benchmark-expansion.md",
         "docs/development-implementation-guide.md",
         "docs/documentation-guide.md",
-        "requirements-dev-lock.txt",
         "tests/test_code_review_coverage.py",
         "tests/test_semantic_corpus.py",
         "tests/test_subject_dependencies.py",
@@ -2010,7 +1996,6 @@
       },
       "sources": [
         "docs/native-benchmark-controller.md",
-        "tests/test_qualify_trial_context.py",
         "tools/qualify_trial_context.py"
       ]
     },
@@ -2034,7 +2019,6 @@
       },
       "sources": [
         ".github/workflows/release.yml",
-        "requirements-lock.txt",
         "toolchains/cocoindex-code/requirements.txt",
         "toolchains/cocoindex-code/source.json",
         "toolchains/crawl4ai/linux.json",
@@ -2095,8 +2079,7 @@
         "sha256": "6e901ea4c746b8f02b60307dd2785dc24ed1cbd58fb95edf1880ecf7b64bfb36"
       },
       "sources": [
-        "tools/_skill_risk.py",
-        "tools/audit_skill_quality.py"
+        "tools/_skill_risk.py"
       ]
     },
     {
@@ -2106,12 +2089,43 @@
         "sha256": "86a54050dab2e9e3f3f624b6b04a56bf2dce5cfa3c7d87f7bcc1ae9ab45bfb55"
       },
       "sources": [
+        "tools/_package_library.py"
+      ]
+    },
+    {
+      "id": "portable-link-audit",
+      "review": {
+        "path": "artifacts/research/2026-12-14/portable-link-audit/review.json",
+        "sha256": "f84de0fcf9561e3acf3df4faba5da54bd2bf8bb2668f4f28be42abbda4b15c9e"
+      },
+      "sources": [
+        "data/skill_risk_audit.json",
         "docs/installation.md",
+        "docs/skill-risk-findings.md",
+        "pyproject.toml",
+        "requirements-dev-lock.txt",
+        "requirements-lock.txt",
+        "requirements-reports-lock.txt",
         "tests/test_package_skills.py",
-        "tools/_package_library.py",
-        "tools/package_skills.py"
+        "tests/test_skill_links.py",
+        "tools/_package_citations.py",
+        "tools/_skill_links.py",
+        "tools/audit_skill_quality.py",
+        "tools/package_skills.py",
+        "tools/qualify_markdown_links.py"
+      ]
+    },
+    {
+      "id": "prompt-peer-framing",
+      "review": {
+        "path": "artifacts/research/2026-12-14/prompt-peer-framing/review.json",
+        "sha256": "9cc26082c1dc39c4bcb768567cab07f272df6f93bb5808f9ca491a265e7c7793"
+      },
+      "sources": [
+        "tests/test_qualify_trial_context.py",
+        "tools/_trial_prompt_peer.py"
       ]
     }
   ],
-  "history_sha256": "d0c009bca09c8aee6435d4cd3859a081579d5504bf376f065751e3b3918461bc"
+  "history_sha256": "5582176776e3ddfa10c64482ffbcf315b395558ddcc42d184ec19e4cc773d22e"
 }

@@ -320,6 +320,7 @@
         "docs/development.md",
         "docs/improvement-plan.md",
         "included/improved/skills/verification-loop-shell-status/SKILL.md",
+        "pyproject.toml",
         "tests/test_agent_tool_policy.py",
         "tests/test_coverage_bundle.py",
         "tests/test_documentation_contracts.py",
@@ -796,6 +797,7 @@
         "sha256": "99e0528e69f4f86f1ce0e2a365d88de8d276c6b60c5d8c1699c4a2b20921bd8d"
       },
       "superseded_sources": [
+        "data/skill_risk_audit.json",
         "docs/agent-tools.md",
         "docs/catalog/by-category/omero-django-docker-lab-infrastructure.md",
         "docs/installation.md",
@@ -1223,6 +1225,7 @@
         "docs/coverage.md",
         "docs/development-status.md",
         "docs/development.md",
+        "pyproject.toml",
         "tools/archive_catalog_source.py",
         "tools/build_catalog.py",
         "tools/package_skills.py",
@@ -1301,6 +1304,7 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/development.md",
+        "requirements-reports-lock.txt",
         "tests/test_dependency_lock.py",
         "tools/verify_dependency_lock.py"
       ]
@@ -1457,6 +1461,7 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/repository-architecture-review.md",
+        "pyproject.toml",
         "tests/test_package_skills.py",
         "toolchains/bootstrap/README.md",
         "toolchains/cocoindex-code/README.md",
@@ -2153,6 +2158,7 @@
         "docs/development-implementation-guide.md",
         "docs/development-status.md",
         "requirements-dev-lock.txt",
+        "requirements-reports-lock.txt",
         "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/uv.toml",
         "toolchains/crawl4ai/README.md",
@@ -3065,6 +3071,7 @@
         "docs/native-benchmark-controller.md",
         "tests/test_qualify_trial_context.py",
         "toolchains/bootstrap/README.md",
+        "tools/_trial_prompt_peer.py",
         "tools/qualify_trial_context.py"
       ]
     },
@@ -3279,6 +3286,8 @@
         "docs/development-handoff.md",
         "docs/installation.md",
         "docs/native-benchmark-controller.md",
+        "pyproject.toml",
+        "requirements-dev-lock.txt",
         "requirements-lock.txt"
       ]
     },
@@ -3297,7 +3306,8 @@
         "sha256": "9a386b6a59831d2a8da56b329ed6eaaa20de4f62ede3b8d75a255f19787eff0f"
       },
       "superseded_sources": [
-        "docs/development-handoff.md"
+        "docs/development-handoff.md",
+        "tests/test_qualify_trial_context.py"
       ]
     },
     {
@@ -3317,6 +3327,7 @@
       "superseded_sources": [
         "docs/installation.md",
         "tests/test_package_skills.py",
+        "tools/audit_skill_quality.py",
         "tools/package_skills.py"
       ]
     },
@@ -3324,6 +3335,26 @@
       "review": {
         "path": "artifacts/research/2026-12-14/portable-reference-routing/review.json",
         "sha256": "e91a01e9d2f7020bf9e84c4f49bffa3ff9692698f9cc65e2d71af87bd333008e"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/filelock-runtime-refresh/review.json",
+        "sha256": "dbf86214c3268c51bcaa7c7378091dc2ee7e2666cab60d4e7ff37e8559ea4cba"
+      },
+      "superseded_sources": [
+        "requirements-lock.txt"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/portable-skill-library/review.json",
+        "sha256": "86a54050dab2e9e3f3f624b6b04a56bf2dce5cfa3c7d87f7bcc1ae9ab45bfb55"
       },
       "superseded_sources": [
         "docs/installation.md",

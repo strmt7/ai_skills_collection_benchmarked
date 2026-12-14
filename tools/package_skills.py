@@ -20,6 +20,7 @@ from io import BufferedReader
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+import _package_citations as citations
 import _package_library as library_layout
 import build_catalog
 import yaml
@@ -177,9 +178,11 @@ Check unresolved targets before relying on them.
 
 MAINTAINED_README = """
 The selected skills use maintained instructions. Their original source and
-license accompany each package. Some instructions cite research elsewhere in
-the collection. The package manifest identifies the exact collection revision
-for those checkout-relative citations.
+license accompany each package. Links to research outside the installation
+point to the exported collection revision on GitHub. They require a published
+commit and network access. For offline use, match the collection checkout to
+the manifest commit. The original form of each adjusted document is under
+its skill's `provenance/checkout/` directory.
 """
 
 LINUX_README = """
@@ -1005,6 +1008,7 @@ def assemble(
         write("docs/agent-tools.md", policy.encode())
 
         notices: dict[str, str] = {}
+        checkout_targets: set[str] = set()
         resources = _mirror_stream(root, revision, [] if maintained else rows)
         for entry, source in rows:
             if maintained:
@@ -1016,7 +1020,18 @@ def assemble(
                 for name, mode, oid, data in verified_overlay_files(
                     item, snapshot(root, revision, item["overlay_path"])
                 ):
-                    write(name, data, mode, git_blob=oid)
+                    overlay = item["overlay_path"]
+                    relative = name.removeprefix(overlay + "/")
+                    if relative.startswith(citations.COPIES):
+                        raise ValueError(f"Reserved checkout provenance path: {name}")
+                    installed_blob: str | None = oid
+                    if relative.endswith(".md") and not relative.startswith("provenance/"):
+                        rendered, targets = citations.render(overlay, name, data, revision)
+                        if targets:
+                            checkout_targets.update(targets)
+                            write(f"{overlay}/{citations.COPIES}{relative}", data, mode, git_blob=oid)
+                            data, installed_blob = rendered, None
+                    write(name, data, mode, git_blob=installed_blob)
                     if name == details["maintained_entrypoint"]:
                         wrapper, description = _maintained_wrapper(data, details)
                         if library:
@@ -1118,6 +1133,12 @@ def assemble(
                 write(name, data)
         elif maintained:
             record.update(schema_version=2, variant="maintained")
+        if checkout_targets:
+            # Resolve only regular files in this commit. No cited executable enters the archive.
+            actual = {name for name, *_ in snapshot(root, revision, *sorted(checkout_targets), ordered=True)}
+            if actual != checkout_targets:
+                raise ValueError("A checkout citation does not refer to a committed file")
+            record.update(schema_version=4, library=library)
         if linux_cocoindex:
             record["linux_cocoindex"] = True
         manifest = json_bytes(record)
@@ -1240,12 +1261,14 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
             raise ValueError("Package manifest must be a JSON object")
         files, skills, revision = (manifest.get(key) for key in ("files", "skills", "collection_commit"))
         schema = manifest.get("schema_version")
-        library = schema == 3
+        library = manifest.get("library") if schema == 4 else schema == 3
         variant = manifest.get("variant")
         maintained = variant == "maintained"
         if (
             type(schema) is not int
-            or (schema, variant) not in ((1, None), (2, "maintained"), (3, "original"), (3, "maintained"))
+            or type(library) is not bool
+            or (schema, variant)
+            not in ((1, None), (2, "maintained"), (3, "original"), (3, "maintained"), (4, "maintained"))
             or not isinstance(files, dict)
             or inventory != set(files) | {MANIFEST}
             or MANIFEST in files
@@ -1317,6 +1340,7 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
             roots = {"/".join(name.split("/", 4)[:4]) for name in files if name.startswith(MAINTAINED_ROOT + "/")}
             if roots != maintained_roots or any(name.startswith("sources/") for name in files):
                 raise ValueError("Package maintained inventory differs from the selected skills")
+        derived = citations.verify(archive, files, maintained_roots, revision) if schema == 4 else set()
         committed_paths = (MAINTAINED_ROOT + "/",) if maintained else ("sources/", "docs/source-notices/")
         for name, row in files.items():
             member = archive.getinfo(name)
@@ -1333,7 +1357,11 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
             ):
                 raise ValueError(f"Package file metadata differs: {name}")
             blob = row.get("git_blob")
-            if (name in runtime or name.startswith(committed_paths)) and not isinstance(blob, str):
+            if (
+                name not in derived
+                and (name in runtime or name.startswith(committed_paths))
+                and not isinstance(blob, str)
+            ):
                 raise ValueError(f"Package Git blob identity is missing: {name}")
             sha256 = hashlib.sha256()
             sha1 = hashlib.sha1(git_blob_header(member.file_size), usedforsecurity=False) if blob is not None else None
