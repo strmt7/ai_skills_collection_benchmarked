@@ -1,0 +1,113 @@
+{
+  "attempts": 24,
+  "faults_sha256": "e0fb10935c55ca19825e8454a9b8475f732090caf84fd45ed3985e944cfb27f3",
+  "controls_sha256": "b6d9f5a17a69b9c67d52316eb577b6c16765dade230fb0ec71367ddc1a4be3f2",
+  "host_controller_sha256": "5dae07ad9af26d20d9d2be652692b3e416e468992685a2ed30e6145115265f5f",
+  "method_sha256": "4eb1c22c851641f747c2ed3d005625931507844fcfca4227abd1329fdd7a90e3",
+  "runner_sha256": "fa820f326801f2fff677549782595e781358ff142a144776b744c7ea0d3d958e",
+  "model_inferences_at_registration": 0,
+  "cases": [
+    {
+      "directory": "case-1",
+      "project": "pvlib",
+      "order": [
+        "N0",
+        "LK",
+        "LR",
+        "NR",
+        "NK",
+        "L0"
+      ],
+      "task": "pvlib__pvlib-python-1072-3",
+      "plan_sha256": "2a5b528c1e40be8f5b5e324baa927cc2207f6d228861d3b843cafc10731d96be",
+      "controller_sha256": "29b4c2d3ae031b8e8570bf70417df1490ad5beac9356c0c2d9cb2802d142225d",
+      "subject_manager_sha256": "0a1acece79bee1a1f48b843881319b7006e2895041ef6ffe27750e6476e7250f",
+      "previous_admission_sha256": "e2674b6d38c51832efeb573d439aadaa30f2a52b65b1aaccc2c3d8dc7aca7d69"
+    },
+    {
+      "directory": "case-2",
+      "project": "pydicom",
+      "order": [
+        "LK",
+        "NR",
+        "N0",
+        "L0",
+        "LR",
+        "NK"
+      ],
+      "task": "pydicom__pydicom-1139-14",
+      "plan_sha256": "510aef3be3ca2a42586fe89cbb42fd43ab0be0faca5b25e02c6dfe0d44cc58c0",
+      "controller_sha256": "29b4c2d3ae031b8e8570bf70417df1490ad5beac9356c0c2d9cb2802d142225d",
+      "subject_manager_sha256": "0a1acece79bee1a1f48b843881319b7006e2895041ef6ffe27750e6476e7250f",
+      "previous_admission_sha256": "2235d4414f1d21b0c4f14e8b9754265b0c349ea54ce03384d933565f357feeb5"
+    },
+    {
+      "directory": "case-3",
+      "project": "astroid",
+      "order": [
+        "NR",
+        "L0",
+        "LK",
+        "NK",
+        "N0",
+        "LR"
+      ],
+      "task": "pylint-dev__astroid-1196-9",
+      "plan_sha256": "02c0f0f36b8e64959ade0d8196cc02ecae1b71984077f1cc226f7b627d9fe9f3",
+      "controller_sha256": "29b4c2d3ae031b8e8570bf70417df1490ad5beac9356c0c2d9cb2802d142225d",
+      "subject_manager_sha256": "0a1acece79bee1a1f48b843881319b7006e2895041ef6ffe27750e6476e7250f",
+      "previous_admission_sha256": "7e07a6252e5bae1bc412420857a570aef0b0b2d80bddced3ae47f85f834febb7"
+    },
+    {
+      "directory": "case-4",
+      "project": "pyvista",
+      "order": [
+        "L0",
+        "NK",
+        "NR",
+        "LR",
+        "LK",
+        "N0"
+      ],
+      "task": "pyvista__pyvista-4315-10",
+      "plan_sha256": "5ecfc1dc65c42b199b10e06ebdf9ea4defd04d78bbda467c0ae30ed94ab74071",
+      "controller_sha256": "29b4c2d3ae031b8e8570bf70417df1490ad5beac9356c0c2d9cb2802d142225d",
+      "subject_manager_sha256": "0a1acece79bee1a1f48b843881319b7006e2895041ef6ffe27750e6476e7250f",
+      "previous_admission_sha256": "8e5a201d72500ec33bb8920bb15bb3d1495523767eec48f662dece8f2ee5bc1c"
+    }
+  ],
+  "provider_model": {
+    "name": "qwen3.5:9b",
+    "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+    "model_metadata": [
+      "general.architecture=qwen35",
+      "qwen35.context_length=262144"
+    ],
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "quantization": "Q4_K_M",
+    "native_think_options": null,
+    "stored_system_present": false
+  },
+  "controller_inputs": {
+    "tools/_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+    "tools/_agent_tool_runtime.py": "e2cf6e65d96fc84ccbfefec8da413a899cec30f4dbd3567a03cf720093c86539",
+    "tools/_trial_transcript.py": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f",
+    "tools/_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "tools/_pytest_feedback.py": "c7898f5343295496aff63340f6da3157e2d5992eadbc38195900d556ba2aecb1",
+    "tools/validate_intact_test_runs.py": "aa79521c4c7ca4d746ca6c76e4aa047d2b20486bd9b72bf481f1b4ad46f9b0e6",
+    "tools/validate_testgeneval_guidance.py": "83a8edb9dc805ea9138e7426b8e6faaf83a3a275e991738eb9b70a571cb43dab"
+  },
+  "tokenizer": {
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "version": "0.23.3",
+    "historical_controls": 12
+  },
+  "candidate_sha256": "3f582f25c860c8e097b2d45e2a0580070e32dc0f4ec946ef43e01a92f20a7422",
+  "protocol_sha256": "6698caa63dbe397a7ec45d07fac01d38340ff6d4e23b1133fd0fb3eb5c3038b8",
+  "preparer_sha256": "749e3e3bec9a67348a67bc32629ec76b6c134db633e200782a159814b45c58d8"
+}

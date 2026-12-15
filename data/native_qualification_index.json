@@ -1286,16 +1286,6 @@
       ]
     },
     {
-      "id": "release-validation-inputs",
-      "review": {
-        "path": "artifacts/research/2026-12-04/release-validation-inputs/review.json",
-        "sha256": "4a5951645906e7d8f1dc33512aba2ddc2dd979261ae160f3043146e91960e3ad"
-      },
-      "sources": [
-        "tools/_trial_transcript.py"
-      ]
-    },
-    {
       "id": "archived-coverage-replay",
       "review": {
         "path": "artifacts/research/2026-12-04/archived-coverage-replay/review.json",
@@ -1907,7 +1897,6 @@
         "sha256": "348fd98a70c87c3ab8fdb8a58a7fabdf6181f9604e14c57192e1eb111463d9ea"
       },
       "sources": [
-        "included/improved/skills/property-testing-current/SKILL.md",
         "included/improved/skills/property-testing-current/references/controls.md"
       ]
     },
@@ -2183,7 +2172,6 @@
         "sha256": "fcbfc94f74105cb320e1cc576750aabc79d1605d1e5e4634c2d3174582bb9ffe"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "docs/skill-limitations.md",
         "included/improved/skills/paired-api-regression/LICENSE",
         "included/improved/skills/paired-api-regression/SKILL.md",
@@ -2286,17 +2274,30 @@
       },
       "sources": [
         "AGENTS.md",
+        "tests/test_catalog_reference_validation.py",
+        "tests/test_mirror_digests.py",
+        "tools/build_catalog.py",
+        "tools/validate_catalog.py"
+      ]
+    },
+    {
+      "id": "testgeneval-diagnostic-comparison",
+      "review": {
+        "path": "artifacts/research/2026-12-15/testgeneval-diagnostic-comparison/review.json",
+        "sha256": "7002f710fa89738b8de2b4ff7b3fa0245da7eb3dfe774267e3ea0ce3da857c98"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/testgeneval.md",
-        "tests/test_catalog_reference_validation.py",
-        "tests/test_mirror_digests.py",
+        "included/improved/skills/property-testing-current/SKILL.md",
         "tests/test_pytest_feedback.py",
-        "tools/build_catalog.py",
-        "tools/validate_catalog.py",
+        "tests/test_trial_transcript.py",
+        "tools/_trial_transcript.py",
         "tools/validate_intact_test_runs.py"
       ]
     }
   ],
-  "history_sha256": "1e6cd3c5a25427cea82d3aec48176a95d03e7fbefe432dfc95eac766e67e82b2"
+  "history_sha256": "2c435b75850c2e7129290d4c63f90971cbc942942730b282ece853476471610a"
 }

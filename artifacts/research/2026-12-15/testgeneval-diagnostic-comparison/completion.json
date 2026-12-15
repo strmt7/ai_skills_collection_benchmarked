@@ -1,0 +1,66 @@
+{
+  "study_registration_sha256": "2366514fe6b4ba1ba287824b7effbf24427fc0dafffba37895a6fbf076f3870f",
+  "scheduled_attempts": 24,
+  "blocks": [
+    {
+      "task": "pvlib__pvlib-python-1072-3",
+      "order": [
+        "N0",
+        "LK",
+        "LR",
+        "NR",
+        "NK",
+        "L0"
+      ],
+      "controller_completed": true,
+      "provider_idle_after_block": true,
+      "completed_responses": 6,
+      "result_receipt_sha256": "f39466544e098b12954f8c1dd233557ca622d34220bdf02125551c0c79eab1ad"
+    },
+    {
+      "task": "pydicom__pydicom-1139-14",
+      "order": [
+        "LK",
+        "NR",
+        "N0",
+        "L0",
+        "LR",
+        "NK"
+      ],
+      "controller_completed": true,
+      "provider_idle_after_block": true,
+      "completed_responses": 6,
+      "result_receipt_sha256": "4f871dace05777fffb38f532d7c9f5a710ab6d2a108f6a66f297ab1f229b7dbe"
+    },
+    {
+      "task": "pylint-dev__astroid-1196-9",
+      "order": [
+        "NR",
+        "L0",
+        "LK",
+        "NK",
+        "N0",
+        "LR"
+      ],
+      "controller_completed": true,
+      "provider_idle_after_block": true,
+      "completed_responses": 6,
+      "result_receipt_sha256": "4398a41d6201916fc3098ec17fefbb9713e5d56add19726001fc9e5b971eb4fc"
+    },
+    {
+      "task": "pyvista__pyvista-4315-10",
+      "order": [
+        "L0",
+        "NK",
+        "NR",
+        "LR",
+        "LK",
+        "N0"
+      ],
+      "controller_completed": true,
+      "provider_idle_after_block": true,
+      "completed_responses": 6,
+      "result_receipt_sha256": "ca664db45ebb37d49b5c51126910446f86b23d56c734c1f538f0b2a2e3e6c179"
+    }
+  ]
+}

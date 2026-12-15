@@ -1,0 +1,767 @@
+{
+  "summary": {
+    "by_condition": {
+      "N0": {
+        "scheduled": 4,
+        "recovered": 0,
+        "call_recoveries": 0,
+        "outcomes": {
+          "failed": 4
+        },
+        "unchanged": 0,
+        "clipped": 0,
+        "detected": 1,
+        "paired_executions": 4,
+        "with_passing_reference": 3,
+        "lost_passes": 1,
+        "input_tokens": 78499,
+        "output_tokens": 4335,
+        "duration_ns": 87197319800
+      },
+      "LK": {
+        "scheduled": 4,
+        "recovered": 0,
+        "call_recoveries": 0,
+        "outcomes": {
+          "invalid": 1,
+          "collection_error": 1,
+          "failed": 2
+        },
+        "unchanged": 1,
+        "clipped": 0,
+        "detected": 0,
+        "paired_executions": 2,
+        "with_passing_reference": 1,
+        "lost_passes": 35,
+        "input_tokens": 81077,
+        "output_tokens": 800,
+        "duration_ns": 49255500900
+      },
+      "NR": {
+        "scheduled": 4,
+        "recovered": 0,
+        "call_recoveries": 0,
+        "outcomes": {
+          "invalid": 3,
+          "failed": 1
+        },
+        "unchanged": 0,
+        "clipped": 1,
+        "detected": 0,
+        "paired_executions": 1,
+        "with_passing_reference": 0,
+        "lost_passes": 0,
+        "input_tokens": 79515,
+        "output_tokens": 8300,
+        "duration_ns": 131554978500
+      },
+      "L0": {
+        "scheduled": 4,
+        "recovered": 0,
+        "call_recoveries": 0,
+        "outcomes": {
+          "failed": 3,
+          "invalid": 1
+        },
+        "unchanged": 1,
+        "clipped": 0,
+        "detected": 1,
+        "paired_executions": 3,
+        "with_passing_reference": 2,
+        "lost_passes": 0,
+        "input_tokens": 78733,
+        "output_tokens": 7780,
+        "duration_ns": 125008004100
+      },
+      "NK": {
+        "scheduled": 4,
+        "recovered": 0,
+        "call_recoveries": 0,
+        "outcomes": {
+          "invalid": 2,
+          "failed": 2
+        },
+        "unchanged": 1,
+        "clipped": 0,
+        "detected": 0,
+        "paired_executions": 2,
+        "with_passing_reference": 1,
+        "lost_passes": 0,
+        "input_tokens": 80843,
+        "output_tokens": 1470,
+        "duration_ns": 55974810300
+      },
+      "LR": {
+        "scheduled": 4,
+        "recovered": 0,
+        "call_recoveries": 0,
+        "outcomes": {
+          "failed": 3,
+          "invalid": 1
+        },
+        "unchanged": 0,
+        "clipped": 0,
+        "detected": 1,
+        "paired_executions": 3,
+        "with_passing_reference": 2,
+        "lost_passes": 0,
+        "input_tokens": 79749,
+        "output_tokens": 5020,
+        "duration_ns": 94579179500
+      }
+    },
+    "paired": {
+      "L0 vs N0": {
+        "matched": 4,
+        "missing": 0,
+        "candidate_wins": 0,
+        "candidate_losses": 0,
+        "both_pass": 0,
+        "both_fail": 4
+      },
+      "LK vs NK": {
+        "matched": 4,
+        "missing": 0,
+        "candidate_wins": 0,
+        "candidate_losses": 0,
+        "both_pass": 0,
+        "both_fail": 4
+      },
+      "LR vs NR": {
+        "matched": 4,
+        "missing": 0,
+        "candidate_wins": 0,
+        "candidate_losses": 0,
+        "both_pass": 0,
+        "both_fail": 4
+      },
+      "NR vs N0": {
+        "matched": 4,
+        "missing": 0,
+        "candidate_wins": 0,
+        "candidate_losses": 0,
+        "both_pass": 0,
+        "both_fail": 4
+      },
+      "NR vs NK": {
+        "matched": 4,
+        "missing": 0,
+        "candidate_wins": 0,
+        "candidate_losses": 0,
+        "both_pass": 0,
+        "both_fail": 4
+      },
+      "LR vs L0": {
+        "matched": 4,
+        "missing": 0,
+        "candidate_wins": 0,
+        "candidate_losses": 0,
+        "both_pass": 0,
+        "both_fail": 4
+      },
+      "LR vs LK": {
+        "matched": 4,
+        "missing": 0,
+        "candidate_wins": 0,
+        "candidate_losses": 0,
+        "both_pass": 0,
+        "both_fail": 4
+      }
+    }
+  },
+  "projects": [
+    {
+      "project": "pvlib",
+      "draft": "failed",
+      "initial_detections": [
+        "ee4329e9477f9e71a2b51210d9392e7943db9183973bfbdd24d2a288f45a6876"
+      ],
+      "attempts": {
+        "N0": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 10679,
+          "generated_tokens": 3888,
+          "total_duration": 49561143500,
+          "load_duration": 4652281200,
+          "prompt_eval_duration": 2492477000,
+          "eval_duration": 42392499000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 0,
+          "phase_changes": {},
+          "events": {
+            "call.failed": 12,
+            "call.passed": 9,
+            "setup.passed": 21,
+            "teardown.passed": 21
+          },
+          "unchanged": false,
+          "prediction_sha256": "5ed95532cfe54a84bd159e3776f63098f2f6323b616c3bee1a2bde36e9d32701",
+          "detected": [
+            "ee4329e9477f9e71a2b51210d9392e7943db9183973bfbdd24d2a288f45a6876"
+          ],
+          "lost_detections": 0
+        },
+        "LK": {
+          "outcome": "invalid",
+          "reason": "Invalid fence",
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 11314,
+          "generated_tokens": 447,
+          "total_duration": 12516405800,
+          "load_duration": 4945894400,
+          "prompt_eval_duration": 2674305000,
+          "eval_duration": 4869206000
+        },
+        "LR": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 10982,
+          "generated_tokens": 4046,
+          "total_duration": 51275171400,
+          "load_duration": 4425367500,
+          "prompt_eval_duration": 2583684000,
+          "eval_duration": 44242155000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 0,
+          "phase_changes": {},
+          "events": {
+            "call.failed": 12,
+            "call.passed": 9,
+            "setup.passed": 21,
+            "teardown.passed": 21
+          },
+          "unchanged": false,
+          "prediction_sha256": "5ed95532cfe54a84bd159e3776f63098f2f6323b616c3bee1a2bde36e9d32701",
+          "detected": [
+            "ee4329e9477f9e71a2b51210d9392e7943db9183973bfbdd24d2a288f45a6876"
+          ],
+          "lost_detections": 0
+        },
+        "NR": {
+          "outcome": "invalid",
+          "reason": "Invalid fence",
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 10933,
+          "generated_tokens": 357,
+          "total_duration": 11213719400,
+          "load_duration": 4719902600,
+          "prompt_eval_duration": 2601725000,
+          "eval_duration": 3868735000
+        },
+        "NK": {
+          "outcome": "invalid",
+          "reason": "Invalid fence",
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 11265,
+          "generated_tokens": 393,
+          "total_duration": 11618261200,
+          "load_duration": 4657036300,
+          "prompt_eval_duration": 2662545000,
+          "eval_duration": 4272993000
+        },
+        "L0": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 10728,
+          "generated_tokens": 4046,
+          "total_duration": 51241097400,
+          "load_duration": 4505211200,
+          "prompt_eval_duration": 2524141000,
+          "eval_duration": 44188680000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 0,
+          "phase_changes": {},
+          "events": {
+            "call.failed": 12,
+            "call.passed": 9,
+            "setup.passed": 21,
+            "teardown.passed": 21
+          },
+          "unchanged": false,
+          "prediction_sha256": "5ed95532cfe54a84bd159e3776f63098f2f6323b616c3bee1a2bde36e9d32701",
+          "detected": [
+            "ee4329e9477f9e71a2b51210d9392e7943db9183973bfbdd24d2a288f45a6876"
+          ],
+          "lost_detections": 0
+        }
+      }
+    },
+    {
+      "project": "pydicom",
+      "draft": "failed",
+      "initial_detections": [],
+      "attempts": {
+        "LK": {
+          "outcome": "collection_error",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 10235,
+          "generated_tokens": 124,
+          "total_duration": 8387076000,
+          "load_duration": 4612314100,
+          "prompt_eval_duration": 2410235000,
+          "eval_duration": 1341359000,
+          "lost_passes": 35,
+          "dropped": 41,
+          "added": 0,
+          "events": {
+            "collection.failed": 1
+          },
+          "unchanged": false,
+          "prediction_sha256": "39a4c45d8b41eebc93383509771b8fe5249564265bf2aeb9881fabbe7926e586",
+          "detected": null,
+          "lost_detections": null
+        },
+        "NR": {
+          "outcome": "invalid",
+          "reason": "Invalid fence",
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 9825,
+          "generated_tokens": 3639,
+          "total_duration": 46691669600,
+          "load_duration": 4730802700,
+          "prompt_eval_duration": 2315349000,
+          "eval_duration": 39621889000
+        },
+        "N0": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 9571,
+          "generated_tokens": 62,
+          "total_duration": 7583510600,
+          "load_duration": 4644618800,
+          "prompt_eval_duration": 2259093000,
+          "eval_duration": 657635000,
+          "lost_passes": 1,
+          "dropped": 0,
+          "added": 0,
+          "phase_changes": {
+            "0e1dfe3fc4cc1663cf3a4f2441d7d58a975608b9a56f4f77d8c0b03f92989640": {
+              "before": [
+                "setup.passed",
+                "call.passed",
+                "teardown.passed"
+              ],
+              "after": [
+                "setup.passed",
+                "call.failed",
+                "teardown.passed"
+              ]
+            }
+          },
+          "events": {
+            "call.failed": 7,
+            "call.passed": 34,
+            "setup.passed": 41,
+            "teardown.passed": 41
+          },
+          "unchanged": false,
+          "prediction_sha256": "253c92fee1c76e2f9cac2c5196032ea48cfb7efd693515b935747d61772d50be",
+          "detected": [],
+          "lost_detections": 0
+        },
+        "L0": {
+          "outcome": "invalid",
+          "reason": "Missing or ambiguous edit",
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 9649,
+          "generated_tokens": 3505,
+          "total_duration": 45023287100,
+          "load_duration": 4662945100,
+          "prompt_eval_duration": 2275893000,
+          "eval_duration": 38061867000
+        },
+        "LR": {
+          "outcome": "invalid",
+          "reason": "Invalid fence",
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 9903,
+          "generated_tokens": 731,
+          "total_duration": 14899127800,
+          "load_duration": 4646531400,
+          "prompt_eval_duration": 2349171000,
+          "eval_duration": 7879785000
+        },
+        "NK": {
+          "outcome": "invalid",
+          "reason": "Invalid fence",
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 10157,
+          "generated_tokens": 692,
+          "total_duration": 14340098900,
+          "load_duration": 4420721000,
+          "prompt_eval_duration": 2408816000,
+          "eval_duration": 7487955000
+        }
+      }
+    },
+    {
+      "project": "astroid",
+      "draft": "collection_error",
+      "initial_detections": null,
+      "attempts": {
+        "NR": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 46342,
+          "generated_tokens": 208,
+          "total_duration": 20399232400,
+          "load_duration": 4613148200,
+          "prompt_eval_duration": 13081470000,
+          "eval_duration": 2621331000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 41,
+          "events": {
+            "call.failed": 41,
+            "setup.passed": 41,
+            "teardown.passed": 41
+          },
+          "unchanged": false,
+          "prediction_sha256": "f1d708fae787cf9c49a8bd8e6af051dbc49f1be68c0f2f8907eee3ea1cd1429f",
+          "detected": [],
+          "lost_detections": null
+        },
+        "L0": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 46131,
+          "generated_tokens": 66,
+          "total_duration": 18649677000,
+          "load_duration": 4762310800,
+          "prompt_eval_duration": 12980647000,
+          "eval_duration": 823349000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 41,
+          "events": {
+            "call.failed": 41,
+            "setup.passed": 41,
+            "teardown.passed": 41
+          },
+          "unchanged": false,
+          "prediction_sha256": "f1d708fae787cf9c49a8bd8e6af051dbc49f1be68c0f2f8907eee3ea1cd1429f",
+          "detected": [],
+          "lost_detections": null
+        },
+        "LK": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 46717,
+          "generated_tokens": 66,
+          "total_duration": 18746174900,
+          "load_duration": 4671322100,
+          "prompt_eval_duration": 13170189000,
+          "eval_duration": 818495000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 41,
+          "events": {
+            "call.failed": 41,
+            "setup.passed": 41,
+            "teardown.passed": 41
+          },
+          "unchanged": false,
+          "prediction_sha256": "f1d708fae787cf9c49a8bd8e6af051dbc49f1be68c0f2f8907eee3ea1cd1429f",
+          "detected": [],
+          "lost_detections": null
+        },
+        "NK": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 46674,
+          "generated_tokens": 208,
+          "total_duration": 20270293700,
+          "load_duration": 4412426100,
+          "prompt_eval_duration": 13152073000,
+          "eval_duration": 2619524000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 41,
+          "events": {
+            "call.failed": 41,
+            "setup.passed": 41,
+            "teardown.passed": 41
+          },
+          "unchanged": false,
+          "prediction_sha256": "f1d708fae787cf9c49a8bd8e6af051dbc49f1be68c0f2f8907eee3ea1cd1429f",
+          "detected": [],
+          "lost_detections": null
+        },
+        "N0": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 46088,
+          "generated_tokens": 208,
+          "total_duration": 20149616500,
+          "load_duration": 4404649500,
+          "prompt_eval_duration": 13004022000,
+          "eval_duration": 2657045000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 41,
+          "events": {
+            "call.failed": 41,
+            "setup.passed": 41,
+            "teardown.passed": 41
+          },
+          "unchanged": false,
+          "prediction_sha256": "f1d708fae787cf9c49a8bd8e6af051dbc49f1be68c0f2f8907eee3ea1cd1429f",
+          "detected": [],
+          "lost_detections": null
+        },
+        "LR": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 46385,
+          "generated_tokens": 66,
+          "total_duration": 18801404900,
+          "load_duration": 4793511100,
+          "prompt_eval_duration": 13085968000,
+          "eval_duration": 831124000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 41,
+          "events": {
+            "call.failed": 41,
+            "setup.passed": 41,
+            "teardown.passed": 41
+          },
+          "unchanged": false,
+          "prediction_sha256": "f1d708fae787cf9c49a8bd8e6af051dbc49f1be68c0f2f8907eee3ea1cd1429f",
+          "detected": [],
+          "lost_detections": null
+        }
+      }
+    },
+    {
+      "project": "pyvista",
+      "draft": "failed",
+      "initial_detections": [],
+      "attempts": {
+        "L0": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 12225,
+          "generated_tokens": 163,
+          "total_duration": 10093942600,
+          "load_duration": 5349831400,
+          "prompt_eval_duration": 2899824000,
+          "eval_duration": 1814366000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 0,
+          "phase_changes": {},
+          "events": {
+            "call.failed": 7,
+            "call.passed": 32,
+            "setup.passed": 39,
+            "teardown.passed": 39
+          },
+          "unchanged": true,
+          "prediction_sha256": "fc26f315a20b538330af34942f456f21162cbc70731a5d82efd3dd07f0d960f3",
+          "detected": [],
+          "lost_detections": 0
+        },
+        "NK": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 12747,
+          "generated_tokens": 177,
+          "total_duration": 9746156500,
+          "load_duration": 4761133900,
+          "prompt_eval_duration": 3023193000,
+          "eval_duration": 1930664000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 0,
+          "phase_changes": {},
+          "events": {
+            "call.failed": 7,
+            "call.passed": 32,
+            "setup.passed": 39,
+            "teardown.passed": 39
+          },
+          "unchanged": true,
+          "prediction_sha256": "fc26f315a20b538330af34942f456f21162cbc70731a5d82efd3dd07f0d960f3",
+          "detected": [],
+          "lost_detections": 0
+        },
+        "NR": {
+          "outcome": "invalid",
+          "reason": "Invalid fence",
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "length",
+          "prompt_tokens": 12415,
+          "generated_tokens": 4096,
+          "total_duration": 53250357100,
+          "load_duration": 4964894200,
+          "prompt_eval_duration": 2928724000,
+          "eval_duration": 45332848000
+        },
+        "LR": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 12479,
+          "generated_tokens": 177,
+          "total_duration": 9603475400,
+          "load_duration": 4675654100,
+          "prompt_eval_duration": 2964647000,
+          "eval_duration": 1936653000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 0,
+          "phase_changes": {},
+          "events": {
+            "call.failed": 7,
+            "call.passed": 32,
+            "setup.passed": 39,
+            "teardown.passed": 39
+          },
+          "unchanged": false,
+          "prediction_sha256": "05eeb0b218f415818855d356de0ff1f7cac68d74f3308c30e395293fef107980",
+          "detected": [],
+          "lost_detections": 0
+        },
+        "LK": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 12811,
+          "generated_tokens": 163,
+          "total_duration": 9605844200,
+          "load_duration": 4664534600,
+          "prompt_eval_duration": 3048844000,
+          "eval_duration": 1865847000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 0,
+          "phase_changes": {},
+          "events": {
+            "call.failed": 7,
+            "call.passed": 32,
+            "setup.passed": 39,
+            "teardown.passed": 39
+          },
+          "unchanged": true,
+          "prediction_sha256": "fc26f315a20b538330af34942f456f21162cbc70731a5d82efd3dd07f0d960f3",
+          "detected": [],
+          "lost_detections": 0
+        },
+        "N0": {
+          "outcome": "failed",
+          "reason": null,
+          "recovered": false,
+          "requested_model": "qwen3.5:9b",
+          "resolved_model": "qwen3.5:9b",
+          "finish_reason": "stop",
+          "prompt_tokens": 12161,
+          "generated_tokens": 177,
+          "total_duration": 9903049200,
+          "load_duration": 5005083000,
+          "prompt_eval_duration": 2914522000,
+          "eval_duration": 1958119000,
+          "lost_passes": 0,
+          "dropped": 0,
+          "added": 0,
+          "phase_changes": {},
+          "events": {
+            "call.failed": 7,
+            "call.passed": 32,
+            "setup.passed": 39,
+            "teardown.passed": 39
+          },
+          "unchanged": false,
+          "prediction_sha256": "c4821f35f2c58d99761d1f6cf6009b93511e830605a07369a1931987dc3b77ed",
+          "detected": [],
+          "lost_detections": 0
+        }
+      }
+    }
+  ]
+}

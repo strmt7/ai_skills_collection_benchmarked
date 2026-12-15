@@ -91,7 +91,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/property-testing-current/SKILL.md",
-          "sha256": "c0e97be25166ffa803fde4f7dbfead005d519784b62013c1bb0e1c28a6a8b1bb"
+          "sha256": "15b320324cc816150ad7e346a803eafee984dc673aae0c6076973bdae5c2a60e"
         },
         {
           "path": "artifacts/research/2026-12-13/property-testing-replay/review.json",
@@ -104,10 +104,14 @@
         {
           "path": "artifacts/research/2026-12-14/bounded-search-controls/review.json",
           "sha256": "348fd98a70c87c3ab8fdb8a58a7fabdf6181f9604e14c57192e1eb111463d9ea"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/testgeneval-diagnostic-comparison/review.json",
+          "sha256": "7002f710fa89738b8de2b4ff7b3fa0245da7eb3dfe774267e3ea0ce3da857c98"
         }
       ],
       "status": "complete",
-      "scope": "Maintained experimental revision with executable oracle, fixture, replay, and dependent input examples."
+      "scope": "Maintained experimental revision covering oracle checks, reproducible examples, related inputs and diagnosis of failing properties. Functional controls distinguish passing revisions with different sensitivity to a fault."
     },
     "evaluation": {
       "evidence": [
@@ -153,7 +157,7 @@
         }
       ],
       "status": "in_progress",
-      "scope": "Source-bound local model development on five test-generation tasks and one live native Black coding task. Complete mutation is recorded for one pydicom task. Untouched confirmation and signed-in evaluation remain pending. The compact revision was compared with three matched references on four previously exposed TestGenEval tasks. All four conditions failed unfiltered acceptance on all four tasks. The revision remains experimental because this study did not meet its development advancement rule. These outcomes belong to earlier revisions. The bounded search example has functional controls only. A second study compared the maintained snapshot at 148e7e91 with two baselines and a new experimental revision. On four reused TestGenEval tasks, all 16 generated suites failed unfiltered acceptance. Fifteen passed after filtering. The experimental skill did not meet the criteria for adoption."
+      "scope": "Source-bound local model development on five test-generation tasks and one live native Black coding task. Complete mutation is recorded for one pydicom task. Untouched confirmation and signed-in evaluation remain pending. The compact revision was compared with three matched references on four previously exposed TestGenEval tasks. All four conditions failed unfiltered acceptance on all four tasks. The revision remains experimental because this study did not meet its development advancement rule. These outcomes belong to earlier revisions. The bounded search example has functional controls only. A second study compared the maintained snapshot at 148e7e91 with two baselines and a new experimental revision. On four reused TestGenEval tasks, all 16 generated suites failed unfiltered acceptance. Fifteen passed after filtering. The experimental skill did not meet the criteria for adoption. The subsequent diagnostic comparison tested separate repair instructions on exposed drafts. Neither feedback format yielded a recovery. No model evaluation of the current diagnosis revision has been completed."
     }
   }
 }

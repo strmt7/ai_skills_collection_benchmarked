@@ -556,22 +556,61 @@ edited the function containing the first reported failure. This does not
 identify a cause. The [focused diagnostic command](testgeneval.md#verify-the-evidence)
 now extracts a bounded excerpt from a verified submission.
 
-Separate delivery failures from diagnosis in the next experiment. Hold the
-edit interface constant and compare numeric diagnostics with a bounded
-source excerpt anchored to the failing line of the submitted draft. Verify
-the source digest, line numbering, missing frames and duplicate lines before
-launch. Keep expected answers, hidden tests and fault controls out of the
-feedback. Repeat intact execution and compare item transitions, cost and
-fault sensitivity. Use a new development family for transfer and reserve
-unseen confirmation. [CoverUp](https://arxiv.org/abs/2403.16218) describes
-related work on iterative test generation.
+The [diagnostic comparison](../artifacts/research/2026-12-15/testgeneval-diagnostic-comparison/REPRODUCE.md)
+held the edit format fixed. Adding an excerpt produced nine applicable
+edits versus seven with line numbers alone. Both conditions had zero
+recoveries in twelve attempts. Stop iterating on this four-project sample.
+Use the [offline replay](../artifacts/research/2026-12-15/testgeneval-diagnostic-comparison/REPRODUCE.md#verify-the-evidence)
+for this study and `python tools/validate_testgeneval_guidance.py --check --json`
+for the two earlier generation studies.
 
-Run `python tools/validate_testgeneval_guidance.py --check --json` to audit
-both studies. The comparisons share four tasks and one seed per task. Avoid
-treating the second run as a larger independent sample. Separate failures
-in discovery, imports, setup and assertions before changing instructions
-again. Use an independent task family to test whether a proposed change
-transfers. Keep the signed-in comparison and untouched sample separate.
+### Next test of the revised property-testing skill
+
+1. Select a different public development family with executable reference
+   behavior. Separate mistaken test expectations from genuine implementation
+   errors. Include valid tests that should stay unchanged. Document exposure
+   and freeze task identities before evaluating the instructions.
+2. Qualify collection, isolation and per-test observations. Require known
+   good and bad controls, including a passing edit that weakens an assertion.
+   Check the [fault comparison](testgeneval.md#did-the-revision-preserve-defect-detection)
+   separately. Reject a measurement if the controls cannot distinguish them.
+3. Freeze the delivered skill package, model, tools, budget and paired
+   assignment. Compare against both ordinary and Karpathy-derived prompts.
+   Keep the examples, grading code and expected changes out of the prompts.
+4. Report complete repairs, harmful changes to correct tests, lost detections,
+   exclusions, missing runs and cost. If the references are all at the floor
+   or ceiling, revisit task selection before drawing conclusions. Require
+   independent confirmation on reserved tasks before recommending adoption.
+
+### External transfer candidates
+
+Start with [PBT-Bench](https://arxiv.org/abs/2605.15229) to measure whether
+generated properties catch defects. The
+[publisher protocol](https://github.com/ElliotXinqiWang/PBTbench/blob/30f586d991d87421ea761b04debb2d8260abbc9d/README.md)
+scores functions separately. A test can expose a defect even when another
+test still fails after the targeted fix. Keep publisher scores, intact-file
+results and the extra instruction comparisons separate.
+
+Before using task material, verify usage terms and identify a public
+development partition. Freeze the harness and data revisions, preselect
+problems by library and keep trajectories and injected changes out of the
+agent context. Verify a known detection and a negative control per runner.
+Reproduce the documented command timeout with a disposable slow test.
+Require cleanup before the next function. Record the publisher's verdict
+and flag any timeout as an incomplete measurement for our paired analysis.
+
+Report per-problem recall across three runs. Pair resampling by problem and
+check sensitivity to clustering by library. Compare the same model with
+ordinary, Karpathy-derived and maintained instructions under equal budgets.
+Describe any deviations from the original harness. A subset or a modified
+prompt does not establish a publisher leaderboard score.
+
+Use [IBM SWE-PBT](https://github.com/IBM/SWE-PBT/blob/da29672b6ad3ba5f5e1abc52ac60c79a031aa0be/README.md)
+for a separate transfer question. Do generated tests improve the resulting
+patch? Measure test behavior before and after the reference fix separately
+from patch acceptance by the SWE-bench harness. Hold the patching agent and
+its budget fixed. Screen task overlap before choosing any confirmation set.
+Both candidates remain at protocol review.
 
 Choose the next comparison according to the question it answers.
 

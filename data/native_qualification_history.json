@@ -2520,6 +2520,7 @@
         "docs/improvement-plan.md",
         "tests/test_development_plan_report.py",
         "tests/test_package_skills.py",
+        "tools/_trial_transcript.py",
         "tools/report_development_plan.py"
       ]
     },
@@ -3236,6 +3237,7 @@
       "superseded_sources": [
         "docs/development-status.md",
         "included/improved/skills/property-testing-current/SKILL.md",
+        "tools/_trial_transcript.py",
         "tools/qualify_native_trial_boundary.py",
         "tools/run_swe_skills_trial.py"
       ]
@@ -3270,7 +3272,8 @@
         "sha256": "6610c433949030f8396c600d7cd088bc7a518962d5eed7464abbe568f0212388"
       },
       "superseded_sources": [
-        "tools/_trial_context.py"
+        "tools/_trial_context.py",
+        "tools/_trial_transcript.py"
       ]
     },
     {
@@ -3428,7 +3431,8 @@
         "sha256": "348fd98a70c87c3ab8fdb8a58a7fabdf6181f9604e14c57192e1eb111463d9ea"
       },
       "superseded_sources": [
-        "data/improved_skills_manifest.json"
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/property-testing-current/SKILL.md"
       ]
     },
     {
@@ -3626,6 +3630,28 @@
       },
       "superseded_sources": [
         "AGENTS.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/testgeneval.md",
+        "tests/test_pytest_feedback.py",
+        "tools/validate_intact_test_runs.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/python-and-api-contracts/review.json",
+        "sha256": "fcbfc94f74105cb320e1cc576750aabc79d1605d1e5e4634c2d3174582bb9ffe"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/catalog-manifest-validation/review.json",
+        "sha256": "4a2b73a958cd20b298e43d2e5fdee03205962c16c20ab555423a5614a2d00929"
+      },
+      "superseded_sources": [
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/testgeneval.md",

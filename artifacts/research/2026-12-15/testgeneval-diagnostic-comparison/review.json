@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "e99490480860f4d6e31e7970166be866c2a48a5f",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "38c9549375027c9fe4f8eb674a0d6b653b0489e03e325e13f2bcd794635558b9",
+    "docs/development-status.md": "32a0a49533c56f6ac7fa7cd2700b0374d2e531d035e6ee5987b59bc84d3edf3f",
+    "docs/improvement-plan.md": "4f66dba233621cacbc02e2a3f418394a0e52e1cbe1d9651986fa03516bf12a9b",
+    "docs/testgeneval.md": "c3ccd1cb4ac806fe6ae071643b6a2a5778fca804364b91dbab940f98d26f8787",
+    "included/improved/skills/property-testing-current/SKILL.md": "15b320324cc816150ad7e346a803eafee984dc673aae0c6076973bdae5c2a60e",
+    "tests/test_pytest_feedback.py": "77366ae7e599f95d2801103add98a372294e9934b2399598966d13c13c4cd145",
+    "tests/test_trial_transcript.py": "e0073cb046ca3967571cc507d05a3cd8c8f17eb795af8fdcd1803745872fe54e",
+    "tools/_trial_transcript.py": "4dd719596788b0a49bfee9c7d42204fe46519b16ed28ca8a1da4336fafec32a2",
+    "tools/validate_intact_test_runs.py": "4233e1deb071d3d43e0914e78f01459ea2f4582789aba9f6124098cc7abb2d7a"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/validate_intact_test_runs.py",
+      "first_line": 89,
+      "last_line": 264,
+      "sha256": "4233e1deb071d3d43e0914e78f01459ea2f4582789aba9f6124098cc7abb2d7a"
+    },
+    {
+      "path": "tests/test_pytest_feedback.py",
+      "first_line": 1,
+      "last_line": 302,
+      "sha256": "77366ae7e599f95d2801103add98a372294e9934b2399598966d13c13c4cd145"
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/SKILL.md",
+      "first_line": 1,
+      "last_line": 92,
+      "sha256": "15b320324cc816150ad7e346a803eafee984dc673aae0c6076973bdae5c2a60e"
+    },
+    {
+      "path": "tools/_trial_transcript.py",
+      "first_line": 1,
+      "last_line": 104,
+      "sha256": "4dd719596788b0a49bfee9c7d42204fe46519b16ed28ca8a1da4336fafec32a2"
+    },
+    {
+      "path": "tests/test_trial_transcript.py",
+      "first_line": 1,
+      "last_line": 32,
+      "sha256": "e0073cb046ca3967571cc507d05a3cd8c8f17eb795af8fdcd1803745872fe54e"
+    }
+  ],
+  "artifacts": {
+    "REPRODUCE.md": "b5257e7b9efd5e80d2c5fa6c20f7a629fafa48ab74bf7c9febe6289e2e77ece1",
+    "completion.json": "12c0a7c72e9997d6432925fe9917c2023fbef7e09c2ec90a29057e9d44f51ce8",
+    "observations.json": "3adbb9607e4e491a890ff00e888945723d08767f0b401ec60e3e6f3e2ddec7d1",
+    "observer.py": "c7898f5343295496aff63340f6da3157e2d5992eadbc38195900d556ba2aecb1",
+    "protocol.md": "6698caa63dbe397a7ec45d07fac01d38340ff6d4e23b1133fd0fb3eb5c3038b8",
+    "study-registration.json": "2366514fe6b4ba1ba287824b7effbf24427fc0dafffba37895a6fbf076f3870f",
+    "trial.zip": "e8aeaaf13baf7203295936e9ecde897970889bc7bf6f14e2b4a979186a74b329",
+    "verify.py": "32881e0e7ec9289aefebf8837b07fd63f2b3c83ed37ab5e562f9bc7064c69c85"
+  },
+  "scope": "Numeric versus excerpt feedback on four previously observed TestGenEval Lite drafts. Functional controls for checking the sensitivity of revised tests to faults.",
+  "trial": {
+    "scheduled": 24,
+    "completed": 24,
+    "applicable": 16,
+    "recovered": 0,
+    "model": "qwen3.5:9b",
+    "executable_drafts": 3,
+    "measurable_revisions": 15,
+    "comparison": "Seven numeric and nine excerpt responses could be applied. Three pvlib edits retained a detection. No new detection demonstrated. Pairings reuse four projects. No untouched evaluation, signed-in result or superiority claim."
+  },
+  "controls": {
+    "platform": "Windows x64",
+    "focused_tests": 40,
+    "passed": 40,
+    "command": "python -m pytest -q -n 0 tests/test_intact_test_runs.py tests/test_pytest_feedback.py",
+    "method": "Two revisions fix the same incorrect expectation. Both pass the reference and preserve the original passes. Only one still detects the incorrect quotient for a negative input. The observer rejects rosters with exclusions, setup or collection errors and mismatched identities in either direction.",
+    "replay": "The maintained detector agreed with the registered method on all 18 measurable reference and fault pairs. Archived submissions are data only."
+  },
+  "research": {
+    "url": "https://www.anthropic.com/research/property-based-testing",
+    "provider": "0.9.6+catalog.portable1",
+    "native_sha256": "b8b36c78f79bf1fa4a5e6c53f7ee1dfa3e17fc382073816ca047eb0c555dfd8b",
+    "status": 200,
+    "scope": "When a property fails investigate the test and the implementation. For a passing property check whether it constrains behavior. No external results transfer to the skill."
+  },
+  "limitations": "The study used the earlier experimental repair prompt. The revised property testing overlay remains unbenchmarked. Functional controls validate the measurement method only.",
+  "transcript_controls": {
+    "prior_failures": 3,
+    "checks_passed": 123,
+    "command": "python -m pytest -q -n 0 tests/test_trial_transcript.py tests/test_development_plan_report.py tests/test_intact_test_runs.py tests/test_benchmark_artifacts.py",
+    "result": "The shared JSON reader accepted overflowing exponent tokens as infinities. It now rejects them in both complete records and final events without a line terminator. Finite float boundaries, large integers, signed zero, duplicate keys and truncated event handling have regression tests."
+  },
+  "transfer_controls": "Two endpoint tests expose independent defects. Fixing one leaves the complete file failing. Separate function and whole-file observations identify the same relevant test for each correction. This is a local measurement control, not a publisher run.",
+  "protocol_sources": [
+    {
+      "url": "https://arxiv.org/abs/2605.15229",
+      "provider": "0.9.6+catalog.portable1",
+      "native_sha256": "59f235ca1a69742709eec038a069498cfe25053ccc97048d7d5a29546e286f2f",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ElliotXinqiWang/PBTbench/30f586d991d87421ea761b04debb2d8260abbc9d/README.md",
+      "provider": "0.9.6+catalog.portable1",
+      "native_sha256": "e3b30b2ce144cb3d6c8f6d55251be9d5edc2b814f1e24f8b52f97c272d7db3d8",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/IBM/SWE-PBT/da29672b6ad3ba5f5e1abc52ac60c79a031aa0be/README.md",
+      "provider": "0.9.6+catalog.portable1",
+      "native_sha256": "61c9c4093826d73cfff3c44dd4c75f9ccf77113dcc2b28ff0f5eb81c2d3b3b7b",
+      "status": 200
+    }
+  ]
+}

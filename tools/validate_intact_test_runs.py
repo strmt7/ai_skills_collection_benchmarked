@@ -206,6 +206,35 @@ def _item_phases(report: Record) -> dict[str, tuple[str, ...]]:
     return outcomes
 
 
+def _executed_items(report: Record) -> dict[str, tuple[str, ...]]:
+    require(
+        report["outcome"] in {"clean", "failed", "passed_with_exclusions", "no_passes"} and report["selected"] > 0,
+        "No execution",
+    )
+    require(
+        not report["deselected"] and not any(k.startswith("collection.") for k in report["events"]),
+        "Partial roster",
+    )
+    return _item_phases(report)
+
+
+def fault_detections(reference: Record, altered: Record) -> list[str]:
+    """Return item IDs that passed before fault injection and failed afterwards.
+
+    Supply reconciled runs of identical tests against a separately verified
+    reference and single fault. This measures sensitivity to that change only.
+    Reject incomparable runs so missing evidence cannot become zero detections.
+    A failure on both versions supplies no evidence of detection.
+    """
+    before, after = _executed_items(reference), _executed_items(altered)
+    require(before.keys() == after.keys(), "Fault changed the test roster")
+    for phases in (before, after):
+        require(
+            all(events in (_PASS, _FAIL) for events in phases.values()), "Fault pair has exclusions or fixture errors"
+        )
+    return sorted(key for key, events in before.items() if events == _PASS and after[key] == _FAIL)
+
+
 def compare_items(before: Record, after: Record) -> Record:
     """Compare two reconciled executions of the same draft path by pytest node identity.
 
@@ -217,17 +246,7 @@ def compare_items(before: Record, after: Record) -> Record:
     never passed. Only opposite call outcomes with clean fixtures qualify
     as new call failures and repairs.
     """
-    for report in (before, after):
-        require(
-            report["outcome"] in {"clean", "failed", "passed_with_exclusions", "no_passes"} and report["selected"] > 0,
-            "No execution",
-        )
-        require(
-            not report["deselected"] and not any(k.startswith("collection.") for k in report["events"]),
-            "Partial roster",
-        )
-
-    previous, current = _item_phases(before), _item_phases(after)
+    previous, current = _executed_items(before), _executed_items(after)
     passed = {key for key, events in previous.items() if events == _PASS}
     now = {key for key, events in current.items() if events == _PASS}
     return {

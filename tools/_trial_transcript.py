@@ -3,11 +3,29 @@
 from __future__ import annotations
 
 import json
+import math
 from typing import Any
 
 
+def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def _finite_float(value: str) -> float:
+    # Standard exponents can overflow even when the token is valid JSON.
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("non-finite JSON number")
+    return number
+
+
 def strict_json(text: str | bytes | bytearray) -> Any:
-    """Decode JSON with unique object keys and standard number literals.
+    """Decode JSON with unique object keys and finite numeric values.
 
     Parameters
     ----------
@@ -22,23 +40,14 @@ def strict_json(text: str | bytes | bytearray) -> Any:
     Raises
     ------
     ValueError
-        If the input contains invalid syntax, duplicate keys, nonstandard
-        number literals, or nesting beyond the parser limit.
+        If the input contains invalid syntax, duplicate keys, non-finite
+        or overflowing numbers, or nesting beyond the parser limit.
     """
 
-    def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-        result: dict[str, Any] = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError("duplicate JSON key")
-            result[key] = value
-        return result
-
-    def reject_constant(value: str) -> None:
-        raise ValueError("non-finite JSON number")
-
     try:
-        return json.loads(text, object_pairs_hook=unique_object, parse_constant=reject_constant)
+        return json.loads(
+            text, object_pairs_hook=_unique_object, parse_constant=_finite_float, parse_float=_finite_float
+        )
     except RecursionError as exc:
         raise ValueError("JSON nesting exceeds the parser limit") from exc
 

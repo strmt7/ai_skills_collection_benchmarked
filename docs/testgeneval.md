@@ -108,6 +108,15 @@ Each independent control caught its fault. Only the pvlib draft and its
 four applicable revisions demonstrated detection. The other revisions
 showed no new detection. The experimental guidance remains unproven.
 
+## Did showing the failing lines help?
+
+The [diagnostic comparison](../artifacts/research/2026-12-15/testgeneval-diagnostic-comparison/REPRODUCE.md)
+repeated 12 numeric requests and paired each with a request showing up to
+five lines from the submitted file. The model returned seven applicable
+edits with numeric feedback and nine with the excerpt. Neither condition
+repaired a target. One excerpt edit stopped 35 previous passes from running.
+The study reused the same four projects. It cannot establish transfer.
+
 ## Check what changed in a test revision
 
 Run the original and revised files at the same path under the same pytest
@@ -133,3 +142,22 @@ and teardown count toward `new_call_failures` or `repaired_calls`. Review
 fixture errors, exclusions and removed tests separately before accepting a
 repair. Partial collection or deselection prevents a full comparison.
 The default observer keeps aggregate counts and bounded failure samples.
+
+## Did the revision preserve defect detection?
+
+A test can keep its name and pass after its main assertion disappears.
+In a separate project copy, introduce one independently specified defect.
+Verify that a known witness passes on the reference and fails for the
+expected reason after the change. Check that an unrelated case still passes.
+Keep the defect and witnesses outside the model's inputs.
+
+For each test version, run the identical file in both environments. Keep
+paths, dependencies, fixtures and seeds fixed. After reconciling the two
+observations, call `fault_detections(reference, altered)`. The return value
+contains the IDs of passing calls that failed with the fault. An empty list
+means no observed detection. Changed rosters, collection problems, exclusions
+and fixture errors raise `ValueError`. Report these as unmeasured.
+
+Compare those IDs across test versions. Investigate lost detections even
+if the total is unchanged. Check the cause of each transition before
+attributing it to the defect. One fault cannot characterize a whole suite.

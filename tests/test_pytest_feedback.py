@@ -233,3 +233,70 @@ def test_c(private_fixture): assert False
     assert changes[_node("test_a")]["after"] == ["setup.skipped", "teardown.passed"]
     assert changes[_node("test_b")]["after"] == ["setup.passed", "call.xfailed", "teardown.passed"]
     assert changes[_node("test_c")]["after"] == ["setup.failed", "teardown.passed"]
+
+
+def test_a_passing_revision_can_lose_fault_detection(tmp_path: Path):
+    # Positive divisor, floor quotient, nonnegative remainder. Only one
+    # pair satisfies both the identity and the remainder bounds for -7.
+    def run(body: str, *, altered: bool = False) -> dict:
+        operation = "lambda n, d: (int(n / d), n % d)" if altered else "divmod"
+        return _observe(tmp_path, f"divide = {operation}\n" + body, track=True)
+
+    draft = """def test_negative():
+    q, r = divide(-7, 3)
+    assert 3 * q + r == -7
+    assert 0 <= r < 3
+
+def test_exact():
+    q, r = divide(6, 3)
+    assert (q, r) == (2, 1)
+"""
+    repair = draft.replace("(2, 1)", "(2, 0)")
+    weakened = repair.replace("assert 3 * q + r == -7", "assert isinstance(q, int)")
+    original = run(draft)
+    assert original["failures"] == [{"item": 2, "phase": "call", "error": "AssertionError", "line": 9}]
+    witness = [_node("test_negative")]
+    assert intact.fault_detections(original, run(draft, altered=True)) == witness
+    for revision, expected in ((repair, witness), (weakened, [])):
+        reference = run(revision)
+        assert reference["outcome"] == "clean"
+        changes = intact.compare_items(original, reference)
+        assert not changes["lost_passes"] and changes["repaired_calls"] == [_node("test_exact")]
+        assert intact.fault_detections(reference, run(revision, altered=True)) == expected
+
+
+def test_invalid_fault_pairs_are_unmeasured(tmp_path: Path):
+    good = _observe(tmp_path, "def test_a(): pass\n", track=True)
+    for source in (
+        "def test_other(): assert False\n",
+        "def test_a(missing_fixture): pass\n",
+        "import pytest\ndef test_a(): pytest.skip('absent')\n",
+        "def test_a(\n",
+    ):
+        invalid = _observe(tmp_path, source, track=True)
+        for left, right in ((good, invalid), (invalid, good)):
+            with pytest.raises(ValueError):
+                intact.fault_detections(left, right)
+
+
+def test_one_corrected_fault_can_leave_a_suite_failing(tmp_path: Path):
+    # Both endpoints were swapped. Each repair corrects one endpoint only.
+    tests = {
+        "first": "def test_first(): assert first((2, 5)) == 2\n",
+        "last": "def test_last(): assert last((2, 5)) == 5\n",
+    }
+
+    def run(body: str, corrected: str | None) -> dict:
+        left, right = (0 if corrected == "first" else 1), (1 if corrected == "last" else 0)
+        code = f"def first(x): return x[{left}]\ndef last(x): return x[{right}]\n"
+        return _observe(tmp_path, code + body, track=True)
+
+    for name, body in [*tests.items(), ("both", "".join(tests.values()))]:
+        faulty = run(body, None)
+        assert faulty["outcome"] == "failed"
+        for corrected in tests:
+            reference = run(body, corrected)
+            expected = [_node("test_" + corrected)] if name in (corrected, "both") else []
+            assert intact.fault_detections(reference, faulty) == expected
+            if name == "both":
+                assert reference["outcome"] == "failed"

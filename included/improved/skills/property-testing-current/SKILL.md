@@ -1,6 +1,6 @@
 ---
 name: property-testing-current
-description: Design, review, or debug property-based tests for parsers, codecs, normalization, numeric algorithms, collections, or controlled stateful workflows. Use when generated inputs and independent behavioral contracts can expose meaningful defects; preserve the project's existing library and runner.
+description: Design, review or debug property-based tests. Use for generated inputs, shrinking counterexamples, stateful models, oracle design, or checking whether a revised property still exposes a defect. Keep the project's library and runner.
 license: CC-BY-SA-4.0
 metadata:
   source: trailofbits/skills
@@ -9,90 +9,84 @@ metadata:
 
 # Properties that distinguish correct behavior
 
-Read the relevant contract, implementation and existing tests. Choose properties
-from external format rules, independently specified behavior or a simpler
-reference model. State the valid domain and expected error behavior separately.
-Use example tests for known regressions and exact format vectors alongside
-generated tests. Do not add a dependency, inverse API or production refactor
-solely to satisfy a testing template; make changes justified by the task.
+Start with the public contract and a nearby working test. State the valid
+domain and expected behavior for invalid inputs separately. Choose a property
+from an external rule, a known answer or a simpler independent model. Keep
+regression examples and exact format vectors alongside generated cases.
 
-## Establish one working case
+## If a test already fails
 
-Trace one public call from a nearby test through the installed API. Check the
-import, argument types, result shape, units and side effects. Write a complete
-test with a known answer. When execution is available, collect and run it
-before varying the inputs. If setup fails, isolate the first failing call and
-check the fixture against the contract. Keep valid failures visible.
+1. Reproduce the same failing case in isolation. Follow the reported test
+   through helpers and fixtures to the first incorrect value. Check the
+   actual inputs, units, result shape and side effects. An identical assertion
+   elsewhere may belong to a passing case.
+2. Shrink the input or operation sequence while preserving the original
+   failure and its preconditions. Replay it from fresh state. If it fails
+   only in a suite, isolate the preceding operations or shared state.
+3. Derive the expected result independently. If the implementation violates
+   the contract, keep the failing example and fix the implementation when
+   in scope. If the generator, fixture or expectation is wrong, correct that
+   cause. Never copy the observed value into the expectation to make it pass.
+   If the contract is ambiguous, show the competing interpretations and the
+   smallest example that distinguishes them.
+4. Rerun the example and the complete test file. Compare the cases that
+   actually ran, including earlier passes. Check that the revised assertions
+   still reject a known wrong outcome. Explain any lost detection or new skip.
 
-## Check the oracle before increasing the budget
+## Establish a useful property
 
-Ask which plausible wrong implementation each assertion rejects. Exercise
-representative mutants or explicit wrong-outcome fixtures when valuable. An
-independent simple expression can be a valid oracle even when it resembles the
-implementation; comparing an expression with itself cannot constrain it.
+For new tests, collect and run one complete known case before expanding the
+domain. Verify the installed API and argument types. Avoid adding dependencies,
+inverse APIs or production changes solely to fit a template.
 
-Property strength depends on the contract. Roundtrips can hide defects shared
-by both directions; add independently known encodings or an external decoder
-when interoperability matters. Idempotence accepts constant output; add content
-preservation or semantic examples. Sorting needs order and multiset preservation,
-including duplicate counts. Do not rank every roundtrip above every invariant.
+Ask which plausible defect each assertion rejects. Try a representative
+incorrect result or controlled mutation when useful. A simple independent
+expression can resemble the implementation. Comparing a result to itself
+proves nothing. Check whether a reference shares the same algorithm or
+differs in overflow, normalization or supported inputs.
 
-Check reference independence and supported input semantics. A reference can
-share a bug, omit overflow or normalization rules, or disagree intentionally
-with the target. Record those limits rather than scoring either implementation
-as correct by default.
+- Roundtrips can hide shared encoder and decoder errors. Include a known
+  encoding or an external decoder for interoperability.
+- Constant output can be idempotent. Check content or semantics too.
+- Sorting needs both ordering and preservation of each value's multiplicity.
 
 ## Generate the relevant domain
 
-Use direct constraints and compositional strategies for valid inputs; generate
-invalid inputs separately for validation/error contracts. Reserve filtering or
-assumptions for conditions difficult to construct directly. Keep health checks
-enabled and report exhausted or unsatisfiable generation as failure, not a pass
-or a low-priority warning.
+Construct valid inputs directly. Reserve filtering for constraints difficult
+to express by construction. Generate invalid cases separately. Keep health
+checks enabled and report exhausted or unsatisfiable generation as failure.
+Never narrow the domain to exclude a real defect.
 
-Match numeric bounds, Unicode/surrogate rules, collection types, duplicate
-semantics and size/depth limits to the contract. Use full-match regex generation
-when the entire value must match. Include boundary and regression examples.
-Avoid restricting inputs merely because they reproduce a real defect.
+Match numeric bounds, Unicode and surrogate rules, collection types, duplicate
+semantics and size or depth limits to the contract. Use full-match generation
+when a regex must match the entire value. Include boundary cases.
 
-Generate relationships deliberately. Independent values can miss ties, shared
-prefixes, overlapping intervals and repeated operations. Draw one value from
-another when the property depends on their relationship. Keep unrelated draws
-and explicit boundary cases too. Check which combinations actually ran before
-raising the example count. See the [bounded search example](references/controls.md#bounded-search).
+Draw related values deliberately to exercise ties, shared prefixes, overlap
+and repeated operations. Keep independent draws too. Check which combinations
+ran before raising the budget. See the [bounded search example](references/controls.md#bounded-search).
 
-For controlled stateful systems, generate operation sequences against a small
-independent model. Start the implementation and model afresh for every example.
-Compare outcomes and observable state after each operation, including rejected
-operations whose contract preserves state. Capture pre-state or earlier return
-values when checking in-place APIs or snapshot guarantees. Isolate network,
-filesystem and database effects in owned fixtures.
+For stateful tests start the implementation and model afresh per example.
+Compare outcomes and observable state after each step, including rejections
+that must preserve state. Snapshot inputs before in-place operations. Retain
+earlier results when checking snapshot guarantees. Isolate network, filesystem
+and database effects in owned fixtures.
 
-With Hypothesis and pytest, a function-scoped fixture is shared by the generated
+With Hypothesis and pytest a function-scoped fixture is shared by the generated
 examples of one test. Create mutable state inside each example or state machine
 and keep fixture-lifetime health checks enabled.
 
 ## Reproduce and report
 
-Pin library and runtime identities. Choose example counts, sequence lengths and
-external time/resource bounds based on the actual workload. A seed controls
-generation; it does not request more examples. Removing an example deadline
-does not provide process-level protection against hangs.
+Choose example counts, sequence lengths and external resource bounds for the
+workload. A seed controls generation. It cannot request more examples. Removing
+an example deadline leaves process-level timeouts as a separate responsibility.
 
-Save minimized inputs or operation sequences as explicit regression cases.
-Keep database entries, failure blobs, or seed and replay path with the original
-test and library version. Use independent example stores for comparative runs.
-A replay-only run with no applicable examples exercises zero generated cases.
+Save minimized examples as explicit regressions. Keep replay data with the
+original test, runtime and library versions. Use independent example stores
+for comparisons. A replay-only run without matching cases exercises zero
+generated examples. Control randomness, clocks and shared state.
 
-Control clocks, randomness and shared state. Classify failures as implementation,
-oracle/strategy, infrastructure or unresolved contract, with evidence. Investigate
-flaky outcomes and honor supported platform contracts.
-
-Run the entire submitted test file, including the original regressions. Confirm
-that intended cases were collected and assertions ran. A passing subset can
-hide broken imports, setup errors, skipped checks or failing examples. When
-execution is unavailable, state which assumptions still need a run.
-
-Report executed domain and budget, failed/skipped/not-run work, actual versions
-and retained counterexamples. Scope conclusions to the explored inputs and
-observed failures. See [qualified controls and replay guidance](references/controls.md).
+Report the executed domain, budget, versions, failures, exclusions and
+unexecuted work. Investigate flaky outcomes on supported platforms. If
+execution is unavailable, state what needs verification. Limit conclusions
+to observed behavior. See [qualified controls and replay guidance](references/controls.md).
