@@ -758,8 +758,21 @@ needs discovery. Disabling one entry leaves other enabled user skills available.
 
 ### Check that the comparison changes only the intended instructions
 
-Run `qualify_trial_context.py --check --output <context-output> --json`
-after capture. Use the same CLI and checkout as the original run. The check
+To capture the five anonymous requests on Windows, set `$cli`, `$python` and
+`$git` to the verified executables for the study. Set `$cliRoot` to the pinned
+`runtime_root` under the admitted CLI package and `$output` to a new absolute
+directory under this checkout's `.venv`. Keep the CLI and Python runtime
+directories separate from the subject workspace and controller home.
+
+```powershell
+./dev.ps1 python tools/qualify_trial_context.py --cli $cli --python $python --git $git `
+  --readable-root $cliRoot --readable-root (Split-Path -Parent $python) --output $output --json
+if ($LASTEXITCODE) { throw "Context capture failed" }
+./dev.ps1 python tools/qualify_trial_context.py --check --output $output --json
+if ($LASTEXITCODE) { throw "Context verification failed" }
+```
+
+Use the same CLI and checkout as the original run. The check
 rereads the native requests and compares the recorded specification with
 the one defined by the controller. A changed specification requires a new
 qualification.
@@ -857,9 +870,24 @@ A passing run reports four `transient_changes_rejected`, three
 names under `global_changes_rejected`. A signal from the wrong directory,
 a failed setup, a wait error or a failed handle close invalidates the test.
 
-Check `discovered_outside_watched_trees` before interpreting a pass. It counts
-entries outside the fixture trees, including disabled ones. The controller
-does not open those files or monitor their directories. Two identical
+Inspect these fields together before interpreting a pass.
+
+| Field | What it measures |
+| --- | --- |
+| `discovered_outside_watched_trees` | All entries outside the disposable trees, including disabled ones |
+| `outside_by_scope` | External entries reported by the CLI under user or repository scope |
+| `outside_enabled_before_controls` | External entries active in the original listing |
+| `outside_enabled_with_controls` | External entries still active after disabling the listed skills. A passing control requires zero. |
+
+When adding fixtures, the controller checks which external entries are enabled.
+A matching total can conceal one skill replacing another. The report omits
+names and paths. The pinned CLI's [user discovery rules](https://github.com/openai/codex/blob/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/ext/skills/src/host_roots.rs)
+include both a configuration location and a home-directory location. A temporary
+profile can therefore still see external entries. Keep shared user directories
+unchanged. For an independent comparison, use an isolated runner and verify
+its discovery sources separately. See the [native replay results](../artifacts/research/2026-12-15/native-paths-and-skill-activation/review.json).
+
+The controller does not open external skill files or monitor their directories. Two identical
 listings cannot exclude temporary changes there. A zero count also cannot
 exclude a location that was empty when listed. A directory notification
 can arrive after the check when a writer remains open. The read handles

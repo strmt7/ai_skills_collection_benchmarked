@@ -842,7 +842,6 @@
         "sha256": "0028d35d4f4f6e21376aa4a7ffb43afb777579feabae23f83f97a4f49c16f752"
       },
       "sources": [
-        "tools/_trial_collection_policy.py",
         "tools/_trial_collection_manifest.py",
         "tools/transfer_benchmark_submission.py",
         "tools/transfer_benchmark_topology.py",
@@ -2340,24 +2339,12 @@
       ]
     },
     {
-      "id": "native-fixture-resources",
-      "review": {
-        "path": "artifacts/research/2026-12-15/native-fixture-resources/review.json",
-        "sha256": "796ad471b919b237b6f61fd78ba857d937218fb7b91e1f9c49bf551e7b08b02e"
-      },
-      "sources": [
-        "tests/test_skill_inventory.py",
-        "tools/qualify_skill_inventory.py"
-      ]
-    },
-    {
       "id": "interrupted-trial-transcripts",
       "review": {
         "path": "artifacts/research/2026-12-15/interrupted-trial-transcripts/review.json",
         "sha256": "472b73c70a1104ad0cb0c85df5039786000c840fafa3d47118dbacb9565e1b5b"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "tests/test_trial_transcript.py",
         "tools/_trial_transcript.py"
       ]
@@ -2374,7 +2361,23 @@
         "tests/test_swe_pbt_cohort.py",
         "tools/check_swe_pbt_cohort.py"
       ]
+    },
+    {
+      "id": "native-paths-and-skill-activation",
+      "review": {
+        "path": "artifacts/research/2026-12-15/native-paths-and-skill-activation/review.json",
+        "sha256": "e7b44e50e5fb75b55e744c72ad7e5fc6ba8bf87bb8ccb5517648ece9db270b58"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tests/test_trial_protocol.py",
+        "tools/_trial_collection_policy.py",
+        "tools/_trial_protocol.py",
+        "tools/_windows_directory_reader.py",
+        "tools/qualify_skill_inventory.py"
+      ]
     }
   ],
-  "history_sha256": "175915e1a786e521905587e02d7693e228e49612f4d48ed85aabe1877a602d20"
+  "history_sha256": "bb0f770f994e1880b04d2ead1a952f1d269971439e17098ae921abde3dd5696e"
 }

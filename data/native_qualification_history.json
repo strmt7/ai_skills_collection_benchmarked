@@ -46,9 +46,11 @@
         "tools/_trial_collection_policy.py",
         "tools/_trial_context.py",
         "tools/_trial_execution_evidence.py",
+        "tools/_trial_protocol.py",
         "tools/_trial_signin.py",
         "tools/_trial_transcript.py",
         "tools/_windows_appcontainer.py",
+        "tools/_windows_directory_reader.py",
         "tools/_windows_storage_budget.py",
         "tools/_windows_trial_process.py",
         "tools/check_native_trial_readiness.py",
@@ -81,9 +83,11 @@
         "tools/_trial_collection_policy.py",
         "tools/_trial_context.py",
         "tools/_trial_execution_evidence.py",
+        "tools/_trial_protocol.py",
         "tools/_trial_signin.py",
         "tools/_trial_transcript.py",
         "tools/_windows_appcontainer.py",
+        "tools/_windows_directory_reader.py",
         "tools/_windows_storage_budget.py",
         "tools/_windows_trial_process.py",
         "tools/check_native_trial_readiness.py",
@@ -1246,6 +1250,7 @@
         "tests/test_transfer_benchmark_topology.py",
         "tools/_trial_collection_manifest.py",
         "tools/_trial_collection_policy.py",
+        "tools/_trial_protocol.py",
         "tools/_trial_transcript.py",
         "tools/transfer_benchmark_submission.py",
         "tools/transfer_benchmark_topology.py"
@@ -1276,6 +1281,7 @@
         "tests/test_transfer_benchmark_topology.py",
         "tools/_trial_collection_manifest.py",
         "tools/_trial_collection_policy.py",
+        "tools/_trial_protocol.py",
         "tools/_trial_transcript.py",
         "tools/transfer_benchmark_submission.py",
         "tools/transfer_benchmark_topology.py"
@@ -1831,7 +1837,8 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/documentation-guide.md"
+        "docs/documentation-guide.md",
+        "tools/_trial_collection_policy.py"
       ]
     },
     {
@@ -3237,6 +3244,8 @@
       "superseded_sources": [
         "docs/development-status.md",
         "included/improved/skills/property-testing-current/SKILL.md",
+        "tools/_trial_collection_policy.py",
+        "tools/_trial_protocol.py",
         "tools/_trial_transcript.py",
         "tools/qualify_native_trial_boundary.py",
         "tools/run_swe_skills_trial.py"
@@ -3272,7 +3281,9 @@
         "sha256": "6610c433949030f8396c600d7cd088bc7a518962d5eed7464abbe568f0212388"
       },
       "superseded_sources": [
+        "tools/_trial_collection_policy.py",
         "tools/_trial_context.py",
+        "tools/_trial_protocol.py",
         "tools/_trial_transcript.py"
       ]
     },
@@ -3710,7 +3721,9 @@
         "sha256": "796ad471b919b237b6f61fd78ba857d937218fb7b91e1f9c49bf551e7b08b02e"
       },
       "superseded_sources": [
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_skill_inventory.py"
       ]
     },
     {
@@ -3720,6 +3733,15 @@
       },
       "superseded_sources": [
         "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/interrupted-trial-transcripts/review.json",
+        "sha256": "472b73c70a1104ad0cb0c85df5039786000c840fafa3d47118dbacb9565e1b5b"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md"
       ]
     }
   ]

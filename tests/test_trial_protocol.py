@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -68,8 +71,6 @@ def test_cache_specific_task_must_explicitly_capture_its_cache_directory(protoco
 
 
 def test_matched_declaration_is_data_only(protocol, monkeypatch):
-    import subprocess
-
     monkeypatch.setattr(subprocess, "Popen", lambda *args, **kwargs: pytest.fail("unexpected process"))
     validate_declaration(protocol, "candidate")
 
@@ -203,3 +204,22 @@ def test_unknown_condition_and_duplicate_repetition_cannot_start_trials(protocol
     protocol["planned_order"][1]["repetition"] = 1
     with pytest.raises(ValueError, match="distinct positive repetition"):
         validate_declaration(protocol)
+
+
+def test_directory_and_path_readers_do_not_load_trial_providers() -> None:
+    """Check cold imports in a clean interpreter, independent of the order of the test suite."""
+    probe = """
+import sys
+import _windows_directory_reader as directory
+assert "_trial_protocol" not in sys.modules
+from _trial_protocol import relative_path
+assert relative_path is directory.relative_path
+assert relative_path("src/input.txt", workspace=True) == "src/input.txt"
+assert "_trial_provider" not in sys.modules and "_trial_signin" not in sys.modules
+"""
+    subprocess.run(
+        [sys.executable, "-E", "-s", "-S", "-B", "-c", probe],
+        cwd=Path(__file__).resolve().parents[1] / "tools",
+        check=True,
+        timeout=15,
+    )

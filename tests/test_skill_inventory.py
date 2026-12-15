@@ -418,6 +418,7 @@ def test_catalog_separates_external_namesakes_and_matches_whole_components(tmp_p
     listing = probe.inventory(result(project, skills), project, roots=(root,))
     assert listing.names == ("example",)
     assert listing.owned == ((0, "skills/example/SKILL.md"),) and len(listing.outside) == 2
+    assert listing.outside_counts() == {"repo": 1, "user": 1}
     assert "shared" not in repr(listing)
     with pytest.raises(probe.InventoryChanged):
         listing.require_disabled(probe.inventory(result(project, skills), project, roots=(project,)))
@@ -492,6 +493,34 @@ def test_only_declared_fixtures_may_change_between_replays(tmp_path):
     ):
         with pytest.raises(probe.InventoryChanged):
             original.require_fixtures(capture(*items), {"added"})
+
+
+@pytest.mark.parametrize("swap_fixture", [False, True])
+def test_fixture_admission_detects_activation_swaps_even_with_matching_totals(tmp_path, swap_fixture):
+    root = tmp_path / "workspace/.codex"
+
+    def capture(*items):
+        return probe.inventory(result(tmp_path, list(items)), tmp_path, roots=(root,))
+
+    first = skill(tmp_path / "shared-a", enabled=True)
+    second = skill(tmp_path / "shared-b")
+    fixture = skill(root / "skills", "added", scope="repo", enabled=True)
+    original = capture(first, second)
+    frozen = capture(second, fixture, first)
+    original.require_fixtures(frozen, {"added"})
+    assert frozen.outside_counts() == {"user": 2, "repo": 0}
+    assert len(frozen.outside_enabled) == 1
+    changed = capture(
+        dict(first, enabled=swap_fixture),
+        dict(second, enabled=True),
+        dict(fixture, enabled=not swap_fixture),
+    )
+    assert changed.enabled == frozen.enabled
+    assert changed.fingerprint == frozen.fingerprint
+    with pytest.raises(probe.InventoryChanged):
+        original.require_fixtures(changed, {"added"})
+    frozen.require_disabled(capture(dict(first, enabled=False), second, dict(fixture, enabled=False)))
+    assert not list(tmp_path.iterdir())
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Native file sharing")

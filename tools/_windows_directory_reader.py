@@ -8,8 +8,7 @@ from ctypes import wintypes
 from dataclasses import dataclass
 from typing import Any
 
-from _trial_collection_policy import ROOT_EXCLUSIONS, collection_policy, excluded_directory
-from _trial_protocol import relative_path
+from _trial_collection_policy import ROOT_EXCLUSIONS, collection_policy, excluded_directory, relative_path
 from _windows_appcontainer import last_error, win_error
 from _windows_submission_reader import WorkspaceReader
 

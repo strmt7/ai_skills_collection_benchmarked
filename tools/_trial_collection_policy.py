@@ -1,7 +1,9 @@
-"""Frozen resource limits and scope rules for a task workspace capture."""
+"""Portable path identities, resource limits and scope rules for task workspaces."""
 
 from __future__ import annotations
 
+import re
+from pathlib import PurePosixPath
 from typing import Any
 
 BOUNDS = {
@@ -128,3 +130,29 @@ def scope_allows(relative: str, scopes: list[str]) -> bool:
     return any(
         name.startswith(scope.casefold()) if scope.endswith("/") else name == scope.casefold() for scope in scopes
     )
+
+
+def relative_path(value: Any, *, workspace: bool = False) -> str:
+    """Require canonical paths with the same file identity on supported hosts."""
+    if not isinstance(value, str) or not value or "\\" in value:
+        raise ValueError("trial paths must be canonical relative POSIX paths")
+    path = PurePosixPath(value)
+    if (
+        not path.parts
+        or path.is_absolute()
+        or path.as_posix() != value
+        or any(part in {".", ".."} for part in path.parts)
+    ):
+        raise ValueError("trial paths must be canonical relative POSIX paths")
+    for part in path.parts:
+        if (
+            part.endswith((".", " "))
+            or any(ord(char) < 32 or char in '<>:"|?*' for char in part)
+            or re.fullmatch(
+                r"(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³])", part.split(".")[0].rstrip(), re.I
+            )
+        ):
+            raise ValueError("trial paths must have portable file identities")
+    if workspace and path.parts[0].casefold() in {".git", ".agents", ".codex", ".trial-profile", "agents.md"}:
+        raise ValueError("trial workspace paths must not introduce agent context or profiles")
+    return value

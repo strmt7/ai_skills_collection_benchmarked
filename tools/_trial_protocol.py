@@ -6,35 +6,8 @@ import re
 from pathlib import PurePosixPath
 from typing import Any
 
-from _trial_collection_policy import collection_policy, excluded_directory
+from _trial_collection_policy import collection_policy, excluded_directory, relative_path
 from _trial_declarations import declared_task_signatures
-from _trial_provider import validate_provider
-
-
-def relative_path(value: Any, *, workspace: bool = False) -> str:
-    """Require canonical paths with the same file identity on supported hosts."""
-    if not isinstance(value, str) or not value or "\\" in value:
-        raise ValueError("trial paths must be canonical relative POSIX paths")
-    path = PurePosixPath(value)
-    if (
-        not path.parts
-        or path.is_absolute()
-        or path.as_posix() != value
-        or any(part in {".", ".."} for part in path.parts)
-    ):
-        raise ValueError("trial paths must be canonical relative POSIX paths")
-    for part in path.parts:
-        if (
-            part.endswith((".", " "))
-            or any(ord(char) < 32 or char in '<>:"|?*' for char in part)
-            or re.fullmatch(
-                r"(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³])", part.split(".")[0].rstrip(), re.I
-            )
-        ):
-            raise ValueError("trial paths must have portable file identities")
-    if workspace and path.parts[0].casefold() in {".git", ".agents", ".codex", ".trial-profile", "agents.md"}:
-        raise ValueError("trial workspace paths must not introduce agent context or profiles")
-    return value
 
 
 def _identifier(value: Any) -> bool:
@@ -50,6 +23,9 @@ def validate_declaration(protocol: dict[str, Any], condition: str | None = None)
     if type(protocol.get("protocol_version")) is not int or protocol["protocol_version"] != 4:
         raise ValueError("new trials require exactly protocol version 4")
     if "provider" in protocol:
+        # Package and workspace readers also import relative_path through this module.
+        from _trial_provider import validate_provider
+
         validate_provider(protocol["provider"])
     declared_task_signatures(protocol)
     policy = collection_policy(protocol.get("collection_policy"))

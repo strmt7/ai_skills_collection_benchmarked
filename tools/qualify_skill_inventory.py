@@ -60,12 +60,18 @@ class Inventory:
     fingerprint: str
     enabled: int
     owned: tuple[tuple[int, str], ...] = ()
-    outside: tuple[str, ...] = ()
+    outside: tuple[tuple[str, str], ...] = ()
+    outside_enabled: frozenset[str] = frozenset()
+
+    def outside_counts(self) -> dict[str, int]:
+        """Aggregate external entries by admitted scope without publishing identities."""
+        return {scope: sum(source == scope for _, source in self.outside) for scope in ("user", "repo")}
 
     def require_fixtures(self, observed: Inventory, expected: set[str]) -> None:
         """Permit only the intended fixture additions to the original discovery."""
         if (
             observed.outside != self.outside
+            or observed.outside_enabled != self.outside_enabled
             or set(observed.names) != set(self.names) | expected
             or len(observed.owned) != len(expected)
             or observed.enabled != self.enabled + len(expected)
@@ -106,7 +112,7 @@ def inventory(result: dict[str, Any], workspace: Path, *, roots: tuple[Path, ...
     row = rows[0]
     if row.get("cwd") != str(workspace) or row.get("errors") != [] or not isinstance(row.get("skills"), list):
         raise ValueError("Unusable workspace inventory")
-    records: dict[Path, str] = {}
+    records: dict[Path, tuple[str, str, bool]] = {}
     names: set[str] = set()
     enabled = 0
     for skill in row["skills"]:
@@ -130,20 +136,30 @@ def inventory(result: dict[str, Any], workspace: Path, *, roots: tuple[Path, ...
         names.add(name)
         enabled += skill["enabled"]
         record = json.dumps({k: v for k, v in skill.items() if k != "enabled"}, sort_keys=True)
-        records[Path(path)] = hashlib.sha256(record.encode()).hexdigest()
-    fingerprint = hashlib.sha256("".join(sorted(records.values())).encode()).hexdigest()
+        records[Path(path)] = (hashlib.sha256(record.encode()).hexdigest(), skill["scope"], skill["enabled"])
+    fingerprint = hashlib.sha256("".join(sorted(digest for digest, _, _ in records.values())).encode()).hexdigest()
     # Store only relative paths inside disposable fixtures. Unrelated paths are
     # fingerprinted with the catalog but never opened or watched by the controller.
     owned = []
     outside = []
-    for path, digest_value in records.items():
+    outside_enabled = set()
+    for path, (digest_value, scope, active) in records.items():
         for index, root in enumerate(roots):
             if path.is_relative_to(root):
                 owned.append((index, path.relative_to(root).as_posix()))
                 break
         else:
-            outside.append(digest_value)
-    return Inventory(tuple(sorted(names)), fingerprint, enabled, tuple(sorted(owned)), tuple(sorted(outside)))
+            outside.append((digest_value, scope))
+            if active:
+                outside_enabled.add(digest_value)
+    return Inventory(
+        tuple(sorted(names)),
+        fingerprint,
+        enabled,
+        tuple(sorted(owned)),
+        tuple(sorted(outside)),
+        frozenset(outside_enabled),
+    )
 
 
 def discover(context: TrialContext, parent: Path, names: tuple[str, ...] = ()) -> Inventory:
@@ -415,7 +431,8 @@ def qualify(qualification: Path) -> dict[str, Any]:
             raise ValueError("Fixture names collide with an existing skill")
         # The first exec initializes client state in the disposable profile.
         # Compare its complete normalized request to a fully guarded replay.
-        original.require_disabled(discover(context, scratch, original.names))
+        disabled = discover(context, scratch, original.names)
+        original.require_disabled(disabled)
         startup = capture_prompt(context, scratch / "startup", original.names, PROMPT)
         empty = request(context, scratch / "empty", original, PROMPT)
         if comparable(startup, context.home / "profile", PROMPT) != empty:
@@ -474,6 +491,9 @@ def qualify(qualification: Path) -> dict[str, Any]:
         "initial_names": len(frozen.names),
         "updated_names": len(updated.names),
         "discovered_outside_watched_trees": len(frozen.outside),
+        "outside_by_scope": original.outside_counts(),
+        "outside_enabled_before_controls": len(original.outside_enabled),
+        "outside_enabled_with_controls": len(disabled.outside_enabled),
         "protected_fixture_entrypoints": len(frozen.owned),
         "drift_rejected_before_launch": ["relocated", "added"],
         "transient_changes_rejected": transient,
