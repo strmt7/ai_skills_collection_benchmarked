@@ -29,7 +29,7 @@ and evaluates artifacts. These functions must remain distinguishable to users.
 | --- | --- | --- |
 | Catalog | 673 skills, 15 categories, 30 contributing repositories, 80 selected entries | Complete source, resource, currentness and supported-scope dispositions for every entry |
 | Locked sources | 31 lock records. The two affaan-m repository names resolve to GitHub repository 1136590548. | Review all upstream changes; inclusion does not certify quality or safety |
-| Maintained candidates | 39 records and 249 declared files in the maintained-overlay manifest | Whole-skill readiness and independent model benefit; an overlay record is not a measured improvement |
+| Maintained candidates | 40 records and 256 declared files in the maintained-overlay manifest | Whole-skill readiness and independent model benefit; an overlay record is not a measured improvement |
 | Packaging repairs | 34 repair-manifest records plus two separate native-testing experiments | Keep packaging repair, functional correctness and model efficacy separate |
 | Scenario definitions | 718 templates across 19 dataset tracks | Independent executable tasks, original evaluators and actual runs |
 | Benchmark discovery | 18 registry methods at declared-source-probe stage | Qualified adapters and suite executions; historical smoke results are not suite scores |

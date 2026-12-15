@@ -3665,6 +3665,17 @@
         "sha256": "7002f710fa89738b8de2b4ff7b3fa0245da7eb3dfe774267e3ea0ce3da857c98"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/pbtbench-frame/review.json",
+        "sha256": "9a85c437d53d8b4c582d0261605d65c6a092ab2e5da2f147d042725352454d13"
+      },
+      "superseded_sources": [
         "docs/development-status.md",
         "docs/improvement-plan.md"
       ]

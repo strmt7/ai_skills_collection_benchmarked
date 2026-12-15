@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "f27ee241ababe6c568c55275920a72810b4a574b",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "b82f336d5686cde36730e19c8fb4e1a9933be375b846708baa1eb27ab025dbde",
+    "docs/development-status.md": "57eee24d4d00fd57c88bb58926fc58f9f5ba7a060733bceea8505ceb6ed14329",
+    "docs/improvement-plan.md": "cd8f6826710acdfdf1b67495a98d477d450821c00af972df73dc1e2e3cc79730",
+    "included/improved/skills/azure-eventhub-python/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/azure-eventhub-python/SKILL.md": "817e635af2a19e00d6e32ca0ffc0f9455e31f28ced32d24dcc72ce383199b615",
+    "included/improved/skills/azure-eventhub-python/examples/check_offline.py": "1f0594cb670dc9793ab0ef254b0ef8305cc5f00562ecbba3ad01922a26657fe7",
+    "included/improved/skills/azure-eventhub-python/examples/consume.py": "55ca9f7efa883b9071275449771306574f929d3e2141a84ee730e8ca1cd88bb0",
+    "included/improved/skills/azure-eventhub-python/examples/send.py": "156d558a3bce0de294b3380698d7490e2cf047d86a0591caee5af6b02e68873b",
+    "included/improved/skills/azure-eventhub-python/provenance/original-SKILL.md": "9afca2d824bd3cb66950d689df72368dda2baa699099435eee065b3854b5e372",
+    "included/improved/skills/azure-eventhub-python/references/recovery.md": "99696ca5d303f436f1433bcdb1ac6874839196f8ea2ef846d1c4f6f107400c24",
+    "tests/test_eventhub_delivery.py": "4f2d20a675e161dc10a6f67a7d0afe90576469c287a12c39b7aa0b311b137a4c",
+    "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-eventhub-py/scripts/setup_consumer.py": "7864d8d6f6a7d2c64b7bf04b63d3ca056268e2b35d0c2033254277a8bee83b55"
+  },
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/azure-eventhub-python/SKILL.md",
+      "first_line": 1,
+      "last_line": 57,
+      "sha256": "817e635af2a19e00d6e32ca0ffc0f9455e31f28ced32d24dcc72ce383199b615"
+    },
+    {
+      "path": "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
+      "first_line": 1,
+      "last_line": 61,
+      "sha256": "1f0594cb670dc9793ab0ef254b0ef8305cc5f00562ecbba3ad01922a26657fe7"
+    },
+    {
+      "path": "included/improved/skills/azure-eventhub-python/examples/consume.py",
+      "first_line": 1,
+      "last_line": 40,
+      "sha256": "55ca9f7efa883b9071275449771306574f929d3e2141a84ee730e8ca1cd88bb0"
+    },
+    {
+      "path": "included/improved/skills/azure-eventhub-python/examples/send.py",
+      "first_line": 1,
+      "last_line": 41,
+      "sha256": "156d558a3bce0de294b3380698d7490e2cf047d86a0591caee5af6b02e68873b"
+    },
+    {
+      "path": "included/improved/skills/azure-eventhub-python/references/recovery.md",
+      "first_line": 1,
+      "last_line": 95,
+      "sha256": "99696ca5d303f436f1433bcdb1ac6874839196f8ea2ef846d1c4f6f107400c24"
+    },
+    {
+      "path": "tests/test_eventhub_delivery.py",
+      "first_line": 1,
+      "last_line": 89,
+      "sha256": "4f2d20a675e161dc10a6f67a7d0afe90576469c287a12c39b7aa0b311b137a4c"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-eventhub-py/scripts/setup_consumer.py",
+      "first_line": 1,
+      "last_line": 422,
+      "sha256": "7864d8d6f6a7d2c64b7bf04b63d3ca056268e2b35d0c2033254277a8bee83b55"
+    }
+  ],
+  "artifacts": {},
+  "scope": "Python Event Hubs application guidance. All five pinned resources reviewed. The maintained package covers finite synchronous sends, synchronous event and asynchronous batch checkpoints. It does not replace the administration CLI.",
+  "upstream": {
+    "original": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-eventhub-py/SKILL.md",
+    "license_blob": "79656060de00aa4659ad2c276d5be8830664d544",
+    "pages": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/skills/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/azure-sdk-python/skills/azure-eventhub-py/SKILL.md",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "d0ad5e2e15693d5ee9560ae3aabd6ecfc63ccc94c4217adbc1a46bdaedbcf492",
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/python/api/azure-eventhub/azure.eventhub.eventhubconsumerclient?view=azure-python",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "6e340179a39677528a467cdf823a23cc46af517dbf83b331ef42560966698e3e",
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/python/api/azure-eventhub/azure.eventhub.eventhubproducerclient?view=azure-python",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "55f598c6dd1e8fbacb4e9c554476fd83985fd730c159dacddedf200641a13251",
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/python/api/azure-eventhub/azure.eventhub.eventdatabatch?view=azure-python",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "745e4f43bd6eb0e606dfab2e89336d9d08fa1883b59fcec647999700e7ba498f",
+        "status": 200
+      }
+    ],
+    "comparison": "The later Microsoft entrypoint still pairs the async distribution with the sync import and assumes ValueError means a full batch. Other resources at that later revision were not qualified.",
+    "license": "The package retains the exact upstream LICENSE blob without a terminal newline. The catalog hash includes a normalized terminal LF."
+  },
+  "controls": {
+    "platform": "Windows x64, CPython 3.14.10",
+    "sync": {
+      "azure-eventhub": "5.15.1",
+      "azure-identity": "1.27.1",
+      "azure-eventhub-checkpointstoreblob": "1.2.0",
+      "azure-core": "1.41.0"
+    },
+    "asynchronous": {
+      "azure-eventhub": "5.15.1",
+      "azure-identity": "1.27.1",
+      "azure-eventhub-checkpointstoreblob-aio": "1.2.0",
+      "aiohttp": "3.14.5",
+      "azure-core": "1.41.0"
+    },
+    "package": "python -B examples/check_offline.py",
+    "sdk_tests": 5,
+    "passed_per_environment": 5,
+    "unit": "python -m pytest -q -n 0 tests/test_eventhub_delivery.py",
+    "repository_tests_passed": 16,
+    "observations": [
+      "The isolated async environment imports checkpointstoreblobaio. Neither checkpointstoreblob nor checkpointstoreblob.aio resolved there.",
+      "With an encoded limit of ten bytes the original rollover sequence attempted to send an empty batch before failing again. The maintained helper propagated oversize errors before flushing and preserved routing at the measured exact-fit boundary.",
+      "A simulated receive raised in the real synchronous SDK dispatcher. The error callback ran, the partition consumer closed and ownership was released without a checkpoint. This does not imply the whole receive call stops.",
+      "The SDK position resolver returned @latest by default and -1 when configured explicitly without a checkpoint. Stored offset 32 won in both cases.",
+      "Executed both guide snippets with real client and store contexts. Replaced the receive calls and checkpoint writes, delivered an idle callback then real EventData through the SDK dispatcher, and verified a single checkpoint on the final event."
+    ]
+  },
+  "limitations": "Offline controls only. No Azure service, credentials, actual ownership transfer, durable writes, model trial or performance comparison. Private SDK observations describe the tested version only."
+}

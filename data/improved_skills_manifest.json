@@ -653,6 +653,28 @@
       "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-cosmos-py/SKILL.md"
     },
     {
+      "license": "MIT",
+      "license_file_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "license_source_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "original_path": "included/improved/skills/azure-eventhub-python/provenance/original-SKILL.md",
+      "overlay_path": "included/improved/skills/azure-eventhub-python",
+      "overlay_sha256": "817e635af2a19e00d6e32ca0ffc0f9455e31f28ced32d24dcc72ce383199b615",
+      "package_file_sha256": {
+        "examples/check_offline.py": "1f0594cb670dc9793ab0ef254b0ef8305cc5f00562ecbba3ad01922a26657fe7",
+        "examples/consume.py": "55ca9f7efa883b9071275449771306574f929d3e2141a84ee730e8ca1cd88bb0",
+        "examples/send.py": "156d558a3bce0de294b3380698d7490e2cf047d86a0591caee5af6b02e68873b",
+        "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "provenance/original-SKILL.md": "9afca2d824bd3cb66950d689df72368dda2baa699099435eee065b3854b5e372",
+        "references/recovery.md": "99696ca5d303f436f1433bcdb1ac6874839196f8ea2ef846d1c4f6f107400c24",
+        "SKILL.md": "817e635af2a19e00d6e32ca0ffc0f9455e31f28ced32d24dcc72ce383199b615"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md",
+      "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "source_file_sha256": "9afca2d824bd3cb66950d689df72368dda2baa699099435eee065b3854b5e372",
+      "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-eventhub-py/SKILL.md"
+    },
+    {
       "license": "Apache-2.0",
       "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",

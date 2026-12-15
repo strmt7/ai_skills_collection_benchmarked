@@ -1,0 +1,89 @@
+{
+  "base_phases_sha256": "052a6a5eba9fb5133960e22c36f6af852dec25792ef5daeb6f86f54db886ed12",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-azure-event-hubs.md",
+          "scope": "Selected Event Hubs family examples only; no live Azure service or coding-agent evaluation.",
+          "sha256": "34f20de5cfb9e8eb9c97125d4088e839b1b653be640964482c68fece464e4cd6"
+        },
+        {
+          "path": "docs/research-azure-eventhub-python.md",
+          "scope": "Synchronous checkpoint callbacks and lifecycle only; no live Azure service or agent evaluation.",
+          "sha256": "1ae4c6f02e9c20b6557cf42a666f84be527186afcaf6617c41e93872d1348797"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/eventhub-python-delivery/review.json",
+          "sha256": "971e953de81474f6aa773e38e64b993df32150f0d3ac8729049a6cfc6cc7eba3",
+          "scope": "Python Event Hubs application guidance. All five pinned resources reviewed. The maintained package covers finite synchronous sends, synchronous event and asynchronous batch checkpoints. It does not replace the administration CLI."
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "9afca2d824bd3cb66950d689df72368dda2baa699099435eee065b3854b5e372",
+          "status": "reviewed",
+          "review_scope": "Checked producer batching, route choices, sync and async setup, callback and checkpoint semantics. The async-only install does not provide the sync import. An oversized first event can trigger an empty send attempt.",
+          "captured_raw_sha256": "3bfeebd2d7d501a48e1187d0da634df4a48d97cbde799f54bc22c072ec045a4d"
+        },
+        "references/acceptance-criteria.md": {
+          "sha256": "328f2ab80e324ca6d046894c20f853afc6090336fb74fdfc80c905853a91cb54",
+          "status": "reviewed",
+          "review_scope": "Reviewed the positive and negative SDK patterns. The recommended async checkpoint import fails in a clean async installation. Its rollover example lacks an empty-batch guard.",
+          "captured_raw_sha256": "f87d002973ebe46fc26943cd6287c779f306dd4fe0ee2477cdf02496aa06d466"
+        },
+        "references/checkpointing.md": {
+          "sha256": "a78dedc5b5d5ed8aed2a126a4ad020519b361a6d5de096129581bbec4d506906",
+          "status": "reviewed",
+          "review_scope": "Reviewed batch, time, shutdown and retry patterns. Returning after a failed effect allows a later checkpoint to advance past it. Replaying a committed effect after a checkpoint error requires deduplication.",
+          "captured_raw_sha256": "3c02617cbe83baeec195107135a06f146483d218cafb95e8c39f3170907c0927"
+        },
+        "references/partitions.md": {
+          "sha256": "1bf0e2f855db0d513caa4c819be9cbd16710f9de932396018f22c34966559e17",
+          "status": "reviewed",
+          "review_scope": "Reviewed routing, load balancing, lag, starting positions and batching. The all-partition example combines a sync client with async usage. One open batch per distinct key can grow without bound.",
+          "captured_raw_sha256": "aba45d9a7a8679e799f129ff482c25c14137a427e6f40ba3936e6551972b527d"
+        },
+        "scripts/setup_consumer.py": {
+          "sha256": "7864d8d6f6a7d2c64b7bf04b63d3ca056268e2b35d0c2033254277a8bee83b55",
+          "status": "reviewed",
+          "review_scope": "Reviewed all CLI paths without running the script. Its async store module is incorrect. StopIteration in a coroutine cannot implement the stated stop condition. Idle receive timeouts do not stop the client. A nonempty one-event range yields an estimated count of zero.",
+          "captured_raw_sha256": "27fe0074190f6e03cc9c018ba6c54f22371da0503a622468318972a6484ba6dc"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-eventhub-python-checkpoint/SKILL.md",
+          "scope": "Synchronous checkpoint overlay with simulated receive controls.",
+          "sha256": "a3648eaba953a37389ddb82c0e5bf9c0eb5258f6d5defd9b22269ed76ea6c4d1"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/azure-eventhub-python-checkpoint-v1/qualification.json",
+          "scope": "Six offline SDK-client controls; no Azure service or agent performance evaluation.",
+          "sha256": "0b3f86c2eac776d0b8278e36d3a2677c55ca8e7465ff6d32e297b981e201e76d"
+        },
+        {
+          "path": "included/improved/skills/azure-eventhub-python/SKILL.md",
+          "sha256": "817e635af2a19e00d6e32ca0ffc0f9455e31f28ced32d24dcc72ce383199b615",
+          "scope": "Portable producer and checkpoint guidance. Live service qualification remains open."
+        },
+        {
+          "path": "artifacts/research/2026-12-15/eventhub-python-delivery/review.json",
+          "sha256": "971e953de81474f6aa773e38e64b993df32150f0d3ac8729049a6cfc6cc7eba3",
+          "scope": "Offline controls only. No Azure service, credentials, actual ownership transfer, durable writes, model trial or performance comparison. Private SDK observations describe the tested version only."
+        }
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "fb0db1ab6a8de0e300c87ef438d99d81b7c2d176ea07e12c28b386a9f94acbbd",
+    "skill_file_sha256": "9afca2d824bd3cb66950d689df72368dda2baa699099435eee065b3854b5e372"
+  }
+}

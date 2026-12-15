@@ -2287,7 +2287,6 @@
         "sha256": "7002f710fa89738b8de2b4ff7b3fa0245da7eb3dfe774267e3ea0ce3da857c98"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "docs/testgeneval.md",
         "included/improved/skills/property-testing-current/SKILL.md",
         "tests/test_pytest_feedback.py",
@@ -2304,13 +2303,31 @@
       },
       "sources": [
         "data/pbtbench_frame.json",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
         "docs/pbtbench.md",
         "tests/test_analyze_pbtbench.py",
         "tools/analyze_pbtbench.py"
       ]
+    },
+    {
+      "id": "eventhub-python-delivery",
+      "review": {
+        "path": "artifacts/research/2026-12-15/eventhub-python-delivery/review.json",
+        "sha256": "971e953de81474f6aa773e38e64b993df32150f0d3ac8729049a6cfc6cc7eba3"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "included/improved/skills/azure-eventhub-python/LICENSE",
+        "included/improved/skills/azure-eventhub-python/SKILL.md",
+        "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
+        "included/improved/skills/azure-eventhub-python/examples/consume.py",
+        "included/improved/skills/azure-eventhub-python/examples/send.py",
+        "included/improved/skills/azure-eventhub-python/provenance/original-SKILL.md",
+        "included/improved/skills/azure-eventhub-python/references/recovery.md",
+        "tests/test_eventhub_delivery.py"
+      ]
     }
   ],
-  "history_sha256": "6a2a4fdccbebc16686fa05fb6dd9538684cb8c52665712b788c349d8072a77af"
+  "history_sha256": "afacddb490180f7954a68e22799f2187f33a092f073dc76b6d61b150cdefa9ea"
 }
