@@ -51,7 +51,9 @@ and replace `.\dev.ps1 python` with `python3`.
 
 Task search ranks matches across names, descriptions and committed
 `SKILL.md` text. It reads instructions locally without executing them,
-sending them to a model or writing an index. Original and maintained
+sending them to a model or writing an index. Each search reads the selected
+instructions and keeps matches only for the requested words and phrases.
+Original and maintained
 versions can cover different tasks. In this example, the maintained
 search puts property-based testing first. Omit `--maintained` to search
 the original skills. The same request can return a different shortlist.
@@ -151,6 +153,9 @@ before following instructions. If nothing fits, continue without a skill.
 
 The [retrieval comparison](../artifacts/research/2026-12-15/installed-skill-search/REPRODUCE.md)
 measures how reading the full instructions affects the top three suggestions.
+For a full replay with training data, run both retrieval studies from
+[the revision with their pinned ranker](https://github.com/strmt7/ai_skills_collection_benchmarked/tree/d358b819f6efc9c71e6a691a47cb33e054043ce9).
+You can check the recorded metrics on the current revision without the dataset.
 
 For file-only clients and older libraries, browse the directory below
 or search `library/pages/` for a distinctive phrase. For a known ID, find

@@ -40,13 +40,33 @@ ROUTING_VERSION = 3
 SEARCH_FILES = {
     "tools/_installed_search.py": (
         "library/find/__main__.py",
-        "9ac1bbdc94cc72e9e81e6aaa060d9f8521a98533d05661d6cc0c5054fd41f5de",
+        "4be12f3b423b27758446079efef92a31429ac587d7875eb68eab4ef9653fcbd2",
     ),
     "tools/_package_ranking.py": (
         "library/find/_package_ranking.py",
-        "09f64ab49c75dca359352c4a1e8ca2ec1acea422641257de3839292f4d0102c1",
+        "599601e1f3ec30ef0cf9ea3518abd0dbeda3dc80d3db551a8bc86e4bc0db79bb",
     ),
 }
+
+# The original version 3 program must remain verifiable as a complete pair.
+_ORIGINAL_SEARCH = {
+    "library/find/__main__.py": "9ac1bbdc94cc72e9e81e6aaa060d9f8521a98533d05661d6cc0c5054fd41f5de",
+    "library/find/_package_ranking.py": "09f64ab49c75dca359352c4a1e8ca2ec1acea422641257de3839292f4d0102c1",
+}
+
+
+def verify_search_program(files: dict[str, Any]) -> None:
+    """Require one known build. The new launcher needs the new ranker."""
+    current = dict(SEARCH_FILES.values())
+    observed = {}
+    for path in current:
+        record = files.get(path)
+        if not isinstance(record, dict) or not isinstance(record.get("git_blob"), str):
+            raise ValueError(f"Package library search program differs: {path}")
+        observed[path] = record.get("sha256")
+    if observed not in (current, _ORIGINAL_SEARCH):
+        raise ValueError("Package library search program differs from known builds")
+
 
 LOOKUP_HELP = """## Search by task or catalog ID
 

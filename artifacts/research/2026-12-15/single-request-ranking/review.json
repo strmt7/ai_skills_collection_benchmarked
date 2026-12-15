@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Compare complete rankings for catalog and SkillRet training requests. Measure single-request cost and verify library compatibility. No model evaluation.",
+  "collection_base_commit": "d358b819f6efc9c71e6a691a47cb33e054043ce9",
+  "source_sha256": {
+    "docs/installation.md": "9afc67b684ca61a33cc30421fdf339c699a23cfcd2d5696ab27d3136b242f222",
+    "tests/test_package_ranking.py": "c2f813c22108c765c4099ccc503342a8fecb1c3def1b1f311333fa9077cd18e1",
+    "tools/_installed_search.py": "4be12f3b423b27758446079efef92a31429ac587d7875eb68eab4ef9653fcbd2",
+    "tools/_package_library.py": "6085bc1be4193bb6fc2b0552dc1216d35d73937af399306d759fc58bca543e02",
+    "tools/_package_ranking.py": "599601e1f3ec30ef0cf9ea3518abd0dbeda3dc80d3db551a8bc86e4bc0db79bb",
+    "tools/package_skills.py": "7ac1390700116b4fc4b534d2edcdff64252c34c51a212abfd74f4fecddfc3ca8"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "docs/installation.md",
+      "first_line": 52,
+      "last_line": 66,
+      "sha256": "9afc67b684ca61a33cc30421fdf339c699a23cfcd2d5696ab27d3136b242f222"
+    },
+    {
+      "path": "docs/installation.md",
+      "first_line": 147,
+      "last_line": 158,
+      "sha256": "9afc67b684ca61a33cc30421fdf339c699a23cfcd2d5696ab27d3136b242f222"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "first_line": 1,
+      "last_line": 135,
+      "sha256": "c2f813c22108c765c4099ccc503342a8fecb1c3def1b1f311333fa9077cd18e1"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 1,
+      "last_line": 155,
+      "sha256": "4be12f3b423b27758446079efef92a31429ac587d7875eb68eab4ef9653fcbd2"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 1,
+      "last_line": 218,
+      "sha256": "6085bc1be4193bb6fc2b0552dc1216d35d73937af399306d759fc58bca543e02"
+    },
+    {
+      "path": "tools/_package_ranking.py",
+      "first_line": 1,
+      "last_line": 236,
+      "sha256": "599601e1f3ec30ef0cf9ea3518abd0dbeda3dc80d3db551a8bc86e4bc0db79bb"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1,
+      "last_line": 45,
+      "sha256": "7ac1390700116b4fc4b534d2edcdff64252c34c51a212abfd74f4fecddfc3ca8"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 127,
+      "last_line": 176,
+      "sha256": "7ac1390700116b4fc4b534d2edcdff64252c34c51a212abfd74f4fecddfc3ca8"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 949,
+      "last_line": 1042,
+      "sha256": "7ac1390700116b4fc4b534d2edcdff64252c34c51a212abfd74f4fecddfc3ca8"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1275,
+      "last_line": 1288,
+      "sha256": "7ac1390700116b4fc4b534d2edcdff64252c34c51a212abfd74f4fecddfc3ca8"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1376,
+      "last_line": 1391,
+      "sha256": "7ac1390700116b4fc4b534d2edcdff64252c34c51a212abfd74f4fecddfc3ca8"
+    }
+  ],
+  "runtime": {
+    "os": "Windows x64",
+    "python": "3.14.10"
+  },
+  "comparison": "The prior ranker at the collection base commit builds all postings. The candidate builds only postings for the request. Both retain full document lengths. All timing observations are local.",
+  "queries": {
+    "bun-runtime-current": "Move a Node service to Bun without losing its test command or lockfile checks.",
+    "eval-harness-integrity": "Compare two versions of an assistant using repeated trials, including crashes and timeouts.",
+    "strategic-compact-resume": "Our coding chat is nearly out of context. Preserve the unfinished work for a new session.",
+    "mcp-builder-current": "Expose a read-only ticket lookup as an MCP server with tool schemas and useful errors.",
+    "verification-loop-shell-status": "CI shows success when the build fails because its output is piped through tee.",
+    "cover-image-workflow-current": "Create a header illustration for an engineering blog post and export a social preview.",
+    "webapp-testing-current": "Use Playwright to investigate a blank checkout screen on a locally running web app.",
+    "property-testing-current": "For a binary codec, generate random inputs and check that encode and decode compose to identity.",
+    "skill-authoring-current": "Package our repeated database migration review process as a reusable agent skill.",
+    "coverage-analysis-current": "Find out which parser branches our current tests never execute.",
+    "coding-standards-current": "Review TypeScript naming, mutability, function boundaries and readability in a newly added module.",
+    "frontend-patterns-current": "Stop unnecessary React re-renders in a shared form hook and keep state ownership clear.",
+    "api-design-current": "Choose stable pagination and error responses for an HTTP endpoint that lists invoices.",
+    "backend-patterns-current": "Organize the data access and service layers of this Express project and avoid repeated database calls.",
+    "repository-conventions-current": "Learn this unfamiliar project’s conventions from its tooling and neighboring files before editing.",
+    "clarify-when-needed": "The customer requested faster reports without saying which report or latency target they care about. What should we ask?",
+    "workflow-call-inputs": "A reusable GitHub Actions workflow gets a string where it expected a boolean from the caller.",
+    "nextjs-turbopack-cache": "Does Next.js keep Turbopack artifacts between development server restarts?",
+    "tdd-workflow-current": "Start by reproducing an invoice rounding bug as a failing unit test, then fix and refactor.",
+    "makefile-generator-cpp": "Generate a Makefile for a C++ application that only recompiles affected translation units after a header edit.",
+    "e2e-testing-current": "Design end-to-end browser tests for an unreliable sign-in flow without sleeps.",
+    "mutation-testing-current": "Which assertions would still pass if I replaced a comparison with its opposite?",
+    "azure-cosmos-container": "Choose partition keys and indexing for a new Azure Cosmos DB container.",
+    "azure-eventhub-python": "Write a Python event stream consumer that resumes after restarts using Azure checkpoints.",
+    "azure-servicebus-python": "Handle a redelivered Azure Service Bus message after a worker crash without applying the same invoice twice.",
+    "azure-pipelines-generator": "Build a YAML pipeline on Azure DevOps that runs unit tests and publishes artifacts.",
+    "loki-storage-config-current": "Configure Grafana Loki to use object storage for logs and plan schema transitions.",
+    "wiki-llms-index": "Publish a short machine-readable index of our wiki pages for language models.",
+    "wiki-changelog-evidence": "Update the project wiki changelog from a set of merged changes, citing the source for each entry.",
+    "gpu-workload-evaluation": "Measure CUDA throughput against a CPU implementation while controlling warm-up and transfer overhead.",
+    "paired-api-regression": "Compare two API versions on identical requests and distinguish a slowdown from measurement noise.",
+    "python-ordered-work": "Run Python jobs concurrently with bounded memory while yielding each result in the original order.",
+    "pytest-required-cases": "Fail CI when pytest returns zero but skipped mandatory parametrized test cases."
+  },
+  "procedure": [
+    "Use the base commit for catalog inputs. Select the 33 maintained overlay directory names listed in queries, sorted by catalog ID. Also use all 673 original skills. Read the selected documents with package_skills._task_documents before timing.",
+    "Run the listed requests in insertion order, followed by an empty request, \"a the by\", \"C++ C# café\", \"Ω Ω x\" and \"token \" repeated 675 times. Compare every returned ID, in order, against TaskIndex.rank. Hash the list of result lists with default json.dumps and SHA-256.",
+    "For the first eight requests, alternate the order of the methods per pair. Collect garbage before each measurement. Use perf_counter_ns for TaskIndex construction plus rank versus rank_task over fresh iterators. Measure the first request separately with tracemalloc from start through get_traced_memory. These are peak traced allocations, not process memory.",
+    "Repeat the first eight requests in fresh processes including interpreter startup, loading the catalog from Git, ranking and output. Use the same checkout and a separate module directory per build, set package_skills.ROOT to the checkout and invoke main with find --task and the request. Compare stdout bytes. Job peaks include descendants. Filesystem caches were not cleared.",
+    "Use the 2026-12-14 SkillRet transfer protocol with its three pinned training files. Compare complete ID lists from the two reusable indexes and check each top-15 relevance mask. Repeat the first four requests with rank_task over the whole corpus. Hash default JSON for each list followed by LF in protocol order.",
+    "Run the package ranking, installed search, library, package skills and package search tests. Verify both complete search programs, reject mixed pairs, and exercise an extracted library from a different directory."
+  ],
+  "ranking": {
+    "revision": "d358b819f6efc9c71e6a691a47cb33e054043ce9",
+    "old": "09f64ab49c75dca359352c4a1e8ca2ec1acea422641257de3839292f4d0102c1",
+    "new": "599601e1f3ec30ef0cf9ea3518abd0dbeda3dc80d3db551a8bc86e4bc0db79bb",
+    "times": {
+      "maintained": {
+        "rows": 33,
+        "chars": 105050,
+        "elapsed": [
+          {
+            "query": 0,
+            "label": "prior",
+            "ns": 9715900
+          },
+          {
+            "query": 0,
+            "label": "candidate",
+            "ns": 5450000
+          },
+          {
+            "query": 1,
+            "label": "candidate",
+            "ns": 5427300
+          },
+          {
+            "query": 1,
+            "label": "prior",
+            "ns": 9600300
+          },
+          {
+            "query": 2,
+            "label": "prior",
+            "ns": 10009900
+          },
+          {
+            "query": 2,
+            "label": "candidate",
+            "ns": 5517400
+          },
+          {
+            "query": 3,
+            "label": "candidate",
+            "ns": 5340500
+          },
+          {
+            "query": 3,
+            "label": "prior",
+            "ns": 10245100
+          },
+          {
+            "query": 4,
+            "label": "prior",
+            "ns": 10050100
+          },
+          {
+            "query": 4,
+            "label": "candidate",
+            "ns": 5497500
+          },
+          {
+            "query": 5,
+            "label": "candidate",
+            "ns": 5416800
+          },
+          {
+            "query": 5,
+            "label": "prior",
+            "ns": 9572300
+          },
+          {
+            "query": 6,
+            "label": "prior",
+            "ns": 6218500
+          },
+          {
+            "query": 6,
+            "label": "candidate",
+            "ns": 5266800
+          },
+          {
+            "query": 7,
+            "label": "candidate",
+            "ns": 3417300
+          },
+          {
+            "query": 7,
+            "label": "prior",
+            "ns": 6478500
+          }
+        ],
+        "median_ms": {
+          "candidate": 5.42,
+          "prior": 9.66
+        },
+        "peak_allocated_bytes": {
+          "candidate": 75071,
+          "prior": 1428420
+        },
+        "matched_rankings": 38,
+        "all_rankings_sha256": "08d313c58510440c502f88ff65e55bb109e1795c89934fe27eccde30b180a1b8"
+      },
+      "all_original": {
+        "rows": 673,
+        "chars": 6459342,
+        "elapsed": [
+          {
+            "query": 0,
+            "label": "prior",
+            "ns": 530294800
+          },
+          {
+            "query": 0,
+            "label": "candidate",
+            "ns": 352722100
+          },
+          {
+            "query": 1,
+            "label": "candidate",
+            "ns": 348498600
+          },
+          {
+            "query": 1,
+            "label": "prior",
+            "ns": 557545200
+          },
+          {
+            "query": 2,
+            "label": "prior",
+            "ns": 544554600
+          },
+          {
+            "query": 2,
+            "label": "candidate",
+            "ns": 335983500
+          },
+          {
+            "query": 3,
+            "label": "candidate",
+            "ns": 339002000
+          },
+          {
+            "query": 3,
+            "label": "prior",
+            "ns": 591150700
+          },
+          {
+            "query": 4,
+            "label": "prior",
+            "ns": 570063400
+          },
+          {
+            "query": 4,
+            "label": "candidate",
+            "ns": 361147700
+          },
+          {
+            "query": 5,
+            "label": "candidate",
+            "ns": 341243700
+          },
+          {
+            "query": 5,
+            "label": "prior",
+            "ns": 581364900
+          },
+          {
+            "query": 6,
+            "label": "prior",
+            "ns": 587767200
+          },
+          {
+            "query": 6,
+            "label": "candidate",
+            "ns": 336615400
+          },
+          {
+            "query": 7,
+            "label": "candidate",
+            "ns": 354914800
+          },
+          {
+            "query": 7,
+            "label": "prior",
+            "ns": 580440100
+          }
+        ],
+        "median_ms": {
+          "candidate": 344.87,
+          "prior": 575.25
+        },
+        "peak_allocated_bytes": {
+          "candidate": 1215149,
+          "prior": 35010213
+        },
+        "matched_rankings": 38,
+        "all_rankings_sha256": "75f88252133c65520e1f6d8c5ffea3198a69e18a3ecae26c5c0415eacd282613"
+      }
+    },
+    "case_sha256": "7365c708a756180daa33fee7628e4f4e4bcfb2c708e25a895521b97b092f4c1c"
+  },
+  "fresh_process": {
+    "scope": "catalog",
+    "rows": [
+      {
+        "query": 0,
+        "label": "prior",
+        "ns": 2163497200,
+        "peak_job_bytes": 75403264,
+        "output_sha256": "3b18ad7c64fd7c22ce15eea7543add2d17ce53a306361005601de53d0fa3ff22"
+      },
+      {
+        "query": 0,
+        "label": "candidate",
+        "ns": 1995928100,
+        "peak_job_bytes": 47259648,
+        "output_sha256": "3b18ad7c64fd7c22ce15eea7543add2d17ce53a306361005601de53d0fa3ff22"
+      },
+      {
+        "query": 1,
+        "label": "candidate",
+        "ns": 1980162100,
+        "peak_job_bytes": 46166016,
+        "output_sha256": "17c3befbf2d41b71723ba5a8fe715bf137113927d19a45cd846a73fb70b37af1"
+      },
+      {
+        "query": 1,
+        "label": "prior",
+        "ns": 2158619700,
+        "peak_job_bytes": 74850304,
+        "output_sha256": "17c3befbf2d41b71723ba5a8fe715bf137113927d19a45cd846a73fb70b37af1"
+      },
+      {
+        "query": 2,
+        "label": "prior",
+        "ns": 2259086200,
+        "peak_job_bytes": 73949184,
+        "output_sha256": "6fa9c22f9e126a72d064eefb09c077a3e87a2aa010bfd2542ac4437befd31c23"
+      },
+      {
+        "query": 2,
+        "label": "candidate",
+        "ns": 1828182800,
+        "peak_job_bytes": 46886912,
+        "output_sha256": "6fa9c22f9e126a72d064eefb09c077a3e87a2aa010bfd2542ac4437befd31c23"
+      },
+      {
+        "query": 3,
+        "label": "candidate",
+        "ns": 1985075800,
+        "peak_job_bytes": 46329856,
+        "output_sha256": "1056af8fab3d1e9a88a830c0b1577aec305cfcaaf55316cd2725c8da35bf42ee"
+      },
+      {
+        "query": 3,
+        "label": "prior",
+        "ns": 2078493000,
+        "peak_job_bytes": 74354688,
+        "output_sha256": "1056af8fab3d1e9a88a830c0b1577aec305cfcaaf55316cd2725c8da35bf42ee"
+      },
+      {
+        "query": 4,
+        "label": "prior",
+        "ns": 2088288500,
+        "peak_job_bytes": 74375168,
+        "output_sha256": "f9f582cc118042185417578b465700bc8b06534e10cf91b3845fb00c24357144"
+      },
+      {
+        "query": 4,
+        "label": "candidate",
+        "ns": 1841896600,
+        "peak_job_bytes": 48455680,
+        "output_sha256": "f9f582cc118042185417578b465700bc8b06534e10cf91b3845fb00c24357144"
+      },
+      {
+        "query": 5,
+        "label": "candidate",
+        "ns": 1881522200,
+        "peak_job_bytes": 47357952,
+        "output_sha256": "6361161660533b66acef091064666dfdfc6f47cf9c122392e4c0b12f7acccdd0"
+      },
+      {
+        "query": 5,
+        "label": "prior",
+        "ns": 1992438900,
+        "peak_job_bytes": 74948608,
+        "output_sha256": "6361161660533b66acef091064666dfdfc6f47cf9c122392e4c0b12f7acccdd0"
+      },
+      {
+        "query": 6,
+        "label": "prior",
+        "ns": 2096375100,
+        "peak_job_bytes": 74436608,
+        "output_sha256": "a86600a63eeef2bab5ada3b5c67f4afc05c18a6cb5add7886d9bbc5282cbee0e"
+      },
+      {
+        "query": 6,
+        "label": "candidate",
+        "ns": 1955570700,
+        "peak_job_bytes": 47140864,
+        "output_sha256": "a86600a63eeef2bab5ada3b5c67f4afc05c18a6cb5add7886d9bbc5282cbee0e"
+      },
+      {
+        "query": 7,
+        "label": "candidate",
+        "ns": 1724601700,
+        "peak_job_bytes": 46759936,
+        "output_sha256": "cdb1ef2a20a06a6635d507b5963e5427620b39692490dab985e132807a2e1de2"
+      },
+      {
+        "query": 7,
+        "label": "prior",
+        "ns": 2047534500,
+        "peak_job_bytes": 75268096,
+        "output_sha256": "cdb1ef2a20a06a6635d507b5963e5427620b39692490dab985e132807a2e1de2"
+      }
+    ],
+    "ns": {
+      "prior": 2092331800.0,
+      "candidate": 1918546450.0
+    },
+    "peak_job_bytes": {
+      "prior": 74643456.0,
+      "candidate": 47013888.0
+    }
+  },
+  "skillret_training": {
+    "protocol": {
+      "path": "artifacts/research/2026-12-14/skillret-discovery/transfer.json",
+      "sha256": "2b49ba1f54859c5b6d660f9ee2a3f7844811675a3a4719f830bb4366241abddb"
+    },
+    "reusable_full_rankings": 4096,
+    "reusable_sha256": "2a04260b1b754986d83bd6c78c123bb6f5749c108d77f2064028d1149b6ae352",
+    "single_request_full_rankings": 4,
+    "single_request_sha256": "1db4459c39e0b83c1e82b723b3587300fdcfbcb3f626f66e436220dcf67d862d"
+  },
+  "references": [
+    {
+      "native_url": "https://docs.python.org/3.14/library/tracemalloc.html",
+      "native_result_sha256": "51442e9facaa5314946c1f74835355d8fc458a190f8621a3bf69d022365e092f",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "limitations": "Functional equivalence and local resource measurements only. The prompts are exploratory. SkillRet training data does not estimate coding success, model gains or performance on an unseen test set."
+}

@@ -5,8 +5,9 @@ import runpy
 import shutil
 from pathlib import Path
 
+import _package_library as library
 import pytest
-from _package_ranking import Document, TaskIndex
+from _package_ranking import Document, TaskIndex, _Field, rank_task
 
 
 def test_each_field_is_length_normalized_and_rare_terms_score_higher():
@@ -47,6 +48,55 @@ def test_duplicates_are_invalid_and_empty_indexes_are_searchable():
         TaskIndex([doc, doc])
     assert TaskIndex([doc]).rank("example") == []
     assert TaskIndex([]).rank("anything") == []
+
+
+def test_single_request_keeps_normalization_adjacency_and_frequency():
+    docs = [
+        Document("a", "join extra table", "", "ignore " * 20),
+        Document("z", "join table extra", "", ""),
+        Document("b", "", "join table", "join join"),
+        Document("c", "", "join table", "join join"),
+        Document("d", "CAFÉ", "C++", "C#"),
+        Document("e", "", "", "unrelated"),
+    ]
+    reference = TaskIndex(docs)
+    for query in ("join table", "table join join", "cafe\u0301 c++", "C#", "missing", "a the", ""):
+        assert rank_task(reversed(docs), query) == reference.rank(query)
+    assert rank_task(iter(docs[:2]), "join table") == ["z", "a"]
+    assert rank_task(iter(()), "join") == []
+
+
+def test_query_filter_retains_only_requested_postings_and_full_lengths():
+    field = _Field()
+    selected: set[str | tuple[str, str]] = {"join", "table", ("join", "table")}
+    field.add("x", ["join", "extra", "table", "join"], phrases=True, selected=selected)
+    field.add("y", ["join", "table"], phrases=True, selected=selected)
+    field.add("z", ["missing"], phrases=True, selected=selected)
+    assert field.lengths == {"x": 4, "y": 2, "z": 1}
+    assert field.postings == {
+        "join": [("x", 2), ("y", 1)],
+        "table": [("x", 1), ("y", 1)],
+        ("join", "table"): [("y", 1)],
+    }
+
+
+def test_single_request_validates_even_unmatched_documents():
+    doc = Document("x", "", "", "")
+    with pytest.raises(ValueError, match="Duplicate"):
+        rank_task(iter([doc, doc]), "the")
+
+
+def test_library_accepts_complete_search_builds_only():
+    current = dict(library.SEARCH_FILES.values())
+    original = library._ORIGINAL_SEARCH
+    assert current.keys() == original.keys()
+    for build in (original, current):
+        files = {path: {"git_blob": "0" * 40, "sha256": digest} for path, digest in build.items()}
+        library.verify_search_program(files)
+        for path in files:
+            mixed = {**files, path: {**files[path], "sha256": (current if build is original else original)[path]}}
+            with pytest.raises(ValueError, match="search program"):
+                library.verify_search_program(mixed)
 
 
 STUDY = Path(__file__).resolve().parents[1] / "artifacts/research/2026-12-14/skillret-discovery"

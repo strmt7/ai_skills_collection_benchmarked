@@ -2121,8 +2121,6 @@
         "sha256": "ed49689b3c4b2bf524f2ebae26edd78ab72cb98255b69072bb50665348e64a2c"
       },
       "sources": [
-        "tests/test_package_ranking.py",
-        "tools/_package_ranking.py",
         "tools/_package_search.py"
       ]
     },
@@ -2230,14 +2228,10 @@
       },
       "sources": [
         "dev.ps1",
-        "docs/installation.md",
         "tests/test_bootstrap_runtime.py",
         "tests/test_installed_search.py",
         "tests/test_package_library.py",
-        "tests/test_package_skills.py",
-        "tools/_installed_search.py",
-        "tools/_package_library.py",
-        "tools/package_skills.py"
+        "tests/test_package_skills.py"
       ]
     },
     {
@@ -2377,7 +2371,22 @@
         "tools/_windows_directory_reader.py",
         "tools/qualify_skill_inventory.py"
       ]
+    },
+    {
+      "id": "single-request-ranking",
+      "review": {
+        "path": "artifacts/research/2026-12-15/single-request-ranking/review.json",
+        "sha256": "05410bbaa96b0a820f95452426277686e2723ed83beb703bb62ee7303e768222"
+      },
+      "sources": [
+        "docs/installation.md",
+        "tests/test_package_ranking.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py",
+        "tools/_package_ranking.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "bb0f770f994e1880b04d2ead1a952f1d269971439e17098ae921abde3dd5696e"
+  "history_sha256": "7ad6a7d5a2faf0e9df8612e7346353011f93fe56b139c386492990bec20b3085"
 }

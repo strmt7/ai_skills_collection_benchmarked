@@ -31,7 +31,7 @@ from _lib_b.frontmatter_utils import parse
 from _lib_b.source_lock import GITHUB_HTTPS, canonical_origin, normalize_origin
 from _overlay_inventory import MANIFEST_PATH as OVERLAY_MANIFEST
 from _overlay_inventory import committed_overlay, has_supported_manifest_version, verified_overlay_files
-from _package_ranking import Document, TaskIndex
+from _package_ranking import Document, rank_task
 from _skill_risk import audit_record
 from _source_admission import require_admitted_source, require_admitted_sources
 from _source_history import HISTORY_PATH, version_records
@@ -1030,7 +1030,7 @@ def find(
                     by_id[doc.identifier]["maintained"]["description"] = doc.description
                 yield doc
 
-        ranking = TaskIndex(indexed()).rank(query)
+        ranking = rank_task(indexed(), query)
         return {
             "collection_commit": revision,
             "ranked_by": "maintained" if maintained else "original",
@@ -1376,14 +1376,7 @@ def _open_package_for_verification(path: Path) -> Iterator[BufferedReader]:
 def _verify_search(manifest: dict[str, Any], archive: zipfile.ZipFile) -> None:
     """Check that the installed program and its search inputs fit the version 3 contract."""
     files = manifest["files"]
-    for path, digest in library_layout.SEARCH_FILES.values():
-        record = files.get(path)
-        if (
-            not isinstance(record, dict)
-            or record.get("sha256") != digest
-            or not isinstance(record.get("git_blob"), str)
-        ):
-            raise ValueError(f"Package library search program differs: {path}")
+    library_layout.verify_search_program(files)
     rows = _installed_search.entries(manifest)
     if any(library_layout.summary(row["search_description"]) != row["preview"] for row in rows.values()):
         raise ValueError("Library search description differs from its preview")

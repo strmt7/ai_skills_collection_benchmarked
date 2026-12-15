@@ -3520,7 +3520,9 @@
         "AGENTS.md",
         "README.md",
         "docs/installation.md",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tools/_package_ranking.py",
         "tools/package_skills.py"
       ]
     },
@@ -3595,7 +3597,11 @@
         "sha256": "e3dea2bd01c096a677d20e3ab6efe9805e7a03be3becbc17dd57c772bcf621c0"
       },
       "superseded_sources": [
-        "README.md"
+        "README.md",
+        "docs/installation.md",
+        "tools/_installed_search.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py"
       ]
     },
     {

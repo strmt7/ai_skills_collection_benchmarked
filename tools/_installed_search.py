@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from _package_ranking import Document, TaskIndex
+from _package_ranking import Document, rank_task
 
 MAX_MANIFEST = 32 * 1024**2
 MAX_INSTRUCTIONS = 64 * 1024**2
@@ -117,7 +117,7 @@ def search(root: Path, query: str, *, exact: bool, limit: int) -> dict[str, Any]
     if exact:
         keys = [query] if query in rows else []
     else:
-        keys = TaskIndex(_documents(root, manifest, rows)).rank(query)
+        keys = rank_task(_documents(root, manifest, rows), query)
     for key in keys[:limit]:
         _checked(root, manifest, rows[key]["entrypoint"], MAX_INSTRUCTIONS)
     return {
