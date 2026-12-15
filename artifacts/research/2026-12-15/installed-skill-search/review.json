@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Offline task and exact ID lookup for verified libraries. Separate retrieval comparison on 2,048 additional SkillRet training requests. No model or official test score.",
+  "collection_base_commit": "211a2d4681ebcef477f9c28f4a5df6a2ca81964c",
+  "source_sha256": {
+    "README.md": "4ba6451a03798116c999827e9411f8cfb637022c005779ca2f5f4e4b35a7862c",
+    "dev.ps1": "63da59b9e22b64432dc6379126cf14e170dbf70f99d91be12c6e84784722e2b2",
+    "docs/installation.md": "c6d06e0a194aef873694b9e3cdc31c9912dbd2ecd2ff5c3d7c0d4b810c056d14",
+    "tests/test_bootstrap_runtime.py": "ad5fa576753ec12e37fde5d65e73fa2114f39a6833cfd8b6e8a2e0615728bdd3",
+    "tests/test_installed_search.py": "773df2091855f0c0c67b2495dcab17fd57dee0efbfaacd98abbf48b2aa7b3d7f",
+    "tests/test_package_library.py": "6bf883d5fb3d8a7fdbdc8711e51ed286f8bdae50cbb3b0abe6464ebb67f1576a",
+    "tests/test_package_skills.py": "fa43908972e9aaaba0bb4e3a1b93e5f0336b3d6a4d7fc518fd7295418db855a3",
+    "tools/_installed_search.py": "9ac1bbdc94cc72e9e81e6aaa060d9f8521a98533d05661d6cc0c5054fd41f5de",
+    "tools/_package_library.py": "2f76e1706700b9e44988f90dc825abe46ab5aca0646bf745980570536fc99eef",
+    "tools/package_skills.py": "212fd3a99747c4b14fb5c62cf0def13822f822d0fb85b8b928d37556cfef4cc7"
+  },
+  "artifacts": {
+    "hits.tsv": "31461bf818532efdf8854472ff27279116359cf5e23320eb1ff26441f385306c",
+    "verify.py": "0285d052151870cd2d895d57200ef2717a86db2cc3e8d04ba4743e782222c921",
+    "results.json": "2fb6e882ca76b4c9582fecd0ff184b7215cb02452cedca60d6c030093616006d",
+    "REPRODUCE.md": "8bbfc9f913081ffd15581563f1ad494594189d5013fcefaf211c765de7008b0b"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 1,
+      "last_line": 155,
+      "sha256": "9ac1bbdc94cc72e9e81e6aaa060d9f8521a98533d05661d6cc0c5054fd41f5de"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 1,
+      "last_line": 198,
+      "sha256": "2f76e1706700b9e44988f90dc825abe46ab5aca0646bf745980570536fc99eef"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "first_line": 1,
+      "last_line": 136,
+      "sha256": "773df2091855f0c0c67b2495dcab17fd57dee0efbfaacd98abbf48b2aa7b3d7f"
+    }
+  ],
+  "reference": {
+    "url": "https://agentskills.io/specification",
+    "native_result_sha256": "6ddd61517f9b5ea51075b63b56bac7c15049f29becaf28df05bac06636702777",
+    "status_code": 200,
+    "provider_version": "0.9.6+catalog.portable1",
+    "scope": "Progressive disclosure of discovery metadata, instructions and resources. The installed search ranks text locally and returns bounded previews."
+  },
+  "rehearsal": {
+    "original": {
+      "matching_inputs": 673,
+      "identical_rankings": 20
+    },
+    "maintained": {
+      "matching_inputs": 37,
+      "identical_rankings": 20
+    },
+    "protocol": "Assemble and verify a local tree with the candidate search implementation and the base catalog. Extract under a path containing a space and a non-ASCII character. Match every Document field against checkout search for the same variant. Compare complete result order for the listed task strings, including a no-match control. This checks implementation parity only.",
+    "queries": [
+      "Check a change with unit tests and prevent regressions in a Python library",
+      "prepare a pull request review and check acceptance criteria",
+      "select build and test commands for Azure Pipelines",
+      "design a REST endpoint with pagination and error responses",
+      "diagnose browser automation timeouts before an end to end test",
+      "generate a useful concise project wiki from source files",
+      "check a parsers round trip behavior with property testing",
+      "add validation to the continuous integration workflow",
+      "analyze GPU workload throughput and device memory",
+      "write a reusable skill for document processing",
+      "verify data transformations using SQL and expected result sets",
+      "work in a C++ project with a makefile",
+      "detect duplicate events in ordered asynchronous processing",
+      "audit automated testing coverage gaps",
+      "troubleshoot a web application deployment using docker",
+      "organize API integration tests and fixture setup",
+      "find the nextjs application build cache",
+      "choose which coding conventions are relevant to this repository",
+      "compare the public API before and after refactoring",
+      "zznomatch4115"
+    ],
+    "observation": "The first candidate ranked a rewritten citation in one maintained skill. The revised reader checks both installed and preserved files and ranks the original checkout text. All three input fields matched for every document. The generated setup help was updated separately.",
+    "prior_archives": "Checked two existing routing version 2 libraries and three direct archives. Synthetic archives cover the original unversioned routing too.",
+    "isolated_tests_passed": 58
+  },
+  "windows_setup": {
+    "standard": {
+      "logical_file_bytes": 1585908359,
+      "files": 15867,
+      "language_checks": [
+        "java-version.process.json",
+        "javac-version.process.json",
+        "node-version.process.json"
+      ],
+      "process_logs": 13,
+      "failed_cleanup": 0
+    },
+    "library_find": {
+      "logical_file_bytes": 735851310,
+      "files": 6985,
+      "language_checks": [],
+      "process_logs": 19,
+      "failed_cleanup": 0
+    },
+    "scope": "Windows x64, separate clean cache roots and extracted installations. One general Python launch versus one library-find launch and one warm exact ID lookup. Sum of file lengths in each cache, including process logs. No time, transfer or physical disk saving inferred.",
+    "observation": "The general launcher expects a script path instead of interpreter flags. Calling its Python operation with the script installed validation tools. The dedicated command uses the existing agent-tools profile and returned the same Azure Pipelines entry without Node or Java checks."
+  },
+  "limits": "SkillRet uses a shared external candidate pool and labeled training queries. Ranking and package checks cannot establish whether a model applies the right skill or completes a task."
+}

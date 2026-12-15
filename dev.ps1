@@ -23,9 +23,9 @@ foreach ($name in $credentialNames) {
 }
 $Operation='doctor'
 if($index -lt $inputArguments.Count) { $Operation=[string]$inputArguments[$index]; $index++ }
-if($Operation -notin @('doctor','python','cocoindex','crawl4ai','codex')) { throw 'Use doctor, python, cocoindex, crawl4ai or codex' }
+if($Operation -notin @('doctor','python','library-find','cocoindex','crawl4ai','codex')) { throw 'Use doctor, python, library-find, cocoindex, crawl4ai or codex' }
 if ($commandMemorySpecified -and $Operation -ne 'python') { throw 'Command memory configuration requires the python operation' }
-if ($Operation -in @('doctor','codex') -and $credentialNames.Count -gt 0) { throw 'Credential forwarding requires a development command' }
+if ($Operation -in @('doctor','codex','library-find') -and $credentialNames.Count -gt 0) { throw 'Credential forwarding requires a development command' }
 $CommandArguments=@()
 if($index -lt $inputArguments.Count) { $CommandArguments=@($inputArguments[$index..($inputArguments.Count-1)] | ForEach-Object { [string]$_ }) }
 if ($Operation -eq 'codex' -and [string]::IsNullOrEmpty($CacheRoot)) { $CacheRoot=Join-Path $Root '.venv/cli' }
@@ -45,8 +45,15 @@ if ($credentialNames.Count -gt 0) {
 if ($Operation -eq 'codex') {
     if ($CommandArguments.Count -gt 0) { throw 'The codex operation provisions the benchmark CLI; it accepts no execution arguments' }
     $parameters+=@('-Profile','codex')
-} elseif ($Operation -in @('python','cocoindex','crawl4ai')) {
-    if ($Operation -in @('cocoindex','crawl4ai')) {
+} elseif ($Operation -in @('python','library-find','cocoindex','crawl4ai')) {
+    if ($Operation -eq 'library-find') {
+        $lookup='library/find/__main__.py'
+        if (-not [IO.File]::Exists((Join-Path $Root $lookup)) -or -not [IO.File]::Exists((Join-Path $Root 'package-manifest.json'))) {
+            throw 'Run library-find from an extracted library with routing version 3'
+        }
+        $CommandArguments=@($lookup)+$CommandArguments
+        $parameters+=@('-Profile','agent-tools')
+    } elseif ($Operation -in @('cocoindex','crawl4ai')) {
         if ($CommandArguments.Count -eq 0) { $CommandArguments=@('check') }
         $CommandArguments=@('tools/_provider_launch.py',$Operation)+$CommandArguments
         $parameters+=@('-Profile','agent-tools')

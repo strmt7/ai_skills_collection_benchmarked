@@ -68,7 +68,7 @@ def test_navigation_reaches_every_wrapper_once_without_losing_names(size):
     assert sorted(visited) == sorted(p for p in rendered if p.startswith("library/pages/"))
 
 
-@pytest.mark.parametrize("version", [True, False, 2.0, "2", 0, None, 3])
+@pytest.mark.parametrize("version", [True, False, 2.0, "2", 0, None, 3.0, 4])
 def test_unsupported_routing_is_rejected(version):
     with pytest.raises(ValueError, match="routing version"):
         library.directory([entry("example")], version=version)

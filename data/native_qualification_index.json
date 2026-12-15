@@ -55,16 +55,6 @@
       ]
     },
     {
-      "id": "frontend-process-lifetime",
-      "review": {
-        "path": "artifacts/research/2026-11-17/frontend-stream-contract/review.json",
-        "sha256": "6323b9865876784ec62b9a691dcf9c53935bda93a3b4675279c51992be55d06a"
-      },
-      "sources": [
-        "dev.ps1"
-      ]
-    },
-    {
       "id": "llvm-2316-app-local-runtime",
       "review": {
         "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/review.json",
@@ -1797,7 +1787,6 @@
         "sha256": "2b9ba4c5f1e8cb6296106c8dd7d4b588cea9456a58c47660577fb3577eb90a2c"
       },
       "sources": [
-        "tests/test_bootstrap_runtime.py",
         "toolchains/bootstrap/bootstrap.ps1",
         "toolchains/bootstrap/manifest.json",
         "toolchains/bootstrap/uv.toml",
@@ -2031,17 +2020,6 @@
       ]
     },
     {
-      "id": "portable-name-index",
-      "review": {
-        "path": "artifacts/research/2026-12-14/portable-name-index/review.json",
-        "sha256": "e6f70cbd64152751014bd5adc4c24291bc47776d06a0b5bff80bc1d3eed6b84a"
-      },
-      "sources": [
-        "tests/test_package_library.py",
-        "tools/_package_library.py"
-      ]
-    },
-    {
       "id": "literal-example-recovery",
       "review": {
         "path": "artifacts/research/2026-12-14/literal-example-recovery/review.json",
@@ -2167,12 +2145,9 @@
       },
       "sources": [
         "AGENTS.md",
-        "docs/installation.md",
         "tests/test_package_ranking.py",
-        "tests/test_package_skills.py",
         "tools/_package_ranking.py",
-        "tools/_package_search.py",
-        "tools/package_skills.py"
+        "tools/_package_search.py"
       ]
     },
     {
@@ -2182,7 +2157,6 @@
         "sha256": "bf1f8a887ac8363e0dddb722131726eaf07a4f3e3c4d848fb0af4786473a97da"
       },
       "sources": [
-        "README.md",
         "docs/README.md",
         "docs/agent-tool-reference.md",
         "docs/development-handoff.md",
@@ -2283,7 +2257,26 @@
         "toolchains/bootstrap/README.md",
         "toolchains/crawl4ai/README.md"
       ]
+    },
+    {
+      "id": "installed-skill-search",
+      "review": {
+        "path": "artifacts/research/2026-12-15/installed-skill-search/review.json",
+        "sha256": "e3dea2bd01c096a677d20e3ab6efe9805e7a03be3becbc17dd57c772bcf621c0"
+      },
+      "sources": [
+        "README.md",
+        "dev.ps1",
+        "docs/installation.md",
+        "tests/test_bootstrap_runtime.py",
+        "tests/test_installed_search.py",
+        "tests/test_package_library.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "e597ddc882da7df62464ced86445cc382c4133960e9aed9eed0bfed9e07ac9f3"
+  "history_sha256": "5a2a5141e5cd40bada0f7014eda387ae88b91b646efad01b86e58af26744d22a"
 }

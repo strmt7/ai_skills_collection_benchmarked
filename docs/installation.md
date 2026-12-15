@@ -124,10 +124,37 @@ directory and ask the agent to use `skill-library` for your task. A library
 registers four project skills, including the three required tools. It keeps
 all selected resources. Individual skills are available by path.
 
-- **Know the installed name?** Open `library/skills/<name>/SKILL.md` directly.
-- **Choosing a skill?** Open `library/index.md` or
-  search the descriptions in `library/pages/`. Check the wrapper before use.
-- **Have a catalog ID?** Look up its `entrypoint` in `package-manifest.json`.
+### Find a skill in an extracted library
+
+If you know the installed name, open `library/skills/<name>/SKILL.md`.
+Otherwise, run a short, non-sensitive search from the verified installation
+directory. Python 3.11–3.14 needs no extra packages, network access or Git.
+
+```sh
+python -I -B library/find --task "check that required pytest cases actually ran"
+python -I -B library/find --id "<catalog-id>"
+```
+
+On Windows x64 without Python, the included launcher can provision its
+locked environment. The initial setup requires downloads.
+
+```powershell
+.\dev.ps1 library-find --task "check a build pipeline" --limit 2
+```
+
+Task search ranks the selected skills using their names, descriptions and
+instruction text. It reads files locally and returns only entrypoint paths
+and short previews. The default is three matches. Use `--limit` from 1 to 5.
+When `more` is true, narrow the task or increase the limit. An unknown
+`--id` returns no matches. Check the chosen wrapper and its benchmark status
+before following instructions. If nothing fits, continue without a skill.
+
+The [retrieval comparison](../artifacts/research/2026-12-15/installed-skill-search/REPRODUCE.md)
+measures how reading the full instructions affects the top three suggestions.
+
+For file-only clients and older libraries, browse the directory below
+or search `library/pages/` for a distinctive phrase. For a known ID, find
+the matching `entrypoint` in `package-manifest.json`.
 
 ### Browse an extracted library
 
@@ -149,9 +176,11 @@ This verifier supports direct installations (versions 1 and 2), libraries
 (version 3), and maintained exports with pinned citations (version 4 in
 either layout).
 
-New library manifests include `routing_version: 2`. Use the current verifier
-to check the name lists and their links. It also reads older libraries that
-show only name ranges on the index. Direct installations have no routing version.
+New libraries use `routing_version: 3`. Verification checks both lookup
+program files against the hashes for that version. The current verifier
+also reads earlier name lists and category ranges. Direct installations
+have no routing version. Use the same checkout to export and verify a new
+library, since older verifiers reject unknown routing versions.
 
 Some maintained skills cite research files in this collection. During export,
 those links point to the exact collection commit on GitHub. They work online

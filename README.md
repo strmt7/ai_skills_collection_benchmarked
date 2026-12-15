@@ -34,6 +34,7 @@ to search the original collection, or [browse online](docs/catalog/index.md).
 [Read the results and choose a version](docs/installation.md#find-a-skill-before-exporting)
 
 - [Install and load a skill](docs/installation.md)
+- [Search an extracted library offline](docs/installation.md#find-a-skill-in-an-extracted-library) without cloning the repository
 - [Browse selected skills](docs/selected-skills.md)
 - [Read the user guide](docs/README.md) for compact entrypoints and original skill mirrors
 

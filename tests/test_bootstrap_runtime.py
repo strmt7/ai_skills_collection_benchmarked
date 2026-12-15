@@ -23,6 +23,8 @@ import pytest
         (["--command-memory-gib", "33", "python", "--version"], "integer from 1 to 32"),
         (["--command-memory-gib", "1.5", "python", "--version"], "integer from 1 to 32"),
         (["--command-memory-gib", "1", "--command-memory-gib", "2", "python", "--version"], "once"),
+        (["library-find", "--task", "query"], "extracted library"),
+        (["--credential-env", "EXAMPLE", "library-find"], "requires a development command"),
         (["--command-memory-gib", "18", "doctor"], "requires the python operation"),
         (["--command-memory-gib", "18", "codex"], "requires the python operation"),
         (["--command-memory-gib", "18", "crawl4ai", "check"], "requires the python operation"),

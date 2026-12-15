@@ -1,0 +1,123 @@
+{
+  "groups": [
+    4608,
+    6656
+  ],
+  "count": 2048,
+  "means": {
+    "metadata": {
+      "NDCG@1": 0.555664,
+      "Recall@1": 0.315267,
+      "Completeness@1": 0.140625,
+      "NDCG@3": 0.456646,
+      "Recall@3": 0.441406,
+      "Completeness@3": 0.237793,
+      "NDCG@5": 0.47989,
+      "Recall@5": 0.488118,
+      "Completeness@5": 0.273926
+    },
+    "instructions": {
+      "NDCG@1": 0.799316,
+      "Recall@1": 0.476156,
+      "Completeness@1": 0.242676,
+      "NDCG@3": 0.642997,
+      "Recall@3": 0.611003,
+      "Completeness@3": 0.360352,
+      "NDCG@5": 0.664056,
+      "Recall@5": 0.653402,
+      "Completeness@5": 0.400879
+    }
+  },
+  "paired": {
+    "NDCG@1": {
+      "change": 0.243652,
+      "normal_95": [
+        0.224095,
+        0.26321
+      ],
+      "wins": 519,
+      "losses": 20,
+      "ties": 1509
+    },
+    "Recall@1": {
+      "change": 0.160889,
+      "normal_95": [
+        0.146736,
+        0.175041
+      ],
+      "wins": 519,
+      "losses": 20,
+      "ties": 1509
+    },
+    "Completeness@1": {
+      "change": 0.102051,
+      "normal_95": [
+        0.088798,
+        0.115304
+      ],
+      "wins": 211,
+      "losses": 2,
+      "ties": 1835
+    },
+    "NDCG@3": {
+      "change": 0.186351,
+      "normal_95": [
+        0.172696,
+        0.200006
+      ],
+      "wins": 810,
+      "losses": 96,
+      "ties": 1142
+    },
+    "Recall@3": {
+      "change": 0.169596,
+      "normal_95": [
+        0.154822,
+        0.184371
+      ],
+      "wins": 598,
+      "losses": 60,
+      "ties": 1390
+    },
+    "Completeness@3": {
+      "change": 0.122559,
+      "normal_95": [
+        0.106764,
+        0.138353
+      ],
+      "wins": 277,
+      "losses": 26,
+      "ties": 1745
+    },
+    "NDCG@5": {
+      "change": 0.184165,
+      "normal_95": [
+        0.171157,
+        0.197174
+      ],
+      "wins": 896,
+      "losses": 126,
+      "ties": 1026
+    },
+    "Recall@5": {
+      "change": 0.165283,
+      "normal_95": [
+        0.150544,
+        0.180023
+      ],
+      "wins": 573,
+      "losses": 67,
+      "ties": 1408
+    },
+    "Completeness@5": {
+      "change": 0.126953,
+      "normal_95": [
+        0.11068,
+        0.143226
+      ],
+      "wins": 291,
+      "losses": 31,
+      "ties": 1726
+    }
+  }
+}

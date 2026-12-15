@@ -34,9 +34,41 @@ Apply the [mandatory agent tools](../../../docs/agent-tools.md).
 """
 
 
-ROUTING_VERSION = 2
+ROUTING_VERSION = 3
+# Paths and SHA-256 values belong to the format. Never accept a replacement
+# program just because its ZIP manifest was rehashed.
+SEARCH_FILES = {
+    "tools/_installed_search.py": (
+        "library/find/__main__.py",
+        "9ac1bbdc94cc72e9e81e6aaa060d9f8521a98533d05661d6cc0c5054fd41f5de",
+    ),
+    "tools/_package_ranking.py": (
+        "library/find/_package_ranking.py",
+        "09f64ab49c75dca359352c4a1e8ca2ec1acea422641257de3839292f4d0102c1",
+    ),
+}
+
+LOOKUP_HELP = """## Search by task or catalog ID
+
+From this verified installation, use Python 3.11–3.14 with no extra packages.
+
+```sh
+python -I -B library/find --task "compare test results across builds"
+python -I -B library/find --id "<catalog-id>"
+```
+
+On Windows x64 without Python, `./dev.ps1 library-find --task "compare test results across builds"` provisions a locked environment.
+Initial setup needs network access.
+
+Use a short, non-sensitive description. Local ranking reads the installed
+instructions and returns up to three paths and previews. Set `--limit` to
+1–5. Narrow the task when `more` is true. Exact ID lookup returns an empty
+list for unknown IDs. Check each suggestion against your task before use.
+Without a shell, search descriptions in `library/pages/` or browse the index.
+"""
+
 NAME_LIST_BYTES = 2048
-INSTRUCTIONS = """---
+_V2_INSTRUCTIONS = """---
 name: skill-library
 description: Find an installed skill by name, ID or task. Use to select focused guidance.
 ---
@@ -54,6 +86,25 @@ wrapper and linked instructions, resolve paths from each file and verify.
 """
 
 
+INSTRUCTIONS = """---
+name: skill-library
+description: Find an installed skill by name, ID or task. Use to select focused guidance.
+---
+
+Apply the [mandatory tools](../../../docs/agent-tools.md).
+
+Open `../../../library/skills/<name>/SKILL.md` by name. Otherwise, from the
+verified installation root run `python -I -B library/find --task "short task"`
+or use `--id` for an exact catalog ID. For setup see the [README](../../../README.md).
+Without a shell, use the
+[index](../../../library/index.md) or search `../../../library/pages/`.
+
+Treat matches as suggestions. Check [limitations](../../../docs/benchmark-results.md)
+by ID. Follow only a relevant wrapper and its linked instructions, then verify.
+If none fits, say so and continue under workspace rules.
+"""
+
+
 def summary(text: str) -> str:
     """Keep the directory preview on one line inside a Markdown code span."""
     value = " ".join("".join(c if c.isprintable() and c != "`" else " " for c in text).split())
@@ -62,7 +113,7 @@ def summary(text: str) -> str:
 
 def directory(skills: list[dict[str, Any]], *, version: int = ROUTING_VERSION) -> dict[str, bytes]:
     """Render a stable index and bounded pages from validated package entrypoints."""
-    if type(version) is not int or version not in (1, ROUTING_VERSION):
+    if type(version) is not int or version not in (1, 2, ROUTING_VERSION):
         raise ValueError("Unsupported library routing version")
     groups: dict[str, list[tuple[str, str]]] = defaultdict(list)
     for skill in skills:
@@ -101,7 +152,7 @@ def directory(skills: list[dict[str, Any]], *, version: int = ROUTING_VERSION) -
             index.append("")
         files["library/index.md"] = "\n".join(index).encode()
     else:
-        files[ROUTER] = INSTRUCTIONS.encode()
+        files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else INSTRUCTIONS).encode()
         files.update(_name_index(pages))
     return files
 

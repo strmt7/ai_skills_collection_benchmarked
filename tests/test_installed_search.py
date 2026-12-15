@@ -1,0 +1,136 @@
+"""Exercise installed lookup without Git, network or any actual package execution."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import runpy
+from pathlib import Path
+from typing import Any
+
+import _installed_search as lookup
+import pytest
+
+
+@pytest.fixture
+def library(tmp_path: Path) -> dict[str, Any]:
+    files = {}
+    skills = []
+    for name in ("alpha", "beta", "gamma", "delta"):
+        folder = f"included/improved/skills/{name}"
+        entry = f"library/skills/{name}/SKILL.md"
+        source = f"{folder}/SKILL.md"
+        skills.append(
+            {
+                "entrypoint": entry,
+                "id": f"example-{name}",
+                "maintained_entrypoint": source,
+                "search_name": name,
+                "search_description": "shared test example",
+                "preview": "shared test example",
+            }
+        )
+        for path, body in (
+            (entry, "wrapper"),
+            (source, "citationdecorator"),
+            (f"{folder}/provenance/checkout/SKILL.md", f"hidden{name}"),
+        ):
+            target = tmp_path / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            data = body.encode()
+            target.write_bytes(data)
+            files[path] = {"sha256": hashlib.sha256(data).hexdigest()}
+    return {"routing_version": 3, "variant": "maintained", "files": files, "skills": skills}
+
+
+def save(root: Path, manifest: dict[str, Any]) -> None:
+    (root / "package-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+
+def test_rank_original_words_but_never_return_body_or_rewritten_url(tmp_path, library):
+    save(tmp_path, library)
+    assert lookup.search(tmp_path, "hiddenbeta", exact=False, limit=1) == {
+        "matches": [{"entrypoint": "library/skills/beta/SKILL.md", "preview": "shared test example"}],
+        "more": False,
+    }
+    assert lookup.search(tmp_path, "citationdecorator", exact=False, limit=5) == {"matches": [], "more": False}
+    for path in (tmp_path / "included/improved/skills/beta").rglob("SKILL.md"):
+        before = path.read_bytes()
+        path.write_bytes(b"changed")
+        with pytest.raises(ValueError, match="digest mismatch"):
+            lookup.search(tmp_path, "hiddenbeta", exact=False, limit=1)
+        path.write_bytes(before)
+
+
+def test_ties_match_id_order_and_more_means_an_actual_remaining_hit(tmp_path, library):
+    save(tmp_path, library)
+    first = lookup.search(tmp_path, "shared", exact=False, limit=2)
+    assert first["more"] and len(first["matches"]) == 2
+    library["skills"].reverse()
+    save(tmp_path, library)
+    all_rows = lookup.search(tmp_path, "shared", exact=False, limit=4)
+    assert not all_rows["more"] and all_rows["matches"][:2] == first["matches"]
+    assert [Path(item["entrypoint"]).parent.name for item in all_rows["matches"]] == ["alpha", "beta", "delta", "gamma"]
+
+
+def test_exact_id_never_guesses_or_loads_other_bodies(tmp_path, library):
+    save(tmp_path, library)
+    (tmp_path / library["skills"][0]["maintained_entrypoint"]).unlink()
+    assert lookup.search(tmp_path, "beta", exact=True, limit=1)["matches"] == []
+    result = lookup.search(tmp_path, "example-beta", exact=True, limit=1)
+    assert result["matches"][0]["entrypoint"] == library["skills"][1]["entrypoint"]
+    (tmp_path / library["skills"][1]["entrypoint"]).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        lookup.search(tmp_path, "example-beta", exact=True, limit=1)
+
+
+@pytest.mark.parametrize("key", ["entrypoint", "id"])
+def test_duplicate_identity_is_not_silently_overwritten(tmp_path, library, key):
+    library["skills"][1][key] = library["skills"][0][key]
+    save(tmp_path, library)
+    with pytest.raises(ValueError, match="duplicate library entry"):
+        lookup.search(tmp_path, "beta", exact=False, limit=3)
+
+
+@pytest.mark.parametrize("key", ["entrypoint", "maintained_entrypoint"])
+def test_rejects_an_unrelated_route_even_if_it_is_in_the_manifest(tmp_path, library, key):
+    library["skills"][0][key] = "library/../something.md"
+    library["files"]["library/../something.md"] = {}
+    save(tmp_path, library)
+    with pytest.raises(ValueError, match="entry|path"):
+        lookup.search(tmp_path, "alpha", exact=False, limit=3)
+
+
+def test_refuse_duplicate_json_and_over_budget_reads(tmp_path, library, monkeypatch):
+    save(tmp_path, library)
+    manifest = tmp_path / "package-manifest.json"
+    text = manifest.read_text(encoding="utf-8")
+    manifest.write_text('{"variant": "original",' + text[1:], encoding="utf-8")
+    with pytest.raises(ValueError, match="Repeated"):
+        lookup.search(tmp_path, "task", exact=False, limit=3)
+    save(tmp_path, library)
+    monkeypatch.setattr(lookup, "MAX_INSTRUCTIONS", 32)
+    with pytest.raises(ValueError, match="size"):
+        lookup.search(tmp_path, "task", exact=False, limit=3)
+    monkeypatch.setattr(lookup, "MAX_MANIFEST", 8)
+    with pytest.raises(ValueError, match="size"):
+        lookup.search(tmp_path, "task", exact=False, limit=3)
+
+
+@pytest.mark.parametrize(("query", "limit"), [("  ", 1), ("x" * 4097, 3), ("alpha", 0), ("alpha", 6)])
+def test_bad_arguments_refused_before_file_access(tmp_path, query, limit):
+    with pytest.raises(ValueError, match="4096"):
+        lookup.search(tmp_path, query, exact=False, limit=limit)
+
+
+def test_skillret_summary_rebuilds_and_rejects_an_impossible_hit():
+    root = Path(__file__).resolve().parents[1]
+    study = root / "artifacts/research/2026-12-15/installed-skill-search"
+    checker = runpy.run_path(str(study / "verify.py"))
+    ref = checker["reference"](root)
+    raw = (study / "hits.tsv").read_bytes()
+    assert checker["summarize"](raw, ref) == json.loads((study / "results.json").read_bytes())
+    lines = raw.splitlines(keepends=True)
+    lines[1] = lines[1].rsplit(b"\t", 1)[0] + b"\t32\n"
+    with pytest.raises(ValueError, match="Invalid relevance mask"):
+        checker["summarize"](b"".join(lines), ref)

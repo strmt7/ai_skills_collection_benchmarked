@@ -20,6 +20,7 @@ from io import BufferedReader
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+import _installed_search
 import _package_citations as citations
 import _package_library as library_layout
 import _package_search
@@ -1126,6 +1127,8 @@ def assemble(
         readme = (
             "# Use the installed library\n\n" + library_layout.ROUTING + "\n" if library else DIRECT_INTRO
         ) + PACKAGE_SETUP
+        if library:
+            readme += "\n" + library_layout.LOOKUP_HELP
         if linux_cocoindex:
             readme += LINUX_README
         if maintained:
@@ -1169,7 +1172,12 @@ def assemble(
                     if name == details["maintained_entrypoint"]:
                         wrapper, description = _maintained_wrapper(data, details)
                         if library:
-                            details.update(category=entry["category"], preview=library_layout.summary(description))
+                            details.update(
+                                category=entry["category"],
+                                preview=library_layout.summary(description),
+                                search_name=PurePosixPath(overlay).name,
+                                search_description=description,
+                            )
                         write(details["entrypoint"], wrapper)
                 skills.append(details)
                 results.extend(
@@ -1215,7 +1223,12 @@ def assemble(
                 "source_entrypoint": expected_entrypoint,
             }
             if library:
-                details.update(category=entry["category"], preview=library_layout.summary(entry["description"]))
+                details.update(
+                    category=entry["category"],
+                    preview=library_layout.summary(entry["description"]),
+                    search_name=entry["name"],
+                    search_description=entry["description"],
+                )
             if notice := source.get("preserved_notice"):
                 if notice["commit_sha"] != entry["commit_sha"] or not notice["path"].startswith(
                     "artifacts/source-notices/"
@@ -1267,6 +1280,9 @@ def assemble(
                 variant="maintained" if maintained else "original",
                 routing_version=library_layout.ROUTING_VERSION,
             )
+            for name, mode, oid, data in snapshot(root, revision, *library_layout.SEARCH_FILES):
+                target, _ = library_layout.SEARCH_FILES[name]
+                write(target, data, mode, git_blob=oid)
             for name, data in library_layout.directory(skills).items():
                 write(name, data)
         elif maintained:
@@ -1355,6 +1371,30 @@ def _open_package_for_verification(path: Path) -> Iterator[BufferedReader]:
         after = os.fstat(raw.fileno())
         if (after.st_size, after.st_mtime_ns) != (before.st_size, before.st_mtime_ns):
             raise ValueError("Package changed during verification")
+
+
+def _verify_search(manifest: dict[str, Any], archive: zipfile.ZipFile) -> None:
+    """Check that the installed program and its search inputs fit the version 3 contract."""
+    files = manifest["files"]
+    for path, digest in library_layout.SEARCH_FILES.values():
+        record = files.get(path)
+        if (
+            not isinstance(record, dict)
+            or record.get("sha256") != digest
+            or not isinstance(record.get("git_blob"), str)
+        ):
+            raise ValueError(f"Package library search program differs: {path}")
+    rows = _installed_search.entries(manifest)
+    if any(library_layout.summary(row["search_description"]) != row["preview"] for row in rows.values()):
+        raise ValueError("Library search description differs from its preview")
+    size = archive.getinfo(MANIFEST).file_size
+    total = sum(
+        archive.getinfo(path).file_size
+        for row in rows.values()
+        for path in _installed_search.instruction_paths(manifest, row)
+    )
+    if size > _installed_search.MAX_MANIFEST or total > _installed_search.MAX_INSTRUCTIONS:
+        raise ValueError("Package exceeds the library search budget")
 
 
 def _verify_package(path: Path, destination: Path | None = None) -> dict[str, Any]:
@@ -1464,6 +1504,9 @@ def _verify_package(path: Path, destination: Path | None = None) -> dict[str, An
             discovery.add(library_layout.ROUTER)
             generated = library_layout.directory(skills, version=manifest.get("routing_version", 1))
             expected_library = entrypoints | (generated.keys() - discovery)
+            if manifest.get("routing_version") == 3:
+                _verify_search(manifest, archive)
+                expected_library.update(path for path, _ in library_layout.SEARCH_FILES.values())
             for name, payload in generated.items():
                 metadata = files.get(name)
                 if not isinstance(metadata, dict) or metadata.get("sha256") != hashlib.sha256(payload).hexdigest():

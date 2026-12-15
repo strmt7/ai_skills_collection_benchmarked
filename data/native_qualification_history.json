@@ -273,6 +273,7 @@
       },
       "superseded_sources": [
         "AGENTS.md",
+        "dev.ps1",
         "tests/test_frontend_ownership.py",
         "toolchains/bootstrap/README.md"
       ]
@@ -3112,6 +3113,7 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
+        "tests/test_bootstrap_runtime.py",
         "tests/test_subject_dependencies.py",
         "toolchains/bootstrap/README.md",
         "tools/prepare_subject_dependencies.py"
@@ -3456,7 +3458,9 @@
       },
       "superseded_sources": [
         "docs/installation.md",
+        "tests/test_package_library.py",
         "tests/test_package_skills.py",
+        "tools/_package_library.py",
         "tools/package_skills.py"
       ]
     },
@@ -3496,7 +3500,10 @@
         "sha256": "ed49689b3c4b2bf524f2ebae26edd78ab72cb98255b69072bb50665348e64a2c"
       },
       "superseded_sources": [
-        "README.md"
+        "README.md",
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -3554,6 +3561,7 @@
         "sha256": "bf1f8a887ac8363e0dddb722131726eaf07a4f3e3c4d848fb0af4786473a97da"
       },
       "superseded_sources": [
+        "README.md",
         "toolchains/crawl4ai/README.md"
       ]
     }

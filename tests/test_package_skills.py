@@ -6,6 +6,7 @@ import os
 import shutil
 import stat
 import subprocess
+import sys
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from io import BufferedReader
@@ -78,6 +79,8 @@ def published_source_template(
     git("config", "--local", "core.hooksPath", str(temporary / "no-hooks"))
     for name in (*package_skills.RUNTIME_PATHS, *package_skills.LINUX_COCOINDEX_PATHS):
         place(name, b"locked fixture\n")
+    for name in library_layout.SEARCH_FILES:
+        place(name, (package_skills.ROOT / name).read_bytes())
     place(
         ENTRY["mirrored_path"] + "/SKILL.md",
         b"---\nname: example-skill\ndescription: Check a portable output package.\n---\n",
@@ -1001,7 +1004,7 @@ def test_library_cli_installs_a_single_router(published_source, tmp_path, monkey
     assert found == {"skill-library", *package_skills.TOOL_SKILLS}
     manifest = json.loads((install / package_skills.MANIFEST).read_bytes())
     assert manifest["schema_version"] == 3
-    assert manifest["routing_version"] == 2
+    assert manifest["routing_version"] == 3
     [skill] = manifest["skills"]
     alias = "example-maintained" if maintained else "example-skill"
     assert skill["entrypoint"] == f"library/skills/{alias}/SKILL.md"
@@ -1017,6 +1020,18 @@ def test_library_cli_installs_a_single_router(published_source, tmp_path, monkey
     page = (install / "library/pages/0001.md").read_text(encoding="utf-8")
     assert f"(../skills/{alias}/SKILL.md)" in page
     assert ("Check maintained instructions." if maintained else ENTRY["description"]) in page
+
+    command = [sys.executable, "-I", "-B", str(install / "library/find")]
+    for args in (["--id", skill["id"]], ["--task", "maintained" if maintained else "portable"]):
+        result = subprocess.run([*command, *args], cwd=tmp_path, check=True, capture_output=True, timeout=15)
+        assert json.loads(result.stdout) == {
+            "matches": [{"entrypoint": skill["entrypoint"], "preview": skill["preview"]}],
+            "more": False,
+        }
+    assert not list(install.rglob("__pycache__"))
+    (install / target).write_bytes(b"modified")
+    result = subprocess.run([*command, "--task", "modified"], cwd=tmp_path, capture_output=True, timeout=15)
+    assert result.returncode == 2 and b"digest mismatch" in result.stderr and not result.stdout
 
 
 def test_library_selection_does_not_expand_empty_filters(published_source, tmp_path, monkeypatch):
@@ -1055,14 +1070,22 @@ def test_directory_sorts_splits_and_quotes_descriptions():
             library_layout.directory([{**rows[0], field: value}])
 
 
-def test_library_verifies_and_extracts_before_routing_version(published_source, tmp_path):
+@pytest.mark.parametrize("version", [1, 2])
+def test_library_verifies_and_extracts_older_layouts(published_source, tmp_path, version):
     current = tmp_path / "current.zip"
     legacy = tmp_path / "legacy.zip"
     package_skills.export(published_source, None, current, library=True)
     with zipfile.ZipFile(current) as source, zipfile.ZipFile(legacy, "x") as archive:
         manifest = json.loads(source.read(package_skills.MANIFEST))
-        del manifest["routing_version"]
-        original = library_layout.directory(manifest["skills"], version=1)
+        if version == 1:
+            del manifest["routing_version"]
+        else:
+            manifest["routing_version"] = version
+        for path, _ in library_layout.SEARCH_FILES.values():
+            del manifest["files"][path]
+        for item in manifest["skills"]:
+            del item["search_name"], item["search_description"]
+        original = library_layout.directory(manifest["skills"], version=version)
         for name, metadata in manifest["files"].items():
             data = original[name] if name in original else source.read(name)
             metadata.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
@@ -1084,6 +1107,8 @@ def test_library_rejects_rehashed_routing_changes(published_source, tmp_path):
                 ("library/pages/0001.md", "library routing"),
                 ("library/skills/extra/SKILL.md", "library inventory"),
                 (".agents/skills/extra/SKILL.md", "discovery inventory"),
+                ("library/find/__main__.py", "search program"),
+                ("library/find/_package_ranking.py", "search program"),
                 ("duplicate", "inconsistent source"),
                 ("missing", "library routing"),
                 ("downgrade", "inconsistent source"),
