@@ -3667,7 +3667,9 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "docs/development-status.md",
-        "docs/improvement-plan.md"
+        "docs/improvement-plan.md",
+        "tests/test_trial_transcript.py",
+        "tools/_trial_transcript.py"
       ]
     },
     {
@@ -3700,6 +3702,24 @@
         "docs/native-benchmark-controller.md",
         "tests/test_skill_inventory.py",
         "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/native-fixture-resources/review.json",
+        "sha256": "796ad471b919b237b6f61fd78ba857d937218fb7b91e1f9c49bf551e7b08b02e"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/servicebus-python-delivery/review.json",
+        "sha256": "1a7fdecdc1238ea674128fa7502c96c737a0dc39d70343022a17fe82a882883d"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
       ]
     }
   ]

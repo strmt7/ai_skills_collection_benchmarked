@@ -615,7 +615,10 @@ for a separate transfer question. Do generated tests improve the resulting
 patch? Measure test behavior before and after the reference fix separately
 from patch acceptance by the SWE-bench harness. Hold the patching agent and
 its budget fixed. Screen task overlap before choosing any confirmation set.
-SWE-PBT remains at protocol review.
+Check the [SWE-PBT task list](swe-pbt.md) before freezing a comparison.
+IBM's selection contains 449 IDs in SWE-bench Verified. Only 86 appear in
+Lite. Keep the same split at both stages and account for every assignment.
+Task content, execution and agent outcomes remain unverified.
 
 Choose the next comparison according to the question it answers.
 

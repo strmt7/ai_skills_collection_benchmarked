@@ -52,6 +52,49 @@ def strict_json(text: str | bytes | bytearray) -> Any:
         raise ValueError("JSON nesting exceeds the parser limit") from exc
 
 
+def _token_suffix(text: str, position: int) -> str:
+    """Supply a syntax probe for the unfinished token at the decoder's error offset."""
+    if text[position] == '"':
+        # The n also finishes a pending backslash as a newline escape.
+        return 'n"'
+    # Some decoders point at the u even when all four hex digits are present.
+    # No other partial token needs more than these five characters.
+    if len(text) - position > 5:
+        return ""
+    tail = text[position:]
+    if tail.startswith("u"):
+        return "0" * (5 - len(tail)) + '"'
+    if tail in {"-", ".", "e", "E", "e+", "e-", "E+", "E-"}:
+        return "0"
+    for word in ("true", "false", "null"):
+        if word.startswith(tail):
+            return word[len(tail) :]
+    return ""
+
+
+def _interrupted_object(error: json.JSONDecodeError) -> bool:
+    """Check whether the decoder stopped inside a possible final JSON object.
+
+    A partial token gets one syntax probe. It must move the failure all the
+    way to the new end of input. No probe bytes become part of the evidence.
+    """
+    text = error.doc
+    if not text.lstrip(" \t").startswith("{"):
+        return False
+    if error.pos == len(text):
+        return True
+    suffix = _token_suffix(text, error.pos)
+    if not suffix:
+        return False
+    try:
+        strict_json(text + suffix)
+    except json.JSONDecodeError as probe:
+        return probe.pos == len(probe.doc)
+    except ValueError:
+        return False
+    return False
+
+
 def parse_events(raw: bytes, *, allow_truncated_final: bool = False) -> list[dict[str, Any]]:
     """Parse validated native client events in emitted order.
 
@@ -60,7 +103,8 @@ def parse_events(raw: bytes, *, allow_truncated_final: bool = False) -> list[dic
     raw : bytes
         UTF-8 JSON Lines transcript from the native client.
     allow_truncated_final : bool
-        Accept a final incomplete JSON line without a line terminator.
+        For interrupted runs only, omit an unfinished final JSON object
+        without a line terminator. Complete records still require validation.
 
     Returns
     -------
@@ -76,12 +120,19 @@ def parse_events(raw: bytes, *, allow_truncated_final: bool = False) -> list[dic
     lines = raw.splitlines(keepends=True)
     events: list[dict[str, Any]] = []
     for index, line in enumerate(lines):
+        partial = allow_truncated_final and index == len(lines) - 1 and not line.endswith((b"\n", b"\r"))
         try:
-            event = strict_json(line.decode("utf-8"))
+            text = line.decode("utf-8")
         except UnicodeDecodeError as exc:
-            raise ValueError("transcript is not UTF-8") from exc
+            if not partial or exc.reason != "unexpected end of data":
+                raise ValueError("transcript is not UTF-8") from exc
+            # A cut scalar is legal only in an open string. A placeholder
+            # cannot finish that string or turn a broken token into a value.
+            text = line[: exc.start].decode("utf-8") + "\ufffd"
+        try:
+            event = strict_json(text)
         except json.JSONDecodeError as exc:
-            if allow_truncated_final and index == len(lines) - 1 and not line.endswith((b"\n", b"\r")):
+            if partial and _interrupted_object(exc):
                 break
             raise ValueError(f"transcript contains an invalid event on line {index + 1}") from exc
         except ValueError as exc:

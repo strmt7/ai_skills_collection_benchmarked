@@ -597,6 +597,25 @@ intervening tool action breaks the streak. The summary contains counts and
 evidence hashes. Use the grader result for the task score and the private
 transcript for command details.
 
+### Interpret a partial transcript
+
+A [JSON Lines](https://jsonlines.org/) record can be complete without a
+final newline. The controller checks that record normally. A scored
+attempt requires a complete transcript.
+
+When recovery is enabled for an interrupted attempt, the reader can omit
+an unfinished final object. It checks the [JSON syntax](https://www.rfc-editor.org/rfc/rfc8259.html)
+at the cut, including incomplete escapes, numbers and UTF-8 characters.
+Only complete events contribute commands or token usage. A terminated
+invalid line or malformed trailing text invalidates the transcript. In
+that case a missing command count means the measurement is unavailable.
+Zero means the readable events contain no completed commands.
+
+Keep the original transcript and process result together. Replay both
+before comparing a changed parser with an earlier report. The
+[interruption checks](../artifacts/research/2026-12-15/interrupted-trial-transcripts/review.json)
+include the archived harness error whose result lacks a command count.
+
 This adapter uses a Windows subject and a Linux grader. It does not reproduce
 the publisher's complete agent harness. Task-specific subject dependency
 readiness still requires its own qualification. Tasks depending on POSIX executable modes need additional

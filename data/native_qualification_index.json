@@ -2287,8 +2287,6 @@
         "docs/testgeneval.md",
         "included/improved/skills/property-testing-current/SKILL.md",
         "tests/test_pytest_feedback.py",
-        "tests/test_trial_transcript.py",
-        "tools/_trial_transcript.py",
         "tools/validate_intact_test_runs.py"
       ]
     },
@@ -2331,7 +2329,6 @@
       "sources": [
         "data/improved_skills_manifest.json",
         "docs/development-status.md",
-        "docs/improvement-plan.md",
         "included/improved/skills/azure-servicebus-python/LICENSE",
         "included/improved/skills/azure-servicebus-python/SKILL.md",
         "included/improved/skills/azure-servicebus-python/examples/check_offline.py",
@@ -2349,11 +2346,35 @@
         "sha256": "796ad471b919b237b6f61fd78ba857d937218fb7b91e1f9c49bf551e7b08b02e"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "tests/test_skill_inventory.py",
         "tools/qualify_skill_inventory.py"
       ]
+    },
+    {
+      "id": "interrupted-trial-transcripts",
+      "review": {
+        "path": "artifacts/research/2026-12-15/interrupted-trial-transcripts/review.json",
+        "sha256": "472b73c70a1104ad0cb0c85df5039786000c840fafa3d47118dbacb9565e1b5b"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_trial_transcript.py",
+        "tools/_trial_transcript.py"
+      ]
+    },
+    {
+      "id": "swe-pbt-cohort",
+      "review": {
+        "path": "artifacts/research/2026-12-15/swe-pbt-cohort/review.json",
+        "sha256": "5d0d12f4dc749cc0cf6cde7976786b882a9958868ce7efc32707c7735c85f1da"
+      },
+      "sources": [
+        "docs/improvement-plan.md",
+        "docs/swe-pbt.md",
+        "tests/test_swe_pbt_cohort.py",
+        "tools/check_swe_pbt_cohort.py"
+      ]
     }
   ],
-  "history_sha256": "3a8211b45561a6d76628e6375946f5038b75f8d81832cf0a82d414e3d59a7f96"
+  "history_sha256": "175915e1a786e521905587e02d7693e228e49612f4d48ed85aabe1877a602d20"
 }

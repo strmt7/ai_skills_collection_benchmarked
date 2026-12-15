@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Interrupted final JSON objects can preserve earlier events. Malformed endings report unavailable measurements. Replay and anonymous grader controls do not establish model efficacy.",
+  "collection_base_commit": "5481595fa578edcad57fc559242d9906ed520dde",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "4983315fd48663a6e443a03e66773996724bb9466515ff1eecbfc697945eedc9",
+    "tests/test_trial_transcript.py": "e9d88dbffee6e7a053e5c88794ad71f6a4c6fcdcf63572964a02dd0efdfbcf7f",
+    "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "first_line": 556,
+      "last_line": 617,
+      "sha256": "4983315fd48663a6e443a03e66773996724bb9466515ff1eecbfc697945eedc9"
+    },
+    {
+      "path": "tests/test_trial_transcript.py",
+      "first_line": 1,
+      "last_line": 104,
+      "sha256": "e9d88dbffee6e7a053e5c88794ad71f6a4c6fcdcf63572964a02dd0efdfbcf7f"
+    },
+    {
+      "path": "tools/_trial_transcript.py",
+      "first_line": 1,
+      "last_line": 155,
+      "sha256": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1"
+    }
+  ],
+  "replay": {
+    "tracked_transcripts": 10,
+    "total_events": 411,
+    "commands_completed": 92,
+    "results_verified": 9,
+    "disagreements_between_parsers": 0,
+    "legacy_exception": {
+      "path": "artifacts/agent-trials/development-v1/repetition-1/default/transcript.jsonl",
+      "reason": "The historical harness error lacks commands_completed. Both decoders counted ten and both result verifiers rejected the report."
+    },
+    "private_prior_controls": {
+      "attempts": 13,
+      "available_transcripts": 12,
+      "events": 63,
+      "disagreements": 0,
+      "missing": "The preflight storage failure produced no transcript."
+    },
+    "compared_fields": [
+      "event identities and order",
+      "command counts",
+      "token usage",
+      "transcript errors",
+      "verification outcome"
+    ]
+  },
+  "generated_cases": {
+    "python_versions": [
+      "3.11.18",
+      "3.12.16",
+      "3.13.18",
+      "3.14.10"
+    ],
+    "per_runtime": {
+      "complete_events": 220,
+      "valid_byte_cuts": 28627,
+      "accepted_terminated_cuts": 0,
+      "malformed_fragments": 120,
+      "accepted_malformed_fragments": 0
+    },
+    "seed": 826441,
+    "values": [
+      1e-10,
+      -9,
+      2.127e+23,
+      0.12,
+      12,
+      false,
+      null,
+      true,
+      {},
+      [],
+      [
+        1,
+        2
+      ],
+      "\b\r\f雪😀\t\n \\\"",
+      "\\u1234",
+      "👍🏽",
+      "{ [ ] } , ",
+      "a\\b",
+      "Ω",
+      "𐐷",
+      {
+        "nested": [
+          1,
+          2,
+          true,
+          false,
+          null
+        ]
+      }
+    ],
+    "malformed_hex": [
+      "66616c7358",
+      "312e7a",
+      "3031",
+      "31652e",
+      "316565",
+      "31656532",
+      "31652b5a",
+      "31452d45",
+      "312e332e34",
+      "312e38322e33",
+      "31653365",
+      "31652b332e",
+      "31652b33652d",
+      "30302e",
+      "3030",
+      "2d45",
+      "2d2d",
+      "312d",
+      "2b",
+      "2d20",
+      "2e39",
+      "312032",
+      "225c67",
+      "225c755a31",
+      "225c7531325a",
+      "73",
+      "ff",
+      "c0",
+      "c1",
+      "80",
+      "22e080",
+      "225ce2",
+      "e2",
+      "30e2",
+      "7b7de2",
+      "22f49080",
+      "22eda0",
+      "22ff",
+      "225c753033ed",
+      "302074727565"
+    ],
+    "procedure": [
+      "With random.Random(seed), call choices(values, k=6) for each index 0 through 219. Put the result in the payload of an item with type message. Put that item in an event with type item.completed. Insert type first in both objects.",
+      "Encode json.dumps as UTF-8. Use ensure_ascii for even indices. Use compact separators without spaces when the index is divisible by three and default separators otherwise. Start each trial with a complete turn.started event followed by LF.",
+      "Check the whole event, then each nonempty proper byte prefix with interrupted recovery enabled. Require only the first event for each cut. Repeat the cuts with an appended LF and require rejection.",
+      "Decode each malformed hex fragment. Append it in turn to an unfinished first object value, first array element inside that value and first object member value nested inside that value. Reject each final record even in recovery mode."
+    ]
+  },
+  "native_result": {
+    "profile": "windows-native-black-anonymous-v1",
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "qualification_sha256": "b74a7191b58669b19e8648926794f0dd55a87c3e965463b2017ac99151ac3283",
+    "execution_boundary_qualified": true,
+    "model_transport_qualified": false,
+    "model_efficacy_established": false,
+    "model_inferences": 0,
+    "counted_model_trials": 0,
+    "context_checks": 31,
+    "formal_controls": 11,
+    "additional_checks": [
+      "mutant",
+      "qualified-public-entry"
+    ],
+    "listener_shutdowns_verified": 13,
+    "active_job_processes_after_cleanup": 0,
+    "scripted_controls": {
+      "accounting": {
+        "status": "harness_error",
+        "passed_cases": null,
+        "summary_sha256": "03f733eed2ab3c5d27452eb37ce35d49da62783fe2d6d35b9bcffe919cb09e0b"
+      },
+      "budget": {
+        "status": "harness_error",
+        "passed_cases": null,
+        "summary_sha256": "54292df2c306c58a1030ff6689e34ce9902745585786ec606a8361bf8616d068"
+      },
+      "edited": {
+        "status": "task_passed",
+        "passed_cases": 19,
+        "summary_sha256": "07fd410722bd76aee1ac4e2ea99fb6395d1febf8df988118150a262ed02da938"
+      },
+      "isolation": {
+        "status": "task_passed",
+        "passed_cases": 19,
+        "summary_sha256": "ffe9dca0ff74794dda1c0192772f728c5e95a4b7f591cbd399399f5a59c42cf6"
+      },
+      "logical": {
+        "status": "harness_error",
+        "passed_cases": null,
+        "summary_sha256": "0d1be4b5b6391a8af8c401affd7f3087c0f5be9b61d1b1c8e635070b9bc65eb6"
+      },
+      "mutant": {
+        "status": "task_failed",
+        "passed_cases": 11,
+        "summary_sha256": "e17f04f99eef7df4df93f97c3980c2de9e21f77f7495a88df7db3251464584ae"
+      },
+      "preflight-space": {
+        "status": "harness_error",
+        "passed_cases": null,
+        "summary_sha256": "7f420088eed9eb5190a20f83e983986197b4f6f015bb54de3365439d1b705392"
+      },
+      "qualified-public-entry": {
+        "status": "task_passed",
+        "passed_cases": 19,
+        "summary_sha256": "07fd410722bd76aee1ac4e2ea99fb6395d1febf8df988118150a262ed02da938"
+      },
+      "space": {
+        "status": "harness_error",
+        "passed_cases": null,
+        "summary_sha256": "c528be2113a4fb0234fecbcecd47faf6cb390de0db11cdf2fb93e2e12645078a"
+      },
+      "spaceerror": {
+        "status": "harness_error",
+        "passed_cases": null,
+        "summary_sha256": "be52920137c981d1fa818630d10e324fa2ed476df7f9ecc194e42a831bbb5f30"
+      },
+      "timeout": {
+        "status": "harness_error",
+        "passed_cases": null,
+        "summary_sha256": "e5216d2b286ccedc7e226018eeb52d97a87f2ead30099f43318d13efdf944d62"
+      },
+      "truncated": {
+        "status": "harness_error",
+        "passed_cases": null,
+        "summary_sha256": "cabfa3944309f2758a16695debda6748b7aa46f8b2726a21ad622c714edb8556"
+      },
+      "unchanged": {
+        "status": "task_failed",
+        "passed_cases": 0,
+        "summary_sha256": "57b5e9c26d920a66e3bb9659299ef070ac490275bddb5b2e8b2d34632319918c"
+      }
+    }
+  },
+  "references": [
+    {
+      "native_url": "https://jsonlines.org/",
+      "native_result_sha256": "60a46ef650377ef87178f973b0504c719d9cddacc11eab4fe44be0fa8e9f4d4e",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+      "native_result_sha256": "d0132953fdb30a5ae29c8caeb84c446c6d202bb4aa6ed54ccfb806d71d4bb18b",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "procedure": [
+    "Run tests/test_trial_transcript.py with the shared parser. A final unterminated event is checked on every byte boundary, including UTF-8 characters and JSON escapes. Invalid suffixes must withhold measurement. Replay both unavailable and zero-command reports.",
+    "Compare every tracked artifacts/agent-trials transcript.jsonl with the base commit in separate Python processes. Verify all bytes against Git. Run parse_events in both modes, failure_measurements with no process record, and verify_transcript against result.json. Compare the original event sequence, counts, token fields and failures. Do not repair a historical record.",
+    "In a private qualification directory, start from the pinned anonymous profile. Verify the old specification rejects changed execution sources. Recapture the context with qualify_trial_context.py and run qualify_skill_inventory.py with that result.",
+    "Use fresh output directories for the scripted Black controls in docs/native-benchmark-controller.md. Keep the task, scorer, local catalog and runtime fixed. Verify the new specification and recheck its receipt. Run the reference edit through the qualified public entry. Keep the anonymous controls separate from model results."
+  ],
+  "limitations": "The historical failure remains excluded. Local scripted checks on Windows x64 do not qualify a signed-in session or a no-skills comparison. No live model or paid request was used."
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "SWE-PBT split membership and plan coverage only. No test generation, model attempts or patch scores.",
+  "collection_base_commit": "5481595fa578edcad57fc559242d9906ed520dde",
+  "source_sha256": {
+    "docs/improvement-plan.md": "71dde678a3c07ef34ab9d75f640adb1536a339e65bd94328bfa22992ef53ba7e",
+    "docs/swe-pbt.md": "06ff8cc70075bfc32690f4c63b3941b5216929dcb6bbe0ad0a07b874a11fa288",
+    "tests/test_swe_pbt_cohort.py": "3c46dce8fb143f28c97fc08142ec6a4cba29d21e83b7b22d02bd9deca9688d14",
+    "tools/check_swe_pbt_cohort.py": "2e648b4fa4105f4f6f9e126b92b862851180fe2580baab64f6ef3d424b7ae9ad"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "docs/improvement-plan.md",
+      "first_line": 585,
+      "last_line": 621,
+      "sha256": "71dde678a3c07ef34ab9d75f640adb1536a339e65bd94328bfa22992ef53ba7e"
+    },
+    {
+      "path": "docs/swe-pbt.md",
+      "first_line": 1,
+      "last_line": 75,
+      "sha256": "06ff8cc70075bfc32690f4c63b3941b5216929dcb6bbe0ad0a07b874a11fa288"
+    },
+    {
+      "path": "tests/test_swe_pbt_cohort.py",
+      "first_line": 1,
+      "last_line": 87,
+      "sha256": "3c46dce8fb143f28c97fc08142ec6a4cba29d21e83b7b22d02bd9deca9688d14"
+    },
+    {
+      "path": "tools/check_swe_pbt_cohort.py",
+      "first_line": 1,
+      "last_line": 143,
+      "sha256": "2e648b4fa4105f4f6f9e126b92b862851180fe2580baab64f6ef3d424b7ae9ad"
+    }
+  ],
+  "upstream_commit": "da29672b6ad3ba5f5e1abc52ac60c79a031aa0be",
+  "references": [
+    {
+      "path": "README.md",
+      "blob": "01c0dcc556a618bdd96e65828e3ad6068e5924b9",
+      "native_url": "https://raw.githubusercontent.com/IBM/SWE-PBT/da29672b6ad3ba5f5e1abc52ac60c79a031aa0be/README.md",
+      "native_result_sha256": "8ef65001284164ccc1f92b38a2059881c954dc3de732bcf22430d8acec409dce",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "path": "test-generation/dataset_preparation.py",
+      "blob": "a57030e0bb4442e2beb7b0ba009bd2a13609815f",
+      "native_url": "https://raw.githubusercontent.com/IBM/SWE-PBT/da29672b6ad3ba5f5e1abc52ac60c79a031aa0be/test-generation/dataset_preparation.py",
+      "native_result_sha256": "5a960043acba02d1fcf1593c8358855b1a5ced852a871256f0403092bed4e02b",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "path": "test-generation/id_list.txt",
+      "blob": "fd0fb7a892b9e9be724937dab535b98bafeb4c64",
+      "native_url": "https://raw.githubusercontent.com/IBM/SWE-PBT/da29672b6ad3ba5f5e1abc52ac60c79a031aa0be/test-generation/id_list.txt",
+      "native_result_sha256": "36c79dd34bd3c14c59707c7de1b4df7c5ab42d114c7bbc5dcd4e73b75f2e8269",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "task_ids": {
+    "selection_blob": "fd0fb7a892b9e9be724937dab535b98bafeb4c64",
+    "selection_sha256": "d4a725758956230f4cf24e1adc2d01eeb18d6a04d726ae4bb2a73204bea33ec1",
+    "instances": 449,
+    "membership_sha256": "786e644761c434173407e1e5ef55f5cb18ab1f8248f1286fa1ab4a82d7571116",
+    "frames": {
+      "Verified": {
+        "id": "princeton-nlp/SWE-bench_Verified",
+        "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "file": "data/test-00000-of-00001.parquet",
+        "sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd",
+        "total": 500,
+        "selected": 449,
+        "missing": 0,
+        "membership_sha256": "a6b0fd7c8c2969a0eef892e032250adcfa6d32362d395c246930e61b575ac9b9"
+      },
+      "Lite": {
+        "id": "princeton-nlp/SWE-bench_Lite",
+        "revision": "6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2",
+        "file": "data/test-00000-of-00001.parquet",
+        "sha256": "7a21f37b8bc179c7db5beeb14e88ac538ba283455c776e6b2535bbfb6e3551b4",
+        "total": 300,
+        "selected": 86,
+        "missing": 363,
+        "membership_sha256": "6b9850decb64f71aaed19d394195eb254b666a4abe7f113365195b3e4de2b450"
+      }
+    },
+    "publisher_intersection": 93,
+    "selected_in_both": 86,
+    "selected_in_neither": 0,
+    "matched_id_sha256": "45dcfe2461658ae6c8bba4620fa03c7b9c263dd909ebb1350d153696b98d53ba"
+  },
+  "readers": [
+    "DuckDB 2.0.1",
+    "PyArrow 26.0.1"
+  ],
+  "cli_controls": {
+    "windows_x64_python": [
+      "3.11.18",
+      "3.12.16",
+      "3.13.18",
+      "3.14.10"
+    ],
+    "cases": [
+      {
+        "generation": "Verified",
+        "grading": "Verified",
+        "plan": "full",
+        "planned": 449,
+        "common": 449,
+        "accepted": true
+      },
+      {
+        "generation": "Verified",
+        "grading": "Lite",
+        "plan": "full",
+        "planned": 449,
+        "common": 86,
+        "accepted": false
+      },
+      {
+        "generation": "Lite",
+        "grading": "Verified",
+        "plan": "full",
+        "planned": 449,
+        "common": 86,
+        "accepted": false
+      },
+      {
+        "generation": "Verified",
+        "grading": "Lite",
+        "plan": "shared",
+        "planned": 86,
+        "common": 86,
+        "accepted": false
+      },
+      {
+        "generation": "Lite",
+        "grading": "Lite",
+        "plan": "shared",
+        "planned": 86,
+        "common": 86,
+        "accepted": true
+      }
+    ]
+  },
+  "procedure": [
+    "Read the pinned IBM preparation script and the example commands. Confirm the selected list against its Git blob. The former uses the Verified test split. The example final scoring command names Lite.",
+    "For each dataset revision, verify the SHA-256 of the Git LFS test parquet file. Project only instance_id. Reject nulls and repeated keys. With DuckDB and Python sets, count selected IDs present and missing in each split. Repeat with PyArrow membership operations.",
+    "For each fingerprint, sort the case-sensitive ASCII IDs, append LF after every ID and compute SHA-256. Compare the identity of the overlap, not just its size.",
+    "Use the complete pinned selection for the full input. Use the 86 shared selected IDs as a separate preflight control only. Check both exit codes and JSON output. Do not select an evaluation subset after observing outcomes."
+  ],
+  "limitations": "The counts describe the pinned lists. They do not establish which task sets the authors used in any experiment. Neither matching IDs nor a successful check demonstrates matching task contents or improved agent performance."
+}
