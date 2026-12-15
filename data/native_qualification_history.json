@@ -3441,6 +3441,7 @@
         "sha256": "c0f8526370d41d1c9c0015da8dc608be7d96e9ea8c7148613141c9eb8333274b"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-status.md"
       ]
     },
@@ -3503,6 +3504,15 @@
         "docs/native-benchmark-controller.md",
         "tests/test_skill_inventory.py",
         "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/browseract-source-review/review.json",
+        "sha256": "4ca05ad37713c748886d798bd2a0b5f1ebc4b3b5ac26798802ed4e9727fa17aa"
+      },
+      "superseded_sources": [
+        "docs/skill-limitations.md"
       ]
     }
   ]

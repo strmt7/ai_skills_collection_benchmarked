@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Three experimental ECC v1.10.0 adaptations. Functional controls only. Agent effectiveness, transfer and comparison with baseline conditions remain unmeasured.",
+  "collection_base_commit": "23d93ff1be9aec1a26905e8578bafc84e725ca2e",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "45afef3b65b807e43599a0df5ce8bf6312eb9a4615bed99624fbd3d311333a06",
+    "docs/skill-limitations.md": "a101becf9daae3a2e1b0ff43000366cd975541b4fe6034479185af9d3d8f9084",
+    "included/improved/skills/paired-api-regression/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+    "included/improved/skills/paired-api-regression/SKILL.md": "7429c6ae4ef15fdcf740dd60efd142b0ea2d8fe8c936a89dc6b30d820493e713",
+    "included/improved/skills/paired-api-regression/examples/paired.test.mjs": "ddf56d21b6751a7b85a7045f9faf60ae77433482ddae4a18398be9f226d894fa",
+    "included/improved/skills/paired-api-regression/provenance/original-SKILL.md": "e29260b01cad5684547130558d5a15b07b4a77f781e73fcabfde7902aaa5d085",
+    "included/improved/skills/pytest-required-cases/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+    "included/improved/skills/pytest-required-cases/SKILL.md": "d2a60690c96f3a495356c03b686900b00f1a9834ec8e7a1e5ad08efd6265d6a6",
+    "included/improved/skills/pytest-required-cases/provenance/original-SKILL.md": "b304a8c503af32644f97a889c5545ee4f90e91980462ad4ce33fee3dea6f414f",
+    "included/improved/skills/pytest-required-cases/scripts/require_cases.py": "3ca61b9fde962a65ba3b9bc0fbd5d512530fef0855594f3b5b5de0a968cf4ccd",
+    "included/improved/skills/python-ordered-work/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+    "included/improved/skills/python-ordered-work/SKILL.md": "437c97e75c145671ac5f120042733878401af3088729040d35964808e41f4129",
+    "included/improved/skills/python-ordered-work/provenance/original-SKILL.md": "df0c0abbbd0e6a01811d1b1d10d8fa7a8a19ce73afdc9432d24843f62649cdd2",
+    "included/improved/skills/python-ordered-work/scripts/ordered_window.py": "511470950cdaa022207f3a15ea1b62d7961085fccd47c34ee49366f5c0318d05",
+    "tests/test_skill_contract_examples.py": "6950692f592c55a15a9203de8b6ef692b189297c2e9d21e1bb5444ba370bbb21"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/paired-api-regression/examples/paired.test.mjs",
+      "first_line": 1,
+      "last_line": 62,
+      "sha256": "ddf56d21b6751a7b85a7045f9faf60ae77433482ddae4a18398be9f226d894fa"
+    },
+    {
+      "path": "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+      "first_line": 1,
+      "last_line": 56,
+      "sha256": "3ca61b9fde962a65ba3b9bc0fbd5d512530fef0855594f3b5b5de0a968cf4ccd"
+    },
+    {
+      "path": "included/improved/skills/python-ordered-work/scripts/ordered_window.py",
+      "first_line": 1,
+      "last_line": 45,
+      "sha256": "511470950cdaa022207f3a15ea1b62d7961085fccd47c34ee49366f5c0318d05"
+    },
+    {
+      "path": "tests/test_skill_contract_examples.py",
+      "first_line": 1,
+      "last_line": 145,
+      "sha256": "6950692f592c55a15a9203de8b6ef692b189297c2e9d21e1bb5444ba370bbb21"
+    }
+  ],
+  "primary_references": {
+    "node": {
+      "native_url": "https://nodejs.org/api/test.html",
+      "native_result_sha256": "e9bc315e47632c6e9fa8f18ea1ac235d0a7d5e3d701e8a91e94f798d5626dff6",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    "futures": {
+      "native_url": "https://docs.python.org/3/library/concurrent.futures.html",
+      "native_result_sha256": "ac2d0f9afa24f3b322ad8544b4211ad2321f9e47a286c6010d7178910d1cc79d",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    "dataclass": {
+      "native_url": "https://docs.python.org/3/library/dataclasses.html",
+      "native_result_sha256": "d64c4eec8d39d237127ba13b2456aed4b637c35be4e9daaad33cca59798771e3",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    "mock": {
+      "native_url": "https://docs.python.org/3/library/unittest.mock.html",
+      "native_result_sha256": "7e04036dac9a9f707ccd73e29b2a7fe79f13bce43ac6ea5f6fd0be6560f1b2cc",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    "pytest": {
+      "native_url": "https://docs.pytest.org/en/stable/how-to/monkeypatch.html",
+      "native_result_sha256": "d3c51b7d71b3d6d9ca6eab2da283cace361252b2c39a0d9424aa4d52374cf140",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    "hooks": {
+      "native_url": "https://docs.pytest.org/en/stable/reference/reference.html",
+      "native_result_sha256": "8bc0b51640e64e1f8bdd9313b701c9392468054a4cce8817671819c5937b88b1",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  },
+  "examples": [
+    {
+      "skill_id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",
+      "source": "https://github.com/ZMB-UZH/omero-docker-extended/blob/b7c7cfa2a057f08eb872aadae49d89f521480114/third_party/ecc-v1.10.0/skills/ai-regression-testing/SKILL.md",
+      "original_sha256": "e29260b01cad5684547130558d5a15b07b4a77f781e73fcabfde7902aaa5d085",
+      "overlay": "paired-api-regression",
+      "review_scope": "Full ECC regression guide, including workflow selection, parity, collection and schema examples, failure recovery and verification advice.",
+      "sources": [
+        "node"
+      ],
+      "original": "Run the profile parity and messages collection callbacks with a local GET stub. Return a profile with id, set REQUIRED_FIELDS to id, and return no messages. A separate profile without id is never requested. Both callbacks finish successfully with two GET calls.",
+      "hypothesis": "Independent expected results plus an observation at each backend should expose a missing field even when one path works. A populated case should catch accidental emptiness.",
+      "revision": "Run node --test examples/paired.test.mjs inside the maintained directory. Node.js 24.22.3 ran seven passing cases. In disposable copies change one adapter at a time and rerun. Counts below are failed cases out of seven for each edit.",
+      "failed_cases_by_edit": {
+        "healthy": 0,
+        "missing field": 2,
+        "zero replaced": 1,
+        "empty store": 2,
+        "unexpected field": 2,
+        "wrong argument": 2,
+        "wrong status": 3,
+        "hidden rejection": 1,
+        "fixture drift": 1,
+        "unexpected result for empty region": 1
+      },
+      "limits": "Local adapters only. Actual request routing, persistence and production side effects remain outside this check."
+    },
+    {
+      "skill_id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md",
+      "source": "https://github.com/ZMB-UZH/omero-docker-extended/blob/b7c7cfa2a057f08eb872aadae49d89f521480114/third_party/ecc-v1.10.0/skills/python-patterns/SKILL.md",
+      "original_sha256": "df0c0abbbd0e6a01811d1b1d10d8fa7a8a19ce73afdc9432d24843f62649cdd2",
+      "overlay": "python-ordered-work",
+      "review_scope": "Full ECC Python patterns guide, including data ownership, generators, type contracts, error handling, asynchronous aggregation and concurrency.",
+      "sources": [
+        "futures",
+        "dataclass"
+      ],
+      "original": "Run fetch_all with first, first, broken. Substitute an async reader that echoes its input except for broken, which raises LookupError. The returned dictionary has two keys and contains an exception despite its string value annotation.",
+      "hypothesis": "An explicit per-occurrence contract and bounded input consumption should prevent silent data loss and eager exhaustion of one-shot iterators.",
+      "revision": "Run the documented snippet. For worker count min(3, window), map int over decimal strings of i modulo 3 for each input length 0, 1, 3, 7, 9, 47 and window 1, 2, 4, 8. All 24 sequences matched the sequential results on each of CPython 3.11.18, 3.12.16, 3.13.18 and 3.14.10.",
+      "limits": "Illustrates blocking work with a finite duration. This is a separate execution model from asynchronous aggregation. No throughput or memory advantage measured."
+    },
+    {
+      "skill_id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md",
+      "source": "https://github.com/ZMB-UZH/omero-docker-extended/blob/b7c7cfa2a057f08eb872aadae49d89f521480114/third_party/ecc-v1.10.0/skills/python-testing/SKILL.md",
+      "original_sha256": "b304a8c503af32644f97a889c5545ee4f90e91980462ad4ce33fee3dea6f414f",
+      "overlay": "pytest-required-cases",
+      "review_scope": "Full ECC testing guide, including fixture lifetime, parameterization, doubles, database isolation, collection and assertion quality.",
+      "sources": [
+        "mock",
+        "pytest",
+        "hooks"
+      ],
+      "original": "Run test_autospec with an importable mypackage.DBConnection and query method. Accessing the mock return value leaves the constructor call count at zero, so the example fails its own assertion.",
+      "hypothesis": "Invoking the caller and requiring all three pytest phases should distinguish a passing regression check from skipped or deselected work.",
+      "revision": "Use the documented test with a local service whose balance(name) reads Connection().lookup(name)['balance']. On CPython 3.14.10 and pytest 9.2.0 the check passed. Changing the key to amount produced a KeyError and a failed call report.",
+      "limits": "The guard observes ordinary pytest reports. It does not evaluate assertion quality or guarantee real driver behavior."
+    }
+  ],
+  "verification": {
+    "command": "python -m pytest -q tests/test_skill_contract_examples.py tests/test_improved_skills.py",
+    "passed": 58,
+    "platform": "Windows x86_64",
+    "python": "3.14.10",
+    "pytest": "9.2.0"
+  }
+}

@@ -2127,7 +2127,6 @@
         "sha256": "c0f8526370d41d1c9c0015da8dc608be7d96e9ea8c7148613141c9eb8333274b"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "included/improved/skills/gpu-workload-evaluation/LICENSE",
         "included/improved/skills/gpu-workload-evaluation/NOTICE.md",
         "included/improved/skills/gpu-workload-evaluation/SKILL.md",
@@ -2219,7 +2218,6 @@
         "sha256": "4ca05ad37713c748886d798bd2a0b5f1ebc4b3b5ac26798802ed4e9727fa17aa"
       },
       "sources": [
-        "docs/skill-limitations.md",
         "docs/upstream-tree-comparison.md",
         "tests/test_compare_upstream_trees.py",
         "tools/compare_upstream_trees.py"
@@ -2249,7 +2247,31 @@
         "tools/run_static_benchmarks.py",
         "tools/validate_catalog.py"
       ]
+    },
+    {
+      "id": "python-api-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-15/python-and-api-contracts/review.json",
+        "sha256": "fcbfc94f74105cb320e1cc576750aabc79d1605d1e5e4634c2d3174582bb9ffe"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "docs/skill-limitations.md",
+        "included/improved/skills/paired-api-regression/LICENSE",
+        "included/improved/skills/paired-api-regression/SKILL.md",
+        "included/improved/skills/paired-api-regression/examples/paired.test.mjs",
+        "included/improved/skills/paired-api-regression/provenance/original-SKILL.md",
+        "included/improved/skills/pytest-required-cases/LICENSE",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-required-cases/provenance/original-SKILL.md",
+        "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "included/improved/skills/python-ordered-work/LICENSE",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "included/improved/skills/python-ordered-work/provenance/original-SKILL.md",
+        "included/improved/skills/python-ordered-work/scripts/ordered_window.py",
+        "tests/test_skill_contract_examples.py"
+      ]
     }
   ],
-  "history_sha256": "d505cabe5f7daa6bbc14991c4432da118bcbf39d58de5702264009ee08710831"
+  "history_sha256": "c921f163e8e010556c6a23742a17e8d36164c52544cf3b7129f25ddda680285e"
 }

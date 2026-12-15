@@ -116,6 +116,16 @@ Some reviewed instructions have known limitations:
   An [experimental revision](../included/improved/skills/tdd-workflow-current/SKILL.md)
   also explains how to distinguish a meaningful failing test from a setup error.
   [See the control and its limits](research-tdd-red-phase.md).
+- The ECC regression example can pass with an empty response and an untested
+  second path. The [paired API example](../included/improved/skills/paired-api-regression/SKILL.md)
+  checks both adapters against independent expectations.
+- The ECC Python patterns example loses repeated URLs when results become
+  dictionary keys. Use [ordered work](../included/improved/skills/python-ordered-work/SKILL.md)
+  when each occurrence needs a result.
+- The ECC Python testing example checks a constructor it never calls.
+  [Verifying a Python regression](../included/improved/skills/pytest-required-cases/SKILL.md)
+  exercises the caller and checks execution of the selected pytest cases.
+  See the [controls and limits for all three examples](../artifacts/research/2026-12-15/python-and-api-contracts/review.json).
 - The pull-request explanation skill can miss later changes when it reads only
   the start of a large diff. A [review-scope overlay](../included/repaired/skills/by-category/coding-refactoring-repository-automation/reddit-verified-gtm-registry/explain-this-pr/SKILL.md)
   makes incomplete coverage explicit. [See the control](research-explain-this-pr.md).

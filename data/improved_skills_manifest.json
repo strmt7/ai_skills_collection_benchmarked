@@ -778,6 +778,63 @@
       "source_commit": "eb20fb0dcb0b1dadaa3db2737188f0755bbc4770",
       "source_file_sha256": "4b78e472412220006b7639f437c69cde89029912607f616df37c4f1a75c8abed",
       "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/eb20fb0dcb0b1dadaa3db2737188f0755bbc4770/scientific-skills/optimize-for-gpu/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+      "original_path": "included/improved/skills/paired-api-regression/provenance/original-SKILL.md",
+      "overlay_path": "included/improved/skills/paired-api-regression",
+      "overlay_sha256": "7429c6ae4ef15fdcf740dd60efd142b0ea2d8fe8c936a89dc6b30d820493e713",
+      "package_file_sha256": {
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "SKILL.md": "7429c6ae4ef15fdcf740dd60efd142b0ea2d8fe8c936a89dc6b30d820493e713",
+        "examples/paired.test.mjs": "ddf56d21b6751a7b85a7045f9faf60ae77433482ddae4a18398be9f226d894fa",
+        "provenance/original-SKILL.md": "e29260b01cad5684547130558d5a15b07b4a77f781e73fcabfde7902aaa5d085"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",
+      "source_commit": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+      "source_file_sha256": "e29260b01cad5684547130558d5a15b07b4a77f781e73fcabfde7902aaa5d085",
+      "source_url": "https://github.com/ZMB-UZH/omero-docker-extended/blob/b7c7cfa2a057f08eb872aadae49d89f521480114/third_party/ecc-v1.10.0/skills/ai-regression-testing/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+      "original_path": "included/improved/skills/python-ordered-work/provenance/original-SKILL.md",
+      "overlay_path": "included/improved/skills/python-ordered-work",
+      "overlay_sha256": "437c97e75c145671ac5f120042733878401af3088729040d35964808e41f4129",
+      "package_file_sha256": {
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "SKILL.md": "437c97e75c145671ac5f120042733878401af3088729040d35964808e41f4129",
+        "provenance/original-SKILL.md": "df0c0abbbd0e6a01811d1b1d10d8fa7a8a19ce73afdc9432d24843f62649cdd2",
+        "scripts/ordered_window.py": "511470950cdaa022207f3a15ea1b62d7961085fccd47c34ee49366f5c0318d05"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md",
+      "source_commit": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+      "source_file_sha256": "df0c0abbbd0e6a01811d1b1d10d8fa7a8a19ce73afdc9432d24843f62649cdd2",
+      "source_url": "https://github.com/ZMB-UZH/omero-docker-extended/blob/b7c7cfa2a057f08eb872aadae49d89f521480114/third_party/ecc-v1.10.0/skills/python-patterns/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+      "original_path": "included/improved/skills/pytest-required-cases/provenance/original-SKILL.md",
+      "overlay_path": "included/improved/skills/pytest-required-cases",
+      "overlay_sha256": "d2a60690c96f3a495356c03b686900b00f1a9834ec8e7a1e5ad08efd6265d6a6",
+      "package_file_sha256": {
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "SKILL.md": "d2a60690c96f3a495356c03b686900b00f1a9834ec8e7a1e5ad08efd6265d6a6",
+        "provenance/original-SKILL.md": "b304a8c503af32644f97a889c5545ee4f90e91980462ad4ce33fee3dea6f414f",
+        "scripts/require_cases.py": "3ca61b9fde962a65ba3b9bc0fbd5d512530fef0855594f3b5b5de0a968cf4ccd"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md",
+      "source_commit": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+      "source_file_sha256": "b304a8c503af32644f97a889c5545ee4f90e91980462ad4ce33fee3dea6f414f",
+      "source_url": "https://github.com/ZMB-UZH/omero-docker-extended/blob/b7c7cfa2a057f08eb872aadae49d89f521480114/third_party/ecc-v1.10.0/skills/python-testing/SKILL.md"
     }
   ]
 }
