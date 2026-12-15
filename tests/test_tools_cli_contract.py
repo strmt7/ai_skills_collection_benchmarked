@@ -31,6 +31,7 @@ ALL_TOOLS = sorted(p.name for p in TOOL_DIR.glob("*.py") if p.is_file() and not 
 # tools (they never mutate anything), so they do not need a --check flag
 # and are exercised via TOOLS_NO_ARGS_RUN below.
 TOOLS_WITH_CHECK = (
+    "validate_intact_test_runs.py",
     "audit_skill_quality.py",
     "run_static_benchmarks.py",
     "evaluate_external_benchmark_methods.py",

@@ -538,7 +538,7 @@ A null or ceiling result can complete the pilot; it cannot establish superiority
 
 ## P5 — iterate from general failures and test transfer
 
-Ten of the latest 16 TestGenEval files compiled. None passed the publisher's unfiltered rule. Fifteen rebuilt suites passed. Neither study measured intact execution. [File checks and the next comparison](testgeneval.md)
+The [intact-file follow-up](testgeneval.md) ran all 32 submissions from both TestGenEval comparisons. Ten failed during collection and 22 had failing test calls. The 30 passing rebuilt suites contained selected fragments. Verify the separate whole-file results with `python tools/validate_intact_test_runs.py --check`.
 
 Run `python tools/validate_testgeneval_guidance.py --check --json` to audit
 both studies. The comparisons share four tasks and one seed per task. Avoid

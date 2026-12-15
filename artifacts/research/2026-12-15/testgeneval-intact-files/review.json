@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Intact executions of archived TestGenEval files. No inference, publisher score change or release qualification.",
+  "collection_source_revision": "edfb3acfef04afb19b744d06dbd4f210dabaaa2a",
+  "source_sha256": {
+    "AGENTS.md": "f878d25856bff58ec28a4cef4fa652c73bfccf85be3848abb8440f654f1e3c44",
+    "README.md": "e38415a865e554a8b1bffa9bf26270c66b388a74585c01ea9876b3279e810d78",
+    "docs/development-status.md": "1a91f3795a34eca82f738489335c88bf115e72279330d9e8da840665147c53ba",
+    "docs/improvement-plan.md": "e50e6b4c707bcba58b2853886dbcfa99566cf46f4c5dc2d7b3d1c6298e2fe989",
+    "docs/testgeneval.md": "8cb58891a2ba7a5734c2b3b990958ceb062b0a6414705c17a32122f85785e919",
+    "tests/test_intact_test_runs.py": "8325d470fe1bf60340bb9f78defecd709dcc61b0202b57a07e0929dacaf4c1af",
+    "tests/test_tools_cli_contract.py": "f62587b22cb8035ccb0f1477aaac1cb61bd15da7e43774440157278e79701fff",
+    "tools/validate_intact_test_runs.py": "3317574b2a19cb605cb1e3d27a9c237d3df2358e35182139fc70922e5913a6fe"
+  },
+  "artifacts": {
+    "native.zip": "b4bdb3b5161303a40c9630f23d6bca680ab20963b1b16fc1a89a354d716a86e4",
+    "inside.py": "4f53b0e3e4c41490ceaf53dd8ce11abc49936887476d9bace8cd4327c1187c96",
+    "schedule.json": "925f22d4d8a9277e67f8617c6b2cb117e9506b5b950a43c353f7628050b82b62",
+    "REPRODUCE.md": "115bfcf648df05f5c4f756b1413e9a99a0af84c671f285b0600b92e154434e74"
+  },
+  "code_read_ranges": [
+    {
+      "path": "docs/testgeneval.md",
+      "first_line": 1,
+      "last_line": 77,
+      "sha256": "8cb58891a2ba7a5734c2b3b990958ceb062b0a6414705c17a32122f85785e919"
+    },
+    {
+      "path": "tools/validate_intact_test_runs.py",
+      "first_line": 1,
+      "last_line": 386,
+      "sha256": "3317574b2a19cb605cb1e3d27a9c237d3df2358e35182139fc70922e5913a6fe"
+    },
+    {
+      "path": "tests/test_intact_test_runs.py",
+      "first_line": 1,
+      "last_line": 134,
+      "sha256": "8325d470fe1bf60340bb9f78defecd709dcc61b0202b57a07e0929dacaf4c1af"
+    },
+    {
+      "path": "AGENTS.md",
+      "first_line": 1,
+      "last_line": 141,
+      "sha256": "f878d25856bff58ec28a4cef4fa652c73bfccf85be3848abb8440f654f1e3c44"
+    }
+  ],
+  "research": {
+    "url": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+    "provider": "0.9.6+catalog.portable1",
+    "native_sha256": "f42a1e610e85f883d2bc0022ba155d0698fcd476e13046bb57fcbd5ddb03ddc7",
+    "status": 200,
+    "scope": "Public pytest exit code definitions. The executed control files establish the exit and phase combinations for the pinned environments."
+  },
+  "runtime": {
+    "platform": "Linux amd64 testbeds controlled from Windows x64",
+    "frozen_schedule_sha256": "925f22d4d8a9277e67f8617c6b2cb117e9506b5b950a43c353f7628050b82b62",
+    "admission_controls": 16,
+    "intact_runs": 32,
+    "unique_predictions": 24,
+    "closed_container_leases": 48,
+    "owned_images_removed": 4,
+    "observation": "Of 213 failed calls, 202 had bounded examples. The remaining 11 exceeded the per-file cap. Across all submissions, 89 examples were AssertionError, 41 TypeError and 40 AttributeError. These counts include repeated predictions and do not identify a root cause.",
+    "isolation": "The runner does not stage model credentials, other submissions or the publisher grader. It shares a process with the observer inside each testbed. Results are retrospective diagnostics, not a general grading boundary."
+  },
+  "decision": "Keep the maintained skill. Compare full-file feedback against self-review and verify defect detection on independent tasks before promoting revised instructions."
+}

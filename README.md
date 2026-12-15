@@ -42,10 +42,9 @@ to search the original collection, or [browse online](docs/catalog/index.md).
 
 The [skill retrieval study](artifacts/research/2026-12-14/skillret-discovery/REPRODUCE.md)
 measures whether the right instructions appear in the first five results.
-The [test-generation comparison](docs/testgeneval.md) separates whole-file
-compilation from the publisher’s filtered results. Six of 16 files failed
-compilation, even though 15 rebuilt suites passed. An advantage over an
-unguided coding agent remains unproven.
+In two [test-generation comparisons](docs/testgeneval.md), 30 rebuilt
+suites passed after filtering. None of the 32 submissions passed when run
+unchanged. An advantage over an unguided coding agent remains unproven.
 
 [Source policy](docs/source-policy.md) · [Methodology](docs/methodology.md)
 

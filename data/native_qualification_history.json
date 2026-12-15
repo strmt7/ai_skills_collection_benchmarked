@@ -3500,6 +3500,7 @@
         "sha256": "ed49689b3c4b2bf524f2ebae26edd78ab72cb98255b69072bb50665348e64a2c"
       },
       "superseded_sources": [
+        "AGENTS.md",
         "README.md",
         "docs/installation.md",
         "tests/test_package_skills.py",
@@ -3562,7 +3563,20 @@
       },
       "superseded_sources": [
         "README.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/testgeneval.md",
+        "tests/test_tools_cli_contract.py",
         "toolchains/crawl4ai/README.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/installed-skill-search/review.json",
+        "sha256": "e3dea2bd01c096a677d20e3ab6efe9805e7a03be3becbc17dd57c772bcf621c0"
+      },
+      "superseded_sources": [
+        "README.md"
       ]
     }
   ]

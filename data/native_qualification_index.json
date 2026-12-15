@@ -2144,7 +2144,6 @@
         "sha256": "ed49689b3c4b2bf524f2ebae26edd78ab72cb98255b69072bb50665348e64a2c"
       },
       "sources": [
-        "AGENTS.md",
         "tests/test_package_ranking.py",
         "tools/_package_ranking.py",
         "tools/_package_search.py"
@@ -2160,12 +2159,8 @@
         "docs/README.md",
         "docs/agent-tool-reference.md",
         "docs/development-handoff.md",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
-        "docs/testgeneval.md",
         "tests/test_pytest_feedback.py",
         "tests/test_testgeneval_guidance.py",
-        "tests/test_tools_cli_contract.py",
         "tools/_pytest_feedback.py",
         "tools/validate_testgeneval_guidance.py"
       ]
@@ -2265,7 +2260,6 @@
         "sha256": "e3dea2bd01c096a677d20e3ab6efe9805e7a03be3becbc17dd57c772bcf621c0"
       },
       "sources": [
-        "README.md",
         "dev.ps1",
         "docs/installation.md",
         "tests/test_bootstrap_runtime.py",
@@ -2276,7 +2270,24 @@
         "tools/_package_library.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "testgeneval-intact-files",
+      "review": {
+        "path": "artifacts/research/2026-12-15/testgeneval-intact-files/review.json",
+        "sha256": "20d979a9dba5bc26fbe4e1616c171893bf880c4abfba688b7bb29a73a186c713"
+      },
+      "sources": [
+        "AGENTS.md",
+        "README.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/testgeneval.md",
+        "tests/test_intact_test_runs.py",
+        "tests/test_tools_cli_contract.py",
+        "tools/validate_intact_test_runs.py"
+      ]
     }
   ],
-  "history_sha256": "5a2a5141e5cd40bada0f7014eda387ae88b91b646efad01b86e58af26744d22a"
+  "history_sha256": "84bac292f2743050814f3d68fe7baf70829b37d7a32c20d181c0686bdc9cf3e5"
 }

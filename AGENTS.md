@@ -100,6 +100,13 @@ frozen requests and recompute paired outcomes from the native records. Keep
 reused development tasks separate from untouched confirmation. Scope claims
 to validated evidence and distinguish functional controls from comparative results.
 
+When evaluating generated tests, keep the submitted file and run it unchanged
+in the qualified project environment. Record collection, executed cases,
+exclusions, setup and teardown failures, and the process exit. Report any
+filtered or reconstructed suite separately. If intact execution is unavailable,
+mark it unmeasured. Use an independent defect check before claiming a test
+detects a regression.
+
 For OpenAI model runs in this goal, use the official signed-in harness or app. Keep
 personal profiles, credentials and development history out of test contexts.
 OpenAI inference via API keys or direct API calls is prohibited.

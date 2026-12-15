@@ -1,0 +1,386 @@
+"""Verify intact pytest runs separately from the publisher's filtered TestGenEval grades."""
+
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import re
+import tarfile
+import zipfile
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+import validate_testgeneval_guidance as history
+from validate_testgeneval_guidance import decode, digest, require, same
+
+Record = dict[str, Any]
+STUDY = history.ROOT.parent / "2026-12-15/testgeneval-intact-files"
+ARCHIVE = "b4bdb3b5161303a40c9630f23d6bca680ab20963b1b16fc1a89a354d716a86e4"
+SCHEDULE = "925f22d4d8a9277e67f8617c6b2cb117e9506b5b950a43c353f7628050b82b62"
+CONTROLS = {
+    "ok": (0, 1, {"setup.passed": 1, "call.passed": 1, "teardown.passed": 1}),
+    "mixed": (1, 3, {"setup.passed": 3, "call.passed": 1, "call.failed": 1, "call.skipped": 1, "teardown.passed": 3}),
+    "broken": (2, 0, {"collection.failed": 1}),
+    "empty": (5, 0, {}),
+}
+
+
+def _packet(files: dict[str, bytes]) -> Record:
+    """Reconstruct exactly the deterministic input accepted by the staging process."""
+    data = io.BytesIO()
+    with tarfile.open(fileobj=data, mode="w", format=tarfile.PAX_FORMAT) as archive:
+        for name, raw in sorted(files.items()):
+            member = tarfile.TarInfo(name)
+            member.size = len(raw)
+            member.mode = 0o444
+            archive.addfile(member, io.BytesIO(raw))
+    return {"bytes": data.tell(), "sha256": digest(data.getvalue()), "uid": 0}
+
+
+def _drafts(schedule: list[Record]) -> dict[tuple[int, str], bytes]:
+    """Recover every draft from the verified response, retaining repeated predictions."""
+    drafts = {}
+    slots = iter(sorted(schedule, key=lambda row: history.STUDIES.index(row["study"])))
+    for index, name in enumerate(history.STUDIES, 1):
+        path = history.ROOT / name
+        verified = history.check_study(path)["diagnostics"]
+        data = history.evidence(path, decode((path / "manifest.json").read_bytes()))
+        for case, block in enumerate(decode((path / "observations.json").read_bytes())["blocks"], 1):
+            for arm in block["order"]:
+                slot = next(slots, {})
+                key = f"case-{case}/{arm}"
+                label = f"s{index}-{arm.lower()}"
+                same(
+                    [slot[k] for k in ("study", "case", "arm", "name", "task", "draft_sha256")],
+                    [name, case, arm, label, block["task"], verified[key]["prediction_sha256"]],
+                    "attempt schedule",
+                )
+                message = decode(data[f"{key}/response.json"])["message"]["content"]
+                parts = message.replace("```python", "```").split("```", 2)
+                prediction = parts[1] if len(parts) > 1 else "compilation error"
+                drafts[case, label] = prediction.encode()
+                same(digest(prediction.encode()), slot["draft_sha256"], "extracted submission")
+    same(len(drafts), len(schedule), "schedule length")
+    return drafts
+
+
+def _terminal_counts(output: bytes) -> Counter[str]:
+    """Read the final pytest count line independently of the observer."""
+    line = output.decode().strip().rpartition("\n")[2]
+    result = re.fullmatch(r"(.+?) in [0-9]+(?:\.[0-9]+)?(?:s| seconds)", line)
+    if not result:
+        raise ValueError("Missing pytest totals")
+    counts: Counter[str] = Counter()
+    if result[1] == "no tests ran":
+        return counts
+    for part in result[1].split(", "):
+        item = re.fullmatch(r"([1-9][0-9]*) (passed|failed|skipped|xfailed|xpassed|deselected|errors?|warnings?)", part)
+        if not item:
+            raise ValueError("Unsupported pytest count")
+        key = item[2].removesuffix("s")
+        require(key not in counts, "Repeated pytest count")
+        counts[key] = int(item[1])
+    counts.pop("warning", None)
+    return counts
+
+
+def classify(summary: Record, code: int, terminal: Counter[str]) -> str:
+    """Reconcile the observer with the process and pytest terminal report.
+
+    Parameters
+    ----------
+    summary : dict
+        Phase counts and bounded failure samples for one serial invocation.
+    code : int
+        Exit code recorded outside the test process.
+    terminal : Counter
+        Outcomes in pytest's terminal summary, excluding warnings.
+
+    Returns
+    -------
+    str
+        Distinguishes clean runs, partial success, no passing calls, empty
+        collections, collection errors and execution failures.
+
+    Raises
+    ------
+    ValueError
+        If counts disagree, execution is incomplete or an exit is unexplained.
+    """
+    same(summary["exit_code"], code, "observer exit")
+    require(type(code) is int and summary["collection_finished"] is True, "Incomplete session")
+    events = summary["events"]
+    n = summary["selected"]
+    excluded = summary["deselected"]
+    require(type(n) is int and n >= 0 and type(excluded) is int and excluded >= 0, "Invalid roster")
+    counts: Counter[str] = Counter()
+    phases: Counter[str] = Counter()
+    if excluded:
+        counts["deselected"] = excluded
+    for event, count in events.items():
+        phase, outcome = event.split(".")
+        require(type(count) is int and count > 0, "Invalid phase count")
+        require(
+            phase in ("collection", "setup", "call", "teardown")
+            and outcome in ("passed", "failed", "skipped", "xfailed", "xpassed"),
+            "Unexpected event",
+        )
+        if phase == "collection":
+            require(outcome in ("failed", "skipped"), "Unexpected collection event")
+        phases[phase] += count
+        if outcome == "failed" and phase != "call":
+            counts["error"] += count
+        elif phase == "call" or outcome != "passed":
+            counts[outcome] += count
+    same(dict(counts), dict(terminal), "pytest totals")
+    failures = sum(events.get(f"{phase}.failed", 0) for phase in ("setup", "call", "teardown"))
+    examples = summary["failures"]
+    same(len(examples), min(12, failures), "failure samples")
+    same(summary["omitted_failures"], failures - len(examples), "omitted failures")
+    seen: set[tuple[int, str]] = set()
+    sampled: Counter[str] = Counter()
+    for example in examples:
+        pair = (example["item"], example["phase"])
+        require(
+            type(example["item"]) is int
+            and 1 <= example["item"] <= n
+            and example["phase"] in ("setup", "call", "teardown")
+            and pair not in seen
+            and events.get(pair[1] + ".failed", 0) > sampled[pair[1]],
+            "Invalid failure location",
+        )
+        seen.add(pair)
+        sampled[pair[1]] += 1
+    if events.get("collection.failed"):
+        require(
+            code == 2 and phases["setup"] == phases["call"] == phases["teardown"] == 0,
+            "Contradictory collection failure",
+        )
+        return "collection_error"
+    same([phases[p] for p in ("setup", "call", "teardown")], [n, events.get("setup.passed", 0), n], "executed phases")
+    if not n:
+        same(code, 5, "empty exit")
+        return "empty"
+    if failures:
+        same(code, 1, "failure exit")
+        return "failed"
+    same(code, 0, "successful exit")
+    if not counts["passed"]:
+        return "no_passes"
+    return "clean" if counts == {"passed": n} else "passed_with_exclusions"
+
+
+def _run(data: dict[str, bytes], prefix: str, packet: Record, task: Record, image: Record) -> Record:
+    """Match native stdout, process outcome and project identity to the same input packet."""
+    evidence = decode(data[prefix + "record.json"])
+    process = evidence["process"]
+    same(evidence["image_id"], image["image_id"], "testbed image")
+    same(
+        evidence["cleanup"],
+        {"lease_stage": "closed", "owned_client_processes_after_cleanup": 0, "owned_containers_after_cleanup": 0},
+        "runner cleanup",
+    )
+    same(evidence["ack"], packet, "input packet")
+    same(
+        [
+            process[k]
+            for k in (
+                "termination_reason",
+                "job_active_processes_after_cleanup",
+                "kill_on_close",
+                "assigned_before_resume",
+            )
+        ],
+        [None, 0, True, True],
+        "process completion",
+    )
+    out = data[prefix + "stdout.native"]
+    err = data[prefix + "stderr.native"]
+    same(
+        [digest(out), digest(err), len(out) + len(err)],
+        [evidence["stdout_sha256"], evidence["stderr_sha256"], process["output_bytes"]],
+        "native streams",
+    )
+    require(out.count(b"\nINTACT ") == 1, "Expected a single observer record")
+    terminal, raw = out.split(b"\nINTACT ")
+    result = decode(raw)
+    same(result["task"], task["id"], "observed task")
+    same(result["draft_sha256"], task["draft_sha256"], "observed bytes")
+    same(result["import_origin"], task["code_file"].split("/")[0] + "/__init__.py", "project import")
+    summary = result["summary"]
+    outcome = classify(summary, process["exit_code"], _terminal_counts(terminal))
+    return {**summary, "outcome": outcome, "python": result["python"], "pytest": result["pytest"]}
+
+
+def _case(
+    number: int,
+    schedule: list[Record],
+    drafts: dict[tuple[int, str], bytes],
+    data: dict[str, bytes],
+    files: dict[str, bytes],
+    controls: dict[str, str],
+) -> dict[str, Record]:
+    project = history.FRAME[number - 1]
+    with zipfile.ZipFile(history.ROOT / f"testgeneval-{project}-budget-study/evidence.zip") as archive:
+        original = decode(archive.read("protocol/calibration-task.json"))
+        source = archive.read("protocol/working-source.json")
+        image = decode(archive.read("protocol/image-admission.json"))
+    task = {k: original[k] for k in ("patch", "test_file", "code_file", "base_commit", "id")}
+    same(digest(task["patch"].encode()), decode(source)["original_patch_sha256"], "project patch")
+    rows = {}
+    versions = set()
+    inputs = {k: v.encode() for k, v in controls.items()}
+    for slot in schedule:
+        if slot["case"] == number:
+            same(
+                [slot[k] for k in ("project", "task", "image", "base", "patch")],
+                [project, task["id"], image["reference"], task["base_commit"], digest(task["patch"].encode())],
+                "project inputs",
+            )
+            inputs[slot["name"]] = drafts[number, slot["name"]]
+    for name, draft in inputs.items():
+        task["draft_sha256"] = digest(draft)
+        packet = _packet(
+            {
+                **files,
+                "working-source.json": source,
+                "draft.py": draft,
+                "task.json": json.dumps(task, sort_keys=True).encode(),
+            }
+        )
+        key = f"case-{number}/{name}"
+        row = _run(data, key + "/", packet, task, image)
+        versions.add((row["python"], row["pytest"]))
+        if name in CONTROLS:
+            same([row[k] for k in ("exit_code", "selected", "events")], list(CONTROLS[name]), "runner control")
+            if name == "mixed":
+                same(
+                    row["failures"],
+                    [{"item": 1, "phase": "call", "error": "AssertionError", "line": 2}],
+                    "failure location",
+                )
+        else:
+            rows[key] = {"draft_sha256": task["draft_sha256"], "project": project, **row}
+    same(len(versions), 1, "testbed versions")
+    return rows
+
+
+def verify(folder: Path = STUDY) -> Record:
+    """Replay the frozen comparison offline without executing any prediction.
+
+    Parameters
+    ----------
+    folder : Path
+        Study directory with the immutable schedule, runner and evidence.
+
+    Returns
+    -------
+    dict
+        Per-attempt observations and counts by original study.
+
+    Raises
+    ------
+    ValueError
+        If a source, control, attempt or process observation disagrees.
+    """
+    raw = (folder / "schedule.json").read_bytes()
+    same(digest(raw), SCHEDULE, "frozen schedule")
+    plan = decode(raw)
+    schedule = plan["schedule"]
+    drafts = _drafts(schedule)
+    archive_path = folder / "native.zip"
+    require(archive_path.stat().st_size <= 2**21, "Oversized archive")
+    same(digest(archive_path.read_bytes()), ARCHIVE, "archived observations")
+    with zipfile.ZipFile(archive_path) as archive:
+        expected = {"observer.py"}
+        for n in range(1, len(history.FRAME) + 1):
+            names = list(CONTROLS) + [row["name"] for row in schedule if row["case"] == n]
+            expected.update(
+                f"case-{n}/{name}/{leaf}"
+                for name in names
+                for leaf in ("record.json", "stdout.native", "stderr.native")
+            )
+        same(sorted(archive.namelist()), sorted(expected), "native roster")
+        require(sum(m.file_size for m in archive.infolist()) <= 4 * 1024**2, "Oversized transcript")
+        data = {name: archive.read(name) for name in expected}
+    files = {"observer.py": data.pop("observer.py"), "inside.py": (folder / "inside.py").read_bytes()}
+    same(digest(files["observer.py"]), plan["sources"]["tools/_pytest_feedback.py"], "observer")
+    same(digest(files["inside.py"]), plan["inside_sha256"], "runner")
+    results = {}
+    for n in range(1, len(history.FRAME) + 1):
+        results.update(_case(n, schedule, drafts, data, files, plan["controls"]))
+    same(len(results), len(schedule), "attempt count")
+    studies = {}
+    for name in history.STUDIES:
+        rows = [results[f"case-{s['case']}/{s['name']}"] for s in schedule if s["study"] == name]
+        outcomes = Counter(row["outcome"] for row in rows)
+        studies[name] = {
+            "scheduled": len(rows),
+            "passed": outcomes["clean"] + outcomes["passed_with_exclusions"],
+            "outcomes": dict(outcomes),
+            "phase_totals": dict(sum((Counter(row["events"]) for row in rows), Counter())),
+            "sampled_errors": dict(Counter(failure["error"] for row in rows for failure in row["failures"])),
+            "omitted_failures": sum(row["omitted_failures"] for row in rows),
+        }
+    return {"studies": studies, "unique_files": len(set(drafts.values())), "attempts": results}
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Describe the archived whole-file check.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        Read-only command options.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check", required=True, action="store_true", help="Rebuild the observation report from the retained evidence"
+    )
+    parser.add_argument("--json", action="store_true", help="Include per-file observations")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Validate intact-file evidence without running the container engine.
+
+    Parameters
+    ----------
+    argv : list[str] | None
+        Command arguments or None for the process arguments.
+
+    Returns
+    -------
+    int
+        Zero for consistent evidence, one for missing or inconsistent evidence.
+    """
+    args = build_parser().parse_args(argv)
+    errors = []
+    report: Record = {}
+    try:
+        report = verify()
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        AttributeError,
+        IndexError,
+        RecursionError,
+        zipfile.BadZipFile,
+    ) as exc:
+        errors.append(str(exc))
+    if args.json:
+        print(json.dumps({"ok": not errors, "errors": errors, **report}))
+    else:
+        for name, row in report.get("studies", {}).items():
+            print(f"{name} passed intact {row['passed']}/{row['scheduled']} times. {row['outcomes']}")
+        for message in errors:
+            print(message)
+    return int(bool(errors))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

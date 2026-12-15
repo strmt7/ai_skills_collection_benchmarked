@@ -1,105 +1,77 @@
-# What the generated tests actually passed
+# Do the generated tests run as delivered?
 
-**We do not know how many complete files passed.** In the latest study,
-10 of 16 extracted Python files compiled. The publisher accepted zero
-predictions under its unfiltered rule and 15 rebuilt suites passed.
-Five of those passing suites came from files that failed compilation.
+**None of the 32 submissions passed intact.** Across two comparisons the
+publisher rebuilt 30 passing suites by keeping successful fragments.
+Ten complete files failed during collection. The other 22 each contained
+both passing and failing tests. The comparisons share four tasks and eight
+identical submissions, leaving 24 distinct files.
 
-This corrects the compilation statement and the “Accepted as delivered”
-column in the [archived study](../artifacts/research/2026-12-14/testgeneval-contract-guidance/REPRODUCE.md).
-The original files, grades and decision to retain the maintained skill
-remain unchanged.
+For your own project, run the complete generated file at its intended
+location before accepting it. Check how many tests ran, which were skipped
+and whether setup or teardown failed. A focused rerun helps diagnose a
+failure. Repeat the full file after the fix and check that its assertions
+would catch a plausible defect.
 
-## Three different checks
+## What each result means
 
-1. **File compilation** checks the entire Python block extracted from the model
-   response. It can catch an unfinished expression. It cannot verify imports,
-   discovery, assertions or runtime behavior.
-2. **Publisher acceptance** checks whether every extracted test fragment
-   succeeded in isolation and the rebuilt suite passed. The
-   [full-generation evaluator](https://github.com/facebookresearch/testgeneval/blob/67ea3ff37643b3078413d6e4fadaae00ce8d9e5d/swebench_docker/evaluate_instance.py#L248-L303)
-   writes new files before calling the runner. Its
-   [report parser](https://github.com/facebookresearch/testgeneval/blob/67ea3ff37643b3078413d6e4fadaae00ce8d9e5d/swebench_docker/swebench_utils.py#L80-L88)
-   sets `unfiltered_tests_compiled` when either unfiltered verdict appears.
-   That flag does not test the original file's syntax.
-3. **Intact execution** requires running the exact submitted file, including
-   its setup and interactions between tests. Neither study measured this.
-   The audit reports `null` for that result.
+1. **Compilation** checks the syntax of the Python block extracted from the
+   response. Six of 16 files in the latest comparison failed this check.
+2. **Publisher grading** runs test fragments in isolation and rebuilds a
+   suite. Unfiltered acceptance requires all fragments to succeed and the
+   rebuilt suite to pass. The [evaluator](https://github.com/facebookresearch/testgeneval/blob/67ea3ff37643b3078413d6e4fadaae00ce8d9e5d/swebench_docker/evaluate_instance.py#L248-L303)
+   writes new files. Its [report parser](https://github.com/facebookresearch/testgeneval/blob/67ea3ff37643b3078413d6e4fadaae00ce8d9e5d/swebench_docker/swebench_utils.py#L80-L88)
+   uses `unfiltered_tests_compiled` to indicate a recorded verdict.
+3. **Intact execution** runs the entire extracted file in a fresh copy of the
+   project with its required patch. This [follow-up](../artifacts/research/2026-12-15/testgeneval-intact-files/REPRODUCE.md)
+   used the archived files without asking the model for revisions.
 
 ## Latest development comparison
 
-Qwen3.5 9B generated one file per condition on each of four public
-TestGenEval tasks. All conditions used the same tasks and output budget.
-The experimental instructions saved 569 input tokens per request compared
-with the maintained skill. They produced one compilable file in four attempts.
+Qwen3.5 9B generated one file per condition on each of four public TestGenEval
+tasks. All conditions used the same tasks and output budget.
 
-| Instructions | File compiles | Publisher unfiltered | Rebuilt suite passes | Output limit reached |
+| Instructions | File compiles | Publisher unfiltered | Rebuilt suite passes | Intact file passes |
 | --- | ---: | ---: | ---: | ---: |
-| Unguided | 3/4 | 0/4 | 3/4 | 2/4 |
-| Karpathy-derived | 3/4 | 0/4 | 4/4 | 3/4 |
-| Maintained | 3/4 | 0/4 | 4/4 | 3/4 |
-| Experimental | 1/4 | 0/4 | 4/4 | 3/4 |
+| Unguided | 3/4 | 0/4 | 3/4 | 0/4 |
+| Karpathy-derived | 3/4 | 0/4 | 4/4 | 0/4 |
+| Maintained | 3/4 | 0/4 | 4/4 | 0/4 |
+| Experimental | 1/4 | 0/4 | 4/4 | 0/4 |
 
-Eleven responses reached the output limit. Six failed compilation. The
-other five compiled, as did all five responses that ended normally.
-Each file had at least one failing fragment. Extending the output limit
-alone would leave other failure modes unresolved.
+Eleven outputs reached the generation limit, including all six that failed
+compilation. All five outputs that ended normally still failed during
+execution. The experimental guidance saved 569 input tokens per request
+compared with the maintained skill. We found no evidence to promote it.
 
-The [earlier study](../artifacts/research/2026-12-14/testgeneval-property-guidance-revision/REPRODUCE.md)
-used the same four tasks. Twelve of 16 files compiled, none passed the
-publisher's unfiltered rule and 15 rebuilt suites passed. Repeated tasks
-and shared baseline predictions do not increase the independent sample size.
-Neither study establishes an advantage over an unguided agent.
+This corrects the compilation statement and the “Accepted as delivered”
+column in the [archived comparison](../artifacts/research/2026-12-14/testgeneval-contract-guidance/REPRODUCE.md).
+The [earlier comparison](../artifacts/research/2026-12-14/testgeneval-property-guidance-revision/REPRODUCE.md)
+had 12 compilable files, no unfiltered passes and 15 rebuilt passes.
+Original scores remain unchanged. These results establish no advantage over
+the unguided agent. They do not measure other models or defect detection.
 
-### What the logs show
+## Verify the evidence
 
-| Study | Isolated passes | Isolated failures | Collection errors | Rebuilt suites run |
-| --- | ---: | ---: | ---: | ---: |
-| Earlier | 600 | 192 | 4 | 15 |
-| Latest | 533 | 208 | 6 | 15 |
+Run from the checkout with Python 3.11–3.14. Both checks work offline and
+execute no generated tests.
 
-One prediction in each study had no surviving fragments. The publisher
-recorded a failure without running a rebuilt suite. Each row describes
-invocations, not unique tests. Longer files can contribute many more
-invocations. The results cannot support a comparison of model accuracy
-per fragment or a diagnosis of the cause of each failed assertion.
-
-## Reproduce the audit
-
-From a checkout, use the [development environment](development.md).
-
-```powershell
-.\dev.ps1 python tools/validate_testgeneval_guidance.py --check --json
+```sh
+python tools/validate_testgeneval_guidance.py --check --json
+python tools/validate_intact_test_runs.py --check --json
 ```
 
-On Linux, use `python3` in place of `.\dev.ps1 python`. The audit works
-offline. It re-extracts each prediction, compares its digest with the archived
-record and compiles it without executing it. It reconciles the recorded
-pytest session summaries and exit codes with both publisher verdicts.
-Look under `studies[].diagnostics` for each case and condition.
-The [verification record](../artifacts/research/2026-12-15/testgeneval-file-integrity/review.json)
-identifies the versions and evidence used.
+The first command verifies the original model and grader records. Its
+`intact_file_execution` field stays null because the original studies did
+not run whole files. The second verifies the follow-up. See `studies` for
+totals and `attempts` for each file's phase counts and failure locations.
+The [observer](../tools/_pytest_feedback.py) retains up to 12 failure examples
+per run. A category such as `TypeError` alone cannot tell you whether the
+test, its fixture or the implementation is wrong.
 
-## Using execution feedback in a future comparison
+## Next comparison
 
-A useful next experiment is to test a small complete draft before expanding
-it. [CoverUp](https://arxiv.org/abs/2403.16218) motivates evaluating feedback
-alongside code context. Its coverage results do not establish that this
-intervention helps on our tasks.
-
-For each frozen draft, compare a self-review with a revision informed by one
-execution. Match the task, model, input and output limits, time and tool
-budget. Keep the public project separate from hidden tests and the grader.
-Preserve the exact initial and revised bytes. Report compilation, collection,
-intact execution, independent defect detection and cost separately. Keep every
-scheduled attempt in the comparison, including missing and interrupted runs.
-
-The [pytest feedback collector](../tools/_pytest_feedback.py) has passed
-authored fixture checks only. It needs an independently qualified environment
-before use with model-generated tests. Inside that environment, create one
-`DraftFeedback` for the staged file, pass it to a fresh serial pytest process
-as a plugin, then call `summary` with the actual exit code. Record the
-runner's exit and file digest independently. Keep the grader isolated.
-The collector reports phase counts, selected and deselected items, and up to
-12 failure locations with coarse exception categories. Its output is for
-drafting assistance only. It cannot certify a passing run.
+Compare self-review with one execution-informed revision of the same draft.
+Match model, task, input and output limits, time and tool budgets. Preserve
+each initial and revised file. Keep hidden grading material separate and
+count missing attempts. Report intact execution, independent defect detection
+and cost separately. [CoverUp](https://arxiv.org/abs/2403.16218) motivates the
+experiment. Whether execution feedback helps on these tasks remains open.
