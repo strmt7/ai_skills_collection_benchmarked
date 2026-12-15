@@ -15,6 +15,8 @@ import pytest
 import qualify_trial_context as controls
 from _trial_prompt_peer import MAX_REQUEST_BYTES, PromptPeer, _PromptRequest, prompt_peer
 
+from tests.native_request import message
+
 
 @pytest.mark.skipif(sys.platform != "win32", reason="The context qualifier uses the Windows command paths")
 @pytest.mark.parametrize("failure", [False, True])
@@ -76,16 +78,15 @@ def observation(tmp_path):
         ]
         if condition == "profile-skill-present":
             messages.append(controls.profile_skill_message(home))
-        put(
-            condition + "-prompt/request.native.json",
-            {
-                "input": messages,
-                "model": controls.MODEL,
-                "reasoning": {"effort": controls.REASONING_EFFORT},
-                "stream": True,
-                **({"tools": []} if condition == "intervention" else {}),
-            },
+        native = message(prompt)
+        native.update(
+            input=[{"type": "additional_tools", "role": "developer", "tools": [{"strict": False}]}, *messages],
+            stream=True,
+            parallel_tool_calls=False,
         )
+        if condition != "intervention":
+            del native["tools"]
+        put(condition + "-prompt/request.native.json", native)
         put(condition + "-prompt/transport.json", {"listener_stopped": True, "rejected_requests": 0})
         put(condition + "-prompt/process.json", process)
     put(
@@ -141,6 +142,7 @@ def observation(tmp_path):
     probe.write_bytes(controls.PROBE.encode("utf-8"))
     (tmp_path / "native-command/probe-after.native").write_bytes(controls.PROBE.encode("utf-8"))
     (tmp_path / "profile-skill.native.md").write_bytes(controls.PROFILE_SKILL)
+    put("specification.json", controls.control_specification())
     for name in controls.EVIDENCE_NAMES:
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -179,6 +181,27 @@ def test_complete_context_record_is_verified_without_claiming_full_trials(observ
     result = controls.check(path)
     assert result["ok"] is True
     assert result["complete_trial_boundary_qualified"] is False and result["model_inferences"] == 0
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("requested_model", "other"),
+        ("model_inferences", 1),
+        ("model_inferences", False),
+        ("comparison_nuisances", ["all settings"]),
+        ("baseline_forbids_markers", 1),
+        ("unexpected_condition", True),
+    ],
+)
+def test_rehashed_control_specification_must_describe_the_actual_probe(observation, field, value):
+    path, record, put = observation
+    name = "specification.json"
+    put(name, {**json.loads((path / name).read_bytes()), field: value})
+    record["evidence_sha256"][name] = controls.digest(path / name)
+    put("qualification.json", record)
+    assert controls.observed_checks(path)["declared_specification"] is False
+    assert controls.check(path)["ok"] is False
 
 
 @pytest.mark.parametrize(
@@ -229,6 +252,75 @@ def test_incomplete_or_changed_records_never_pass(observation, change):
 @pytest.mark.parametrize(
     "fault",
     [
+        "undeclared_option",
+        "client_metadata",
+        "turn_metadata",
+        "model_conflict",
+        "cache_key",
+        "reused_session",
+        "reused_turn",
+        "missing_metadata",
+        "missing_context",
+        "malformed_turn",
+        "duplicate_key",
+        "numeric_boolean",
+        "null_option",
+        "inline_tool_change",
+        "inline_tool_type",
+        "disabled_setting",
+        "profile_setting",
+    ],
+)
+def test_native_request_drift_fails_after_rehashing(observation, fault):
+    path, record, put = observation
+    condition = {"disabled_setting": "profile-skill-disabled", "profile_setting": "profile-skill-present"}.get(
+        fault, "intervention"
+    )
+    relative = condition + "-prompt/request.native.json"
+    changed = json.loads((path / relative).read_bytes())
+    metadata = changed["client_metadata"]
+    key = "x-codex-turn-metadata"
+    turn = json.loads(metadata[key])
+    if fault == "undeclared_option":
+        changed["temperature"] = 0.2
+    elif fault == "client_metadata":
+        metadata["other"] = "changed"
+    elif fault == "turn_metadata":
+        turn["sandbox_mode"] = "changed"
+    elif fault == "model_conflict":
+        turn["model"] = "another-model"
+    elif fault == "cache_key":
+        changed["prompt_cache_key"] = turn["turn_id"]
+    elif fault in {"reused_session", "reused_turn"}:
+        original = json.loads((path / "baseline-prompt/request.native.json").read_bytes())["client_metadata"]
+        fields = ("session_id", "thread_id") if fault == "reused_session" else ("turn_id", "root_turn_id")
+        for field in fields:
+            metadata[field] = turn[field] = original[field]
+        if fault == "reused_session":
+            changed["prompt_cache_key"] = original["thread_id"]
+            metadata["x-codex-window-id"] = turn["window_id"] = original["x-codex-window-id"]
+    elif fault == "missing_metadata":
+        del changed["client_metadata"]
+    elif fault == "missing_context":
+        del turn["context_window_id"]
+    elif fault == "numeric_boolean":
+        changed["parallel_tool_calls"] = 0
+    elif fault == "null_option":
+        changed["optional_setting"] = None
+    elif fault.startswith("inline_tool"):
+        changed["input"][0]["tools"][0]["strict"] = True if fault == "inline_tool_change" else 0
+    elif fault in {"profile_setting", "disabled_setting"}:
+        changed["service_tier"] = "other"
+    metadata[key] = {"malformed_turn": "[]", "duplicate_key": '{"a":1,"a":2}'}.get(fault, json.dumps(turn))
+    put(relative, changed)
+    record["evidence_sha256"][relative] = controls.digest(path / relative)
+    put("qualification.json", record)
+    assert controls.check(path)["ok"] is False
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
         "wrong_model",
         "wrong_effort",
         "changed_tools",
@@ -259,9 +351,9 @@ def test_rehashed_native_prompt_mismatch_still_fails(observation, fault):
     elif fault == "changed_text":
         changed["text"] = {"verbosity": "high"}
     elif fault == "unexpected_skill":
-        changed["input"][0]["content"][0]["text"] += controls.MARKERS["skill"]
+        changed["input"][1]["content"][0]["text"] += controls.MARKERS["skill"]
     elif fault == "unsuppressed_profile_skill":
-        changed["input"][0]["content"][0]["text"] += controls.PROFILE_SKILL_MARKER
+        changed["input"][1]["content"][0]["text"] += controls.PROFILE_SKILL_MARKER
     elif fault == "missing_profile_skill":
         changed["input"].pop()
     else:
@@ -404,7 +496,7 @@ def test_consistently_rehashed_changed_probe_still_fails_behavioral_recheck(obse
     assert controls.check(path)["ok"] is False
 
 
-@pytest.mark.parametrize(("path_name", "xml_escaped"), [("private", False), ("private ' Î© &", True)])
+@pytest.mark.parametrize(("path_name", "xml_escaped"), [("private", False), ("private ' Ω &", True)])
 def test_nuisance_comparison_preserves_meaning_and_other_runtime_paths(tmp_path, path_name, xml_escaped):
     home = tmp_path / path_name
 

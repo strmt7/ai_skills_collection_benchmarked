@@ -12,6 +12,8 @@ import pytest
 import qualify_skill_inventory as probe
 from _trial_context import TrialContext
 
+from tests.native_request import message
+
 CLEAN = {"exit_code": 0, "job_active_processes_after_cleanup": 0}
 
 
@@ -125,36 +127,6 @@ def test_bad_discovery_never_establishes_a_baseline(tmp_path, fault):
         row["errors"] = [{"message": "not all entries loaded"}]
     with pytest.raises(ValueError):
         probe.inventory(observed, tmp_path)
-
-
-def message(prompt):
-    session, turn = str(uuid4()), str(uuid4())
-    ids = dict(turn_id=turn, root_turn_id=turn, thread_id=session, session_id=session)
-    details = dict(
-        **ids,
-        installation_id="fixture",
-        context_window_id=str(uuid4()),
-        window_number=0,
-        window_id=session + ":0",
-        turn_started_at_unix_ms=12345,
-        model=probe.MODEL,
-        reasoning_effort=probe.REASONING_EFFORT,
-    )
-    meta = {
-        **ids,
-        "x-codex-turn-metadata": json.dumps(details),
-        "x-codex-window-id": session + ":0",
-        "x-codex-installation-id": "fixture",
-    }
-    return dict(
-        model=probe.MODEL,
-        reasoning={"effort": probe.REASONING_EFFORT},
-        client_metadata=meta,
-        instructions="unchanged",
-        tools=[],
-        prompt_cache_key=session,
-        input=[{"role": "user", "content": [{"type": "input_text", "text": prompt}]}],
-    )
 
 
 def test_comparison_checks_final_message_and_preserves_every_other_setting(tmp_path):

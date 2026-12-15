@@ -12,7 +12,6 @@ from ctypes import wintypes as w
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-from uuid import UUID
 
 from _trial_context import TrialContext, command, create_context
 from _trial_prompt_peer import prompt_peer
@@ -26,6 +25,7 @@ from qualify_trial_context import (
     REASONING_EFFORT,
     capture,
     check,
+    comparable_settings,
     digest,
     exited_cleanly,
     initialize_fixture,
@@ -156,30 +156,9 @@ def discover(context: TrialContext, parent: Path, names: tuple[str, ...] = ()) -
 def comparable(raw: bytes, profile: Path, prompt: str) -> str:
     """Normalize native session identities and the declared final prompt only."""
     body = strict_json(raw.decode())
-    if not isinstance(body, dict) or not isinstance(body.get("client_metadata"), dict):
-        raise ValueError("Missing native session metadata")
-    meta = body["client_metadata"]
-    turn = strict_json(meta["x-codex-turn-metadata"])
-    if (
-        body.get("model") != MODEL
-        or body["reasoning"].get("effort") != REASONING_EFFORT
-        or turn["model"] != MODEL
-        or turn["reasoning_effort"] != REASONING_EFFORT
-        or body.pop("prompt_cache_key") != turn["thread_id"]
-        or turn["session_id"] != turn["thread_id"]
-        or turn["turn_id"] != turn["root_turn_id"]
-        or turn["window_id"] != turn["session_id"] + ":" + str(turn["window_number"])
-        or turn["window_id"] != meta.pop("x-codex-window-id")
-        or turn["installation_id"] != meta["x-codex-installation-id"]
-        or type(turn.pop("turn_started_at_unix_ms")) is not int
-    ):
-        raise ValueError("Unexpected native session metadata")
-    del turn["window_id"]
-    for key in ("session_id", "thread_id", "turn_id", "root_turn_id", "context_window_id"):
-        identity = turn.pop(key)
-        if str(UUID(identity)) != identity or (key != "context_window_id" and identity != meta.pop(key)):
-            raise ValueError("Inconsistent native session identifier")
-    meta["x-codex-turn-metadata"] = turn
+    if not isinstance(body, dict):
+        raise ValueError("Invalid native request")
+    settings = comparable_settings(body)
     if (
         not body.get("input")
         or not isinstance(body["input"], list)
@@ -190,8 +169,7 @@ def comparable(raw: bytes, profile: Path, prompt: str) -> str:
     if items[-1].get("role") != "user" or items[-1].get("content") != [{"type": "input_text", "text": prompt}]:
         raise ValueError("Expected the exact final user message")
     items[-1]["content"] = [{"type": "input_text", "text": PROMPT}]
-    body["input"] = items
-    return json.dumps(body, sort_keys=True)
+    return json.dumps([settings, items], sort_keys=True, allow_nan=False)
 
 
 class InstructionDirectoryChanged(InventoryChanged):

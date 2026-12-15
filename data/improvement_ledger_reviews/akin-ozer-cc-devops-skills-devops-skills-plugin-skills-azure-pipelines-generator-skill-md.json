@@ -144,11 +144,16 @@
           "path": "artifacts/research/2026-12-04/azure-pipelines-reference-contracts/controls.json",
           "sha256": "e0377e7618ce54999209c88280e6d2f4ea1b311d27b5ff95741b3ee6fa087e75",
           "scope": "Corrected YAML snippets, stable template identifiers, platform-aware tasks, and a local provider index."
+        },
+        {
+          "path": "artifacts/research/2026-12-15/installed-runtime-guides/controls.json",
+          "scope": "Export, installed reference targets, payload equality and signed-out client discovery at the recorded revision.",
+          "sha256": "ef7b9bdb7bb0a393af5696a1ae7c001326a9787869ae79fa4452229db41e2549"
         }
       ],
       "status": "in_progress",
       "open_work": [
-        "Export the updated maintained revision and verify its installed reference routes and client discovery."
+        "Verify the remaining guidance against the provider and run representative pipelines in an eligible Azure environment. Record native activation separately."
       ]
     }
   }

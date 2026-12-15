@@ -7,8 +7,7 @@ Invariants checked:
   lockstep (set equality of IDs; per-field equality for entries that appear in
   multiple places);
 * mirrored SKILL.md files and their directory trees hash to the values stored
-  in the catalog (uses ``build_catalog.sha256_file`` and the host-portable
-  ``build_catalog.sha256_tree``);
+  in the catalog (both digests come from ``build_catalog.skill_tree_hashes``);
 * README statistics / required links / absence of overclaim phrases;
 * legacy "priority" / "requested" wording removed from catalog + tree;
 * vulnerable package-lock minimums respected in mirrored node_modules entries;
@@ -773,18 +772,17 @@ def _validate_entry(
             dependency_graphs.validate_mirror(entry, mirror_path, root=ROOT)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             report.fail(f"{entry['id']} dependency graph validation failed: {exc}")
-        report.require(
-            build_catalog.sha256_file(mirror_path / "SKILL.md", credential_policy=policy if valid_policy else 1)
-            == entry["skill_file_sha256"],
-            f"{entry['id']} mirrored SKILL.md hash mismatch",
-        )
         try:
-            tree_hash = build_catalog.sha256_tree(
+            tree_hash, resources = build_catalog.skill_tree_hashes(
                 mirror_path, file_modes=entry.get("file_modes"), credential_policy=policy if valid_policy else 1
             )
-            report.require(tree_hash == entry["skill_dir_sha256"], f"{entry['id']} mirrored directory hash mismatch")
         except (OSError, ValueError) as exc:
-            report.require(False, f"{entry['id']} mirrored resource/mode validation failed: {exc}")
+            report.fail(f"{identity} mirrored resource/mode validation failed: {exc}")
+            return
+        report.require(
+            resources.get("SKILL.md") == entry["skill_file_sha256"], f"{identity} mirrored SKILL.md hash mismatch"
+        )
+        report.require(tree_hash == entry["skill_dir_sha256"], f"{identity} mirrored directory hash mismatch")
 
 
 def build_parser() -> argparse.ArgumentParser:

@@ -33,7 +33,7 @@ uv 0.13.15 passed fresh setup and reuse in both managed Windows Python
 profiles. Managed commands expose the owned package directory once, including
 through Windows extended-length paths. The current Microsoft runtime notice
 download was verified against its pinned SHA-256.
-[Setup evidence](../../artifacts/research/2026-12-13/uv-01315-managed/review.json)
+[Setup evidence](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a/artifacts/research/2026-12-13/uv-01315-managed/review.json)
 
 Development commands default to a 4 GiB aggregate memory ceiling; the enclosing
 PowerShell handoff permits 6 GiB and the first bootstrap hop permits 8 GiB.
@@ -70,7 +70,7 @@ The active package and complete payload are pinned in [codex.json](codex.json).
 Codex 0.177.4 passed fresh Windows x64 setup, verified reuse and disposal on a
 relocated checkout and cache. The repository also verified actual native
 requests against a local scripted peer.
-[Codex CLI 0.177.4 runtime qualification](../../artifacts/research/2026-12-13/codex-0177-runtime/review.json)
+[Codex CLI 0.177.4 runtime qualification](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a/artifacts/research/2026-12-13/codex-0177-runtime/review.json)
 
 The [0.169.0 CLI and 0.13.8 installer review](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json)
 records publisher integrity, nine native setup controls and Windows source,

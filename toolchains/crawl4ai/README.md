@@ -53,7 +53,10 @@ Browser caches and host-specific receipts must remain outside Git.
 
 ## Install and use on Linux x86_64
 
-Use the intact clone, CPython 3.13.18, the [pinned uv release](../bootstrap/uv.toml),
+Use the full repository checkout for these Linux commands. The portable ZIP
+omits the Linux crawler setup scripts and profile.
+
+Use CPython 3.13.18, the [pinned uv release](../bootstrap/uv.toml),
 the qualified Linux wheel, and the system libraries Chromium needs. The default
 profile lives in `.venv/agent-tools/crawl4ai-linux`. Supply `--home PATH`
 before the operation to select another dedicated directory.
@@ -62,7 +65,7 @@ To prepare the wheel, download the exact source archive named in the source
 pin and set `CRAWL4AI_SDIST` to its path. Select a new stage. The builder checks
 the licensed source adaptation, installs the complete build lock, and verifies
 the resulting wheel before printing its path. With a warmed build cache, supply
-`--offline --uv-cache PATH` to build offline. [Source pin](source.json) · [Build evidence](../../artifacts/research/2026-12-02/linux-wheel-builder/controls.json)
+`--offline --uv-cache PATH` to build offline. [Source pin](source.json) · [Build evidence](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a/artifacts/research/2026-12-02/linux-wheel-builder/controls.json)
 
 ```bash
 python3.13 tools/build_crawl4ai_wheel_linux.py --archive "$CRAWL4AI_SDIST" --stage .venv/crawl4ai-wheel
@@ -87,7 +90,7 @@ Setup verifies the private runtime and browser files and launches Chromium
 before it activates a new profile. For a profile that moved to another path,
 run setup with the original artifacts to recreate its virtual environment.
 Failed replacement attempts retain the prior profile and active receipt.
-[Linux profile](linux.json) · [Native setup and recovery controls](../../artifacts/research/2026-12-02/linux-crawler-setup/controls.json) · [System browser dependencies](https://playwright.dev/python/docs/browsers#install-system-dependencies)
+[Linux profile](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a/toolchains/crawl4ai/linux.json) · [Native setup and recovery controls](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a/artifacts/research/2026-12-02/linux-crawler-setup/controls.json) · [System browser dependencies](https://playwright.dev/python/docs/browsers#install-system-dependencies)
 
 ## Source adaptation
 
@@ -120,7 +123,7 @@ The runtime, build and bootstrap records are tracked by Dependabot. Windows
 uses the original qualified pins. Linux uses the shared runtime lock with a
 different admitted wheel and browser inventory. Paths come from the current
 checkout and explicit arguments. The Linux component replay takes an existing
-wheel and verifies its derived installation lock. [Linux component replay](../../artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py)
+wheel and verifies its derived installation lock. [Linux component replay](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a/artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py)
 
 The complete Windows graph uses current compatible releases. Patchright 1.64.4
 requires `pyee<15,>=13`, which resolves to 14.0.0. Crawl4AI 0.9.6 requires
@@ -143,7 +146,7 @@ exercise package contracts. Separate Windows tests exercised eight native
 headless-browser controls and nine NLTK controls, and captured three official
 pages. Local Linux qualification covers fresh offline setup, browser download,
 profile reuse and recreation after relocation, and a public page capture.
-[Linux setup replay](../../artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py)
+[Linux setup replay](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a/artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py)
 
 The example above enforces `robots.txt`. Without the flag the launcher uses
 advisory mode. Both managed commands support `--check-robots`. The capture receipt

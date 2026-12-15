@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Portable guide links, maintained package integrity and local skill discovery on Windows x64.",
+  "collection_base_commit": "4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a",
+  "source_sha256": {
+    "tests/test_installed_guides.py": "9faf5aa38e402bed928490ef767cceb530cac82af12085d24b757b24333c117b",
+    "toolchains/bootstrap/README.md": "1e78735a52fdeeca2b8846a0bedf457862d7afb8f8b956ba3557d67c06a2f2ca",
+    "toolchains/crawl4ai/README.md": "bd4db54e9ab7990a0199e035a53b02eba50a5b5b0e5b08ef315dc86d7c0ac844",
+    "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json": "1b482c67492a0ef0f7344ca5ef29a82298a81afc31eebeeb9e56725da5d043c2"
+  },
+  "artifacts": {
+    "controls.json": "ef7b9bdb7bb0a393af5696a1ae7c001326a9787869ae79fa4452229db41e2549"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tests/test_installed_guides.py",
+      "first_line": 1,
+      "last_line": 26,
+      "sha256": "9faf5aa38e402bed928490ef767cceb530cac82af12085d24b757b24333c117b"
+    }
+  ],
+  "finding": "Two shipped guides linked to seven files absent from portable installations. Their new destinations are pinned to verified repository blobs. The client rediscovered the maintained Azure Pipelines entry and its provider index resolved through the installed guides.",
+  "limits": "Archives and discovery refer to the base commit. The revised link check used staged guide text. A selection including two checkout-only repairs was rejected by the exporter. Both are excluded from the portable set. Remote availability, Linux operation, hosted Azure execution, skill selection and comparative benefit remain separate questions."
+}

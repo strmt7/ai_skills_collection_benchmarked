@@ -737,6 +737,31 @@ that the native snapshot flag leaves user-scope skills enabled when the client
 needs discovery. Disabling one entry leaves other enabled user skills available.
 [User-scope controls and replay](../artifacts/research/2026-12-14/native-user-skill-scope/REPRODUCE.md)
 
+### Check that the comparison changes only the intended instructions
+
+Run `qualify_trial_context.py --check --output <context-output> --json`
+after capture. Use the same CLI and checkout as the original run. The check
+rereads the native requests and compares the recorded specification with
+the one defined by the controller. A changed specification requires a new
+qualification.
+
+Each request must have internally consistent model, effort, session, turn,
+window and prompt-cache metadata. Sessions and turns must be distinct across
+the five captures. The four paired captures must agree on all other request
+settings, including fields newly added by the client. The positive control
+deliberately uses a different profile and permission setup.
+
+An omitted top-level tools list and an empty one are equivalent here. The
+client can also place tools in an `additional_tools` input item. Those
+declarations must match, including JSON value types. The verifier retains
+unknown options and compares the final user message with the declared
+prompt. A separate control checks the exact extra message caused by an
+enabled synthetic skill.
+
+The [native replay results](../artifacts/research/2026-12-15/native-request-comparison/review.json)
+cover scripted local requests. They establish neither a signed-in session
+nor the model that a remote service would actually serve.
+
 ### Check the baseline for unrelated skills
 
 Run the following command on Windows with a fresh, trusted local result from

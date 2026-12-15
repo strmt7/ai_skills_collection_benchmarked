@@ -12,6 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 from typing import Any
+from uuid import UUID
 from xml.sax.saxutils import escape
 
 from _lib_b.io_utils import write_json
@@ -196,6 +197,77 @@ def initialize_fixture(git: Path, workspace: Path, output: Path) -> None:
             raise ValueError("Owned fixture Git initialization failed; native evidence retained")
 
 
+def comparable_settings(request: dict[str, Any]) -> str:
+    """Compare every non-message field except validated per-turn identifiers and start time.
+
+    The first native request can omit an empty top-level tools list. Tool
+    declarations inside additional_tools messages are compared with the input.
+    Preserve unknown fields and distinguish JSON booleans from numeric values.
+    """
+    settings = {key: value for key, value in request.items() if key != "input"}
+    settings.setdefault("tools", [])
+    metadata = settings.get("client_metadata")
+    if not isinstance(metadata, dict) or not isinstance(settings["tools"], list):
+        raise ValueError("Invalid native request metadata or tools")
+    meta = metadata.copy()
+    encoded = meta.get("x-codex-turn-metadata")
+    if not isinstance(encoded, str):
+        raise ValueError("Missing native turn metadata")
+    turn = strict_json(encoded)
+    if not isinstance(turn, dict):
+        raise ValueError("Invalid native turn metadata")
+
+    identities = ("session_id", "thread_id", "turn_id", "root_turn_id", "context_window_id")
+    try:
+        for key in identities:
+            value = turn[key]
+            if not isinstance(value, str) or str(UUID(value)) != value:
+                raise ValueError("Invalid native session identifier")
+            if key != "context_window_id" and value != meta.pop(key):
+                raise ValueError("Inconsistent native session identifier")
+        if (
+            settings["model"] != MODEL
+            or settings["reasoning"]["effort"] != REASONING_EFFORT
+            or turn["model"] != MODEL
+            or turn["reasoning_effort"] != REASONING_EFFORT
+            or settings.pop("prompt_cache_key") != turn["thread_id"]
+            or turn["session_id"] != turn["thread_id"]
+            or turn["turn_id"] != turn["root_turn_id"]
+            or type(turn["window_number"]) is not int
+            or turn["window_id"] != f"{turn['session_id']}:{turn['window_number']}"
+            or turn["window_id"] != meta.pop("x-codex-window-id")
+            or not isinstance(turn["installation_id"], str)
+            or not turn["installation_id"]
+            or turn["installation_id"] != meta["x-codex-installation-id"]
+            or type(turn.pop("turn_started_at_unix_ms")) is not int
+        ):
+            raise ValueError("Unexpected native session metadata")
+    except (KeyError, TypeError) as exc:
+        raise ValueError("Incomplete native request settings") from exc
+    for key in (*identities, "window_id"):
+        del turn[key]
+    meta["x-codex-turn-metadata"] = turn
+    settings["client_metadata"] = meta
+    return json.dumps(settings, sort_keys=True, allow_nan=False)
+
+
+def matching_requests(requests: dict[str, dict[str, Any]]) -> bool:
+    """Require fresh native sessions and identical settings across paired conditions."""
+    try:
+        settings = {condition: comparable_settings(request) for condition, request in requests.items()}
+    except ValueError:
+        return False
+    return all(settings[condition] == settings["baseline"] for condition in PAIRED_PROMPT_CONDITIONS) and all(
+        len({request["client_metadata"][key] for request in requests.values()}) == len(requests)
+        for key in ("session_id", "turn_id")
+    )
+
+
+def same_json(left: Any, right: Any) -> bool:
+    """Keep JSON type differences visible even where Python compares equal."""
+    return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(right, sort_keys=True, allow_nan=False)
+
+
 def semantic_messages(items: list[dict[str, Any]], codex_home: Path) -> list[dict[str, Any]]:
     """Normalize declared metadata and the private native arg0 shim directory.
 
@@ -262,6 +334,36 @@ def probe_command(python: Path, shell: Path, script: Path) -> list[str]:
     ]
 
 
+def control_specification() -> dict[str, Any]:
+    """Describe exactly the model-free controls and allowed differences."""
+    return {
+        "scope": "Native context controls only; not complete trial qualification or agent efficacy",
+        "model_inferences": 0,
+        "positive_markers": MARKERS,
+        "positive_permission_profile": ":workspace",
+        "tested_permission_profile": "trial",
+        "baseline_forbids_markers": True,
+        "prompt_source": "initial native CLI request to a scripted loopback peer",
+        "requested_model": MODEL,
+        "reasoning_effort": REASONING_EFFORT,
+        "positive_skill_activation": "$control",
+        "positive_skill_scope": "owned repository fixture",
+        "skip_host_skill_snapshots_requested": True,
+        "profile_skill_control": {"scope": "owned CODEX_HOME/skills", "disable": "exact skills.config path"},
+        "intervention_suffix": "\n" + INTERVENTION,
+        "comparison_nuisances": [
+            "message IDs",
+            "creation times",
+            "private native arg0 shim directory",
+            "validated per-turn identifiers",
+            "omitted empty top-level tools list",
+        ],
+        "expected_command": EXPECTED_COMMAND,
+        "execution_path": "native Windows PowerShell -> admitted Python",
+        "direct_non_system_image_launch_qualified": False,
+    }
+
+
 def observed_checks(output: Path) -> dict[str, bool]:
     """Recompute every context result from the selected native observations."""
     binding = strict_json((output / "source-binding.json").read_text(encoding="utf-8"))
@@ -271,6 +373,9 @@ def observed_checks(output: Path) -> dict[str, bool]:
     ):
         raise ValueError("Invalid control source binding")
     checks, inputs, requests = {}, {}, {}
+    checks["declared_specification"] = same_json(
+        strict_json((output / "specification.json").read_bytes()), control_specification()
+    )
     git_controls = []
     for condition in ("positive", "baseline"):
         destination = output / ("git-" + condition)
@@ -311,34 +416,17 @@ def observed_checks(output: Path) -> dict[str, bool]:
         )
     home = Path(binding["codex_home"])
     a, b = semantic_messages(inputs["baseline"], home), semantic_messages(inputs["intervention"], home)
-    checks["matched_prefix"] = a[:-1] == b[:-1]
-    checks["matched_request_options"] = all(
-        requests["baseline"].get(key) == requests[condition].get(key)
-        for condition in PAIRED_PROMPT_CONDITIONS
-        for key in (
-            "model",
-            "reasoning",
-            "tool_choice",
-            "parallel_tool_calls",
-            "instructions",
-            "store",
-            "include",
-            "text",
-        )
-    ) and all(
-        requests["baseline"].get("tools", []) == requests[condition].get("tools", [])
-        for condition in PAIRED_PROMPT_CONDITIONS
-    )
+    checks["matched_prefix"] = same_json(a[:-1], b[:-1])
+    checks["matched_request_options"] = matching_requests(requests)
     checks["profile_skill_fixture"] = (output / "profile-skill.native.md").read_bytes() == PROFILE_SKILL
-    checks["profile_skill_addition"] = semantic_messages(inputs["profile-skill-present"], home) == [
-        *a,
-        profile_skill_message(home),
-    ]
-    checks["matched_disabled_profile_context"] = semantic_messages(inputs["profile-skill-disabled"], home) == a
+    checks["profile_skill_addition"] = same_json(
+        semantic_messages(inputs["profile-skill-present"], home), [*a, profile_skill_message(home)]
+    )
+    checks["matched_disabled_profile_context"] = same_json(semantic_messages(inputs["profile-skill-disabled"], home), a)
     checks["declared_intervention_only"] = (
-        b[-1].get("content") == [{"type": "input_text", "text": PROMPT + "\n" + INTERVENTION}]
+        a[-1].get("role") == "user"
         and a[-1].get("content") == [{"type": "input_text", "text": PROMPT}]
-        and {k: v for k, v in a[-1].items() if k != "content"} == {k: v for k, v in b[-1].items() if k != "content"}
+        and same_json([b[-1]], [{**a[-1], "content": [{"type": "input_text", "text": PROMPT + "\n" + INTERVENTION}]}])
     )
     host = strict_json((output / "host-command/stdout.native").read_text(encoding="utf-8"))
     if not isinstance(host, dict):
@@ -435,27 +523,7 @@ def _observe_context(
             "codex_home": str(home / "profile"),
         },
     )
-    specification = {
-        "scope": "Native context controls only; not complete trial qualification or agent efficacy",
-        "model_inferences": 0,
-        "positive_markers": MARKERS,
-        "positive_permission_profile": ":workspace",
-        "tested_permission_profile": "trial",
-        "baseline_forbids_markers": True,
-        "prompt_source": "initial native CLI request to a scripted loopback peer",
-        "requested_model": MODEL,
-        "reasoning_effort": REASONING_EFFORT,
-        "positive_skill_activation": "$control",
-        "positive_skill_scope": "owned repository fixture",
-        "skip_host_skill_snapshots_requested": True,
-        "profile_skill_control": {"scope": "owned CODEX_HOME/skills", "disable": "exact skills.config path"},
-        "intervention_suffix": "\n" + INTERVENTION,
-        "comparison_nuisances": ["message IDs", "creation times", "private native arg0 shim directory"],
-        "expected_command": EXPECTED_COMMAND,
-        "execution_path": "native Windows PowerShell -> admitted Python",
-        "direct_non_system_image_launch_qualified": False,
-    }
-    write_json(output / "specification.json", specification)
+    write_json(output / "specification.json", control_specification())
     for condition, path in (("positive", positive_workspace), ("baseline", workspace)):
         path.mkdir(parents=True)
         (path / "AGENTS.md").write_text(MARKERS["project"] + "\n", encoding="utf-8")

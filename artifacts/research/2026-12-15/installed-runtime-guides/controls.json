@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "collection_base_commit": "4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a",
+  "procedure": [
+    "Use package_skills.py export --maintained --expect-commit with the base commit and one --skill per eligible ID in data/improved_skills_manifest.json. Repeat with only the Azure Pipelines generator. Verify and extract each ZIP and compare all three reports, archive digest and extracted payload hashes.",
+    "Copy the extracted installation to an empty workspace with a Unicode name and a disposable signed-out profile. Compare native skills/list in the empty workspace, after adding the files and after initializing an empty Git repository there. Require exact workspace paths, the expected enabled count change, stable outside metadata, and a disabled replay using the same metadata.",
+    "Check the shortcuts against the agent policy and each maintained entrypoint. Check Azure references against individual committed package file digests, including indirect provider destinations. Remove the provider index in the disposable installation and require the reference check to fail. Restore and check the payload.",
+    "Parse installed Markdown with markdown-it-py including tables. Exclude source provenance copies. Check local files against manifest paths and heading fragments against installed documents. Repeat with the revised guides substituted in memory. Confirm each new GitHub destination against its base-commit blob.",
+    "Run tests/test_installed_guides.py with the original and revised guides. Include the generated local documents and shared runtime files. Do not rely on optional components or other files in the checkout."
+  ],
+  "archives": {
+    "portable": {
+      "collection_commit": "4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a",
+      "skills": 37,
+      "files": 353,
+      "sha256": "b63a3d245ff349a1c71933898f4ac15a3cb95fce4bcee7980ba7419d34cf9aba",
+      "variant": "maintained"
+    },
+    "azure": {
+      "collection_commit": "4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a",
+      "skills": 1,
+      "files": 94,
+      "sha256": "866d06850e56da330b49abb63f06a5656e1fe3986ed73cc0b748eab79f7c69e0",
+      "variant": "maintained"
+    }
+  },
+  "discovery": {
+    "cli": "0.177.4",
+    "executable_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "portable_entries": 40,
+    "azure_entries": 4,
+    "shared_tools": 3,
+    "model_inferences": 0
+  },
+  "azure": {
+    "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md",
+    "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "package_files": 26,
+    "direct_resource_destinations": 13,
+    "provider_links": 19,
+    "provider_headings": 15,
+    "missing_index_rejected": true
+  },
+  "guides": {
+    "documents": 152,
+    "original_local_links": 220,
+    "missing": 7,
+    "revised_local_links": 213,
+    "unresolved": 0,
+    "local_fragments": 27,
+    "pinned_git_blobs": {
+      "artifacts/research/2026-12-13/uv-01315-managed/review.json": "2cbcbf76b0c2f26104dde3a04356c43442956ad5",
+      "artifacts/research/2026-12-13/codex-0177-runtime/review.json": "1b14afbdbc036ea156c50ec3bdbfe9d44c9a2a3d",
+      "artifacts/research/2026-12-02/linux-wheel-builder/controls.json": "31233bbedbe9fe6e386af6df261bd050e5aeb84a",
+      "toolchains/crawl4ai/linux.json": "0b86055dbca3a9fa01ef84ee1a6a4746e343a724",
+      "artifacts/research/2026-12-02/linux-crawler-setup/controls.json": "9750dc20cdff559974efaeb36213f7fffd427e2f",
+      "artifacts/research/2026-12-02/linux-crawler-admission/reproduce.py": "c22b32357e236173461c2a6db23901a5d9c49969",
+      "artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py": "f494469c2a9cb6cf6744536b1dd8bc7dca26171f"
+    },
+    "original_tests": {
+      "passed": 4,
+      "failed": 2
+    },
+    "revised_tests": {
+      "passed": 6,
+      "failed": 0
+    }
+  },
+  "limits": "Archives and discovery refer to the base commit. The revised link check used staged guide text. A selection including two checkout-only repairs was rejected by the exporter. Both are excluded from the portable set. Remote availability, Linux operation, hosted Azure execution, skill selection and comparative benefit remain separate questions."
+}

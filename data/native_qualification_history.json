@@ -2242,6 +2242,7 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
         "docs/development-history.md",
         "docs/development-status.md"
       ]
@@ -2825,7 +2826,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/validate_source_lock.py"
       ]
     },
     {
@@ -3111,6 +3113,7 @@
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
         "tests/test_subject_dependencies.py",
+        "toolchains/bootstrap/README.md",
         "tools/prepare_subject_dependencies.py"
       ]
     },
@@ -3326,7 +3329,8 @@
       "superseded_sources": [
         "docs/development-handoff.md",
         "docs/native-benchmark-controller.md",
-        "tests/test_qualify_trial_context.py"
+        "tests/test_qualify_trial_context.py",
+        "tools/qualify_trial_context.py"
       ]
     },
     {
@@ -3513,6 +3517,44 @@
       },
       "superseded_sources": [
         "docs/skill-limitations.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/prompt-peer-framing/review.json",
+        "sha256": "9cc26082c1dc39c4bcb768567cab07f272df6f93bb5808f9ca491a265e7c7793"
+      },
+      "superseded_sources": [
+        "tests/test_qualify_trial_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/native-project-skill-isolation/review.json",
+        "sha256": "e07299a30ef0822f153ceb6da2657e3e255bcfc4efab06253d5646d5723e000a"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/benchmark-registry/review.json",
+        "sha256": "13e464a57ebbb09f7f5bc022995a9e876abac36d3e19a8f06ea91fd3aa30531c"
+      },
+      "superseded_sources": [
+        "tools/validate_catalog.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/testgeneval-file-integrity/review.json",
+        "sha256": "bf1f8a887ac8363e0dddb722131726eaf07a4f3e3c4d848fb0af4786473a97da"
+      },
+      "superseded_sources": [
+        "toolchains/crawl4ai/README.md"
       ]
     }
   ]

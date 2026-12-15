@@ -265,20 +265,20 @@ def validate_mirrors(lock: dict[str, Any], report: Report) -> None:
             policy = skill.get("credential_policy_version", 1)
             if entry.get("credential_policy_version", 1) != policy:
                 report.fail(f"{sid}: catalog and source lock credential policies differ")
+            if skill.get("file_modes") != entry.get("file_modes"):
+                report.fail(f"{sid}: catalog and source lock file modes differ")
             try:
-                actual_file = build_catalog.sha256_file(skill_md, credential_policy=policy)
-                if actual_file != skill["skill_file_sha256"]:
-                    report.fail(
-                        f"{sid}: mirror SKILL.md hash mismatch (expected {skill['skill_file_sha256']}, got {actual_file})"
-                    )
-                if skill.get("file_modes") != entry.get("file_modes"):
-                    report.fail(f"{sid}: catalog and source lock file modes differ")
-                actual_tree = build_catalog.sha256_tree(
+                actual_tree, resources = build_catalog.skill_tree_hashes(
                     mirror, file_modes=skill.get("file_modes"), credential_policy=policy
                 )
             except (OSError, ValueError) as exc:
                 report.fail(f"{sid}: mirrored resource/mode validation failed: {exc}")
                 continue
+            actual_file = resources.get("SKILL.md")
+            if actual_file != skill["skill_file_sha256"]:
+                report.fail(
+                    f"{sid}: mirror SKILL.md hash mismatch (expected {skill['skill_file_sha256']}, got {actual_file})"
+                )
             if actual_tree != skill["skill_dir_sha256"]:
                 report.fail(
                     f"{sid}: mirror directory hash mismatch (expected {skill['skill_dir_sha256']}, got {actual_tree})"
@@ -361,21 +361,19 @@ def validate_live_checkouts(
             skill_dir = skill_file.parent
             policy = skill.get("credential_policy_version", 1)
             try:
-                if build_catalog.sha256_file(skill_file, credential_policy=policy) != skill["skill_file_sha256"]:
-                    report.fail(f"{skill['id']}: upstream SKILL.md hash mismatch")
-                if (
-                    build_catalog.sha256_tree(
+                tree_hash, resources = build_catalog.skill_tree_hashes(
+                    skill_dir,
+                    file_modes=skill.get("file_modes"),
+                    credential_policy=policy,
+                    replacements=dependency_graphs.for_entry(
+                        {**skill, "source_repo": source["repo"], "commit_sha": source["commit_sha"]},
                         skill_dir,
-                        file_modes=skill.get("file_modes"),
-                        credential_policy=policy,
-                        replacements=dependency_graphs.for_entry(
-                            {**skill, "source_repo": source["repo"], "commit_sha": source["commit_sha"]},
-                            skill_dir,
-                            root=ROOT,
-                        ),
-                    )
-                    != skill["skill_dir_sha256"]
-                ):
+                        root=ROOT,
+                    ),
+                )
+                if resources.get(skill_file.name) != skill["skill_file_sha256"]:
+                    report.fail(f"{skill['id']}: upstream SKILL.md hash mismatch")
+                if tree_hash != skill["skill_dir_sha256"]:
                     report.fail(f"{skill['id']}: upstream directory hash mismatch")
             except (OSError, ValueError) as exc:
                 report.fail(f"{skill['id']}: upstream resource/mode validation failed: {exc}")

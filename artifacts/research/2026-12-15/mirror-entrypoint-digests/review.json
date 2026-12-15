@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Use the entrypoint digest computed in the resource walk. Keep the existing tree hash, normalization, file modes, dependency graph and source pins. No persistent cache.",
+  "collection_base_commit": "4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a",
+  "source_sha256": {
+    "tests/test_mirror_digests.py": "c79b65775e87e57145a25e54be92de7ee1ef8d407d93006fbf63b1d6d2d17d25",
+    "tools/validate_catalog.py": "10c8787f71bfc6f9da4c5b415272c02b2be5b330933d36c78beb47cfad2b2d4f",
+    "tools/validate_source_lock.py": "bdaacb152c70b6d9895ff62319981e27937e072e49ed15812b10bfffa5923cdd"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tests/test_mirror_digests.py",
+      "first_line": 1,
+      "last_line": 140,
+      "sha256": "c79b65775e87e57145a25e54be92de7ee1ef8d407d93006fbf63b1d6d2d17d25"
+    },
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 1,
+      "last_line": 18,
+      "sha256": "10c8787f71bfc6f9da4c5b415272c02b2be5b330933d36c78beb47cfad2b2d4f"
+    },
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 611,
+      "last_line": 785,
+      "sha256": "10c8787f71bfc6f9da4c5b415272c02b2be5b330933d36c78beb47cfad2b2d4f"
+    },
+    {
+      "path": "tools/validate_source_lock.py",
+      "first_line": 206,
+      "last_line": 378,
+      "sha256": "bdaacb152c70b6d9895ff62319981e27937e072e49ed15812b10bfffa5923cdd"
+    }
+  ],
+  "procedure": [
+    "Count calls to build_catalog.sanitized_file_bytes by path while delegating to the original implementation. Use the same tracked resources and a single catalog worker. Check both validate_catalog.validate_catalog and validate_source_lock.validate_mirrors separately.",
+    "Require clean validation before comparing call counts. Each entrypoint_read_distribution maps the number of reads to the number of entrypoints. These are normalization calls, not physical storage operations or a measured speedup.",
+    "Run tests/test_mirror_digests.py against each implementation. Change a resource and then the entrypoint between invocations. Inject a read failure on each. Check the diagnostics and the staged-source path using synthetic Git identity data."
+  ],
+  "before": {
+    "catalog": {
+      "entrypoint_read_distribution": {
+        "2": 673
+      },
+      "all_normalizations": 18346,
+      "unique": 17673
+    },
+    "source_lock": {
+      "entrypoint_read_distribution": {
+        "2": 673
+      },
+      "all_normalizations": 18346,
+      "unique": 17673
+    }
+  },
+  "after": {
+    "catalog": {
+      "entrypoint_read_distribution": {
+        "1": 673
+      },
+      "all_normalizations": 17673,
+      "unique": 17673
+    },
+    "source_lock": {
+      "entrypoint_read_distribution": {
+        "1": 673
+      },
+      "all_normalizations": 17673,
+      "unique": 17673
+    }
+  },
+  "tests": {
+    "original": {
+      "failed": 4,
+      "passed": 3
+    },
+    "candidate": {
+      "failed": 0,
+      "passed": 7
+    }
+  },
+  "finding": "The original catalog worker propagated an entrypoint read error instead of returning a per-skill diagnostic. Both validators now derive the document and tree digests from the same bytes. Changed documents and resources are read again on the next invocation.",
+  "limits": "The file walk does not make an atomic snapshot of concurrent writes. The full catalog measurements apply to the pinned mirrors. The staged-source control uses local fixtures."
+}

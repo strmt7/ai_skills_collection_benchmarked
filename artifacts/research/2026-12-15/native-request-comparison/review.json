@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Native request comparison for scripted Windows context controls. No model inference, account access, comparative agent score or complete trial qualification.",
+  "collection_base_commit": "4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "b69cb485c21d0f66f0ae663e9963f90a18509ee2534d7238da8b6e73b68c18c1",
+    "tests/native_request.py": "b5a0e64113da3d86f92e5bccd9a4a0faab82ba0395a889b861bba465911af9d0",
+    "tests/test_qualify_trial_context.py": "7cb5f3b667a8d4bca903d2c64d077692496aa69b1dc6ae6059f56238788a0067",
+    "tests/test_skill_inventory.py": "7aea98aa6b2de6a654aec7ac93cb331e717e57f0761319f4437ef7f865dc9971",
+    "tools/qualify_skill_inventory.py": "7a31c71961a0046c4df621a99ff5a49546f47c6c82bc4e138e4b8e07175f7c64",
+    "tools/qualify_trial_context.py": "94d27a607257ef85dbd73b477d53172218f5e250cfe1854c8e59115049cd4ae1"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tests/native_request.py",
+      "first_line": 1,
+      "last_line": 36,
+      "sha256": "b5a0e64113da3d86f92e5bccd9a4a0faab82ba0395a889b861bba465911af9d0"
+    },
+    {
+      "path": "tests/test_qualify_trial_context.py",
+      "first_line": 1,
+      "last_line": 534,
+      "sha256": "7cb5f3b667a8d4bca903d2c64d077692496aa69b1dc6ae6059f56238788a0067"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "first_line": 1,
+      "last_line": 492,
+      "sha256": "7aea98aa6b2de6a654aec7ac93cb331e717e57f0761319f4437ef7f865dc9971"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 1,
+      "last_line": 478,
+      "sha256": "7a31c71961a0046c4df621a99ff5a49546f47c6c82bc4e138e4b8e07175f7c64"
+    },
+    {
+      "path": "tools/qualify_trial_context.py",
+      "first_line": 1,
+      "last_line": 709,
+      "sha256": "94d27a607257ef85dbd73b477d53172218f5e250cfe1854c8e59115049cd4ae1"
+    }
+  ],
+  "procedure": [
+    "Use the qualified stable CLI and run qualify_trial_context.py with disposable profiles. Retain the five original requests locally. Verify the unchanged qualification before copying it to an isolated replay directory.",
+    "Change one intervention request field per copy. Recompute that file's SHA-256 entry in qualification.json. Keep the checks and all other evidence fixed. An accepted alteration signals missing behavioral validation.",
+    "Repeat on the revised controller with new native captures. Additionally run the original observed_checks on the revised private captures and compare request outcomes before changing the specification check.",
+    "Separately change requested_model to a different identifier and model_inferences to 1 in specification.json, rehash that file and repeat verification.",
+    "Run qualify_skill_inventory.py against the unchanged updated qualification. Keep client metadata, machine paths, full requests and local profile names private."
+  ],
+  "mutations": {
+    "undeclared option": "add temperature 0.2",
+    "cache key mismatch": "replace prompt_cache_key with an unrelated UUID",
+    "sandbox metadata": "change sandbox_mode in the nested turn metadata",
+    "native client metadata": "add new_runtime_field to client_metadata",
+    "missing turn identity": "remove context_window_id",
+    "turn model": "change only the inner model name",
+    "boolean to number": "replace parallel_tool_calls false with numeric zero",
+    "null omitted option": "supply null for the absent instructions field",
+    "unexpected tool setting": "add an extra option to the first inline tool"
+  },
+  "accepted_by_original": {
+    "unchanged": true,
+    "undeclared option": true,
+    "cache key mismatch": true,
+    "sandbox metadata": true,
+    "native client metadata": true,
+    "missing turn identity": true,
+    "turn model": true,
+    "boolean to number": true,
+    "null omitted option": true,
+    "unexpected tool setting": false
+  },
+  "accepted_by_revision": {
+    "unchanged": true,
+    "undeclared option": false,
+    "cache key mismatch": false,
+    "sandbox metadata": false,
+    "native client metadata": false,
+    "missing turn identity": false,
+    "turn model": false,
+    "boolean to number": false,
+    "null omitted option": false,
+    "unexpected tool setting": false
+  },
+  "changed_specification_accepted": {
+    "original": true,
+    "revision": false
+  },
+  "native": {
+    "platform": "Windows x86_64",
+    "cli_version": "0.177.4",
+    "cli_source_commit": "50c90d2e9294930c2a5ee77eb106498f1e2a096e",
+    "context_checks": {
+      "baseline_markers": true,
+      "baseline_process": true,
+      "baseline_transport": true,
+      "declared_command_only": true,
+      "declared_intervention_only": true,
+      "declared_probe": true,
+      "declared_specification": true,
+      "explicit_git_initialization": true,
+      "git_identity_unchanged": true,
+      "host_countercontrol": true,
+      "intervention_markers": true,
+      "intervention_process": true,
+      "intervention_transport": true,
+      "matched_disabled_profile_context": true,
+      "matched_prefix": true,
+      "matched_request_options": true,
+      "model_free_methods": true,
+      "native_cleanup": true,
+      "native_command": true,
+      "positive_markers": true,
+      "positive_process": true,
+      "positive_transport": true,
+      "profile-skill-disabled_markers": true,
+      "profile-skill-disabled_process": true,
+      "profile-skill-disabled_transport": true,
+      "profile-skill-present_markers": true,
+      "profile-skill-present_process": true,
+      "profile-skill-present_transport": true,
+      "profile_skill_addition": true,
+      "profile_skill_fixture": true,
+      "sources_unchanged": true
+    },
+    "inventory": {
+      "ok": true,
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "initial_names": 38,
+      "updated_names": 39,
+      "discovered_outside_watched_trees": 35,
+      "protected_fixture_entrypoints": 3,
+      "drift_rejected_before_launch": [
+        "relocated",
+        "added"
+      ],
+      "transient_changes_rejected": 4,
+      "global_changes_rejected": [
+        "AGENTS.md",
+        "AGENTS.override.md"
+      ],
+      "matched_requests": [
+        "startup",
+        "empty",
+        "baseline",
+        "intervention",
+        "replacement",
+        "refrozen"
+      ],
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "context_sha256": "88bcf3e6815eaae0d5d4297e6b4bc9e3b6a64f42df9257b6c96bd00268113818",
+      "controller_sha256": "7a31c71961a0046c4df621a99ff5a49546f47c6c82bc4e138e4b8e07175f7c64"
+    }
+  },
+  "verification": {
+    "command": "python -m pytest -n 0 -q tests/test_qualify_trial_context.py tests/test_trial_context.py tests/test_skill_inventory.py tests/test_trial_signin.py tests/test_trial_rpc.py",
+    "passed": 198
+  },
+  "limits": "The native client can discover entries outside the observed fixture trees. The current sign-in home has global instructions. A separate clean authenticated route and a real provider response remain unqualified. Local captures are retained privately. Use new captures when repeating these checks.",
+  "references": [
+    {
+      "native_url": "https://learn.chatgpt.com/docs/auth?surface=cli",
+      "native_result_sha256": "18635c8dcae1f0a5b5a39cbdf2a8d33ca5719efec365b084633ee800d88c4782",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.chatgpt.com/docs/config-file/config-advanced",
+      "native_result_sha256": "3fb117997131c906328c8acd34d47c713aec4c9886e94be8278353cfe0060c3a",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "native_result_sha256": "599ef50d33ea44af56acc2a1bcf3ded9cabc68c2adb5541df50d7a14c5c96803",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "upstream_sources": [
+    {
+      "path": "codex-rs/core/src/agents_md_manager.rs",
+      "git_blob": "ff38ca573e3ae1f1c4a2289d1a5fc86f0866cd09"
+    },
+    {
+      "path": "codex-rs/ext/skills/src/host_roots.rs",
+      "git_blob": "69bdf9bc9b63e2cf40d8ac64563f285781acb958"
+    },
+    {
+      "path": "codex-rs/login/src/auth/storage.rs",
+      "git_blob": "5c1a8fc61e6acc2ce7391e152de1518f9dff9669"
+    }
+  ]
+}
