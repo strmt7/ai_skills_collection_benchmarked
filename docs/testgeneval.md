@@ -121,7 +121,15 @@ In a qualified runner, use `DraftFeedback(draft, track_items=True)` in
 both runs to record hashed pytest node IDs and ordered phases. Reconcile
 the summaries with the process exit and terminal totals before calling
 `compare_items(before, after)` in the [validator](../tools/validate_intact_test_runs.py).
-It reports lost passes, new call failures, repaired calls, additions and
-removals. Partial collection or deselection prevents a full comparison.
-Changing a name or parameter ID appears as a removal and an addition.
+Read `phase_changes` alongside lost passes, additions and removals. Each
+changed test has ordered `before` and `after` events. An empty list means the
+test was absent from that run. Renaming a test or a parameter ID appears as
+one removal and one addition. Reordering tests alone produces no change.
+
+For example, a failing assertion replaced with a skip leaves the pass count
+unchanged. Its events reveal the exclusion even if no passing test was lost.
+Only changes between a passing and a failing call with successful setup
+and teardown count toward `new_call_failures` or `repaired_calls`. Review
+fixture errors, exclusions and removed tests separately before accepting a
+repair. Partial collection or deselection prevents a full comparison.
 The default observer keeps aggregate counts and bounded failure samples.

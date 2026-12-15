@@ -1803,9 +1803,14 @@ def build_scenarios(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return scenarios
 
 
+def _json_bytes(data: Any) -> bytes:
+    """Use one wire format for writing and checking generated catalog files."""
+    return (json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+
+
 def write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    path.write_bytes(_json_bytes(data))
 
 
 def esc(text: Any) -> str:
@@ -1848,6 +1853,20 @@ def skill_manifest_entry(entry: dict[str, Any], name_conflict_group: str | None)
             "bulk_install_safe": bool(entry["has_required_frontmatter"] and name_conflict_group is None),
         }
     )
+
+
+def mirror_manifest_entry(entry: dict[str, Any], conflict: str | None) -> dict[str, Any]:
+    """Add source grouping to the common installation record for a full mirror."""
+    return skill_manifest_entry(entry, conflict) | {
+        "source_group": entry["source_group"],
+        "source_tier": entry["source_tier"],
+    }
+
+
+def agent_ready_manifest_entry(entry: dict[str, Any]) -> dict[str, Any]:
+    """Link one compact entrypoint to its original skill and evidence status."""
+    fields = ("id", "name", "category", "subcategory", "install_name", "agent_ready_path", "benchmark_status")
+    return {key: entry[key] for key in fields} | {"source_mirrored_path": entry["mirrored_path"]}
 
 
 def name_conflict_groups(entries: list[dict[str, Any]]) -> dict[str, str | None]:
@@ -1931,13 +1950,7 @@ def mirror_all_skills(
                 shutil.copy2(path, destination)
             if sha256_tree(dst_dir, file_modes=entry.get("file_modes")) != entry["skill_dir_sha256"]:
                 raise ValueError(f"retained mirror changed while copying: {entry['id']}")
-            manifest.append(
-                skill_manifest_entry(entry, conflicts[entry["id"]])
-                | {
-                    "source_group": entry["source_group"],
-                    "source_tier": entry["source_tier"],
-                }
-            )
+            manifest.append(mirror_manifest_entry(entry, conflicts[entry["id"]]))
             continue
         source = pins[entry["source_repo"], entry["selected_ref"]]
         repo_dir = SOURCE_ROOT / source["dir"]
@@ -1955,13 +1968,7 @@ def mirror_all_skills(
         )
         if sha256_tree(dst_dir, file_modes=entry.get("file_modes")) != entry["skill_dir_sha256"]:
             raise ValueError(f"staged mirror hash differs from catalog: {entry['id']}")
-        manifest.append(
-            skill_manifest_entry(entry, conflicts[entry["id"]])
-            | {
-                "source_group": entry["source_group"],
-                "source_tier": entry["source_tier"],
-            }
-        )
+        manifest.append(mirror_manifest_entry(entry, conflicts[entry["id"]]))
     write_json(staged / "manifest.json", manifest)
     (staged / "README.md").write_text(
         f"# Included Skills\n\n"
@@ -2047,18 +2054,7 @@ def write_agent_ready_skills(entries: list[dict[str, Any]], *, output_root: Path
         path = root / entry["agent_ready_path"]
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(rendered[entry["agent_ready_path"]], encoding="utf-8", newline="\n")
-        manifest.append(
-            {
-                "id": entry["id"],
-                "name": entry["name"],
-                "category": entry["category"],
-                "subcategory": entry["subcategory"],
-                "install_name": entry["install_name"],
-                "agent_ready_path": entry["agent_ready_path"],
-                "source_mirrored_path": entry["mirrored_path"],
-                "benchmark_status": entry["benchmark_status"],
-            }
-        )
+        manifest.append(agent_ready_manifest_entry(entry))
     write_json(target / "manifest.json", manifest)
     (target / "README.md").write_text(
         f"# Agent-Ready Skills\n\n"
@@ -2461,16 +2457,9 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def write_catalog_outputs(
-    entries: list[dict[str, Any]],
-    scenarios: list[dict[str, Any]],
-    source_lock: dict[str, Any],
-    *,
-    output_root: Path | None = None,
-    retained_root: Path | None = None,
-    refreshed_repos: set[str] | None = None,
-) -> None:
-    root = output_root or ROOT
+def _catalog_data(
+    entries: list[dict[str, Any]], scenarios: list[dict[str, Any]], source_lock: dict[str, Any]
+) -> dict[str, Any]:
     tracks = [
         {
             "id": t[0],
@@ -2482,15 +2471,30 @@ def write_catalog_outputs(
         }
         for t in TRACKS
     ]
-    write_json(root / "data" / "skills_catalog.json", entries)
-    write_json(root / "data" / "best_practice_sources.json", BEST_PRACTICE_SOURCES)
-    write_json(root / "data" / "benchmark_tracks.json", tracks)
-    write_json(root / "data" / "benchmark_scenarios.json", scenarios)
-    write_json(
-        root / "data" / "benchmark_assignments.json",
-        [{"skill_id": e["id"], "scenario_ids": e["benchmark_scenarios"]} for e in entries],
-    )
-    write_json(root / "data" / "source_lock.json", source_lock)
+    return {
+        "data/skills_catalog.json": entries,
+        "data/best_practice_sources.json": BEST_PRACTICE_SOURCES,
+        "data/benchmark_tracks.json": tracks,
+        "data/benchmark_scenarios.json": scenarios,
+        "data/benchmark_assignments.json": [
+            {"skill_id": e["id"], "scenario_ids": e["benchmark_scenarios"]} for e in entries
+        ],
+        "data/source_lock.json": source_lock,
+    }
+
+
+def write_catalog_outputs(
+    entries: list[dict[str, Any]],
+    scenarios: list[dict[str, Any]],
+    source_lock: dict[str, Any],
+    *,
+    output_root: Path | None = None,
+    retained_root: Path | None = None,
+    refreshed_repos: set[str] | None = None,
+) -> None:
+    root = output_root or ROOT
+    for relative, document in _catalog_data(entries, scenarios, source_lock).items():
+        write_json(root / relative, document)
     mirror_all_skills(entries, output_root=root, retained_root=retained_root, refreshed_repos=refreshed_repos)
     write_agent_ready_skills(entries, output_root=root)
     write_selected_manifest(entries, output_root=root)
@@ -2499,43 +2503,95 @@ def write_catalog_outputs(
     # loop. Catalog generation never rewrites those maintained scoring inputs.
 
 
-def verify_generated_outputs(root: Path, entries: list[dict[str, Any]], source_lock: dict[str, Any]) -> None:
-    """Validate newly generated cross-references independently of publication."""
-    load = lambda relative: json.loads((root / relative).read_text(encoding="utf-8"))  # noqa: E731
-    if load("data/skills_catalog.json") != entries or load("data/source_lock.json") != source_lock:
-        raise ValueError("staged catalog/source lock differs from collected inputs")
-    expected = {entry["id"] for entry in entries}
-    if len(expected) != len(entries) or not expected:
-        raise ValueError("staged catalog must have unique nonempty IDs")
+def _require_catalog_outputs(root: Path) -> None:
     retired_outputs = {"included/priority", "docs/priority-skills.md"}
-    for relative in set(GENERATED_OUTPUTS) - retired_outputs:
+    for relative in sorted(set(GENERATED_OUTPUTS) - retired_outputs):
         if not publication.checked_path(root, relative).exists():
             raise ValueError(f"required generated output is missing: {relative}")
-    for relative in ("included/skills/manifest.json", "included/agent-ready/manifest.json"):
-        items = load(relative)
-        if len(items) != len(entries) or {item["id"] for item in items} != expected:
-            raise ValueError(f"staged manifest differs from catalog: {relative}")
-    if {item["id"] for item in load("included/selected/manifest.json")} != {
-        entry["id"] for entry in entries if entry["selected_subset"]
-    }:
-        raise ValueError("staged selected manifest differs from catalog")
+
+
+def _verify_mirror(mirror: Path, entry: dict[str, Any]) -> None:
+    """Compare the entrypoint and tree against the same physical read."""
+    tree, resources = skill_tree_hashes(
+        mirror, file_modes=entry.get("file_modes"), credential_policy=entry.get("credential_policy_version", 1)
+    )
+    if tree != entry["skill_dir_sha256"]:
+        raise ValueError(f"mirror changed: {entry['id']}")
+    if resources.get("SKILL.md") != entry["skill_file_sha256"]:
+        raise ValueError(f"mirror entrypoint differs from catalog: {entry['id']}")
+
+
+def verify_generated_outputs(root: Path, entries: list[dict[str, Any]], source_lock: dict[str, Any]) -> None:
+    """Validate newly generated cross-references independently of publication."""
+    if not entries:
+        raise ValueError("staged catalog must have unique nonempty IDs")
+    _require_catalog_outputs(root)
+    conflicts = name_conflict_groups(entries)
+    expected = _catalog_data(entries, build_scenarios(entries), source_lock)
+    expected["included/skills/manifest.json"] = [mirror_manifest_entry(e, conflicts[e["id"]]) for e in entries]
+    expected["included/selected/manifest.json"] = [
+        skill_manifest_entry(e, conflicts[e["id"]]) for e in entries if e["selected_subset"]
+    ]
+    expected["included/agent-ready/manifest.json"] = [agent_ready_manifest_entry(e) for e in entries]
+    for relative, document in expected.items():
+        if publication.checked_path(root, relative).read_bytes() != _json_bytes(document):
+            raise ValueError(f"staged document differs from generated catalog: {relative}")
+    for entry in entries:
+        _verify_mirror(publication.checked_path(root, entry["mirrored_path"]), entry)
+        ready = publication.checked_path(root, entry["agent_ready_path"])
+        if ready.read_bytes() != render_agent_ready_skill(entry).encode("utf-8"):
+            raise ValueError(f"staged agent entrypoint differs from catalog: {entry['id']}")
+
+
+def read_catalog_json(path: Path) -> Any:
+    """Decode a UTF-8 catalog input with unique keys and standard JSON literals.
+
+    The isolated grader uses catalog hashing and source notice checks.
+    Keep the shared strict decoder local to operations that read catalog data.
+    """
+    from _trial_transcript import strict_json
+
+    text = path.read_text(encoding="utf-8")
+    try:
+        return strict_json(text)
+    except ValueError as exc:
+        message, position = (exc.msg, exc.pos) if isinstance(exc, json.JSONDecodeError) else (str(exc), 0)
+        raise json.JSONDecodeError(f"{path}: {message}", text, position) from exc
+
+
+def _verify_refresh_inputs(root: Path, entries: list[dict[str, Any]]) -> None:
+    """Verify retained bytes and legacy inventories without imposing today's writer format.
+
+    Only the locked catalog records and their mirrors feed generation. Historical
+    manifests identify the corresponding skills, but the new build regenerates
+    their fields, aliases and scenarios under the current contracts.
+    """
+    if not entries:
+        raise ValueError("cannot refresh an empty catalog")
+    _require_unique_skill_ids(entries)
+    _require_catalog_outputs(root)
+    for role in ("skills", "agent-ready", "selected"):
+        relative = f"included/{role}/manifest.json"
+        observed = read_catalog_json(publication.checked_path(root, relative))
+        if not isinstance(observed, list):
+            raise ValueError(f"expected a manifest array: {relative}")
+        _require_unique_skill_ids(observed)
+        expected = {entry["id"] for entry in entries if role != "selected" or entry["selected_subset"]}
+        if {row["id"] for row in observed} != expected:
+            raise ValueError(f"existing manifest differs from catalog: {relative}")
     for entry in entries:
         mirror = publication.checked_path(root, entry["mirrored_path"])
-        if sha256_tree(mirror, file_modes=entry.get("file_modes")) != entry["skill_dir_sha256"]:
-            raise ValueError(f"staged mirror changed during generation: {entry['id']}")
-        if sha256_file(mirror / "SKILL.md") != entry["skill_file_sha256"]:
-            raise ValueError(f"staged entrypoint differs from catalog: {entry['id']}")
+        publication.signature(mirror)
+        _verify_mirror(mirror, entry)
         if not publication.checked_path(root, entry["agent_ready_path"]).is_file():
-            raise ValueError(f"staged agent entrypoint is missing: {entry['id']}")
+            raise ValueError(f"missing agent entrypoint: {entry['id']}")
 
 
 def scoped_refresh_inputs(root: Path, repos: set[str]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Resolve selected sources while preserving independently verified locked inputs."""
-    old_entries = json.loads((root / "data/skills_catalog.json").read_text(encoding="utf-8"))
-    old_lock = json.loads((root / "data/source_lock.json").read_text(encoding="utf-8"))
-    for entry in old_entries:
-        publication.signature(publication.checked_path(root, entry["mirrored_path"]))
-    verify_generated_outputs(root, old_entries, old_lock)
+    old_entries = read_catalog_json(publication.checked_path(root, "data/skills_catalog.json"))
+    old_lock = read_catalog_json(publication.checked_path(root, "data/source_lock.json"))
+    _verify_refresh_inputs(root, old_entries)
     lock = lock_format.portable_lock(old_lock)
     declared = {source["repo"] for source in SOURCES}
     existing = {source["repo"] for source in old_lock["sources"]}
@@ -2555,7 +2611,7 @@ def scoped_refresh_inputs(root: Path, repos: set[str]) -> tuple[list[dict[str, A
                 or entry["commit_sha"] != source["commit_sha"]
                 or entry["selected_ref"] != source["selected_ref"]
                 or any(
-                    entry.get(key) != skill.get(key)
+                    _json_bytes(entry.get(key)) != _json_bytes(skill.get(key))
                     for key in (
                         "source_path",
                         "install_name",

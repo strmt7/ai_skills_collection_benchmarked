@@ -1981,6 +1981,7 @@
         "docs/development-status.md",
         "docs/development.md",
         "docs/skill-improvement-method.md",
+        "tests/test_catalog_reference_validation.py",
         "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_native_qualification_index.py",
@@ -2998,7 +2999,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/build_catalog.py"
       ]
     },
     {
@@ -3605,6 +3607,30 @@
         "docs/improvement-plan.md",
         "docs/testgeneval.md",
         "tests/test_intact_test_runs.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/mirror-entrypoint-digests/review.json",
+        "sha256": "6d5cfcd05fd2acc930b5e2c1e14b1fbe55a42d44309840b296a40ca25b9ddc3d"
+      },
+      "superseded_sources": [
+        "tests/test_mirror_digests.py",
+        "tools/validate_catalog.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/testgeneval-focused-repair/review.json",
+        "sha256": "f92078a9f318612e1dd5e1d72403bb30d9c6d275b5c9a41a62f93e76b0b3a5e2"
+      },
+      "superseded_sources": [
+        "AGENTS.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/testgeneval.md",
+        "tests/test_pytest_feedback.py",
+        "tools/validate_intact_test_runs.py"
       ]
     }
   ]

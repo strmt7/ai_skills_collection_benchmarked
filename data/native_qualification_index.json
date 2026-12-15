@@ -909,16 +909,6 @@
       ]
     },
     {
-      "id": "evidence-cli-contracts",
-      "review": {
-        "path": "artifacts/research/2026-12-03/evidence-cli-contracts/review.json",
-        "sha256": "9591e6475658dcc552f05bd68129cf1afd1b61b866e5cc030e26cfc87b33e1cc"
-      },
-      "sources": [
-        "tests/test_catalog_reference_validation.py"
-      ]
-    },
-    {
       "id": "portable-package-verification",
       "review": {
         "path": "artifacts/research/2026-12-03/portable-package-verification/review.json",
@@ -1711,8 +1701,7 @@
         "sha256": "18a040e7c753d83b309482934baf618bd86bb883e917f46ae99dfa99cb4ada4a"
       },
       "sources": [
-        "tests/test_catalog_metadata_contracts.py",
-        "tools/build_catalog.py"
+        "tests/test_catalog_metadata_contracts.py"
       ]
     },
     {
@@ -2233,8 +2222,6 @@
         "sha256": "6d5cfcd05fd2acc930b5e2c1e14b1fbe55a42d44309840b296a40ca25b9ddc3d"
       },
       "sources": [
-        "tests/test_mirror_digests.py",
-        "tools/validate_catalog.py",
         "tools/validate_source_lock.py"
       ]
     },
@@ -2287,16 +2274,29 @@
         "sha256": "f92078a9f318612e1dd5e1d72403bb30d9c6d275b5c9a41a62f93e76b0b3a5e2"
       },
       "sources": [
+        "tests/test_intact_test_runs.py",
+        "tools/_pytest_feedback.py"
+      ]
+    },
+    {
+      "id": "catalog-manifest-validation",
+      "review": {
+        "path": "artifacts/research/2026-12-15/catalog-manifest-validation/review.json",
+        "sha256": "4a2b73a958cd20b298e43d2e5fdee03205962c16c20ab555423a5614a2d00929"
+      },
+      "sources": [
         "AGENTS.md",
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/testgeneval.md",
-        "tests/test_intact_test_runs.py",
+        "tests/test_catalog_reference_validation.py",
+        "tests/test_mirror_digests.py",
         "tests/test_pytest_feedback.py",
-        "tools/_pytest_feedback.py",
+        "tools/build_catalog.py",
+        "tools/validate_catalog.py",
         "tools/validate_intact_test_runs.py"
       ]
     }
   ],
-  "history_sha256": "b90dd8b31fc954a6d205117ee0d140acda2b3c7d2bfd297cffe1f81a3fcff18f"
+  "history_sha256": "1e6cd3c5a25427cea82d3aec48176a95d03e7fbefe432dfc95eac766e67e82b2"
 }

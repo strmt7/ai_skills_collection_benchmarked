@@ -158,6 +158,10 @@ def test_same(): pass
         "new_call_failures": [_node("test_pair[private-a]")],
         "repaired_calls": [_node("test_pair[private-b]")],
         "retained_passes": 1,
+        "phase_changes": {
+            _node("test_pair[private-a]"): {"before": before["items"][0][1], "after": after["items"][1][1]},
+            _node("test_pair[private-b]"): {"before": before["items"][1][1], "after": after["items"][2][1]},
+        },
     }
     changes: tuple[dict[str, object], ...] = (
         {"items": None},
@@ -197,3 +201,35 @@ def test_new(): pass
     assert result["added"] == [_node("test_new")]
     assert result["lost_passes"] == sorted(_node(name) for name in ("test_a", "test_b", "test_c"))
     assert not result["repaired_calls"] and result["retained_passes"] == 0
+
+    changes = result["phase_changes"]
+    assert changes[_node("test_b")]["after"] == []
+    assert changes[_node("test_new")]["before"] == []
+    assert changes[_node("test_a")]["after"][1] == "call.skipped"
+    assert changes[_node("test_c")]["after"][-1] == "teardown.failed"
+
+
+def test_replacing_a_failure_with_an_exclusion_or_fixture_error_is_visible(tmp_path: Path):
+    before = _observe(
+        tmp_path, "def test_a(): assert False\ndef test_b(): assert False\ndef test_c(): assert False", track=True
+    )
+    after = _observe(
+        tmp_path,
+        """import pytest
+@pytest.mark.skip(reason="private")
+def test_a(): assert False
+@pytest.mark.xfail(reason="private")
+def test_b(): assert False
+def test_c(private_fixture): assert False
+""",
+        track=True,
+    )
+    result = intact.compare_items(before, after)
+    assert not result["lost_passes"] and not result["repaired_calls"]
+    assert result["added"] == result["removed"] == []
+    changes = result["phase_changes"]
+    assert len(changes) == 3
+    assert all(row["before"] == ["setup.passed", "call.failed", "teardown.passed"] for row in changes.values())
+    assert changes[_node("test_a")]["after"] == ["setup.skipped", "teardown.passed"]
+    assert changes[_node("test_b")]["after"] == ["setup.passed", "call.xfailed", "teardown.passed"]
+    assert changes[_node("test_c")]["after"] == ["setup.failed", "teardown.passed"]

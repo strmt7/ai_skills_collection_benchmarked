@@ -172,12 +172,16 @@ def classify(summary: Record, code: int, terminal: Counter[str]) -> str:
     return "clean" if counts == {"passed": n} else "passed_with_exclusions"
 
 
-def _item_outcomes(report: Record) -> dict[str, str]:
-    """Recover complete item verdicts from a reconciled whole-file run."""
+_PASS = ("setup.passed", "call.passed", "teardown.passed")
+_FAIL = ("setup.passed", "call.failed", "teardown.passed")
+
+
+def _item_phases(report: Record) -> dict[str, tuple[str, ...]]:
+    """Recover ordered item phases from a reconciled whole-file run."""
     items = report.get("items")
     if not isinstance(items, list) or len(items) != report["selected"]:
         raise ValueError("Missing item records")
-    outcomes: dict[str, str] = {}
+    outcomes: dict[str, tuple[str, ...]] = {}
     counts: Counter[str] = Counter()
     for row in items:
         require(isinstance(row, list) and len(row) == 2, "Malformed item record")
@@ -195,7 +199,7 @@ def _item_outcomes(report: Record) -> dict[str, str]:
         phases = ["setup", "call", "teardown"] if ran else ["setup", "teardown"]
         same([event.partition(".")[0] for event in events], phases, "item phases")
         counts.update(events)
-        outcomes[identity] = events[1].partition(".")[2] if ran and events[-1] == "teardown.passed" else "fixture"
+        outcomes[identity] = tuple(events)
     same(dict(counts), report["events"], "item totals")
     for failure in report["failures"]:
         require(failure["phase"] + ".failed" in items[failure["item"] - 1][1], "Misattributed failure")
@@ -208,7 +212,10 @@ def compare_items(before: Record, after: Record) -> Record:
     Use results from _run with item tracking enabled. Partial collection and
     deselection make a complete comparison impossible. A skip, fixture error
     or removed item loses an earlier pass. Retained passes cannot establish
-    assertion strength or semantic equivalence.
+    assertion strength or semantic equivalence. Report every changed phase
+    sequence separately, including skips or fixture failures on tests that
+    never passed. Only opposite call outcomes with clean fixtures qualify
+    as new call failures and repairs.
     """
     for report in (before, after):
         require(
@@ -220,16 +227,21 @@ def compare_items(before: Record, after: Record) -> Record:
             "Partial roster",
         )
 
-    previous, current = _item_outcomes(before), _item_outcomes(after)
-    passed = {key for key, value in previous.items() if value == "passed"}
-    now = {key for key, value in current.items() if value == "passed"}
+    previous, current = _item_phases(before), _item_phases(after)
+    passed = {key for key, events in previous.items() if events == _PASS}
+    now = {key for key, events in current.items() if events == _PASS}
     return {
         "added": sorted(current.keys() - previous.keys()),
         "removed": sorted(previous.keys() - current.keys()),
         "lost_passes": sorted(passed - now),
-        "new_call_failures": sorted(key for key in passed if current.get(key) == "failed"),
-        "repaired_calls": sorted(key for key in now if previous.get(key) == "failed"),
+        "new_call_failures": sorted(key for key in passed if current.get(key) == _FAIL),
+        "repaired_calls": sorted(key for key in now if previous.get(key) == _FAIL),
         "retained_passes": len(passed & now),
+        "phase_changes": {
+            key: {"before": list(previous.get(key, ())), "after": list(current.get(key, ()))}
+            for key in sorted(previous.keys() | current.keys())
+            if previous.get(key) != current.get(key)
+        },
     }
 
 

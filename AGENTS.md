@@ -74,6 +74,10 @@ attribution, licenses and revision identity. Preserve exact original skill bytes
 in repair provenance. Follow the [skill improvement method](docs/skill-improvement-method.md)
 for research, portable design and independent functional verification.
 
+When changing catalog output, verify every field of the full, selected and
+agent-ready manifests. Resolve naming conflicts against the entire catalog.
+Test the current writer and scoped refresh from older inputs separately.
+
 Distinguish mirror changes, maintained improvements and evaluations. Keep the
 catalog, source locks, README badges, evidence indexes and docs aligned. Follow
 [deterministic generation](CONTRIBUTING.md#determinism) and bind qualification to
@@ -107,7 +111,9 @@ filtered or reconstructed suite separately. If intact execution is unavailable,
 mark it unmeasured. Use an independent defect check before claiming a test
 detects a regression. For revisions, compare the same test identities
 and phase outcomes before and after the edit. Account for dropped tests,
-new skips and lost passes. Verify any claimed defect detection against
+new skips and lost passes. Inspect phase changes on previously failing
+items too. A skip or fixture error can conceal a failure without reducing
+the pass count. Verify any claimed defect detection against
 both a clean reference and an independently validated fault.
 
 For OpenAI model runs in this goal, use the official signed-in harness or app. Keep

@@ -16,8 +16,8 @@ preserves its original findings. Development uses one worker on `main`.
 
 ### Product, evidence and architecture
 
-Inventory counts refreshed on **14 December 2026** from published
-[`148e7e91`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/148e7e91d9773df0771b32d448fdbda325388c7a).
+Inventory counts refreshed on **15 December 2026** from published
+[`e30ad872`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e30ad8726ebfa0479acfc3eef6927b39a094286c).
 
 The useful product is a searchable collection of task-focused skill packages,
 with source provenance, explicit maintained overlays and evidence about their
@@ -29,7 +29,7 @@ and evaluates artifacts. These functions must remain distinguishable to users.
 | --- | --- | --- |
 | Catalog | 673 skills, 15 categories, 30 contributing repositories, 80 selected entries | Complete source, resource, currentness and supported-scope dispositions for every entry |
 | Locked sources | 31 lock records. The two affaan-m repository names resolve to GitHub repository 1136590548. | Review all upstream changes; inclusion does not certify quality or safety |
-| Maintained candidates | 36 records and 237 declared files in the maintained-overlay manifest | Whole-skill readiness and independent model benefit; an overlay record is not a measured improvement |
+| Maintained candidates | 39 records and 249 declared files in the maintained-overlay manifest | Whole-skill readiness and independent model benefit; an overlay record is not a measured improvement |
 | Packaging repairs | 34 repair-manifest records plus two separate native-testing experiments | Keep packaging repair, functional correctness and model efficacy separate |
 | Scenario definitions | 718 templates across 19 dataset tracks | Independent executable tasks, original evaluators and actual runs |
 | Benchmark discovery | 18 registry methods at declared-source-probe stage | Qualified adapters and suite executions; historical smoke results are not suite scores |
@@ -140,7 +140,7 @@ and the complete effective required-check policy still require verification;
 a prior administrative read was denied to the integration. Never extrapolate
 that endpoint limitation to all API access or attribute it to the owner.
 
-The community baseline's fresh head still matches
+On 15 December 2026, the community baseline's main branch still matched
 2c606141936f1eeef17fa3043a72095b4765b9c2 in
 [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills),
 formerly forrestchang/andrej-karpathy-skills. This is a community Karpathy-inspired
@@ -885,18 +885,33 @@ independent change sets and keep release publication disabled.
 
 ### Next bounded CPU review queue
 
-The exact gaps at [`80aeb178`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/80aeb1782161ab2885defedec43171bf6289b8db) prioritize product-critical maintained code. They are not evidence of defects or proof that all lines are in scope.
+At [`e30ad872`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e30ad8726ebfa0479acfc3eef6927b39a094286c),
+the inventory covered 24,008 tracked blobs and 3,890,305 text lines. Recorded
+ranges matched 39,480 of 568,441 recognized source lines. Within that total,
+tools had 23,905 of 62,101 lines reviewed,
+tests for 9,423 of 49,259 and immutable mirrors for 858 of 392,499.
+Another 2,544 matched lines were outside the recognized source class.
+These are review counts, not test coverage or defect counts.
 
-| Source | Uncovered recognized lines | Next acceptance |
-| --- | ---: | --- |
-| `tools/build_catalog.py` | 2,516/2,516 | Review one responsibility and its consumer graph at a time; preserve the byte-identical catalog and generated routes. |
-| `tools/validate_catalog.py` | 788/788 | Review ordinary catalog diagnostics and public contracts; retain the independent source and overlay checks. |
-| `tools/package_skills.py` | 1,429/1,431 | Review ordinary package assembly and supported formats; retain the exact source and native consumer parity. |
-| `tools/audit_skill_quality.py` | 274/309 | Review ordinary quality-report metadata and stable outputs; leave held scanner and admission responsibilities outside scope. |
+Recompute the queue against the working revision before each review. Use
+the following order to prioritize work that affects the most users.
 
-Review one bounded unit after its source-bound retrieval. Add only reproduced corrections, preserve valid outputs, and bind exact reviewed ranges to results. Do not convert immutable mirrors into maintained code or reopen held cybersecurity work.
-
-After hardware access returns, first complete P1 and P2: qualify an instruction-clean, sanctioned signed-in runtime, then freeze the independent task and scoring contracts. Complete resource and revision dispositions in P3; perform development comparisons in P4, generalize in P5, and confirm on untouched tasks in P6. Keep P7 fresh-host and distribution requirements, P8 held work, P9 exact hosted acceptance and P10 whole-layout review distinct. P11 remains an owner readiness decision, not a release operation.
+1. **Catalog and installation.** Trace the catalog through export, verification,
+   extraction and discovery. Check the original and maintained routes separately.
+   Preserve exact source identity, conflict flags and evidence status. Compare
+   payloads from the same commit at two checkout locations and test damaged copies.
+2. **Benchmark evidence.** Follow the diagnostic experiment under [P5](#p5--iterate-from-general-failures-and-test-transfer).
+   Verify that new skips, expected failures and fixture errors remain visible
+   even on previously failing items. Keep diagnostic localization separate
+   from successful repair. Freeze the transfer study before examining new tasks.
+3. **Skills and resources.** Work through the effective ledger by category.
+   For each package, bind resource findings to the current source, exercise
+   activation and an independent negative control, and record unresolved
+   requirements. Keep original mirrors unchanged.
+4. **Delivery and readiness.** Recheck supported setup and cleanup on a fresh
+   host. Reconcile outstanding component, hosted and distribution decisions
+   against P7–P11. Retain the scanner and release holds. Record only ranges
+   actually examined at the final digest.
 
 [Exact continuation controls](../artifacts/research/2026-12-05/final-cpu-continuation/controls.json) retain all ten incomplete prerequisite paths alongside the source, runtime and review counts.
 

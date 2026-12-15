@@ -30,6 +30,7 @@ def mirror(tmp_path, monkeypatch):
         "source_url": "https://example.org/skill",
         "immutable_source_url": "https://example.org/pinned/skill",
         "source_tier": "example",
+        "source_group": "example",
         "selected_ref": "main",
         "selection_policy": "example",
         "selected_subset": False,
@@ -73,8 +74,7 @@ def reads(monkeypatch):
 
 def check_mirror(validator, entry):
     if validator == "catalog":
-        entries = {entry["id"]: entry}
-        return validate_catalog._collect_entry_errors(entry, entries, entries, {})
+        return validate_catalog._collect_entry_errors(entry, {})
     report = validate_source_lock.Report()
     validate_source_lock.validate_mirrors({"sources": [{"skills": [entry]}]}, report)
     return report.errors
@@ -138,3 +138,36 @@ def test_staged_source_uses_the_same_entrypoint_digest(mirror, reads, monkeypatc
     skill.write_bytes(b"Changed entrypoint\n")
     validate_source_lock.validate_live_checkouts(lock, checkout.parent, strict=False, report=report)
     assert report.errors == ["example: upstream SKILL.md hash mismatch", "example: upstream directory hash mismatch"]
+
+
+def test_entrypoint_policy_and_content_use_one_read_per_path(mirror, tmp_path, monkeypatch):
+    entry = mirror[0]
+    actual = tmp_path / entry["agent_ready_path"]
+    extra = tmp_path / "included/agent-ready/orphan/SKILL.md"
+    extra.parent.mkdir()
+    extra.write_bytes(b"Use a parallel agent")
+    actual.write_bytes(b"subagent")
+    observed: Counter[Path] = Counter()
+    read = Path.read_bytes
+
+    def counted(path):
+        observed[path] += 1
+        return read(path)
+
+    monkeypatch.setattr(Path, "read_bytes", counted)
+    report = validate_catalog.Report()
+    validate_catalog._check_entrypoints(report, [entry])
+    assert observed == {extra: 1, actual: 1}
+    assert sorted(error.split(": ")[-1] for error in report.errors if "delegated" in error) == [
+        "parallel agent",
+        "subagent",
+    ]
+    assert any("differs from the canonical layout" in error for error in report.errors)
+    assert any("unexpected agent-ready entrypoint" in error for error in report.errors)
+
+    actual.unlink()
+    extra.write_bytes(b"\xff")
+    missing = validate_catalog.Report()
+    validate_catalog._check_entrypoints(missing, [entry])
+    assert any("missing agent-ready SKILL.md" in error for error in missing.errors)
+    assert any("cannot read agent-ready SKILL.md" in error for error in missing.errors)

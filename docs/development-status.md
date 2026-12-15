@@ -1,18 +1,20 @@
 # Development status and implementation handoff
 
-This handoff uses `148e7e91d9773df0771b32d448fdbda325388c7a` as its published baseline. Continue single-session development on `main`. [Published baseline](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/148e7e91d9773df0771b32d448fdbda325388c7a) · [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [CPU continuation sequence](improvement-plan.md#cpu-continuation-sequence)
+Continue single-session development on `main`. Check the current commit
+before applying any dated result.
+[Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [Review queue](improvement-plan.md#next-bounded-cpu-review-queue)
 
 ## Current position
 
-On the [input commit `148e7e91`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/148e7e91d9773df0771b32d448fdbda325388c7a),
-three hosted workflows failed. The [action version check](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49369673595/job/151938789839)
-reported both CodeQL steps behind the stable release. The
-[open-alert check](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49369673824/job/151942712854)
-and [history scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49369673848/job/151938789556)
-also failed. Scanner work remains held. Check the latest commit before
-using this snapshot to assess readiness.
+On [`e30ad872`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e30ad8726ebfa0479acfc3eef6927b39a094286c),
+all eight Windows and Linux Python validation jobs passed. The
+[action version check](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49464334409/job/152268929930)
+failed on the two CodeQL action pins.
+[CodeQL](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49464334426)
+and [Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49464334417)
+also failed. Scanner work is held. Release readiness remains unproven.
 
-- The catalog contains 673 skills across 15 categories. The maintained manifest covers 36 overlays and 237 files. The effective ledger records 37 completed, 278 active, and 358 pending research reviews. Revision has 11 completed, 57 active, 598 pending, and 7 inapplicable entries. Evaluation has 7 active and 666 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- The catalog contains 673 skills across 15 categories. The maintained manifest covers 39 overlays and 249 declared files. The effective ledger records 40 completed, 278 active, and 355 pending research reviews. Revision has 14 completed, 57 active, 595 pending, and 7 inapplicable entries. Evaluation has 7 active and 666 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
 - The [GPU workload skill](../included/improved/skills/gpu-workload-evaluation/SKILL.md) includes a CPU simulator check and an optional hardware probe. On one Windows host, NumPy won at 257 elements and OpenCL at 262,144 and 1,048,576. The ordering changed at 65,536. These are measurements of one vector operation. Agent effectiveness remains untested. [Method and measurements](../artifacts/research/2026-12-14/gpu-workload-evaluation/review.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - Native CPU controls exported, verified, and extracted all 29 portable maintained packages together in a 268-file ZIP payload. The archive preserves original instructions, notices, and raw Git identities. Aggregate distribution licensing and Python distribution contents still need an owner decision. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
@@ -93,7 +95,10 @@ The static import inventory parsed 56,923 lines across 191 Python tool modules a
 
 The syntax audit inspected 1,414 committed Python files on CPython 3.12 and 3.14, plus 541 YAML, TOML, shell, JavaScript, and TypeScript files, covering 550,042 input lines. Both Python vendor templates compiled after the documented substitutions. The pinned Cosmos source has a documented syntax error and a maintained helper. This is parse-only coverage, not manual review or runtime validation. [Syntax controls](../artifacts/research/2026-12-05/catalog-validator-metadata-contracts/controls.json) · [Cosmos helper](development-implementation-guide.md#cosmos-db-python-helper)
 
-At `06863201`, 770 of 1,221 public Python callables had docstrings, 460 had parameter sections, and 504 had return or yield sections. 78 command entry points were missing an applicable section. The source review matched 33,282 of 554,529 tracked source lines across 184 of 2,024 recognized source files, with 131 files fully covered. An additional 1,534 reviewed lines in 19 other text files are reported separately. Within recognized source, tools have 22,270/56,923 reviewed lines; immutable mirrors have 858/392,499. Mirrors remain read-only and the whole-source and callable review remains incomplete. [Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
+The [current review queue](improvement-plan.md#next-bounded-cpu-review-queue)
+separates exact source-line coverage from inventory and syntax checks. Recompute
+it after edits because even a one-line change gives the file a new digest.
+[Review commands](development-implementation-guide.md#whole-repository-code-and-architecture-review) · [Documentation guide](documentation-guide.md) · [Earlier controls](development-history.md#callable-and-documentation-review)
 
 ## Installation and developer setup review
 

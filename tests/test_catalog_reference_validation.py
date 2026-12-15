@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+import build_catalog
 import pytest
 import validate_catalog
 
@@ -114,6 +115,8 @@ def test_catalog_requires_distinct_scenarios_even_when_all_references_exist(monk
     [
         (None, "required input missing:"),
         (b"{", "invalid JSON in input:"),
+        (b'[{"id": 0, "id": 1}]', "invalid JSON in input:"),
+        (b'[{"id": NaN}]', "invalid JSON in input:"),
         (b"\xff", "invalid UTF-8 in required input:"),
         ("directory", "required input unreadable:"),
     ],
@@ -144,3 +147,93 @@ def test_negative_diagnostic_limit_is_rejected_before_validation(monkeypatch, ca
         validate_catalog.main(["--max-errors", "-1"])
     assert error.value.code == 2
     assert "--max-errors must be nonnegative" in capsys.readouterr().err
+
+
+def test_manifest_projection_covers_every_field_and_global_conflict():
+    first, second = validate_catalog.load("data/skills_catalog.json")[:2]
+    first.update(name="same", selected_subset=True, has_required_frontmatter=True)
+    second.update(name="same", selected_subset=False)
+    rows = [first, second]
+    mirrors = {e["id"]: build_catalog.mirror_manifest_entry(e, "same") for e in rows}
+    ready = {e["id"]: build_catalog.agent_ready_manifest_entry(e) for e in rows}
+    identity = first["id"]
+    selected = {identity: build_catalog.skill_manifest_entry(first, "same")}
+    assert not selected[identity]["bulk_install_safe"]
+    valid = validate_catalog.Report()
+    validate_catalog._check_manifests(valid, rows, mirrors, selected, ready)
+    assert valid.ok(), valid.errors
+
+    selected[identity].update(bulk_install_safe=True, name_conflict_group=None, benchmark_scenarios=[])
+    ready[identity].update(benchmark_status="passed", source_mirrored_path=second["mirrored_path"])
+    mirrors[identity].update(has_required_frontmatter=1, unexpected=None)
+    del mirrors[identity]["source_group"]
+    drift = validate_catalog.Report()
+    validate_catalog._check_manifests(drift, rows, mirrors, selected, ready)
+    expected = {
+        "skills": ("has_required_frontmatter", "source_group", "unexpected"),
+        "selected": ("benchmark_scenarios", "bulk_install_safe", "name_conflict_group"),
+        "agent-ready": ("benchmark_status", "source_mirrored_path"),
+    }
+    assert drift.errors == [
+        f"{identity} {role} manifest {key} mismatch" for role, keys in expected.items() for key in keys
+    ]
+
+
+def test_catalog_comparison_keeps_order_and_nested_types():
+    assert not validate_catalog._different_fields({"x": {"a": 1, "b": False}}, {"x": {"b": False, "a": 1}})
+    assert validate_catalog._different_fields({"x": [{"a": 1}]}, {"x": [{"a": True}]}) == {"x"}
+    rows = validate_catalog.load("data/skills_catalog.json")[:2]
+    for entry in rows:
+        entry["selected_subset"] = False
+    conflicts = build_catalog.name_conflict_groups(rows)
+    mirrors = {e["id"]: build_catalog.mirror_manifest_entry(e, conflicts[e["id"]]) for e in rows}
+    ready = {e["id"]: build_catalog.agent_ready_manifest_entry(e) for e in reversed(rows)}
+    del rows[0]["source_group"]
+    ready[rows[1]["id"]]["category"] = None
+    report = validate_catalog.Report()
+    validate_catalog._check_manifests(report, rows, mirrors, {}, ready)
+    assert report.errors == [
+        "agent-ready manifest order differs from catalog",
+        f"catalog {rows[0]['id']} missing manifest input source_group",
+        f"{rows[1]['id']} agent-ready manifest category mismatch",
+    ]
+
+
+def test_staging_verifies_real_catalog_selection_before_publication(tmp_path):
+    root = validate_catalog.ROOT
+    entry = next(row for row in validate_catalog.load("data/skills_catalog.json") if row["selected_subset"])
+    entries = [entry]
+    lock = validate_catalog.load("data/source_lock.json")
+    build_catalog.write_catalog_outputs(
+        entries, build_catalog.build_scenarios(entries), lock, output_root=tmp_path, retained_root=root
+    )
+    verify = build_catalog.verify_generated_outputs
+    verify(tmp_path, entries, lock)
+    for relative in (
+        "data/benchmark_tracks.json",
+        "data/benchmark_scenarios.json",
+        "data/benchmark_assignments.json",
+        "data/best_practice_sources.json",
+        "data/skills_catalog.json",
+        "data/source_lock.json",
+        "included/selected/manifest.json",
+        "included/skills/manifest.json",
+        "included/agent-ready/manifest.json",
+    ):
+        path = tmp_path / relative
+        original = path.read_bytes()
+        data = json.loads(original)
+        if relative == "included/selected/manifest.json":
+            data.append(data[0])
+        else:
+            (data[0] if isinstance(data, list) else data)["unexpected"] = True
+        build_catalog.write_json(path, data)
+        with pytest.raises(ValueError, match=relative):
+            verify(tmp_path, entries, lock)
+        if relative == "included/selected/manifest.json":
+            with pytest.raises(ValueError, match="duplicate catalog skill identity"):
+                build_catalog._verify_refresh_inputs(tmp_path, entries)
+        path.write_bytes(original)
+    (tmp_path / entry["agent_ready_path"]).write_bytes(b"stale")
+    with pytest.raises(ValueError, match="staged agent entrypoint differs"):
+        verify(tmp_path, entries, lock)

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "e30ad8726ebfa0479acfc3eef6927b39a094286c",
+  "source_sha256": {
+    "AGENTS.md": "82f9d5b4261870a8653b30a1f05f8af7585bb8cb4efe2c111a274692755f5de6",
+    "docs/development-status.md": "82ef919818ecad3fd9443e0a9ad1177c47e8b3b9e24096574532bb72383c8768",
+    "docs/improvement-plan.md": "977a39be1243747ec04daf5f670ed3d7e4cc74f81c809b7b5a27a0091073111a",
+    "docs/testgeneval.md": "dfa399fb15be33741f2a3ddd29011d75fd2e2e77fbdd569cdca3ab9f96fb4a33",
+    "tests/test_catalog_reference_validation.py": "53059910a2a01ea0552ff827c34cbd8d77c32b015faa5a4324b1d66b434d5281",
+    "tests/test_mirror_digests.py": "423fd99191aeaea0d093fcb57f9b17e745088b1c1203f9da79b639ae17861c81",
+    "tests/test_pytest_feedback.py": "be4aecd42d07bf009d71d67090aacbedc4ce5d89dd438e11020100fe406ba06a",
+    "tools/build_catalog.py": "db54b49c9947c27365a799227cf7beecc9631033da36663faaeb446a80eff7af",
+    "tools/validate_catalog.py": "d65adf983f2db072813ba0ddf62851f1021363635ef54280f233fd52b7b2b6c1",
+    "tools/validate_intact_test_runs.py": "aa79521c4c7ca4d746ca6c76e4aa047d2b20486bd9b72bf481f1b4ad46f9b0e6"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/validate_catalog.py",
+      "first_line": 1,
+      "last_line": 872,
+      "sha256": "d65adf983f2db072813ba0ddf62851f1021363635ef54280f233fd52b7b2b6c1"
+    },
+    {
+      "path": "tests/test_catalog_reference_validation.py",
+      "first_line": 1,
+      "last_line": 239,
+      "sha256": "53059910a2a01ea0552ff827c34cbd8d77c32b015faa5a4324b1d66b434d5281"
+    },
+    {
+      "path": "tests/test_pytest_feedback.py",
+      "first_line": 1,
+      "last_line": 235,
+      "sha256": "be4aecd42d07bf009d71d67090aacbedc4ce5d89dd438e11020100fe406ba06a"
+    },
+    {
+      "path": "tests/test_mirror_digests.py",
+      "first_line": 1,
+      "last_line": 173,
+      "sha256": "423fd99191aeaea0d093fcb57f9b17e745088b1c1203f9da79b639ae17861c81"
+    },
+    {
+      "path": "tools/validate_intact_test_runs.py",
+      "first_line": 175,
+      "last_line": 247,
+      "sha256": "aa79521c4c7ca4d746ca6c76e4aa047d2b20486bd9b72bf481f1b4ad46f9b0e6"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1806,
+      "last_line": 1896,
+      "sha256": "db54b49c9947c27365a799227cf7beecc9631033da36663faaeb446a80eff7af"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 1995,
+      "last_line": 2090,
+      "sha256": "db54b49c9947c27365a799227cf7beecc9631033da36663faaeb446a80eff7af"
+    },
+    {
+      "path": "tools/build_catalog.py",
+      "first_line": 2460,
+      "last_line": 2674,
+      "sha256": "db54b49c9947c27365a799227cf7beecc9631033da36663faaeb446a80eff7af"
+    }
+  ],
+  "artifacts": {},
+  "scope": "Complete manifest comparisons, staged generation, legacy refresh and per-test phase transitions.",
+  "catalog": {
+    "skills": 673,
+    "selected": 80,
+    "staged_documents": 9,
+    "drift_fields": 8,
+    "reported_before": 0,
+    "reported_after": 8,
+    "method": "Changed source routing and benchmark status, selected scenarios and name, global conflict and bulk flags, a JSON boolean and an extra field in memory. All unmodified records passed. The staged writer reproduced all nine catalog documents on the original checkout.",
+    "skill_md_opens": {
+      "before": {
+        "catalog": {
+          "compact": 1346,
+          "mirror": 673
+        },
+        "staging": {
+          "mirror": 1346
+        }
+      },
+      "after": {
+        "catalog": {
+          "compact": 673,
+          "mirror": 673
+        },
+        "staging": {
+          "mirror": 673,
+          "compact": 673
+        }
+      }
+    },
+    "measurement": "Counted Path.open calls for SKILL.md under the mirror and compact trees during validate_catalog and verify_generated_outputs on the same input. Staging now checks compact entrypoint bytes too. These are counts of opens, not elapsed time or physical disk reads."
+  },
+  "controls": {
+    "platform": "Windows x64",
+    "focused_tests": 164,
+    "passed": 164,
+    "command": "python -m pytest -q -n 0 tests/test_catalog_publication.py tests/test_build_catalog_components.py tests/test_agent_ready_portability.py tests/test_intact_test_runs.py tests/test_pytest_feedback.py tests/test_mirror_digests.py tests/test_catalog_reference_validation.py tests/test_appcontainer_modern_grader.py::test_current_validator_imports_with_staged_support_only",
+    "recovery": "The first strict writer check rejected six lock mismatch fixtures before their intended diagnostic and one supported file mode migration. Split retained input checks from output reproduction. All seven original cases passed unchanged. The first full run exposed an eager import of the strict JSON decoder outside the isolated grader support set. Loading the decoder only for catalog reads preserved the existing isolated grader and its support set.",
+    "comparison": "An assertion replaced by a skip, an expected failure or a fixture error changes the item phases without producing a repair. Previously all three transitions were invisible to the summary. Existing trial scores remain unchanged."
+  },
+  "research": {
+    "url": "https://arxiv.org/abs/2403.16218",
+    "provider": "0.9.6+catalog.portable1",
+    "native_sha256": "9c4ea4f0c76bf459cc98492555513ccd65e3b858cbf2898580352510ad48aae2",
+    "status": 200,
+    "scope": "CoverUp motivates investigating the role of code context and execution feedback. No model or coverage result transfers to this collection."
+  },
+  "limitations": "No new model inferences, efficacy claims or release qualification. Only the recorded code ranges are credited."
+}

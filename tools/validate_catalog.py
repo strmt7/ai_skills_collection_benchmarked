@@ -35,7 +35,6 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_catalog  # noqa: E402
 from _lib_b import dependency_graphs  # noqa: E402
 from _lib_b import source_lock as lock_format  # noqa: E402
-from _lib_b.io_utils import read_json  # noqa: E402
 from _source_admission import require_admitted_source  # noqa: E402
 from _source_history import historical_entries  # noqa: E402
 from report_local_markdown_link_failures import extract_local_links  # noqa: E402
@@ -132,7 +131,7 @@ def load(path: str | Path) -> Any:
     json.JSONDecodeError
         If the decoded input is not valid JSON.
     """
-    return read_json(ROOT / path)
+    return build_catalog.read_catalog_json(ROOT / path)
 
 
 def _index_rows(report: Report, items: Any, key: str, label: str) -> dict[str, dict[str, Any]]:
@@ -200,7 +199,7 @@ def _required_text_fields(report: Report, row: dict[str, Any], fields: tuple[str
     return not missing
 
 
-MANIFEST_FIELDS = (
+CATALOG_TEXT_FIELDS = (
     "subcategory",
     "install_name",
     "mirrored_path",
@@ -211,9 +210,7 @@ MANIFEST_FIELDS = (
     "commit_sha",
     "skill_file_sha256",
     "skill_dir_sha256",
-)
-CATALOG_TEXT_FIELDS = (
-    *MANIFEST_FIELDS,
+    "source_group",
     "name",
     "description",
     "category",
@@ -310,6 +307,58 @@ def _check_assignment(report: Report, entry: dict[str, Any], row: dict[str, Any]
     return assigned
 
 
+def _different_fields(expected: dict[str, Any], observed: dict[str, Any]) -> set[str]:
+    """Compare JSON values without treating true, 1 and 1.0 as interchangeable."""
+    fields = expected.keys() ^ observed.keys()
+    fields.update(
+        key
+        for key in expected.keys() & observed.keys()
+        if json.dumps(expected[key], sort_keys=True) != json.dumps(observed[key], sort_keys=True)
+    )
+    return fields
+
+
+def _check_manifests(
+    report: Report,
+    catalog: list[dict[str, Any]],
+    mirrors: dict[str, dict[str, Any]],
+    selected: dict[str, dict[str, Any]],
+    ready: dict[str, dict[str, Any]],
+) -> None:
+    """Check all three views against the complete catalog, including conflicts outside the selection."""
+    ids = [row["id"] for row in catalog]
+    subset = [row["id"] for row in catalog if row.get("selected_subset") is True]
+    for label, rows, expected_ids in (
+        ("included skills manifest", mirrors, ids),
+        ("selected manifest", selected, subset),
+        ("agent-ready manifest", ready, ids),
+    ):
+        if rows.keys() != set(expected_ids):
+            _compare_membership(report, set(rows), set(expected_ids), label)
+        elif list(rows) != expected_ids:
+            report.fail(f"{label} order differs from catalog")
+
+    # Malformed names get their own catalog errors. Still check independent rows.
+    named = [row for row in catalog if isinstance(row.get("name"), str) and row["name"].strip()]
+    conflicts = build_catalog.name_conflict_groups(named)
+    for entry in named:
+        identity = entry["id"]
+        conflict = conflicts[identity]
+        try:
+            expected = (
+                ("skills", mirrors, build_catalog.mirror_manifest_entry(entry, conflict)),
+                ("selected", selected, build_catalog.skill_manifest_entry(entry, conflict)),
+                ("agent-ready", ready, build_catalog.agent_ready_manifest_entry(entry)),
+            )
+        except KeyError as exc:
+            report.fail(f"catalog {identity} missing manifest input {exc.args[0]}")
+            continue
+        for label, rows, template in expected:
+            if identity in rows:
+                for key in sorted(_different_fields(template, rows[identity])):
+                    report.fail(f"{identity} {label} manifest {key} mismatch")
+
+
 def _check_definitions(
     report: Report,
     catalog: list[dict[str, Any]],
@@ -331,13 +380,7 @@ def _check_definitions(
         if identity not in scenarios:
             continue
         observed = scenarios[identity]
-        # JSON booleans and numbers compare equal in Python. Preserve their wire types.
-        fields = template.keys() ^ observed.keys()
-        fields.update(
-            key
-            for key in template.keys() & observed.keys()
-            if json.dumps(template[key], sort_keys=True) != json.dumps(observed[key], sort_keys=True)
-        )
+        fields = _different_fields(template, observed)
         if fields:
             report.fail(f"{identity} differs from generated scenario in {', '.join(sorted(fields))}")
     for path in sorted(evaluators):
@@ -444,16 +487,12 @@ def validate_catalog(report: Report) -> None:
     for _, _, url, _, _ in build_catalog.TRACKS:
         report.require(url in benchmarks_doc, f"benchmarks.md missing track URL {url}")
 
-    _compare_membership(report, set(skills_manifest_by_id), set(catalog_by_id), "included skills manifest")
+    _check_manifests(report, catalog, skills_manifest_by_id, selected_by_id, agent_ready_by_id)
     report.require(
         len(list((ROOT / "included" / "skills").rglob("SKILL.md"))) == len(catalog),
         "included skill SKILL.md count does not match catalog",
     )
-    _compare_membership(report, set(agent_ready_by_id), set(catalog_by_id), "agent-ready manifest")
-    report.require(
-        len(list((ROOT / "included" / "agent-ready").rglob("SKILL.md"))) == len(catalog),
-        "agent-ready SKILL.md count does not match catalog",
-    )
+    _check_entrypoints(report, catalog)
     install_names = [entry["install_name"] for entry in catalog if isinstance(entry.get("install_name"), str)]
     report.require(len(install_names) == len(set(install_names)), "duplicate catalog install_name")
     report.require(
@@ -514,12 +553,9 @@ def validate_catalog(report: Report) -> None:
             build_catalog.validate_preserved_notice(ROOT, source.get("preserved_notice"), source["commit_sha"])
         except (OSError, ValueError) as error:
             report.require(False, f"{source.get('repo')}: {error}")
+    for ref in sorted(locked_refs - declared_pins.keys()):
+        report.fail(f"source lock contains undeclared ref {ref}")
     _compare_membership(report, set(locked_skills), set(catalog_by_id), "source lock")
-
-    for agent_ready_path in (ROOT / "included" / "agent-ready").rglob("SKILL.md"):
-        text = agent_ready_path.read_text(encoding="utf-8").lower()
-        for phrase in DELEGATION_FORBIDDEN_PHRASES:
-            report.require(phrase not in text, f"{agent_ready_path} recommends delegated AI work: {phrase}")
 
     for lock_path in (ROOT / "included" / "skills").rglob("package-lock.json"):
         try:
@@ -527,8 +563,10 @@ def validate_catalog(report: Report) -> None:
         except json.JSONDecodeError:
             report.fail(f"{lock_path} is not valid JSON")
             continue
-        packages = lock_data.get("packages", {})
-        report.require(isinstance(packages, dict), f"{lock_path} missing package lock packages")
+        packages = lock_data.get("packages") if isinstance(lock_data, dict) else None
+        if not isinstance(packages, dict):
+            report.fail(f"{lock_path} missing package lock packages")
+            continue
         for package_path, minimum in PACKAGE_LOCK_MINIMUMS.items():
             package_data = packages.get(package_path)
             if not isinstance(package_data, dict):
@@ -539,58 +577,24 @@ def validate_catalog(report: Report) -> None:
                 f"{lock_path} keeps vulnerable {package_path} version {package_data.get('version')}",
             )
 
-    # Each entry is validated in isolation; _collect_entry_errors returns a
-    # local list we merge in catalog order. Sequential is deliberate: the
-    # per-entry work is dominated by pure-Python string/dict validation
-    # (GIL-bound) with only brief hashlib segments; measured benchmarks show
-    # ThreadPoolExecutor dispatch of ~673 tiny tasks *regresses* wall-clock
-    # from ~3.9 s (sequential) to ~9.1 s (cpu*2 workers) because pool
-    # overhead dwarfs the <1 ms-per-call work unit. Set the opt-in env var
-    # VALIDATE_CATALOG_MAX_WORKERS if the workload ever shifts to be
-    # IO-bound (larger mirror trees, network hashes, etc.).
+    # Default to one worker. Preserve diagnostic order even when parallel I/O is requested.
     env_workers = os.environ.get("VALIDATE_CATALOG_MAX_WORKERS", "").strip()
-    workers = int(env_workers) if env_workers.isdigit() and int(env_workers) > 1 else 1
-    if workers == 1:
-        entry_errors = [
-            _collect_entry_errors(
-                e,
-                skills_manifest_by_id,
-                agent_ready_by_id,
-                locked_skills,
-            )
-            for e in catalog
-        ]
+    try:
+        workers = int(env_workers) if env_workers.isdecimal() else 1
+    except ValueError:
+        workers = 1  # Integer conversion length limit.
+    if workers <= 1:
+        for entry in catalog:
+            _validate_entry(report, entry, locked_skills)
     else:
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            entry_errors = list(
-                pool.map(
-                    lambda e: _collect_entry_errors(
-                        e,
-                        skills_manifest_by_id,
-                        agent_ready_by_id,
-                        locked_skills,
-                    ),
-                    catalog,
-                )
-            )
-    for errs in entry_errors:
-        report.errors.extend(errs)
+        with ThreadPoolExecutor(max_workers=min(workers, 32)) as pool:
+            for errors in pool.map(lambda e: _collect_entry_errors(e, locked_skills), catalog):
+                report.errors.extend(errors)
 
-    selected_ids = {entry["id"] for entry in catalog if entry.get("selected_subset") is True}
-    _compare_membership(report, set(selected_by_id), selected_ids, "selected manifest")
     selected_install_names = []
     for identity, item in selected_by_id.items():
         if _required_text_fields(report, item, ("install_name",), f"selected manifest {identity}"):
             selected_install_names.append(item["install_name"])
-        catalog_entry = catalog_by_id.get(identity)
-        if catalog_entry is not None:
-            for key in MANIFEST_FIELDS:
-                report.require(item.get(key) == catalog_entry.get(key), f"{identity} selected manifest {key} mismatch")
-        mirror = item.get("mirrored_path")
-        if isinstance(mirror, str) and mirror and catalog_entry is not None:
-            mirror_path = ROOT / mirror
-            report.require(mirror_path.is_dir(), f"{identity} missing mirrored directory")
-            report.require((mirror_path / "SKILL.md").is_file(), f"{identity} mirrored directory missing SKILL.md")
         required = item.get("has_required_frontmatter")
         report.require(
             type(required) is bool and item.get("standalone_installable") is required,
@@ -610,8 +614,6 @@ def validate_catalog(report: Report) -> None:
 
 def _collect_entry_errors(
     entry: dict[str, Any],
-    skills_manifest_by_id: dict[str, Any],
-    agent_ready_by_id: dict[str, Any],
     locked_skills: dict[str, Any],
 ) -> list[str]:
     """Run `_validate_entry` into a scratch Report and return just its errors.
@@ -621,47 +623,61 @@ def _collect_entry_errors(
     main thread then merges errors in catalog order.
     """
     local = Report()
-    _validate_entry(
-        local,
-        entry,
-        skills_manifest_by_id,
-        agent_ready_by_id,
-        locked_skills,
-    )
+    _validate_entry(local, entry, locked_skills)
     return local.errors
 
 
-def _validate_agent_ready_entrypoint(report: Report, entry: dict[str, Any]) -> None:
-    identity = entry["id"]
-    try:
-        expected = build_catalog.skill_agent_ready_path(entry["category"], entry["subcategory"], entry["install_name"])
-    except ValueError as error:
-        report.fail(f"{identity} invalid agent-ready alias: {error}")
-        return
-    if entry["agent_ready_path"] != expected:
-        report.fail(f"{identity} agent_ready_path differs from the canonical layout")
-        return
-    scenarios = entry.get("benchmark_scenarios")
-    if not isinstance(scenarios, list) or any(not isinstance(value, str) or not value for value in scenarios):
-        report.fail(f"{identity} cannot render agent-ready entrypoint without valid scenario IDs")
-        return
-    path = ROOT / expected
-    try:
-        actual = path.read_bytes()
-    except OSError as error:
-        report.fail(f"{identity} cannot read agent-ready SKILL.md: {error}")
-        return
-    report.require(
-        actual == build_catalog.render_agent_ready_skill(entry).encode("utf-8"),
-        f"{identity} generated agent-ready SKILL.md differs from the canonical layout",
-    )
+def _check_entrypoints(report: Report, catalog: list[dict[str, Any]]) -> None:
+    """Check paths, aliases, policy and rendered bytes in a single traversal."""
+    expected = {}
+    aliases: set[str] = set()
+    for entry in catalog:
+        if not all(isinstance(entry.get(field), str) and entry[field].strip() for field in CATALOG_TEXT_FIELDS):
+            continue  # The entry validator reports all malformed text fields.
+        identity = entry["id"]
+        try:
+            path = build_catalog.skill_agent_ready_path(entry["category"], entry["subcategory"], entry["install_name"])
+        except ValueError as error:
+            report.fail(f"{identity} invalid agent-ready alias: {error}")
+            continue
+        alias = Path(path).parent.name
+        report.require(alias not in aliases, f"{identity} duplicate agent-ready alias: {alias}")
+        aliases.add(alias)
+        if entry["agent_ready_path"] != path:
+            report.fail(f"{identity} agent_ready_path differs from the canonical layout")
+            continue
+        scenarios = entry.get("benchmark_scenarios")
+        if not isinstance(scenarios, list) or any(not isinstance(value, str) or not value for value in scenarios):
+            report.fail(f"{identity} cannot render agent-ready entrypoint without valid scenario IDs")
+            continue
+        expected[path] = entry
+
+    paths = sorted((ROOT / "included/agent-ready").rglob("SKILL.md"))
+    report.require(len(paths) == len(catalog), "agent-ready SKILL.md count does not match catalog")
+    for file in paths:
+        relative = file.relative_to(ROOT).as_posix()
+        record = expected.pop(relative, None)
+        report.require(record is not None, f"unexpected agent-ready entrypoint: {relative}")
+        try:
+            actual = file.read_bytes()
+            text = actual.decode("utf-8").lower()
+        except (OSError, UnicodeDecodeError) as error:
+            report.fail(f"{relative} cannot read agent-ready SKILL.md: {error}")
+            continue
+        for phrase in DELEGATION_FORBIDDEN_PHRASES:
+            report.require(phrase not in text, f"{relative} recommends delegated AI work: {phrase}")
+        if record is not None:
+            report.require(
+                actual == build_catalog.render_agent_ready_skill(record).encode("utf-8"),
+                f"{record['id']} generated agent-ready SKILL.md differs from the canonical layout",
+            )
+    for missing, absent in expected.items():
+        report.fail(f"{absent['id']} missing agent-ready SKILL.md: {missing}")
 
 
 def _validate_entry(
     report: Report,
     entry: dict[str, Any],
-    skills_manifest_by_id: dict[str, Any],
-    agent_ready_by_id: dict[str, Any],
     locked_skills: dict[str, Any],
 ) -> None:
     identity = entry["id"]
@@ -711,16 +727,6 @@ def _validate_entry(
         entry.get("benchmark_status") == "artifact_gated",
         f"{entry['id']} benchmark_status must remain artifact-gated until validated runtime artifacts exist",
     )
-    manifest_entry = skills_manifest_by_id.get(identity)
-    if manifest_entry is not None:
-        for key in MANIFEST_FIELDS:
-            report.require(manifest_entry.get(key) == entry[key], f"{identity} skills manifest {key} mismatch")
-    agent_ready = agent_ready_by_id.get(identity)
-    if agent_ready is not None:
-        report.require(
-            agent_ready.get("agent_ready_path") == entry["agent_ready_path"], f"{identity} agent-ready path mismatch"
-        )
-    _validate_agent_ready_entrypoint(report, entry)
     if locked is not None:
         report.require(locked["repo"] == entry["source_repo"], f"{entry['id']} source lock repo mismatch")
         report.require(locked["commit_sha"] == entry["commit_sha"], f"{entry['id']} source lock commit mismatch")
@@ -743,23 +749,15 @@ def _validate_entry(
     policy = entry.get("credential_policy_version", 1)
     valid_policy = type(policy) is int and policy in (1, 2, 3)
     report.require(valid_policy, f"{entry['id']} unknown credential neutralization policy")
-    for label, record in (
-        ("source lock", locked["skill"] if locked is not None else None),
-        ("manifest", manifest_entry),
-    ):
-        if record is None:
-            continue
-        report.require(
-            record.get("credential_policy_version", 1) == policy,
-            f"{entry['id']} {label} credential neutralization policy mismatch",
-        )
-        report.require(
-            record.get("file_modes") == entry.get("file_modes"), f"{entry['id']} {label} file modes mismatch"
-        )
-        report.require(
-            record.get("dependency_graph") == entry.get("dependency_graph"),
-            f"{entry['id']} {label} dependency graph mismatch",
-        )
+    if locked is not None:
+        record = locked["skill"]
+        for field_name in ("credential_policy_version", "file_modes", "dependency_graph"):
+            default = 1 if field_name == "credential_policy_version" else None
+            report.require(
+                json.dumps(record.get(field_name, default), sort_keys=True)
+                == json.dumps(entry.get(field_name, default), sort_keys=True),
+                f"{identity} source lock {field_name} mismatch",
+            )
     mirror_path = ROOT / entry["mirrored_path"]
     report.require(mirror_path.is_dir(), f"{entry['id']} missing mirrored directory")
     report.require((mirror_path / "SKILL.md").is_file(), f"{entry['id']} mirrored directory missing SKILL.md")
