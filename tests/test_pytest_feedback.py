@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -10,6 +11,7 @@ from pathlib import Path
 
 import _pytest_feedback
 import pytest
+import validate_intact_test_runs as intact
 
 _DRIVER = """
 import json, runpy, sys
@@ -17,20 +19,20 @@ from pathlib import Path
 import pytest
 
 draft = Path("test_draft.py")
-plugin = runpy.run_path(sys.argv[1])["DraftFeedback"](draft)
-status = pytest.main(["-q", "-p", "no:cacheprovider", "--confcutdir=.", str(draft), *sys.argv[2:]], plugins=[plugin])
+plugin = runpy.run_path(sys.argv[1])["DraftFeedback"](draft, track_items=sys.argv[2] == "True")
+status = pytest.main(["-q", "-p", "no:cacheprovider", "--confcutdir=.", str(draft), *sys.argv[3:]], plugins=[plugin])
 Path("events.json").write_text(json.dumps(plugin.summary(status)), encoding="utf-8")
 raise SystemExit(status)
 """
 
 
-def _observe(tmp_path: Path, source: str, *args: str) -> dict:
+def _observe(tmp_path: Path, source: str, *args: str, track: bool = False) -> dict:
     (tmp_path / "test_draft.py").write_text(source, encoding="utf-8")
     (tmp_path / "pytest.ini").write_text("[pytest]\n", encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
     env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
     result = subprocess.run(
-        [sys.executable, "-I", "-B", "-c", _DRIVER, _pytest_feedback.__file__, *args],
+        [sys.executable, "-I", "-B", "-c", _DRIVER, _pytest_feedback.__file__, str(track), *args],
         cwd=tmp_path,
         env=env,
         capture_output=True,
@@ -41,6 +43,10 @@ def _observe(tmp_path: Path, source: str, *args: str) -> dict:
     assert "private" not in text and "test_draft" not in text and str(tmp_path) not in text
     report = json.loads(text)
     assert report["collection_finished"] and report["exit_code"] == result.returncode
+    if track:
+        report["outcome"] = intact.classify(report, result.returncode, intact._terminal_counts(result.stdout))
+    else:
+        assert "items" not in report
     return report
 
 
@@ -128,3 +134,66 @@ def test_example(value):
     assert row["selected"] == row["events"]["call.failed"] == 31
     assert len(row["failures"]) == 12 and row["omitted_failures"] == 19
     assert all(r["error"] == "Other" and r["line"] == 5 for r in row["failures"])
+
+
+def _node(name: str) -> str:
+    return hashlib.sha256(f"test_draft.py::{name}".encode()).hexdigest()
+
+
+def test_equal_pass_counts_can_hide_a_regression(tmp_path: Path):
+    original = """import pytest
+@pytest.mark.parametrize("value", [1, 2], ids=["private-a", "private-b"])
+def test_pair(value):
+    assert value == 1
+def test_same(): pass
+"""
+    before = _observe(tmp_path, original, track=True)
+    revised = original.replace("value == 1", "value == 2").replace("def test_same(): pass", "")
+    after = _observe(tmp_path, "def test_same(): pass\n" + revised, track=True)
+    assert before["events"] == after["events"]
+    assert intact.compare_items(before, after) == {
+        "added": [],
+        "removed": [],
+        "lost_passes": [_node("test_pair[private-a]")],
+        "new_call_failures": [_node("test_pair[private-a]")],
+        "repaired_calls": [_node("test_pair[private-b]")],
+        "retained_passes": 1,
+    }
+    changes: tuple[dict[str, object], ...] = (
+        {"items": None},
+        {"items": [None, *before["items"][1:]]},
+        {"items": [[before["items"][0][0], [1]], *before["items"][1:]]},
+        {"items": before["items"][:-1]},
+        {"items": before["items"][:2] + before["items"][:1]},
+        {"items": before["items"][::-1], "failures": [{"item": 1, "phase": "call"}]},
+        {"items": [[before["items"][0][0], []], *before["items"][1:]]},
+        {"items": [[before["items"][0][0], ["call.passed"]], *before["items"][1:]]},
+        {"events": {}},
+        {"deselected": 1},
+        {"outcome": "collection_error"},
+    )
+    for change in changes:
+        with pytest.raises(ValueError):
+            intact.compare_items({**before, **change}, after)
+
+
+def test_lost_passes_include_removals_skips_and_teardown_errors(tmp_path: Path):
+    before = _observe(tmp_path, "def test_a(): pass\ndef test_b(): pass\ndef test_c(): pass\n", track=True)
+    after = _observe(
+        tmp_path,
+        """import pytest
+@pytest.fixture
+def late():
+    yield
+    raise RuntimeError("private")
+def test_c(late): pass
+def test_a(): pytest.skip("private")
+def test_new(): pass
+""",
+        track=True,
+    )
+    result = intact.compare_items(before, after)
+    assert result["removed"] == [_node("test_b")]
+    assert result["added"] == [_node("test_new")]
+    assert result["lost_passes"] == sorted(_node(name) for name in ("test_a", "test_b", "test_c"))
+    assert not result["repaired_calls"] and result["retained_passes"] == 0

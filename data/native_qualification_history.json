@@ -3566,8 +3566,10 @@
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/testgeneval.md",
+        "tests/test_pytest_feedback.py",
         "tests/test_tools_cli_contract.py",
-        "toolchains/crawl4ai/README.md"
+        "toolchains/crawl4ai/README.md",
+        "tools/_pytest_feedback.py"
       ]
     },
     {
@@ -3583,6 +3585,20 @@
       "review": {
         "path": "artifacts/research/2026-12-15/testgeneval-intact-files/review.json",
         "sha256": "20d979a9dba5bc26fbe4e1616c171893bf880c4abfba688b7bb29a73a186c713"
+      },
+      "superseded_sources": [
+        "AGENTS.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/testgeneval.md",
+        "tests/test_intact_test_runs.py",
+        "tools/validate_intact_test_runs.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/testgeneval-revision-feedback/review.json",
+        "sha256": "12d3c354e04569fce44527db94c4e8b22415c80af4e014e3983cba3191110c20"
       },
       "superseded_sources": [
         "docs/development-status.md",

@@ -149,3 +149,93 @@ def test_revision_replay_verifies_all_matched_files():
     assert set(arms) == {"B0", "BK", "BC", "BR", "SR"}
     assert sum(arm["outcomes"]["collection_error"] for arm in arms.values()) == 8
     assert sum(arm["outcomes"]["failed"] for arm in arms.values()) == 12
+
+
+def test_focused_repair_replay_and_item_transitions():
+    study = intact.STUDY.parent / "testgeneval-focused-repair"
+    run = subprocess.run(
+        [sys.executable, "-I", "-B", str(study / "replay.py")], capture_output=True, check=True, timeout=60
+    )
+    report = json.loads(run.stdout)
+    assert len(report["paired"]) == 7
+    assert all(row["matched"] == row["both_fail"] == 4 for row in report["paired"].values())
+    rows = report["by_condition"].values()
+    assert sum(row["scheduled"] for row in rows) == 24
+    assert sum(row["paired_executions"] for row in rows) == 13
+    assert sum(row["outcomes"].get("invalid", 0) for row in rows) == 11
+
+    def summary(label: str) -> dict:
+        output = archive.read(label + "/stdout.native")
+        record = json.loads(archive.read(label + "/record.json"))
+        terminal, raw = output.split(b"\nINTACT ")
+        result = json.loads(raw)["summary"]
+        result["outcome"] = intact.classify(result, record["process"]["exit_code"], intact._terminal_counts(terminal))
+        return result
+
+    # Compare the live implementation with the separately frozen item scorer.
+    with zipfile.ZipFile(study / "trial.zip") as archive:
+        lost = transitions = compared = 0
+        for path in archive.namelist():
+            if path.count("/") != 2:
+                continue
+            case, label, name = path.split("/")
+            if name != "stdout.native" or label not in report["by_condition"]:
+                continue
+            draft = summary(case + "/draft")
+            revision = summary(case + "/" + label)
+            mutant = summary(case + "/mut-" + label)
+            observed = intact.compare_items(revision, mutant)
+            transitions += len(observed["new_call_failures"])
+            if not draft["events"].get("collection.failed"):
+                changes = intact.compare_items(draft, revision)
+                lost += len(changes["lost_passes"])
+                assert not changes["removed"] and not changes["added"]
+                compared += 1
+    assert (lost, transitions, compared) == (4, 4, 10)
+
+
+@pytest.mark.parametrize("eol", ["\n", "\r", "\r\n"])
+def test_excerpt_uses_physical_lines_and_exact_bytes(eol):
+    raw = eol.join(["", "before", "repeat", "here", "repeat", "after", "outside"]).encode()
+    report = {"draft_sha256": intact.digest(raw), "outcome": "failed", "failures": [{"line": 4}]}
+    assert intact.failure_excerpt(raw, report) == {
+        "first_line": 2,
+        "failure_line": 4,
+        "lines": ["before", "repeat", "here", "repeat", "after"],
+    }
+    with pytest.raises(ValueError, match="changed"):
+        intact.failure_excerpt(raw + b" ", report)
+    for line in (0, False, -1, 8, "4"):
+        with pytest.raises(ValueError):
+            intact.failure_excerpt(raw, {**report, "failures": [{"line": line}]})
+    assert intact.failure_excerpt(raw, {**report, "failures": [{"line": None}, {"line": 1}]}) is None
+
+
+def test_excerpt_keeps_python_line_boundaries_and_limits_context():
+    raw = ("first\n" + "φ" * 257 + "\npart\x0ctwo\u2028still\nlast").encode()
+    report = {"draft_sha256": intact.digest(raw), "outcome": "failed", "failures": [{"line": 2}]}
+    assert intact.failure_excerpt(raw, report) is None
+    assert intact.failure_excerpt(raw, {**report, "failures": [{"line": 3}]}) == {
+        "first_line": 3,
+        "failure_line": 3,
+        "lines": ["part\x0ctwo\u2028still", "last"],
+    }
+
+
+def test_collection_excerpt_does_not_run_submitted_code():
+    for source, expected in [(b"raise RuntimeError('never run')", None), (b"\ndef unfinished(", 2)]:
+        row = {"draft_sha256": intact.digest(source), "outcome": "collection_error"}
+        result = intact.failure_excerpt(source, row)
+        assert (result["failure_line"] if result else None) == expected
+
+
+def test_focused_json_requires_an_observed_attempt(capsys):
+    assert intact.main(["--check", "--focus", "case-1/s2-b0"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["ok"] and "attempts" not in data and "studies" not in data
+    assert data["first_failure"]["line"] == data["excerpt"]["failure_line"] == 87
+    assert data["excerpt"]["first_line"] == 85
+    assert len(data["excerpt"]["lines"]) == 5
+    assert intact.main(["--check", "--focus", "missing"]) == 1
+    error = json.loads(capsys.readouterr().out)
+    assert not error["ok"] and "excerpt" not in error

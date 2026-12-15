@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Focused edits and whole-file revision across four exposed TestGenEval tasks. Independent fault controls and per-item observer qualification.",
+  "collection_source_revision": "a7ccd25dd8e816631b21d01633e9874dd01b795c",
+  "source_sha256": {
+    "AGENTS.md": "e1ea5867e85475df311757416eb2a642c1a869e73249300f05c16fed7a950ab2",
+    "docs/development-status.md": "12d5585f97295a7009827cc0677f659b55287442f5679a6dd819971b607ca2a2",
+    "docs/improvement-plan.md": "46f8edd1604dd74f5cc5bf99e89c8d8653cca2717dcb2234c79ee50565e39e9b",
+    "docs/testgeneval.md": "49d14a746beeb15717b4d8737903e681de28d28b0230bb0ebb54b1d312fdd96f",
+    "tests/test_intact_test_runs.py": "591da8ba26b5d167fad8fde4234b863e2c7217ea3ac4796551047381d7aa04bb",
+    "tests/test_pytest_feedback.py": "fbaf0fdfc7b87d0604e64edf6597c6120d69409799d19ff8551314fe14421b79",
+    "tools/_pytest_feedback.py": "c7898f5343295496aff63340f6da3157e2d5992eadbc38195900d556ba2aecb1",
+    "tools/validate_intact_test_runs.py": "80da649ad408e37e85f9607394fa7d8f60d5a04783d822d1a41ffcb70802734b"
+  },
+  "artifacts": {
+    "trial.zip": "ee005070dd843b2e7cf9ae2bc9a692302c7986d245f00c598e6feeba007ed7a6",
+    "replay.py": "dce7fc389f6e461c0f932e4560c207dc12102e4ab75eef93dbb2330d1222c1e2",
+    "protocol.md": "45804d059466e9fe68787bc5a16e1a439f25f4491f155c973b6bc8cb24955ea8",
+    "study-registration.json": "8f5e150dd504197c032a4c5ba2cbe871307f7897d0a00a877d62afd064bd72b1",
+    "completion.json": "865e663cf6accae05911d336be10bb6817df6b06e98e6afac591df54a8067fbd",
+    "candidate.md": "3f582f25c860c8e097b2d45e2a0580070e32dc0f4ec946ef43e01a92f20a7422",
+    "observations.json": "7c00e6596ba1fa5fe4a7ef27fb593da21dfb74117e257fdfd98bf3df21205ef7",
+    "REPRODUCE.md": "73b1d3314b1d0bea0e24c1e7eb821f2800525f2c566bc50d8a755982c00ccb0c",
+    "method.py": "4eb1c22c851641f747c2ed3d005625931507844fcfca4227abd1329fdd7a90e3",
+    "controls.py": "b6d9f5a17a69b9c67d52316eb577b6c16765dade230fb0ec71367ddc1a4be3f2",
+    "faults.json": "e0fb10935c55ca19825e8454a9b8475f732090caf84fd45ed3985e944cfb27f3",
+    "inside.py": "fa820f326801f2fff677549782595e781358ff142a144776b744c7ea0d3d958e"
+  },
+  "code_read_ranges": [
+    {
+      "path": "docs/testgeneval.md",
+      "first_line": 1,
+      "last_line": 127,
+      "sha256": "49d14a746beeb15717b4d8737903e681de28d28b0230bb0ebb54b1d312fdd96f"
+    },
+    {
+      "path": "AGENTS.md",
+      "first_line": 1,
+      "last_line": 144,
+      "sha256": "e1ea5867e85475df311757416eb2a642c1a869e73249300f05c16fed7a950ab2"
+    },
+    {
+      "path": "tools/_pytest_feedback.py",
+      "first_line": 1,
+      "last_line": 116,
+      "sha256": "c7898f5343295496aff63340f6da3157e2d5992eadbc38195900d556ba2aecb1"
+    },
+    {
+      "path": "tools/validate_intact_test_runs.py",
+      "first_line": 1,
+      "last_line": 504,
+      "sha256": "80da649ad408e37e85f9607394fa7d8f60d5a04783d822d1a41ffcb70802734b"
+    },
+    {
+      "path": "tests/test_intact_test_runs.py",
+      "first_line": 1,
+      "last_line": 241,
+      "sha256": "591da8ba26b5d167fad8fde4234b863e2c7217ea3ac4796551047381d7aa04bb"
+    },
+    {
+      "path": "tests/test_pytest_feedback.py",
+      "first_line": 1,
+      "last_line": 199,
+      "sha256": "fbaf0fdfc7b87d0604e64edf6597c6120d69409799d19ff8551314fe14421b79"
+    }
+  ],
+  "research": {
+    "url": "https://aider.chat/docs/more/edit-formats.html",
+    "provider": "0.9.6+catalog.portable1",
+    "native_sha256": "219fd13b6f9aab0f1301f92b21b2b5cd06adca6ceba9fdcb87a942e51456e9cd",
+    "status": 200,
+    "scope": "Comparison of whole files with search and replace. No Aider implementation or benchmark scores were imported."
+  },
+  "runtime": {
+    "platform": "Windows x64 controller and Linux amd64 project images",
+    "provider": "Ollama",
+    "model": "qwen3.5:9b",
+    "scheduled_attempts": 24,
+    "completed_attempts": 24,
+    "applied": 13,
+    "testbed_controls": 36,
+    "closed_container_leases": 69,
+    "owned_images_removed": 4,
+    "observation": "Eleven invalid responses and thirteen failed executions. No targeted recovery. Four regressions among ten comparable executions of originally runnable files.",
+    "qualification": "The frozen observer and separate item recorder were used for the trial. The reusable observer adds opt-in item tracking after the study. Tests compare current item accounting against archived executions and exercise the new observer on independent pytest fixtures.",
+    "limitations": "One seed per exposed task, one fault per project. Hashed node identities cannot establish equivalent test strength.",
+    "diagnostic_control": "The new focus command located the first failure or syntax error in all 32 original submissions (24 distinct files) under Python 3.11 through 3.14. Its effect on repairs is unmeasured."
+  },
+  "decision": "Do not promote. Separate delivery errors from diagnostic localization and require transfer before any claim of benefit."
+}

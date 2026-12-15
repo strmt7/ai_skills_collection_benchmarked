@@ -105,7 +105,10 @@ in the qualified project environment. Record collection, executed cases,
 exclusions, setup and teardown failures, and the process exit. Report any
 filtered or reconstructed suite separately. If intact execution is unavailable,
 mark it unmeasured. Use an independent defect check before claiming a test
-detects a regression.
+detects a regression. For revisions, compare the same test identities
+and phase outcomes before and after the edit. Account for dropped tests,
+new skips and lost passes. Verify any claimed defect detection against
+both a clean reference and an independently validated fault.
 
 For OpenAI model runs in this goal, use the official signed-in harness or app. Keep
 personal profiles, credentials and development history out of test contexts.

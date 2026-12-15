@@ -172,6 +172,67 @@ def classify(summary: Record, code: int, terminal: Counter[str]) -> str:
     return "clean" if counts == {"passed": n} else "passed_with_exclusions"
 
 
+def _item_outcomes(report: Record) -> dict[str, str]:
+    """Recover complete item verdicts from a reconciled whole-file run."""
+    items = report.get("items")
+    if not isinstance(items, list) or len(items) != report["selected"]:
+        raise ValueError("Missing item records")
+    outcomes: dict[str, str] = {}
+    counts: Counter[str] = Counter()
+    for row in items:
+        require(isinstance(row, list) and len(row) == 2, "Malformed item record")
+        identity, events = row
+        require(
+            isinstance(identity, str)
+            and re.fullmatch("[a-f0-9]{64}", identity) is not None
+            and identity not in outcomes,
+            "Invalid or repeated item",
+        )
+        require(
+            isinstance(events, list) and bool(events) and all(isinstance(e, str) for e in events), "Invalid item events"
+        )
+        ran = events[0] == "setup.passed"
+        phases = ["setup", "call", "teardown"] if ran else ["setup", "teardown"]
+        same([event.partition(".")[0] for event in events], phases, "item phases")
+        counts.update(events)
+        outcomes[identity] = events[1].partition(".")[2] if ran and events[-1] == "teardown.passed" else "fixture"
+    same(dict(counts), report["events"], "item totals")
+    for failure in report["failures"]:
+        require(failure["phase"] + ".failed" in items[failure["item"] - 1][1], "Misattributed failure")
+    return outcomes
+
+
+def compare_items(before: Record, after: Record) -> Record:
+    """Compare two reconciled executions of the same draft path by pytest node identity.
+
+    Use results from _run with item tracking enabled. Partial collection and
+    deselection make a complete comparison impossible. A skip, fixture error
+    or removed item loses an earlier pass. Retained passes cannot establish
+    assertion strength or semantic equivalence.
+    """
+    for report in (before, after):
+        require(
+            report["outcome"] in {"clean", "failed", "passed_with_exclusions", "no_passes"} and report["selected"] > 0,
+            "No execution",
+        )
+        require(
+            not report["deselected"] and not any(k.startswith("collection.") for k in report["events"]),
+            "Partial roster",
+        )
+
+    previous, current = _item_outcomes(before), _item_outcomes(after)
+    passed = {key for key, value in previous.items() if value == "passed"}
+    now = {key for key, value in current.items() if value == "passed"}
+    return {
+        "added": sorted(current.keys() - previous.keys()),
+        "removed": sorted(previous.keys() - current.keys()),
+        "lost_passes": sorted(passed - now),
+        "new_call_failures": sorted(key for key in passed if current.get(key) == "failed"),
+        "repaired_calls": sorted(key for key in now if previous.get(key) == "failed"),
+        "retained_passes": len(passed & now),
+    }
+
+
 def _run(data: dict[str, bytes], prefix: str, packet: Record, task: Record, image: Record) -> Record:
     """Match native stdout, process outcome and project identity to the same input packet."""
     evidence = decode(data[prefix + "record.json"])
@@ -267,13 +328,56 @@ def _case(
     return rows
 
 
-def verify(folder: Path = STUDY) -> Record:
+def failure_excerpt(draft: bytes, observation: dict[str, Any]) -> dict[str, Any] | None:
+    """Locate a diagnosed physical line without guessing from test order.
+
+    Use a verified execution record bound to the exact input file. During
+    collection, locate syntax errors with the current interpreter without
+    importing the submission. A missing frame or oversized anchor yields
+    no excerpt. The result contains untrusted submitted text only.
+    """
+    if digest(draft) != observation["draft_sha256"]:
+        raise ValueError("Draft changed after observation")
+    if observation["outcome"] == "collection_error":
+        try:
+            compile(draft.decode("utf-8"), "<draft>", "exec", dont_inherit=True)
+        except SyntaxError as exc:
+            line = exc.lineno
+        else:
+            return None
+    elif observation["outcome"] == "failed" and observation["failures"]:
+        line = observation["failures"][0]["line"]
+    else:
+        return None
+    if line is None:
+        return None
+    if type(line) is not int or line < 1:
+        raise ValueError("Expected a one-based diagnostic location")
+    # Python recognizes LF, CR and CRLF, not every separator in str.splitlines().
+    lines = draft.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    if line > len(lines):
+        raise ValueError("Diagnostic outside the submitted file")
+    index = line - 1
+    if len(lines[index].encode()) > 512:
+        return None
+    start, stop = index, index + 1
+    for _ in range(2):
+        if start > 0 and len(lines[start - 1].encode()) <= 512:
+            start -= 1
+        if stop < len(lines) and len(lines[stop].encode()) <= 512:
+            stop += 1
+    return {"first_line": start + 1, "failure_line": line, "lines": lines[start:stop]}
+
+
+def verify(folder: Path = STUDY, *, focus: str | None = None) -> Record:
     """Replay the frozen comparison offline without executing any prediction.
 
     Parameters
     ----------
     folder : Path
         Study directory with the immutable schedule, runner and evidence.
+    focus : str, optional
+        Report only this attempt and its first failure after verifying the full archive.
 
     Returns
     -------
@@ -312,6 +416,19 @@ def verify(folder: Path = STUDY) -> Record:
     for n in range(1, len(history.FRAME) + 1):
         results.update(_case(n, schedule, drafts, data, files, plan["controls"]))
     same(len(results), len(schedule), "attempt count")
+    if focus is not None:
+        require(focus in results, "Unknown attempt. Choose a key from the JSON attempts object.")
+        row = results[focus]
+        case, label = focus.split("/")
+        excerpt = failure_excerpt(drafts[int(case.removeprefix("case-")), label], row)
+        return {
+            "attempt": focus,
+            "project": row["project"],
+            "draft_sha256": row["draft_sha256"],
+            "outcome": row["outcome"],
+            "first_failure": next(iter(row["failures"]), None),
+            "excerpt": excerpt,
+        }
     studies = {}
     for name in history.STUDIES:
         rows = [results[f"case-{s['case']}/{s['name']}"] for s in schedule if s["study"] == name]
@@ -340,6 +457,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--check", required=True, action="store_true", help="Rebuild the observation report from the retained evidence"
     )
     parser.add_argument("--json", action="store_true", help="Include per-file observations")
+    parser.add_argument("--focus", metavar="ATTEMPT", help="Show one diagnostic and bounded draft excerpt as JSON")
     return parser
 
 
@@ -360,7 +478,7 @@ def main(argv: list[str] | None = None) -> int:
     errors = []
     report: Record = {}
     try:
-        report = verify()
+        report = verify(focus=args.focus)
     except (
         OSError,
         ValueError,
@@ -372,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
         zipfile.BadZipFile,
     ) as exc:
         errors.append(str(exc))
-    if args.json:
+    if args.json or args.focus is not None:
         print(json.dumps({"ok": not errors, "errors": errors, **report}))
     else:
         for name, row in report.get("studies", {}).items():

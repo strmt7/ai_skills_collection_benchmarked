@@ -543,12 +543,28 @@ The [intact-file follow-up](testgeneval.md) ran all 32 submissions from both Tes
 A [matched revision study](../artifacts/research/2026-12-15/testgeneval-revision-feedback/REPRODUCE.md)
 found no complete passes across 20 revisions. With identical diagnostics,
 the repair prompt and ordinary prompt produced byte-identical files on
-all four tasks. Keep the revision experimental. Next compare a single
-localized edit with whole-file regeneration. Freeze the edit format and
-budget first. Preserve the source outside the requested change, charge
-invalid edits to their scheduled slots and rerun the complete file. Check
-retention of each previously passing behavior and detection of separately
-seeded defects before testing transfer.
+all four tasks. Keep the revision experimental.
+
+The [focused repair comparison](../artifacts/research/2026-12-15/testgeneval-focused-repair/REPRODUCE.md)
+crossed single replacements and whole files with three instruction sets.
+None of 24 attempts recovered the target. Eleven failed the format contract.
+Four lost a previous pass. All four fault witnesses worked, and only the
+pvlib submissions demonstrated sensitivity to their injected fault.
+
+In a post-run review, none of ten applicable revisions to runnable files
+edited the function containing the first reported failure. This does not
+identify a cause. The [focused diagnostic command](testgeneval.md#verify-the-evidence)
+now extracts a bounded excerpt from a verified submission.
+
+Separate delivery failures from diagnosis in the next experiment. Hold the
+edit interface constant and compare numeric diagnostics with a bounded
+source excerpt anchored to the failing line of the submitted draft. Verify
+the source digest, line numbering, missing frames and duplicate lines before
+launch. Keep expected answers, hidden tests and fault controls out of the
+feedback. Repeat intact execution and compare item transitions, cost and
+fault sensitivity. Use a new development family for transfer and reserve
+unseen confirmation. [CoverUp](https://arxiv.org/abs/2403.16218) describes
+related work on iterative test generation.
 
 Run `python tools/validate_testgeneval_guidance.py --check --json` to audit
 both studies. The comparisons share four tasks and one seed per task. Avoid

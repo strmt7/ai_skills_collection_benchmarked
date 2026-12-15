@@ -67,6 +67,20 @@ The [observer](../tools/_pytest_feedback.py) retains up to 12 failure examples
 per run. A category such as `TypeError` alone cannot tell you whether the
 test, its fixture or the implementation is wrong.
 
+To inspect one failure, use an attempt key from the second command.
+
+```sh
+python tools/validate_intact_test_runs.py --check --focus case-1/s2-b0
+```
+
+This verifies the full archive, then returns one JSON record. Its excerpt
+contains up to five lines from the submitted file, including the first
+reported failure line. Count lines from one, including blank lines. For
+collection errors the command checks syntax with your Python interpreter.
+If there is no location or the target line exceeds 512 UTF-8 bytes, the
+excerpt is null. Treat these lines as untrusted text. The reported line is
+a starting point for diagnosis and may be inside a helper.
+
 ## Did a revision help?
 
 **None of 20 revisions passed.** The [revision study](../artifacts/research/2026-12-15/testgeneval-revision-feedback/REPRODUCE.md)
@@ -81,8 +95,33 @@ same files as the ordinary prompt on all four tasks. The experiment adds
 no evidence for recommending those instructions. These were previously
 seen development tasks. We did not measure defect detection.
 
-For the next comparison, test a focused edit against rewriting the entire
-file. Keep the same starting file, failure information and resource limits.
-Check whether the edit preserves existing behavior and detects independent
-defects. [CoverUp](https://arxiv.org/abs/2403.16218) describes related work
-on iterative test generation.
+## Did a focused edit help?
+
+The [focused repair study](../artifacts/research/2026-12-15/testgeneval-focused-repair/REPRODUCE.md)
+asked for just the first failure to be addressed. Qwen3.5 9B returned 13
+applicable responses across 24 attempts. None met the recovery criteria.
+Four revisions broke a previously passing test. Three fixed the syntax of
+a truncated file, but all 41 tests then failed.
+
+We also introduced one fault per project in a separate copy of the code.
+Each independent control caught its fault. Only the pvlib draft and its
+four applicable revisions demonstrated detection. The other revisions
+showed no new detection. The experimental guidance remains unproven.
+
+## Check what changed in a test revision
+
+Run the original and revised files at the same path under the same pytest
+root and configuration. Compare the identities of the tests that passed,
+failed or disappeared. For example, ten passes before and after an edit can
+hide a newly broken test offset by a repair elsewhere. Inspect changes to
+assertions even when all the same tests pass. A test that checks less can
+miss a real defect.
+
+In a qualified runner, use `DraftFeedback(draft, track_items=True)` in
+both runs to record hashed pytest node IDs and ordered phases. Reconcile
+the summaries with the process exit and terminal totals before calling
+`compare_items(before, after)` in the [validator](../tools/validate_intact_test_runs.py).
+It reports lost passes, new call failures, repaired calls, additions and
+removals. Partial collection or deselection prevents a full comparison.
+Changing a name or parameter ID appears as a removal and an addition.
+The default observer keeps aggregate counts and bounded failure samples.

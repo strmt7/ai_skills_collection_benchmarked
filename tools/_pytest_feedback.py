@@ -6,6 +6,7 @@ process and an independently qualified runner. Never expose the grader to it.
 
 from __future__ import annotations
 
+import hashlib
 from collections import Counter
 from collections.abc import Generator
 from pathlib import Path
@@ -35,8 +36,9 @@ _ERRORS = frozenset(
 class DraftFeedback:
     """Summarize one serial pytest invocation without copying any free-form test output."""
 
-    def __init__(self, draft: Path) -> None:
+    def __init__(self, draft: Path, *, track_items: bool = False) -> None:
         self.draft = draft.resolve(strict=True)
+        self._items: list[list[str]] | None = [] if track_items else None
         self._indices: dict[str, int] = {}
         self._counts: Counter[str] = Counter()
         self._examples: list[dict[str, Any]] = []
@@ -57,6 +59,8 @@ class DraftFeedback:
             if Path(str(item.fspath)).resolve() != self.draft or item.nodeid in self._indices:
                 raise ValueError("Expected distinct tests from one draft")
             self._indices[item.nodeid] = index
+            if self._items is not None:
+                self._items.append([])
         self._finished = True
 
     @pytest.hookimpl(hookwrapper=True, tryfirst=True)
@@ -69,7 +73,10 @@ class DraftFeedback:
             raise ValueError("Unsupported pytest event")
         if hasattr(report, "wasxfail"):
             outcome = "xpassed" if report.passed else "xfailed"
-        self._counts[f"{phase}.{outcome}"] += 1
+        event = f"{phase}.{outcome}"
+        self._counts[event] += 1
+        if self._items is not None:
+            self._items[self._indices[item.nodeid] - 1].append(event)
         if outcome != "failed" or len(self._examples) >= _LIMIT:
             return
 
@@ -92,7 +99,7 @@ class DraftFeedback:
     def summary(self, exit_code: int) -> dict[str, Any]:
         """Keep exit, collection and each execution phase separate, including partial runs."""
         failures = sum(self._counts[f"{phase}.failed"] for phase in ("setup", "call", "teardown"))
-        return {
+        report: dict[str, Any] = {
             "exit_code": int(exit_code),
             "collection_finished": self._finished,
             "selected": len(self._indices),
@@ -101,3 +108,9 @@ class DraftFeedback:
             "failures": list(self._examples),
             "omitted_failures": failures - len(self._examples),
         }
+        if self._items is not None:
+            report["items"] = [
+                [hashlib.sha256(nodeid.encode()).hexdigest(), list(events)]
+                for nodeid, events in zip(self._indices, self._items, strict=True)
+            ]
+        return report
