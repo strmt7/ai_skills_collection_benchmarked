@@ -155,7 +155,7 @@ def test_comparison_checks_final_message_and_preserves_every_other_setting(tmp_p
 def test_snapshot_drift_prevents_launch_or_invalidates_result(tmp_path, monkeypatch, post):
     ctx = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
     ctx.controller_environment["CODEX_HOME"] = str(ctx.home / "profile")
-    monkeypatch.setattr(probe, "unchanged_trees", lambda roots, **kwargs: nullcontext())
+    monkeypatch.setattr(probe, "unchanged_trees", lambda roots, **kwargs: nullcontext([]))
     original = probe.Inventory(("a",), "before", 1)
     results = iter([probe.Inventory(("a",), "before", 0)] * int(post) + [probe.Inventory(("a", "b"), "after", 1)])
     launched = []
@@ -221,7 +221,8 @@ def test_watches_cover_both_snapshots_and_release_on_all_exits(tmp_path, monkeyp
     calls: list[str] = []
 
     @contextmanager
-    def hold(root):
+    def hold(root, *, enumerate_directories):
+        assert enumerate_directories == (root != profile)
         opened.append(root)
         try:
             yield
@@ -266,6 +267,7 @@ def test_watches_cover_both_snapshots_and_release_on_all_exits(tmp_path, monkeyp
 
     monkeypatch.setattr(probe, "Native", lambda: SimpleNamespace(function=function))
     monkeypatch.setattr(probe, "WorkspaceReader", hold)
+    monkeypatch.setattr(probe, "directory_entries", lambda *args, **kwargs: [])
     monkeypatch.setattr(probe, "require", require)
     monkeypatch.setattr(probe, "last_error", lambda: 5)
     monkeypatch.setattr(probe, "win_error", OSError)
@@ -465,7 +467,7 @@ def test_guard_pins_entries_and_observes_project_layer(tmp_path, monkeypatch, ev
                 extra.parent.rmdir()
             if event == "exception":
                 raise RuntimeError("interrupted")
-    assert len(calls) == (1 if event in {"before", "exception"} else 2)
+    assert len(calls) == {"before": 0, "exception": 1}.get(event, 2)
     file.write_bytes(b"released")
     assert file.read_bytes() == b"released"
 
@@ -490,3 +492,107 @@ def test_only_declared_fixtures_may_change_between_replays(tmp_path):
     ):
         with pytest.raises(probe.InventoryChanged):
             original.require_fixtures(capture(*items), {"added"})
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Native file sharing")
+@pytest.mark.parametrize("index", range(4))
+@pytest.mark.parametrize("before", [False, True])
+def test_pin_unlisted_references_before_discovery(tmp_path, monkeypatch, index, before):
+    ctx = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
+    ctx.controller_environment["CODEX_HOME"] = str(ctx.home / "profile")
+    roots = probe.skill_roots(ctx)
+    for root in roots:
+        root.mkdir(parents=True)
+    file = roots[index] / "demo" / "references" / "guide Ω.md"
+    file.parent.mkdir(parents=True)
+    file.write_bytes(b"untouched")
+    # Discovery reports no skills. Even a supporting file absent from the listing must be stable.
+    frozen = probe.Inventory((), "empty", 0)
+    calls = []
+
+    def verify():
+        assert file.read_bytes() == b"untouched"
+        with pytest.raises(PermissionError), file.open("r+b"):
+            pytest.fail("A concurrent writer opened a reference file")
+
+    def snapshot(*args):
+        verify()
+        calls.append("discovery")
+        return frozen
+
+    monkeypatch.setattr(probe, "discover", snapshot)
+    if before:
+        with (
+            file.open("r+b"),
+            pytest.raises(ValueError, match="NTSTATUS 0xc0000043"),
+            probe.guarded_inventory(ctx, tmp_path, frozen),
+        ):
+            pytest.fail("An outstanding writer must prevent discovery")
+        assert not calls
+    else:
+        with probe.guarded_inventory(ctx, tmp_path, frozen):
+            verify()
+            calls.append("request")
+        assert calls == ["discovery", "request", "discovery"]
+    file.write_bytes(b"released")
+    assert file.read_bytes() == b"released"
+
+
+@pytest.mark.parametrize("failure", ["names", "reparse", "size", "depth", "budget"])
+def test_reference_inventory_fails_closed(tmp_path, monkeypatch, failure):
+    def entry(name, attrs=0):
+        return SimpleNamespace(name=name, attributes=attrs, size=1)
+
+    def entries(reader, directory, *, max_entries, max_name_bytes):
+        if failure == "names":
+            return [entry("X"), entry("x")]
+        if failure == "reparse":
+            return [entry("alias", 0x400)]
+        if failure == "size":
+            return [entry("changed")]
+        if failure == "depth":
+            return [entry("nested", 0x10)]
+        if max_entries == 0:
+            raise ValueError("directory entry count exceeds the admitted object limit")
+        return [entry(str(i)) for i in range(max_entries)]
+
+    monkeypatch.setattr(probe, "directory_entries", entries)
+    reader = probe.WorkspaceReader(tmp_path, enumerate_directories=True)
+    monkeypatch.setattr(reader, "open_file_metadata", lambda name: (None, None, 2 if failure == "size" else 1))
+    with pytest.raises(ValueError, match="Ambiguous|changed before|path budget|entry count"):
+        probe.pin_fixture_resources([reader, reader])
+
+
+def test_newly_listed_entrypoint_must_have_been_held_before_discovery(tmp_path, monkeypatch):
+    context = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
+    context.controller_environment["CODEX_HOME"] = str(context.home / "profile")
+    monkeypatch.setattr(probe, "unchanged_trees", lambda roots, **kwargs: nullcontext([]))
+    frozen = probe.Inventory(("new",), "same", 0, ((2, "skills/new/SKILL.md"),))
+    monkeypatch.setattr(probe, "discover", lambda *args: frozen)
+    with (
+        pytest.raises(probe.InventoryChanged, match="outside the held"),
+        probe.guarded_inventory(context, tmp_path, frozen),
+    ):
+        pytest.fail("A matching listing cannot replace a held entrypoint")
+
+
+def test_fixture_budget_counts_utf8_paths_across_roots(tmp_path, monkeypatch):
+    # The repeated parent is cheap to enumerate but expensive to retain in every path.
+    folder = "Ω" * 250
+    sizes = []
+
+    def entries(reader, directory, *, max_entries, max_name_bytes):
+        sizes.append(max_name_bytes)
+        if not directory or directory.count("/") < 2:
+            return [SimpleNamespace(name=folder, attributes=0x10, size=0)]
+        return [SimpleNamespace(name=f"{n}.txt", attributes=0, size=0) for n in range(400)]
+
+    monkeypatch.setattr(probe, "directory_entries", entries)
+    reader = probe.WorkspaceReader(tmp_path, enumerate_directories=True)
+    monkeypatch.setattr(reader, "open_file_metadata", lambda name: (None, None, 0))
+    with pytest.raises(ValueError, match="path budget"):
+        probe.pin_fixture_resources([reader, reader])
+    assert len(sizes) == 8
+    assert sizes[0] == 1024 * 1024
+    assert sizes[1] == sizes[0] - len(folder.encode("utf-8"))
+    assert sizes[4] < sizes[0] // 2

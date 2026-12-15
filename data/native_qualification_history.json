@@ -3690,6 +3690,17 @@
         "docs/development-status.md",
         "docs/improvement-plan.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/native-request-comparison/review.json",
+        "sha256": "9954ba2cf2e7d66b09a2b8bde61d0a1fe93a62a4208e633b3c7cf530b23d8f31"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_skill_inventory.py"
+      ]
     }
   ]
 }

@@ -18,6 +18,7 @@ from _trial_prompt_peer import prompt_peer
 from _trial_rpc import check_invocation, skill_control_options, skill_inventory_control
 from _trial_transcript import strict_json
 from _windows_appcontainer import Native, last_error, require, win_error
+from _windows_directory_reader import directory_entries
 from _windows_submission_reader import WorkspaceReader
 from _windows_trial_process import WAIT_TIMEOUT
 from qualify_trial_context import (
@@ -204,7 +205,7 @@ def unchanged_trees(roots: tuple[Path, ...], *, recursive: bool = True) -> Itera
         readers = []
         for root in roots:
             # Notifications cover descendants. Hold the root against replacement.
-            readers.append(stack.enter_context(WorkspaceReader(root)))
+            readers.append(stack.enter_context(WorkspaceReader(root, enumerate_directories=recursive)))
             handle = start(str(root), recursive, CHANGE_FILTER if recursive else NAME_CHANGES)
             require(handle and handle != w.HANDLE(-1).value)
             stack.callback(release, handle)
@@ -216,6 +217,57 @@ def unchanged_trees(roots: tuple[Path, ...], *, recursive: bool = True) -> Itera
                 raise InstructionDirectoryChanged(root)
             if status != WAIT_TIMEOUT:
                 raise win_error(last_error())
+
+
+def pin_fixture_resources(readers: list[WorkspaceReader]) -> set[tuple[int, str]]:
+    """Hold the anonymous fixture files before even the first skill discovery.
+
+    Parameters
+    ----------
+    readers : list[WorkspaceReader]
+        Readers for the four disposable directories already under observation.
+
+    Returns
+    -------
+    set[tuple[int, str]]
+        Root index and relative path for every held file. Shared locations
+        and unrelated profile contents are outside this exercise.
+
+    Raises
+    ------
+    ValueError
+        A fixture is ambiguous, exceeds the bounded fixture budget or cannot
+        be opened without a concurrent writer.
+    """
+    held: set[tuple[int, str]] = set()
+    remaining_entries = 1024
+    remaining_bytes = 1024 * 1024
+    for index, reader in enumerate(readers):
+        pending = [""]
+        while pending:
+            directory = pending.pop()
+            entries = directory_entries(
+                reader, directory, max_entries=remaining_entries, max_name_bytes=remaining_bytes
+            )
+            remaining_entries -= len(entries)
+            identities: set[str] = set()
+            for entry in entries:
+                name = f"{directory}/{entry.name}" if directory else entry.name
+                remaining_bytes -= len(name.encode("utf-8"))
+                if remaining_bytes < 0 or name.count("/") >= 32:
+                    raise ValueError("Skill fixture exceeds path budget")
+                key = entry.name.casefold()
+                if key in identities or entry.attributes & 0x400:
+                    raise ValueError("Ambiguous skill fixture or reparse point")
+                identities.add(key)
+                if entry.attributes & 0x10:
+                    pending.append(name)
+                else:
+                    _, _, size = reader.open_file_metadata(name)
+                    if size != entry.size:
+                        raise InventoryChanged("Fixture changed before observation")
+                    held.add((index, name))
+    return held
 
 
 @contextmanager
@@ -232,12 +284,11 @@ def guarded_inventory(context: TrialContext, parent: Path, frozen: Inventory) ->
             except FileNotFoundError:
                 continue
             raise InventoryChanged("An anonymous profile contains global instructions")
+        held = pin_fixture_resources(readers)
         current = discover(context, parent, frozen.names)
         frozen.require_disabled(current)
-        # Keep each listed fixture file open with read sharing only. A writer
-        # can delay its notification until after the final inventory snapshot.
-        for index, relative in current.owned:
-            readers[index].open_file_metadata(relative)
+        if not held.issuperset(current.owned):
+            raise InventoryChanged("Discovered a skill outside the held fixture files")
         yield
         frozen.require_disabled(discover(context, parent, frozen.names))
 

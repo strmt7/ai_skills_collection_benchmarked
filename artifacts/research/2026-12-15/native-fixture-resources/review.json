@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "The Windows controller holds existing files across four disposable skill trees before guarded discovery. Shared discovery and signed-in comparison remain unqualified.",
+  "collection_base_commit": "76d60333e3f576235c72b52e7eaf91f0e54806a0",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "cb48b12ff5fadab1d06aa50988a4304f00f8add6554097abdbf2697e1e922510",
+    "tests/test_skill_inventory.py": "51ef0873b3daefe20cc8d25373aaaae9aed94d3c0ae6166306e5d76cdf68aa6e",
+    "tools/qualify_skill_inventory.py": "0cf579da9157c151ffe4b7d9478f5ef77ec0edcea3ada9ce55f7d6055312be0c"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "first_line": 765,
+      "last_line": 850,
+      "sha256": "cb48b12ff5fadab1d06aa50988a4304f00f8add6554097abdbf2697e1e922510"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "first_line": 1,
+      "last_line": 598,
+      "sha256": "51ef0873b3daefe20cc8d25373aaaae9aed94d3c0ae6166306e5d76cdf68aa6e"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 1,
+      "last_line": 529,
+      "sha256": "0cf579da9157c151ffe4b7d9478f5ef77ec0edcea3ada9ce55f7d6055312be0c"
+    }
+  ],
+  "windows_x64_codex": "0.177.4",
+  "native_result": {
+    "ok": true,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "initial_names": 38,
+    "updated_names": 39,
+    "discovered_outside_watched_trees": 35,
+    "protected_fixture_entrypoints": 3,
+    "drift_rejected_before_launch": [
+      "relocated",
+      "added"
+    ],
+    "transient_changes_rejected": 4,
+    "global_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "matched_requests": [
+      "startup",
+      "empty",
+      "baseline",
+      "intervention",
+      "replacement",
+      "refrozen"
+    ],
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "context_sha256": "5aabb8ac62572e8bd2cab412332cca91d1df94c33c79424cdb58d56eff8c2396",
+    "controller_sha256": "0cf579da9157c151ffe4b7d9478f5ef77ec0edcea3ada9ce55f7d6055312be0c"
+  },
+  "reader_sha256": {
+    "tools/_windows_submission_reader.py": "27cd274f560c34c1101ccb1a5d0d2f1a7b4806a587ec90799475cb689bda42ba",
+    "tools/_windows_directory_reader.py": "35ad2ebd910a379a05177f18ac6fbd5c49b43f1c669f8844972cdcea46f5586f"
+  },
+  "notification_control": {
+    "source_sha256": {
+      "tools/qualify_skill_inventory.py": "7a31c71961a0046c4df621a99ff5a49546f47c6c82bc4e138e4b8e07175f7c64",
+      "tools/_windows_submission_reader.py": "27cd274f560c34c1101ccb1a5d0d2f1a7b4806a587ec90799475cb689bda42ba"
+    },
+    "trials": 10,
+    "signals_before_writer_closed": 0,
+    "existing_writer_conflicts": 10,
+    "new_writers_refused": 10,
+    "reads_succeeded": 10,
+    "writes_after_release": 10,
+    "cleanups": 10
+  },
+  "scripted_inventory_handles": {
+    "controller_sha256": "0cf579da9157c151ffe4b7d9478f5ef77ec0edcea3ada9ce55f7d6055312be0c",
+    "cycles": 480,
+    "clean": 160,
+    "writer_conflicts": 160,
+    "interrupted": 160,
+    "before": 144,
+    "after": 144,
+    "cleanup": true
+  },
+  "procedure": [
+    "On the base revision, put SKILL.md and references/guide.md in a temporary skill. Open the guide for unbuffered update before starting unchanged_trees. Hold only the entrypoint. Replace alpha with bravo, verify the bytes and keep the writer open through the notification check. All ten checks returned before a change was reported on this host.",
+    "Repeat with read sharing only on both files. Check the existing writer prevents opening the guide. After it closes, hold both files and verify that reads succeed, opening for update fails and a later write succeeds after release. Remove the fixture after each trial.",
+    "Run tests/test_skill_inventory.py on Windows. The reference controls use a scripted empty listing in each of four temporary roots. Verify writer conflicts before discovery, during both listings and inside the request, then reopen the file after the guard exits.",
+    "Use a scripted fixed listing with four synthetic skills, each with a nested reference. Warm up 12 cycles and measure the process handle count before and after alternating normal exits, an open writer on the fourth reference and interruption inside the guard. Update all eight files after the last cycle and remove the temporary workspace.",
+    "Run qualify_trial_context.py and its check with the pinned CLI and fresh anonymous local directories. Run qualify_skill_inventory.py as described in docs/native-benchmark-controller.md. Shared entries are counted only. The number varies by host. The request peer is scripted and no model inference or scored task is involved."
+  ]
+}

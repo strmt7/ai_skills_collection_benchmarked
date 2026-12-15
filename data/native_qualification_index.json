@@ -2195,11 +2195,8 @@
         "sha256": "9954ba2cf2e7d66b09a2b8bde61d0a1fe93a62a4208e633b3c7cf530b23d8f31"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "tests/native_request.py",
         "tests/test_qualify_trial_context.py",
-        "tests/test_skill_inventory.py",
-        "tools/qualify_skill_inventory.py",
         "tools/qualify_trial_context.py"
       ]
     },
@@ -2344,7 +2341,19 @@
         "included/improved/skills/azure-servicebus-python/references/recovery.md",
         "tests/test_servicebus_delivery.py"
       ]
+    },
+    {
+      "id": "native-fixture-resources",
+      "review": {
+        "path": "artifacts/research/2026-12-15/native-fixture-resources/review.json",
+        "sha256": "796ad471b919b237b6f61fd78ba857d937218fb7b91e1f9c49bf551e7b08b02e"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_skill_inventory.py"
+      ]
     }
   ],
-  "history_sha256": "78ef72f42b97d010b90cfa5513eef3fccec71ec23b4bde29f2d408d1e71183ad"
+  "history_sha256": "3a8211b45561a6d76628e6375946f5038b75f8d81832cf0a82d414e3d59a7f96"
 }

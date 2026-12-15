@@ -819,10 +819,16 @@ before discovery.
   `.agents` and `.codex` trees recursively. Each transient test adds and
   removes an unmentioned skill within one request. The controller must detect
   the change even when both listings and the request match.
-- After the first listing, the controller opens each listed fixture entrypoint
-  with [read sharing only](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatefile).
-  An existing writer prevents launch. A new writer cannot open the file during
-  capture or the final listing. Normal reads and cleanup must still work.
+- Before either guarded listing runs, the controller opens the files in all
+  four disposable trees with [read sharing only](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatefile).
+  This includes reference files and scripts absent from the skill listing.
+  An existing writer prevents discovery. Reads remain available through
+  the final listing. Every listed fixture entrypoint must already be held.
+  Normal updates can resume after the handles close.
+- Across those four trees the controller admits up to 1,024 entries (files
+  and subdirectories), 1 MiB of UTF-8 relative paths and 32 components per
+  path. A repeated parent counts in each path. An ambiguous name, a reparse
+  point or an exceeded limit invalidates the run.
 - The profile root must start without `AGENTS.md` or `AGENTS.override.md`.
   Each temporary global file must reach the captured request and invalidate
   the observation after removal.
@@ -836,8 +842,11 @@ Check `discovered_outside_watched_trees` before interpreting a pass. It counts
 entries outside the fixture trees, including disabled ones. The controller
 does not open those files or monitor their directories. Two identical
 listings cannot exclude temporary changes there. A zero count also cannot
-exclude a location that was empty when listed. Other resources can have
-delayed write notifications. These controls do not establish signed-in
+exclude a location that was empty when listed. A directory notification
+can arrive after the check when a writer remains open. The read handles
+cover existing files in the disposable trees only. The
+[Windows controls](../artifacts/research/2026-12-15/native-fixture-resources/review.json)
+exercise both writer conflicts and cleanup. They do not establish signed-in
 isolation or authorize a counted trial. Repeat them after a source change.
 
 ### Other instruction sources
