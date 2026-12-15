@@ -584,15 +584,20 @@ for the two earlier generation studies.
 
 ### External transfer candidates
 
-Start with [PBT-Bench](https://arxiv.org/abs/2605.15229) to measure whether
-generated properties catch defects. The
+The [PBT-Bench analyzer](pbtbench.md) verifies the canonical metadata for
+100 problems, 40 libraries and 365 numbered fault patches. The separate
+96-problem sensitivity analysis excludes Marshmallow due to earlier use.
+There are no measured agent runs in this comparison. The upstream Codex
+launcher uses OpenRouter. Qualify an official signed-in route separately. The
 [publisher protocol](https://github.com/ElliotXinqiWang/PBTbench/blob/30f586d991d87421ea761b04debb2d8260abbc9d/README.md)
 scores functions separately. A test can expose a defect even when another
 test still fails after the targeted fix. Keep publisher scores, intact-file
 results and the extra instruction comparisons separate.
 
-Before using task material, verify usage terms and identify a public
-development partition. Freeze the harness and data revisions, preselect
+Before using task material, verify the applicable library licenses and
+identify a public development partition. The published dataset configurations
+expose test splits. Reserve confirmation independently and qualify the
+runner first on separately authored functional controls. Freeze the harness and data revisions, preselect
 problems by library and keep trajectories and injected changes out of the
 agent context. Verify a known detection and a negative control per runner.
 Reproduce the documented command timeout with a disposable slow test.
@@ -610,7 +615,7 @@ for a separate transfer question. Do generated tests improve the resulting
 patch? Measure test behavior before and after the reference fix separately
 from patch acceptance by the SWE-bench harness. Hold the patching agent and
 its budget fixed. Screen task overlap before choosing any confirmation set.
-Both candidates remain at protocol review.
+SWE-PBT remains at protocol review.
 
 Choose the next comparison according to the question it answers.
 

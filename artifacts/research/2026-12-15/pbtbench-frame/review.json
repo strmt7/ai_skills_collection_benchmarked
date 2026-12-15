@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "c43a5feaf93dcc799fd64749e81bf962e9a70b87",
+  "source_sha256": {
+    "data/pbtbench_frame.json": "92aa6f3ec8a93fe570969432a959f29db4786ce1248be062ae2e7a0e0d0a3413",
+    "docs/development-status.md": "29af7bec13e478e9c9ada2f9736559db54db89c56a9c58a97ba08742d3600bcc",
+    "docs/improvement-plan.md": "2f975cf20d71692f087f2b010aa5b78d92be6e2b73ead731cd5bc37d39381484",
+    "docs/pbtbench.md": "ef6d77e5374fdd600cc7476b7b0bfa80b4f47d383b70fea880459e7724c27555",
+    "tests/test_analyze_pbtbench.py": "376f271f8d71ea2212b03a21028d61df09ce7d2e892d55d896b1351ac14eb576",
+    "tools/analyze_pbtbench.py": "cf3916ff2cbaf246fff06d76bab2bcdf8e95821c0da0a9b219604c0a1b9fd774"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/analyze_pbtbench.py",
+      "first_line": 1,
+      "last_line": 252,
+      "sha256": "cf3916ff2cbaf246fff06d76bab2bcdf8e95821c0da0a9b219604c0a1b9fd774"
+    },
+    {
+      "path": "tests/test_analyze_pbtbench.py",
+      "first_line": 1,
+      "last_line": 178,
+      "sha256": "376f271f8d71ea2212b03a21028d61df09ce7d2e892d55d896b1351ac14eb576"
+    },
+    {
+      "path": "docs/pbtbench.md",
+      "first_line": 1,
+      "last_line": 92,
+      "sha256": "ef6d77e5374fdd600cc7476b7b0bfa80b4f47d383b70fea880459e7724c27555"
+    }
+  ],
+  "artifacts": {},
+  "scope": "PBT-Bench metadata and analysis controls only. Zero model attempts. No publisher results, task descriptions, injected changes or reference tests were used for scoring.",
+  "publisher": {
+    "repository": "ElliotXinqiWang/PBTbench",
+    "commit": "30f586d991d87421ea761b04debb2d8260abbc9d",
+    "tree": "fda42c50e700476cb3fcb89b26458554235ecdaa",
+    "list_blob": "e0be272600bbb040e85dd0ab90bd135ea0e76fd9",
+    "data_revision": "ddfa2144dc538773dba3d04efbfe615a3f3aeebb",
+    "metadata": [
+      {
+        "url": "https://huggingface.co/api/datasets/pbtbench-team/pbt-bench",
+        "status": 200,
+        "sha256": "43b5698e5bbea5d30367901b766facf0457928aca00814c741e0487ff2173e22"
+      },
+      {
+        "url": "https://api.github.com/repos/ElliotXinqiWang/PBTbench/git/commits/30f586d991d87421ea761b04debb2d8260abbc9d",
+        "status": 200,
+        "sha256": "ded847f1133ead734aeb554f1889880f6b94be615e96e88660dd68512eff96d7"
+      },
+      {
+        "url": "https://api.github.com/repos/ElliotXinqiWang/PBTbench/git/trees/30f586d991d87421ea761b04debb2d8260abbc9d?recursive=1",
+        "status": 200,
+        "sha256": "1ce5dac51883e86bdcfa750bf2732cab8d7015eb2c7ac1c8a69ccfca155553f9"
+      },
+      {
+        "url": "https://api.github.com/repos/ElliotXinqiWang/PBTbench/git/blobs/e0be272600bbb040e85dd0ab90bd135ea0e76fd9",
+        "status": 200,
+        "sha256": "c9a6c82c2fda15df8b578c6de7fa394f029fe25292de569454df1c7da327d41d"
+      }
+    ],
+    "pages": [
+      {
+        "url": "https://raw.githubusercontent.com/ElliotXinqiWang/PBTbench/30f586d991d87421ea761b04debb2d8260abbc9d/DATASHEET.md",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "ed9634d36937329f1540901d885bd75e6164a294ff80520af8bc7a21cbefa9da",
+        "status": 200
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ElliotXinqiWang/PBTbench/30f586d991d87421ea761b04debb2d8260abbc9d/LICENSE-DATA",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "d783ea1c2eb42204b5e56befab06d689ae350b0d741c6685b70e48d90d62e641",
+        "status": 200
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ElliotXinqiWang/PBTbench/30f586d991d87421ea761b04debb2d8260abbc9d/eval/run_codex.py",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "5ae24515c5738f3f74ebb69648123d0ac47e4424b84910600672d1cbdddd2b88",
+        "status": 200
+      }
+    ]
+  },
+  "inventory": {
+    "problems": 100,
+    "libraries": 40,
+    "numbered_faults": 365,
+    "by_fault_count": {
+      "1": 5,
+      "2": 8,
+      "3": 4,
+      "4": 83
+    },
+    "method": "Rebuilt 565 Git trees including the root from 1,924 recursive path, mode and object entries using Git directory ordering. Compared every subtree ID and the root from the commit. Verified the canonical list blob, unique problem IDs and consecutive fault numbers. No patch payloads were needed.",
+    "check": "python tools/analyze_pbtbench.py --check --json --publisher-tree path/to/tree.json"
+  },
+  "controls": {
+    "command": "python -m pytest -q -n 0 tests/test_analyze_pbtbench.py",
+    "tests": 25,
+    "passed": 25,
+    "platform": "Windows x64",
+    "synthetic": "Compared complete, partially missing and all-missing 900-slot arithmetic fixtures against independently summed rational means and bounds. All four Python versions returned identical reports per fixture. Each rejected a truncated tree, missing row, repeated row, changed revision and changed patch blob ID.",
+    "interpreters": [
+      "3.11.9",
+      "3.12.10",
+      "3.13.17",
+      "3.14.10"
+    ],
+    "synthetic_report_sha256": [
+      "bf4938840ea9b4f5c5b7dd8b7d56d74eb2f74cd3a426bf029cae3562b96314e9",
+      "61a50ced98c72340886e4e7ad01c53ab10e3c5b184ae0fa298a77170b61ed25f",
+      "08f59f4d45ca167e0114a7f5bfc10b692b90cbd43b7477f002bd31c01b040ccd"
+    ]
+  },
+  "limitations": "No qualified subject route, live scoring or independent confirmation. The analyzer cannot verify authenticity. The 96-problem sensitivity analysis excludes the four Marshmallow problems only."
+}

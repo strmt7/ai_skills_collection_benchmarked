@@ -1,0 +1,509 @@
+{
+  "source": "https://github.com/ElliotXinqiWang/PBTbench/tree/30f586d991d87421ea761b04debb2d8260abbc9d",
+  "authors": "Lucas Jing, Xinqi Wang, Liao Zhang and Simon S. Du",
+  "title": "PBT-Bench: Benchmarking AI Agents on Property-Based Testing",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Retained the canonical problem order, associated each ID with its library and counted numbered fault patches. No task text or solutions.",
+  "problems": [
+    {
+      "problem": "ARWT-001",
+      "library": "arrow",
+      "faults": 4
+    },
+    {
+      "problem": "ARWT-003",
+      "library": "arrow",
+      "faults": 4
+    },
+    {
+      "problem": "ATTR-005",
+      "library": "attrs",
+      "faults": 4
+    },
+    {
+      "problem": "BABE-002",
+      "library": "babel",
+      "faults": 2
+    },
+    {
+      "problem": "BIDC-002",
+      "library": "bidict",
+      "faults": 2
+    },
+    {
+      "problem": "BIDC-003",
+      "library": "bidict",
+      "faults": 4
+    },
+    {
+      "problem": "BIDC-004",
+      "library": "bidict",
+      "faults": 4
+    },
+    {
+      "problem": "BIDC-005",
+      "library": "bidict",
+      "faults": 4
+    },
+    {
+      "problem": "BINT-001",
+      "library": "bintrees",
+      "faults": 4
+    },
+    {
+      "problem": "BOLT-001",
+      "library": "boltons",
+      "faults": 4
+    },
+    {
+      "problem": "BOLT-004",
+      "library": "boltons",
+      "faults": 4
+    },
+    {
+      "problem": "BOLT-005",
+      "library": "boltons",
+      "faults": 4
+    },
+    {
+      "problem": "CACH-005",
+      "library": "cachetools",
+      "faults": 4
+    },
+    {
+      "problem": "CBOR-002",
+      "library": "cbor2",
+      "faults": 2
+    },
+    {
+      "problem": "CONS-003",
+      "library": "construct",
+      "faults": 2
+    },
+    {
+      "problem": "CTRS-001",
+      "library": "cattrs",
+      "faults": 4
+    },
+    {
+      "problem": "CTRS-002",
+      "library": "cattrs",
+      "faults": 4
+    },
+    {
+      "problem": "CTRS-003",
+      "library": "cattrs",
+      "faults": 4
+    },
+    {
+      "problem": "CTRS-004",
+      "library": "cattrs",
+      "faults": 4
+    },
+    {
+      "problem": "CTRS-005",
+      "library": "cattrs",
+      "faults": 4
+    },
+    {
+      "problem": "DCAC-001",
+      "library": "diskcache",
+      "faults": 1
+    },
+    {
+      "problem": "DCAC-003",
+      "library": "diskcache",
+      "faults": 4
+    },
+    {
+      "problem": "DCAC-004",
+      "library": "diskcache",
+      "faults": 4
+    },
+    {
+      "problem": "DCAC-005",
+      "library": "diskcache",
+      "faults": 4
+    },
+    {
+      "problem": "DTUT-001",
+      "library": "dateutil",
+      "faults": 1
+    },
+    {
+      "problem": "DTUT-002",
+      "library": "dateutil",
+      "faults": 3
+    },
+    {
+      "problem": "DTUT-004",
+      "library": "dateutil",
+      "faults": 4
+    },
+    {
+      "problem": "GALS-003",
+      "library": "galois",
+      "faults": 1
+    },
+    {
+      "problem": "GALS-004",
+      "library": "galois",
+      "faults": 2
+    },
+    {
+      "problem": "GALS-005",
+      "library": "galois",
+      "faults": 4
+    },
+    {
+      "problem": "H5LB-001",
+      "library": "html5lib",
+      "faults": 4
+    },
+    {
+      "problem": "H5LB-003",
+      "library": "html5lib",
+      "faults": 4
+    },
+    {
+      "problem": "ICAL-001",
+      "library": "icalendar",
+      "faults": 4
+    },
+    {
+      "problem": "ICAL-002",
+      "library": "icalendar",
+      "faults": 4
+    },
+    {
+      "problem": "ICAL-003",
+      "library": "icalendar",
+      "faults": 4
+    },
+    {
+      "problem": "ICAL-004",
+      "library": "icalendar",
+      "faults": 4
+    },
+    {
+      "problem": "ICAL-005",
+      "library": "icalendar",
+      "faults": 4
+    },
+    {
+      "problem": "IVTR-003",
+      "library": "intervaltree",
+      "faults": 4
+    },
+    {
+      "problem": "JSCH-005",
+      "library": "jsonschema",
+      "faults": 4
+    },
+    {
+      "problem": "LARK-001",
+      "library": "lark",
+      "faults": 4
+    },
+    {
+      "problem": "LARK-002",
+      "library": "lark",
+      "faults": 4
+    },
+    {
+      "problem": "LARK-003",
+      "library": "lark",
+      "faults": 4
+    },
+    {
+      "problem": "LARK-004",
+      "library": "lark",
+      "faults": 4
+    },
+    {
+      "problem": "LARK-005",
+      "library": "lark",
+      "faults": 4
+    },
+    {
+      "problem": "MPMT-001",
+      "library": "mpmath",
+      "faults": 4
+    },
+    {
+      "problem": "MPMT-002",
+      "library": "mpmath",
+      "faults": 4
+    },
+    {
+      "problem": "MPMT-004",
+      "library": "mpmath",
+      "faults": 4
+    },
+    {
+      "problem": "MPMT-005",
+      "library": "mpmath",
+      "faults": 4
+    },
+    {
+      "problem": "MPMT-006",
+      "library": "mpmath",
+      "faults": 4
+    },
+    {
+      "problem": "MRIT-004",
+      "library": "more_itertools",
+      "faults": 4
+    },
+    {
+      "problem": "MRSH-001",
+      "library": "marshmallow",
+      "faults": 4
+    },
+    {
+      "problem": "MRSH-002",
+      "library": "marshmallow",
+      "faults": 4
+    },
+    {
+      "problem": "MRSH-003",
+      "library": "marshmallow",
+      "faults": 4
+    },
+    {
+      "problem": "MRSH-004",
+      "library": "marshmallow",
+      "faults": 4
+    },
+    {
+      "problem": "MSET-001",
+      "library": "multiset",
+      "faults": 1
+    },
+    {
+      "problem": "MSGP-001",
+      "library": "msgpack",
+      "faults": 2
+    },
+    {
+      "problem": "MSGP-003",
+      "library": "msgpack",
+      "faults": 4
+    },
+    {
+      "problem": "NWKX-001",
+      "library": "networkx",
+      "faults": 4
+    },
+    {
+      "problem": "NWKX-004",
+      "library": "networkx",
+      "faults": 4
+    },
+    {
+      "problem": "OXLS-001",
+      "library": "openpyxl",
+      "faults": 4
+    },
+    {
+      "problem": "PASN-001",
+      "library": "pyasn1",
+      "faults": 4
+    },
+    {
+      "problem": "PEND-002",
+      "library": "pendulum",
+      "faults": 3
+    },
+    {
+      "problem": "PEND-003",
+      "library": "pendulum",
+      "faults": 4
+    },
+    {
+      "problem": "PINT-001",
+      "library": "pint",
+      "faults": 3
+    },
+    {
+      "problem": "PINT-003",
+      "library": "pint",
+      "faults": 4
+    },
+    {
+      "problem": "PINT-004",
+      "library": "pint",
+      "faults": 4
+    },
+    {
+      "problem": "PORT-005",
+      "library": "portion",
+      "faults": 4
+    },
+    {
+      "problem": "PRSO-001",
+      "library": "parso",
+      "faults": 4
+    },
+    {
+      "problem": "PRSO-002",
+      "library": "parso",
+      "faults": 4
+    },
+    {
+      "problem": "PRSO-003",
+      "library": "parso",
+      "faults": 4
+    },
+    {
+      "problem": "PRSO-004",
+      "library": "parso",
+      "faults": 4
+    },
+    {
+      "problem": "PRTI-002",
+      "library": "portion",
+      "faults": 1
+    },
+    {
+      "problem": "PYCR-002",
+      "library": "pycparser",
+      "faults": 2
+    },
+    {
+      "problem": "PYPF-001",
+      "library": "pypdf",
+      "faults": 4
+    },
+    {
+      "problem": "PYPF-002",
+      "library": "pypdf",
+      "faults": 4
+    },
+    {
+      "problem": "PYPF-003",
+      "library": "pypdf",
+      "faults": 4
+    },
+    {
+      "problem": "PYPF-004",
+      "library": "pypdf",
+      "faults": 4
+    },
+    {
+      "problem": "PYPF-005",
+      "library": "pypdf",
+      "faults": 4
+    },
+    {
+      "problem": "PYPS-002",
+      "library": "pyparsing",
+      "faults": 4
+    },
+    {
+      "problem": "PYPS-003",
+      "library": "pyparsing",
+      "faults": 4
+    },
+    {
+      "problem": "PYRS-004",
+      "library": "pyrsistent",
+      "faults": 4
+    },
+    {
+      "problem": "SRTD-003",
+      "library": "sortedcontainers",
+      "faults": 2
+    },
+    {
+      "problem": "SRTD-004",
+      "library": "sortedcontainers",
+      "faults": 4
+    },
+    {
+      "problem": "SRTD-005",
+      "library": "sortedcontainers",
+      "faults": 4
+    },
+    {
+      "problem": "SYMP-003",
+      "library": "sympy",
+      "faults": 3
+    },
+    {
+      "problem": "SYMP-004",
+      "library": "sympy",
+      "faults": 4
+    },
+    {
+      "problem": "SYMP-005",
+      "library": "sympy",
+      "faults": 4
+    },
+    {
+      "problem": "TLZZ-004",
+      "library": "toolz",
+      "faults": 4
+    },
+    {
+      "problem": "TLZZ-005",
+      "library": "toolz",
+      "faults": 4
+    },
+    {
+      "problem": "TMLK-001",
+      "library": "tomlkit",
+      "faults": 4
+    },
+    {
+      "problem": "TMLK-002",
+      "library": "tomlkit",
+      "faults": 4
+    },
+    {
+      "problem": "TMLK-003",
+      "library": "tomlkit",
+      "faults": 4
+    },
+    {
+      "problem": "TMLK-004",
+      "library": "tomlkit",
+      "faults": 4
+    },
+    {
+      "problem": "TMLK-005",
+      "library": "tomlkit",
+      "faults": 4
+    },
+    {
+      "problem": "TRNS-001",
+      "library": "transitions",
+      "faults": 4
+    },
+    {
+      "problem": "TRNS-002",
+      "library": "transitions",
+      "faults": 4
+    },
+    {
+      "problem": "TRNS-003",
+      "library": "transitions",
+      "faults": 4
+    },
+    {
+      "problem": "TRNS-004",
+      "library": "transitions",
+      "faults": 4
+    },
+    {
+      "problem": "TRNS-005",
+      "library": "transitions",
+      "faults": 4
+    },
+    {
+      "problem": "YAML-003",
+      "library": "yaml",
+      "faults": 4
+    }
+  ]
+}

@@ -2288,8 +2288,6 @@
       },
       "sources": [
         "data/improved_skills_manifest.json",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
         "docs/testgeneval.md",
         "included/improved/skills/property-testing-current/SKILL.md",
         "tests/test_pytest_feedback.py",
@@ -2297,7 +2295,22 @@
         "tools/_trial_transcript.py",
         "tools/validate_intact_test_runs.py"
       ]
+    },
+    {
+      "id": "pbtbench-frame",
+      "review": {
+        "path": "artifacts/research/2026-12-15/pbtbench-frame/review.json",
+        "sha256": "9a85c437d53d8b4c582d0261605d65c6a092ab2e5da2f147d042725352454d13"
+      },
+      "sources": [
+        "data/pbtbench_frame.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/pbtbench.md",
+        "tests/test_analyze_pbtbench.py",
+        "tools/analyze_pbtbench.py"
+      ]
     }
   ],
-  "history_sha256": "2c435b75850c2e7129290d4c63f90971cbc942942730b282ece853476471610a"
+  "history_sha256": "6a2a4fdccbebc16686fa05fb6dd9538684cb8c52665712b788c349d8072a77af"
 }

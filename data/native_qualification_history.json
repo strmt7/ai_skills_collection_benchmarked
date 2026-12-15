@@ -3658,6 +3658,16 @@
         "tests/test_pytest_feedback.py",
         "tools/validate_intact_test_runs.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/testgeneval-diagnostic-comparison/review.json",
+        "sha256": "7002f710fa89738b8de2b4ff7b3fa0245da7eb3dfe774267e3ea0ce3da857c98"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/improvement-plan.md"
+      ]
     }
   ]
 }
