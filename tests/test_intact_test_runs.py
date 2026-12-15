@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -132,3 +134,18 @@ def test_error_evidence_cannot_be_turned_into_a_pass(change):
     data["record.json"] = json.dumps(record).encode()
     with pytest.raises(ValueError):
         intact._run(data, "", packet, task, image)
+
+
+def test_revision_replay_verifies_all_matched_files():
+    script = intact.STUDY.parent / "testgeneval-revision-feedback" / "replay.py"
+    run = subprocess.run([sys.executable, "-I", "-B", str(script)], capture_output=True, check=True, timeout=60)
+    report = json.loads(run.stdout)
+    assert report["same_file_as_BR"] == {"B0": 4, "BK": 1, "BC": 3, "SR": 0}
+    assert set(report["paired"]) == {"B0", "BK", "BC", "SR"}
+    for pair in report["paired"].values():
+        assert pair["matched"] == pair["both_fail"] == 4
+        assert pair["missing"] == pair["candidate_wins"] == pair["candidate_losses"] == 0
+    arms = report["by_condition"]
+    assert set(arms) == {"B0", "BK", "BC", "BR", "SR"}
+    assert sum(arm["outcomes"]["collection_error"] for arm in arms.values()) == 8
+    assert sum(arm["outcomes"]["failed"] for arm in arms.values()) == 12

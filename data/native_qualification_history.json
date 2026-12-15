@@ -3578,6 +3578,18 @@
       "superseded_sources": [
         "README.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/testgeneval-intact-files/review.json",
+        "sha256": "20d979a9dba5bc26fbe4e1616c171893bf880c4abfba688b7bb29a73a186c713"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/testgeneval.md",
+        "tests/test_intact_test_runs.py"
+      ]
     }
   ]
 }

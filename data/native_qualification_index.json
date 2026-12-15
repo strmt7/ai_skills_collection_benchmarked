@@ -2280,14 +2280,23 @@
       "sources": [
         "AGENTS.md",
         "README.md",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
-        "docs/testgeneval.md",
-        "tests/test_intact_test_runs.py",
         "tests/test_tools_cli_contract.py",
         "tools/validate_intact_test_runs.py"
       ]
+    },
+    {
+      "id": "testgeneval-revision-feedback",
+      "review": {
+        "path": "artifacts/research/2026-12-15/testgeneval-revision-feedback/review.json",
+        "sha256": "12d3c354e04569fce44527db94c4e8b22415c80af4e014e3983cba3191110c20"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/testgeneval.md",
+        "tests/test_intact_test_runs.py"
+      ]
     }
   ],
-  "history_sha256": "84bac292f2743050814f3d68fe7baf70829b37d7a32c20d181c0686bdc9cf3e5"
+  "history_sha256": "b96ac78f04c909d7964333277dff83b696f0a3a8eecf259cb59cf1ffd33c072c"
 }

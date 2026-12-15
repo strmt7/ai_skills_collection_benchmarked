@@ -540,6 +540,16 @@ A null or ceiling result can complete the pilot; it cannot establish superiority
 
 The [intact-file follow-up](testgeneval.md) ran all 32 submissions from both TestGenEval comparisons. Ten failed during collection and 22 had failing test calls. The 30 passing rebuilt suites contained selected fragments. Verify the separate whole-file results with `python tools/validate_intact_test_runs.py --check`.
 
+A [matched revision study](../artifacts/research/2026-12-15/testgeneval-revision-feedback/REPRODUCE.md)
+found no complete passes across 20 revisions. With identical diagnostics,
+the repair prompt and ordinary prompt produced byte-identical files on
+all four tasks. Keep the revision experimental. Next compare a single
+localized edit with whole-file regeneration. Freeze the edit format and
+budget first. Preserve the source outside the requested change, charge
+invalid edits to their scheduled slots and rerun the complete file. Check
+retention of each previously passing behavior and detection of separately
+seeded defects before testing transfer.
+
 Run `python tools/validate_testgeneval_guidance.py --check --json` to audit
 both studies. The comparisons share four tasks and one seed per task. Avoid
 treating the second run as a larger independent sample. Separate failures

@@ -1,0 +1,104 @@
+{
+  "attempts": 20,
+  "model_inferences_at_registration": 0,
+  "cases": [
+    {
+      "directory": "case-1",
+      "project": "pvlib",
+      "order": [
+        "B0",
+        "BK",
+        "SR",
+        "BC",
+        "BR"
+      ],
+      "task": "pvlib__pvlib-python-1072-3",
+      "plan_sha256": "3ab9a9065297792fed0feb06815c35ae324fec93a2834f0b02bd8bfd688de5b4",
+      "controller_sha256": "29b4c2d3ae031b8e8570bf70417df1490ad5beac9356c0c2d9cb2802d142225d",
+      "subject_manager_sha256": "0a1acece79bee1a1f48b843881319b7006e2895041ef6ffe27750e6476e7250f",
+      "previous_admission_sha256": "e2674b6d38c51832efeb573d439aadaa30f2a52b65b1aaccc2c3d8dc7aca7d69"
+    },
+    {
+      "directory": "case-2",
+      "project": "pydicom",
+      "order": [
+        "BK",
+        "BC",
+        "B0",
+        "BR",
+        "SR"
+      ],
+      "task": "pydicom__pydicom-1139-14",
+      "plan_sha256": "5a301064a1e616b71a99f4f4856cafc7fc0ff9471a4de2bf1926a970225bccf8",
+      "controller_sha256": "29b4c2d3ae031b8e8570bf70417df1490ad5beac9356c0c2d9cb2802d142225d",
+      "subject_manager_sha256": "0a1acece79bee1a1f48b843881319b7006e2895041ef6ffe27750e6476e7250f",
+      "previous_admission_sha256": "2235d4414f1d21b0c4f14e8b9754265b0c349ea54ce03384d933565f357feeb5"
+    },
+    {
+      "directory": "case-3",
+      "project": "astroid",
+      "order": [
+        "BC",
+        "BR",
+        "BK",
+        "SR",
+        "B0"
+      ],
+      "task": "pylint-dev__astroid-1196-9",
+      "plan_sha256": "9d3aa3ffa6c7837730e1e66d33a2444d17f56ded005291396f5522589b35b8df",
+      "controller_sha256": "29b4c2d3ae031b8e8570bf70417df1490ad5beac9356c0c2d9cb2802d142225d",
+      "subject_manager_sha256": "0a1acece79bee1a1f48b843881319b7006e2895041ef6ffe27750e6476e7250f",
+      "previous_admission_sha256": "7e07a6252e5bae1bc412420857a570aef0b0b2d80bddced3ae47f85f834febb7"
+    },
+    {
+      "directory": "case-4",
+      "project": "pyvista",
+      "order": [
+        "BR",
+        "SR",
+        "BC",
+        "B0",
+        "BK"
+      ],
+      "task": "pyvista__pyvista-4315-10",
+      "plan_sha256": "d64aaf5ff598939142af98961d8088fbfbaee48bc5c3947e892a1adf0a2f1f39",
+      "controller_sha256": "29b4c2d3ae031b8e8570bf70417df1490ad5beac9356c0c2d9cb2802d142225d",
+      "subject_manager_sha256": "0a1acece79bee1a1f48b843881319b7006e2895041ef6ffe27750e6476e7250f",
+      "previous_admission_sha256": "8e5a201d72500ec33bb8920bb15bb3d1495523767eec48f662dece8f2ee5bc1c"
+    }
+  ],
+  "provider_model": {
+    "name": "qwen3.5:9b",
+    "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+    "model_metadata": [
+      "general.architecture=qwen35",
+      "qwen35.context_length=262144"
+    ],
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "quantization": "Q4_K_M",
+    "native_think_options": null,
+    "stored_system_present": false
+  },
+  "controller_inputs": {
+    "tools/_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+    "tools/_agent_tool_runtime.py": "e2cf6e65d96fc84ccbfefec8da413a899cec30f4dbd3567a03cf720093c86539",
+    "tools/_trial_transcript.py": "e8e87c43d6b33edddc75e0b1b0dd19b4871436db1e4e61097212b9d63dda105f",
+    "tools/_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "tools/_pytest_feedback.py": "2dd41aaea962bf8e5836e622c21dc3fb7609072238aa8c6afa007787a77dce1f",
+    "tools/validate_intact_test_runs.py": "3317574b2a19cb605cb1e3d27a9c237d3df2358e35182139fc70922e5913a6fe",
+    "tools/validate_testgeneval_guidance.py": "83a8edb9dc805ea9138e7426b8e6faaf83a3a275e991738eb9b70a571cb43dab"
+  },
+  "tokenizer": {
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "version": "0.23.3",
+    "historical_controls": 12
+  },
+  "candidate_sha256": "fecb4e6428e87b5885c29bb3c32bce94ac3b7ed1d35e85817773715353595f51",
+  "protocol_sha256": "e56e2fed8a34bef921d5c277b371ef64a0bac03be9a98c669d73eeac6bc78b4c",
+  "preparer_sha256": "2534bd04755459beec9f1bd0d7d99aed9b4f1c164eabd93926cc9f70d1a584cc"
+}

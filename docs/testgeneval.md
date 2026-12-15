@@ -25,7 +25,7 @@ would catch a plausible defect.
    project with its required patch. This [follow-up](../artifacts/research/2026-12-15/testgeneval-intact-files/REPRODUCE.md)
    used the archived files without asking the model for revisions.
 
-## Latest development comparison
+## Latest first-draft comparison
 
 Qwen3.5 9B generated one file per condition on each of four public TestGenEval
 tasks. All conditions used the same tasks and output budget.
@@ -67,11 +67,22 @@ The [observer](../tools/_pytest_feedback.py) retains up to 12 failure examples
 per run. A category such as `TypeError` alone cannot tell you whether the
 test, its fixture or the implementation is wrong.
 
-## Next comparison
+## Did a revision help?
 
-Compare self-review with one execution-informed revision of the same draft.
-Match model, task, input and output limits, time and tool budgets. Preserve
-each initial and revised file. Keep hidden grading material separate and
-count missing attempts. Report intact execution, independent defect detection
-and cost separately. [CoverUp](https://arxiv.org/abs/2403.16218) motivates the
-experiment. Whether execution feedback helps on these tasks remains open.
+**None of 20 revisions passed.** The [revision study](../artifacts/research/2026-12-15/testgeneval-revision-feedback/REPRODUCE.md)
+gave Qwen3.5 9B the same initial draft for each project under five conditions.
+Four included identical execution diagnostics. One asked for self-review
+without diagnostics. Eight revisions failed during collection and twelve
+ran tests and failed. All ten Astroid and PyVista revisions hit the output
+limit. Neither of the other projects produced a passing revision either.
+
+With feedback, the experimental repair instructions produced exactly the
+same files as the ordinary prompt on all four tasks. The experiment adds
+no evidence for recommending those instructions. These were previously
+seen development tasks. We did not measure defect detection.
+
+For the next comparison, test a focused edit against rewriting the entire
+file. Keep the same starting file, failure information and resource limits.
+Check whether the edit preserves existing behavior and detects independent
+defects. [CoverUp](https://arxiv.org/abs/2403.16218) describes related work
+on iterative test generation.

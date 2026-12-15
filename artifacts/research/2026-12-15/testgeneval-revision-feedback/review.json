@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "One revision per scheduled condition on four previously exposed development tasks. Offline verification of diagnostic feedback and whole-file outcomes.",
+  "collection_source_revision": "bf868f483ce3e4e664e2feddabd18e336e698ad6",
+  "source_sha256": {
+    "docs/development-status.md": "e698546a17558f4f5a2c0e2ec8baaeb342ffa18ca737a1612f98ea4ec09a09cd",
+    "docs/improvement-plan.md": "3da82f5b7fa39419a8f840d070b8f01b6f86650c802e33d096aa29d32386275d",
+    "docs/testgeneval.md": "ecd48b97484beef9353fa701d83797dab83c950fa59a8d12e1e5df2b56198b86",
+    "tests/test_intact_test_runs.py": "c9a92fc881fb2440e5be6c299be53bf9fe9bfbf5ad3cd541db18c4d62a7a700c"
+  },
+  "artifacts": {
+    "trial.zip": "73442f37fe1ea0a5a53880f2867815cf77d3c461966630930eaa037adab91500",
+    "replay.py": "5215e6a1907bdd211c1d50bfbf5ff1979fcfdd0ceff66adb59049c0c23f2e5ea",
+    "protocol.md": "e56e2fed8a34bef921d5c277b371ef64a0bac03be9a98c669d73eeac6bc78b4c",
+    "study-registration.json": "c6cf50f0479649f2ff0e9519fe80209e75d387b0dfab7c963fc9f88694efc076",
+    "completion.json": "e420dd5b89e31cf06ad77d0e1ab1f3b459cf5bc916abe324af3489b0ced2b84a",
+    "candidate.md": "fecb4e6428e87b5885c29bb3c32bce94ac3b7ed1d35e85817773715353595f51",
+    "observations.json": "d29bd34b7f3b929825deffb1b55ddf2374f5216f936986c26e20e60476cc4542",
+    "REPRODUCE.md": "2cbda8ee49d63b83d84b1a9179287e0300641778e1f24f284869d47782a080a3",
+    "NOTICE.md": "adb9675a5ee2c0a74e26df1f8d3377cdaadffec779e3fb9830f85e0979f95e17"
+  },
+  "code_read_ranges": [
+    {
+      "path": "docs/testgeneval.md",
+      "first_line": 1,
+      "last_line": 88,
+      "sha256": "ecd48b97484beef9353fa701d83797dab83c950fa59a8d12e1e5df2b56198b86"
+    },
+    {
+      "path": "tests/test_intact_test_runs.py",
+      "first_line": 1,
+      "last_line": 151,
+      "sha256": "c9a92fc881fb2440e5be6c299be53bf9fe9bfbf5ad3cd541db18c4d62a7a700c"
+    }
+  ],
+  "runtime": {
+    "platform": "Windows x64 controller and Linux amd64 project images",
+    "provider": "Ollama",
+    "model": "qwen3.5:9b",
+    "scheduled_attempts": 20,
+    "completed_attempts": 20,
+    "controls": 24,
+    "closed_container_leases": 44,
+    "owned_images_removed": 4,
+    "observation": "Eight collection errors and twelve failed executions. No passing revisions. All ten generation limits occurred on Astroid and PyVista.",
+    "limitations": "One seed per exposed task. Test definition overlap is structural only. Behavioral retention and defect detection were not measured."
+  },
+  "decision": "Do not promote. Test localized repair under matched budgets and independently assess behavior preservation."
+}
