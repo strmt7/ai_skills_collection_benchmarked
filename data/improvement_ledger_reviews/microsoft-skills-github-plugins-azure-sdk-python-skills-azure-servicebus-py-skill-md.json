@@ -1,0 +1,69 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-15/servicebus-python-delivery/review.json",
+          "sha256": "1a7fdecdc1238ea674128fa7502c96c737a0dc39d70343022a17fe82a882883d",
+          "scope": "All five pinned Python Service Bus resources reviewed. The maintained package covers one async non-session queue delivery, durable replay and read-only dead-letter inspection. It does not provision entities or implement a replay service."
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "149f024dd65077c1e0f2028e0f00779b5175a5d39521ec5cabd2273b113e5368",
+          "status": "reviewed",
+          "review_scope": "Reviewed the client, producer, modes, settlement, session, subscription and dead-letter examples. An inspection example completes messages after printing a reason. The batch rollover can attempt to send an empty batch.",
+          "captured_raw_sha256": "219a36b00f4b2bb8ce1945502077d2f62b73be648313ca3cf2e240c0c2e77c84"
+        },
+        "references/acceptance-criteria.md": {
+          "sha256": "458130daf6a725c1d40626d540e03cb18b3c8838ba660c31e79ce20829e87a6e",
+          "status": "reviewed",
+          "review_scope": "Reviewed positive and negative credential, client, sender, subscription, session and async patterns. Snippets show completion without a durable effect and do not test redelivery after a lost response.",
+          "captured_raw_sha256": "1eac4495651cd1025074bc366fe6e7b04cbb5eb90555fb8596ca9eaf3dd6d649"
+        },
+        "references/dead-letter.md": {
+          "sha256": "d2fddb1b6af33ef2e915619b9282b1db886d3c6ad951a39d50840e1d9e23e460",
+          "status": "reviewed",
+          "review_scope": "Both async management examples use the synchronous class. The default handler completes unknown messages after logging. Blind forwarding passes a received body iterator to a constructor that requires text or bytes.",
+          "captured_raw_sha256": "4082ab5fe1985ef5e8a8d72397ca147234dc0f75c2cdb2f837859b58304fe35f"
+        },
+        "references/patterns.md": {
+          "sha256": "a73b0f33400e3b4da6a2bea533b9bc8db800f5179ac9280385106e543fe898d7",
+          "status": "reviewed",
+          "review_scope": "Reviewed worker, session, retry, reply, filter, transaction and prefetch patterns. A worker can abandon after a completion exception. Scheduling after completion risks losing work. The tested async receiver has no transaction_scope method.",
+          "captured_raw_sha256": "ffebfb531ba0b138bba96c9bced735ecf63c252ef94fb8a8f5fda6ff53adc8fc"
+        },
+        "scripts/setup_servicebus.py": {
+          "sha256": "5f982ff5bd7b7c1eef0cad121879c6351174f3caec3bcc8f4d8f4b8486175048",
+          "status": "reviewed",
+          "review_scope": "Read all CLI paths without invoking operations. Filtered subscription setup removes the default rule before creating its replacement. A failure can leave no rule. The empty list branch emits no JSON and client cleanup is missing.",
+          "captured_raw_sha256": "2517cd13aad11b62a3aa0a0e0b3c1dbdcf4b358a6f8314aa9050453566729029"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/azure-servicebus-python/SKILL.md",
+          "sha256": "7237f438def3af67e1a9f13a7b0ac18f345462b22eb35ad2cdee32b155bd7d55",
+          "scope": "Portable settlement, replay and inspection examples. Live service qualification remains open."
+        },
+        {
+          "path": "artifacts/research/2026-12-15/servicebus-python-delivery/review.json",
+          "sha256": "1a7fdecdc1238ea674128fa7502c96c737a0dc39d70343022a17fe82a882883d",
+          "scope": "Offline controls with the installed SDK, including version-specific internal fixtures. No live broker, credential access, management change, independent agent evaluation or performance claim."
+        }
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "a6e792bb760f14b38295fdca2312a6a1d11988d19a9716b609ebd88f09ab7383",
+    "skill_file_sha256": "149f024dd65077c1e0f2028e0f00779b5175a5d39521ec5cabd2273b113e5368"
+  }
+}

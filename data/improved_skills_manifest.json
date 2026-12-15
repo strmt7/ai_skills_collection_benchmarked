@@ -675,6 +675,28 @@
       "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-eventhub-py/SKILL.md"
     },
     {
+      "license": "MIT",
+      "license_file_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "license_source_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "original_path": "included/improved/skills/azure-servicebus-python/provenance/original-SKILL.md",
+      "overlay_path": "included/improved/skills/azure-servicebus-python",
+      "overlay_sha256": "7237f438def3af67e1a9f13a7b0ac18f345462b22eb35ad2cdee32b155bd7d55",
+      "package_file_sha256": {
+        "examples/check_offline.py": "959b6bf145d6db6caea8df4b47c6f073633c060752c6b98ba4f41bf83c348ec1",
+        "examples/delivery.py": "1a6d6734545e6fafcbc3874275c8924f3e99471301bb1f9f80bacbcd3dbc0f4c",
+        "examples/queue_ops.py": "d705de1bd68004b37ed300e4a74fb91bb0da37eb97d438ac36cc610955d1caad",
+        "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "provenance/original-SKILL.md": "149f024dd65077c1e0f2028e0f00779b5175a5d39521ec5cabd2273b113e5368",
+        "references/recovery.md": "a6889612f1a33291e791853c6a1dfb09f75b7169de2b0ebde7aa2544ad0efc9c",
+        "SKILL.md": "7237f438def3af67e1a9f13a7b0ac18f345462b22eb35ad2cdee32b155bd7d55"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md",
+      "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "source_file_sha256": "149f024dd65077c1e0f2028e0f00779b5175a5d39521ec5cabd2273b113e5368",
+      "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-servicebus-py/SKILL.md"
+    },
+    {
       "license": "Apache-2.0",
       "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",

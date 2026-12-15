@@ -2315,9 +2315,6 @@
         "sha256": "971e953de81474f6aa773e38e64b993df32150f0d3ac8729049a6cfc6cc7eba3"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
         "included/improved/skills/azure-eventhub-python/LICENSE",
         "included/improved/skills/azure-eventhub-python/SKILL.md",
         "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
@@ -2327,7 +2324,27 @@
         "included/improved/skills/azure-eventhub-python/references/recovery.md",
         "tests/test_eventhub_delivery.py"
       ]
+    },
+    {
+      "id": "servicebus-python-delivery",
+      "review": {
+        "path": "artifacts/research/2026-12-15/servicebus-python-delivery/review.json",
+        "sha256": "1a7fdecdc1238ea674128fa7502c96c737a0dc39d70343022a17fe82a882883d"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "included/improved/skills/azure-servicebus-python/LICENSE",
+        "included/improved/skills/azure-servicebus-python/SKILL.md",
+        "included/improved/skills/azure-servicebus-python/examples/check_offline.py",
+        "included/improved/skills/azure-servicebus-python/examples/delivery.py",
+        "included/improved/skills/azure-servicebus-python/examples/queue_ops.py",
+        "included/improved/skills/azure-servicebus-python/provenance/original-SKILL.md",
+        "included/improved/skills/azure-servicebus-python/references/recovery.md",
+        "tests/test_servicebus_delivery.py"
+      ]
     }
   ],
-  "history_sha256": "afacddb490180f7954a68e22799f2187f33a092f073dc76b6d61b150cdefa9ea"
+  "history_sha256": "78ef72f42b97d010b90cfa5513eef3fccec71ec23b4bde29f2d408d1e71183ad"
 }

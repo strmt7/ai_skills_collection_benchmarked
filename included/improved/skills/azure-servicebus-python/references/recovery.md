@@ -1,0 +1,108 @@
+# Connect, inspect and recover
+
+These examples use Python 3.11+ syntax. The offline exercises used Python
+3.14.10 and azure-servicebus 7.15.0. Use the project's isolated environment
+and dependency lock. For a new environment, install the SDK with
+`python -m pip install azure-servicebus`. If using async Azure Identity,
+add `azure-identity aiohttp` and run `python -m pip check`.
+
+## Connect a handler
+
+From the `examples` directory, import the helpers below. Supply an existing
+namespace hostname and queue. This single-delivery example assumes a
+non-session queue. A service can keep its receiver open across deliveries
+while preserving the same per-message settlement boundary.
+
+```python
+from azure.identity.aio import DefaultAzureCredential
+from azure.servicebus.aio import ServiceBusClient
+from azure.servicebus.aio.management import ServiceBusAdministrationClient
+
+from queue_ops import dead_letter_count, receive_one, sample_reasons
+
+
+async def process(namespace, queue, handle):
+    async with DefaultAzureCredential() as credential:
+        async with ServiceBusClient(namespace, credential) as client:
+            return await receive_one(client, queue, handle)
+
+
+async def inspect_backlog(namespace, queue):
+    async with DefaultAzureCredential() as credential:
+        async with ServiceBusAdministrationClient(namespace, credential) as admin:
+            count = await dead_letter_count(admin, queue)
+        async with ServiceBusClient(namespace, credential) as client:
+            reasons = await sample_reasons(client, queue)
+    return count, reasons
+```
+
+The two inspection reads can observe different instants. Preserve a missing
+count as unknown. Use separate credentials if the application has distinct
+management and data access. For synchronous code use `azure.servicebus`,
+`azure.servicebus.management` and `azure.identity` with ordinary context
+managers and calls.
+
+## Make the effect replayable
+
+The example sink counts one scanned item per operation. The producer must
+assign a stable ID for the business operation. A redelivery of the same
+operation must describe the same item. Use a persistent database file
+dedicated to this example. For a shared service, enforce uniqueness in the
+shared system that commits the effect.
+
+```python
+import asyncio
+from functools import partial
+
+from delivery import record_scan
+
+
+async def count_item(message, *, database, decode):
+    operation_id, item = decode(message)
+    return await asyncio.to_thread(record_scan, database, operation_id, item)
+
+
+def scan_handler(database, decode):
+    return partial(count_item, database=database, decode=decode)
+```
+
+Pass a file path and a synchronous decoder for the application's schema.
+Validate size and type before decoding. A received AMQP DATA body can be an
+iterable of byte sections. Collect those sections under a byte limit. Handle
+VALUE and SEQUENCE bodies according to the agreed schema. Passing a generator
+as a new `ServiceBusMessage` body can raise `TypeError`.
+
+For the local drill, `record_scan` inserts the operation ID and updates
+the total in one transaction. A failed update rolls both back. Cancelling
+an await does not stop a running worker thread. Treat its outcome as unknown
+until reconciled. The example database cannot make an external API call
+atomic. For a remote effect, use an idempotency key at the destination or
+commit a durable outbox entry and arrange deduplicated delivery.
+
+## Retry and dead-letter recovery
+
+1. Inspect the reason and original destination without completing the
+   message. Record the operation ID and check the effect store. Exclude
+   unresolved conflicts from automatic replay.
+2. Correct the cause and authorize the target, transformation and retry
+   budget. Preserve required session and routing properties. Replaying a
+   topic can fan out to other subscriptions.
+3. Persist the replay intent before removing the original. Use a stable
+   transport ID across retries of that intent. When duplicate detection
+   is enabled, reusing the original ID within its window can silently drop
+   an intentional replay even when the send succeeds. Keep the business
+   operation ID stable across transport IDs.
+4. Reconcile uncertain sends and completions against durable records.
+   Confirm the replacement or durable handoff before completing the
+   original. A send and a complete are separate operations. Never empty a
+   dead-letter queue just to inspect it.
+
+The five-second receive wait in the example bounds idle waiting. Set a
+separate end-to-end deadline for the application. Exercise cancellation,
+lost locks, concurrent redelivery, dead-letter handling and shutdown on an
+authorized disposable entity before deployment.
+
+See Microsoft's [async receiver](https://learn.microsoft.com/en-us/python/api/azure-servicebus/azure.servicebus.aio.servicebusreceiver?view=azure-python),
+[async administration](https://learn.microsoft.com/en-us/python/api/azure-servicebus/azure.servicebus.aio.management.servicebusadministrationclient?view=azure-python),
+[duplicate detection](https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection)
+and [dead-letter queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues).

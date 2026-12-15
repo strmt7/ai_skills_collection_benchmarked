@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "80d521831ea4d9ac25d2b1fa02d06f5e8c56ad19",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "333a8f699b3762fcf7e171b40633e1b9d8d97d53c4998c545acb7acc1a788a54",
+    "docs/development-status.md": "46211ffd4e93085a5a5c14d4cd7dd1cf72847a2214f465bf4acc3154fc8267ef",
+    "docs/improvement-plan.md": "2d79b421bd4ecc8d323b1cce0d2c71b51e59e4e4443ad8850d22aa51ff703672",
+    "included/improved/skills/azure-servicebus-python/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/azure-servicebus-python/SKILL.md": "7237f438def3af67e1a9f13a7b0ac18f345462b22eb35ad2cdee32b155bd7d55",
+    "included/improved/skills/azure-servicebus-python/examples/check_offline.py": "959b6bf145d6db6caea8df4b47c6f073633c060752c6b98ba4f41bf83c348ec1",
+    "included/improved/skills/azure-servicebus-python/examples/delivery.py": "1a6d6734545e6fafcbc3874275c8924f3e99471301bb1f9f80bacbcd3dbc0f4c",
+    "included/improved/skills/azure-servicebus-python/examples/queue_ops.py": "d705de1bd68004b37ed300e4a74fb91bb0da37eb97d438ac36cc610955d1caad",
+    "included/improved/skills/azure-servicebus-python/provenance/original-SKILL.md": "149f024dd65077c1e0f2028e0f00779b5175a5d39521ec5cabd2273b113e5368",
+    "included/improved/skills/azure-servicebus-python/references/recovery.md": "a6889612f1a33291e791853c6a1dfb09f75b7169de2b0ebde7aa2544ad0efc9c",
+    "tests/test_servicebus_delivery.py": "644f657a70c6278299f695f453452563e0ad8208de4f76af9033d3ce95dd4321",
+    "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-servicebus-py/scripts/setup_servicebus.py": "5f982ff5bd7b7c1eef0cad121879c6351174f3caec3bcc8f4d8f4b8486175048"
+  },
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/azure-servicebus-python/SKILL.md",
+      "first_line": 1,
+      "last_line": 55,
+      "sha256": "7237f438def3af67e1a9f13a7b0ac18f345462b22eb35ad2cdee32b155bd7d55"
+    },
+    {
+      "path": "included/improved/skills/azure-servicebus-python/examples/check_offline.py",
+      "first_line": 1,
+      "last_line": 72,
+      "sha256": "959b6bf145d6db6caea8df4b47c6f073633c060752c6b98ba4f41bf83c348ec1"
+    },
+    {
+      "path": "included/improved/skills/azure-servicebus-python/examples/delivery.py",
+      "first_line": 1,
+      "last_line": 62,
+      "sha256": "1a6d6734545e6fafcbc3874275c8924f3e99471301bb1f9f80bacbcd3dbc0f4c"
+    },
+    {
+      "path": "included/improved/skills/azure-servicebus-python/examples/queue_ops.py",
+      "first_line": 1,
+      "last_line": 34,
+      "sha256": "d705de1bd68004b37ed300e4a74fb91bb0da37eb97d438ac36cc610955d1caad"
+    },
+    {
+      "path": "included/improved/skills/azure-servicebus-python/references/recovery.md",
+      "first_line": 1,
+      "last_line": 108,
+      "sha256": "a6889612f1a33291e791853c6a1dfb09f75b7169de2b0ebde7aa2544ad0efc9c"
+    },
+    {
+      "path": "tests/test_servicebus_delivery.py",
+      "first_line": 1,
+      "last_line": 110,
+      "sha256": "644f657a70c6278299f695f453452563e0ad8208de4f76af9033d3ce95dd4321"
+    },
+    {
+      "path": "included/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/azure-servicebus-py/scripts/setup_servicebus.py",
+      "first_line": 1,
+      "last_line": 370,
+      "sha256": "5f982ff5bd7b7c1eef0cad121879c6351174f3caec3bcc8f4d8f4b8486175048"
+    }
+  ],
+  "artifacts": {},
+  "scope": "All five pinned Python Service Bus resources reviewed. The maintained package covers one async non-session queue delivery, durable replay and read-only dead-letter inspection. It does not provision entities or implement a replay service.",
+  "upstream": {
+    "original": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-servicebus-py/SKILL.md",
+    "license_blob": "79656060de00aa4659ad2c276d5be8830664d544",
+    "pages": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/skills/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/azure-sdk-python/skills/azure-servicebus-py/SKILL.md",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "1a33db99737b9a29706442a4e00e2147be64dc0245035d443d42e6b43a68c705",
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/python/api/azure-servicebus/azure.servicebus.aio.management.servicebusadministrationclient?view=azure-python",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "90f701d6500a73b88d3ab8a63373ea113395b7aed5e34392fbd196b03142a3b6",
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/python/api/azure-servicebus/azure.servicebus.aio.servicebusreceiver?view=azure-python",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "497090ad56f53821ea192b871c76c113ef4aebff34aef044bf38d0fac94fb0b3",
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "df1ec21fc57032947634614023e38020c87ad687f40b9cf2b201e1dbac6dc8f5",
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues",
+        "provider": "0.9.6+catalog.portable1",
+        "native_sha256": "8e40775b18b5f37c2456c8c0ca781c6d4b7d74864c0a55b6578ccdb416bfbb17",
+        "status": 200
+      }
+    ],
+    "comparison": "The later Microsoft entrypoint still completes dead letters after printing their reason. Its other resources were not assessed at that revision.",
+    "license": "Exact upstream LICENSE bytes are retained. The catalog hash includes a normalized terminal LF."
+  },
+  "controls": {
+    "platform": "Windows x64, CPython 3.14.10",
+    "packages": {
+      "azure-servicebus": "7.15.0",
+      "azure-identity": "1.27.1",
+      "aiohttp": "3.14.5",
+      "azure-core": "1.41.0"
+    },
+    "sdk_wheel_sha256": "7d60ad0956d7d9a7b75a0dad0b9eea0d182564e48911c11af9cd47f65a1d6584",
+    "package": "python -B examples/check_offline.py",
+    "sdk_mock_tests_passed": 3,
+    "unit": "python -m pytest -q -n 0 tests/test_servicebus_delivery.py",
+    "repository_tests_passed": 19,
+    "observations": [
+      "The synchronous administration client raised TypeError in async with. The async client entered and closed with an intercepted runtime read. SDK method checks confirmed async get_queue and update_queue.",
+      "A received DATA body yielded byte sections. Passing the generator directly into ServiceBusMessage raised TypeError.",
+      "Simulated completion failure with a broad exception handler attempted abandon after complete. The maintained handler propagated the timeout. Reopening SQLite and settling a second delivery produced one inventory effect.",
+      "The SDK rejected settlement of a peeked message, a second settlement and a delivery with an expired lock. Intercepted broker actions matched complete, complete on redelivery, abandon and dead-letter.",
+      "Both guide snippets ran with substituted credentials, intercepted receive, peek, management and settlement operations. All three receiver contexts closed."
+    ]
+  },
+  "limitations": "Offline controls with the installed SDK, including version-specific internal fixtures. No live broker, credential access, management change, independent agent evaluation or performance claim."
+}
