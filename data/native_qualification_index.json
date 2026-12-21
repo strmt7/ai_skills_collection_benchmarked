@@ -4709,17 +4709,6 @@
       ]
     },
     {
-      "id": "interval-sparse-replacement",
-      "review": {
-        "path": "artifacts/research/2026-12-21/interval-sparse-replacement/review.json",
-        "sha256": "99b09658b1d73b885a51edc437f171303aa0e31a7b8b53b48b603fdf2162ff30"
-      },
-      "sources": [
-        "included/improved/skills/pydantic-partial-updates/SKILL.md",
-        "included/improved/skills/pydantic-partial-updates/examples/bounds.py"
-      ]
-    },
-    {
       "id": "make-directory-output",
       "review": {
         "path": "artifacts/research/2026-12-21/make-directory-output/review.json",
@@ -4754,7 +4743,6 @@
         "tests/fixtures/check_files_resume.py",
         "tests/fixtures/check_table_writes.py",
         "tests/fixtures/check_web_numbers.py",
-        "tests/fixtures/check_interval_state.py",
         "tests/fixtures/check_queue_publication.py"
       ]
     },
@@ -4792,7 +4780,6 @@
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
         "included/improved/skills/fastapi-router-contracts/SKILL.md",
         "included/improved/skills/fastapi-router-contracts/examples/books.py",
         "tests/fixtures/check_book_media.py"
@@ -4833,13 +4820,11 @@
         "sha256": "4daa0536efbd2b30c27ee557f88c9026b13547fd5e858fd0b72659d17f44c828"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md.json",
         "included/improved/skills/azure-eventhub-python/SKILL.md",
         "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
         "included/improved/skills/azure-eventhub-python/examples/consume.py",
         "included/improved/skills/azure-eventhub-python/references/recovery.md",
-        "tests/skill_sdk_replay.py",
         "tests/test_eventhub_delivery.py"
       ]
     },
@@ -4879,7 +4864,22 @@
         "artifacts/research/2026-12-21/skillret-diversity/scores.json",
         "artifacts/research/2026-12-21/skillret-diversity/candidate.txt"
       ]
+    },
+    {
+      "id": "interval-conditional-write",
+      "review": {
+        "path": "artifacts/research/2026-12-21/interval-conditional-write/review.json",
+        "sha256": "242daa3531191ba48caa6a94dd19fd65177b6e0f04aed9d3ed093fab46d37c6b"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md",
+        "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+        "tests/fixtures/check_interval_state.py",
+        "tests/skill_sdk_replay.py"
+      ]
     }
   ],
-  "history_sha256": "0fa260fb74bd42e0ab7050b378bb27ad15206d9f77d21dc55a9369db4488aa91"
+  "history_sha256": "c4890f7dd30b06a045a2da826e981cef3fa70247f95c3d26cc507073799d3d25"
 }

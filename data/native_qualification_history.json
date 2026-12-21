@@ -7706,6 +7706,8 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md",
+        "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
         "tests/fixtures/check_interval_state.py",
         "tests/skill_sdk_replay.py"
       ]
@@ -7771,6 +7773,7 @@
       "superseded_sources": [
         "docs/installation.md",
         "tests/fixtures/check_book_media.py",
+        "tests/fixtures/check_interval_state.py",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -7800,6 +7803,7 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -7840,6 +7844,16 @@
       "superseded_sources": [
         "docs/installation.md",
         "tests/test_package_ranking.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/event-hub-contexts/review.json",
+        "sha256": "4daa0536efbd2b30c27ee557f88c9026b13547fd5e858fd0b72659d17f44c828"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py"
       ]
     }
   ]

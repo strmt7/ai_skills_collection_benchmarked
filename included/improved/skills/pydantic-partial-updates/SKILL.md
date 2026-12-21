@@ -110,6 +110,36 @@ updates, check presence at each changed level or compare the complete
 storage representations. A parent field set cannot describe which child
 fields were supplied.
 
+## Protect concurrent changes
+
+Validation alone cannot prevent a lost update. If two writers read the
+same interval, one can save a new label and the other can silently restore
+the old label while updating an index. Carry the revision from the read
+through the final write. Never reuse revisions for the same key, even
+after deletion.
+
+The SQLite example uses this table and stores sparse JSON as UTF-8 bytes.
+
+```sql
+CREATE TABLE intervals (
+    id TEXT PRIMARY KEY NOT NULL,
+    revision INTEGER NOT NULL CHECK (typeof(revision) = 'integer' AND revision >= 0),
+    body BLOB NOT NULL CHECK (typeof(body) = 'blob')
+);
+```
+
+Call `patch_row(db, key, expected, document)` with a trusted key and the
+integer revision supplied by the reader. A missing or stale revision raises
+`RevisionConflict`, even for an empty patch. An unchanged patch returns the
+revision observed at the read and takes no write lock. A changed patch
+checks the revision again in the update. Commit the caller's transaction
+before reporting success. On failure roll back and distinguish a database
+error from a conflict. Reload and reconsider the patch before retrying.
+
+Test two connections starting at the same revision. Let one clear the
+label while the other prepares an index change. The stale write must fail.
+Read the new revision and check that a deliberate retry keeps the label null.
+
 ## Verify the result
 
 Run [the interval example](examples/bounds.py) with `python -I -B examples/bounds.py` from this directory. It uses Python 3.11+, Pydantic 2.14.4 and typing-extensions. It accepts camelCase on input and validates the merged state using Python names. The output retains the ending index while clearing the label and setting the starting index to zero.

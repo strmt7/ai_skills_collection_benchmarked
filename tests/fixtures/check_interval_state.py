@@ -3,6 +3,8 @@
 import itertools
 import json
 import runpy
+import sqlite3
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -16,6 +18,72 @@ class IntervalState(unittest.TestCase):
     def setUp(self):
         self.api = runpy.run_path(str(EXAMPLE))
         self.original = self.api["Bounds"].model_validate(ORIGINAL)
+
+    def open_store(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        path = Path(directory) / "intervals.db"
+        db = sqlite3.connect(path)
+        self.addCleanup(db.close)
+        other = sqlite3.connect(path)
+        self.addCleanup(other.close)
+        db.execute("CREATE TABLE intervals (id TEXT PRIMARY KEY, revision INTEGER NOT NULL, body BLOB NOT NULL)")
+        db.executemany(
+            "INSERT INTO intervals VALUES (?, 0, ?)", [(key, json.dumps(ORIGINAL).encode()) for key in ("a", "b")]
+        )
+        db.commit()
+        return db, other
+
+    def test_concurrent_change_between_read_and_write(self):
+        db, other = self.open_store()
+        patch = self.api["patch_row"]
+        committed = []
+
+        def interleave(sql):
+            if sql.startswith("UPDATE"):
+                with other:
+                    revision = patch(other, "a", 0, b'{"label":null}')
+                committed.append(revision)
+
+        db.set_trace_callback(interleave)
+        with self.assertRaises(self.api["RevisionConflict"]), db:
+            patch(db, "a", 0, b'{"firstIndex":1}')
+        db.set_trace_callback(None)
+        self.assertEqual(committed, [1])
+        with db:
+            self.assertEqual(patch(db, "a", 1, b'{"firstIndex":1}'), 2)
+        rows = [(key, rev, json.loads(body)) for key, rev, body in other.execute("SELECT * FROM intervals ORDER BY id")]
+        self.assertEqual(rows, [("a", 2, ORIGINAL | {"firstIndex": 1, "label": None}), ("b", 0, ORIGINAL)])
+
+    def test_stale_noop_and_rollback(self):
+        db, other = self.open_store()
+        patch = self.api["patch_row"]
+        before = db.total_changes
+        self.assertEqual(patch(db, "a", 0, b'{"enabled":false}'), 0)
+        self.assertEqual(db.total_changes, before)
+        for key, revision in (("absent", 0), ("a", 1)):
+            with self.assertRaises(self.api["RevisionConflict"]):
+                patch(db, key, revision, b"{}")
+        with self.assertRaises(ValidationError), db:
+            patch(db, "a", 0, b'{"lastIndex":4}')
+            patch(db, "a", 1, b'{"firstIndex":5}')
+        revision, body = other.execute("SELECT revision, body FROM intervals WHERE id='a'").fetchone()
+        self.assertEqual((revision, json.loads(body)), (0, ORIGINAL))
+
+    def test_revision_requires_a_distinct_integer_successor(self):
+        db, other = self.open_store()
+        patch = self.api["patch_row"]
+        for invalid in (False, 0.0, -1, 2**63):
+            with self.assertRaises(ValueError):
+                patch(db, "a", invalid, b"{}")
+        limit = 2**63 - 1
+        with db:
+            db.execute("UPDATE intervals SET revision=? WHERE id='a'", (limit - 1,))
+            self.assertEqual(patch(db, "a", limit - 1, b'{"lastIndex":7}'), limit)
+        self.assertEqual(patch(db, "a", limit, b"{}"), limit)
+        with self.assertRaises(OverflowError):
+            patch(db, "a", limit, b'{"lastIndex":8}')
+        revision, body = other.execute("SELECT revision, body FROM intervals WHERE id='a'").fetchone()
+        self.assertEqual((revision, json.loads(body)), (limit, ORIGINAL | {"lastIndex": 7}))
 
     def test_patch_preserves_presence_in_sparse_storage_and_values_in_full_output(self):
         required = {"firstIndex": 2, "lastIndex": 5, "label": None}

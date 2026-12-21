@@ -994,11 +994,11 @@
       "original_path": "included/improved/skills/pydantic-partial-updates/provenance/original-SKILL.md",
       "original_raw_sha256": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043",
       "overlay_path": "included/improved/skills/pydantic-partial-updates",
-      "overlay_sha256": "c2c307d2ea4c2a7290e2d157882465d7bae24b5e655b0f1b28920bfdcc433edc",
+      "overlay_sha256": "b808e2c1b3a4e6c40478e45bed6def511f6b69c84fe6b0473252a91911bbfab8",
       "package_file_sha256": {
         "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-        "SKILL.md": "c2c307d2ea4c2a7290e2d157882465d7bae24b5e655b0f1b28920bfdcc433edc",
-        "examples/bounds.py": "a4550ab7f2f12b90adc723ba3c966d52dc2e2b0f427914db63ca420cfa2a263f",
+        "SKILL.md": "b808e2c1b3a4e6c40478e45bed6def511f6b69c84fe6b0473252a91911bbfab8",
+        "examples/bounds.py": "7a8cadbbf56eb36c66061706e94219a5b03be9b7e20ea028fc721d8929a5f771",
         "provenance/original-SKILL.md": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043"
       },
       "performance_status": "unbenchmarked",
