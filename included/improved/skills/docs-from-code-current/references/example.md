@@ -7,6 +7,10 @@ the installed skill directory, substitute one explicit module path.
 python -I -B scripts/declarations.py MODULE.py
 ```
 
+The helper checks whether the module compiles on the selected interpreter
+without running its code. Fix syntax errors and syntax warnings first.
+Compilation cannot confirm imports, runtime behavior or public visibility.
+
 The helper lists direct module functions in order. It retains duplicate
 definitions and flags decorators. It omits type annotations and replaces
 each default with an ellipsis. It includes private definitions. Confirm

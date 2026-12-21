@@ -34,7 +34,11 @@ def declarations(path: Path) -> list[dict[str, object]]:
         raise ValueError("Source too large")
     with warnings.catch_warnings():
         warnings.simplefilter("error", SyntaxWarning)
+        # Invalid string escapes use DeprecationWarning on Python 3.11.
+        warnings.simplefilter("error", DeprecationWarning)
         tree = ast.parse(raw.decode("utf-8-sig"))
+        # Parsing alone misses duplicate arguments and misplaced control flow.
+        compile(tree, "<module>", "exec", dont_inherit=True)
     return [shape(node) for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))]
 
 
@@ -48,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         records = declarations(args.source)
-    except (OSError, ValueError, SyntaxError, SyntaxWarning, RecursionError, OverflowError):
+    except (OSError, ValueError, SyntaxError, SyntaxWarning, DeprecationWarning, RecursionError, OverflowError):
         print(json.dumps({"error": "Check file access, UTF-8, Python grammar, syntax warnings and 1 MiB limit"}))
         return 2
     print(json.dumps({"declarations": records}))

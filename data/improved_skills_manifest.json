@@ -2375,8 +2375,8 @@
       "package_file_sha256": {
         "LICENSE": "14c562ebbaab1db479665cc884db539bd8554079e5cdbc08a7deb328616abc6e",
         "provenance/original-SKILL.md": "5d14fa7f29a9e3d8b572e370052ecbd295b81c7f5ec19ac95d619b6f691a000e",
-        "references/example.md": "95560b1a2ff3463ed6363d6ebc58e0bdce84f646208d45579e9101964b7d7742",
-        "scripts/declarations.py": "46e6ebe36c564e47c71a8dc61b808c14f5822b034cf0faa0e66b4d4381a8693f",
+        "references/example.md": "f3b724c5165ed1e1b025e3706e5704fe54561a5b79efe1c0a433b256364b8e79",
+        "scripts/declarations.py": "6053dc2f59a16fb67ed92995c902c2221107fa93f235eb265f236dc55f731cd9",
         "SKILL.md": "2f5ef603e1dc7d8aa1c2cc4edcc27228578490fc5834fe8b8a6c1c646ba83b98"
       },
       "performance_status": "unbenchmarked",

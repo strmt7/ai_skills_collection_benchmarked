@@ -4521,15 +4521,25 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/docs-from-code/source.json",
-        "data/improved_skills_manifest.json",
-        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json",
         "included/improved/skills/docs-from-code-current/LICENSE",
         "included/improved/skills/docs-from-code-current/SKILL.md",
-        "included/improved/skills/docs-from-code-current/provenance/original-SKILL.md",
+        "included/improved/skills/docs-from-code-current/provenance/original-SKILL.md"
+      ]
+    },
+    {
+      "id": "documentation-helpers",
+      "review": {
+        "path": "artifacts/research/2026-12-21/documentation-helpers/review.json",
+        "sha256": "206ae92151e33a3e1a9b3625f59d0dfaf1a4af8749cc7e419e4e94729832d669"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json",
         "included/improved/skills/docs-from-code-current/references/example.md",
-        "included/improved/skills/docs-from-code-current/scripts/declarations.py"
+        "included/improved/skills/docs-from-code-current/scripts/declarations.py",
+        "tests/test_documentation_helpers.py"
       ]
     }
   ],
-  "history_sha256": "6904ca2dcf32157f2a65e80b1fb260c8592d15a87490da2567910146516f85ca"
+  "history_sha256": "dbc033efc176d0df7e492d0924c4620b5c97567bd9f1444dc70dd5dc9cf2f377"
 }

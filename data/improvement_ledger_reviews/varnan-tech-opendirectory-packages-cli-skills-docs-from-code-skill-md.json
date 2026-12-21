@@ -144,11 +144,11 @@
         },
         {
           "path": "included/improved/skills/docs-from-code-current/references/example.md",
-          "sha256": "95560b1a2ff3463ed6363d6ebc58e0bdce84f646208d45579e9101964b7d7742"
+          "sha256": "f3b724c5165ed1e1b025e3706e5704fe54561a5b79efe1c0a433b256364b8e79"
         },
         {
           "path": "included/improved/skills/docs-from-code-current/scripts/declarations.py",
-          "sha256": "46e6ebe36c564e47c71a8dc61b808c14f5822b034cf0faa0e66b4d4381a8693f"
+          "sha256": "6053dc2f59a16fb67ed92995c902c2221107fa93f235eb265f236dc55f731cd9"
         }
       ],
       "open_work": [

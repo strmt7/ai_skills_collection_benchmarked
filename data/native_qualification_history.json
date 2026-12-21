@@ -7238,6 +7238,18 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/docs-from-code/review.json",
+        "sha256": "026fae43c9f0818fbea834069f3f4054084343f947da96ff4b81f0d30efe3ba3"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json",
+        "included/improved/skills/docs-from-code-current/references/example.md",
+        "included/improved/skills/docs-from-code-current/scripts/declarations.py"
+      ]
     }
   ]
 }
