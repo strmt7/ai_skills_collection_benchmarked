@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "834a076a5a088c4d4911d0a96ad989643982769765602d864524f5b1760de9c9"
+    },
+    {
+      "path": "tests/fixtures/baseline_console.ps1",
+      "sha256": "a26722ba447f349ff1b40c0f4d9afb1cd08daba4e38c4e0bd20f147e0aa8b341"
+    },
+    {
+      "path": "tests/test_windows_baseline.py",
+      "sha256": "e56f6744efe6100141507ad3b07914c2bd40f861b836529f314d9d7a3f2f37b5"
+    },
+    {
+      "path": "tools/qualify_windows_baseline.ps1",
+      "sha256": "01ef34def99bc288bb1dc06b8b700b8683093caf4ea4bcb4b32f4c751900feec"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "a05a05d4bc9eb8d57ce502790d105791322c811d",
+  "model_invocations": 0,
+  "checks": [
+    "On the previous revision, an offline disposable Windows Sandbox with the pinned CLI, Git and Python runtimes passed anonymous discovery. A headless system session failed matched_prefix, profile_skill_addition, matched_disabled_profile_context and native_command. The command returned 0xC0000142. No request qualification or model inference followed.",
+    "Replayed this combination with a synthetic launcher fixture. Checked all 31 declared diagnostic names and confirmed two unknown names were counted without publication. All 22 launcher tests passed on Windows. Ruff and mypy passed.",
+    "Verified the disposable workers stopped. No private captures, account data or runtime files are included."
+  ],
+  "scope": "Anonymous diagnostic reporting only. A headless system session does not qualify a signed-in worker or establish why the observed checks failed."
+}

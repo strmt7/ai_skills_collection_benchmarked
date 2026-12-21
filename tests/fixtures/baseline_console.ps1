@@ -103,6 +103,12 @@ if ($args[1] -eq 'tools/qualify_trial_context.py') {
         $context.evidence_sha256=@{'native-command/observations.json'=(Get-FileHash $file).Hash.ToLowerInvariant()}
         if ($env:CASE -eq 'capture-drift') { Add-Content $file ' ' }
         if ($env:CASE -eq 'capture-invalid') { 'private-host'; exit 1 }
+        if ($env:CASE -eq 'capture-combined') {
+            $context.checks.matched_disabled_profile_context=$false
+            $context.checks.profile_skill_addition=$false
+            $context.checks.matched_prefix=$false
+            $context.checks.baseline_transport=$true
+        }
         if ($env:CASE -eq 'capture-other') { $context.checks=@{native_command=$true;'private-host'=$false} }
         $context | ConvertTo-Json -Depth 4
         exit 1

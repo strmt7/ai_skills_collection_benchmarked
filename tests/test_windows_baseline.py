@@ -153,6 +153,7 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
         "early-missing",
         "early-error",
         "capture-native",
+        "capture-combined",
         *failures,
         "capture-rpc-wrong-id",
         "capture-rpc-text-id",
@@ -250,7 +251,13 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
                 diagnostic in output and diagnostic in process.stdout and b"Request qualification was not run" in output
             )
             assert b"4294967295" not in process.stdout + process.stderr + output
+        elif case == "capture-combined":
+            labels = b"matched_prefix, profile_skill_addition, matched_disabled_profile_context, native_command"
+            assert labels in output and labels in process.stdout
+            assert b"Native command exit 0xC0000142" in output
+            assert b"Failed context checks 4" in output and b"baseline_transport" not in output
         elif case == "capture-other":
+            assert b"Failed controls include unclassified" in output
             assert b"Failed context checks 1" in output and b"Native command exit" not in output
         elif case in {"empty", "outside", "disabled"}:
             per_scope = int(case != "empty")

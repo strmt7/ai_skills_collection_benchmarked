@@ -1475,7 +1475,14 @@ alone cannot diagnose that failure. For local trials, verify both discovery
 and execution on the intended Windows x64 worker.
 
 If the anonymous context fails, request qualification stops. The job reports the
-number of failed checks. A failed native command with a process result can
+number of failed checks and their recognized names. Unknown names appear
+as `unclassified` to avoid publishing private text. Inspect all failures
+before retrying. For example, `matched_prefix` means the baseline and
+intervention histories differ before the final user turn. A simultaneous
+`native_command` failure requires separate investigation. Keep the raw
+requests and command output on the worker.
+
+A failed native command with a process result can
 report a Windows exit code. An RPC failure can occur before a process returns
 a status. The job checks the response ID and prints only a fixed category.
 The pinned client's [request processor](https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/app-server/src/request_processors/command_exec_processor.rs)

@@ -47,6 +47,28 @@ function Assert-AnonymousEvidence($record) {
     throw 'Invalid anonymous client evidence'
   }
 }
+function Get-ContextFailures($checks) {
+  # Only emit locally declared labels. A report key can contain arbitrary private text.
+  $known = @(
+    'declared_specification', 'explicit_git_initialization', 'git_identity_unchanged'
+    foreach ($condition in 'positive', 'baseline', 'intervention', 'profile-skill-present', 'profile-skill-disabled') {
+      foreach ($stage in 'transport', 'process', 'markers') { "${condition}_$stage" }
+    }
+    'matched_prefix', 'matched_request_options', 'profile_skill_fixture'
+    'profile_skill_addition', 'matched_disabled_profile_context', 'declared_intervention_only'
+    'host_countercontrol', 'native_command', 'native_cleanup', 'model_free_methods'
+    'declared_probe', 'declared_command_only', 'sources_unchanged'
+  )
+  $failed = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+  foreach ($entry in $checks.GetEnumerator()) {
+    if ($entry.Value -isnot [bool]) { throw 'Invalid context control' }
+    if (!$entry.Value) { [void]$failed.Add($entry.Key) }
+  }
+  foreach ($label in $known) {
+    if ($failed.Remove($label)) { $label }
+  }
+  foreach ($unused in $failed) { 'unclassified' }
+}
 function Get-NativeDiagnostic($context) {
   $name = 'native-command/observations.json'
   $bytes = [IO.File]::ReadAllBytes((Join-Path $output $name))
@@ -212,16 +234,14 @@ try {
   Assert-AnonymousEvidence $context
   if ($context.checks -isnot [System.Collections.IDictionary] -or
       $context.checks.native_command -isnot [bool]) { throw 'Missing context controls' }
-  $failed = 0
-  foreach ($passed in $context.checks.psbase.Values) {
-    if ($passed -isnot [bool]) { throw 'Invalid context control' }
-    if (!$passed) { $failed++ }
-  }
+  $failures = @(Get-ContextFailures $context.checks)
+  $failed = $failures.Count
   if ($context.ok -ne ($failed -eq 0) -or $context.ok -ne ($captureStatus -eq 0)) {
     throw 'Contradictory context controls'
   }
   if ($failed) {
     $summary = @("## Windows baseline stopped", "Failed context checks $failed. Request qualification was not run.")
+    $summary += "Failed controls include $($failures -join ', ')"
     if (!$context.checks.native_command) { $summary += Get-NativeDiagnostic $context }
     Write-Host ($summary[1..($summary.Count - 1)] -join " ")
     if ($Hosted) { $summary -join "`n`n" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY }

@@ -4795,7 +4795,16 @@
         "sha256": "3a15978e1148196ae0a7be9fbccb4879da2ee17023c9e1dbf9480f23dc1e1c6c"
       },
       "sources": [
-        ".github/workflows/windows-baseline.yml",
+        ".github/workflows/windows-baseline.yml"
+      ]
+    },
+    {
+      "id": "windows-context-diagnostics",
+      "review": {
+        "path": "artifacts/research/2026-12-21/windows-context-diagnostics/review.json",
+        "sha256": "febdc6e941f3859d59ca0b677e66532531b8da44cffde7e56b5cf55091d78933"
+      },
+      "sources": [
         "docs/native-benchmark-controller.md",
         "tests/fixtures/baseline_console.ps1",
         "tests/test_windows_baseline.py",
@@ -4803,5 +4812,5 @@
       ]
     }
   ],
-  "history_sha256": "246340951b31f1897d4c9491a6ddf697209bf4c46afdbb8d072a430b24389622"
+  "history_sha256": "63a6c340d0651332ce5ad5061a56a476266078487df0cd64322443fe7747671c"
 }
