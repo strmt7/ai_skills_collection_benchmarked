@@ -134,9 +134,11 @@ runs include these downloads once per workflow.
 To update a tool, verify the release digest and rerun the affected tests before
 changing its version and hash together.
 
-The replay checks source and packaged charts, synthetic Prometheus rule tests
-and three log pipelines using standard input. It starts no services and
-contacts no cluster. Loki metric queries need a separate Loki instance.
+The Helm replay checks source charts and packages, including upgrade identity,
+Service routing across releases and named ports. The other monitoring examples
+exercise synthetic Prometheus rules and three log pipelines using standard input.
+The replay starts no services and contacts no cluster. Loki metric queries need
+a separate Loki instance.
 
 Run `python -B tests/skill_cli_replay.py InfrastructureExample -v` to check
 Terraform and OpenTofu separately from the monitoring examples. Each tool

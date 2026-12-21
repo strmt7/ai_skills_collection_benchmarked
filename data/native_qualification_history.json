@@ -7426,6 +7426,17 @@
         "tests/fixtures/baseline_console.ps1",
         "tests/test_windows_baseline.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/allocation-validation/review.json",
+        "sha256": "d73692c68a2858459585c798ed83c33ca37a197c3a9148365ebd08a5bcf435d3"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development.md",
+        "tests/skill_cli_replay.py"
+      ]
     }
   ]
 }

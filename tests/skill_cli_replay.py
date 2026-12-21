@@ -14,6 +14,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -285,23 +286,71 @@ class NativeExamples(Replay):
             self.assertEqual(sorted(output.decode().splitlines()), lines)
 
     def test_helm(self) -> None:
-        chart = SKILLS / "helm-generator-current/references/sample"
+        fixtures = (
+            (SKILLS / "helm-generator-current/references/sample", self.check_render),
+            (SKILLS / "helm-validator-current/references/routing", self.check_routing),
+        )
         for version, digest in HELM.items():
             with self.subTest(version=version):
                 tool = install(
                     self.root, f"https://get.helm.sh/helm-v{version}-linux-amd64.tar.gz", digest, "linux-amd64/helm"
                 )
-                self.invoke(tool, "lint", "--strict", chart)
-                self.invoke(tool, "package", chart)
-                archive = self.root / "sample-0.1.0.tgz"
-                with tarfile.open(archive) as bundle:
-                    self.assertCountEqual(
-                        bundle.getnames(),
-                        [p.relative_to(chart.parent).as_posix() for p in chart.rglob("*") if p.is_file()],
-                    )
-                for source in (chart, archive):
-                    self.check_render(tool, source)
-                archive.unlink()
+                for chart, check in fixtures:
+                    with self.subTest(chart=chart.name):
+                        self.invoke(tool, "lint", "--strict", chart)
+                        self.invoke(tool, "package", chart)
+                        archive = self.root / f"{chart.name}-0.1.0.tgz"
+                        with tarfile.open(archive) as bundle:
+                            self.assertCountEqual(
+                                bundle.getnames(),
+                                [p.relative_to(chart.parent).as_posix() for p in chart.rglob("*") if p.is_file()],
+                            )
+                        for source in (chart, archive):
+                            check(tool, source)
+                        archive.unlink()
+
+    def check_routing(self, tool: Path, chart: Path) -> None:
+        def render(release: str, *args: str) -> tuple[dict[str, Any], dict[str, Any]]:
+            raw = self.invoke(tool, "template", release, chart, *args)
+            resources = list(yaml.safe_load_all(raw))
+            self.assertCountEqual([doc["kind"] for doc in resources], ["Deployment", "Service"])
+            by_kind = {doc["kind"]: doc for doc in resources}
+            return by_kind["Deployment"], by_kind["Service"]
+
+        current, service = render("blue")
+        other, peer = render("green")
+        upgraded, updated = render(
+            "blue", "--is-upgrade", "--set-string", "imageTag=2.0", "--set", "containerPort=9090"
+        )
+        for before, after in ((current, upgraded), (service, updated)):
+            self.assertEqual(before["metadata"]["name"], after["metadata"]["name"])
+            self.assertEqual(before["spec"]["selector"], after["spec"]["selector"])
+        self.assertNotEqual(service["metadata"]["name"], peer["metadata"]["name"])
+        self.assertNotEqual(current["metadata"]["name"], other["metadata"]["name"])
+        for deployment, endpoint, neighbor, version, port in [
+            (current, service, other, "1.0", 8080),
+            (other, peer, current, "1.0", 8080),
+            (upgraded, updated, other, "2.0", 9090),
+        ]:
+            template = deployment["spec"]["template"]
+            labels = template["metadata"]["labels"]
+            self.assertEqual(labels["app.kubernetes.io/version"], version)
+            foreign = neighbor["spec"]["template"]["metadata"]["labels"]
+            for selector in (deployment["spec"]["selector"]["matchLabels"], endpoint["spec"]["selector"]):
+                self.assertTrue(selector)
+                self.assertLessEqual(selector.items(), labels.items())
+                self.assertFalse(selector.items() <= foreign.items())
+            (listener,) = endpoint["spec"]["ports"]
+            self.assertEqual(listener["port"], 80)
+            (container,) = template["spec"]["containers"]
+            self.assertEqual(container["image"], f"example.invalid/api:{version}")
+            matches = [
+                entry["containerPort"]
+                for entry in container["ports"]
+                if entry["name"] == listener["targetPort"] and entry["protocol"] == listener["protocol"]
+            ]
+            self.assertEqual(matches, [port])
+        self.invoke(tool, "template", "blue", chart, "--set", "containerPort=65536", status=1, diagnostic=b"schema")
 
     def check_render(self, tool: Path, chart: Path) -> None:
         command = (tool, "template", "demo", chart)

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: routing
+description: Local render fixture for checking Service and Deployment relationships
+version: 0.1.0
+type: application

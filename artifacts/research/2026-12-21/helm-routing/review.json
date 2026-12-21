@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/helm-routing/source.json",
+      "sha256": "b00c0428b82a248134a0f9eb9c5b998a998c082ac1943c60341d57f21a239f9c"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "f18bb24718e86538c5ef16095faef4800fe87feece7a26ee93717b1bea47b59b"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-helm-validator-skill-md.json",
+      "sha256": "d3a145064f23be7ebb9c407738ff33df7dff43093a7c7b7340a743ba93326c83"
+    },
+    {
+      "path": "docs/development.md",
+      "sha256": "f7f6c4fe515a5364a7bd64b94e52c7eeb0155bdcfc139f76b774029c60b14ee6"
+    },
+    {
+      "path": "included/improved/skills/helm-validator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/helm-validator-current/NOTICE.md",
+      "sha256": "0d69525dde45b6fd22a0175cf00bbfd4e6feac7cbc017632132d0facda2d800d"
+    },
+    {
+      "path": "included/improved/skills/helm-validator-current/SKILL.md",
+      "sha256": "c8b41168f94e83c00da60d3c18f4c2e12cdcb64068bbdc384028586b4ff91e93"
+    },
+    {
+      "path": "included/improved/skills/helm-validator-current/provenance/original-SKILL.md",
+      "sha256": "88a00dc66996b57b38bf13f813b0ccc8048c783a4cd8fb7b38f9f024ffc2046e"
+    },
+    {
+      "path": "included/improved/skills/helm-validator-current/references/routing/Chart.yaml",
+      "sha256": "305c4cba5b581bf56e820e7ffdbbf4905374d0afb6216d1ae44cbd1e6c2dce57"
+    },
+    {
+      "path": "included/improved/skills/helm-validator-current/references/routing/templates/_helpers.tpl",
+      "sha256": "ad64b583f95dce88dc2f6ceef0cd80f8b8164900182af56f365d9cea5df9f36f"
+    },
+    {
+      "path": "included/improved/skills/helm-validator-current/references/routing/templates/service.yaml",
+      "sha256": "28aaf09caec1b305ced92097057bca55a1ac9b22c3258c8b3046392b37f315ec"
+    },
+    {
+      "path": "included/improved/skills/helm-validator-current/references/routing/templates/workload.yaml",
+      "sha256": "1caeb619e98bce552927b8b13cbec93280390e553d027a0b163bb31a3c6f027f"
+    },
+    {
+      "path": "included/improved/skills/helm-validator-current/references/routing/values.schema.json",
+      "sha256": "d8b456f571bb4f119335516916170476b154d3a9e8aa9738f850c8370a26051f"
+    },
+    {
+      "path": "included/improved/skills/helm-validator-current/references/routing/values.yaml",
+      "sha256": "567629e68150b977821c37b8c069129933fa8d3afed4739d428d36d74343ace4"
+    },
+    {
+      "path": "included/improved/skills/helm-validator-current/references/validation.md",
+      "sha256": "4485e69b70d5638cf5952f1514295ad861863b5be4f9f52e89d0a85f3b2f2b79"
+    },
+    {
+      "path": "tests/skill_cli_replay.py",
+      "sha256": "732e893e21a2fddac1dadde71de4954e41e33adc4d2322e8f8ed2998d9d71b05"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "15b2bb7dc9b935c292a1a85470ef51b22a088641",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 121,
+    "files": 793,
+    "queries": [
+      {
+        "query": "Validate a Helm chart",
+        "first_three": [
+          "helm-validator-current",
+          "helm-generator-current",
+          "terraform-validator-current"
+        ]
+      },
+      {
+        "query": "Review Helm upgrade selectors",
+        "first_three": [
+          "helm-generator-current",
+          "helm-validator-current",
+          "terraform-generator-current"
+        ]
+      },
+      {
+        "query": "Troubleshoot Kubernetes Service routing",
+        "first_three": [
+          "helm-validator-current",
+          "azure-eventhub-python",
+          "helm-generator-current"
+        ]
+      },
+      {
+        "query": "Check rendered chart values",
+        "first_three": [
+          "helm-generator-current",
+          "helm-validator-current",
+          "wiki-llms-index"
+        ]
+      },
+      {
+        "query": "Diagnose Helm template errors",
+        "first_three": [
+          "helm-validator-current",
+          "helm-generator-current",
+          "promql-validator-current"
+        ]
+      }
+    ]
+  },
+  "linux_amd64_archive_sha256": {
+    "helm_3.22.2": "ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd",
+    "helm_4.3.3": "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
+  },
+  "checks": [
+    "Verified the pinned Git object identities for 31 catalog files and the Apache license. Confirmed five final-newline differences against upstream blobs. Compared the newer ignore file separately. Excluded upstream regression fixtures from the new functional example.",
+    "Helm 3.22.2 and 4.3.3 passed the chart replay. Ran the guide commands and compared the parsed install and upgrade objects from the source chart and the packaged archive. Confirmed rejection of an out-of-range port.",
+    "On each Helm version, strict lint passed five isolated mutations that the relationship checks rejected. The cases changed a target port, protocol, release selector, Deployment selector or upgrade resource name.",
+    "Verified the manifest, ledger and both installation layouts. The portable preflight covered 121 skills. Three exploratory searches ranked this guide first and two ranked it second. The queries were written after the guide."
+  ],
+  "scope": "Local chart rendering and package checks only. No cluster, admission check, live rollout or independent agent performance measurement."
+}

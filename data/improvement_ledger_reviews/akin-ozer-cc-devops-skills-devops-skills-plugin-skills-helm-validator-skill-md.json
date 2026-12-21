@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "78a528f4ce2724bcbaa0b25b5eba50a6588093e8763b4ce3418ce5fb59129f8d",
+    "skill_file_sha256": "88a00dc66996b57b38bf13f813b0ccc8048c783a4cd8fb7b38f9f024ffc2046e"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/helm-routing/source.json",
+          "sha256": "b00c0428b82a248134a0f9eb9c5b998a998c082ac1943c60341d57f21a239f9c"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".gitignore": {
+          "sha256": "69f52fb971ec5e4e708f3658c57502d767bbd8a7ad37999340b0ff21df9ff638",
+          "status": "reviewed",
+          "review_scope": "Compared the ignore file revision. Keep temporary rendering and package outputs separate from source inputs."
+        },
+        "SKILL.md": {
+          "sha256": "88a00dc66996b57b38bf13f813b0ccc8048c783a4cd8fb7b38f9f024ffc2046e",
+          "status": "reviewed",
+          "review_scope": "Reviewed lint and template stages. Compare installed identities, upgrade output and two independent releases."
+        },
+        "assets/.helmignore": {
+          "sha256": "4d15d785364835864754ae13a614d6a1cb1ef0109abe4817693c93f25e40813a",
+          "status": "reviewed",
+          "review_scope": "Checked chart package ignore guidance. Verify actual archive contents as well as local renders."
+        },
+        "assets/.yamllint": {
+          "sha256": "940c8a3cdb86e2b823b6fa29a9bd214e3404bdd744e887f117f4fb62d4c5f649",
+          "status": "reviewed",
+          "review_scope": "Reviewed YAML lint settings. Parse rendered objects before checking cross-resource relationships."
+        },
+        "assets/values.schema.json": {
+          "sha256": "a71ff619e6371ae5bd5e9679e9508c1c1544bacdb53fee5206d701d13ebfbf22",
+          "status": "reviewed",
+          "review_scope": "Reviewed the example schema. Use chart-specific constraints and exercise invalid port values."
+        },
+        "references/helm_best_practices.md": {
+          "sha256": "bb3ad9d42247fbc7caa02b911e4abf8126671ca3c10652b0e11b2b8257f0c9b4",
+          "status": "reviewed",
+          "review_scope": "Checked helper and chart structure guidance. Test packaged and unpackaged inputs independently."
+        },
+        "references/k8s_best_practices.md": {
+          "sha256": "7938e31bce2625df1e3a797a36aec44c16d366c303d7a480b358424ace647188",
+          "status": "reviewed",
+          "review_scope": "Reviewed the exact label match guidance. Equality selectors require a matching subset of Pod labels. Additional labels can change without altering selector identity."
+        },
+        "references/template_functions.md": {
+          "sha256": "c11c135f4bba86136c1f7b4fb7babd1cb4716f4e31cf0bd08892fe6f7c2006b1",
+          "status": "reviewed",
+          "review_scope": "Reviewed string and type handling. Preserve a dotted version as a string and verify the resulting image and Pod labels."
+        },
+        "scripts/detect_crd.py": {
+          "sha256": "341114d30fe1db46c3ed76c349eb1c14745db8ebec992ca88ae150e41df5ecb2",
+          "status": "reviewed",
+          "review_scope": "Reviewed raw-template detection and resource classification. Recognizing an API group alone cannot validate a custom resource against its installed schema."
+        },
+        "scripts/detect_crd_wrapper.sh": {
+          "sha256": "96b5d4d767f848945906133e59e84fc58f15407335a8bc8b63e87e7ae4bd0d57",
+          "status": "reviewed",
+          "review_scope": "Reviewed temporary parser setup. Reuse the existing pinned YAML parser for the functional replay."
+        },
+        "scripts/generate_helpers.sh": {
+          "sha256": "ee5eadcc4e485ad2c49af3bb47c8987a6d011dc81c798e4ee829a02e30adb0a1",
+          "status": "reviewed",
+          "review_scope": "Checked the helper generator naming and selector conventions. Keep mutable version labels out of the selector."
+        },
+        "scripts/setup_tools.sh": {
+          "sha256": "3dcd7bd20004104443bde7cb2524cd11621e0e38bd7df4d07024239516026a2a",
+          "status": "reviewed",
+          "review_scope": "Verified setup script identity only. Used the shared digest-checked Helm archive installer."
+        },
+        "scripts/validate_chart_structure.sh": {
+          "sha256": "7e5996706a6d678a1a588782380eb00bf68f2ce972c859b1f98cf7d22c857dec",
+          "status": "reviewed",
+          "review_scope": "Reviewed the structural checks. Verify cross-object relationships after successful chart linting."
+        },
+        "test/test-crd-chart/.helmignore": {
+          "sha256": "c688a008481fea4fcd963ce5db04d77980584adfa73f58345718541567b3687a",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-crd-chart/Chart.yaml": {
+          "sha256": "c2ab05654603e7601e1d06c99a4013216fa2043822748c2da698cc42c47623e6",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-crd-chart/README.md": {
+          "sha256": "766c11157099fa89ba9396d16e18eef021ebd51d1164004cb6ce88f05e2fa86a",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-crd-chart/templates/NOTES.txt": {
+          "sha256": "d079be9470b21e172ad603551fa62371d069dd94b645e0b070ca0dc6a0021e8c",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-crd-chart/templates/_helpers.tpl": {
+          "sha256": "0a3d2c3a604b4556f98b71298f6eacf83dbea7417ac85368865761530a4c443a",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-crd-chart/templates/certificate.yaml": {
+          "sha256": "3dd70e1459ef3133233f1b1a09fc7933a92aded72c9b7a208f329020bf8e93bf",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-crd-chart/templates/servicemonitor.yaml": {
+          "sha256": "5ced01ecd30ca013285e08d2f3aa9fa60b2ebed4b8773ad25682f552787744f3",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-crd-chart/values.yaml": {
+          "sha256": "2bf48fd7216319072e9fc420d281ffc45ec73b85a703a4d37b72ae53d8a66f2d",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-workload-chart/.helmignore": {
+          "sha256": "c688a008481fea4fcd963ce5db04d77980584adfa73f58345718541567b3687a",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-workload-chart/Chart.yaml": {
+          "sha256": "b5c1ac750e8136520a0e1a5fde15a5103719df9a092f25f8000ed784bd48f0dd",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-workload-chart/README.md": {
+          "sha256": "b5679452af4fa06e38cf1fa45a0fd81c809e00aa4c8afe9958250611c075073a",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-workload-chart/templates/NOTES.txt": {
+          "sha256": "9d72d6d041d68dc688da96cec247d006f1cbf80dc22f6ae3d425119005407042",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-workload-chart/templates/_helpers.tpl": {
+          "sha256": "0172157265dfdb5515df1427b9a8cb7dd11566d6e55fd1b4be03bda78591de44",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-workload-chart/templates/deployment.yaml": {
+          "sha256": "47b733c37a801f527f81019f8c355e2c30345a12676893d719718fec54e1e72c",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-workload-chart/values-pinned-tag.yaml": {
+          "sha256": "48d6ee0630514e6c790ba05c76b571cc4fde79652174beb0699c7fcf77246395",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test-workload-chart/values.yaml": {
+          "sha256": "7f05a33825075632c6bb4abd5566fa291500c025d5f93bad4f671a30f280c106",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test_regression.sh": {
+          "sha256": "addd196a7aa3bc7729f9812de219bbf9a43833f5bbfe0270259dcd1e945e7c8d",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        },
+        "test/test_stage9_workload.sh": {
+          "sha256": "48ee04b574f369d4694e655d503ef2a7f088fe8946cf5116e0cc95889e8b1beb",
+          "status": "reviewed",
+          "review_scope": "Verified upstream test resource identity only. Excluded its contents from the independent routing fixture."
+        }
+      },
+      "scope": "Compared 31 catalog resources with the recorded revision. Tested package contents, Service routing and upgrade identity on Helm 3 and Helm 4. No independent agent outcome."
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/helm-validator-current/SKILL.md",
+          "sha256": "c8b41168f94e83c00da60d3c18f4c2e12cdcb64068bbdc384028586b4ff91e93"
+        },
+        {
+          "path": "included/improved/skills/helm-validator-current/references/validation.md",
+          "sha256": "4485e69b70d5638cf5952f1514295ad861863b5be4f9f52e89d0a85f3b2f2b79"
+        },
+        {
+          "path": "included/improved/skills/helm-validator-current/references/routing/Chart.yaml",
+          "sha256": "305c4cba5b581bf56e820e7ffdbbf4905374d0afb6216d1ae44cbd1e6c2dce57"
+        },
+        {
+          "path": "included/improved/skills/helm-validator-current/references/routing/templates/_helpers.tpl",
+          "sha256": "ad64b583f95dce88dc2f6ceef0cd80f8b8164900182af56f365d9cea5df9f36f"
+        },
+        {
+          "path": "included/improved/skills/helm-validator-current/references/routing/templates/service.yaml",
+          "sha256": "28aaf09caec1b305ced92097057bca55a1ac9b22c3258c8b3046392b37f315ec"
+        },
+        {
+          "path": "included/improved/skills/helm-validator-current/references/routing/templates/workload.yaml",
+          "sha256": "1caeb619e98bce552927b8b13cbec93280390e553d027a0b163bb31a3c6f027f"
+        },
+        {
+          "path": "included/improved/skills/helm-validator-current/references/routing/values.schema.json",
+          "sha256": "d8b456f571bb4f119335516916170476b154d3a9e8aa9738f850c8370a26051f"
+        },
+        {
+          "path": "included/improved/skills/helm-validator-current/references/routing/values.yaml",
+          "sha256": "567629e68150b977821c37b8c069129933fa8d3afed4739d428d36d74343ace4"
+        }
+      ],
+      "open_work": [
+        "Evaluate chart review on independent release histories and cluster-specific APIs."
+      ]
+    }
+  }
+}

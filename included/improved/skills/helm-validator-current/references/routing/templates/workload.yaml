@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-api
+spec:
+  selector:
+    matchLabels:
+      {{- include "routing.selector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "routing.selector" . | nindent 8 }}
+        app.kubernetes.io/version: {{ .Values.imageTag | quote }}
+    spec:
+      containers:
+        - name: api
+          image: {{ printf "example.invalid/api:%s" .Values.imageTag | quote }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.containerPort }}
+              protocol: TCP

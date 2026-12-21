@@ -4683,17 +4683,14 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/allocation-validation/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-terraform-validator-skill-md.json",
-        "docs/development.md",
         "included/improved/skills/terraform-validator-current/LICENSE",
         "included/improved/skills/terraform-validator-current/NOTICE.md",
         "included/improved/skills/terraform-validator-current/SKILL.md",
         "included/improved/skills/terraform-validator-current/provenance/original-SKILL.md",
         "included/improved/skills/terraform-validator-current/references/sample/example.tfvars.json",
         "included/improved/skills/terraform-validator-current/references/sample/main.tf",
-        "included/improved/skills/terraform-validator-current/references/validation.md",
-        "tests/skill_cli_replay.py"
+        "included/improved/skills/terraform-validator-current/references/validation.md"
       ]
     },
     {
@@ -4709,7 +4706,32 @@
         "tests/test_windows_baseline.py",
         "tools/qualify_windows_baseline.ps1"
       ]
+    },
+    {
+      "id": "helm-routing",
+      "review": {
+        "path": "artifacts/research/2026-12-21/helm-routing/review.json",
+        "sha256": "08a19b274dd64f5ced8d25638f1ca4bd9924879e373520a681d513e7a5f1ec29"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/helm-routing/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-helm-validator-skill-md.json",
+        "docs/development.md",
+        "included/improved/skills/helm-validator-current/LICENSE",
+        "included/improved/skills/helm-validator-current/NOTICE.md",
+        "included/improved/skills/helm-validator-current/SKILL.md",
+        "included/improved/skills/helm-validator-current/provenance/original-SKILL.md",
+        "included/improved/skills/helm-validator-current/references/routing/Chart.yaml",
+        "included/improved/skills/helm-validator-current/references/routing/templates/_helpers.tpl",
+        "included/improved/skills/helm-validator-current/references/routing/templates/service.yaml",
+        "included/improved/skills/helm-validator-current/references/routing/templates/workload.yaml",
+        "included/improved/skills/helm-validator-current/references/routing/values.schema.json",
+        "included/improved/skills/helm-validator-current/references/routing/values.yaml",
+        "included/improved/skills/helm-validator-current/references/validation.md",
+        "tests/skill_cli_replay.py"
+      ]
     }
   ],
-  "history_sha256": "cb0b28fd1fc5eaab036da5ed457caa9b5aee1bb4dd11a52214f81decf468f32c"
+  "history_sha256": "8834f4a90a44ac8cc94154b208398c889cd2e25cb181b202e8b5b59c4c96b911"
 }
