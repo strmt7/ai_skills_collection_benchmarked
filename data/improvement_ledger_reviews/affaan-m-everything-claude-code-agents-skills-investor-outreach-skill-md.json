@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "ce34d720cdc3765f4d988aa53e3579a9e5eed068d058e21303254efb05f0ad14",
+    "skill_file_sha256": "592568dae2182091e66505ad2eab2a1316ab17b461aa483723ebbb12e3d5f254"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/investor-writing/investor-outreach.json",
+          "sha256": "111a93a71c84d4ef04c79ed87a0e43ecb5ce767b4ca9f7c74aa61e8afb1f7bc9"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "592568dae2182091e66505ad2eab2a1316ab17b461aa483723ebbb12e3d5f254",
+          "status": "reviewed",
+          "review_scope": "Reviewed cold and warm messages, sender voice, personalization sources, follow-up timing and post-meeting checks. The revision separates forwardable and private text, handles missing payment evidence, and respects prior contact decisions without automated follow-ups."
+        },
+        "agents/openai.yaml": {
+          "sha256": "fc8a54221ccdbd5a6b16704b144d611c37eeec2205056db78c3e00fe77ea2d1f",
+          "status": "reviewed",
+          "review_scope": "Checked the original client display name, color, prompt, activation setting and skill alias. The portable revision uses its own name and description without requiring a client-specific activation policy."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/investor-outreach-current/SKILL.md",
+          "sha256": "422e3912dc5ccbf160b21f4008b8d32fb8fd84dff9662c183b34a1e8c53f6d33"
+        },
+        {
+          "path": "included/improved/skills/investor-outreach-current/references/introduction.md",
+          "sha256": "dbd8609c76d36c5edf7f31f0a3369a1f234815a5547249fdee7a670bd296aac1"
+        }
+      ],
+      "open_work": [
+        "Evaluate relevance and confidentiality on independent outreach drafts."
+      ]
+    }
+  }
+}

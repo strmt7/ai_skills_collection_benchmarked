@@ -1,0 +1,12 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/investor-outreach",
+  "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "unchanged_git_blobs": {
+    "SKILL.md": "c8e28e0dd1b9ff2a850e09296acfe83a13c55c51",
+    "agents/openai.yaml": "8181eaa14a2e7c659a0740fb6eaa1e4213a75009",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Reviewed cold and warm messages, sender voice, personalization sources, follow-up timing and post-meeting checks. The revision separates forwardable and private text, handles missing payment evidence, and respects prior contact decisions without automated follow-ups."
+}

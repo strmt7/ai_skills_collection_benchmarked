@@ -4363,7 +4363,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/mcp-stock/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-mcp-server-patterns-skill-md.json",
         "included/improved/skills/mcp-server-patterns-current/LICENSE",
         "included/improved/skills/mcp-server-patterns-current/SKILL.md",
@@ -4401,7 +4400,29 @@
         "tests/test_audit_trial_partitions.py",
         "tools/audit_trial_partitions.py"
       ]
+    },
+    {
+      "id": "investor-writing",
+      "review": {
+        "path": "artifacts/research/2026-12-21/investor-writing/review.json",
+        "sha256": "df721780c4d0833a592e8fd3f687e068bfd6c24a405385d12f7ce23db6b88917"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/investor-writing/investor-materials.json",
+        "artifacts/research/2026-12-21/investor-writing/investor-outreach.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-investor-materials-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-investor-outreach-skill-md.json",
+        "included/improved/skills/investor-materials-current/LICENSE",
+        "included/improved/skills/investor-materials-current/SKILL.md",
+        "included/improved/skills/investor-materials-current/provenance/original-SKILL.md",
+        "included/improved/skills/investor-materials-current/references/reconciliation.md",
+        "included/improved/skills/investor-outreach-current/LICENSE",
+        "included/improved/skills/investor-outreach-current/SKILL.md",
+        "included/improved/skills/investor-outreach-current/provenance/original-SKILL.md",
+        "included/improved/skills/investor-outreach-current/references/introduction.md"
+      ]
     }
   ],
-  "history_sha256": "55e03e1010eb6cc6a99dc8ea1874f7453fd01e965b511552dca2e1e1754b213a"
+  "history_sha256": "af486a465876d5086a439488753be271dee83ad4704466a52562d5a229fce06d"
 }

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/investor-writing/investor-materials.json",
+      "sha256": "6021262cbb3aa3a3b2bc07603ba7d2d9ce660849852cf7d288f0132fd7fe63c0"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/investor-writing/investor-outreach.json",
+      "sha256": "111a93a71c84d4ef04c79ed87a0e43ecb5ce767b4ca9f7c74aa61e8afb1f7bc9"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "c5a223a8e57cefa0c2996e27db02b5011a1a41c056ba2db644e14bceb1337f04"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-investor-materials-skill-md.json",
+      "sha256": "1013b4c867f410be24d384b89fa0696cf71f72755e18f0cc0bc83944fd9992eb"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-investor-outreach-skill-md.json",
+      "sha256": "ba4bfc7c4d116ea2096a10f7cc0811c19a7d78f589701a8df6545eae38714954"
+    },
+    {
+      "path": "included/improved/skills/investor-materials-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/investor-materials-current/SKILL.md",
+      "sha256": "24f85a0f3af34556034bceca5711843137d3b1d589b73b3251224487075f38a7"
+    },
+    {
+      "path": "included/improved/skills/investor-materials-current/provenance/original-SKILL.md",
+      "sha256": "11797289d40f893053fee569b9a5922222d35f931e7bc38ba9268845a29cc164"
+    },
+    {
+      "path": "included/improved/skills/investor-materials-current/references/reconciliation.md",
+      "sha256": "047c82277940a8673196bd2cde70c4d9c6618f79c8b6d9e0f8450a22647c246e"
+    },
+    {
+      "path": "included/improved/skills/investor-outreach-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/investor-outreach-current/SKILL.md",
+      "sha256": "422e3912dc5ccbf160b21f4008b8d32fb8fd84dff9662c183b34a1e8c53f6d33"
+    },
+    {
+      "path": "included/improved/skills/investor-outreach-current/provenance/original-SKILL.md",
+      "sha256": "592568dae2182091e66505ad2eab2a1316ab17b461aa483723ebbb12e3d5f254"
+    },
+    {
+      "path": "included/improved/skills/investor-outreach-current/references/introduction.md",
+      "sha256": "dbd8609c76d36c5edf7f31f0a3369a1f234815a5547249fdee7a670bd296aac1"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "5f1afe047741634cc1af9bb4e407e4e498bb3bc7",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 106,
+    "files": 684,
+    "queries": [
+      {
+        "query": "Reconcile investor pitch deck and fundraising memo",
+        "first_three": [
+          "investor-materials-current",
+          "investor-outreach-current",
+          "deep-research-current"
+        ]
+      },
+      {
+        "query": "Write a cold investor email",
+        "first_three": [
+          "investor-outreach-current",
+          "investor-materials-current",
+          "support-address-review"
+        ]
+      },
+      {
+        "query": "Prepare a forwardable introduction for an investor",
+        "first_three": [
+          "investor-outreach-current",
+          "investor-materials-current",
+          "support-account-brief"
+        ]
+      },
+      {
+        "query": "Draft an accelerator application",
+        "first_three": [
+          "investor-materials-current",
+          "webapp-testing-current",
+          "api-design-current"
+        ]
+      },
+      {
+        "query": "Check use of funds against the milestone plan",
+        "first_three": [
+          "investor-materials-current",
+          "support-outreach-plan",
+          "content-engine-current"
+        ]
+      },
+      {
+        "query": "Draft a post meeting follow-up for a venture fund",
+        "first_three": [
+          "investor-outreach-current",
+          "article-writing-current",
+          "market-research-current"
+        ]
+      }
+    ]
+  },
+  "checks": [
+    "Verified the pinned upstream license, two skill documents and two client configuration files against Git blob identities. The same paths had identical blobs on the compared revision.",
+    "Compared both originals against upstream bytes. Validated the improvement ledger and maintained skill manifest.",
+    "Recomputed the fictional cohort totals, rounded percentages and remaining capacity. Checked separation of the private request, forwardable introduction and response to missing payment evidence.",
+    "Checked each direct package and both skills together in direct and library layouts. The all-portable count includes the existing skills."
+  ],
+  "scope": "Drafting examples only. No messages were sent or scheduled. Search queries were written after reviewing the guides. They do not measure independent retrieval or establish agent performance."
+}

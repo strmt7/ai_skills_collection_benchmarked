@@ -7171,6 +7171,15 @@
         "tests/test_audit_trial_partitions.py",
         "tools/audit_trial_partitions.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/mcp-stock/review.json",
+        "sha256": "bf0f92802f0c753520c62b2f51da800f93f66cf2d3e78a160d3056813a15693b"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

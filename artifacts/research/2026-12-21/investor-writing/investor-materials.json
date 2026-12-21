@@ -1,0 +1,12 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/investor-materials",
+  "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "unchanged_git_blobs": {
+    "SKILL.md": "ed14d59b3d8abd41c3304af0a69772c05b0eb474",
+    "agents/openai.yaml": "facecc9f47bedd2ec0be810238c3db6a3dc217b2",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Reviewed deck sequencing, memo and application requirements, cross-document consistency, projections and spending checks. The revision distinguishes cohort and reporting dates, preserves unresolved amounts and separates internal verification notes from publishable material."
+}

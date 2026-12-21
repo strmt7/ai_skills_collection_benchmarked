@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "72a5e6c3ef96fc7b134d70913a78a6c8737e0875b7e49fcd17aa397ebfb577fb",
+    "skill_file_sha256": "11797289d40f893053fee569b9a5922222d35f931e7bc38ba9268845a29cc164"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/investor-writing/investor-materials.json",
+          "sha256": "6021262cbb3aa3a3b2bc07603ba7d2d9ce660849852cf7d288f0132fd7fe63c0"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "11797289d40f893053fee569b9a5922222d35f931e7bc38ba9268845a29cc164",
+          "status": "reviewed",
+          "review_scope": "Reviewed deck sequencing, memo and application requirements, cross-document consistency, projections and spending checks. The revision distinguishes cohort and reporting dates, preserves unresolved amounts and separates internal verification notes from publishable material."
+        },
+        "agents/openai.yaml": {
+          "sha256": "0544a808ab35040b63a3679973b40a2a5760dab8dc4c0418429aa492b754a54a",
+          "status": "reviewed",
+          "review_scope": "Checked the original client display name, color, prompt, activation setting and skill alias. The portable revision uses its own name and description without requiring a client-specific activation policy."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/investor-materials-current/SKILL.md",
+          "sha256": "24f85a0f3af34556034bceca5711843137d3b1d589b73b3251224487075f38a7"
+        },
+        {
+          "path": "included/improved/skills/investor-materials-current/references/reconciliation.md",
+          "sha256": "047c82277940a8673196bd2cde70c4d9c6618f79c8b6d9e0f8450a22647c246e"
+        }
+      ],
+      "open_work": [
+        "Measure consistency and disclosure accuracy on independent editing tasks."
+      ]
+    }
+  }
+}
