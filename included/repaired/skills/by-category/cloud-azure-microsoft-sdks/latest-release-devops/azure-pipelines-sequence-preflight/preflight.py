@@ -28,6 +28,19 @@ STEP_TYPES = frozenset(
 )
 
 
+DEPLOYMENT_FIELDS = {
+    "strategy": {"runOnce": "lifecycle", "rolling": "lifecycle", "canary": "lifecycle"},
+    "lifecycle": {
+        "preDeploy": "hook",
+        "deploy": "hook",
+        "routeTraffic": "hook",
+        "postRouteTraffic": "hook",
+        "on": "outcome",
+    },
+    "outcome": {"success": "hook", "failure": "hook"},
+}
+
+
 def _expression(value: str) -> bool:
     return value.lstrip().startswith("${{")
 
@@ -59,6 +72,28 @@ class ShapeScan:
                 result[key.value] = value
         return result
 
+    def deployment(self, node: Node, path: str, level: str = "strategy") -> None:
+        """Walk named deployment hooks without evaluating the rollout plan."""
+        if not isinstance(node, MappingNode):
+            self.note(self.deferred, node, path, "Deployment details require Azure expansion")
+            return
+        fields = self.fields(node, path)
+        if level == "hook":
+            if "steps" in fields:
+                self.sequence(fields["steps"], "steps", f"{path}.steps")
+            else:
+                self.note(self.deferred, node, path, "Deployment steps are not statically available")
+            return
+
+        branches = DEPLOYMENT_FIELDS[level]
+        if not branches.keys() & fields.keys():
+            self.note(self.deferred, node, path, "No supported deployment hooks were found")
+        for key, child in fields.items():
+            if key in branches:
+                self.deployment(child, f"{path}.{key}", branches[key])
+            elif level != "lifecycle" or key not in {"increments", "maxParallel"}:
+                self.note(self.deferred, child, path, "Unrecognized deployment form requires Azure validation")
+
     def sequence(self, node: Node, kind: str, path: str) -> None:
         if isinstance(node, ScalarNode) and _expression(node.value):
             self.note(self.deferred, node, path, "A template expression requires Azure expansion")
@@ -87,7 +122,9 @@ class ShapeScan:
                 if len(matches) != 1:
                     self.note(self.deferred, item, child, "The step type requires Azure validation")
             elif kind == "jobs":
-                if "deployment" in fields or "job" not in fields:
+                if "deployment" in fields and "strategy" in fields:
+                    self.deployment(fields["strategy"], f"{child}.strategy")
+                elif "deployment" in fields or "job" not in fields:
                     self.note(self.deferred, item, child, "This job form requires Azure validation")
                 else:
                     if "strategy" in fields:
@@ -141,13 +178,25 @@ def main(argv: list[str] | None = None) -> int:
     try:
         text = args.path.read_text(encoding="utf-8-sig")
         result = ShapeScan().scan(yaml.compose(text, Loader=yaml.SafeLoader))
-    except (OSError, UnicodeError, yaml.YAMLError) as exc:
-        result = {"status": "invalid_input", "error": str(exc)}
+    except OSError:
+        result = {"status": "invalid_input", "error": "Cannot read the pipeline file"}
+    except UnicodeError:
+        result = {"status": "invalid_input", "error": "The pipeline file must be UTF-8"}
+    except RecursionError:
+        result = {"status": "invalid_input", "error": "YAML nesting exceeds the parser limit"}
+    except yaml.YAMLError as exc:
+        result = {"status": "invalid_input", "error": "Cannot parse the YAML document"}
+        mark = getattr(exc, "problem_mark", None)
+        if mark is not None:
+            result.update(line=mark.line + 1, column=mark.column + 1)
     result = {"kind": "azure_pipeline_sequence_shape_preflight", "azure_schema_validated": False, **result}
     if args.json:
         print(json.dumps(result, ensure_ascii=True, sort_keys=True))
     else:
         print(f"Sequence-shape preflight: {result['status']}. This is not Azure schema validation.")
+        if "error" in result:
+            location = f" at {result['line']}:{result['column']}" if "line" in result else ""
+            print(f"{result['error']}{location}")
         for issue in result.get("issues", []) + result.get("deferred", []):
             print(f"{issue['path']}:{issue['line']}:{issue['column']}: {issue['message']}")
     return {"no_shape_issues": 0, "issues": 1, "indeterminate": 2, "invalid_input": 3}[result["status"]]

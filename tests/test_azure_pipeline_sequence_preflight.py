@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = Path("by-category/cloud-azure-microsoft-sdks/latest-release-devops")
 SOURCE = ROOT / "included/skills" / BASE / "azure-pipelines-validator"
 OVERLAY = ROOT / "included/repaired/skills" / BASE / "azure-pipelines-sequence-preflight"
-EVIDENCE = ROOT / "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v1"
+HISTORY = ROOT / "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v1"
+EVIDENCE = HISTORY.with_name("azure-pipeline-sequence-preflight-v2")
 PREFLIGHT = OVERLAY / "preflight.py"
 
 
@@ -30,15 +31,41 @@ def test_manifest_and_observed_source_bindings():
         assert (SOURCE / original).read_bytes().replace(b"\r\n", b"\n") == (
             OVERLAY / "provenance" / saved
         ).read_bytes().replace(b"\r\n", b"\n")
-    for base, key, ignore in [(OVERLAY, "overlay_sha256", {"repair.json"}), (EVIDENCE, "evidence_sha256", set())]:
+    for base, key, ignore in [
+        (OVERLAY, "overlay_sha256", {"repair.json"}),
+        (EVIDENCE, "evidence_sha256", set()),
+        (HISTORY, "previous_evidence_sha256", set()),
+    ]:
         assert {
             p.relative_to(base).as_posix(): digest(p)
             for p in base.rglob("*")
             if p.is_file() and p.relative_to(base).as_posix() not in ignore
         } == manifest[key]
-    assert (OVERLAY / "requirements.txt").read_bytes() == (
-        ROOT / "artifacts/repaired-skill-readiness/azure-pipelines-node-ci-v1/requirements-pyyaml.txt"
-    ).read_bytes()
+    lock = (OVERLAY / "requirements.txt").read_bytes()
+    assert lock.startswith(b"pyyaml==") and lock in (ROOT / "requirements-dev-lock.txt").read_bytes()
+    assert manifest["readiness_evidence"] == (EVIDENCE / "qualification.json").relative_to(ROOT).as_posix()
+    summary = json.loads((EVIDENCE / "qualification.json").read_bytes())
+    assert summary["candidate_sha256"] == digest(PREFLIGHT)
+    assert summary["source_sha256"] == digest(OVERLAY / "provenance/original.validate_syntax.py")
+    assert summary["requirements_sha256"] == digest(OVERLAY / "requirements.txt")
+    assert not summary["azure_service_run"] and not summary["agent_performance_tested"]
+
+
+@pytest.mark.parametrize("platform_name", ["windows", "linux"])
+def test_deployment_comparison_covers_each_hook_with_positive_and_negative_controls(platform_name):
+    result = json.loads((EVIDENCE / f"{platform_name}-hooks.json").read_bytes())
+    assert result["platform"].lower() == platform_name
+    assert result["sha256"] == {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in (PREFLIGHT, OVERLAY / "provenance/original.validate_syntax.py", EVIDENCE / "compare_hooks.py")
+    }
+    assert (OVERLAY / "requirements.txt").read_text(encoding="utf-8").split()[0] == "pyyaml==" + result["pyyaml"]
+    assert result["cases"] == [
+        [strategy, hook, bare, 0, int(bare)]
+        for strategy in ("runOnce", "rolling", "canary")
+        for hook in ("preDeploy", "deploy", "routeTraffic", "postRouteTraffic", "on.success", "on.failure")
+        for bare in (False, True)
+    ]
 
 
 @pytest.mark.parametrize("platform_name", ["windows", "linux"])
@@ -159,3 +186,84 @@ def test_explicit_cp1252_output(tmp_path):
     assert result.returncode == 0
     assert result.stdout.isascii()
     assert payload["status"] == "no_shape_issues"
+
+
+@pytest.mark.parametrize("strategy", ["runOnce", "rolling", "canary"])
+@pytest.mark.parametrize(
+    "hook", ["preDeploy", "deploy", "routeTraffic", "postRouteTraffic", "on.failure", "on.success"]
+)
+def test_deployment_hooks_check_visible_steps(tmp_path, strategy, hook):
+    body = "steps: [bare, {bash: echo}]"
+    for field in reversed(hook.split(".")):
+        body = field + ": {" + body + "}"
+    content = f"jobs:\n- deployment: Ship\n  strategy:\n    {strategy}:\n      {body}\n"
+    result, payload = invoke(tmp_path, content.encode())
+    assert result.returncode == 1
+    [issue] = payload["issues"]
+    assert issue["path"] == f"$root.jobs[0].strategy.{strategy}.{hook}.steps[0]"
+    assert issue["line"] == 5 and issue["column"] == content.splitlines()[4].index("bare") + 1
+    assert payload["entries_checked"] == 2
+
+
+def test_deployment_finds_multiple_issues_despite_deferred_hooks(tmp_path):
+    result, payload = invoke(
+        tmp_path,
+        b"""stages:
+- stage: Promote
+  jobs:
+  - deployment: Ship
+    strategy:
+      runOnce:
+        preDeploy: ${{ parameters.before }}
+        deploy:
+          steps: [bare]
+        on:
+          success:
+            steps: ${{ parameters.success }}
+          failure:
+            steps: bad
+""",
+    )
+    prefix = "$root.stages[0].jobs[0].strategy.runOnce."
+    assert result.returncode == 1
+    assert [issue["path"] for issue in payload["issues"]] == [prefix + "deploy.steps[0]", prefix + "on.failure.steps"]
+    assert {issue["path"] for issue in payload["deferred"]} >= {prefix + "preDeploy", prefix + "on.success.steps"}
+
+
+@pytest.mark.parametrize("content", [b"steps: [private-example, }", b"steps: \xff", b"steps: " + b"[" * 2000])
+def test_bad_input_keeps_source_text_out_of_diagnostics(tmp_path, content):
+    result, payload = invoke(tmp_path, content)
+    assert result.returncode == 3 and payload["status"] == "invalid_input"
+    assert not result.stderr and b"private-example" not in result.stdout
+    if content.startswith(b"steps: [private"):
+        assert payload["line"] == 1 and payload["column"] == content.index(b"}") + 1
+
+
+def test_missing_input_keeps_local_paths_out_of_diagnostics(tmp_path):
+    result = subprocess.run(
+        [sys.executable, "-I", str(PREFLIGHT), str(tmp_path / "private-example.yml"), "--json"],
+        capture_output=True,
+        timeout=15,
+    )
+    assert result.returncode == 3 and not result.stderr
+    assert b"private-example" not in result.stdout
+    assert json.loads(result.stdout)["error"]
+
+
+def test_reference_deployment_and_outcome_hooks_are_traversed(tmp_path):
+    for name, sequences in (("deployment-pipeline.yml", 11), ("regression-runonce-on-failure.yml", 3)):
+        result, payload = invoke(tmp_path, (SOURCE / "examples" / name).read_bytes())
+        assert (result.returncode, payload["status"]) == (0, "no_shape_issues")
+        assert payload["sequences_checked"] == sequences
+
+
+def test_unknown_deployment_content_is_not_treated_as_a_clean_result(tmp_path):
+    for strategy in (
+        "future: {}",
+        "rolling: {maxParallel: 2}",
+        "runOnce: {on: {failure: {}}}",
+        "canary: {deploy: {steps: [ {template: check.yml} ]}}",
+    ):
+        result, payload = invoke(tmp_path, f"jobs:\n- deployment: Ship\n  strategy:\n    {strategy}\n".encode())
+        assert (result.returncode, payload["status"]) == (2, "indeterminate")
+        assert payload["deferred"] and not payload["issues"]

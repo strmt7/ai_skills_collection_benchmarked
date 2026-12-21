@@ -7011,6 +7011,7 @@
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
         "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
+        "tests/test_azure_pipeline_sequence_preflight.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
@@ -7116,6 +7117,7 @@
         "sha256": "1cbe2f48f85b18bbfac8e40bdcaab97c4e2fec6ebf136e2a1fde0c042c538efb"
       },
       "superseded_sources": [
+        ".gitattributes",
         "docs/agent-trial-protocol.md"
       ]
     },

@@ -11,16 +11,24 @@
   "scope": "Optional literal sequence-shape preflight only; not full validator, Azure service or agent evaluation.",
   "azure_service_run": false,
   "model_performance_claim": false,
-  "readiness_evidence": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v1/qualification.json",
+  "readiness_evidence": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v2/qualification.json",
   "overlay_sha256": {
     "LICENSE": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
-    "preflight.py": "de4d52fff90e675f48402d66415f6d11de522acdc99a38ad197af92de1953cfb",
+    "preflight.py": "55ba9015e288936297dd593d01c415b426f03eba46549881189726c5f38d76a1",
     "provenance/original.SKILL.md": "6f2971f08868e27feab7593c9487841a3d483c1c1cea2cd3b9e7dc63a77b1f6e",
     "provenance/original.validate_syntax.py": "195074a331b54a7c3f1dfcea48fef90db41c549abbb32f80eea9eb142a5fa534",
-    "requirements.txt": "4d38355ae2f80970b6413d6931628417d0f91921bf60bc6d07ca84e6cdcdcc5d",
-    "SKILL.md": "50bfb29ca0fe07ec1ffd297b7f2e07d2391a8a64d98a0f7976e69366aaf5d1cc"
+    "requirements.txt": "3cbb7d1709a71dd460cf25aa66eed04a95ddd882553d4d0803aa0d27b3339ea9",
+    "SKILL.md": "af13c55abb28a322ed58c54409a0dda0c97fcac4ab4501c3bd7f6a1e1512712d"
   },
   "evidence_sha256": {
+    "compare_hooks.py": "0093bef29deb30fa14e257bc1e059ca31d102ed2d01c1acb8526d74d5d614adf",
+    "linux-hooks.json": "025a3f7cd5de30eaad464b7c6903b0ba9fa4f76b4c3b0b662557a409b239932d",
+    "linux.json": "e72143d499515da3a81553eeccfafa13016e0804f6cb9a2f8802c39454ef8954",
+    "qualification.json": "8e909a946585ae29ccfc9d13c69ace56cd3d967ac1e494428a6cff7c360cdbb9",
+    "windows-hooks.json": "d216298ea222b8a8237bb8cdfc801f617bdad0f75078875cbdb5339fbc55c98f",
+    "windows.json": "58f28a4bfe4c55da98d30574ecc092dcfbe44d07adcdf0780b29d1a45ea7b8e6"
+  },
+  "previous_evidence_sha256": {
     "linux.json": "b9558bfacc2ea37e52c56ec5b4d7e73338addffeccefa6470f3385a00f314fc8",
     "qualification.json": "c49227936c814117f91f846c3cdd37aa37d6d144df44e56339a823269aca17f0",
     "reproduce.py": "ed129b64b1726d41f06526b04906d26d7096de6d6a90dbd40d59b94e97542b9d",

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "Offline sequence shape checks, including visible deployment hooks.",
+  "source_sha256": "195074a331b54a7c3f1dfcea48fef90db41c549abbb32f80eea9eb142a5fa534",
+  "candidate_sha256": "55ba9015e288936297dd593d01c415b426f03eba46549881189726c5f38d76a1",
+  "requirements_sha256": "3cbb7d1709a71dd460cf25aa66eed04a95ddd882553d4d0803aa0d27b3339ea9",
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "paired_cases_per_platform": 45,
+  "azure_service_run": false,
+  "other_validator_components_run": false,
+  "agent_performance_tested": false,
+  "baseline_runner": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v1/reproduce.py",
+  "baseline_runner_sha256": "ed129b64b1726d41f06526b04906d26d7096de6d6a90dbd40d59b94e97542b9d",
+  "hook_runner": "compare_hooks.py",
+  "limits": [
+    "Local YAML controls only. Azure expansion and deployment behavior are untested.",
+    "Both platforms replayed the same cases. Count each case once across platforms."
+  ]
+}

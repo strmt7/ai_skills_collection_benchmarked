@@ -1,35 +1,43 @@
 ---
 name: azure-pipelines-sequence-preflight
-description: Check literal Azure Pipelines stage, job and step sequence shapes before service validation.
+description: Locate malformed Azure Pipelines stage, job and step lists, including deployment hooks, before service validation.
 license: Apache-2.0
 ---
 
-# Azure Pipelines sequence preflight
+# Check an Azure Pipelines file
 
-For every task, apply Caveman. Before broad repository navigation, use
-CocoIndex Code; for web-page research, use Crawl4AI. Read and follow the
-repository-root `docs/agent-tools.md` and its linked skills, and retain the
-required execution evidence.
+Use this check when an Azure pipeline has a missing mapping or a misplaced
+list entry. Run it on the pipeline and each changed template separately.
+It reads one UTF-8 YAML document and does not execute pipeline commands.
 
-This optional preflight inspects literal sequence-entry shapes in top-level
-`stages`, `jobs` and `steps` and statically visible nested jobs and steps.
-Install the pinned dependencies in an isolated Python environment with
-`python -m pip install --require-hashes -r requirements.txt`, then run
-`python preflight.py path/to/azure-pipelines.yml --json` from this directory.
+From this directory, install the pinned dependency in an isolated Python
+environment and run the check.
 
-Exit 0 (`no_shape_issues`) means only that no shape issue was identified in the
-checked subset. Exit 1 (`issues`) reports at least one malformed literal shape;
-exit 2 (`indeterminate`) reports unresolved forms such as templates; exit 3
-(`invalid_input`) reports unreadable or malformed input. Diagnostics include
-locations where applicable. The JSON field `azure_schema_validated` is always
-false. If issues and unresolved forms coexist, exit 1 retains both lists.
+```sh
+python -m pip install --require-hashes -r requirements.txt
+python preflight.py path/to/azure-pipelines.yml --json
+```
 
-This tool does not expand templates or validate the Azure schema, task versions,
-expressions, pipeline behavior, deployment jobs or the complete source skill.
-For example, `task: ExampleTask` receives no shape issue although the original
-syntax validator flags its missing version. Use the intended Azure DevOps
-service to validate and run the pipeline before relying on it. Treat unresolved
-forms as requiring service validation, not as errors or passes.
+Start at the reported line and column. For example, a bare command under
+`steps` needs a step type such as `bash`. Check the shell and intended working
+directory before choosing a type. Rerun after correcting the structure.
 
-The original instructions and syntax component are retained in `provenance/`.
-The component controls do not prove agent effectiveness or Azure service behavior.
+| Exit | Result | What to do |
+| --- | --- | --- |
+| 0 | no_shape_issues | Continue to Azure validation. Only visible list shapes were checked. |
+| 1 | issues | Fix each literal shape error. Review the deferred list too. |
+| 2 | indeterminate | Resolve includes, expressions or unsupported forms in Azure. |
+| 3 | invalid_input | Check file access, UTF-8 encoding, YAML syntax and nesting. |
+
+The check follows literal stages, jobs and steps. For runOnce, rolling and
+canary deployments it also follows preDeploy, deploy, routeTraffic,
+postRouteTraffic, on.success and on.failure. Inspect failure hooks as carefully
+as the normal path. A template can add steps that are invisible locally.
+
+The check cannot verify task versions, expressions, rollout settings or
+service behavior. For example, a missing task version can pass here and fail
+the original syntax validator. Preview the expanded plan in Azure DevOps
+and test it with disposable targets. The JSON field `azure_schema_validated`
+is always false. Diagnostics omit local filenames and document excerpts.
+
+Original instructions and the syntax component are in `provenance/`.

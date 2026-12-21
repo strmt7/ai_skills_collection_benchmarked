@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".gitattributes",
+      "sha256": "057793ec8679202550db74c030c01af60dd0e126b6a64682b8351ef86b7f21d8"
+    },
+    {
+      "path": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v2/compare_hooks.py",
+      "sha256": "0093bef29deb30fa14e257bc1e059ca31d102ed2d01c1acb8526d74d5d614adf"
+    },
+    {
+      "path": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v2/linux-hooks.json",
+      "sha256": "025a3f7cd5de30eaad464b7c6903b0ba9fa4f76b4c3b0b662557a409b239932d"
+    },
+    {
+      "path": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v2/linux.json",
+      "sha256": "e72143d499515da3a81553eeccfafa13016e0804f6cb9a2f8802c39454ef8954"
+    },
+    {
+      "path": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v2/qualification.json",
+      "sha256": "8e909a946585ae29ccfc9d13c69ace56cd3d967ac1e494428a6cff7c360cdbb9"
+    },
+    {
+      "path": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v2/windows-hooks.json",
+      "sha256": "d216298ea222b8a8237bb8cdfc801f617bdad0f75078875cbdb5339fbc55c98f"
+    },
+    {
+      "path": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v2/windows.json",
+      "sha256": "58f28a4bfe4c55da98d30574ecc092dcfbe44d07adcdf0780b29d1a45ea7b8e6"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-validator-skill-md.json",
+      "sha256": "e96dfba123c8d16e4d78e215d82ae083e9fe6544043988355c46914d07968bd3"
+    },
+    {
+      "path": "docs/research-azure-pipelines-syntax.md",
+      "sha256": "2b67ac501ca13795218011a84ea38774759923164dd5da75628b888a48b10846"
+    },
+    {
+      "path": "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/SKILL.md",
+      "sha256": "af13c55abb28a322ed58c54409a0dda0c97fcac4ab4501c3bd7f6a1e1512712d"
+    },
+    {
+      "path": "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/preflight.py",
+      "sha256": "55ba9015e288936297dd593d01c415b426f03eba46549881189726c5f38d76a1"
+    },
+    {
+      "path": "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/repair.json",
+      "sha256": "5def199a263fe61d5182ff8d7d1b9f506dc98a18b7eac62a5c25373add208ef6"
+    },
+    {
+      "path": "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/requirements.txt",
+      "sha256": "3cbb7d1709a71dd460cf25aa66eed04a95ddd882553d4d0803aa0d27b3339ea9"
+    },
+    {
+      "path": "tests/test_azure_pipeline_sequence_preflight.py",
+      "sha256": "e1717f5455d4512836a74c050fa09765a93edc494e7f947886ca5aad3b8210bf"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "bee17fbdbf2df74e47bde383567020eb9d12278b",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the upstream inventory at v1.0.0 and the subsequent source head. Checked the syntax component and both deployment example blobs after newline normalization.",
+    "Replayed nine original fixtures and 36 deployment cases on Windows and Linux with the isolated hash-locked PyYAML 6.0.4 dependency. Both tools accepted all mapped steps. Only the preflight flagged all 18 bare hook commands.",
+    "Passed 56 preflight tests on Windows and 114 Azure Pipelines tests on Linux. Ruff and mypy passed for the three affected Python files.",
+    "Verified byte-identical checkout of 17 files with automatic Windows line ending conversion enabled. Validated the improvement ledger and retained the source and first comparison hashes. Tested malformed YAML, missing paths, non-UTF-8 data and deep input without raw exception output."
+  ],
+  "scope": "Local sequence shapes and command diagnostics. No Azure service execution, complete schema validation or model performance claim."
+}
