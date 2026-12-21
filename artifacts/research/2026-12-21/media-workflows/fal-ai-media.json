@@ -1,0 +1,12 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/fal-ai-media",
+  "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "unchanged_git_blobs": {
+    "SKILL.md": "24d9da822249a7669614c032493ae0497b35ddf7",
+    "agents/openai.yaml": "679efa45e29660e135d2e6af2088f28315aab2e3",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Reviewed client setup, model-specific input examples, upload handling, price estimation, image and video controls, voice and sound workflows. Checked the JavaScript queue interface and exercised status, result and error handling with simulated responses. No live generation was tested."
+}

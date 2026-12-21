@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "293d8d1a944f1eac6c6501f108007e04e09f1127c205e3928169e2289851f7a9",
+    "skill_file_sha256": "fa1016998c7e73b14f584dab9ebcaaff9a5b2197854814375c73b58a6048f48e"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/media-workflows/fal-ai-media.json",
+          "sha256": "6fe77bec06d6fdf4705696c2cc38351354a6a460843c2da53fc922230adb950f"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "fa1016998c7e73b14f584dab9ebcaaff9a5b2197854814375c73b58a6048f48e",
+          "status": "reviewed",
+          "review_scope": "Reviewed client setup, model-specific input examples, upload handling, price estimation, image and video controls, voice and sound workflows. Checked the JavaScript queue interface and exercised status, result and error handling with simulated responses. No live generation was tested."
+        },
+        "agents/openai.yaml": {
+          "sha256": "408751bd2a393995c0eb61e9abbe499d2a157369a34eb4d57939446a82bde56f",
+          "status": "reviewed",
+          "review_scope": "Checked the original client display name, color, prompt, activation setting and skill alias. The portable revision uses its own name and description without requiring a client-specific activation policy."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/fal-ai-media-current/SKILL.md",
+          "sha256": "4b29397e6b44a6d0ac8843c0f1c50365bdd82012ed3b19e1ce296c541de1b8c8"
+        },
+        {
+          "path": "included/improved/skills/fal-ai-media-current/references/queue.md",
+          "sha256": "503426599d85fb44978656e69670df30be8494da0e53220e6a22dba240de1d7d"
+        }
+      ],
+      "open_work": [
+        "Qualify live generation and billing on an authorized account and evaluate output quality independently."
+      ]
+    }
+  }
+}

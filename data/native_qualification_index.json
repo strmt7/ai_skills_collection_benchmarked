@@ -4410,7 +4410,6 @@
       "sources": [
         "artifacts/research/2026-12-21/investor-writing/investor-materials.json",
         "artifacts/research/2026-12-21/investor-writing/investor-outreach.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-investor-materials-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-investor-outreach-skill-md.json",
         "included/improved/skills/investor-materials-current/LICENSE",
@@ -4422,7 +4421,29 @@
         "included/improved/skills/investor-outreach-current/provenance/original-SKILL.md",
         "included/improved/skills/investor-outreach-current/references/introduction.md"
       ]
+    },
+    {
+      "id": "media-workflows",
+      "review": {
+        "path": "artifacts/research/2026-12-21/media-workflows/review.json",
+        "sha256": "02a8e6a175aa0a99e95521ebba15c2b87aad7fa87808697a9ad908f28dd73d64"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/media-workflows/fal-ai-media.json",
+        "artifacts/research/2026-12-21/media-workflows/video-editing.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-fal-ai-media-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-video-editing-skill-md.json",
+        "included/improved/skills/fal-ai-media-current/LICENSE",
+        "included/improved/skills/fal-ai-media-current/SKILL.md",
+        "included/improved/skills/fal-ai-media-current/provenance/original-SKILL.md",
+        "included/improved/skills/fal-ai-media-current/references/queue.md",
+        "included/improved/skills/video-editing-current/LICENSE",
+        "included/improved/skills/video-editing-current/SKILL.md",
+        "included/improved/skills/video-editing-current/provenance/original-SKILL.md",
+        "included/improved/skills/video-editing-current/references/cuts.md"
+      ]
     }
   ],
-  "history_sha256": "af486a465876d5086a439488753be271dee83ad4704466a52562d5a229fce06d"
+  "history_sha256": "091adced60d05c72969a8ec49faaa2296efc58870c3eaa583551df13842ad400"
 }

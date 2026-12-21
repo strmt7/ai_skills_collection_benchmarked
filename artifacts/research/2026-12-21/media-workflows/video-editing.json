@@ -1,0 +1,12 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/video-editing",
+  "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "unchanged_git_blobs": {
+    "SKILL.md": "a15fe9e688b46934420beb6feb3d91668167ff4f",
+    "agents/openai.yaml": "4dadcf8e8a57d2036dce5732136ad1e09ad7cc8f",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Reviewed capture, transcription, cut lists, stream copying, concatenation, proxy handling, composition, generated assets, reframing and audio checks. Replaced reliance on filename order and keyframe alignment with an explicit ordered edit and verified decoded output."
+}

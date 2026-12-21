@@ -7180,6 +7180,15 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/investor-writing/review.json",
+        "sha256": "df721780c4d0833a592e8fd3f687e068bfd6c24a405385d12f7ce23db6b88917"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

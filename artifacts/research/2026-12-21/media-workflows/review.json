@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/media-workflows/fal-ai-media.json",
+      "sha256": "6fe77bec06d6fdf4705696c2cc38351354a6a460843c2da53fc922230adb950f"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/media-workflows/video-editing.json",
+      "sha256": "2cdbba61f08b65a4b0e7d08b63ecdd6ea7fadd38ce1d405a75803ed32f7092c5"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "5d08c1e548cfd70fe1525b17bc0ca1c1f4d1a3ce4386d18d4a07bfc85379a0a2"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-fal-ai-media-skill-md.json",
+      "sha256": "44e34d2e6f1da1f85952c808a9b6e36eb442b4c5b10fbb5bdfca0d6bceaf0c5a"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-video-editing-skill-md.json",
+      "sha256": "1c0fde0eaa8c95fa223d847d0e6c6300e5e656f26bd2d0ed668149e2f40dc6bf"
+    },
+    {
+      "path": "included/improved/skills/fal-ai-media-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/fal-ai-media-current/SKILL.md",
+      "sha256": "4b29397e6b44a6d0ac8843c0f1c50365bdd82012ed3b19e1ce296c541de1b8c8"
+    },
+    {
+      "path": "included/improved/skills/fal-ai-media-current/provenance/original-SKILL.md",
+      "sha256": "fa1016998c7e73b14f584dab9ebcaaff9a5b2197854814375c73b58a6048f48e"
+    },
+    {
+      "path": "included/improved/skills/fal-ai-media-current/references/queue.md",
+      "sha256": "503426599d85fb44978656e69670df30be8494da0e53220e6a22dba240de1d7d"
+    },
+    {
+      "path": "included/improved/skills/video-editing-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/video-editing-current/SKILL.md",
+      "sha256": "ef134b2a82665e6996e6ad94503acb0c15dd3b194210b81cfc01e94568ea5f10"
+    },
+    {
+      "path": "included/improved/skills/video-editing-current/provenance/original-SKILL.md",
+      "sha256": "765558c820d0b6f8e4424b55ca1cf13bf9163a1ec572851d1db229693dc8e2ad"
+    },
+    {
+      "path": "included/improved/skills/video-editing-current/references/cuts.md",
+      "sha256": "e7e7369e398547bf982fd4c0d635b2d5accfc4a17ba8749ee603c623efa2d607"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "c47fa4a7b33e8238c2dcd0061c3e958059737e00",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 108,
+    "files": 694,
+    "queries": [
+      {
+        "query": "Edit and join video footage with FFmpeg",
+        "first_three": [
+          "video-editing-current",
+          "content-engine-current",
+          "fal-ai-media-current"
+        ]
+      },
+      {
+        "query": "Check a queued fal.ai request",
+        "first_three": [
+          "fal-ai-media-current",
+          "python-ordered-work",
+          "support-account-priority"
+        ]
+      },
+      {
+        "query": "Reframe video clips for a tutorial",
+        "first_three": [
+          "video-editing-current",
+          "article-writing-current",
+          "content-engine-current"
+        ]
+      },
+      {
+        "query": "Estimate fal.ai media generation cost",
+        "first_three": [
+          "fal-ai-media-current",
+          "market-research-current",
+          "gpu-workload-evaluation"
+        ]
+      },
+      {
+        "query": "Sync captions to a screen recording",
+        "first_three": [
+          "video-editing-current",
+          "crosspost-current",
+          "content-engine-current"
+        ]
+      },
+      {
+        "query": "Generate sound effects with fal.ai",
+        "first_three": [
+          "fal-ai-media-current",
+          "loki-storage-config-current",
+          "cover-image-workflow-current"
+        ]
+      }
+    ]
+  },
+  "provider_package": {
+    "url": "https://registry.npmjs.org/@fal-ai/client/-/client-1.11.0.tgz",
+    "version": "1.11.0",
+    "sha256": "96115a3bf91cdbf044e8fb5fd5c94a6abb8ba7c0f75788c5d991c2371ce29bf8"
+  },
+  "checks": [
+    "Verified the upstream skill documents, license and client configurations against pinned Git blobs and the compared upstream revision. Matched both source documents to their package originals.",
+    "Ran the documented commands with FFmpeg and ffprobe 9.1 on Windows. The 24 decoded 160 by 90 frames and 48000 mono PCM samples matched the two selected source slices byte for byte. A repeated output attempt failed without changing the existing file.",
+    "Checked the fal client tarball against the npm integrity value. Examined package/src/queue.js, queue.d.ts, client.d.ts and types/common.d.ts under package/src. Exercised the documented JavaScript function with the actual client and a simulated fetch implementation.",
+    "Checked queued, running and completed requests, an unknown state, two ID mismatches, a failed result response and a null payload. The mock observed only status and result reads.",
+    "Verified direct and library preflight for both packages and direct preflight for the portable set."
+  ],
+  "scope": "Synthetic media and simulated provider responses only. No uploads, inference, billing or live service requests. The discovery queries were written after reviewing these skills and do not establish independent performance."
+}

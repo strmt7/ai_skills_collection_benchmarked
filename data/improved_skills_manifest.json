@@ -2240,6 +2240,46 @@
       "source_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
       "source_file_sha256": "592568dae2182091e66505ad2eab2a1316ab17b461aa483723ebbb12e3d5f254",
       "source_url": "https://github.com/affaan-m/ECC/blob/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/investor-outreach/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+      "original_path": "included/improved/skills/video-editing-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "765558c820d0b6f8e4424b55ca1cf13bf9163a1ec572851d1db229693dc8e2ad",
+      "overlay_path": "included/improved/skills/video-editing-current",
+      "overlay_sha256": "ef134b2a82665e6996e6ad94503acb0c15dd3b194210b81cfc01e94568ea5f10",
+      "package_file_sha256": {
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "provenance/original-SKILL.md": "765558c820d0b6f8e4424b55ca1cf13bf9163a1ec572851d1db229693dc8e2ad",
+        "references/cuts.md": "e7e7369e398547bf982fd4c0d635b2d5accfc4a17ba8749ee603c623efa2d607",
+        "SKILL.md": "ef134b2a82665e6996e6ad94503acb0c15dd3b194210b81cfc01e94568ea5f10"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "affaan-m-everything-claude-code-agents-skills-video-editing-skill-md",
+      "source_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "source_file_sha256": "765558c820d0b6f8e4424b55ca1cf13bf9163a1ec572851d1db229693dc8e2ad",
+      "source_url": "https://github.com/affaan-m/ECC/blob/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/video-editing/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+      "original_path": "included/improved/skills/fal-ai-media-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "fa1016998c7e73b14f584dab9ebcaaff9a5b2197854814375c73b58a6048f48e",
+      "overlay_path": "included/improved/skills/fal-ai-media-current",
+      "overlay_sha256": "4b29397e6b44a6d0ac8843c0f1c50365bdd82012ed3b19e1ce296c541de1b8c8",
+      "package_file_sha256": {
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "provenance/original-SKILL.md": "fa1016998c7e73b14f584dab9ebcaaff9a5b2197854814375c73b58a6048f48e",
+        "references/queue.md": "503426599d85fb44978656e69670df30be8494da0e53220e6a22dba240de1d7d",
+        "SKILL.md": "4b29397e6b44a6d0ac8843c0f1c50365bdd82012ed3b19e1ce296c541de1b8c8"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "affaan-m-everything-claude-code-agents-skills-fal-ai-media-skill-md",
+      "source_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "source_file_sha256": "fa1016998c7e73b14f584dab9ebcaaff9a5b2197854814375c73b58a6048f48e",
+      "source_url": "https://github.com/affaan-m/ECC/blob/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/fal-ai-media/SKILL.md"
     }
   ]
 }
