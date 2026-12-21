@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/windows-baseline.yml",
+      "sha256": "448f26d91a5ae2e278bda277ef9ffbccc771f9154ff53a62cf0a7825ae178d0c"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "eadd273ba9925a047b5ac3c95d785749c8c07289ed3798217d70ff9cb23a6df5"
+    },
+    {
+      "path": "tests/fixtures/baseline_console.ps1",
+      "sha256": "2decbf40455be60fd5a56e05ef911d6b320039ae72a197c72c99f3f825ae4472"
+    },
+    {
+      "path": "tests/test_verify_swe_skills_bench_pytest_result.py",
+      "sha256": "da83bac4f46472797b311d1d83ccd8c2ed076e66a5d63dd689c2415e8c8b0698"
+    },
+    {
+      "path": "tests/test_windows_baseline.py",
+      "sha256": "6cb4a7a0d1d681da26a755f2b149f87be845e781743ed63ebfa45166a8af4f5e"
+    },
+    {
+      "path": "tools/verify_swe_skills_bench_pytest_result.py",
+      "sha256": "3b05b00e3b28e3094eef8028d310cfef816be302062b8cbf14c76697acfdbba8"
+    }
+  ],
+  "artifacts": {},
+  "client_commit": "def35dcf1e9d26e96d542cbe87d9db15d088cb6b",
+  "windows": {
+    "passed": 193,
+    "tests": [
+      "tests/test_verify_swe_skills_bench_pytest_result.py",
+      "tests/test_windows_baseline.py",
+      "tests/test_transfer_benchmark_submission.py",
+      "tests/test_grade_swe_skills_submission.py"
+    ]
+  },
+  "linux": {
+    "passed": 161,
+    "tests": [
+      "tests/test_transfer_benchmark_topology.py",
+      "tests/test_transfer_benchmark_submission.py",
+      "tests/test_verify_swe_skills_bench_pytest_result.py"
+    ]
+  },
+  "scope": "Full receipt replay checked a real deletion archive and a synthetic 5000-file receipt. A skipped case remained in the denominator. Scripted Windows responses distinguished unavailable executors from generic errors. No hosted qualification, model inference or comparison is claimed."
+}

@@ -81,6 +81,9 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
         "capture-rpc-create": b"process launch",
         "capture-rpc-prepare": b"command preparation or execution",
         "capture-rpc-mxc": b"MXC unavailable",
+        "capture-rpc-executor": b"MXC unavailable on executor",
+        "capture-rpc-managed": b"executor proxy unavailable",
+        "capture-rpc-unsupported": b"unsupported operation",
         "capture-rpc-multiple": b"missing file or path",
         "capture-rpc-fake-prefix": b"internal error",
     }

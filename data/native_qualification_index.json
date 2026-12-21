@@ -2676,9 +2676,7 @@
       },
       "sources": [
         "tests/test_verify_skillsbench_pytest_reports.py",
-        "tests/test_verify_swe_skills_bench_pytest_result.py",
-        "tools/verify_skillsbench_pytest_reports.py",
-        "tools/verify_swe_skills_bench_pytest_result.py"
+        "tools/verify_skillsbench_pytest_reports.py"
       ]
     },
     {
@@ -4266,18 +4264,20 @@
       ]
     },
     {
-      "id": "worker-rpc",
+      "id": "receipt-replay",
       "review": {
-        "path": "artifacts/research/2026-12-21/worker-rpc/review.json",
-        "sha256": "fd231c1e966db801005906652d8bda3cc9283e4d2b82afc24e17a4ff287ad861"
+        "path": "artifacts/research/2026-12-21/receipt-replay/review.json",
+        "sha256": "3c924127e9f3fdfe194b3c5eb6f392f8515faa2af0df89d131589f1b44c226a9"
       },
       "sources": [
         ".github/workflows/windows-baseline.yml",
         "docs/native-benchmark-controller.md",
         "tests/fixtures/baseline_console.ps1",
-        "tests/test_windows_baseline.py"
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tests/test_windows_baseline.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
       ]
     }
   ],
-  "history_sha256": "f24eaed24f75e11f29b21574ed11eeb30a1590b936374c04f726d0b6ff478d31"
+  "history_sha256": "3e89e1f7a1ab44f4625f343cef58f33fbcb4edddaaddbf957ec888d31f207095"
 }

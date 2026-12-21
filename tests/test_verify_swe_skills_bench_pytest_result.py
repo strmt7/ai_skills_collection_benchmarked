@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 from _trial_collection_policy import default_collection_policy
-from transfer_benchmark_submission import MAX_MANIFEST_BYTES, plan_handoff
+from transfer_benchmark_submission import MAX_MANIFEST_BYTES, plan_handoff, restore, seal
 from verify_swe_skills_bench_pytest_result import MAX_REPORT_BYTES, Inventory, main, verify_result
 from verify_swe_skills_bench_pytest_result import _console as parse_console
 from verify_swe_skills_bench_pytest_result import _junit as parse_junit
@@ -426,7 +426,14 @@ def test_large_submission_and_delta_replay_through_cli(tmp_path: Path, capsys: p
     after = _bytes(record)
     delta = plan_handoff(before, after).delta
     receipt = _bytes(
-        dict(delta, status="grader_tree_rebuilt", file_count=len(files), directory_count=0, total_bytes=len(files))
+        dict(
+            delta,
+            status="grader_tree_rebuilt",
+            archive_sha256="b" * 64,
+            file_count=len(files),
+            directory_count=0,
+            total_bytes=len(files),
+        )
     )
     assert MAX_REPORT_BYTES < min(len(after), len(receipt)) < MAX_MANIFEST_BYTES
     argv = ["--exit-code", "0"]
@@ -450,6 +457,17 @@ def test_large_submission_and_delta_replay_through_cli(tmp_path: Path, capsys: p
     argv.extend(("--expected-evidence", str(retained)))
     assert main(argv) == 0
     assert json.loads(capsys.readouterr().out) == result
+    baseline = tmp_path / "before.json"
+    baseline.write_bytes(before)
+    argv.extend(("--baseline-manifest", str(baseline), "--archive-sha256", "b" * 64))
+    assert main(argv) == 0
+    full = json.loads(capsys.readouterr().out)
+    assert full.pop("reconstruction_receipt_verified") is True
+    assert full == result
+    baseline.write_bytes(before + b"\n")
+    assert main(argv) == 2
+    assert json.loads(capsys.readouterr().out)["score"] is None
+    baseline.write_bytes(before)
     (tmp_path / "publisher-result").write_bytes(_publisher() + b"\n")
     assert main(argv) == 2
     rejected = json.loads(capsys.readouterr().out)
@@ -517,3 +535,81 @@ def test_skip_rule_cannot_use_a_file_excluded_from_capture() -> None:
     arguments["inventory"] = _bytes(profile)
     with pytest.raises(ValueError, match="outside the capture scope"):
         verify_result(**arguments)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "none",
+        "baseline-only",
+        "digest-only",
+        "digest",
+        "manifest",
+        "delete",
+        "version",
+        "policy",
+        "schema-one",
+        "oversize",
+    ],
+)
+def test_complete_replay_requires_consistent_capture_pair_and_archive(change):
+    args = _skip_arguments()
+    before = _candidate_capture(has_demo=True)[0]
+    after = args["submission_manifest"]
+    receipt = json.loads(args["handoff_result"])
+    receipt.update(plan_handoff(before, after).delta, archive_sha256="a" * 64)
+    args.update(baseline_manifest=before, archive_sha256="a" * 64, handoff_result=_bytes(receipt))
+    if change == "none":
+        result = verify_result(**args)
+        assert result["reconstruction_receipt_verified"] is True
+        assert result["skipped"] == 1
+        return
+    if change == "baseline-only":
+        del args["archive_sha256"]
+    elif change == "digest-only":
+        del args["baseline_manifest"]
+    elif change == "digest":
+        args["archive_sha256"] = "b" * 64
+    elif change == "manifest":
+        args["baseline_manifest"] = after
+    elif change == "delete":
+        args["handoff_result"] = _bytes(dict(receipt, deletes=[]))
+    elif change == "version":
+        args["handoff_result"] = _bytes(dict(receipt, handoff_version=True))
+    elif change == "policy":
+        profile = json.loads(args["inventory"])
+        profile["collection_policy"]["max_files"] -= 1
+        args["inventory"] = _bytes(profile)
+    elif change == "schema-one":
+        args.update(inventory=_inventory(), submission_manifest=None, handoff_result=None)
+    else:
+        args["baseline_manifest"] = before.ljust(MAX_MANIFEST_BYTES + 1)
+    with pytest.raises(ValueError):
+        verify_result(**args)
+
+
+def test_replay_of_real_archive_keeps_deleted_candidate_case_in_denominator(tmp_path: Path) -> None:
+    arguments = _skip_arguments()
+    before = _candidate_capture(has_demo=True)[0]
+    plan = plan_handoff(before, arguments["submission_manifest"])
+    base = tmp_path / "base"
+    (base / "scripts").mkdir(parents=True)
+    (base / "scripts/demo.py").write_bytes(b"x")
+    candidate = tmp_path / "empty"
+    candidate.mkdir()
+    bundle = tmp_path / "changes.tar"
+    digest = seal(plan, candidate, bundle)["archive_sha256"]
+    receipt = restore(plan, base, bundle, digest, tmp_path / "rebuilt")
+    assert receipt["deletes"] == ["scripts/demo.py"]
+    arguments["handoff_result"] = _bytes(receipt)
+    original = verify_result(**arguments)
+    assert "reconstruction_receipt_verified" not in original
+    result = verify_result(
+        **arguments,
+        baseline_manifest=before,
+        archive_sha256=digest,
+        expected_evidence=_bytes(original["sha256"]),
+    )
+    assert result.pop("reconstruction_receipt_verified") is True
+    assert result == original
+    assert result["total"] == 2 and result["skipped"] == 1 and result["score"] == 0.5

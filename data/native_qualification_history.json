@@ -6951,6 +6951,29 @@
       "superseded_sources": [
         "docs/native-benchmark-controller.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/pytest-verifier-sessions/review.json",
+        "sha256": "6e3ccbd879a72430882919b88f7be6ce60d075656d0d2f64fe95f29345326935"
+      },
+      "superseded_sources": [
+        "tests/test_transfer_benchmark_submission.py",
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/worker-rpc/review.json",
+        "sha256": "fd231c1e966db801005906652d8bda3cc9283e4d2b82afc24e17a4ff287ad861"
+      },
+      "superseded_sources": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/native-benchmark-controller.md",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_windows_baseline.py"
+      ]
     }
   ]
 }

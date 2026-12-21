@@ -17,7 +17,7 @@ from _trial_collection_manifest import validate_manifest
 from _trial_collection_policy import collection_policy, excluded_directory
 from _trial_protocol import relative_path
 from _trial_transcript import strict_json
-from transfer_benchmark_submission import MAX_MANIFEST_BYTES
+from transfer_benchmark_submission import MAX_MANIFEST_BYTES, plan_handoff
 
 MAX_REPORT_BYTES = 512 * 1024
 PROGRESS = re.compile(r"(.+?) ([A-Z]+)(?: \((.*)\))?[ \t]+\[[ \t]*([0-9]+)%\]")
@@ -219,14 +219,28 @@ def _junit(raw: bytes) -> tuple[dict[str, str], dict[str, str]]:
     return outcomes, skips
 
 
-def _submission(profile: Inventory, manifest: bytes | None, handoff: bytes | None) -> dict[str, Any] | None:
+def _submission(
+    profile: Inventory,
+    manifest: bytes | None,
+    handoff: bytes | None,
+    baseline: bytes | None,
+    archive_sha256: str | None,
+) -> dict[str, Any] | None:
     """Bind the submitted tree to its reconstruction when the profile requires it."""
     if profile.collection_policy is None:
-        if manifest is not None or handoff is not None:
+        if any(value is not None for value in (manifest, handoff, baseline, archive_sha256)):
             raise ValueError("Submission evidence requires a frozen collection policy")
         return None
     if manifest is None or handoff is None:
         raise ValueError("This profile requires the complete capture and reconstruction receipt")
+    if baseline is not None or archive_sha256 is not None:
+        if baseline is None or archive_sha256 is None:
+            raise ValueError("Full replay requires both the baseline manifest and sealed archive digest")
+        plan = plan_handoff(baseline, manifest)
+        if plan.submission["policy"] != profile.collection_policy:
+            raise ValueError("Capture policy differs from the frozen inventory")
+        plan.verify_reconstruction(handoff, archive_sha256)
+        return plan.submission
     # Reconstruction receipts can include a write identity for every captured file.
     record = validate_manifest(strict_json(_text(manifest, MAX_MANIFEST_BYTES)), profile.collection_policy)
     receipt = strict_json(_text(handoff, MAX_MANIFEST_BYTES))
@@ -253,6 +267,8 @@ def verify_result(
     submission_manifest: bytes | None = None,
     handoff_result: bytes | None = None,
     expected_evidence: bytes | None = None,
+    baseline_manifest: bytes | None = None,
+    archive_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Admit a publisher score from a complete, ordinary pytest run.
 
@@ -278,6 +294,11 @@ def verify_result(
     expected_evidence : bytes or None
         JSON encoding of the complete sha256 map retained independently
         from the original admission. Required to check identity across runs.
+    baseline_manifest : bytes or None
+        Original complete baseline capture for replay of the full reconstruction.
+    archive_sha256 : str or None
+        Controller digest recorded at sealing. Supply it with the baseline manifest.
+        Both identities are checked inside the already digest-bound receipt.
 
     Returns
     -------
@@ -295,7 +316,7 @@ def verify_result(
     if type(exit_code) is not int or exit_code not in (0, 1) or timed_out is not False:
         raise ValueError("Native pytest did not exit with an ordinary test verdict")
     profile = _inventory(inventory)
-    submission = _submission(profile, submission_manifest, handoff_result)
+    submission = _submission(profile, submission_manifest, handoff_result, baseline_manifest, archive_sha256)
     cases = _console(console, profile)
     xml_cases, skips = _junit(junit)
     if cases != xml_cases:
@@ -359,6 +380,7 @@ def verify_result(
         raise ValueError("Evidence differs from the retained admission")
     return {
         "status": "native_pytest_result_verified",
+        **({"reconstruction_receipt_verified": True} if baseline_manifest is not None else {}),
         "score": score,
         **expected_counts,
         "case_status": cases,
@@ -389,6 +411,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--timed-out", action="store_true")
     parser.add_argument("--submission-manifest", type=Path)
     parser.add_argument("--handoff-result", type=Path)
+    parser.add_argument("--baseline-manifest", type=Path, help="Verify every reconstructed change against this capture")
+    parser.add_argument("--archive-sha256", help="Digest saved by the controller when sealing the submission")
     parser.add_argument(
         "--expected-evidence", type=Path, help="Compare all inputs with the original admission's saved sha256 map"
     )
@@ -426,6 +450,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.submission_manifest
             else None,
             handoff_result=_read(args.handoff_result, MAX_MANIFEST_BYTES) if args.handoff_result else None,
+            baseline_manifest=_read(args.baseline_manifest, MAX_MANIFEST_BYTES) if args.baseline_manifest else None,
+            archive_sha256=args.archive_sha256,
             expected_evidence=_read(args.expected_evidence) if args.expected_evidence is not None else None,
         )
     except (ET.ParseError, OSError, ValueError) as exc:

@@ -267,6 +267,16 @@ console, JUnit and publisher reports each retain their 512 KiB limit.
 When using a projected tree, supply its transport manifest. A large native
 file may occupy several entries in that manifest.
 
+To recheck the complete reconstruction offline, also supply
+`--baseline-manifest` with the original capture and `--archive-sha256` with
+the digest saved by the controller at sealing. The verifier derives the
+changed and deleted files again and compares the entire receipt, including
+the two manifest digests, counts and archive identity. It reports
+`reconstruction_receipt_verified: true` only after that comparison. It does not read
+the archive or test the reconstructed files again. Without this pair, replay
+checks the submission identity and counts only. Keep the original receipt
+digest for both modes.
+
 For a repeat verification, save the original admission's `sha256` object
 separately when collecting the run. Pass that JSON object to
 `--expected-evidence` on replay. The verifier compares every input digest,
@@ -1449,6 +1459,14 @@ recorded request against the probe command, workspace, limits and two declared
 environment values. The loopback port must be a valid decimal port, but the
 record alone cannot establish that the listener was live. A zero exit still
 requires the expected probe result and clean process shutdown.
+
+The [request manager](https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/sandboxing/src/manager.rs)
+can reject an executor before starting a process. If the summary explicitly
+reports `MXC unavailable on executor`, repeat the full qualification on a
+Windows worker with the required process container support. A generic
+`unsupported operation` does not establish that the platform is missing MXC.
+Keep the same isolation settings and require a successful command before
+running the comparison.
 
 Recapture the context in the intended Windows user session when the controller
 or evidence directory changes. Keep the original capture private and intact.

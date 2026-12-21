@@ -63,6 +63,9 @@ if ($args[1] -eq 'tools/qualify_trial_context.py') {
                 'capture-rpc-create' { $command.error.message='failed to spawn command: private-host' }
                 'capture-rpc-prepare' { $command.error.message='exec failed: private-host' }
                 'capture-rpc-mxc' { $command.error.message='exec failed: native MXC is unavailable on this Windows build' }
+                'capture-rpc-executor' { $command.error.message='exec failed: unsupported operation: native MXC is unavailable on this executor' }
+                'capture-rpc-managed' { $command.error.message='exec failed: unsupported operation: managed networking requires an executor-local proxy' }
+                'capture-rpc-unsupported' { $command.error.message='exec failed: unsupported operation: private-host' }
                 'capture-rpc-multiple' { $command.error.message='failed to spawn command: private-host (os error 3)' }
                 'capture-rpc-fake-prefix' { $command.error.message='private-host exec failed: private-host' }
                 'capture-rpc-wrong-id' { $command.id=1 }

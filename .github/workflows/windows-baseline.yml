@@ -115,6 +115,13 @@ jobs:
                         '^failed to start managed network proxy: ' { 'managed proxy startup'; break }
                         '^failed to spawn command: ' { 'process launch'; break }
                         '^exec failed: native MXC is unavailable on this Windows build$' { 'MXC unavailable'; break }
+                        '^exec failed: unsupported operation: native MXC is unavailable on this executor$' {
+                          'MXC unavailable on executor'; break
+                        }
+                        '^exec failed: unsupported operation: managed networking requires an executor-local proxy$' {
+                          'executor proxy unavailable'; break
+                        }
+                        '^exec failed: unsupported operation: ' { 'unsupported operation'; break }
                         '^exec failed: ' { 'command preparation or execution'; break }
                         default { 'internal error' }
                       }
