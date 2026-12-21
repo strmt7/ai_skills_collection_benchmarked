@@ -58,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
         GOENV="off",
         GOTOOLCHAIN="local",
         GOWORK="off",
-        GO111MODULE="off",
+        GO111MODULE="on",
         GOPROXY="off",
         GOSUMDB="off",
         GOPATH=str(state / "gopath"),
@@ -130,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
                 str(workspace / "compiled" / (arm + ".mjs")),
             ],
         )
-        run(arm + "-go", [str(go), "test", "-json", "-count=1"], workspace / (arm + "-go"), 150)
+        run(arm + "-go", [str(go), "test", "-trimpath", "-json", "-count=1"], workspace / (arm + "-go"), 150)
     run(
         "qualification",
         [str(node), str(prepare.HERE / "qualification.mjs"), str(workspace / "compiled/maintained.mjs")],

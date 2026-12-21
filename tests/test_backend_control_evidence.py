@@ -116,3 +116,19 @@ def test_compiler_cache_cannot_be_published_as_evidence(evidence):
     cache.mkdir(parents=True)
     (cache / "compiler-output").write_bytes(b"controlled compiler cache fixture")
     assert any("outside evidence" in error for error in validate(result, bindings, root))
+
+
+@pytest.mark.parametrize("package", [None, "_/V_/workspace/source-go", "example.invalid/controls/maintained"])
+def test_go_package_identity_is_checked_even_after_rehash(evidence, package):
+    validate, result, bindings, root = evidence
+    path = root / "native/source-go.stdout.log"
+    rows = path.read_text(encoding="utf-8").splitlines()
+    event = json.loads(rows[0])
+    if package is None:
+        del event["Package"]
+    else:
+        event["Package"] = package
+    rows[0] = json.dumps(event)
+    path.write_bytes(("\n".join(rows) + "\n").encode())
+    result["native_sha256"][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert validate(result, bindings, root) == ["source: unexpected Go package identity"]

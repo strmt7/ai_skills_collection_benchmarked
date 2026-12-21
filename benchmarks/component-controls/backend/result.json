@@ -100,8 +100,8 @@
     "benchmarks/component-controls/backend/contract.json": "b2dc2cd52af270e76975c78f642bf79733e0fa958474dfaea18c006109529b36",
     "benchmarks/component-controls/backend/node-controls.mjs": "dc3cab206df08b6705bee202979881ccc3de059b82f3093bc99c24cc64d99650",
     "benchmarks/component-controls/backend/qualification.mjs": "ac367dd2a6a62b8d9e0e7d8431481d8ea2830007f4a851b91c93a36ab362adde",
-    "benchmarks/component-controls/backend/prepare_backend.py": "66e3ce945620f2680f8ad7284d811c8e5aa2f7e8284bb6e0688f180702f1881d",
-    "benchmarks/component-controls/backend/run_backend_native.py": "f4abce7724abb97b56c4bbd69af0b83f6289c6be69c70550e4c5a364e143c192",
+    "benchmarks/component-controls/backend/prepare_backend.py": "234528d161e2f680f645cb380e24d4de036de7df3b4218a85c938f5e33cec3f1",
+    "benchmarks/component-controls/backend/run_backend_native.py": "ba4c3a8ca632bc93c73bec6d44658208c7ea672314bd4a5c6435ee6fe38cefc1",
     "benchmarks/component-controls/backend/environment.json": "e970384e60f643a6b86aa1729da6e116481d23c43bef95f0a780e6e1ac636abe",
     "benchmarks/component-controls/backend/source-provenance.json": "30e3e402b804bf361ceb77897743be395f9663213c6ca06d67431c21d3501401",
     "benchmarks/component-controls/frontend/package.json": "63abcef0471f3b6d0c8914f5c01ad20ed59edd97575ecf7bcf8e88157df4f533",
@@ -119,7 +119,7 @@
     "maintained-go-vet.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "maintained-go-vet.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "maintained-go.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "maintained-go.stdout.log": "9690f5b31d4a55b1c8378d3a03eae22df0e59f5a5479de47b284d8027d7ef8b1",
+    "maintained-go.stdout.log": "318be555beeb5fcd4482ab5586831dcc0f1fdb9bbe82ddc245cd76c31b383a72",
     "maintained-node.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "maintained-node.stdout.log": "5ad140b413919903fed7fb63b18a737ecca1ff6a560d5f0a95218d193ff02749",
     "node-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -130,7 +130,7 @@
     "source-compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "source-compile.stdout.log": "4733550ede1adebf5b37f7db3153b370a4945c2afccec0b6297bad815416d8f0",
     "source-go.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "source-go.stdout.log": "a1562308e9c0ae2815475e0272330932d4774a0c5c1537103bad9369eb7acfa2",
+    "source-go.stdout.log": "74daff2c0cae16cc77ab900b2ad112a2865caa4e418be2715efd2723c32f3764",
     "source-node.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "source-node.stdout.log": "e08e0b9231318bbd7b74deb6f0a011564539f3a3ed785c8cf2f173456a994c1f"
   }

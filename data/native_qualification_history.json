@@ -173,13 +173,14 @@
         "sha256": "0716c3edfe7fdf54f6ba8050f4e1e7972d002af7da7da64570ffd8028fa397f7"
       },
       "superseded_sources": [
+        "data/development_plan.json",
         "docs/improvement-plan.md"
       ]
     },
     {
       "review": {
         "path": "artifacts/research/2026-11-14/native-anonymous-boundary/review.json",
-        "sha256": "eb87a9a71426cbc929f3fb289f98c7f737f55f19c940be5e42b57debe241bd8d"
+        "sha256": "666f2fa2f2791a22fcc6c4f963294c1fb4e19ce7177bacff5263f221353b1a56"
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
@@ -197,7 +198,9 @@
         "path": "artifacts/research/2026-11-14/native-boundary-plan-checkpoint/review.json",
         "sha256": "cfa2fcffb8f8470aebe742fe08c466e96f038f1d2fb90f728dfceab8a4d09585"
       },
-      "superseded_sources": []
+      "superseded_sources": [
+        "data/development_plan.json"
+      ]
     },
     {
       "review": {
@@ -224,7 +227,9 @@
         "path": "artifacts/research/2026-11-14/local-model-catalog-plan-checkpoint/review.json",
         "sha256": "98e895fc83db0c008934fa77f165186fdf82ccc1fb3d1927c0e2b7985575b3f5"
       },
-      "superseded_sources": []
+      "superseded_sources": [
+        "data/development_plan.json"
+      ]
     },
     {
       "review": {
@@ -243,7 +248,9 @@
         "path": "artifacts/research/2026-11-14/native-resource-plan-checkpoint/review.json",
         "sha256": "05c6182521a5b862292d1da5b077dd701599412c07d66ba7530b78e9634d402f"
       },
-      "superseded_sources": []
+      "superseded_sources": [
+        "data/development_plan.json"
+      ]
     },
     {
       "review": {
@@ -273,6 +280,7 @@
         "sha256": "04aa96045709277c5396f89c45697e5bd3575a9f5aa3b822730a9eae51a362be"
       },
       "superseded_sources": [
+        "data/development_plan.json",
         "docs/improvement-plan.md"
       ]
     },
@@ -327,6 +335,7 @@
         ".github/workflows/release.yml",
         "AGENTS.md",
         "CONTRIBUTING.md",
+        "data/development_plan.json",
         "docs/benchmark-subject-policy.md",
         "docs/coverage.md",
         "docs/development.md",
@@ -369,6 +378,7 @@
         ".github/workflows/offline-validation.yml",
         ".github/workflows/pnpm-cache-install.yml",
         "AGENTS.md",
+        "data/development_plan.json",
         "docs/development.md",
         "docs/improvement-plan.md",
         "requirements-dev-lock.txt",
@@ -3461,6 +3471,7 @@
       },
       "superseded_sources": [
         "AGENTS.md",
+        "data/development_plan.json",
         "docs/agent-tools.md",
         "docs/benchmark-subject-policy.md",
         "docs/development-handoff.md",
@@ -6684,6 +6695,8 @@
         "sha256": "5fca06354c9c58641dd8b18314e83d6b3917787c8e1afbc4b8a87c0fa7ececfb"
       },
       "superseded_sources": [
+        "benchmarks/component-controls/backend/README.md",
+        "benchmarks/component-controls/backend/prepare_backend.py",
         "benchmarks/component-controls/backend/result.json",
         "included/improved/skills/backend-patterns-current/SKILL.md"
       ]
@@ -6973,6 +6986,16 @@
         "docs/native-benchmark-controller.md",
         "tests/fixtures/baseline_console.ps1",
         "tests/test_windows_baseline.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/backend-profile-replay/review.json",
+        "sha256": "e3f5c21967ffe35cb8e364e598c764e30a75ea273fa4e2badcac55cd0087cbe3"
+      },
+      "superseded_sources": [
+        "benchmarks/component-controls/backend/result.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json"
       ]
     }
   ]

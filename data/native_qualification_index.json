@@ -263,8 +263,6 @@
         "sha256": "5fca06354c9c58641dd8b18314e83d6b3917787c8e1afbc4b8a87c0fa7ececfb"
       },
       "sources": [
-        "benchmarks/component-controls/backend/README.md",
-        "benchmarks/component-controls/backend/prepare_backend.py",
         "included/improved/skills/backend-patterns-current/references/durable-jobs.md",
         "tests/test_backend_component_inputs.py"
       ]
@@ -4166,8 +4164,6 @@
       "sources": [
         "artifacts/research/2026-12-20/matplotlib/outcomes.json",
         "artifacts/research/2026-12-20/matplotlib/probe.py",
-        "benchmarks/component-controls/backend/result.json",
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
         "data/improvement_ledger_reviews/k-dense-ai-scientific-agent-skills-scientific-skills-matplotlib-skill-md.json",
         "tests/test_native_qualification_index.py",
         "tools/validate_native_qualification_index.py"
@@ -4277,7 +4273,28 @@
         "tests/test_windows_baseline.py",
         "tools/verify_swe_skills_bench_pytest_result.py"
       ]
+    },
+    {
+      "id": "backend-module-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-21/backend-module-replay/review.json",
+        "sha256": "a4b7b91f6a0fd8b258be4ac46c06d4e350ca8f5f6b48c9074edf28c39983b736"
+      },
+      "sources": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/model/transport-16g/native-commands-and-usage.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/review.json",
+        "benchmarks/component-controls/backend/README.md",
+        "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
+        "benchmarks/component-controls/backend/native/source-go.stdout.log",
+        "benchmarks/component-controls/backend/prepare_backend.py",
+        "benchmarks/component-controls/backend/result.json",
+        "benchmarks/component-controls/backend/run_backend_native.py",
+        "data/development_plan.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
+        "tests/test_backend_control_evidence.py",
+        "tests/test_published_evidence_paths.py"
+      ]
     }
   ],
-  "history_sha256": "3e89e1f7a1ab44f4625f343cef58f33fbcb4edddaaddbf957ec888d31f207095"
+  "history_sha256": "56d106be1ef3cc7841a461266010e3dd2c257b714f65dddf547d62b617bab368"
 }

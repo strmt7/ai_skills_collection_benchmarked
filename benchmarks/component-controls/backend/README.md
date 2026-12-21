@@ -37,7 +37,12 @@ python benchmarks/component-controls/backend/run_backend_native.py `
 
 The runner checks runtime and direct dependency versions, rejects an existing
 workspace, disables Go downloads and telemetry in private state, and retains
-stdout, stderr and process cleanup receipts. It compares new observations with
+stdout, stderr and process cleanup receipts. Each Go arm uses a fixed local
+module name and `-trimpath` so Go does not derive package labels from the
+checkout path. Replay rejects missing or mismatched package names. Keep raw
+output private until you have reviewed all diagnostics for local details.
+
+The runner compares new observations with
 the published results. A compiler failure in the source arm is an expected,
 recorded finding; a controller crash or changed result fails the rerun.
 

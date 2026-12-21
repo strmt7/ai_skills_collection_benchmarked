@@ -13,6 +13,10 @@ PACKAGES = ROOT / "included/improved/skills"
 ARMS = ("source", "maintained")
 
 
+def go_package(arm: str) -> str:
+    return f"example.invalid/controls/{arm}"
+
+
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -69,6 +73,7 @@ def modules() -> tuple[dict[str, str], dict[str, str]]:
     go_controls = read_source(HERE / "go-controls_test.go")
     go_cases = read_source(HERE / "go-cases.json")
     for arm in ARMS:
+        prepared[f"{arm}-go/go.mod"] = f"module {go_package(arm)}\n\ngo 1.27\n"
         prepared[f"{arm}-go/controls_test.go"] = go_controls
         prepared[f"{arm}-go/cases.json"] = go_cases
     files = [
@@ -120,6 +125,8 @@ def observations(native: Path) -> dict:
         go = {}
         for line in (native / f"{arm}-go.stdout.log").read_text(encoding="utf-8").splitlines():
             event = json.loads(line)
+            if event.get("Package") != go_package(arm):
+                raise ValueError(f"{arm}: unexpected Go package identity")
             if event.get("Test", "").startswith("TestJSONBodyContracts/") and event["Action"] in ["pass", "fail"]:
                 key = event["Test"].split("/")[-1]
                 if key in go:

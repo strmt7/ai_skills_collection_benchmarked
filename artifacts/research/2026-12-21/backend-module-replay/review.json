@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/model/transport-16g/native-commands-and-usage.json",
+      "sha256": "16c8641658428dc91e99e6c038562bda006a52ab362a6b16f57de29cfaa9c2d6"
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/review.json",
+      "sha256": "666f2fa2f2791a22fcc6c4f963294c1fb4e19ce7177bacff5263f221353b1a56"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/README.md",
+      "sha256": "e3d956067049eff2248fdb6c82682e09734ae69003bec308aca9495752e4a91f"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
+      "sha256": "318be555beeb5fcd4482ab5586831dcc0f1fdb9bbe82ddc245cd76c31b383a72"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/native/source-go.stdout.log",
+      "sha256": "74daff2c0cae16cc77ab900b2ad112a2865caa4e418be2715efd2723c32f3764"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/prepare_backend.py",
+      "sha256": "234528d161e2f680f645cb380e24d4de036de7df3b4218a85c938f5e33cec3f1"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/result.json",
+      "sha256": "50e7d16788bf43f61f83e4e60e850a91e145708bdd2a0d28c7b27cdd04c867b3"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/run_backend_native.py",
+      "sha256": "ba4c3a8ca632bc93c73bec6d44658208c7ea672314bd4a5c6435ee6fe38cefc1"
+    },
+    {
+      "path": "data/development_plan.json",
+      "sha256": "059e279c378c4c6d8e9f05dedc668333a694e5964eda19aaf73d3fd8b66d5d7c"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
+      "sha256": "dd3efbfe546efcd8062dd218ee47ca49e79f5f2a0b96930463d5ec810cf30546"
+    },
+    {
+      "path": "tests/test_backend_control_evidence.py",
+      "sha256": "02759fb92bbe3b6e277909fa3b2b6695ddc2941e72a21e8e0a2018fbbe05c9e4"
+    },
+    {
+      "path": "tests/test_published_evidence_paths.py",
+      "sha256": "ca968daefe8bf7bf4d8d57eed254cee76b5a2ddd65c6778b3b2f5ae3b5eda460"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "8663cf218b72663ded48fd78ab5157d5e3c971ff",
+  "model_invocations": 0,
+  "scope": "Two Windows backend runs used fixed local Go modules and trimmed build paths. Both reproduced the prior Node and Go outcomes and reported zero active processes after cleanup. The first run detected the two changed controller inputs. Only the two Go event streams differed among native files. The second run matched the updated bindings. The historical transport excerpt omits one local command and retains the original completion, output and usage. Prior revisions are outside this publication change."
+}
