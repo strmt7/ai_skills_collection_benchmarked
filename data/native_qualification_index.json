@@ -2585,8 +2585,7 @@
         "sha256": "62771023b5f422639743356970ca122f62fa5def42784a0730a7cd78edc89f53"
       },
       "sources": [
-        "tests/test_native_trial_boundary.py",
-        "tools/qualify_native_trial_boundary.py"
+        "tests/test_native_trial_boundary.py"
       ]
     },
     {
@@ -4201,7 +4200,6 @@
         "sha256": "344f5cd33d51bf0dc4923c062d43df0767573ae93734f59a5a5516471a00bafb"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
         "docs/research-gitlab-pipeline-events.md",
         "included/improved/skills/gitlab-pipeline-events/LICENSE",
@@ -4255,7 +4253,6 @@
       "sources": [
         ".github/workflows/codeql.yml",
         "tests/test_transfer_benchmark_submission.py",
-        "tools/grade_swe_skills_submission.py",
         "tools/transfer_benchmark_submission.py"
       ]
     },
@@ -4294,7 +4291,26 @@
         "tests/test_backend_control_evidence.py",
         "tests/test_published_evidence_paths.py"
       ]
+    },
+    {
+      "id": "portable-documentation",
+      "review": {
+        "path": "artifacts/research/2026-12-21/portable-documentation/review.json",
+        "sha256": "38e6980e96587f51bd4050aeee565c88940a5ffe515362ea476ff40fe49b6362"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-documentation-lookup-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-documentation-lookup-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-documentation-lookup-skill-md.json",
+        "included/improved/skills/verify-versioned-documentation/LICENSE",
+        "included/improved/skills/verify-versioned-documentation/SKILL.md",
+        "included/improved/skills/verify-versioned-documentation/examples/path_uri.py",
+        "included/improved/skills/verify-versioned-documentation/provenance/original-SKILL.md",
+        "tools/grade_swe_skills_submission.py",
+        "tools/qualify_native_trial_boundary.py"
+      ]
     }
   ],
-  "history_sha256": "56d106be1ef3cc7841a461266010e3dd2c257b714f65dddf547d62b617bab368"
+  "history_sha256": "f7d8118370f987cacfd2ebf86e57ab35ccb1e49d956dacfb7473fe52c052e075"
 }

@@ -349,9 +349,7 @@ def replay_grade(
         "Archived publisher verdict or command differs",
     )
     profile = asset(task["inventory"])
-    bound = {}
-    if strict_json(profile)["schema_version"] == 2:
-        bound = {"submission_manifest": submitted, "handoff_result": rebuilt}
+    requires_handoff = strict_json(profile)["schema_version"] == 2
     try:
         replay = verify_result(
             inventory=profile,
@@ -360,7 +358,8 @@ def replay_grade(
             publisher=publisher,
             exit_code=native["exit_code"],
             timed_out=native["timed_out"],
-            **bound,
+            submission_manifest=submitted if requires_handoff else None,
+            handoff_result=rebuilt if requires_handoff else None,
         )
     except ParseError as error:
         raise ValueError("Malformed archived pytest XML") from error

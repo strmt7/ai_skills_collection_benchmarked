@@ -6962,7 +6962,8 @@
         "sha256": "7e76f0bc11b50b3e95c7135b88f0b6def106c29ced056ea84af7cffae90a889c"
       },
       "superseded_sources": [
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "tools/grade_swe_skills_submission.py"
       ]
     },
     {
@@ -6996,6 +6997,27 @@
       "superseded_sources": [
         "benchmarks/component-controls/backend/result.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/archive-replay/review.json",
+        "sha256": "62771023b5f422639743356970ca122f62fa5def42784a0730a7cd78edc89f53"
+      },
+      "superseded_sources": [
+        "tests/test_native_trial_runner.py",
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/qualify_native_trial_boundary.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/gitlab-dependencies/review.json",
+        "sha256": "344f5cd33d51bf0dc4923c062d43df0767573ae93734f59a5a5516471a00bafb"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
       ]
     }
   ]

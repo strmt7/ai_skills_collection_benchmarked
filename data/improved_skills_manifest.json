@@ -2014,6 +2014,26 @@
       "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
       "source_file_sha256": "5933f0ba4ba588c832a1ec0ec7c9db58f95c95c770940e909240bd5cbdb92509",
       "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/gitlab-ci-generator/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+      "original_path": "included/improved/skills/verify-versioned-documentation/provenance/original-SKILL.md",
+      "original_raw_sha256": "e171317c95add368192bfe127eff5873dacc55c7669db4e12b0bf03277ea9e67",
+      "overlay_path": "included/improved/skills/verify-versioned-documentation",
+      "overlay_sha256": "cd3e27114d3acb3be9b9764ff931e3d4b12e8b281e194f2b5612d98ebff7ffab",
+      "package_file_sha256": {
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "SKILL.md": "cd3e27114d3acb3be9b9764ff931e3d4b12e8b281e194f2b5612d98ebff7ffab",
+        "examples/path_uri.py": "030d6b9d37ab373d76559069abccb11ed1b2a05025d18e4410bbccbb87365b68",
+        "provenance/original-SKILL.md": "e171317c95add368192bfe127eff5873dacc55c7669db4e12b0bf03277ea9e67"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "affaan-m-everything-claude-code-agents-skills-documentation-lookup-skill-md",
+      "source_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "source_file_sha256": "e171317c95add368192bfe127eff5873dacc55c7669db4e12b0bf03277ea9e67",
+      "source_url": "https://github.com/affaan-m/ECC/blob/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/documentation-lookup/SKILL.md"
     }
   ]
 }

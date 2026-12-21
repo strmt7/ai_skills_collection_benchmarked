@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "1fe315b9dc56ec1680cbe978c1e5b59e245c27f2cbb4305f1c2a1bbc9e1eaaf0"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-documentation-lookup-skill-md.json",
+      "sha256": "e05be7245e53436987fa7fbdba8561a4a7f2b40f2f5a6e2d8369e4b389cd2560"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-documentation-lookup-skill-md.json",
+      "sha256": "9cf2721d1d1d49c1d4fad3bf783e51910085d7aed176036171040462ca1d0701"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-documentation-lookup-skill-md.json",
+      "sha256": "35f62c84ab1023a640d27948c240612af0c403f5d8fc778f7333c46352bf6252"
+    },
+    {
+      "path": "included/improved/skills/verify-versioned-documentation/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/verify-versioned-documentation/SKILL.md",
+      "sha256": "cd3e27114d3acb3be9b9764ff931e3d4b12e8b281e194f2b5612d98ebff7ffab"
+    },
+    {
+      "path": "included/improved/skills/verify-versioned-documentation/examples/path_uri.py",
+      "sha256": "030d6b9d37ab373d76559069abccb11ed1b2a05025d18e4410bbccbb87365b68"
+    },
+    {
+      "path": "included/improved/skills/verify-versioned-documentation/provenance/original-SKILL.md",
+      "sha256": "e171317c95add368192bfe127eff5873dacc55c7669db4e12b0bf03277ea9e67"
+    },
+    {
+      "path": "tools/grade_swe_skills_submission.py",
+      "sha256": "972aaef195526edee7c6742f1e902eff9fc208438ccb834dc96d0804a6e8f738"
+    },
+    {
+      "path": "tools/qualify_native_trial_boundary.py",
+      "sha256": "2c69a0da37bc43b506c2204e2036bea74b1bf7f59a955c7ae429ba2a0031b7bf"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "b2dfb8bb0c6b3c30c9ed52647f4e4f59446cc3bc",
+  "model_invocations": 0,
+  "upstream": {
+    "repository": "affaan-m/ECC",
+    "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+    "unchanged_files": {
+      ".agents/skills/documentation-lookup/SKILL.md": "e171317c95add368192bfe127eff5873dacc55c7669db4e12b0bf03277ea9e67",
+      "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    }
+  },
+  "example": {
+    "path": "included/improved/skills/verify-versioned-documentation/examples/path_uri.py",
+    "windows": [
+      "3.11.18",
+      "3.12.16",
+      "3.13.18",
+      "3.14.10",
+      "3.15.2"
+    ],
+    "linux": [
+      "3.12.16",
+      "3.13.18",
+      "3.14.11"
+    ],
+    "observations": "Path.from_uri absent before 3.13. Each later interpreter round-tripped a Unicode filename with reserved characters and rejected a relative URI."
+  },
+  "package_preflight": {
+    "portable_skills": 96,
+    "files": 628,
+    "layout": "direct"
+  },
+  "grader": {
+    "tests_passed": 273,
+    "targets": [
+      "3.11",
+      "3.12",
+      "3.13",
+      "3.14"
+    ],
+    "platforms": [
+      "linux",
+      "win32"
+    ],
+    "mypy": "2.4.1",
+    "source_files": 519,
+    "scope": "Local type analysis across all eight target combinations. Live admission and archived replay explicitly pass the manifest and handoff fields for inventory version two. No hosted job or model efficacy claim."
+  }
+}

@@ -667,7 +667,7 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
         (output / "publisher-result.json").write_bytes(publisher)
         inventory = asset(task["inventory"])
         profile = strict_json(inventory.decode("utf-8"))
-        bound = {"submission_manifest": after, "handoff_result": rebuilt_raw} if profile["schema_version"] == 2 else {}
+        requires_handoff = profile["schema_version"] == 2
         result = verify_result(
             inventory=inventory,
             console=streams["stdout"],
@@ -675,7 +675,8 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
             publisher=publisher,
             exit_code=native["exit_code"],
             timed_out=native["timed_out"],
-            **bound,
+            submission_manifest=after if requires_handoff else None,
+            handoff_result=rebuilt_raw if requires_handoff else None,
         )
         write_json(output / "admission.json", result)
         report.update(

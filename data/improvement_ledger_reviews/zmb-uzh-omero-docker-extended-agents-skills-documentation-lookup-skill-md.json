@@ -34,7 +34,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/verify-versioned-documentation/SKILL.md",
-          "sha256": "25cfa1dd6a5dcab01111e707f2d49626a61d7d05bac7bb9a94a698fb3e4bce79"
+          "sha256": "cd3e27114d3acb3be9b9764ff931e3d4b12e8b281e194f2b5612d98ebff7ffab"
         },
         {
           "path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json",
