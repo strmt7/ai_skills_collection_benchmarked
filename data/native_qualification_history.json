@@ -6937,6 +6937,18 @@
         "sha256": "e6d4d2ba740e658090303a3462713fd90db92e0bf5a5ec6b6456b1a8c42c9774"
       },
       "superseded_sources": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/native-benchmark-controller.md",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_windows_baseline.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/complete-reconstruction/review.json",
+        "sha256": "7e76f0bc11b50b3e95c7135b88f0b6def106c29ced056ea84af7cffae90a889c"
+      },
+      "superseded_sources": [
         "docs/native-benchmark-controller.md"
       ]
     }

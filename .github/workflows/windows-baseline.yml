@@ -87,6 +87,7 @@ jobs:
             $observation = Read-EvidenceObject ([Text.Encoding]::UTF8.GetString($bytes))
             $reply = $observation['command']
             if ($reply -isnot [System.Collections.IDictionary] -or
+                $reply['id'] -isnot [long] -or $reply['id'] -ne 2 -or
                 $reply.Contains('error') -eq $reply.Contains('result')) {
               throw 'Invalid native command envelope'
             }
@@ -107,7 +108,17 @@ jobs:
                   switch ($failure['code']) {
                     -32601 { 'unknown method' }
                     -32602 { 'invalid parameters' }
-                    -32603 { 'internal error' }
+                    -32603 {
+                      # Pinned client prefixes distinguish where an internal error originated.
+                      switch -CaseSensitive -Regex ($failure['message']) {
+                        '^local environment is not configured$' { 'local environment unavailable'; break }
+                        '^failed to start managed network proxy: ' { 'managed proxy startup'; break }
+                        '^failed to spawn command: ' { 'process launch'; break }
+                        '^exec failed: native MXC is unavailable on this Windows build$' { 'MXC unavailable'; break }
+                        '^exec failed: ' { 'command preparation or execution'; break }
+                        default { 'internal error' }
+                      }
+                    }
                     default { 'unclassified' }
                   }
                 }

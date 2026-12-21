@@ -72,6 +72,18 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
         "wire-comment",
         "trailing-comma",
     )
+    failures = {
+        "capture-rpc": b"internal error",
+        "capture-rpc-denied": b"access denied",
+        "capture-rpc-unknown": b"unclassified",
+        "capture-rpc-environment": b"local environment unavailable",
+        "capture-rpc-proxy": b"managed proxy startup",
+        "capture-rpc-create": b"process launch",
+        "capture-rpc-prepare": b"command preparation or execution",
+        "capture-rpc-mxc": b"MXC unavailable",
+        "capture-rpc-multiple": b"missing file or path",
+        "capture-rpc-fake-prefix": b"internal error",
+    }
     for case in (
         "empty",
         *malformed,
@@ -83,11 +95,11 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
         "early-missing",
         "early-error",
         "capture-native",
-        "capture-rpc",
-        "capture-rpc-denied",
+        *failures,
+        "capture-rpc-wrong-id",
+        "capture-rpc-text-id",
         "capture-rpc-both",
         "capture-rpc-malformed",
-        "capture-rpc-unknown",
         "capture-text",
         "capture-overflow",
         "capture-boolean",
@@ -172,12 +184,8 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
             assert not (tmp_path / f"discovered-{case}").exists()
         if case == "capture-native":
             assert b"Native command exit 0xC0000142" in output and b"Request qualification was not run" in output
-        elif case in {"capture-rpc", "capture-rpc-denied", "capture-rpc-unknown"}:
-            category = {
-                "capture-rpc": b"internal error",
-                "capture-rpc-denied": b"access denied",
-                "capture-rpc-unknown": b"unclassified",
-            }[case]
+        elif case in failures:
+            category = failures[case]
             diagnostic = b"Native command RPC failure (" + category + b")"
             assert (
                 diagnostic in output and diagnostic in process.stdout and b"Request qualification was not run" in output

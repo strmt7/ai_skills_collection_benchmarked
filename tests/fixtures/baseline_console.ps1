@@ -53,10 +53,21 @@ if ($args[1] -eq 'tools/qualify_trial_context.py') {
         if ($env:CASE -eq 'capture-boolean') { $code=$false }
         $dir = New-Item -ItemType Directory -Path (Join-Path $out 'native-command')
         $file = Join-Path $dir.FullName 'observations.json'
-        $command = @{result=@{exitCode=$code;stderr='private-host'}}
+        $command = @{id=2;result=@{exitCode=$code;stderr='private-host'}}
         if ($env:CASE -like 'capture-rpc*') {
-            $command = @{error=@{code=-32603;message='private-host';data='private-host'}}
+            $command = @{id=2;error=@{code=-32603;message='private-host';data='private-host'}}
             if ($env:CASE -eq 'capture-rpc-denied') { $command.error.message='private-host (os error 5)' }
+            switch ($env:CASE) {
+                'capture-rpc-environment' { $command.error.message='local environment is not configured' }
+                'capture-rpc-proxy' { $command.error.message='failed to start managed network proxy: private-host' }
+                'capture-rpc-create' { $command.error.message='failed to spawn command: private-host' }
+                'capture-rpc-prepare' { $command.error.message='exec failed: private-host' }
+                'capture-rpc-mxc' { $command.error.message='exec failed: native MXC is unavailable on this Windows build' }
+                'capture-rpc-multiple' { $command.error.message='failed to spawn command: private-host (os error 3)' }
+                'capture-rpc-fake-prefix' { $command.error.message='private-host exec failed: private-host' }
+                'capture-rpc-wrong-id' { $command.id=1 }
+                'capture-rpc-text-id' { $command.id='2' }
+            }
             if ($env:CASE -eq 'capture-rpc-both') { $command.result=@{exitCode=0} }
             if ($env:CASE -eq 'capture-rpc-malformed') { $command.error.message=@('private-host') }
             if ($env:CASE -eq 'capture-rpc-unknown') { $command.error.code=4294967295L }

@@ -4248,10 +4248,7 @@
         "sha256": "e6d4d2ba740e658090303a3462713fd90db92e0bf5a5ec6b6456b1a8c42c9774"
       },
       "sources": [
-        ".github/workflows/windows-baseline.yml",
-        "tests/fixtures/baseline_console.ps1",
         "tests/test_skill_inventory.py",
-        "tests/test_windows_baseline.py",
         "tools/qualify_skill_inventory.py"
       ]
     },
@@ -4263,12 +4260,24 @@
       },
       "sources": [
         ".github/workflows/codeql.yml",
-        "docs/native-benchmark-controller.md",
         "tests/test_transfer_benchmark_submission.py",
         "tools/grade_swe_skills_submission.py",
         "tools/transfer_benchmark_submission.py"
       ]
+    },
+    {
+      "id": "worker-rpc",
+      "review": {
+        "path": "artifacts/research/2026-12-21/worker-rpc/review.json",
+        "sha256": "fd231c1e966db801005906652d8bda3cc9283e4d2b82afc24e17a4ff287ad861"
+      },
+      "sources": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/native-benchmark-controller.md",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_windows_baseline.py"
+      ]
     }
   ],
-  "history_sha256": "ba6edd7dc0fda078b3f6bad80efc304621510ffef05bc7a562b0d5d211b9905b"
+  "history_sha256": "f24eaed24f75e11f29b21574ed11eeb30a1590b936374c04f726d0b6ff478d31"
 }

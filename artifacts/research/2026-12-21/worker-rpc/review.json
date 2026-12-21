@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/windows-baseline.yml",
+      "sha256": "d3bfe4c40c2bc901bd4ce1f5f996334bfc661aa91efa401e3602c9e2f2415222"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "de3700827da45833fd2ee56630d7f3d00ba71070ab9e1c819c83b817128681c2"
+    },
+    {
+      "path": "tests/fixtures/baseline_console.ps1",
+      "sha256": "8c00b48702e37c04b08833fc83de35a321681105bca228f98f25262c2547657b"
+    },
+    {
+      "path": "tests/test_windows_baseline.py",
+      "sha256": "f9ddddb846a67208c52ab356639f6b2c9c9dfec8217879b8daf06ed57dad98b0"
+    }
+  ],
+  "artifacts": {},
+  "client_commit": "def35dcf1e9d26e96d542cbe87d9db15d088cb6b",
+  "tests_passed": 3,
+  "local_command_exit_codes": [
+    0,
+    1
+  ],
+  "scope": "The workflow parser distinguished a successful local command and a missing program. Scripted responses tested fixed RPC categories, including malformed and unrelated responses. No live RPC failure was reproduced locally. No model or hosted qualification is inferred."
+}

@@ -1432,9 +1432,15 @@ and execution on the intended Windows x64 worker.
 If the anonymous context fails, request qualification stops. The job reports the
 number of failed checks. A failed native command with a process result can
 report a Windows exit code. An RPC failure can occur before a process returns
-a status. In that case the job reports a fixed category. An internal error
-alone does not identify which part of the client failed. Raw responses,
-machine paths and server error messages stay private.
+a status. The job checks the response ID and prints only a fixed category.
+The pinned client's [request processor](https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/app-server/src/request_processors/command_exec_processor.rs)
+and [command manager](https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/app-server/src/command_exec.rs)
+share the internal error code. Known prefixes distinguish local environment
+setup, managed proxy startup and process launch. The general execution prefix
+can also occur during request preparation. Only an explicit platform diagnostic
+identifies MXC as unavailable. Unknown messages remain unclassified by stage.
+Do not infer a root cause from the code alone or publish raw responses,
+machine paths or server error messages.
 
 For a successful command, the saved observation must agree with the completed
 native output stream. The verifier checks the client version, profile, platform,
