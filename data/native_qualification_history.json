@@ -7364,6 +7364,15 @@
       "superseded_sources": [
         "tests/test_published_evidence_paths.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/evidence-minimization/review.json",
+        "sha256": "3d9ddd33e84730edf5e72f27fc31c15fc069e393dec614ff4a1309cfe64d04ae"
+      },
+      "superseded_sources": [
+        "tests/test_published_evidence_paths.py"
+      ]
     }
   ]
 }

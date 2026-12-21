@@ -4643,10 +4643,19 @@
       "sources": [
         "data/development_plan.json",
         "docs/security-publication-checkpoint.md",
-        "tests/test_published_evidence_paths.py",
         "tests/test_hash_portability.py"
+      ]
+    },
+    {
+      "id": "evidence-environment",
+      "review": {
+        "path": "artifacts/research/2026-12-21/evidence-environment/review.json",
+        "sha256": "2712f641a2f87547c73c3e6ca6d4201edd0e26c8a0ca7ae401d78986e7be368e"
+      },
+      "sources": [
+        "tests/test_published_evidence_paths.py"
       ]
     }
   ],
-  "history_sha256": "e760d59e2f461aea29086073d48b5a6b91707e4506c05fa50163ca423c62a3a6"
+  "history_sha256": "21d72ab7098126e7141ca68c47c932e4458138cfb9d63d1e1658d536d57f204c"
 }

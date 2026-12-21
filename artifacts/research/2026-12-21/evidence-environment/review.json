@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "tests/test_published_evidence_paths.py",
+      "sha256": "7dd621203957616da1d2c7316f437dd4657bd95551dbe9be680d2af5f78eb3b8"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "bf69ffeafd6d617838c8e72eecc5331ec2d6e7ac",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced 12 failures in path-boundary and environment-capture tests. Passed 44 evidence tests on Windows and 53 evidence and file-mode tests together on Linux with Python 3.14.11.",
+    "Used GNU Make 4.3 with explicit fixture variables, with and without environment precedence and built-in rules. Detected imported assignments individually and inside twice-encoded JSON in all four cases, without relying on profile path matches.",
+    "Checked tracked artifacts and benchmarks, including nested archives. Ruff and mypy passed on the evidence test module."
+  ],
+  "scope": "Checks selected profile path formats and GNU Make environment assignments. Other personal data, historical deletion and model performance are outside this check."
+}

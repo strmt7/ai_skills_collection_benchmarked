@@ -1,4 +1,4 @@
-"""Reject personal profile paths in tracked evidence without printing matches."""
+"""Reject private paths and Make environment dumps in tracked evidence without printing matches."""
 
 from __future__ import annotations
 
@@ -15,22 +15,27 @@ from urllib.parse import unquote_to_bytes
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+# Match log delimiters and escaped newlines without treating a URL host as a path.
+PATH_START = rb"""(?:^|[\s"'=(\[]|:(?!//)|file://)"""
 # Go replaces a drive colon with an underscore outside module mode.
 PROFILE = re.compile(
-    rb"(?:[a-z][:_]|/mnt/[a-z])/+users/+[^/\s]+|(?:^|[\s\"'=]|file://)/+(?-i:Users)/+[^/\s]+", re.IGNORECASE
+    rb"(?:[a-z][:_]|/mnt/[a-z])/+users/+[^/\s]+|" + PATH_START + rb"/+(?-i:Users)/+[^/\s]+", re.IGNORECASE
 )
 # Public job workspaces in hosted runner and benchmark transcripts.
 # Match the workspace boundary, not just the service account name.
 HOME = re.compile(
-    rb"""(?:^|[\s"'=(]|file://)/+home/+"""
+    PATH_START + rb"/+home/+"
     rb"(?!runner/work/ai_skills_collection_benchmarked/)"
     rb"(?!swe-bench/(?:miniconda3|[\w.-]+__[\w.-]+)(?:/|[^\w.-]|$))"
-    rb"""[\w.-]+(?=/|$|[\s"')])"""
+    rb"""[^/\s"'()\[\]{}<>]+"""
 )
+# GNU Make labels each imported assignment in its database. Captures can
+# contain only a fragment or be escaped as JSON embedded in another report.
+MAKE_ENVIRONMENT = re.compile(rb"# environment(?: under -e)?[ \t]*(?:\r?\n|(?:\\+r)?\\+n)[ \t]*[^=\s]+[ \t]+:{0,3}=")
 ESCAPED_ASCII = re.compile(rb"\\u00([0-7][a-f0-9])", re.IGNORECASE)
 
 
-def contains_profile(data: bytes) -> bool:
+def decoded_text(data: bytes) -> bytes:
     data = data.replace(b"\0", b"")
     for _ in range(2):
         before = data
@@ -41,13 +46,30 @@ def contains_profile(data: bytes) -> bool:
         if data == before:
             break
         data = data.replace(b"\0", b"")
-    data = data.replace(b"\\", b"/")
-    return (b"home/" in data and HOME.search(data) is not None) or (
-        b"users" in data.lower() and PROFILE.search(data) is not None
-    )
+    return data
 
 
-def gzip_metadata_contains_profile(raw: bytes) -> bool:
+def profile_in_text(data: bytes) -> bool:
+    home = b"home/" in data or b"home\\" in data
+    users = b"users" in data.lower()
+    if not (home or users):
+        return False
+    if b"\\" in data:
+        data = data.replace(b"\\/", b"/")
+        data = re.sub(rb"\\[nrt](?=/)", b" ", data).replace(b"\\", b"/")
+    return (home and HOME.search(data) is not None) or (users and PROFILE.search(data) is not None)
+
+
+def contains_profile(data: bytes) -> bool:
+    return profile_in_text(decoded_text(data))
+
+
+def contains_private_data(data: bytes) -> bool:
+    text = decoded_text(data)
+    return profile_in_text(text) or (b"# environment" in text and MAKE_ENVIRONMENT.search(text) is not None)
+
+
+def gzip_metadata_contains_private_data(raw: bytes) -> bool:
     """Check optional names and comments, including concatenated gzip members."""
     for header in re.finditer(rb"\x1f\x8b\x08", raw):
         offset = header.start()
@@ -62,13 +84,13 @@ def gzip_metadata_contains_profile(raw: bytes) -> bool:
                 end = raw.find(b"\0", pos)
                 if end < 0:
                     break
-                if contains_profile(raw[pos:end]):
+                if contains_private_data(raw[pos:end]):
                     return True
                 pos = end + 1
     return False
 
 
-def evidence_contains_profile(data: bytes, name: str = "", *, limit: int = 64 * 1024 * 1024) -> bool:
+def evidence_contains_private_data(data: bytes, name: str = "", *, limit: int = 64 * 1024 * 1024) -> bool:
     """Inspect one evidence tree, charging every decoded layer to the same budget."""
     remaining = limit
 
@@ -80,7 +102,7 @@ def evidence_contains_profile(data: bytes, name: str = "", *, limit: int = 64 * 
             remaining -= len(raw)
             if remaining < 0:
                 raise ValueError("Exceeded evidence expansion budget")
-        if contains_profile(filename.encode()) or contains_profile(raw):
+        if contains_private_data(filename.encode()) or contains_private_data(raw):
             return True
         if filename.lower().endswith(".b64"):
             compact = raw.translate(None, b" \n\t\r\v\f")
@@ -89,17 +111,17 @@ def evidence_contains_profile(data: bytes, name: str = "", *, limit: int = 64 * 
             decoded = base64.b64decode(compact, validate=True)
             return inspect(decoded, filename[:-4], depth + 1)
         if filename.lower().endswith(".gz") or raw.startswith(b"\x1f\x8b"):
-            if gzip_metadata_contains_profile(raw):
+            if gzip_metadata_contains_private_data(raw):
                 return True
             with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
                 decoded = stream.read(remaining + 1)
             return inspect(decoded, filename[:-3] if filename.lower().endswith(".gz") else filename, depth + 1)
         if filename.lower().endswith(".zip") or (b"PK\x03\x04" in raw and zipfile.is_zipfile(io.BytesIO(raw))):
             with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-                if contains_profile(archive.comment):
+                if contains_private_data(archive.comment):
                     return True
                 for member in archive.infolist():
-                    if contains_profile(member.comment) or contains_profile(member.extra):
+                    if contains_private_data(member.comment) or contains_private_data(member.extra):
                         return True
                     if member.file_size > remaining:
                         raise ValueError("Exceeded evidence expansion budget")
@@ -127,18 +149,18 @@ def test_profile_encodings(sample: bytes) -> None:
 def test_compressed_output_is_inspected() -> None:
     compressed = packed(rb'{"cwd":"V:\\Users\\fixture"}')
     assert not contains_profile(compressed)
-    assert evidence_contains_profile(compressed)
+    assert evidence_contains_private_data(compressed)
 
 
 def review_evidence(path: Path, root: Path = ROOT) -> tuple[int, int]:
     """Report only counts, even when decoder errors include private member names."""
     try:
-        return int(evidence_contains_profile((root / path).read_bytes(), path.as_posix())), 0
+        return int(evidence_contains_private_data((root / path).read_bytes(), path.as_posix())), 0
     except (OSError, EOFError, ValueError, RuntimeError, zipfile.BadZipFile, zlib.error):
         return 0, 1
 
 
-def test_published_evidence_has_no_local_desktop_profile_paths() -> None:
+def test_published_evidence_has_no_private_data() -> None:
     paths = (
         subprocess.check_output(["git", "ls-files", "-z", "--", "artifacts", "benchmarks"], cwd=ROOT, timeout=30)
         .decode("utf-8")
@@ -151,7 +173,7 @@ def test_published_evidence_has_no_local_desktop_profile_paths() -> None:
             found, failed = review_evidence(Path(path))
             matches += found
             unreadable += failed
-    assert (matches, unreadable) == (0, 0), f"Evidence with profile paths {matches}, uninspected {unreadable}"
+    assert (matches, unreadable) == (0, 0), f"Evidence with private data {matches}, uninspected {unreadable}"
 
 
 @pytest.mark.parametrize("suffix", [".gz", ".zip", ".b64"])
@@ -184,27 +206,27 @@ def packed(payload: bytes, name: str = "events.json") -> bytes:
 def test_nested_evidence() -> None:
     path = rb"V:\Users\fixture"
     encoded = base64.b64encode(path)
-    assert evidence_contains_profile(gzip.compress(path))
-    assert evidence_contains_profile(packed(gzip.compress(packed(encoded, "data.b64"))))
-    assert evidence_contains_profile(encoded, "data.b64")
-    assert evidence_contains_profile(packed(b"clean", "V:/Users/fixture/report"))
-    assert not evidence_contains_profile(packed(gzip.compress(b"public data")))
+    assert evidence_contains_private_data(gzip.compress(path))
+    assert evidence_contains_private_data(packed(gzip.compress(packed(encoded, "data.b64"))))
+    assert evidence_contains_private_data(encoded, "data.b64")
+    assert evidence_contains_private_data(packed(b"clean", "V:/Users/fixture/report"))
+    assert not evidence_contains_private_data(packed(gzip.compress(b"public data")))
     assert not contains_profile(b"https://example.invalid/Users/fixture")
     assert not contains_profile(b"['GET','/users/fixture']")
     assert not contains_profile(b"/Users/")
-    assert evidence_contains_profile(b"Zml4\ndHVyZQ==", "sample.b64") is False
+    assert evidence_contains_private_data(b"Zml4\ndHVyZQ==", "sample.b64") is False
 
 
 def test_expansion_limits() -> None:
     with pytest.raises(ValueError, match="budget"):
-        evidence_contains_profile(gzip.compress(b"a" * 65), limit=64)
+        evidence_contains_private_data(gzip.compress(b"a" * 65), limit=64)
     with pytest.raises(ValueError, match="budget"):
-        evidence_contains_profile(base64.b64encode(b"a" * 65), "sample.b64", limit=64)
+        evidence_contains_private_data(base64.b64encode(b"a" * 65), "sample.b64", limit=64)
     nested = packed(b"a" * 64)
     with pytest.raises(ValueError, match="budget"):
-        evidence_contains_profile(packed(nested), limit=len(nested) + 63)
+        evidence_contains_private_data(packed(nested), limit=len(nested) + 63)
     with pytest.raises(ValueError, match="depth"):
-        evidence_contains_profile(packed(packed(packed(packed(packed(b"clean"))))))
+        evidence_contains_private_data(packed(packed(packed(packed(packed(b"clean"))))))
 
 
 @pytest.mark.parametrize(
@@ -238,7 +260,7 @@ def test_gzip_filename_is_inspected() -> None:
     payload = stream.getvalue()
     named = payload[:3] + b"\x08" + payload[4:10] + b"/home/fixture/data\0" + payload[10:]
     assert gzip.decompress(named) == b"clean"
-    assert evidence_contains_profile(named)
+    assert evidence_contains_private_data(named)
 
 
 def test_archive_comments_are_inspected() -> None:
@@ -246,8 +268,60 @@ def test_archive_comments_are_inspected() -> None:
     with zipfile.ZipFile(stream, "w") as archive:
         archive.writestr("events.json", "clean")
         archive.comment = b"/home/fixture/project"
-    assert evidence_contains_profile(stream.getvalue())
+    assert evidence_contains_private_data(stream.getvalue())
     raw = gzip.compress(b"clean")
     annotated = raw[:3] + b"\x14" + raw[4:10] + b"\x02\x00ab/home/fixture/comment\0" + raw[10:]
     assert gzip.decompress(annotated) == b"clean"
-    assert evidence_contains_profile(raw + annotated)
+    assert evidence_contains_private_data(raw + annotated)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        b"trace:/home/fixture/project",
+        b"paths=[/home/fixture/project]",
+        b"/home/first+last/project",
+        "/home/δοκιμή/project".encode(),
+        b"/home/fixture@example.invalid/project",
+        rb'{"cwd":"\/home\/fixture\/project"}',
+        rb'{"log":"begin\n/home/fixture/project"}',
+        b"build:/Users/fixture/project",
+        b"build:\x00/home/fixture/project",
+    ],
+)
+def test_profile_boundaries(value: bytes) -> None:
+    assert contains_profile(value)
+
+
+@pytest.mark.parametrize(
+    "route",
+    [
+        b"https://example.invalid/home/fixture",
+        b"https://home/fixture",
+        b"https://example.invalid/r/home/fixture",
+        b"/home/",
+    ],
+)
+def test_routes_are_not_local_profiles(route: bytes) -> None:
+    assert not contains_profile(route)
+
+
+@pytest.mark.parametrize("separator", [b"\n", b"\r\n", rb"\n", rb"\\n"])
+def test_make_database_environment_is_private(tmp_path: Path, separator: bytes) -> None:
+    lines = [b"# Make data base", b"# Variables", b"# environment", b"LANG = C"]
+    payload = separator.join(lines)
+    report = tmp_path / "report.zip"
+    report.write_bytes(packed(gzip.compress(payload)))
+    assert review_evidence(Path(report.name), tmp_path) == (1, 0)
+    report.write_bytes(packed(separator.join(lines[:2] + [b"# default", b"CC = cc"])))
+    assert review_evidence(Path(report.name), tmp_path) == (0, 0)
+
+
+def test_make_environment_excerpt_is_private(tmp_path: Path) -> None:
+    report = tmp_path / "capture.txt"
+    report.write_bytes(b"# environment under -e\nLANG = C\n# environment under -e\nTERM := dumb\n")
+    assert review_evidence(Path(report.name), tmp_path) == (1, 0)
+    assert contains_private_data("# environment\nLANG = C".encode("utf-16-le"))
+    assert contains_private_data(rb"\u0023 environment\nLANG = C")
+    report.write_bytes(b"# environment\nThe environment is disposable.\n")
+    assert review_evidence(Path(report.name), tmp_path) == (0, 0)
