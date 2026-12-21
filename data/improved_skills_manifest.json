@@ -692,15 +692,15 @@
       "original_path": "included/improved/skills/azure-eventhub-python/provenance/original-SKILL.md",
       "original_raw_sha256": "9afca2d824bd3cb66950d689df72368dda2baa699099435eee065b3854b5e372",
       "overlay_path": "included/improved/skills/azure-eventhub-python",
-      "overlay_sha256": "698a246577da690497074e41553b2c20d4ec6c19d322a4a90a53334b7b61fd3e",
+      "overlay_sha256": "d236f4fde636942d1e186e7e48a223f94a6af671ab5b22e6e3129e4c4ba443ef",
       "package_file_sha256": {
         "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-        "SKILL.md": "698a246577da690497074e41553b2c20d4ec6c19d322a4a90a53334b7b61fd3e",
-        "examples/check_offline.py": "17dc8489dab2b7055fc2800e17fe024ad8a3b0d2fff3444d3df9abbb26eb1847",
-        "examples/consume.py": "0d7f52616c3b0449516ab61f71a78b9a76881befdb17deae5474b5043b0be48b",
+        "SKILL.md": "d236f4fde636942d1e186e7e48a223f94a6af671ab5b22e6e3129e4c4ba443ef",
+        "examples/check_offline.py": "4cb8d2c521a009d3f682d1180469a179269bf190526dbc3260d064cbb67fa190",
+        "examples/consume.py": "b9af54a97311a2f6e26218dac4e9bd54da5ed716177622a883c929382fbf8633",
         "examples/send.py": "d85e55d8e7d74d9531d451d9ffeaf524c17342a10ea20aa6052c84c02afa244d",
         "provenance/original-SKILL.md": "9afca2d824bd3cb66950d689df72368dda2baa699099435eee065b3854b5e372",
-        "references/recovery.md": "5ba2b55cbc11f032d668395efdb415224429584fa3e569ad0a1018963500b646"
+        "references/recovery.md": "d407eb21148ea29f07fb53da325b3087eae4d88c6412b4283001f85e7a68ec4c"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md",

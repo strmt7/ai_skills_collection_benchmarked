@@ -4,8 +4,9 @@ import asyncio
 import unittest
 from unittest.mock import AsyncMock, Mock, call
 
-from azure.eventhub import EventData, EventDataBatch
-from consume import on_event_batch
+from azure.eventhub import EventData, EventDataBatch, PartitionContext
+from azure.eventhub.aio import PartitionContext as AsyncPartitionContext
+from consume import on_event, on_event_batch
 from send import send_bodies
 
 
@@ -69,6 +70,45 @@ class BatchingTests(unittest.TestCase):
 
 
 class CheckpointTests(unittest.IsolatedAsyncioTestCase):
+    async def test_real_contexts_store_the_confirmed_position(self) -> None:
+        first, last = EventData("first"), EventData("last")
+        for event, number, offset in ((first, 41, b"8601"), (last, 42, b"9001")):
+            event.raw_amqp_message.annotations = {b"x-opt-sequence-number": number, b"x-opt-offset": offset}
+        expected = {
+            "fully_qualified_namespace": "example.invalid",
+            "eventhub_name": "orders",
+            "consumer_group": "reader",
+            "partition_id": "0",
+            "sequence_number": 42,
+            "offset": "9001",
+        }
+        store = Mock()
+        context = PartitionContext("example.invalid", "orders", "reader", "0", store)
+        on_event(context, last, commit=Mock(return_value=True))
+        store.update_checkpoint.assert_called_once_with(expected)
+
+        async_store = AsyncMock()
+        async_context = AsyncPartitionContext("example.invalid", "orders", "reader", "0", async_store)
+        sink = AsyncMock(side_effect=[True, False, True, True])
+        with self.assertRaises(RuntimeError):
+            await on_event_batch(async_context, [first, last], commit=sink)
+        async_store.update_checkpoint.assert_not_called()
+        await on_event_batch(async_context, [first, last], commit=sink)
+        async_store.update_checkpoint.assert_awaited_once_with(expected)
+
+    async def test_mixed_contexts_rejected_before_delivery(self) -> None:
+        store, async_store = Mock(), AsyncMock()
+        context = PartitionContext("example.invalid", "orders", "reader", "0", store)
+        async_context = AsyncPartitionContext("example.invalid", "orders", "reader", "0", async_store)
+        sync_sink, async_sink = Mock(return_value=True), AsyncMock(return_value=True)
+        event = EventData("one")
+        with self.assertRaises(TypeError):
+            on_event(async_context, event, commit=sync_sink)
+        with self.assertRaises(TypeError):
+            await on_event_batch(context, [event], commit=async_sink)
+        for operation in (sync_sink, async_sink, store.update_checkpoint, async_store.update_checkpoint):
+            operation.assert_not_called()
+
     async def test_list_reuse_during_first_write(self) -> None:
         original = [EventData(body) for body in ("41", "42", "43")]
         batch = original.copy()

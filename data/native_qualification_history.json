@@ -5439,6 +5439,7 @@
         ".github/workflows/windows-baseline.yml",
         "AGENTS.md",
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
@@ -5446,6 +5447,10 @@
         "docs/agent-trial-protocol.md",
         "docs/development.md",
         "docs/native-benchmark-controller.md",
+        "included/improved/skills/azure-eventhub-python/SKILL.md",
+        "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
+        "included/improved/skills/azure-eventhub-python/examples/consume.py",
+        "included/improved/skills/azure-eventhub-python/references/recovery.md",
         "included/improved/skills/azure-servicebus-python/SKILL.md",
         "included/improved/skills/azure-servicebus-python/examples/check_offline.py",
         "included/improved/skills/azure-servicebus-python/examples/delivery.py",
@@ -5460,6 +5465,7 @@
         "tests/fixtures/messaging.in",
         "tests/fixtures/messaging.lock",
         "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_eventhub_delivery.py",
         "tests/test_plan_paired_task_power.py",
         "tests/test_python_delivery.py",
         "tests/test_servicebus_delivery.py",
@@ -7786,6 +7792,16 @@
       "review": {
         "path": "artifacts/research/2026-12-21/event-grid-json/review.json",
         "sha256": "3f553026a54956605a1e49d17176cd1876588b6988ec19352cd702e5d2caeeb3"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/service-bus-commit/review.json",
+        "sha256": "54cc071f043964d6dc21a6a5bf7c21de60ac27ce303575fe2e24bebddc82ef2e"
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",

@@ -2447,15 +2447,9 @@
         "sha256": "c136ac7597f41dcc6ec063144b34fe23c1444a0ad35a754eeb57e1e912cf711e"
       },
       "sources": [
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md.json",
         "docs/repository-architecture-review.md",
-        "included/improved/skills/azure-eventhub-python/SKILL.md",
-        "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
-        "included/improved/skills/azure-eventhub-python/examples/consume.py",
-        "included/improved/skills/azure-eventhub-python/references/recovery.md",
         "tests/fixtures/run_offline_checks.py",
         "tests/test_development_plan_report.py",
-        "tests/test_eventhub_delivery.py",
         "tests/test_offline_checks.py",
         "tests/test_summarize_agent_trials.py",
         "tools/report_development_plan.py"
@@ -4846,16 +4840,31 @@
         "sha256": "54cc071f043964d6dc21a6a5bf7c21de60ac27ce303575fe2e24bebddc82ef2e"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md.json",
         "included/improved/skills/azure-servicebus-python/SKILL.md",
         "included/improved/skills/azure-servicebus-python/examples/check_offline.py",
         "included/improved/skills/azure-servicebus-python/examples/delivery.py",
         "included/improved/skills/azure-servicebus-python/references/recovery.md",
-        "tests/skill_sdk_replay.py",
         "tests/test_servicebus_delivery.py"
+      ]
+    },
+    {
+      "id": "event-hub-contexts",
+      "review": {
+        "path": "artifacts/research/2026-12-21/event-hub-contexts/review.json",
+        "sha256": "4daa0536efbd2b30c27ee557f88c9026b13547fd5e858fd0b72659d17f44c828"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md.json",
+        "included/improved/skills/azure-eventhub-python/SKILL.md",
+        "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
+        "included/improved/skills/azure-eventhub-python/examples/consume.py",
+        "included/improved/skills/azure-eventhub-python/references/recovery.md",
+        "tests/skill_sdk_replay.py",
+        "tests/test_eventhub_delivery.py"
       ]
     }
   ],
-  "history_sha256": "bc75b4c52c66e5ba1e00897f961b38ae5ee4703afe92ee7cee310a7a122d0c81"
+  "history_sha256": "2a6750c16e5d6fcd2ca503eaf26e20e27caf5ac04070f20b9c69c85272c81559"
 }

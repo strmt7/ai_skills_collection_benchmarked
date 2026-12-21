@@ -68,7 +68,7 @@
         },
         {
           "path": "included/improved/skills/azure-eventhub-python/SKILL.md",
-          "sha256": "698a246577da690497074e41553b2c20d4ec6c19d322a4a90a53334b7b61fd3e",
+          "sha256": "d236f4fde636942d1e186e7e48a223f94a6af671ab5b22e6e3129e4c4ba443ef",
           "scope": "Revised Python application guide. Local tests only. Live qualification remains open."
         },
         {
@@ -83,23 +83,23 @@
         },
         {
           "path": "included/improved/skills/azure-eventhub-python/references/recovery.md",
-          "sha256": "5ba2b55cbc11f032d668395efdb415224429584fa3e569ad0a1018963500b646",
-          "scope": "Event Hubs batch membership during suspended writes and checkpoint selection. Offline only."
+          "sha256": "d407eb21148ea29f07fb53da325b3087eae4d88c6412b4283001f85e7a68ec4c",
+          "scope": "Offline Event Hubs batch membership, matching SDK contexts and checkpoint position checks."
         },
         {
           "path": "included/improved/skills/azure-eventhub-python/examples/consume.py",
-          "sha256": "0d7f52616c3b0449516ab61f71a78b9a76881befdb17deae5474b5043b0be48b",
-          "scope": "Event Hubs batch membership during suspended writes and checkpoint selection. Offline only."
+          "sha256": "b9af54a97311a2f6e26218dac4e9bd54da5ed716177622a883c929382fbf8633",
+          "scope": "Offline Event Hubs batch membership, matching SDK contexts and checkpoint position checks."
         },
         {
           "path": "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
-          "sha256": "17dc8489dab2b7055fc2800e17fe024ad8a3b0d2fff3444d3df9abbb26eb1847",
-          "scope": "Event Hubs batch membership during suspended writes and checkpoint selection. Offline only."
+          "sha256": "4cb8d2c521a009d3f682d1180469a179269bf190526dbc3260d064cbb67fa190",
+          "scope": "Offline Event Hubs batch membership, matching SDK contexts and checkpoint position checks."
         },
         {
           "path": "tests/test_eventhub_delivery.py",
-          "sha256": "22afb713b2df58a324fcf980edf42a44b91be4ac30c1376c370945173deac78b",
-          "scope": "Event Hubs batch membership during suspended writes and checkpoint selection. Offline only."
+          "sha256": "818fda2ccaaa9c2bf67d8377a82dbfc506519d324d8a7e975ff350e46c97608f",
+          "scope": "Offline Event Hubs batch membership, matching SDK contexts and checkpoint position checks."
         }
       ],
       "status": "in_progress"

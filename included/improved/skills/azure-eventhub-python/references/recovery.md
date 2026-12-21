@@ -25,6 +25,22 @@ be async for the second example. Signal a supervisor on unrecoverable errors.
 A callback exception can close an individual partition consumer without
 ending the entire receive operation.
 
+## Verify the checkpoint boundary
+
+The event example uses the synchronous `PartitionContext`. The batch
+example requires the `async def update_checkpoint` method on the async
+SDK context. These examples reject the opposite context before calling
+the sink. The synchronous example also rejects an awaitable returned by
+a wrapper. An operation that already started can still have side effects.
+Reconcile the stored position and the durable effect before retrying.
+
+Supply a checkpoint store explicitly. In the tested SDK, a context
+without a store can log a warning and return without saving anything.
+Verify the record in the intended store using the namespace, hub, group
+and partition. Compare the offset as text and the sequence number as an
+integer. The offline checks use SDK contexts and simulated stores. Use a
+fresh client and the same store for a live restart drill.
+
 ## One checkpoint per event
 
 ```python

@@ -31,6 +31,12 @@ behavior differs from the intended one.
 
 ## Receiving
 
+- Match the client, partition context, checkpoint store and sink. A sync
+  callback can return normally after dropping an unawaited checkpoint.
+  Awaiting a sync checkpoint can fail after the store has already changed.
+  Test the persisted partition, sequence number and offset after a restart.
+  Callback completion alone cannot prove the checkpoint was saved.
+
 - Choose a group per independent reader application. Share its durable store
   among cooperating instances. An existing partition checkpoint takes
   precedence. Without one, `"-1"` starts at the earliest retained event and

@@ -1,6 +1,7 @@
 """Exercise the portable callbacks and ordered sends without an Azure dependency."""
 
 import asyncio
+import inspect
 import runpy
 import sys
 from pathlib import Path
@@ -107,3 +108,33 @@ def test_one_shot_stream_keeps_order_across_rollovers(length: int) -> None:
     assert all(batches)
     assert [event for batch in batches for event in batch] == payloads
     assert producer.create_batch.call_args_list == [call(partition_id=None, partition_key="tenant")] * len(batches)
+
+
+@pytest.mark.parametrize("operation", ["commit", "checkpoint"])
+def test_sync_delivery_closes_unexpected_coroutines(operation: str) -> None:
+    handler = runpy.run_path(str(EXAMPLES / "consume.py"))["on_event"]
+    context = Mock()
+    commit = Mock(return_value=True)
+
+    async def deferred() -> bool:
+        return True
+
+    pending = deferred()
+    try:
+        target = commit if operation == "commit" else context.update_checkpoint
+        target.return_value = pending
+        with pytest.raises(TypeError, match="synchronous"):
+            handler(context, object(), commit=commit)
+        assert inspect.getcoroutinestate(pending) == inspect.CORO_CLOSED
+        assert context.update_checkpoint.call_count == int(operation == "checkpoint")
+    finally:
+        pending.close()
+
+
+def test_async_sink_cannot_enter_synchronous_delivery() -> None:
+    handler = runpy.run_path(str(EXAMPLES / "consume.py"))["on_event"]
+    context, commit = Mock(), AsyncMock(return_value=True)
+    with pytest.raises(TypeError, match="synchronous"):
+        handler(context, object(), commit=commit)
+    commit.assert_not_called()
+    context.update_checkpoint.assert_not_called()

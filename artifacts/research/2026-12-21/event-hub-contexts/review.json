@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "0920d31b240eda7dc80bbcea1f634743e1af0607c39d2c951cb4f465fde328ba"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md.json",
+      "sha256": "6d6531c22b445e74248ae7dadd0d00bcde58fe949584e8e5d93a73c243214d16"
+    },
+    {
+      "path": "included/improved/skills/azure-eventhub-python/SKILL.md",
+      "sha256": "d236f4fde636942d1e186e7e48a223f94a6af671ab5b22e6e3129e4c4ba443ef"
+    },
+    {
+      "path": "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
+      "sha256": "4cb8d2c521a009d3f682d1180469a179269bf190526dbc3260d064cbb67fa190"
+    },
+    {
+      "path": "included/improved/skills/azure-eventhub-python/examples/consume.py",
+      "sha256": "b9af54a97311a2f6e26218dac4e9bd54da5ed716177622a883c929382fbf8633"
+    },
+    {
+      "path": "included/improved/skills/azure-eventhub-python/references/recovery.md",
+      "sha256": "d407eb21148ea29f07fb53da325b3087eae4d88c6412b4283001f85e7a68ec4c"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "993f03fa8b655cd6b3909be6acc822293f6b6f2124a436c55c461cb0de4a510f"
+    },
+    {
+      "path": "tests/test_eventhub_delivery.py",
+      "sha256": "818fda2ccaaa9c2bf67d8377a82dbfc506519d324d8a7e975ff350e46c97608f"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "7389d906d027ce0bb06c3d4f5c3c5cfc7b17d802",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced a synchronous handler returning after one sink call and zero store writes with an asynchronous SDK context. The reverse pairing updated the store before raising TypeError. After the change both mismatches raised before either operation and emitted no coroutine warning.",
+    "Checked real synchronous and asynchronous PartitionContext instances with simulated stores. Verified namespace, hub, group, partition, sequence number and text offset. A rejected second event left the batch uncheckpointed until successful replay.",
+    "Ran 28 delivery and messaging tests on Windows and Linux. The nine offline Event Hubs checks passed on Windows Python 3.11.18, 3.12.16, 3.13.18 and 3.14.11. The ledger, manifest and staged preflight of 125 portable skills passed."
+  ],
+  "scope": "Offline controls with the pinned SDK. No live broker, persistent Blob checkpoint, ownership transfer or independent model comparison."
+}
