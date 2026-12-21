@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "tests/test_published_evidence_paths.py",
+      "sha256": "1039d1886d594d573aa389ee65fe42265f29436785e675d117c09cbb940c0215"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "d4067c945d58d8b15ceb78cc36b253a8268e1495",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced 27 missed synthetic account or environment records before the change. Checked exported variables and structured environment entries, NUL separators and escaped delimiters across UTF-8, UTF-16 and UTF-32 in nested compressed evidence.",
+    "Passed 122 evidence privacy tests including an inspection of 4199 tracked artifact and benchmark files. No matches or unreadable entries under the tested rules. Checked ordinary program expressions and unrelated JSON fields separately.",
+    "Ruff and mypy passed on the updated test module."
+  ],
+  "scope": "Pattern checks on current tracked benchmark and artifact files. No historical clearance, external log review or model results."
+}

@@ -7562,6 +7562,15 @@
         "tests/test_windows_baseline.py",
         "tools/qualify_windows_baseline.ps1"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/environment-records/review.json",
+        "sha256": "697cfd9c719fdd03cfa81d424d5aaaf692d69fcf42b6c137301e7bf2729d0c2e"
+      },
+      "superseded_sources": [
+        "tests/test_published_evidence_paths.py"
+      ]
     }
   ]
 }

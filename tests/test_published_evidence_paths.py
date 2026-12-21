@@ -38,18 +38,27 @@ MAKE_ENVIRONMENT = re.compile(rb"# environment(?: under -e)?[ \t]*(?:\r?\n|(?:\\
 HOST_ASSIGNMENT = re.compile(
     rb"""(?:(?:^|[\r\n\x00]|\\[nrt])[ \t]*(?:(?:set|export)[ \t]+|\$env:)?|[{,][ \t]*(?=\\*["']))"""
     rb"""(?:\\*["'])?"""
-    rb"(?:HOSTNAME|USERNAME|COMPUTERNAME|USERDOMAIN(?:_ROAMINGPROFILE)?|LOGONSERVER|CLIENTNAME|"
+    rb"(?:(?-i:USER|LOGNAME|SUDO_USER|HOMEDRIVE|HOMEPATH)|"
+    rb"HOSTNAME|USERNAME|COMPUTERNAME|USERDOMAIN(?:_ROAMINGPROFILE)?|LOGONSERVER|CLIENTNAME|"
     rb"SSH_(?:CLIENT|CONNECTION|TTY)|XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS|"
     rb"WSL_DISTRO_NAME|PROCESSOR_IDENTIFIER|SESSIONNAME)"
     rb"""(?:\\*["'][ \t]*:|[ \t]*=|[ \t]+:)[ \t]*(?:\\*["'])?"""
     rb"""(?![a-z_]\w*\()(?=[^\s"'\\,}\]=]|\\{2,}[^\s"'\\])""",
     re.IGNORECASE,
 )
+# HOME and USERPROFILE also occur as source variables and placeholder keys.
+# Require shell assignment syntax or an explicit environment object.
+PROFILE_ASSIGNMENT = re.compile(
+    rb"""(?:(?:^|[\r\n\x00]|\\[nrt])[ \t]*(?:(?:set|export)[ \t]+|\$env:)?(?:HOME|USERPROFILE)="""
+    rb"""|"(?:env|environment)"\s*:\s*\{[^{}]*?"(?:HOME|USERPROFILE)"\s*:\s*)"""
+    rb"""(?![a-zA-Z_]\w*\()["']?[^\s"',}\]]"""
+)
 ESCAPED_ASCII = re.compile(rb"\\u00([0-7][a-f0-9])", re.IGNORECASE)
 
 
-def decoded_text(data: bytes) -> bytes:
-    data = data.replace(b"\0", b"")
+def decoded_text(data: bytes, *, preserve_records: bool = False) -> bytes:
+    if not preserve_records:
+        data = data.replace(b"\0", b"")
     for _ in range(2):
         before = data
         if b"%" in data:
@@ -58,7 +67,8 @@ def decoded_text(data: bytes) -> bytes:
             data = ESCAPED_ASCII.sub(lambda match: bytes([int(match[1], 16)]), data)
         if data == before:
             break
-        data = data.replace(b"\0", b"")
+        if not preserve_records:
+            data = data.replace(b"\0", b"")
     return data
 
 
@@ -77,15 +87,45 @@ def contains_profile(data: bytes) -> bool:
     return profile_in_text(decoded_text(data))
 
 
-def contains_private_data(data: bytes) -> bool:
-    text = decoded_text(data)
+def private_records(text: bytes) -> bool:
     return (
         profile_in_text(text)
         or (b"# environment" in text and MAKE_ENVIRONMENT.search(text) is not None)
         or HOST_ASSIGNMENT.search(text) is not None
-        # NUL-delimited process environments lose field boundaries during UTF-16 normalization.
-        or (b"\0" in data and HOST_ASSIGNMENT.search(data) is not None)
+        or PROFILE_ASSIGNMENT.search(text) is not None
     )
+
+
+def contains_private_data(data: bytes) -> bool:
+    # Scan delimited records before flattening Unicode padding, which joins
+    # adjacent environment entries. Escaped separators count as boundaries too.
+    records = decoded_text(data, preserve_records=True).removeprefix(b"\xef\xbb\xbf")
+    if private_records(records):
+        return True
+    if b"\0" not in records:
+        return False
+    # Retain byte-level inspection of mixed encodings and binary containers.
+    if private_records(decoded_text(data)):
+        return True
+    for width, encoding in ((4, "utf-32"), (2, "utf-16")):
+        if len(data) % width or len(data) < width:
+            continue
+        prefix = data[:width]
+        if prefix.startswith((b"\xff\xfe", b"\xfe\xff", b"\0\0\xfe\xff")):
+            codec = encoding
+        elif prefix[1:] == bytes(width - 1):
+            codec = encoding + "-le"
+        elif prefix[:-1] == bytes(width - 1):
+            codec = encoding + "-be"
+        else:
+            continue
+        try:
+            text = data.decode(codec).encode()
+        except UnicodeError:
+            continue
+        if private_records(decoded_text(text, preserve_records=True)):
+            return True
+    return False
 
 
 def gzip_metadata_contains_private_data(raw: bytes) -> bool:
@@ -392,3 +432,35 @@ def test_host_assignments_in_compressed_evidence(sample: bytes) -> None:
 )
 def test_host_field_references_are_not_captured_values(sample: bytes) -> None:
     assert not contains_private_data(sample)
+
+
+@pytest.mark.parametrize("key", ["USER", "LOGNAME", "USERPROFILE", "HOMEPATH", "HOMEDRIVE", "HOME", "SUDO_USER"])
+def test_account_environment_is_private(key: str) -> None:
+    assert contains_private_data(f"export {key}=fixture".encode())
+    assert contains_private_data(f'{{"env":{{"{key}":"fixture"}}}}'.encode())
+
+
+@pytest.mark.parametrize(
+    "encoding", ["utf-8-sig", "utf-16", "utf-16-le", "utf-16-be", "utf-32", "utf-32-be", "utf-32-le"]
+)
+@pytest.mark.parametrize("prefix", ["", "LANG=C\0", "LANG=C%00", r"LANG=C\u0000", "LANG=C%5Cu0000"])
+def test_environment_record_boundaries(encoding: str, prefix: str) -> None:
+    record = (prefix + "COMPUTERNAME=fixture").encode(encoding)
+    assert evidence_contains_private_data(packed(gzip.compress(record), "environment.gz"))
+
+
+@pytest.mark.parametrize("record", [b"LANG=C%00OTHER_USERNAME=fixture", b"LANG=C\0USERNAME=", b"USER_ID=1"])
+def test_partial_environment_names_and_empty_values(record: bytes) -> None:
+    assert not contains_private_data(record)
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        b'{"user": 123, "home": "/public"}',
+        b"HOME=str(workspace), USERPROFILE=str(workspace)",
+        b'home = root / "temp"',
+    ],
+)
+def test_account_fields_outside_environment_records(source: bytes) -> None:
+    assert not contains_private_data(source)
