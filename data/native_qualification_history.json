@@ -4981,9 +4981,15 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
         "docs/installation.md",
         "docs/native-benchmark-controller.md",
         "docs/native-source-topology.md",
+        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+        "included/improved/skills/azure-pipelines-generator/SKILL.md",
+        "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+        "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml",
+        "included/improved/skills/azure-pipelines-generator/examples/kubernetes-deploy.yml",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/pytest-split-coverage/SKILL.md",
         "included/improved/skills/pytest-split-coverage/scripts/partition.py",
@@ -7921,6 +7927,15 @@
         "included/improved/skills/azure-queue-processing/SKILL.md",
         "tests/fixtures/check_queue_publication.py",
         "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/queue-visibility/review.json",
+        "sha256": "a62c6bc0979a8eaa3500a606a98fd5fa5590aa2c603c66f72723cafe5702b576"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
       ]
     }
   ]

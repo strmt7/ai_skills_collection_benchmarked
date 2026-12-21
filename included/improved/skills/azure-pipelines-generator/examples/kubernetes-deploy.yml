@@ -54,20 +54,12 @@ stages:
               steps:
                 - checkout: self
 
-                - task: Kubernetes@1
-                  displayName: 'Create namespace (if not exists)'
-                  inputs:
-                    connectionType: 'Kubernetes Service Connection'
-                    kubernetesServiceEndpoint: $(kubernetesServiceConnection)
-                    namespace: $(namespace)
-                    command: 'create'
-                    arguments: 'namespace $(namespace)'
-                  continueOnError: true
-
-                - task: KubernetesManifest@0
+                # Provision the target namespace before running this pipeline.
+                - task: KubernetesManifest@1
                   displayName: 'Deploy to Kubernetes'
                   inputs:
                     action: 'deploy'
+                    connectionType: kubernetesServiceConnection
                     kubernetesServiceConnection: $(kubernetesServiceConnection)
                     namespace: $(namespace)
                     manifests: |

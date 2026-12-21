@@ -1,22 +1,16 @@
 # Azure Pipelines Tasks Reference
 
-This document provides a reference for commonly used built-in Azure Pipelines tasks.
+Choose a task that your Azure DevOps installation provides. Check the
+task major version and input names together. A valid YAML document can
+still select the wrong runtime. For example, UsePythonVersion@0 reads
+versionSpec while UseNode@1 reads version.
 
-## How to Use This Reference
-
-Use this deterministic flow:
-
-1. Start from `Task Syntax`.
-2. Jump to only the task family needed for the current pipeline.
-3. Copy a minimal example and adjust inputs.
-4. Keep task major versions pinned (`Task@N`).
-5. Validate with `azure-pipelines-validator` after editing.
-
-Fallback behavior:
-
-- If a required task is not listed here, look up official docs (Microsoft Learn) and note the source.
-- If external lookup is unavailable, keep the nearest known task pattern and mark uncertainty in assumptions.
-- If input compatibility is unclear, prefer the latest documented stable major and avoid undocumented inputs.
+The built-in examples below use [Microsoft's v284 task manifests](https://github.com/microsoft/azure-pipelines-tasks/tree/cb06f28c1c42e5b8649e3d05393d72432f6ee737/Tasks).
+The manifest for UseNode@1 marks it as preview. Check your organization's
+preview policy before adopting it. Marketplace extensions have separate
+publishers and versions. Verify them against the installed extension.
+Preview the expanded pipeline, then run it against disposable resources
+before promotion. A local syntax check cannot establish service availability.
 
 ## Task Syntax
 
@@ -137,7 +131,7 @@ Select a Python version to run on an agent.
 - task: UsePythonVersion@0
   displayName: 'Use Python 3.11'
   inputs:
-    version: '3.11'
+    versionSpec: '3.11'
     addToPath: true
     architecture: 'x64'
 ```
@@ -204,18 +198,19 @@ Build, push, or run Docker images.
       $(Build.SourceVersion)
 ```
 
-### DockerCompose@0
+### DockerCompose@1
 
 Build, push, or run multi-container Docker applications.
 
 ```yaml
-- task: DockerCompose@0
+- task: DockerCompose@1
   displayName: 'Run Docker Compose'
   inputs:
+    containerregistrytype: 'Container Registry'
     action: 'Run services'
     dockerComposeFile: 'docker-compose.yml'
-    projectName: '$(Build.Repository.Name)'
-    qualifyImageNames: true
+    projectName: 'sampleapp'
+    qualifyImageNames: false
     buildImages: true
 ```
 
@@ -243,15 +238,16 @@ Deploy, configure, or update a Kubernetes cluster.
     arguments: 'image deployment/myapp myapp=$(containerRegistry)/myimage:$(Build.BuildId)'
 ```
 
-### KubernetesManifest@0
+### KubernetesManifest@1
 
 Bake and deploy Kubernetes manifests.
 
 ```yaml
-- task: KubernetesManifest@0
+- task: KubernetesManifest@1
   displayName: 'Deploy to Kubernetes'
   inputs:
     action: 'deploy'
+    connectionType: kubernetesServiceConnection
     kubernetesServiceConnection: 'myK8sConnection'
     namespace: 'production'
     manifests: |
@@ -260,12 +256,12 @@ Bake and deploy Kubernetes manifests.
     containers: '$(containerRegistry)/myimage:$(Build.BuildId)'
 ```
 
-### HelmDeploy@0
+### HelmDeploy@1
 
 Deploy using Helm charts.
 
 ```yaml
-- task: HelmDeploy@0
+- task: HelmDeploy@1
   displayName: 'Helm deploy'
   inputs:
     connectionType: 'Kubernetes Service Connection'
@@ -280,12 +276,12 @@ Deploy using Helm charts.
 
 ## Azure Tasks
 
-### AzureCLI@2
+### AzureCLI@3
 
 Run Azure CLI commands.
 
 ```yaml
-- task: AzureCLI@2
+- task: AzureCLI@3
   displayName: 'Azure CLI'
   inputs:
     azureSubscription: 'myAzureServiceConnection'
@@ -293,7 +289,6 @@ Run Azure CLI commands.
     scriptLocation: 'inlineScript'
     inlineScript: |
       az --version
-      az account show
 ```
 
 ### AzurePowerShell@5
@@ -325,12 +320,12 @@ Deploy to Azure App Service.
     package: '$(Build.ArtifactStagingDirectory)/**/*.zip'
 ```
 
-### AzureFunctionApp@1
+### AzureFunctionApp@2
 
 Deploy to Azure Functions.
 
 ```yaml
-- task: AzureFunctionApp@1
+- task: AzureFunctionApp@2
   displayName: 'Deploy Azure Function'
   inputs:
     azureSubscription: 'myAzureServiceConnection'
@@ -339,19 +334,19 @@ Deploy to Azure Functions.
     package: '$(Build.ArtifactStagingDirectory)/**/*.zip'
 ```
 
-### AzureRmWebAppDeployment@4
+### AzureRmWebAppDeployment@5
 
 Advanced Azure App Service deployment.
 
 ```yaml
-- task: AzureRmWebAppDeployment@4
+- task: AzureRmWebAppDeployment@5
   displayName: 'Azure App Service Deploy'
   inputs:
     azureSubscription: 'myAzureServiceConnection'
     appType: 'webAppLinux'
     WebAppName: 'mywebapp'
     packageForLinux: '$(Build.ArtifactStagingDirectory)/**/*.zip'
-    RuntimeStack: 'NODE|20-lts'
+    RuntimeStack: 'NODE|22-lts'
 ```
 
 ## Build and Artifact Tasks

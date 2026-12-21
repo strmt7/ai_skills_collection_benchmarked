@@ -31,3 +31,6 @@ The original examples remain in the pinned source mirror.
 The collection corrected deployment lifecycle hooks and canary increments,
 aligned the Web App task with the published directory and added a shared
 Linux health check. Failure notifications describe reporting only.
+
+The collection updated task versions and input names against Microsoft's
+v284 manifests. The Kubernetes deployment assumes an existing namespace.

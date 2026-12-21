@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/azure-task-inputs/README.md",
+      "sha256": "4674dbe0b101e65b116a35ebfbe0e0d6a85b04c8301e9aaada96c52232496644"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/azure-task-inputs/inputs.json",
+      "sha256": "d68e2a9165036210f656318bc4bc3475f0f359959a6e82225181245aacd237d6"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "76fe9696401eb980f489948cd3021f8ae7f10b56874a4ebbaa8798aad1ba5599"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+      "sha256": "1bfd5756ad8af43e4182b1ef43196dfb658b7c725981a0903e5a380f6dcbff2c"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+      "sha256": "5708c5b729fb3491b9ddb4281e85fabc879bcc1a01958449160f18d29dd474c9"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/SKILL.md",
+      "sha256": "551af97b4c57d814d96f6562b14aeb6ffcb5582ade7aa49e63a57b1ffb50a822"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+      "sha256": "7177d94ddd6182c6086b895ff79566874bb4dcf344856968fb5e089dd851a1af"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml",
+      "sha256": "7aee668738c35224f3e5a7994d29a155f421a88ccdc33afc19e39cc214ea75dc"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/examples/kubernetes-deploy.yml",
+      "sha256": "fdac60c9921b811b0eca9b67208ada66a8edb320f5ef9ff064f51be5c979221e"
+    },
+    {
+      "path": "tests/test_azure_task_inputs.py",
+      "sha256": "b0a925ea73d86297b5cd8582b2f25ccdd7e79c4a6dd0dcdf0b93ac8f3e488cc5"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "ca29eaaf4ef939d5c39f793ec42edd02d94568ac",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the task reference Git blob at the publisher release and subsequent source revision. Parsed 32 source and 31 maintained YAML blocks in the task guide.",
+    "Reproduced the previous Python version input mismatch. Verified 97 built-in uses against 29 Microsoft v284 manifests. Recorded four syntax placeholders and four marketplace examples separately.",
+    "Passed 80 Azure Pipelines tests on Linux and both new tests on Windows. Ruff and mypy passed for the new test module.",
+    "Validated the maintained manifest and improvement ledger. Preflight passed for 125 portable packages and both layouts of the generator."
+  ],
+  "scope": "Task names, major versions and input spellings in maintained examples. No live Azure deployment, marketplace compatibility or model outcomes were measured."
+}

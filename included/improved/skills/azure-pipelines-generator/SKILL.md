@@ -45,6 +45,13 @@ within 20 seconds. A redirect to a sign-in page must fail. If readiness
 requires a particular response body, check that too. A failure message
 does not roll back a deployment.
 
+## Check the deployment prerequisites
+
+For the Go and Kubernetes examples, provision the target namespaces before
+deployment. Confirm that the Kubernetes service connection can deploy there.
+An ignored namespace creation failure can conceal a failed prerequisite.
+Both examples use KubernetesManifest@1 with a Kubernetes service connection.
+
 ## Adapt the Node.js examples
 
 The basic, multi-stage and reusable builds share [Jest reporting steps](examples/templates/node-tests.yml).

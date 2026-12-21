@@ -212,12 +212,13 @@ stages:
               steps:
                 - checkout: self
 
-                # KubernetesManifest@0: Deploy to Kubernetes cluster
+                # KubernetesManifest@1: Deploy to Kubernetes cluster
                 # Requires: Kubernetes service connection
-                - task: KubernetesManifest@0
+                - task: KubernetesManifest@1
                   displayName: 'Deploy to Kubernetes (Staging)'
                   inputs:
                     action: 'deploy'
+                    connectionType: kubernetesServiceConnection
                     kubernetesServiceConnection: $(kubernetesServiceConnection)
                     namespace: 'staging'
                     manifests: |
@@ -277,12 +278,13 @@ stages:
               steps:
                 - checkout: self
 
-                # KubernetesManifest@0: Deploy to Kubernetes cluster
+                # KubernetesManifest@1: Deploy to Kubernetes cluster
                 # Requires: Kubernetes service connection
-                - task: KubernetesManifest@0
+                - task: KubernetesManifest@1
                   displayName: 'Deploy to Kubernetes (Production)'
                   inputs:
                     action: 'deploy'
+                    connectionType: kubernetesServiceConnection
                     kubernetesServiceConnection: $(kubernetesServiceConnection)
                     namespace: 'production'
                     manifests: |

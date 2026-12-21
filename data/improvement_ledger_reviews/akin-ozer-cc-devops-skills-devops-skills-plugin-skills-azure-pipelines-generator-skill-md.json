@@ -72,6 +72,18 @@
           "path": "artifacts/research/2026-12-18/azure-dotnet-reports/controls.json",
           "sha256": "5c7d273992101d381d695b60a82c22d095255bc6ad18b124aa0c31c6ff81dfe0",
           "scope": "Local .NET report and publication controls, reference YAML parsing and deployment examples. Full provider validation remains open."
+        },
+        {
+          "path": "artifacts/research/2026-12-21/azure-task-inputs/README.md",
+          "sha256": "4674dbe0b101e65b116a35ebfbe0e0d6a85b04c8301e9aaada96c52232496644"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/azure-task-inputs/inputs.json",
+          "sha256": "d68e2a9165036210f656318bc4bc3475f0f359959a6e82225181245aacd237d6"
+        },
+        {
+          "path": "tests/test_azure_task_inputs.py",
+          "sha256": "b0a925ea73d86297b5cd8582b2f25ccdd7e79c4a6dd0dcdf0b93ac8f3e488cc5"
         }
       ],
       "status": "in_progress",
@@ -93,7 +105,8 @@
         },
         "docs/tasks-reference.md": {
           "sha256": "5a6b77baa1382e08aad8276fe854f4a7da81a5f0d55c0151828f008aad795cc3",
-          "status": "pending"
+          "status": "reviewed",
+          "review_scope": "Reviewed all 32 source YAML blocks and checked maintained built-in task versions and input names against Microsoft v284. Marketplace tasks and live execution remain unqualified."
         },
         "docs/templates-guide.md": {
           "sha256": "7d9e680f925e80223311a67484ed7c5ca0ab160d7de39cbcdb45b9e99bdf047a",
@@ -208,6 +221,14 @@
           "path": "artifacts/research/2026-12-18/azure-dotnet-reports/controls.json",
           "sha256": "5c7d273992101d381d695b60a82c22d095255bc6ad18b124aa0c31c6ff81dfe0",
           "scope": "Local .NET report and publication controls, reference YAML parsing and deployment examples. Full provider validation remains open."
+        },
+        {
+          "path": "tests/test_azure_task_inputs.py",
+          "sha256": "b0a925ea73d86297b5cd8582b2f25ccdd7e79c4a6dd0dcdf0b93ac8f3e488cc5"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/azure-task-inputs/README.md",
+          "sha256": "4674dbe0b101e65b116a35ebfbe0e0d6a85b04c8301e9aaada96c52232496644"
         }
       ],
       "status": "in_progress",
