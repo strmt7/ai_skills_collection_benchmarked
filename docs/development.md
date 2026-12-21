@@ -118,6 +118,15 @@ When changing a qualified component, update its evidence for the changed
 scope. Historical rows retain their original source digests and artifacts.
 [Development status](development-status.md)
 
+### Check the Ansible examples
+
+On Linux with Python 3.14, the development dependencies and uv, run
+`python -B -m pytest -n 0 -q tests/skill_sdk_replay.py -k ansible`.
+The test installs the locked controller in a disposable environment. It
+runs both playbooks on the local controller with temporary inputs and no
+remote inventory. It checks predicted changes against disk, file modes,
+repeat runs, drift recovery and rejection of invalid template inputs.
+
 ### Check the command-line examples
 
 Run `python -B tests/skill_cli_replay.py BashExample MakeExample -v` in the development

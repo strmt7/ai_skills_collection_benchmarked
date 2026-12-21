@@ -1,0 +1,408 @@
+{
+  "repository": "akin-ozer/cc-devops-skills",
+  "pin": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+  "compared_revision": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
+  "changed_blobs": {
+    ".gitignore": "424bd2624fc984009a398c75cab453f190d9fe03",
+    "test/roles/geerlingguy.mysql/.gitignore": "a8b42eb6eed1d00740f6dd332a49c2add9cf6c40"
+  },
+  "scope": "Only ignore files changed within the skill. Pinned mirror retained. Test resources and unrelated checks received identity verification only.",
+  "pinned_tree_entries": [
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f49a4e16e68b128803cc2dcea614603632b04eac"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02ce53418fbaafea0a7f6d466ddeb7a125d22c83"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/SKILL.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "602b293505effdf32029e665f15fb39eab817b83"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/assets/.ansible-lint",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "565d0ec1dd19389901b58cfb02070bd09f48edbe"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/assets/.yamllint",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cad8869f07b6c7da7211bb0081b1d1f17773354"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/assets/molecule.yml.template",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "761feed8639e7950c98dcfd60fa02a90eca4f067"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/references/best_practices.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "335ea0cffd0feb185529c56259f003b9d40e266c"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/references/common_errors.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cecc9af49b494268ce94289904344b1ba3eab71a"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/references/module_alternatives.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8a1db3abe362edb1b2459d0683df91e6d172f12"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/references/security_checklist.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56df8b0e9017f3d4990109cddde5b9b2f204c5ca"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/scripts/check_fqcn.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a5f8849d805507ca6a0c447198b220e33d74ce7b"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/scripts/extract_ansible_info.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "37eb96c41d0af10baf8f8f0167d62875cd67fe5b"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/scripts/extract_ansible_info_wrapper.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "f01f7d6c727bffcd8cee20681d1a74b550fe121f"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/scripts/scan_secrets.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "05e355f64dd67d7b62896a9dae6f51073facc7ad"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/scripts/setup_tools.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "16c04f58e857c5db94fb5b77034c5ad95e9ed87d"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/scripts/test_role.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "72685d9fa096f34ffceddf4311d92b83a89cc142"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/scripts/validate_inventory.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "42a1872ddf322ad4a8ad4a9b07636e01c207efe2"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/scripts/validate_playbook.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "7abf23b4a05cf62d0dcbf6357dbd9aa872543adf"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/scripts/validate_playbook_security.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "777664a2d6001cde0740b08c5b876431f045ffdf"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/scripts/validate_role.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "8696cbaead766654988c59b21b9f29fb86d24766"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/scripts/validate_role_security.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "222e1b0d8c760f742273a9d9236cd4bb453aab55"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39357cced8ce5fe946e3b16560baff5dfff2bd35"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/inventory/localhost-nested.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63a8ab20a5fbb5259d5649f2c0a57313e24207fa"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/playbooks/bad-playbook.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a807c321bff557f8beffb0ac87c68640bb9ad9cf"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/playbooks/good-playbook.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "055ceb685744d5c5ee9fa76f0aeae87e820d8110"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/playbooks/regression-inline-fqcn.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b87621c1c47470a43143dc29ad0ff5c7f6e658b2"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/playbooks/regression-mixed-import.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d21b9fc2ba2c617423a01baa9b66a1bf9288d3a"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/.ansible-lint",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acc82551f3082882271ee61774c60656278aa413"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/.github/FUNDING.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96b493831070d8a9ebee64c8405698aba8718f91"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/.github/workflows/ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83cd68a082f24db3e4d3b3981e88d4cfd2decd14"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/.github/workflows/release.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0be71a60a0c5641309f8eebe587024d156091b1"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/.github/workflows/stale.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49f1698667c1a213778b6fc7271b46e72ce1c196"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "554cc54a27f0fe3ab426b7c08c2627c1e027f356"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/.yamllint",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7cece41455f366597411e33efb864a12f6d2230"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4275cf3c10aae9c3992998fbf54f90bae9615960"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63258a6e2f9207cee045ecc25282a4cc720bb983"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/defaults/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "307af0d6503db9c0c80a85d1ece27a480dfeb2ed"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/handlers/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc5803126965099d9fabf5bfbfe6a287b87bf1c5"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/meta/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "daa612e78b30be654dadcb2e83d66e64b8583ad0"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/molecule/default/converge.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c03b253d9278c9064c2fc1fb9e5631630baabc88"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/molecule/default/molecule.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c2f1e5473d9255f4f5a15408db41e709fd0350f"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/tasks/configure.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2a35c428681a3a060cbf3baaa4515994b8cea68"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/tasks/databases.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e6a5462c3a69ded3ea6ff4246a40289238d427a"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/tasks/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0bca1c7a182093237676c872fc6936b08d7945c"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/tasks/replication.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "714ddfac7e91f1cdd1f83b39188bb8712ea8742d"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/tasks/secure-installation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a1e5ae2b5f72501ddbf3e4169451072fb34eb67"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/tasks/setup-Archlinux.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50ab9633bbb87c2eacea8905093cf473a7858acb"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/tasks/setup-Debian.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58ff5f914343027677712dbb5cc4971080729ca4"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/tasks/setup-RedHat.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16e22e4e67cf1566eefd39dade1620ee5e5b8b0c"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/tasks/users.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f06e0672aa50791d4955fdf2f8166552c3f78fa4"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/tasks/variables.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a316ea3e57d9f6bdbb6af3818698daede989bbf3"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/templates/my.cnf.j2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06d48dbf3a930174b19ecda6b75f088ac5103a63"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/templates/root-my.cnf.j2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9c6631e2822333a92f3918a81fbd8f3dd642fff"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/templates/user-my.cnf.j2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62e3692ea7822c56518bc1642a7f8ae6aad8390a"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/vars/Archlinux.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dd3c47507fe6d9f404953cef25b8a15a4769dcf"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/vars/Debian-10.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb4935aebe9996d53c6ce8fa305e7e8d61caabba"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/vars/Debian-11.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7052adb9a5e50f15e6939612295116436a73365c"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/vars/Debian-12.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a520f626105a3f96d84fa949b4b8a39930e55c3"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/vars/Debian-13.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a520f626105a3f96d84fa949b4b8a39930e55c3"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/vars/Debian.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a96a025c6460b53bd808edd12727c972891f0cbe"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/vars/RedHat-10.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12484af47ebdf43c0f6d216cac46ad1f11b80874"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/vars/RedHat-7.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f989b3a407168e1f07764d7f406d2b3c7d46900"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/vars/RedHat-8.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12484af47ebdf43c0f6d216cac46ad1f11b80874"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/vars/RedHat-9.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12484af47ebdf43c0f6d216cac46ad1f11b80874"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/roles/geerlingguy.mysql/vars/Ubuntu.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a4d3b799cfa53bfbe2014ab6694c3cb28944385"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-validator/test/test_regressions.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "33b8f442bb0a5037c6c8fb7cca630002fcc679f1"
+    }
+  ]
+}

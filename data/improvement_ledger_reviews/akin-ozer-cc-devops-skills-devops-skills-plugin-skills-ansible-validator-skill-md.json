@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "e2d79b0fd3eb2cef60424211a6468e53a3829cfa5d0a66abdcf77e8da2b6a7c1",
+    "skill_file_sha256": "7fe3137edee6841cbd4b1714e9674ef0f176ce376e611ec058cbc3570955fad9"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/ansible-convergence/ansible-validator.json",
+          "sha256": "9249b261ca89d4486185167667a5c73b3241933d00ccab0f0a40a3e6cc55f20b"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".gitignore": {
+          "sha256": "25cd13eb0f8bf1acf3a4fe5b7b48ff70eb9c14e4b75ec74046f7c0b8c91f86fa",
+          "status": "reviewed",
+          "review_scope": "Compared changed ignore file identity. This is repository metadata, excluded from the runtime example."
+        },
+        "SKILL.md": {
+          "sha256": "7fe3137edee6841cbd4b1714e9674ef0f176ce376e611ec058cbc3570955fad9",
+          "status": "reviewed",
+          "review_scope": "Compared workflow and validation instructions. Require observable output, repeat execution, drift repair and a separate check-mode comparison."
+        },
+        "assets/.ansible-lint": {
+          "sha256": "1fc8dc3dc2ad5f7ac5a2714cdee15f5121986df1a368445f49f6e06646811607",
+          "status": "reviewed",
+          "review_scope": "Reviewed project or lint settings. The exercise requires no external collections, remote inventory or container driver."
+        },
+        "assets/.yamllint": {
+          "sha256": "7e4f09b1bd1fd87af9f2fe82150c84760fed64b4fca62816d4cbbf77d0fda183",
+          "status": "reviewed",
+          "review_scope": "Reviewed project or lint settings. The exercise requires no external collections, remote inventory or container driver."
+        },
+        "assets/molecule.yml.template": {
+          "sha256": "4b3c1ce9bba8b9a1663ded779cdd7b9d3b101abc5ba17a2e836b94861ed28024",
+          "status": "reviewed",
+          "review_scope": "Reviewed project or lint settings. The exercise requires no external collections, remote inventory or container driver."
+        },
+        "references/best_practices.md": {
+          "sha256": "f0b05e2a40dc52d606b6e63e4ced25c3b4c0ded97541847edde73f73934eced4",
+          "status": "reviewed",
+          "review_scope": "Reviewed module selection and task behavior. Used built-in modules and independent output checks for the local example."
+        },
+        "references/common_errors.md": {
+          "sha256": "e2a593932c881717599ab88c325fa5bf094c248b2a7771db3e2da41d002658e9",
+          "status": "reviewed",
+          "review_scope": "Reviewed module selection and task behavior. Used built-in modules and independent output checks for the local example."
+        },
+        "references/module_alternatives.md": {
+          "sha256": "1a92cdfc182760310f87535d098efd344c5c5d1c258926e5ce59ebc9b36e92eb",
+          "status": "reviewed",
+          "review_scope": "Reviewed module selection and task behavior. Used built-in modules and independent output checks for the local example."
+        },
+        "references/security_checklist.md": {
+          "sha256": "038c1f47d8fa2957cf37bf8d6af164bac7fadcedd4b1e3f9f872953d66d04b1f",
+          "status": "reviewed",
+          "review_scope": "Verified source identity only. Outside the functional review of convergence."
+        },
+        "scripts/check_fqcn.sh": {
+          "sha256": "eeff7130bcff44ca7c8b90a5f217df1e777bbd9ccf24b8dc09f0fb1224ffeaea",
+          "status": "reviewed",
+          "review_scope": "Reviewed tooling boundaries. The local example uses a locked controller without invoking upstream setup or wrapper scripts."
+        },
+        "scripts/extract_ansible_info.py": {
+          "sha256": "384a8de350c6227b9f94aef8625b3feafa34588b38673c0d9c0c18148a2e71e1",
+          "status": "reviewed",
+          "review_scope": "Reviewed tooling boundaries. The local example uses a locked controller without invoking upstream setup or wrapper scripts."
+        },
+        "scripts/extract_ansible_info_wrapper.sh": {
+          "sha256": "d9f91165edf12415db3333fe3a8e47d6bd2835de862f3c92ed1127e5091a56ca",
+          "status": "reviewed",
+          "review_scope": "Reviewed tooling boundaries. The local example uses a locked controller without invoking upstream setup or wrapper scripts."
+        },
+        "scripts/scan_secrets.sh": {
+          "sha256": "535a78d4e7e4a3b96bee50bf232e3d6ce246c47cf712ef6b0b9570da918a1c2a",
+          "status": "reviewed",
+          "review_scope": "Verified source identity only. Outside the functional review of convergence."
+        },
+        "scripts/setup_tools.sh": {
+          "sha256": "407442d12f5fc307a1ac1c7f894d86fe9bc9dc545edae883cbc163e8bd44f1b6",
+          "status": "reviewed",
+          "review_scope": "Reviewed tooling boundaries. The local example uses a locked controller without invoking upstream setup or wrapper scripts."
+        },
+        "scripts/test_role.sh": {
+          "sha256": "79dc73f282ef244be6ab482c429142403711aa418935e49155502df57a99f905",
+          "status": "reviewed",
+          "review_scope": "Reviewed tooling boundaries. The local example uses a locked controller without invoking upstream setup or wrapper scripts."
+        },
+        "scripts/validate_inventory.sh": {
+          "sha256": "7ab3f1f8f527aff89d9b0920656d96677ffb28f5cf8279ee6105a51a249c38ac",
+          "status": "reviewed",
+          "review_scope": "Checked validation stage coverage. Separate inventory, syntax and role checks from disk observations after live execution."
+        },
+        "scripts/validate_playbook.sh": {
+          "sha256": "455b15c1bb8daf77d0336cee08a10fe9f2a3034b097d8ac227bafe12f9d44575",
+          "status": "reviewed",
+          "review_scope": "Checked validation stage coverage. Separate inventory, syntax and role checks from disk observations after live execution."
+        },
+        "scripts/validate_playbook_security.sh": {
+          "sha256": "6b07fc5bb83e7c6edb7d6f7d446f29f42d1967689c9c2f8ca0014648ca6394b6",
+          "status": "reviewed",
+          "review_scope": "Verified source identity only. Outside the functional review of convergence."
+        },
+        "scripts/validate_role.sh": {
+          "sha256": "26bd3db59a0d4b687792eb9c4c2e172ba2291201b916d6a87017678b4fb6c508",
+          "status": "reviewed",
+          "review_scope": "Checked validation stage coverage. Separate inventory, syntax and role checks from disk observations after live execution."
+        },
+        "scripts/validate_role_security.sh": {
+          "sha256": "417cd1d4325676538c837fc23f3d151b37fab3e62fc8d109bfa3f724f9a020c7",
+          "status": "reviewed",
+          "review_scope": "Verified source identity only. Outside the functional review of convergence."
+        },
+        "test/README.md": {
+          "sha256": "0db4d52f93660eeb08fc1a50e8ff223a0a1b0f1fe4c16e52ce2925c9df2be9cb",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/inventory/localhost-nested.yml": {
+          "sha256": "f05b5a73b57b5c6c304c33f69a03a05a0c2e018ea9111f809b10e0cf29123f7a",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/playbooks/bad-playbook.yml": {
+          "sha256": "6e20dee21f1aa5a847946ea00530fec76d7980b8fdf732c5807589f3a6befda1",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/playbooks/good-playbook.yml": {
+          "sha256": "8fba36b1c54f8af7c91e3d5a7a9f4e099b4fd887b5821497874de9088eeb0cba",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/playbooks/regression-inline-fqcn.yml": {
+          "sha256": "c69147f2e4e39f9f2bddac5a9017e9f48e6edfb889ef048e714a79ae66fc6648",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/playbooks/regression-mixed-import.yml": {
+          "sha256": "2ac283a481e72dbcd03c6d16c22a2a0de2f8d47825dfe9b651ac9119a89335b4",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/.ansible-lint": {
+          "sha256": "bd72fdcf8f5247e7eb6849a836a087302456a64a0cca75aa21765bf5d73ba460",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/.github/FUNDING.yml": {
+          "sha256": "79668fbcce7748a95cecebf6f35cfc297d5ffb733aff93c4d82164ee8e967504",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/.github/workflows/ci.yml": {
+          "sha256": "c9f2770179149e4f00284e45f9db06ebcf63a9a27c11ea95870c60f83ce56d8f",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/.github/workflows/release.yml": {
+          "sha256": "59d14c358d643a46574b4d3200e2a039fa4699ae681aebb84b94c8aad89648f0",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/.github/workflows/stale.yml": {
+          "sha256": "f03e3a2947e7c986812a7759c00f6e329383c8dec821682ac19022b50bca009f",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/.gitignore": {
+          "sha256": "8d2ff82070fbec6d139f5cb89898e9743a3fbc3146e57c55ab6f3f5ae1a56efb",
+          "status": "reviewed",
+          "review_scope": "Compared changed ignore file identity. This is repository metadata, excluded from the runtime example."
+        },
+        "test/roles/geerlingguy.mysql/.yamllint": {
+          "sha256": "fb28645acd705bcabcb5517e64abe828e6591d4159e8980f3399da0b57c87501",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/LICENSE": {
+          "sha256": "aff188fd2c8a8fc857055144751406b7733429ac82aa14e8dd4898b5703bd881",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/README.md": {
+          "sha256": "55a3f4fcbb5519d4f58e7d7b120730998faa8606767ed5aaa8766f98090a547d",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/defaults/main.yml": {
+          "sha256": "bafda0dd0a5dedcde945b98778ce4ddd42c2e4f04322ba434d213a0dd8759541",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/handlers/main.yml": {
+          "sha256": "b15d030222178b3ed3a2807dd8eda20ea5f47faa1bcebebd45719102da5e908a",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/meta/main.yml": {
+          "sha256": "9e9787e4d0642b16b5ed75620a99f4aca7ccd8896f5859f69d92f3117c8bbdfa",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/molecule/default/converge.yml": {
+          "sha256": "ec384fe778778096785850c8a36be3872ad43eaf45aa4f77e8b3b41a677fc8ce",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/molecule/default/molecule.yml": {
+          "sha256": "66f9c32ea85ef2a63eff324de85560c9b2d1f81449fbd10bcb549aa4ce05e829",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/tasks/configure.yml": {
+          "sha256": "bd31cb268bcb1cc7ddccb41691448d680f01dce1ed26b9a423055c143b9b250d",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/tasks/databases.yml": {
+          "sha256": "4bf4523576a46a4e144e8ff2f830186157728bcab0d58bd9f65d6c169c6495c5",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/tasks/main.yml": {
+          "sha256": "daa31269adfe5b7d5e2f451593b2c50487241a02ebe70b08c26e57d7c750a92c",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/tasks/replication.yml": {
+          "sha256": "51415671db203d6d825cb447d6b27f4424995e4bfb90487570209ab375e2f92e",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/tasks/secure-installation.yml": {
+          "sha256": "397f7dffcfdd5313a6862aec939fd988fc3a119f6b94bbbf81cd5e3a6d610cc0",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/tasks/setup-Archlinux.yml": {
+          "sha256": "e7ec856b2080e85b7010c91cf7a1b2589c597b90b3f33d723d1175e51b4fff0d",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/tasks/setup-Debian.yml": {
+          "sha256": "97e2bdd4b1c0e0ebe92bc7401ad738c279bdac8e53417b604c8eb0488566c50a",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/tasks/setup-RedHat.yml": {
+          "sha256": "64b2baa496151934eac43b8cf87a733c3c3d8ac85d89f63e7187bbefded0fded",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/tasks/users.yml": {
+          "sha256": "712c802516429df5ce6606b692023ba4ece8001462b54f792ab186f9ef772e31",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/tasks/variables.yml": {
+          "sha256": "bce3224a3b0d95f66c5d3e229f9dd6a4bff4ab9439c301b789b9f083d5819532",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/templates/my.cnf.j2": {
+          "sha256": "d87236450633d372e514483415b8d8ce2eb07f88434e8570f33d170b43a809c9",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/templates/root-my.cnf.j2": {
+          "sha256": "11048da36a79a04a995983efb1dca22ca14691c27b3f904eda6ef39341b0b143",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/templates/user-my.cnf.j2": {
+          "sha256": "e501265321cb9c6a496bf2b1f8d6db08115af0df98c959e5822543a0acadf040",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/vars/Archlinux.yml": {
+          "sha256": "27dba112869bc98a0e5f19ab1f5f3955fe8099e14e67be4016613917dbca5ecf",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/vars/Debian-10.yml": {
+          "sha256": "ac62a78957c2bb7a48bf4c3f95e1d99fd8edc20b2ff3d4ca98bbb1077a80ae14",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/vars/Debian-11.yml": {
+          "sha256": "eb63eaa5ad68a13746ef21a85e8134866b7fba070c6042b47333a17b48c4a8c9",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/vars/Debian-12.yml": {
+          "sha256": "113aa6cdec12ed4704f3ab221888d45df6d5d50a761d2d6da1543e1f1a335da2",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/vars/Debian-13.yml": {
+          "sha256": "113aa6cdec12ed4704f3ab221888d45df6d5d50a761d2d6da1543e1f1a335da2",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/vars/Debian.yml": {
+          "sha256": "e239fb087bdf3043ee5447162830d8045aa2af9dae3858d4ebd29ef04620d748",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/vars/RedHat-10.yml": {
+          "sha256": "6f964630a7fb368e67c62ee75bfdc1fcd4df119cf69fda843fc505ba2aeedfaf",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/vars/RedHat-7.yml": {
+          "sha256": "9598b3f58d15ea67d386f8d50928c9ba972f73c6c51309932dd61ff6a21ebd53",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/vars/RedHat-8.yml": {
+          "sha256": "6f964630a7fb368e67c62ee75bfdc1fcd4df119cf69fda843fc505ba2aeedfaf",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/vars/RedHat-9.yml": {
+          "sha256": "6f964630a7fb368e67c62ee75bfdc1fcd4df119cf69fda843fc505ba2aeedfaf",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/geerlingguy.mysql/vars/Ubuntu.yml": {
+          "sha256": "1344e9dd2798a0cd55337d6983d0881ab84066529138f5e1f56d9b10169aee02",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/test_regressions.sh": {
+          "sha256": "497a522a1b4ceec9319d717f021ff9262cd0ac06aa2cb6ffb8470c6ee2d95080",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        }
+      },
+      "scope": "Compared all catalog resource identities. Checked local Ansible convergence, preview effects and drift recovery. No independent agent outcome."
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/ansible-validator-current/SKILL.md",
+          "sha256": "e06b5c6a6b77eb2a25f50ca082001966094fb096c6d674f19de24829f068c9bd"
+        },
+        {
+          "path": "included/improved/skills/ansible-validator-current/references/validation.md",
+          "sha256": "bd79af08b2119031e18dba3ce435294f43a31cb2b981c02e0a40930f8a829f9b"
+        },
+        {
+          "path": "included/improved/skills/ansible-validator-current/examples/site.yml",
+          "sha256": "a4d30d1d2d94a392b69c365694793b5a6121cde9e9b7651aa29fff381a94e81e"
+        }
+      ],
+      "open_work": [
+        "Evaluate playbook behavior on independent projects with multi-host inventories and role dependencies."
+      ]
+    }
+  }
+}

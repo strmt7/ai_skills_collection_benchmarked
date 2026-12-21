@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/offline-validation.yml",
+      "sha256": "b1f02336c85ab1a1ddcf90d5d49ef0fca0f515225ab5cfc469b2634603999b75"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/ansible-convergence/ansible-generator.json",
+      "sha256": "e50e26bb07a54916576df0934e2a50103ecf032dd5ccd4a56548d8810ad1ac98"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/ansible-convergence/ansible-validator.json",
+      "sha256": "9249b261ca89d4486185167667a5c73b3241933d00ccab0f0a40a3e6cc55f20b"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "a7d71dd53a0d8c2acc7a4129d0f6fab1d39d6f44994794df923e0f9092ec4559"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-generator-skill-md.json",
+      "sha256": "8d722b4a67259ffb6204497f95035cd119473044a6560786dac3f9bcef6e97d8"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-validator-skill-md.json",
+      "sha256": "a3052e24cb8aa132fd71d7bedc5e76a47ead0283085b77ec8a364e28dbedbd37"
+    },
+    {
+      "path": "docs/development.md",
+      "sha256": "49e643f68a270663d58035ca2ebaa91ae578be715b979a85ee71b7068fd347e8"
+    },
+    {
+      "path": "included/improved/skills/ansible-generator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/ansible-generator-current/NOTICE.md",
+      "sha256": "9f8c6744af256f6cf7f1ae7782e2368e608841ae48800895b3c2931cb23fd9d3"
+    },
+    {
+      "path": "included/improved/skills/ansible-generator-current/SKILL.md",
+      "sha256": "8981d7ee8cf38c46f7261ae46c827c4b35795104722750867e9f97f3e2b1402d"
+    },
+    {
+      "path": "included/improved/skills/ansible-generator-current/examples/site.yml",
+      "sha256": "8bd1340cc2f73bc5a911163dc99ad6774692c51b717e0149c722ec09ecf18f24"
+    },
+    {
+      "path": "included/improved/skills/ansible-generator-current/examples/workers.j2",
+      "sha256": "d3f3d6344f5ef9cfecab080e20513e08d8cc15466b636cd37ca9ca4eb4d16ba9"
+    },
+    {
+      "path": "included/improved/skills/ansible-generator-current/provenance/original-SKILL.md",
+      "sha256": "b0643e15354eb3c49d316c54ba5fe6dde8066ca605886e221ee2bd699804c3ec"
+    },
+    {
+      "path": "included/improved/skills/ansible-generator-current/references/validation.md",
+      "sha256": "8a44d0ce5533643f6a4971aa5453c72463790218884134063f4e2f9104771795"
+    },
+    {
+      "path": "included/improved/skills/ansible-validator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/ansible-validator-current/NOTICE.md",
+      "sha256": "c49adcf8227462dd3738cf7b16cb50f2e743bd391302128f4719426ea9743cba"
+    },
+    {
+      "path": "included/improved/skills/ansible-validator-current/SKILL.md",
+      "sha256": "e06b5c6a6b77eb2a25f50ca082001966094fb096c6d674f19de24829f068c9bd"
+    },
+    {
+      "path": "included/improved/skills/ansible-validator-current/examples/site.yml",
+      "sha256": "a4d30d1d2d94a392b69c365694793b5a6121cde9e9b7651aa29fff381a94e81e"
+    },
+    {
+      "path": "included/improved/skills/ansible-validator-current/provenance/original-SKILL.md",
+      "sha256": "7fe3137edee6841cbd4b1714e9674ef0f176ce376e611ec058cbc3570955fad9"
+    },
+    {
+      "path": "included/improved/skills/ansible-validator-current/references/validation.md",
+      "sha256": "bd79af08b2119031e18dba3ce435294f43a31cb2b981c02e0a40930f8a829f9b"
+    },
+    {
+      "path": "tests/fixtures/ansible.lock",
+      "sha256": "e874ad208f2a719a49bb52bdf8cf27981ac9671eb2c2da875b9cd22d4ef41034"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "23fb9729b4a4e76148c463e1746512628124d02b7f70ce79f3ed491c33ead70d"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "31eb9f47c305cf412b53ccaae72aa07bcff886d1",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 125,
+    "files": 822,
+    "queries": [
+      {
+        "query": "Write an Ansible playbook",
+        "first_three": [
+          "ansible-generator-current",
+          "ansible-validator-current",
+          "support-case-macros"
+        ]
+      },
+      {
+        "query": "Create an Ansible role with handlers",
+        "first_three": [
+          "ansible-generator-current",
+          "ansible-validator-current",
+          "azure-cosmos-container"
+        ]
+      },
+      {
+        "query": "Validate Ansible inventory",
+        "first_three": [
+          "ansible-validator-current",
+          "ansible-generator-current",
+          "terraform-validator-current"
+        ]
+      },
+      {
+        "query": "Diagnose repeated changes in Ansible",
+        "first_three": [
+          "ansible-validator-current",
+          "ansible-generator-current",
+          "terraform-validator-current"
+        ]
+      },
+      {
+        "query": "Review Ansible check mode",
+        "first_three": [
+          "ansible-validator-current",
+          "ansible-generator-current",
+          "explain-pull-request"
+        ]
+      },
+      {
+        "query": "Render a Jinja template with Ansible",
+        "first_three": [
+          "ansible-generator-current",
+          "ansible-validator-current",
+          "helm-validator-current"
+        ]
+      }
+    ]
+  },
+  "checks": [
+    "Verified the Git identities of 103 pinned resources across two skills and the Apache license. Three ignore files changed at the compared revision. Matched the committed mirrors after applying the catalog normalization and neutralization rules. Upstream test expectations were excluded.",
+    "Ran both guides and the local replay on Linux with Ansible Core 2.22.1. Checked preview effects, exact file bytes, mode, repeat application, input type and bounds, drift correction and unrelated line preservation. Temporary variants with a broader numeric test, an incorrect file mode and a duplicate-producing line pattern failed the replay.",
+    "All 27 SDK and Ansible replay tests passed on Linux with Python 3.14.11. Ruff, mypy, actionlint, manifest and ledger checks passed. Verified direct and library preflight and all 125 portable skills. Six exploratory task queries ranked the respective skills first. Queries followed guide development."
+  ],
+  "scope": "Single local controller and disposable files only. No remote hosts, production inventory, service changes or independent model outcomes."
+}

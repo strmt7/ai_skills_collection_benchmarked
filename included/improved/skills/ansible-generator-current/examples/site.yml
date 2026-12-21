@@ -1,0 +1,21 @@
+---
+- name: Render a local worker configuration
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  tasks:
+    - name: Require an integer worker count in range
+      ansible.builtin.assert:
+        that:
+          - workers is defined
+          - workers is integer
+          - workers >= 1
+          - workers <= 32
+
+    - name: Render the validated settings
+      ansible.builtin.template:
+        src: workers.j2
+        dest: "{{ playbook_dir }}/workers.conf"
+        mode: "0600"

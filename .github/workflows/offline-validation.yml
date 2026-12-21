@@ -152,7 +152,7 @@ jobs:
         run: python tools/audit_skill_quality.py --check
       - name: Validate complete improvement coverage and evidence
         run: python tools/manage_improvement_ledger.py --check --json
-      - name: Replay Azure, FastAPI and Pydantic examples with locked dependencies
+      - name: Replay SDK and Ansible examples with locked dependencies
         if: startsWith(matrix.python-version, '3.14.')
         timeout-minutes: 10
         run: python -B -m pytest -n 0 -q tests/skill_sdk_replay.py

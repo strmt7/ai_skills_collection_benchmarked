@@ -1,0 +1,15 @@
+---
+- name: Manage one setting in a local file
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  tasks:
+    - name: Set the queue size while preserving unrelated lines
+      ansible.builtin.lineinfile:
+        path: "{{ playbook_dir }}/queue.conf"
+        regexp: '^queue_size='
+        line: queue_size=8
+        create: true
+        mode: "0600"

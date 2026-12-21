@@ -2618,6 +2618,51 @@
       "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
       "source_file_sha256": "758d3db075a39e71f878dc843cffe4e7c775c90def3de9938880146abb4ecde5",
       "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/makefile-validator/SKILL.md"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "original_path": "included/improved/skills/ansible-generator-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "b0643e15354eb3c49d316c54ba5fe6dde8066ca605886e221ee2bd699804c3ec",
+      "overlay_path": "included/improved/skills/ansible-generator-current",
+      "overlay_sha256": "8981d7ee8cf38c46f7261ae46c827c4b35795104722750867e9f97f3e2b1402d",
+      "package_file_sha256": {
+        "examples/site.yml": "8bd1340cc2f73bc5a911163dc99ad6774692c51b717e0149c722ec09ecf18f24",
+        "examples/workers.j2": "d3f3d6344f5ef9cfecab080e20513e08d8cc15466b636cd37ca9ca4eb4d16ba9",
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.md": "9f8c6744af256f6cf7f1ae7782e2368e608841ae48800895b3c2931cb23fd9d3",
+        "provenance/original-SKILL.md": "b0643e15354eb3c49d316c54ba5fe6dde8066ca605886e221ee2bd699804c3ec",
+        "references/validation.md": "8a44d0ce5533643f6a4971aa5453c72463790218884134063f4e2f9104771795",
+        "SKILL.md": "8981d7ee8cf38c46f7261ae46c827c4b35795104722750867e9f97f3e2b1402d"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-generator-skill-md",
+      "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "source_file_sha256": "b0643e15354eb3c49d316c54ba5fe6dde8066ca605886e221ee2bd699804c3ec",
+      "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/ansible-generator/SKILL.md"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "original_path": "included/improved/skills/ansible-validator-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "7fe3137edee6841cbd4b1714e9674ef0f176ce376e611ec058cbc3570955fad9",
+      "overlay_path": "included/improved/skills/ansible-validator-current",
+      "overlay_sha256": "e06b5c6a6b77eb2a25f50ca082001966094fb096c6d674f19de24829f068c9bd",
+      "package_file_sha256": {
+        "examples/site.yml": "a4d30d1d2d94a392b69c365694793b5a6121cde9e9b7651aa29fff381a94e81e",
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.md": "c49adcf8227462dd3738cf7b16cb50f2e743bd391302128f4719426ea9743cba",
+        "provenance/original-SKILL.md": "7fe3137edee6841cbd4b1714e9674ef0f176ce376e611ec058cbc3570955fad9",
+        "references/validation.md": "bd79af08b2119031e18dba3ce435294f43a31cb2b981c02e0a40930f8a829f9b",
+        "SKILL.md": "e06b5c6a6b77eb2a25f50ca082001966094fb096c6d674f19de24829f068c9bd"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-validator-skill-md",
+      "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "source_file_sha256": "7fe3137edee6841cbd4b1714e9674ef0f176ce376e611ec058cbc3570955fad9",
+      "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/ansible-validator/SKILL.md"
     }
   ]
 }

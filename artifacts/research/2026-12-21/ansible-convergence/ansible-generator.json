@@ -1,0 +1,245 @@
+{
+  "repository": "akin-ozer/cc-devops-skills",
+  "pin": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+  "compared_revision": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
+  "changed_blobs": {
+    ".gitignore": "424bd2624fc984009a398c75cab453f190d9fe03"
+  },
+  "scope": "Only ignore files changed within the skill. Pinned mirror retained. Test resources and unrelated checks received identity verification only.",
+  "pinned_tree_entries": [
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f49a4e16e68b128803cc2dcea614603632b04eac"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02ce53418fbaafea0a7f6d466ddeb7a125d22c83"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/SKILL.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9c80e7b75b68551ba56f07d3213870e5a9486b2"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/inventory/group_vars/all.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "453b2ce14c68455b958d122da1513e41a85b5391"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/inventory/group_vars/databases.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b55cae8e1a231553e0cdf8596d16148f74977c3"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/inventory/group_vars/webservers.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3776c5b19f99842e79f289db6279a3b60f744d8d"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/inventory/host_vars/web1.example.com.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e8d92067c7b637019ba6b1048d5133a70b862c4"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/inventory/hosts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1899bf6657d7596a5a3e5a179a58cf2c48b60bf5"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/inventory/hosts.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0a7a00df9b6077287c965b01bcaa26996163f5c"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/playbook/basic_playbook.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a55c8522e8494abeb34ced43d1c4b2e954129d2"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/project/.ansible-lint",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6b05f1e5d1df85ba9d49b1ab51ac36b786434ef"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/project/ansible.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fede394fe415f96fca4cee35fe7171f193a51521"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/project/requirements.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd9d82ca17410e84e97f6757646e2aa5659134e1"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "238610c946450e59769bee4f6aee9df1734908e1"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/defaults/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "663eeda914e4a5557782adc6d49e4a061bb5cf6c"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/files/.gitkeep",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/handlers/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7f61cd5f139efa450c1b91e3a674d14f78d11d9"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/meta/argument_specs.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbad7fdd4805f109707f45147930dcb72390aa3a"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/meta/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f849262b81cc5ec16252990ac646e1a09b237b76"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/molecule/default/converge.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ffddb4691cef57a3585666a18bb014647544d4b"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/molecule/default/molecule.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c43796cda8cc274abf3c0647484e20ca7143e612"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/tasks/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d5268138670b6f5866e5de9f9b1381757c0729e"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/templates/config.j2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b7eed551b3b2774b3d0139e54a3bcc1a8739c1d"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/vars/Debian.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fecb363310aaba041be3aad8faada916496550b"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/vars/RedHat.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d866d21685d77835c980a1a5503f25333f86698"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/assets/templates/role/vars/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52663c785005caa93c53f11517848d064064b3d9"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/references/best-practices.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aebff9b75f788a904624fa6a2ac0b0969c35ee63"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/references/module-patterns.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69ac33ff195db0da4695978c1af172f50f3137dd"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/test/playbooks/nginx-tls-playbook.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f727c4353667d71bbebcb40528b8a6f05b7002f"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/test/playbooks/templates/nginx-tls.conf.j2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3be0bbf338531932512f11c38eb59bb2d2ee81e1"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/test/roles/sample-role/defaults/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8674391362ebbfe262fb0975723bc2dbcd33ee9e"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/test/roles/sample-role/handlers/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdcddec06a67a32d8080fe096065d919fcb62922"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/test/roles/sample-role/meta/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bf0190e97555246406fc5eb6f9e48367a81bb17"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/test/roles/sample-role/tasks/main.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef81368ecd3f73d03936b31183eee449173cfddc"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/test/roles/sample-role/templates/config.j2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d0c1b27d57e84598fe586ab4040db019bfa2dec"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/test/roles/sample-role/vars/Debian.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ea059d958d09b4bcfbaef340e5311641e2282a5"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/test/roles/sample-role/vars/RedHat.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d175b787be3cd7425dc63393c5887d9ef5098d5"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/test/roles/sample-role/vars/default.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab9586ae642dd512d15d9914e40dd9e2413abe92"
+    },
+    {
+      "path": "devops-skills-plugin/skills/ansible-generator/test/test_fixture_regressions.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf23c5f7f351b9b3d4e85e84011a90b4849368fc"
+    }
+  ]
+}

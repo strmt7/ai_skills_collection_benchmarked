@@ -4075,8 +4075,7 @@
         "docs/research-secret-scan-coverage.md",
         "included/improved/skills/azure-files-directory/SKILL.md",
         "included/improved/skills/azure-files-directory/examples/inventory.py",
-        "tests/fixtures/check_files_resume.py",
-        "tests/skill_sdk_replay.py"
+        "tests/fixtures/check_files_resume.py"
       ]
     },
     {
@@ -4743,11 +4742,8 @@
         "sha256": "e06b1d251f9354c4a603e6f29ef6f7dbd08f8521863a83b175b46da65b9b10f7"
       },
       "sources": [
-        ".github/workflows/offline-validation.yml",
         "artifacts/research/2026-12-21/make-rebuilds/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
-        "docs/development.md",
         "included/improved/skills/makefile-validator-current/LICENSE",
         "included/improved/skills/makefile-validator-current/NOTICE.md",
         "included/improved/skills/makefile-validator-current/SKILL.md",
@@ -4756,7 +4752,38 @@
         "included/improved/skills/makefile-validator-current/references/validation.md",
         "tests/skill_cli_replay.py"
       ]
+    },
+    {
+      "id": "ansible-convergence",
+      "review": {
+        "path": "artifacts/research/2026-12-21/ansible-convergence/review.json",
+        "sha256": "288a9a292909f70acf2d4d75c49875504d6b3b45c47082d4a7bdeb385fc2a10a"
+      },
+      "sources": [
+        ".github/workflows/offline-validation.yml",
+        "artifacts/research/2026-12-21/ansible-convergence/ansible-generator.json",
+        "artifacts/research/2026-12-21/ansible-convergence/ansible-validator.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-generator-skill-md.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-validator-skill-md.json",
+        "docs/development.md",
+        "included/improved/skills/ansible-generator-current/LICENSE",
+        "included/improved/skills/ansible-generator-current/NOTICE.md",
+        "included/improved/skills/ansible-generator-current/SKILL.md",
+        "included/improved/skills/ansible-generator-current/examples/site.yml",
+        "included/improved/skills/ansible-generator-current/examples/workers.j2",
+        "included/improved/skills/ansible-generator-current/provenance/original-SKILL.md",
+        "included/improved/skills/ansible-generator-current/references/validation.md",
+        "included/improved/skills/ansible-validator-current/LICENSE",
+        "included/improved/skills/ansible-validator-current/NOTICE.md",
+        "included/improved/skills/ansible-validator-current/SKILL.md",
+        "included/improved/skills/ansible-validator-current/examples/site.yml",
+        "included/improved/skills/ansible-validator-current/provenance/original-SKILL.md",
+        "included/improved/skills/ansible-validator-current/references/validation.md",
+        "tests/fixtures/ansible.lock",
+        "tests/skill_sdk_replay.py"
+      ]
     }
   ],
-  "history_sha256": "6f855daef263254979b7498226de5d50d9026462a810a5a1a3241b65242e31dc"
+  "history_sha256": "9bda4afa659c734ec9cce18d27375db4285448daac51e8aae4696531b7da78e2"
 }

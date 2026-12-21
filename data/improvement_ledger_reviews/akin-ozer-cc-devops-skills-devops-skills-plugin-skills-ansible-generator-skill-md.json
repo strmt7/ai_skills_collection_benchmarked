@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "14118f4a435201551ddf3f1d0a8b6f7e0e93f253df43ccb73e99a71c6db26f93",
+    "skill_file_sha256": "b0643e15354eb3c49d316c54ba5fe6dde8066ca605886e221ee2bd699804c3ec"
+  },
+  "base_phases_sha256": "cb15ec62b21d18424239264404114853d09ca7b24b9d1c91c2a0e9d15d239521",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/ansible-convergence/ansible-generator.json",
+          "sha256": "e50e26bb07a54916576df0934e2a50103ecf032dd5ccd4a56548d8810ad1ac98"
+        }
+      ],
+      "scope": "Compared all catalog resource identities. Checked local Ansible convergence, preview effects and drift recovery. No independent agent outcome.",
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".gitignore": {
+          "sha256": "25cd13eb0f8bf1acf3a4fe5b7b48ff70eb9c14e4b75ec74046f7c0b8c91f86fa",
+          "status": "reviewed",
+          "review_scope": "Compared changed ignore file identity. This is repository metadata, excluded from the runtime example."
+        },
+        "SKILL.md": {
+          "sha256": "b0643e15354eb3c49d316c54ba5fe6dde8066ca605886e221ee2bd699804c3ec",
+          "status": "reviewed",
+          "review_scope": "Compared workflow and validation instructions. Require observable output, repeat execution, drift repair and a separate check-mode comparison."
+        },
+        "assets/templates/inventory/group_vars/all.yml": {
+          "sha256": "c18877594f6e1bccf29617c25c636a1e17d54024d926bb9ad480c9bb2beefb81",
+          "status": "reviewed",
+          "review_scope": "Reviewed inventory scope. Keep the exercise independent of host and group overrides with a single local target."
+        },
+        "assets/templates/inventory/group_vars/databases.yml": {
+          "sha256": "34b8a7058fa3a7bf2312e73033f626c7ec9d8c0f94475a62bd365e95a79cc4e7",
+          "status": "reviewed",
+          "review_scope": "Reviewed inventory scope. Keep the exercise independent of host and group overrides with a single local target."
+        },
+        "assets/templates/inventory/group_vars/webservers.yml": {
+          "sha256": "cc1757513183539b22d5ac10e7f67c06b6112bfc2cb0126d3e7d218e0d9f08e8",
+          "status": "reviewed",
+          "review_scope": "Reviewed inventory scope. Keep the exercise independent of host and group overrides with a single local target."
+        },
+        "assets/templates/inventory/host_vars/web1.example.com.yml": {
+          "sha256": "cd85e5e869d578322a586e62136a9738a0ec1ebb1859da7768020c64d4108f1d",
+          "status": "reviewed",
+          "review_scope": "Reviewed inventory scope. Keep the exercise independent of host and group overrides with a single local target."
+        },
+        "assets/templates/inventory/hosts": {
+          "sha256": "df3bd2648e23a4c0a3bc1a2d0dfdaa4ea404f94c7c1f41e52bd8a2143befdaa0",
+          "status": "reviewed",
+          "review_scope": "Reviewed inventory scope. Keep the exercise independent of host and group overrides with a single local target."
+        },
+        "assets/templates/inventory/hosts.yml": {
+          "sha256": "62d38b92c7e208728310a4028a5a9bce954a81654062dc6a9af2d3c4ae8232a8",
+          "status": "reviewed",
+          "review_scope": "Reviewed inventory scope. Keep the exercise independent of host and group overrides with a single local target."
+        },
+        "assets/templates/playbook/basic_playbook.yml": {
+          "sha256": "22f5e9af96c6ee7475532a33e6ca9b029415ddb98b0e55add82e49059bf42be3",
+          "status": "reviewed",
+          "review_scope": "Reviewed project or lint settings. The exercise requires no external collections, remote inventory or container driver."
+        },
+        "assets/templates/project/.ansible-lint": {
+          "sha256": "4aea5e62496fb137b7a88532c2a9cb79afb26fcd5db2a1367ad4491f5dce44ea",
+          "status": "reviewed",
+          "review_scope": "Reviewed project or lint settings. The exercise requires no external collections, remote inventory or container driver."
+        },
+        "assets/templates/project/ansible.cfg": {
+          "sha256": "1a6cad5a9d3ef536a59a7911391c1628669355620f4b8ee7eccb9539f54335e1",
+          "status": "reviewed",
+          "review_scope": "Reviewed project or lint settings. The exercise requires no external collections, remote inventory or container driver."
+        },
+        "assets/templates/project/requirements.yml": {
+          "sha256": "e0de47b0a2f07400fc20895344d73e0c93285af92401337bd2add668b1a6511b",
+          "status": "reviewed",
+          "review_scope": "Reviewed project or lint settings. The exercise requires no external collections, remote inventory or container driver."
+        },
+        "assets/templates/role/README.md": {
+          "sha256": "087acd0b766f4ff591227ff8e95cadf9e25c596f2db9b8b8cf5e5a68f8b1ea7c",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/defaults/main.yml": {
+          "sha256": "ff8160d84ffa8eb7425a009bcfa9737b7fb73d7a2e0c592531f784dac6a38176",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/files/.gitkeep": {
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/handlers/main.yml": {
+          "sha256": "c145baa9415c358c6df163addd2a916262547422e13f78de9c685fc63e9b55ab",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/meta/argument_specs.yml": {
+          "sha256": "7de7f0735703038912fd5216ef8c5f0b351372d14e7dc57c7ae23b9ac4b7ac08",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/meta/main.yml": {
+          "sha256": "eef5859d0f1ce20b70331ca2152c9e36362ca8b9e68e57e12df739922b11d508",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/molecule/default/converge.yml": {
+          "sha256": "e5f1f5203967236ba1fa74fc168a9c6b46e04a4707e4973b24b05a7874b68c36",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/molecule/default/molecule.yml": {
+          "sha256": "21f7ee4cfb42b3c55e05441a7ea22dcf2dad2f60cbe0b33045bd31f8559f2e76",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/tasks/main.yml": {
+          "sha256": "aa0b3d703dc4e58e7e8fd9042404ea176b6483a2fedcd4c34c0bface9e8d2555",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/templates/config.j2": {
+          "sha256": "7545790930e70fabb5ea05321f1750ae2cedb09e20f4946c8ee8feed4a651711",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/vars/Debian.yml": {
+          "sha256": "702206a89d22ce2d6e2d5ec229ed8d21e83d25116d7486ed7cbc63d3fae45544",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/vars/RedHat.yml": {
+          "sha256": "3c23d424dd88b454ee94b7d1ac0539617d6f2176528518a41001d611ba58862b",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "assets/templates/role/vars/main.yml": {
+          "sha256": "b83d62639a1f180ff6f57f04e67eea49afad1dfa99f8e55aebb2b8c3e45efbe8",
+          "status": "reviewed",
+          "review_scope": "Checked role layout and dependencies. Kept the local template example independent of role defaults, handlers and platform packages."
+        },
+        "references/best-practices.md": {
+          "sha256": "033f6aff569e6569fe116ef429d85dc1c45cac2b72c7c9222eb32a9b682f3b65",
+          "status": "reviewed",
+          "review_scope": "Reviewed module selection and task behavior. Used built-in modules and independent output checks for the local example."
+        },
+        "references/module-patterns.md": {
+          "sha256": "abf8bdb9a8594a2b47b712c2403e48f75157676d6a368b1270b1793fb0a6bd18",
+          "status": "reviewed",
+          "review_scope": "Reviewed module selection and task behavior. Used built-in modules and independent output checks for the local example."
+        },
+        "test/playbooks/nginx-tls-playbook.yml": {
+          "sha256": "51acf15d416c470a37f4a3a46541cfd0a02f8da764275acfa33e21588457920c",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/playbooks/templates/nginx-tls.conf.j2": {
+          "sha256": "a468813a36242fb17c7200892c13e154a1f1ed8dea95c5d3c8cc73b525b05f8b",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/sample-role/defaults/main.yml": {
+          "sha256": "242740316a2e3350a1d37524e85c63cba4436ec7b8a83190ce831f7e940c4dcb",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/sample-role/handlers/main.yml": {
+          "sha256": "a1cd015903a8f897a95df6b3be9144f85e79f6c7c678632a9a7185ab2589ea79",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/sample-role/meta/main.yml": {
+          "sha256": "781fc1ac1a0ae58be532dc16a3d5e0f15411ffd2df7a61d2bd1d686a1d794b25",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/sample-role/tasks/main.yml": {
+          "sha256": "96714a26da82a97694d2619a0b81968874144bdee497c4cb385f9282e2eec9ed",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/sample-role/templates/config.j2": {
+          "sha256": "ebc794a161a6ff430369ec2e0f2bfd068464f9972b3ef50aad227596e4625ad7",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/sample-role/vars/Debian.yml": {
+          "sha256": "badc93f0bd10ddaa515eeb590b020b58dd90b1cd5bff47651befaca2deb2468f",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/sample-role/vars/RedHat.yml": {
+          "sha256": "f2b36d7654cdbb6dc4135d61526d6d73fa2bab4b84ef76a2d50c2a2ee06aad4c",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/roles/sample-role/vars/default.yml": {
+          "sha256": "bdcb16857607b6892b10c2fa28fde03e7a39205b6083f377fe882dbb75527ec6",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        },
+        "test/test_fixture_regressions.py": {
+          "sha256": "86c55e12074592987e8a7cccabf7099ec438c6ae99ab20f988af291b854063d7",
+          "status": "reviewed",
+          "review_scope": "Verified fixture identity only. Upstream regression examples and expectations were excluded from exercise design."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/ansible-generator-current/SKILL.md",
+          "sha256": "8981d7ee8cf38c46f7261ae46c827c4b35795104722750867e9f97f3e2b1402d"
+        },
+        {
+          "path": "included/improved/skills/ansible-generator-current/references/validation.md",
+          "sha256": "8a44d0ce5533643f6a4971aa5453c72463790218884134063f4e2f9104771795"
+        },
+        {
+          "path": "included/improved/skills/ansible-generator-current/examples/site.yml",
+          "sha256": "8bd1340cc2f73bc5a911163dc99ad6774692c51b717e0149c722ec09ecf18f24"
+        },
+        {
+          "path": "included/improved/skills/ansible-generator-current/examples/workers.j2",
+          "sha256": "d3f3d6344f5ef9cfecab080e20513e08d8cc15466b636cd37ca9ca4eb4d16ba9"
+        }
+      ],
+      "open_work": [
+        "Evaluate playbook behavior on independent projects with multi-host inventories and role dependencies."
+      ]
+    }
+  }
+}
