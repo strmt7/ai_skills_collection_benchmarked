@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "2c7c6e1053ea4f16879ae8bcaee652869d2516017099025ec64519d9244bf168"
+    },
+    {
+      "path": "tests/test_trial_publication.py",
+      "sha256": "02e2c0f26da0bfa7a0a177c2eaa03a7a165d3bac458e5257c9be3b701009eb78"
+    },
+    {
+      "path": "artifacts/agent-trials/development-v2-redaction.json",
+      "sha256": "20ce340fa8b7d6cded431fd7644c165c17e01541a2e48379969ed3e8cd8ae0a6"
+    }
+  ],
+  "artifacts": {},
+  "archive": {
+    "attempts": 9,
+    "events": 378,
+    "completed_commands": 82,
+    "bytecode_archives": 9,
+    "protocol_sha256": "a1f6cbd086680ca19c3a6a124b7739537a7ad38550de8b59b83ec1f8781fcda9"
+  },
+  "scope": "Compared original and public event sequences and replayed the redacted comparison. Only result and archive digests changed in the aggregate report. This comparison does not establish a quality advantage or verify model identity."
+}

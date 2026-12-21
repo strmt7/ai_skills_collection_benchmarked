@@ -221,8 +221,16 @@ issues, workflow logs or uploaded artifacts.
 Git ignores new repetition directories under `artifacts/agent-trials/`. This
 guard cannot protect already tracked files or prevent forced adds. The failed
 v1 attempt was withdrawn from the current tree. It never contributed to the
-v2 comparison. Older revisions and the tracked v2 replay inputs still contain
-machine-specific data. Treat them as sensitive and avoid redistributing them.
+v2 comparison. Treat older revisions as sensitive.
+
+The public v2 archive is a redacted replay. It retains event order, item kinds,
+exit codes, command counts, token usage and grading outcomes. It omits thread
+identifiers, event payloads and private diagnostics. Local paths use aliases,
+including fixed-width replacements in cached bytecode. The bytecode is evidence
+only and should never be executed. The [migration inventory](../artifacts/agent-trials/development-v2-redaction.json)
+records original and published digests. Replay checks the published files. It
+cannot authenticate the original session, recover omitted text or establish a
+model advantage.
 
 ### Replay the archived report
 

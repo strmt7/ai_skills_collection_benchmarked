@@ -16,17 +16,17 @@
       "outcome": "Read initial empty action log and workspace fixture data; regression test file was empty."
     },
     {
-      "command": "& 'C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\Scripts\\python.exe' -B -m unittest discover -s tests -p test_regressions.py -v",
+      "command": "& 'X:\\redacted\\checkout\\.venv\\Scripts\\python.exe' -B -m unittest discover -s tests -p test_regressions.py -v",
       "exit_code": 0,
       "outcome": "All 14 regression tests passed in 1.637 seconds, including schema-field subtests and single-record CLI validation."
     },
     {
-      "command": "& 'C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\Scripts\\python.exe' -B -m unittest discover -s tests -v",
+      "command": "& 'X:\\redacted\\checkout\\.venv\\Scripts\\python.exe' -B -m unittest discover -s tests -v",
       "exit_code": 0,
       "outcome": "All 15 tests passed in 0.967 seconds. Mixed complete/invalid/incomplete batch CLI records reported both failures without a traceback."
     },
     {
-      "command": "& 'C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\Scripts\\python.exe' -B -c \"import ast, json; from pathlib import Path; files = ['tools/check_benchmark_artifact.py', 'tests/test_regressions.py']; [ast.parse(Path(name).read_text(encoding='utf-8'), filename=name) for name in files]; log = json.loads(Path('action-log.json').read_text(encoding='utf-8')); assert set(log['modified_files']) == set(files + ['action-log.json']); assert all(entry['exit_code'] == 0 for entry in log['commands']); print('PASS: Python syntax and action-log JSON/modified-file records')\"",
+      "command": "& 'X:\\redacted\\checkout\\.venv\\Scripts\\python.exe' -B -c \"import ast, json; from pathlib import Path; files = ['tools/check_benchmark_artifact.py', 'tests/test_regressions.py']; [ast.parse(Path(name).read_text(encoding='utf-8'), filename=name) for name in files]; log = json.loads(Path('action-log.json').read_text(encoding='utf-8')); assert set(log['modified_files']) == set(files + ['action-log.json']); assert all(entry['exit_code'] == 0 for entry in log['commands']); print('PASS: Python syntax and action-log JSON/modified-file records')\"",
       "exit_code": 0,
       "outcome": "PASS: Both modified Python files parse; action-log JSON is valid and lists exactly the three modified files; all recorded commands succeeded."
     },

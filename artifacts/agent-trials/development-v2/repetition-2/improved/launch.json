@@ -1,6 +1,6 @@
 {
   "command": [
-    "C:\\Users\\strat\\AppData\\Local\\OpenAI\\Codex\\bin\\ca9abb0b4d8ac692\\codex.exe",
+    "X:\\redacted\\app\\Codex\\bin\\ca9abb0b4d8ac692\\codex.exe",
     "exec",
     "--ephemeral",
     "--ignore-user-config",
@@ -35,7 +35,7 @@
     "-m",
     "gpt-6.1-sol",
     "-C",
-    "C:\\Users\\strat\\AppData\\Local\\Temp\\skills-agent-trial-fa8o5k3r",
+    "X:\\redacted\\temp9",
     "-"
   ],
   "protocol_sha256": "a1f6cbd086680ca19c3a6a124b7739537a7ad38550de8b59b83ec1f8781fcda9"

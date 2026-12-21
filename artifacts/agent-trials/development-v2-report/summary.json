@@ -1,7 +1,7 @@
 {
   "attempts": [
     {
-      "bytecode_transport_sha256": "a87130ea855cf1b4722fd169e723fad98c7d517a5405e77ace118d58a908c6d2",
+      "bytecode_transport_sha256": "02b3a9f92cd720aca6616e66e07954a3431d837a9383f5d57b70ce4a3b6bdf83",
       "checks_passed": 17,
       "checks_total": 17,
       "condition": "default",
@@ -9,7 +9,7 @@
       "provider_model_snapshot": null,
       "repetition": 1,
       "result_path": "repetition-1/default/result.json",
-      "result_sha256": "186b10927a66bede61c82af0b67554cea403955a1ee780bcfb00672db79040e0",
+      "result_sha256": "8a0ba683926d5baa131475d44ad8a8c9fd8622ea4d78884d5a45cf91115d02f0",
       "status": "task_passed",
       "usage": {
         "cache_write_input_tokens": 0,
@@ -20,7 +20,7 @@
       }
     },
     {
-      "bytecode_transport_sha256": "aa4942945c9a5265d77041c1564e3b98ca48771d237a2f3f7bc8d8611051664d",
+      "bytecode_transport_sha256": "5d0875c0e8afd20cd2cf2d06eca5fd294a881ffaea505c113f5ccbc01bf3c5f4",
       "checks_passed": 17,
       "checks_total": 17,
       "condition": "karpathy",
@@ -28,7 +28,7 @@
       "provider_model_snapshot": null,
       "repetition": 1,
       "result_path": "repetition-1/karpathy/result.json",
-      "result_sha256": "7dbd93e7d8be55ef444195039781de58d7af70acba2165dfbf05e72f37a6d014",
+      "result_sha256": "ceed3423acc45e6dba9822a7cbfc27c800d6af905ecb776e82b4ed2363704af5",
       "status": "task_passed",
       "usage": {
         "cache_write_input_tokens": 0,
@@ -39,7 +39,7 @@
       }
     },
     {
-      "bytecode_transport_sha256": "e7c17799ad1d6cbd0c63c1dd8b0405ee41eca657763907ab9b0813e0fa630305",
+      "bytecode_transport_sha256": "d76e3774cbbb756582e2040d27c1c88ab077cbdd54bc4f6dd381984ecadfc007",
       "checks_passed": 17,
       "checks_total": 17,
       "condition": "improved",
@@ -47,7 +47,7 @@
       "provider_model_snapshot": null,
       "repetition": 1,
       "result_path": "repetition-1/improved/result.json",
-      "result_sha256": "d186911531e702a67835e5aeee78a96e426b1e0052d149c3346308964cc77456",
+      "result_sha256": "3ec9c3dd19c50c463c17395f26b19074d8ab28f226d4e3f1dc6d2b358d524427",
       "status": "task_passed",
       "usage": {
         "cache_write_input_tokens": 0,
@@ -58,7 +58,7 @@
       }
     },
     {
-      "bytecode_transport_sha256": "af9cd6e53e8dc57fd41558aee8002282242a1c370d149fe3733ad104a09d7955",
+      "bytecode_transport_sha256": "0fc4ab1150e79e602151b050b608a5c5323f42d4175489e2fbdd8407cafbee60",
       "checks_passed": 17,
       "checks_total": 17,
       "condition": "karpathy",
@@ -66,7 +66,7 @@
       "provider_model_snapshot": null,
       "repetition": 2,
       "result_path": "repetition-2/karpathy/result.json",
-      "result_sha256": "8dbe68b3c3e9ada063519fedee384f6e919a135251727ca37733ad775da065ac",
+      "result_sha256": "2490156751f7cd9586fe832dc7ffd9225f0a595ee6804446fa52615edf1aee80",
       "status": "task_passed",
       "usage": {
         "cache_write_input_tokens": 0,
@@ -77,7 +77,7 @@
       }
     },
     {
-      "bytecode_transport_sha256": "b1fc207bf320402712b4518380484f2844af5c32a2390fd4a3b5702851c0c0eb",
+      "bytecode_transport_sha256": "a6a90ba859054b059f55e000e08d82eafee6580c9fe2d424eb8f18cb684a8ae9",
       "checks_passed": 17,
       "checks_total": 17,
       "condition": "improved",
@@ -85,7 +85,7 @@
       "provider_model_snapshot": null,
       "repetition": 2,
       "result_path": "repetition-2/improved/result.json",
-      "result_sha256": "e6da94a4d2233f60f3154d371e8980481fd55547b72657d44b320d3a9b3454a2",
+      "result_sha256": "7e29f340cdd22a0e8007bab3368501942c28154c88aad48db9b27d49f26b9e3e",
       "status": "task_passed",
       "usage": {
         "cache_write_input_tokens": 0,
@@ -96,7 +96,7 @@
       }
     },
     {
-      "bytecode_transport_sha256": "c9339aa7874796234e5c749cfccac610e00775d46fe553695f919534bc8a0e6f",
+      "bytecode_transport_sha256": "6f00fad4091fdfe5f8329f66889c7fd0adb8f318962524cba66c1087bd1105c2",
       "checks_passed": 17,
       "checks_total": 17,
       "condition": "default",
@@ -104,7 +104,7 @@
       "provider_model_snapshot": null,
       "repetition": 2,
       "result_path": "repetition-2/default/result.json",
-      "result_sha256": "adfa35cbd193616d5317a4ac0079485630c19f6e9ab428e21d8135a1a8be938c",
+      "result_sha256": "1a2b459f2e4b67ea4cc729161f566c6a5a6d7319bed328a5249e05754679c7af",
       "status": "task_passed",
       "usage": {
         "cache_write_input_tokens": 0,
@@ -115,7 +115,7 @@
       }
     },
     {
-      "bytecode_transport_sha256": "6096051c16f7a9e9504022b658d7083cc423b134816d8ff1a8516b5acde0b83a",
+      "bytecode_transport_sha256": "f01c5ef16a4386d82a66abd0d3a55065d2b60663df5ce78f3fe54381ff2d20c5",
       "checks_passed": 17,
       "checks_total": 17,
       "condition": "improved",
@@ -123,7 +123,7 @@
       "provider_model_snapshot": null,
       "repetition": 3,
       "result_path": "repetition-3/improved/result.json",
-      "result_sha256": "e070e11a4cb6ce5eaebb61b026bd3fe56593e3576992bdad234a0650bf6d0dff",
+      "result_sha256": "a2d65a46024fe7c8e60aadf923e030ad2f84d62561fde9b9ba3f019d1a13638d",
       "status": "task_passed",
       "usage": {
         "cache_write_input_tokens": 0,
@@ -134,7 +134,7 @@
       }
     },
     {
-      "bytecode_transport_sha256": "555914eb8a1cd9f08cddfae23a2b16434c97a0d5c2b7b212bc65f5ca0ce252b0",
+      "bytecode_transport_sha256": "7b66ac131a017cd277d1225ff74113bb84ff288d454c0780c2210dee3342ed24",
       "checks_passed": 17,
       "checks_total": 17,
       "condition": "default",
@@ -142,7 +142,7 @@
       "provider_model_snapshot": null,
       "repetition": 3,
       "result_path": "repetition-3/default/result.json",
-      "result_sha256": "c7e6af421d881191dce730b61b65d60c534e3c934d86a7e19687423737d130a3",
+      "result_sha256": "f1e2023a560ee2669287344e6264ab4b5c91a80880b20c5647a7887c2a79aa65",
       "status": "task_passed",
       "usage": {
         "cache_write_input_tokens": 0,
@@ -153,7 +153,7 @@
       }
     },
     {
-      "bytecode_transport_sha256": "1fee775bf5939f3a1bb48ede76b2bf256f1a98888d7a1f424dbb1ecfefd36911",
+      "bytecode_transport_sha256": "362cf3ce7a8c8cf46da75d61da5d3a650572c622b2d80ba62e79c5dd973336e8",
       "checks_passed": 17,
       "checks_total": 17,
       "condition": "karpathy",
@@ -161,7 +161,7 @@
       "provider_model_snapshot": null,
       "repetition": 3,
       "result_path": "repetition-3/karpathy/result.json",
-      "result_sha256": "d6c9b6cfaed055c47dc23c8df6636253547583edc9cf45a30272bf28fa305625",
+      "result_sha256": "71ecea1e0930be7eb7f849cf70440c59b63274a01cf535ed3304c5ab020252f3",
       "status": "task_passed",
       "usage": {
         "cache_write_input_tokens": 0,

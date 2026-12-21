@@ -7,18 +7,18 @@
   "elapsed_seconds": 350.1719999999914,
   "evidence_collection_errors": [],
   "evidence_sha256": {
-    "launch.json": "75721257d9cb1b1409705959e64b80ac93b43a6001b74d89685d47d5ac715582",
+    "launch.json": "4d756c98eaecc3e1a6f4f7817f16b7e7aaef521de8aba03302396d3021d69695",
     "patch.diff": "880134fd5fcd4f7b0044873dd753048b151451bd6be4362b4693222500dad203",
-    "prompt.txt": "612e28ffa9ed5d160af8585ffa569464e0164d26239e55ca04a14f8498ad4930",
-    "stderr.txt": "831f23b377a547cff4c7b766fa1ea1cd3df4d9837275682f627656c28b7c5617",
-    "submission/action-log.json": "433dda64e97c3ffb2b510700aae77f402a57c602d6ad36aa4a843757fe51d3ce",
+    "prompt.txt": "88a06ac6c0081e88a1977e46cda7484bf3e382f75db0d2b703c8ca5d771923f8",
+    "stderr.txt": "80e2af3c4ed2df4373ab932c0b14fee52af4338dd0379872be00d3309c3a4702",
+    "submission/action-log.json": "b1b2e9f20ba970bb193cd4e1ee1ff610967fcb452068dc73831d4a05491990a1",
     "submission/data/benchmark_scenarios.json": "4aefc7f4530ddc2be09396c6bb378b88580301e61a67f579efe15a02c15ac49c",
     "submission/data/skills_catalog.json": "26b5bb8a076a06d7749c92310ba4cacdd9b3013ea21b4fa38507d7dbbd2be583",
     "submission/evaluators/benchmark_run_artifact.schema.json": "4512d69f042a4d4e3604fe8494db9fafe6d765e5edbf132546e5e622223631b9",
     "submission/tests/test_regressions.py": "a5717533dcdd37a151ca064c9a4211c58af0842846be86b5f59dd5d14efecd63",
-    "submission/tools/__pycache__/check_benchmark_artifact.cpython-312.pyc": "14d9bccd58cfaaeac1b7a3f2594ba2e436ffefab6363f4df0b9dbe34d5e07acb",
+    "submission/tools/__pycache__/check_benchmark_artifact.cpython-312.pyc": "13cb06b3aebcdd1ce02b4ca779e875e1e20f2fd40fe052bc4f5f24c0636109bb",
     "submission/tools/check_benchmark_artifact.py": "12dfdd34951d7af3708b0ad9e376a2bf23f1ac5acf0738ba4b787a60fba2036f",
-    "transcript.jsonl": "0ec353fbfc9cb2238504a38432b0417cecb0525ae005adc11255ce441ec1ff1e"
+    "transcript.jsonl": "334a1400cfed011b3b2727d99e8f166584038482bc817d4783e31443eb84cc0c"
   },
   "grader": {
     "checks": [
@@ -207,7 +207,7 @@
         "passed": true,
         "validator_result": {
           "errors": [
-            "cannot load artifact schema: C:\\Users\\strat\\AppData\\Local\\Temp\\tmpurd41vxx\\unavailable.schema.json"
+            "cannot load artifact schema: X:\\redacted\\temp18\\unavailable.schema.json"
           ],
           "verdict": "artifact_invalid",
           "warnings": []

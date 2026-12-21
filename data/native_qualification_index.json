@@ -4253,10 +4253,21 @@
       "sources": [
         ".gitattributes",
         ".gitignore",
-        "docs/agent-trial-protocol.md",
         "tests/test_trial_retention.py"
+      ]
+    },
+    {
+      "id": "public-trial-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-21/public-trial-replay/review.json",
+        "sha256": "f9b537f8a2ddb69c29a490334542af7da2b2b5109488d40890202b5d22a83c17"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_trial_publication.py",
+        "artifacts/agent-trials/development-v2-redaction.json"
       ]
     }
   ],
-  "history_sha256": "87f95c343b296861557ec6af2f2f4057575c512397b18de8df7c50614ec46955"
+  "history_sha256": "8452561b2eb4011ffd19158cedf5861b5ec693373588e28fdbe876f86c2f939d"
 }

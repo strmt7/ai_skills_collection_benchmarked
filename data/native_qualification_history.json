@@ -6888,6 +6888,15 @@
       "superseded_sources": [
         ".gitattributes"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/trial-retention/review.json",
+        "sha256": "1cbe2f48f85b18bbfac8e40bdcaab97c4e2fec6ebf136e2a1fde0c042c538efb"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md"
+      ]
     }
   ]
 }

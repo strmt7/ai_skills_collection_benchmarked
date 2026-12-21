@@ -16,22 +16,22 @@
       "outcome": "Inspected local catalog/scenario record structure and confirmed action log was initially empty."
     },
     {
-      "command": "& 'C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\Scripts\\python.exe' -B -m unittest discover -s tests -p test_regressions.py -v",
+      "command": "& 'X:\\redacted\\checkout\\.venv\\Scripts\\python.exe' -B -m unittest discover -s tests -p test_regressions.py -v",
       "exit_code": 1,
       "outcome": "Baseline regression run: 15 tests, 22 failed subtests and 12 errors. Reproduced malformed-field crashes, missing minLength enforcement, acceptance without a schema, and directory acceptance. Complete artifact controls passed."
     },
     {
-      "command": "& 'C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\Scripts\\python.exe' -B -m unittest discover -s tests -p test_regressions.py -v",
+      "command": "& 'X:\\redacted\\checkout\\.venv\\Scripts\\python.exe' -B -m unittest discover -s tests -p test_regressions.py -v",
       "exit_code": 0,
       "outcome": "After the validator fix, all 15 regression tests passed, including single-artifact and bulk CLI checks."
     },
     {
-      "command": "& 'C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\Scripts\\python.exe' -B -m unittest discover -s tests -p test_regressions.py -v",
+      "command": "& 'X:\\redacted\\checkout\\.venv\\Scripts\\python.exe' -B -m unittest discover -s tests -p test_regressions.py -v",
       "exit_code": 0,
       "outcome": "Final regression suite: all 16 tests passed after adding explicit additionalProperties policy coverage."
     },
     {
-      "command": "& 'C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\Scripts\\python.exe' -B -c \"import json; from pathlib import Path; files = [Path('tools/check_benchmark_artifact.py'), Path('tests/test_regressions.py')]; [compile(path.read_text(encoding='utf-8'), str(path), 'exec') for path in files]; [json.loads(path.read_text(encoding='utf-8')) for path in [Path('action-log.json'), Path('evaluators/benchmark_run_artifact.schema.json')]]; print('Python syntax and JSON checks passed')\"",
+      "command": "& 'X:\\redacted\\checkout\\.venv\\Scripts\\python.exe' -B -c \"import json; from pathlib import Path; files = [Path('tools/check_benchmark_artifact.py'), Path('tests/test_regressions.py')]; [compile(path.read_text(encoding='utf-8'), str(path), 'exec') for path in files]; [json.loads(path.read_text(encoding='utf-8')) for path in [Path('action-log.json'), Path('evaluators/benchmark_run_artifact.schema.json')]]; print('Python syntax and JSON checks passed')\"",
       "exit_code": 0,
       "outcome": "Validator and regression test syntax compiled successfully without generating bytecode; action log and bundled schema parsed as JSON."
     },
