@@ -33,7 +33,7 @@
     "uptime_seconds": 7.248526299999867,
     "projects": [
       {
-        "project_root": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project alpha \u03a9\\.venv\\index\\tree",
+        "project_root": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project alpha \u03a9\\.venv\\index\\tree",
         "indexing": false
       }
     ],
@@ -46,8 +46,8 @@
   },
   "python_version": "3.13.18",
   "ok": true,
-  "source_root": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project alpha \u03a9",
-  "provider_root": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1",
+  "source_root": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project alpha \u03a9",
+  "provider_root": "{workspace-1}",
   "source_checks": [
     {
       "path": "src/application.py",
@@ -57,7 +57,7 @@
   ],
   "manifest_sha256": "59a785cd726c139d5a3c9a8512c6a004e1fb97cbd09cc4e1cafec05656353cb2",
   "query": {
-    "project_root": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project alpha \u03a9\\.venv\\index\\tree",
+    "project_root": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project alpha \u03a9\\.venv\\index\\tree",
     "query": "calculate_invoice_total",
     "paths": null,
     "limit": 2,

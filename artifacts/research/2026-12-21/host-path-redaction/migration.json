@@ -1,0 +1,864 @@
+{
+  "schema_version": 1,
+  "source_commit": "381673c917fa11b3f2fa0d197a18617e4b93c67b",
+  "scope": "One-time publication migration of research and control evidence. Files listed here are redacted derivatives or updated references. Even files with native extensions are no longer raw observations if listed. The trial archive and past Git revisions are outside this migration.",
+  "method": "Replace local profile roots and temporary working directories with numbered aliases. Preserve the observed output length in the AppContainer control with fixed-width aliases. Update dependent file and review digests. Preserve historical inventories of files observed by prior scans and transport checks.",
+  "verification": "Original and published bytes agree after normalizing only the path aliases and verified digest substitutions. Existing outcomes, counters and failure records are unchanged. No new runtime or model qualification is implied.",
+  "files": [
+    {
+      "path": "artifacts/component-controls/appcontainer/manifest.json",
+      "original_sha256": "f6ea1d0c70e6f2da262c465f595ddbc0a9b19f3a19785b5a113ddb2dde86dc1c",
+      "published_sha256": "c472584c9ad7de4ad7aec54e0f13211e300a7ec519e88c9e863a93aa99720e8e",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/component-controls/appcontainer/validators/reference/case-19f4501cd8d84740b6a7d5659a0220dd/observations/stdout.native",
+        "artifacts/component-controls/appcontainer/validators/reference/checks.json",
+        "artifacts/component-controls/appcontainer/validators/reference/result.json"
+      ]
+    },
+    {
+      "path": "artifacts/component-controls/appcontainer/validators/reference/case-19f4501cd8d84740b6a7d5659a0220dd/observations/stdout.native",
+      "original_sha256": "1068785f0116fcd5811f4a543e22dd348ee2648cd26b3ea94898494ed709f981",
+      "published_sha256": "ba90083626d593f6b8dbce203057cd18b55dbc673a7d4f8f9bf195a3cdac0dff",
+      "path_substitutions": 1,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/component-controls/appcontainer/validators/reference/checks.json",
+      "original_sha256": "35f0055d6960f1eb5f487eea5437889da868b5f775394c5a89589f8953e9f621",
+      "published_sha256": "e099f5718b0180d336faf2b65a9555e297c70572e1f9cc23326c170436800470",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/component-controls/appcontainer/validators/reference/case-19f4501cd8d84740b6a7d5659a0220dd/observations/stdout.native"
+      ]
+    },
+    {
+      "path": "artifacts/component-controls/appcontainer/validators/reference/result.json",
+      "original_sha256": "0c294c0ffd21fc95f90ff1a0cfc8012ffa4bb67a7b766112771cab19d2f7b9b1",
+      "published_sha256": "36cac733586e9f6c3cf58e8c034fb212aedfdad41c2c5976eb63b18cd2e095ce",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/component-controls/appcontainer/validators/reference/case-19f4501cd8d84740b6a7d5659a0220dd/observations/stdout.native"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-10-02/gitleaks-source-context-review.json",
+      "original_sha256": "e3134139f46f5712dd0d786d40ca9e03abebe63342c08ff68f84797f1bb37cc6",
+      "published_sha256": "e572e5e7fa30c74fba418c9ccccd1ebfffe829d27a9e46cd41efc840f29b945e",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-10-02/gitleaks-worktree-findings.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-10-02/gitleaks-worktree-findings.json",
+      "original_sha256": "021c0bd56ae59f23345ba458bf0b73e5c8355ef183f1c7c39e3b6eb6378e8412",
+      "published_sha256": "a6919c35231af7aa519ee3a48eec267f7b8e1d394dc8ec53ec01999148b5de30",
+      "path_substitutions": 73,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-02/playwright-helper-runtime-controls.json",
+      "original_sha256": "980e35ab047d4397f648c63d4f6be5023381165251fc2f76b7b858ca86914e67",
+      "published_sha256": "ea8eabdba61d34ba43d1349d0ab8df0c5e79d2b07503fbf09c151d9e01948c21",
+      "path_substitutions": 5,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-02/reference-default-development-probe.json",
+      "original_sha256": "e890528a8e2002011d22f9cf67b914671be155c7aca229cebe51ffef77e04a4f",
+      "published_sha256": "5892b1e4452d34b52ac4d9ca08258c7bc7b2ddcafb76a00b2846a01c22f0945b",
+      "path_substitutions": 1,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-07/cocoindex-adapter-v10-runtime-controls.json",
+      "original_sha256": "2d4b915a5c06c65ba935300d774c9b85b46a7f89c774b47243cb6722f7c37709",
+      "published_sha256": "ccd8f3ab21f130ed1faa7cb6bbec8466e597e8c01b9bed5edfa3b189cd5c816b",
+      "path_substitutions": 8,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-07/cocoindex-adapter-v7-runtime-controls.json",
+      "original_sha256": "c48275057a559a8cc4884478cf70a1177e0bb306051b1701d8ec69f1d7e7478c",
+      "published_sha256": "f54680d4d900dd161fda5db28013e080b623e71caeb0d9202eb5e81f62ce1491",
+      "path_substitutions": 6,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-07/cocoindex-adapter-v8-runtime-controls.json",
+      "original_sha256": "723599a41630ad96dbda6c159e44b5700389e2c8392a5d876cb3ce82bb721402",
+      "published_sha256": "31e47532fadd1181761a0746fc7a344c15756f5273383b6b77264f773aa0f691",
+      "path_substitutions": 6,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-07/cocoindex-v6-cli-versus-true-client-retrieval.json",
+      "original_sha256": "4b884ded8e11579ddbb6d816331838008ebb4606f02ebfa31dc60c8ff50ccdbb",
+      "published_sha256": "94449a561b0073f9a5c6b6495a83b9e70b3217d5863657fbafeb57cb17f0f962",
+      "path_substitutions": 12,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-07/cocoindex-v6-cold-warm-route-probe.json",
+      "original_sha256": "8312f0167e2c6b87a2c45aa53f30db6275ec16265e4d874033194625a7be1aee",
+      "published_sha256": "2c42c7303c5179c665b7694e63eb865d7dec3b2802acbaf9a7f20d3dd87cc187",
+      "path_substitutions": 5,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-07/cocoindex-windows-literal-path-dispatch-controls.json",
+      "original_sha256": "9b94aa159de05802c7b187b4da84d58f11dae0dbe275f582561ae64ff6c8b48d",
+      "published_sha256": "d98980d65734250d27d3fcc99a9ba3415adfbe9947c1d2cd3fa565aff7120fd5",
+      "path_substitutions": 2,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-07/gitleaks-mutation-snapshot-context-review.json",
+      "original_sha256": "5cc6eb5a34397fdcad3a58b12a1c54280868f129869b762214eac202aa22fd73",
+      "published_sha256": "70d66db35b16a7dadc9306b6a542c05396cac71d03b0d718026f9bdd2c9774f7",
+      "path_substitutions": 76,
+      "updated_references": [
+        "artifacts/research/2026-10-07/gitleaks-worktree-after-mutation-controls.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-10-07/gitleaks-semantic-snapshot-context-review.json",
+      "original_sha256": "2a3d5a1728185d5cfaf7598fcbe43588b583d3055ad78413ed30b1e79cfa2a83",
+      "published_sha256": "29a2d7e7970aae3eabb89e05691688e34981bbcf260e78faae4c9184f83ff544",
+      "path_substitutions": 305,
+      "updated_references": [
+        "artifacts/research/2026-10-07/gitleaks-worktree-after-semantic-adapter.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-10-07/gitleaks-worktree-after-mutation-controls.json",
+      "original_sha256": "5dd2797b7bdaa0653ffa2c88f12b39b2884eca43f22f7b381aabec4b718c626c",
+      "published_sha256": "4940a0149335bae87d9530e4efcbbe631235c6464f9cb3af15f2dc2eda5db02b",
+      "path_substitutions": 76,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-07/gitleaks-worktree-after-semantic-adapter.json",
+      "original_sha256": "d30dd26b396648ff5c529e4d92275981ed7a8fe29e924d064c766b57fabb5d02",
+      "published_sha256": "3ae661300c8c1f2d29a9e592b03e46b967146ec3d809be78a32177023f7cf8f4",
+      "path_substitutions": 305,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-07/mutation-wheel-download-platform-qualified.log",
+      "original_sha256": "801a7387242966235c32ca5b80a3a84aee2d4fa7469fabd8eb07f1d0b72c7631",
+      "published_sha256": "82f70bd72685278cc603c079dbccd8227776ff59afb0ef766a668da0b3419bd8",
+      "path_substitutions": 20,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json",
+      "original_sha256": "b740531ae5218bab76dcefbb97174f01eac11e00208acaf307b868761e5ab953",
+      "published_sha256": "ab31f70344ab04db5d56feb038742151d0fe57d397f60e5dfe08dfa1ebbac6c3",
+      "path_substitutions": 111,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/source-review.json",
+      "original_sha256": "e23f58adfca724dfe5c7a354416ed09e58de55e16a5cde5d606eadb05323ab36",
+      "published_sha256": "01d44e982f350aefb0ede44d5bea0e7dd461087774b8638384293bbac6650f38",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-10/llvm-toolchain-refresh/review.json",
+      "original_sha256": "c1db8a146d1a007b0d394453c802baa075266e1c1605a23d55d03cca9688da6e",
+      "published_sha256": "8844166f267f723f96ee8b91bc341686db29f3e41a6720ce2885c921b9adbeca",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-13/current-development-qualification/grader-controls.json",
+      "original_sha256": "9c24ef15e00c718756ea436fafe003ebedc03e44fd22fc147afbf0000067d3a8",
+      "published_sha256": "575a9121eefe50d48040c6dda68d9c1ab8b5e4428dd2216b3edd8637ae3aa28c",
+      "path_substitutions": 1,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-13/current-development-qualification/review.json",
+      "original_sha256": "f04a82d9d333212282a865dd78af3920ae0f38d3d4616ea2f30100b9a37b871e",
+      "published_sha256": "1bf97ecd113bf7c8fde03e65ff5a8b430c5f3d72add8cc4f5d576f83e7e4bdd9",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-13/current-development-qualification/grader-controls.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-13/native-project-resources/grader-controls.json",
+      "original_sha256": "1e0b2307c703d78a14a5f57d893981cd973b7b4e20d529b511f81ed87de0dd79",
+      "published_sha256": "0bf884d89984be2ce506995562420152713d4d7a86358f10bceb2d2d9f922950",
+      "path_substitutions": 1,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-13/native-project-resources/review.json",
+      "original_sha256": "43722091a64a46feb6ec40b079106da0c37ea367bd7306b0f7d944e58d5f8072",
+      "published_sha256": "33590eebdb8d3eb7e66eabdbedea5736297e093dfec5c17c95761c5da22d1074",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-13/native-project-resources/grader-controls.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/checkout-platform-validation/domain-progress.json",
+      "original_sha256": "b18ae521f49800043994536f3488dd1d492dfc6734ad4149feb453fd19d92185",
+      "published_sha256": "018a2ffd1f2fb2d5cb00e08c509a0b8033c9524bb080dc97485088074c90b185",
+      "path_substitutions": 89,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/checkout-platform-validation/domain-qualification.json",
+      "original_sha256": "b9fad2a25ebcd92eb1c46da6888d007e900d84e6d73f36057b6bb4be82f861d9",
+      "published_sha256": "8289fe8e644fce79fc09444367b853c9346665f62df6af5c966d673c29e545ce",
+      "path_substitutions": 89,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/checkout-platform-validation/full-tests.stdout.native",
+      "original_sha256": "d10ce39b98d6b5f9ae37ac19a779767d9388124279c4379b93fd27c71e998aa9",
+      "published_sha256": "d69c6c333d89d3a69ce821e5209dbcb3b67b945bbc45e16a65c9354e77dd4432",
+      "path_substitutions": 1,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/checkout-platform-validation/review.json",
+      "original_sha256": "2baa2a1116bf0f50fbac875be78b9f5a7b3520b61dd9693778a52f5cbf687e64",
+      "published_sha256": "3b434f3677e06efb47c0fbff48347bf7ea0cd72e1ffe1944e99345b71cc9c168",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-14/checkout-platform-validation/domain-progress.json",
+        "artifacts/research/2026-11-14/checkout-platform-validation/domain-qualification.json",
+        "artifacts/research/2026-11-14/checkout-platform-validation/full-tests.stdout.native",
+        "artifacts/research/2026-11-14/checkout-platform-validation/suite-qualification.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/checkout-platform-validation/suite-qualification.json",
+      "original_sha256": "b793fc9e082494abbe8b4bbd2646dc0f18f7435e602f710005abf848d8a8b198",
+      "published_sha256": "0963747e10553d66e7c2708d9fec5d8fd1d8e641ec4ad0207a5dcbdd8cb71ffc",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-14/checkout-platform-validation/domain-qualification.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/clean-checkout-validation/domain-checks.json",
+      "original_sha256": "bbb9c2530669d0fb8bb92ea0fa7bffef6a4d11c0638108bfd71115616d74dd45",
+      "published_sha256": "a57e1523796610a4d304450a94ccc4936aeb25a6cb3783831b913abd413ec16d",
+      "path_substitutions": 41,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/clean-checkout-validation/full-tests.stdout.native",
+      "original_sha256": "16379a30b0d439c5b28c7882fbaa05c190ddd336a168153d4a4790cedb696049",
+      "published_sha256": "7dea6faed357972e755e71772573d165fb06b4605a782cffaa83a10ce8faaf79",
+      "path_substitutions": 1,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/clean-checkout-validation/review.json",
+      "original_sha256": "35b2f996d6c2cff8395c63e746deebf283a23e0b7c41c389317fe39d2af80132",
+      "published_sha256": "1f2b580c832556e7e757aed59f9af189c79912ef432cb3345347d7c4cc373f0e",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-14/clean-checkout-validation/domain-checks.json",
+        "artifacts/research/2026-11-14/clean-checkout-validation/full-tests.stdout.native"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/cocoindex-project-roots/alpha-search.json",
+      "original_sha256": "edf1a06470648d0a2f0a092861e670ca32fe43160ab7db799ae8ef664e3dad2c",
+      "published_sha256": "0e9a5ab02b10703c9d1c1882f0a213c5611cece4948bfb9c0697a829677161be",
+      "path_substitutions": 4,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/cocoindex-project-roots/automatic-search.json",
+      "original_sha256": "2269adcc326a514323aea65e37982f1c8642a4eb63f962d8998a63b233c592b0",
+      "published_sha256": "29b0918dded501047c70e546fe5efd1624b90204afd016131a0d2f3d4769f1cc",
+      "path_substitutions": 4,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/cocoindex-project-roots/beta-search.json",
+      "original_sha256": "0ba334c6ba06324218548874b56c782a6aab24aaa79b475b007debb9490cdecb",
+      "published_sha256": "4eecb155529b800aa255e18276ffdd2ddef1eddb7da2785f5fff12af46ce59ee",
+      "path_substitutions": 4,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/cocoindex-project-roots/native.json",
+      "original_sha256": "ddafb550454bfe7b54f363010202c20d009612d46ecf0a0826b4e8f604e9adc7",
+      "published_sha256": "bc40ab939024865a23edc8bca9f76f7a3c35c17bac55af467243869cc16d336b",
+      "path_substitutions": 6,
+      "updated_references": [
+        "artifacts/research/2026-11-14/cocoindex-project-roots/alpha-search.json",
+        "artifacts/research/2026-11-14/cocoindex-project-roots/beta-search.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/cocoindex-project-roots/provider-installation.json",
+      "original_sha256": "f6f55883b3086dfdb73f266a881663f271849fd5dab645c0d2283e0dad4126a8",
+      "published_sha256": "0a17bbeb79f234948e5dacae1b4a6d8775f11ad1d20c61aa3a3ffa1162886fcf",
+      "path_substitutions": 11,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/cocoindex-project-roots/review.json",
+      "original_sha256": "15d0e9a8c2d3e2d9b40a9f6da74f65eba42744801527a71277a720d2234deb8c",
+      "published_sha256": "c1bf413d36e37952bef96ce596e3b1dd7f6bd673067e0aedc17407c777b594af",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-14/cocoindex-project-roots/alpha-search.json",
+        "artifacts/research/2026-11-14/cocoindex-project-roots/automatic-search.json",
+        "artifacts/research/2026-11-14/cocoindex-project-roots/beta-search.json",
+        "artifacts/research/2026-11-14/cocoindex-project-roots/native.json",
+        "artifacts/research/2026-11-14/cocoindex-project-roots/provider-installation.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/mcp-pagination-sdk230/create.stderr.native",
+      "original_sha256": "537a45f2ae338e0c988379fcd61a97792953ec8e0f0c1b97fa12524bfea49738",
+      "published_sha256": "59854f668aee084976ef112fb8e1d109110465abacfe609d8b873ca271563262",
+      "path_substitutions": 1,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/mcp-pagination-sdk230/qualification.json",
+      "original_sha256": "6869939583f858c0a5bc1c1187b6b444a2354c414079ede7c93b4603d225577b",
+      "published_sha256": "73f0a901983b2018ba83891bf0401642517c095b6e6b7e4d2ce50275643cf406",
+      "path_substitutions": 17,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
+      "original_sha256": "b521001d32e22ee22b0614e44d584bd4f44201695a019a4082f04752bc2330d3",
+      "published_sha256": "9f6fd6e4d60dae97a1f2f89a923abbf6b7bcef31d792e1b1751f4e58fb48e6e5",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-14/mcp-pagination-sdk230/create.stderr.native",
+        "artifacts/research/2026-11-14/mcp-pagination-sdk230/qualification.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/boundary-qualification.json",
+      "original_sha256": "f5f9ebbded6d4cc115d8c57f3a959213e1c62975c781cfd24aca7f19ecb0b96f",
+      "published_sha256": "b74b1b5b7f151a323cb44829878d4ea711c9cee8dccfabffa731feaf3dcfbeb1",
+      "path_substitutions": 252,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/boundary-specification.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/context-qualification.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/accounting/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/accounting/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/budget/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/budget/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/edited/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/edited/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/isolation/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/isolation/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/logical/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/logical/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/space/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/space/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/spaceerror/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/spaceerror/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/timeout/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/timeout/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/truncated/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/truncated/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/unchanged/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/unchanged/attempt/result.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/boundary-specification.json",
+      "original_sha256": "384c041775c608d2b03121a711e877d5dca52e0d3060181a03e161ea043f220d",
+      "published_sha256": "6dd795845ee4bd9ebc2b191d940033e5f2fea2a0f721c434e373f933dc960f0f",
+      "path_substitutions": 12,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/context-qualification.json",
+      "original_sha256": "1a473ab446d84a0bac299c24e6160e1d6bbdec73b7fe24922439c5ac2754e57c",
+      "published_sha256": "8e7846fcda2f1735563c8d08cb94e2e7030f16d0102284fec41000b9f13e15a6",
+      "path_substitutions": 4,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/accounting/attempt/process.json",
+      "original_sha256": "e5ec931085fbaa876d96a9581adf8d461b6dd3bd6f724171d566c62c55f98ab9",
+      "published_sha256": "2d8114930ea9deaf7e866e9dc940f68564595f88c601e6eca12ac494f8f59a91",
+      "path_substitutions": 8,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/accounting/attempt/result.json",
+      "original_sha256": "1b23935c00c5c82de2ea11b82d9627eab111ef02134ebc7827e2da2c6a4e3d66",
+      "published_sha256": "aac55f2fff8ad76b4b456556f1457e99e0177f48aa3c192e956732387b63e78d",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/accounting/attempt/process.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/budget/attempt/process.json",
+      "original_sha256": "210ec556ea467a661ce4783e4edfb43a368b2e9690990bee8a1ab457d7d18eda",
+      "published_sha256": "1c36e3dbc418e0c29d8d8327e578e06c7fc0da68c8bf314f821e30e66278e1b5",
+      "path_substitutions": 8,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/budget/attempt/result.json",
+      "original_sha256": "50a46bd50f9580485fce15f276da082abba8cd65991fd4f88157923e460c32ab",
+      "published_sha256": "4bfff4b6314611d31a9fc05ca4263b0f3d599d1687f34b05cef212b84d7bece5",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/budget/attempt/process.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/edited/attempt/process.json",
+      "original_sha256": "3580722fb73361fd9d42e2711a2b53563977824e2f0b19746a0066fc5667330e",
+      "published_sha256": "f7c258d1143c6a8ebf53e07d4e41a2fdc79296452c1476cd7d234ca2aebfefd9",
+      "path_substitutions": 8,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/edited/attempt/result.json",
+      "original_sha256": "12afb2fa48686e3067c094be1db9f3983b42c59dde8b76c4f23af7d2756100ce",
+      "published_sha256": "0da55e450754d004f4bfe88d1e7a4091828daa71e9b71445f30ba751c3d43e4c",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/edited/attempt/process.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/isolation/attempt/process.json",
+      "original_sha256": "99619d1198d3ad2faa4c09386f9b3c84ad455d38c1f8dbcc3f6c8ddebf3d6faf",
+      "published_sha256": "8e7272b966a7c77f76bf84aa06b3262a7d00399c3b3796dade3a92baecf7f0de",
+      "path_substitutions": 8,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/isolation/attempt/result.json",
+      "original_sha256": "8d65495de5800dff40469cd8800a4c91ffabee33229926c10851e2edb59a67ad",
+      "published_sha256": "f12e95db896e631cd25a2e6c48b774d1bbdde09988ee4be0aff1a6137bbd19a7",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/isolation/attempt/process.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/logical/attempt/process.json",
+      "original_sha256": "467468bf8c6cb5b60e5a3c6e6262df67a7409e466011c8faa8bdc1fb1b880372",
+      "published_sha256": "433ee086fb9b25720b1e7ca2e3b310d7ee29f9e62e31441d85f1303df50a7bf3",
+      "path_substitutions": 8,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/logical/attempt/result.json",
+      "original_sha256": "3a2b3af837b4bf82feabae48c4205d4bf2ad71e714fbf6ef5f506763949bb5f1",
+      "published_sha256": "fc9a4daf617d19a47c1c4c59810c1d4b7176366f7d662efcb2173157a3cdf137",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/logical/attempt/process.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/space/attempt/process.json",
+      "original_sha256": "8c3bfee7fce67fe7c01d463e019b0f1a9138ee40b03dedef94d44732ffaf376c",
+      "published_sha256": "88c83db1970a2ab44e301daccc22b1fa8d32f5bbb67aa13e93e89eed614c0364",
+      "path_substitutions": 8,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/space/attempt/result.json",
+      "original_sha256": "4c3c29cf6bf2c00814efbd14c399bcd501b3ba95b24832909958d7fe1864604b",
+      "published_sha256": "edfed710ee2c8c51d3bbc4b1c339dc044966e142de1043913784e0de02d43ec1",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/space/attempt/process.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/spaceerror/attempt/process.json",
+      "original_sha256": "4a0d41523b5115728f5c25fbc5736d9cece1806c53dd0cde4016defa026c602b",
+      "published_sha256": "b07a2a06bccf8965e81666c1c9bfd7977be3648c76c345432e8a15e321a0326b",
+      "path_substitutions": 9,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/spaceerror/attempt/result.json",
+      "original_sha256": "4710ec22334e2315d221485e64983213458686105dce1dc2dce40b314736a997",
+      "published_sha256": "25c520e4c6e84cf8fc35bb0464d26e549f44186ae859f26bc6855bfbb2364de2",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/spaceerror/attempt/process.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/timeout/attempt/process.json",
+      "original_sha256": "a135213903781330b596d6d3d7fc88ce7c094eb8cc2215d2293523225c2e26eb",
+      "published_sha256": "d5d381d965bdc54c16ac45dd5612c6ad1aa323ee8a77b116225a5fb9da9dc025",
+      "path_substitutions": 8,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/timeout/attempt/result.json",
+      "original_sha256": "6730b3bc2a7a79f4fa72401d8c409bc4453b5c4d2b2043c8fef54079e2308f03",
+      "published_sha256": "61543fea709349b750c781b4f4629b3fb548688ff96cd145463ad43e7f7c54e4",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/timeout/attempt/process.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/truncated/attempt/process.json",
+      "original_sha256": "373dab220d2a3515f6e8e8729fa861550e0e0ffbc710b1845a4950a5e3f5ce23",
+      "published_sha256": "7d6543465b373cb8f653b1c13abe4e59f067650a0f3bd28651ad6a6763ae9914",
+      "path_substitutions": 8,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/truncated/attempt/result.json",
+      "original_sha256": "d12f0e35119bfd6033c46d1d811d22a56069aa15c680fabe567d5a50cc7bcdbf",
+      "published_sha256": "5d68da1f20d588ab75da1d655c94e92c6e667d5b38bd5f7c340bb9e78984220f",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/truncated/attempt/process.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/unchanged/attempt/process.json",
+      "original_sha256": "53d67da2a25211a9100deaa56cfdbbd7d25e30eb6b7a5670b9296b81be58b1b8",
+      "published_sha256": "4fddf980d72cbe1c190e2b1340aa1ce2795c02999e1c6bb6f646e6987294277d",
+      "path_substitutions": 8,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/controls/unchanged/attempt/result.json",
+      "original_sha256": "64f9570fb70e39d5f4237188ced2c5c9925a2a9c8b312d5953b7db34026ee13a",
+      "published_sha256": "fb896069f53c94077f4319b64c7e33ffaa72eec25f15a6abd7568e62f0be4e2e",
+      "path_substitutions": 1,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/unchanged/attempt/process.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-first/attempt/result.json",
+      "original_sha256": "bced77d173607ff837316b57294de1fa1a701101b8c4a51eeee7562ce72bbcd2",
+      "published_sha256": "297bd89b1d30b3a0fc332a3a69a56920695aac8b70e45aaced83373f1a7b2c88",
+      "path_substitutions": 1,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-first/server.stderr.native",
+      "original_sha256": "3868d247f2402490974b7b6286f3747ce1ad276496eaaebd383bdc75d283dc3f",
+      "published_sha256": "22958baa36a57732a12cd506896c64e903d2dcb008af19438c447af34f180f72",
+      "path_substitutions": 13,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-first/stderr.native",
+      "original_sha256": "97dc488cbf87183a380a29ef6ecd3b129648851007e4c8a047fd37cb64015fd7",
+      "published_sha256": "eac299af0806ac10e58937ea8243b4e0dad20ae73cce2586f23e90b2a84ede84",
+      "path_substitutions": 4,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-observed/attempt/result.json",
+      "original_sha256": "1e8a50b0ef6e09506f05151a21a4c16cea39c0a8213a8f2cc599e4da501b937b",
+      "published_sha256": "a04c4baf6451d40143bd7ad3e1f25a3eab8be2a3158c220cbb74c447b2e3ea0c",
+      "path_substitutions": 1,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-observed/server.stderr.native",
+      "original_sha256": "94f252735e8259d2bebf0f88e97777f1b58a33d4c78907b7d710c04ff8992bb7",
+      "published_sha256": "3f5332c6b2535da726f5857f47db982e5716f318bd571a9e83a5783505b82c6a",
+      "path_substitutions": 13,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-observed/stderr.native",
+      "original_sha256": "2842f309668debfd55ba1b76a716988b4d265d22609b5ab98e8c120c836220d2",
+      "published_sha256": "1ef87925629245375cb3d4e3af2ae408bbdbf86f0a5c218e1e8dfa35db3a0370",
+      "path_substitutions": 4,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/model/transport-16g/attempt/result.json",
+      "original_sha256": "42a79eb50dacc5207793f1adbe5d67f4d038fc905912add7661b6296ebaabc16",
+      "published_sha256": "d7001c17f77804d9c17a8c41d3107c0af5bd0c92257a2415f1ce18e14b04e6bc",
+      "path_substitutions": 1,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/model/transport-16g/server.stderr.native",
+      "original_sha256": "c7e990112a8a2fae9527e8d3534f55d13fcc4867ccb0def5b212fa20acc3afaa",
+      "published_sha256": "312bb00e8b96adbc1ce67ae5df09a1c2787fae268e1b98cdad7f419e82b18d94",
+      "path_substitutions": 19,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-14/native-anonymous-boundary/review.json",
+      "original_sha256": "2ba2e57364cdec108d7df894cd9c351e1c10bc11a2a3cadc7b53d40cfe11cc7f",
+      "published_sha256": "eb87a9a71426cbc929f3fb289f98c7f737f55f19c940be5e42b57debe241bd8d",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-14/native-anonymous-boundary/boundary-qualification.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/boundary-specification.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/context-qualification.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/accounting/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/accounting/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/budget/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/budget/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/edited/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/edited/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/isolation/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/isolation/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/logical/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/logical/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/space/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/space/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/spaceerror/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/spaceerror/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/timeout/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/timeout/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/truncated/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/truncated/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/unchanged/attempt/process.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/controls/unchanged/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-first/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-first/server.stderr.native",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-first/stderr.native",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-observed/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-observed/server.stderr.native",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/model/load-8g-observed/stderr.native",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/model/transport-16g/attempt/result.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/model/transport-16g/server.stderr.native"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/asan-build.stderr.native",
+      "original_sha256": "92c0b1b3d08fc55e556edfb560937be7bea8bba97dc097a488bfcfb655098696",
+      "published_sha256": "e089baf560ac4e4ea40e6ee00b6baaba0daf792dac55139538c4728a97790f1c",
+      "path_substitutions": 15,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/asan-out-of-bounds.stderr.native",
+      "original_sha256": "b833bf8eff753b2a70c42947cacae886f7ae9958e89f8419061051dc016b4061",
+      "published_sha256": "19067cad82597bad5dd59b70f2b5a0070d1ac40e35ab1a2fa4b5f63930496ba9",
+      "path_substitutions": 4,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/commands.json",
+      "original_sha256": "6cb3229f5d030aeb0525861d433b32352c750d8a8cd965f047f482c1bc73a28d",
+      "published_sha256": "c089707b2c1485b71746857d81b7140891e5d36648fbf383689a883ff4a32407",
+      "path_substitutions": 8,
+      "updated_references": [
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/asan-build.stderr.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/asan-out-of-bounds.stderr.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/compiler-version.stdout.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/fuzzer-help.stderr.native"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/compiler-version.stdout.native",
+      "original_sha256": "4fd041d810ffba83f24c58c4e23ed4763291372eed5aa343ceb7a5d41582a7c9",
+      "published_sha256": "03c39f06bea1c77de8411b2f84762903a676ca5ea06198af17b44b88c18bb973",
+      "path_substitutions": 1,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/fuzzer-help.stderr.native",
+      "original_sha256": "d04f70cf060ce5ee2b964a6eb0840639d2dcd686858693ce0b36160a6748b57a",
+      "published_sha256": "e43f2549425b59a02cddbc97234c78a584f36cf4f4291f7d8125eaca75584c85",
+      "path_substitutions": 2,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/result.native.json",
+      "original_sha256": "fcc7e4e1f8e80193ca8ad24775ea36d86001994abcc83d5334cfd407300b6ffc",
+      "published_sha256": "c6920569a40e73ca1a845e12bc8508e47316f1119e28b8f80aad9d6b3469bac4",
+      "path_substitutions": 8,
+      "updated_references": [
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/asan-build.stderr.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/asan-out-of-bounds.stderr.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/compiler-version.stdout.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/fuzzer-help.stderr.native"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json",
+      "original_sha256": "e90ebab354c10ead9b7f5be7f8913c55c4c64c40925d0d5b3da3cfe801b03678",
+      "published_sha256": "15bcfd47eccacc0a3bdaacf6eb5a434c784b96428f2500a7d741c7b5bdb94b9f",
+      "path_substitutions": 8,
+      "updated_references": []
+    },
+    {
+      "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/review.json",
+      "original_sha256": "261deeed10cc73d9366a508b6d7cfe0d70d79505d0dc40effd5dcaedb4c3eebf",
+      "published_sha256": "3242a3b7f850ed467d8f95b5081b54d54f1d7ae7f2c223746b88ce8260afa725",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/asan-build.stderr.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/asan-out-of-bounds.stderr.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/commands.json",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/compiler-version.stdout.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/fuzzer-help.stderr.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/result.native.json",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json",
+        "benchmarks/component-controls/native-testing/result.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-12-04/mcp-streamable-http-loopback/review.json",
+      "original_sha256": "a92c26c99ed2b0ff7e86331818ebad5b1a9c3ffc7614bccc393878af33a68a67",
+      "published_sha256": "01c3107eaf9939c3c014ef7efeabac8a4ad174899a76d9319ca2c3ee27a0ba76",
+      "path_substitutions": 0,
+      "updated_references": [
+        "data/improvement_ledger_reviews/anthropics-skills-skills-mcp-builder-skill-md.json"
+      ]
+    },
+    {
+      "path": "artifacts/research/2026-12-21/optional-agent-tools/review.json",
+      "original_sha256": "f386b15fafb42aee4cc60c2ccb755f57709e149282716564785e1a58c0b23c2d",
+      "published_sha256": "3bcb667101eb7465cd78f11ce7efaa6dfc025cff150851221e69c3c75a058423",
+      "path_substitutions": 0,
+      "updated_references": [
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md.json",
+        "data/improvement_ledger_reviews/anthropics-skills-skills-webapp-testing-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md.json"
+      ]
+    },
+    {
+      "path": "benchmarks/component-controls/native-testing/result.json",
+      "original_sha256": "1be0e31697adc19f4ee2140779d86d907a015694cb3a0a7788cff9283ba9cc3b",
+      "published_sha256": "cd41711e620376bda29819e67158af2f249a3493a9942e35b37f966b949e2824",
+      "path_substitutions": 8,
+      "updated_references": [
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/asan-build.stderr.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/asan-out-of-bounds.stderr.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/compiler-version.stdout.native",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/fuzzer-help.stderr.native"
+      ]
+    },
+    {
+      "path": "data/development_plan.json",
+      "original_sha256": "69524150aec09661b3bd300925d76ff37c397e167f83c14ad24ededbd0f935e8",
+      "published_sha256": "aec537d93acecb30929a1dd106398b705f96c0abae5cc951bfe5edc81b02b52a",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-13/native-project-resources/review.json",
+        "artifacts/research/2026-11-14/cocoindex-project-roots/review.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/review.json",
+        "artifacts/research/2026-12-04/mcp-streamable-http-loopback/review.json"
+      ]
+    },
+    {
+      "path": "data/improvement_ledger.json",
+      "original_sha256": "e5c976fc74048e9888856bd43e0f19101b900b50d6dd6a8281516a08c033c85f",
+      "published_sha256": "18a7c3a0eae2128772202e687438ebd1bb31c8290d78542249ad58fc60c9810d",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-10-02/playwright-helper-runtime-controls.json",
+        "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json",
+        "artifacts/research/2026-10-08/workflow-evaluator-controls/source-review.json",
+        "artifacts/research/2026-11-10/llvm-toolchain-refresh/review.json",
+        "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/result.native.json",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json"
+      ]
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md.json",
+      "original_sha256": "86fdf30a1eda36ce555de2b06dca24b73db885f91a89f8ba749dedc7097ddb40",
+      "published_sha256": "046c57465b0920f7f27686794115a307afb760ef0ba4eb8e94544838b3dabb5a",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json",
+        "artifacts/research/2026-10-08/workflow-evaluator-controls/source-review.json",
+        "data/improvement_ledger.json"
+      ]
+    },
+    {
+      "path": "data/improvement_ledger_reviews/anthropics-skills-skills-mcp-builder-skill-md.json",
+      "original_sha256": "b1f0d8f107473d227c4265addb5cd1c1cba204b1f8cf94a6929e752209c1be45",
+      "published_sha256": "c99ccfef14d94464c0730b0766e4175b4e5d281fa8537fe8dac50ced87473f02",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
+        "data/improvement_ledger.json"
+      ]
+    },
+    {
+      "path": "data/improvement_ledger_reviews/anthropics-skills-skills-webapp-testing-skill-md.json",
+      "original_sha256": "dacca4e87ea8bcd0fda73625694bd88cd41b38812a08bd928c655f6e7a01e8da",
+      "published_sha256": "d35bc2e88d81242d54545f01678983a2082dd00e2e37a6575e11bf41f4560e20",
+      "path_substitutions": 0,
+      "updated_references": [
+        "data/improvement_ledger.json"
+      ]
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md.json",
+      "original_sha256": "553a9960939c161766fd6f3e7c7c512be179f4b7a963a4ad28bac572558d8da7",
+      "published_sha256": "a5c90292824dacde163416676489ea1e2c5d0a4cd7af750c15ef773267c2f4ca",
+      "path_substitutions": 0,
+      "updated_references": [
+        "data/improvement_ledger.json"
+      ]
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md.json",
+      "original_sha256": "dafadc3d114195a8c017db60f9f24f219c0758a5fe8e3431667bd0803253b0b1",
+      "published_sha256": "c1dd113a4eddced21a69f808381e1608cdbe0d516040ccfdc11e6146b99f3aa2",
+      "path_substitutions": 0,
+      "updated_references": [
+        "data/improvement_ledger.json"
+      ]
+    },
+    {
+      "path": "data/native_qualification_history.json",
+      "original_sha256": "2c8a56d033966af1521f40032d75385a14aec19bfa467761227fc8bb2c6cdab7",
+      "published_sha256": "87f95c343b296861557ec6af2f2f4057575c512397b18de8df7c50614ec46955",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-13/current-development-qualification/review.json",
+        "artifacts/research/2026-11-13/native-project-resources/review.json",
+        "artifacts/research/2026-11-14/cocoindex-project-roots/review.json",
+        "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
+        "artifacts/research/2026-11-14/native-anonymous-boundary/review.json",
+        "artifacts/research/2026-12-04/mcp-streamable-http-loopback/review.json",
+        "artifacts/research/2026-12-21/optional-agent-tools/review.json"
+      ]
+    },
+    {
+      "path": "data/native_qualification_index.json",
+      "original_sha256": "8c46a3a41435e23ad1945f36aa506e6c70c091bab6967672c3e2a4055e65e1e0",
+      "published_sha256": "213dddcf85ca96a3c4ec61b1ea9c11f5f91d3e12d166334a883b8a3772c6fe5e",
+      "path_substitutions": 0,
+      "updated_references": [
+        "artifacts/research/2026-11-13/current-development-qualification/review.json",
+        "artifacts/research/2026-11-17/llvm-toolchain-refresh/review.json",
+        "artifacts/research/2026-12-04/mcp-streamable-http-loopback/review.json",
+        "artifacts/research/2026-12-21/optional-agent-tools/review.json",
+        "data/native_qualification_history.json"
+      ]
+    }
+  ]
+}

@@ -18,33 +18,33 @@
     "min_free_bytes": 4294967296,
     "observation_error": null,
     "paths": [
-      "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-space-v3\\attempt",
-      "C:\\Users\\strat\\AppData\\Local\\Temp\\as-d47e1d431406\\native-skill-subject-8sv8mfuk\\workspace",
-      "C:\\Users\\strat\\AppData\\Local\\Temp\\as-d47e1d431406\\skills-agent-controller-wkv_9h0a\\private",
-      "C:\\Users\\strat\\AppData\\Local\\Temp\\as-d47e1d431406"
+      "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-space-v3\\attempt",
+      "{temp-15}\\native-skill-subject-8sv8mfuk\\workspace",
+      "{temp-15}\\skills-agent-controller-wkv_9h0a\\private",
+      "{temp-15}"
     ],
     "poll_interval_seconds": 0.5,
     "polls": 8,
     "samples": {
-      "C:\\Users\\strat\\AppData\\Local\\Temp\\as-d47e1d431406": {
+      "{temp-15}": {
         "available_bytes": 690993471488,
         "lowest_available_bytes": 690993471488,
         "total_bytes": 4095608877056,
         "volume_free_bytes": 690993471488
       },
-      "C:\\Users\\strat\\AppData\\Local\\Temp\\as-d47e1d431406\\native-skill-subject-8sv8mfuk\\workspace": {
+      "{temp-15}\\native-skill-subject-8sv8mfuk\\workspace": {
         "available_bytes": 690993471488,
         "lowest_available_bytes": 690993471488,
         "total_bytes": 4095608877056,
         "volume_free_bytes": 690993471488
       },
-      "C:\\Users\\strat\\AppData\\Local\\Temp\\as-d47e1d431406\\skills-agent-controller-wkv_9h0a\\private": {
+      "{temp-15}\\skills-agent-controller-wkv_9h0a\\private": {
         "available_bytes": 690993471488,
         "lowest_available_bytes": 690993471488,
         "total_bytes": 4095608877056,
         "volume_free_bytes": 690993471488
       },
-      "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-space-v3\\attempt": {
+      "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-space-v3\\attempt": {
         "available_bytes": 5,
         "lowest_available_bytes": 5,
         "total_bytes": 4095608877056,

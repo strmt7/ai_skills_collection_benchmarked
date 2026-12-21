@@ -654,7 +654,7 @@
         "value": {
           "verdict": "artifact_invalid",
           "errors": [
-            "cannot load artifact schema: C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\publication-ppt-refresh-v2-2026-10-07\\.venv\\agent-grader-appcontainer\\qualified-private-v10\\validators\\reference\\case-19f4501cd8d84740b6a7d5659a0220dd\\inputs\\unavailable.schema.json"
+            "cannot load artifact schema: {workspace-legacy-1___________________________}\\.venv\\publication-ppt-refresh-v2-2026-10-07\\.venv\\agent-grader-appcontainer\\qualified-private-v10\\validators\\reference\\case-19f4501cd8d84740b6a7d5659a0220dd\\inputs\\unavailable.schema.json"
           ],
           "warnings": []
         }
@@ -683,7 +683,7 @@
         "cleanup_errors": []
       },
       "observation_directory": "case-19f4501cd8d84740b6a7d5659a0220dd/observations",
-      "stdout_sha256": "1068785f0116fcd5811f4a543e22dd348ee2648cd26b3ea94898494ed709f981",
+      "stdout_sha256": "ba90083626d593f6b8dbce203057cd18b55dbc673a7d4f8f9bf195a3cdac0dff",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "case": "missing_schema_rejected",
       "passed": true

@@ -1680,11 +1680,11 @@
         "evidence": [
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/source-review.json",
-            "sha256": "e23f58adfca724dfe5c7a354416ed09e58de55e16a5cde5d606eadb05323ab36"
+            "sha256": "01d44e982f350aefb0ede44d5bea0e7dd461087774b8638384293bbac6650f38"
           },
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json",
-            "sha256": "b740531ae5218bab76dcefbb97174f01eac11e00208acaf307b868761e5ab953"
+            "sha256": "ab31f70344ab04db5d56feb038742151d0fe57d397f60e5dfe08dfa1ebbac6c3"
           },
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/report.json",
@@ -2862,7 +2862,7 @@
           {
             "path": "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
             "scope": "Current SDK pagination contract, corrected maintained overlay and local stdio/component controls only. No model-effectiveness or full-package review claim.",
-            "sha256": "b521001d32e22ee22b0614e44d584bd4f44201695a019a4082f04752bc2330d3"
+            "sha256": "9f6fd6e4d60dae97a1f2f89a923abbf6b7bcef31d792e1b1751f4e58fb48e6e5"
           }
         ],
         "status": "in_progress"
@@ -2898,7 +2898,7 @@
           {
             "path": "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
             "scope": "Current SDK pagination contract, corrected maintained overlay and local stdio/component controls only. No model-effectiveness or full-package review claim.",
-            "sha256": "b521001d32e22ee22b0614e44d584bd4f44201695a019a4082f04752bc2330d3"
+            "sha256": "9f6fd6e4d60dae97a1f2f89a923abbf6b7bcef31d792e1b1751f4e58fb48e6e5"
           }
         ],
         "status": "in_progress"
@@ -2916,7 +2916,7 @@
           {
             "path": "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
             "scope": "Current SDK pagination contract, corrected maintained overlay and local stdio/component controls only. No model-effectiveness or full-package review claim.",
-            "sha256": "b521001d32e22ee22b0614e44d584bd4f44201695a019a4082f04752bc2330d3"
+            "sha256": "9f6fd6e4d60dae97a1f2f89a923abbf6b7bcef31d792e1b1751f4e58fb48e6e5"
           }
         ],
         "status": "in_progress"
@@ -3337,7 +3337,7 @@
           },
           {
             "path": "artifacts/research/2026-10-02/playwright-helper-runtime-controls.json",
-            "sha256": "980e35ab047d4397f648c63d4f6be5023381165251fc2f76b7b858ca86914e67"
+            "sha256": "ea8eabdba61d34ba43d1349d0ab8df0c5e79d2b07503fbf09c151d9e01948c21"
           },
           {
             "path": "artifacts/research/2026-10-02/playwright-public-type-runtime-controls-v3.json",
@@ -20890,11 +20890,11 @@
         "evidence": [
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/source-review.json",
-            "sha256": "e23f58adfca724dfe5c7a354416ed09e58de55e16a5cde5d606eadb05323ab36"
+            "sha256": "01d44e982f350aefb0ede44d5bea0e7dd461087774b8638384293bbac6650f38"
           },
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json",
-            "sha256": "b740531ae5218bab76dcefbb97174f01eac11e00208acaf307b868761e5ab953"
+            "sha256": "ab31f70344ab04db5d56feb038742151d0fe57d397f60e5dfe08dfa1ebbac6c3"
           },
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/report.json",
@@ -22160,15 +22160,15 @@
           },
           {
             "path": "artifacts/research/2026-11-10/llvm-toolchain-refresh/review.json",
-            "sha256": "c1db8a146d1a007b0d394453c802baa075266e1c1605a23d55d03cca9688da6e"
+            "sha256": "8844166f267f723f96ee8b91bc341686db29f3e41a6720ce2885c921b9adbeca"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json",
-            "sha256": "e90ebab354c10ead9b7f5be7f8913c55c4c64c40925d0d5b3da3cfe801b03678"
+            "sha256": "15bcfd47eccacc0a3bdaacf6eb5a434c784b96428f2500a7d741c7b5bdb94b9f"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/result.native.json",
-            "sha256": "fcc7e4e1f8e80193ca8ad24775ea36d86001994abcc83d5334cfd407300b6ffc"
+            "sha256": "c6920569a40e73ca1a845e12bc8508e47316f1119e28b8f80aad9d6b3469bac4"
           }
         ],
         "status": "in_progress"
@@ -22186,15 +22186,15 @@
           },
           {
             "path": "artifacts/research/2026-11-10/llvm-toolchain-refresh/review.json",
-            "sha256": "c1db8a146d1a007b0d394453c802baa075266e1c1605a23d55d03cca9688da6e"
+            "sha256": "8844166f267f723f96ee8b91bc341686db29f3e41a6720ce2885c921b9adbeca"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json",
-            "sha256": "e90ebab354c10ead9b7f5be7f8913c55c4c64c40925d0d5b3da3cfe801b03678"
+            "sha256": "15bcfd47eccacc0a3bdaacf6eb5a434c784b96428f2500a7d741c7b5bdb94b9f"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/result.native.json",
-            "sha256": "fcc7e4e1f8e80193ca8ad24775ea36d86001994abcc83d5334cfd407300b6ffc"
+            "sha256": "c6920569a40e73ca1a845e12bc8508e47316f1119e28b8f80aad9d6b3469bac4"
           }
         ],
         "resource_hash_policy": "catalog-canonical-v1",
@@ -22428,15 +22428,15 @@
           },
           {
             "path": "artifacts/research/2026-11-10/llvm-toolchain-refresh/review.json",
-            "sha256": "c1db8a146d1a007b0d394453c802baa075266e1c1605a23d55d03cca9688da6e"
+            "sha256": "8844166f267f723f96ee8b91bc341686db29f3e41a6720ce2885c921b9adbeca"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json",
-            "sha256": "e90ebab354c10ead9b7f5be7f8913c55c4c64c40925d0d5b3da3cfe801b03678"
+            "sha256": "15bcfd47eccacc0a3bdaacf6eb5a434c784b96428f2500a7d741c7b5bdb94b9f"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/result.native.json",
-            "sha256": "fcc7e4e1f8e80193ca8ad24775ea36d86001994abcc83d5334cfd407300b6ffc"
+            "sha256": "c6920569a40e73ca1a845e12bc8508e47316f1119e28b8f80aad9d6b3469bac4"
           }
         ],
         "status": "in_progress"
@@ -22454,15 +22454,15 @@
           },
           {
             "path": "artifacts/research/2026-11-10/llvm-toolchain-refresh/review.json",
-            "sha256": "c1db8a146d1a007b0d394453c802baa075266e1c1605a23d55d03cca9688da6e"
+            "sha256": "8844166f267f723f96ee8b91bc341686db29f3e41a6720ce2885c921b9adbeca"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json",
-            "sha256": "e90ebab354c10ead9b7f5be7f8913c55c4c64c40925d0d5b3da3cfe801b03678"
+            "sha256": "15bcfd47eccacc0a3bdaacf6eb5a434c784b96428f2500a7d741c7b5bdb94b9f"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/native/result.native.json",
-            "sha256": "fcc7e4e1f8e80193ca8ad24775ea36d86001994abcc83d5334cfd407300b6ffc"
+            "sha256": "c6920569a40e73ca1a845e12bc8508e47316f1119e28b8f80aad9d6b3469bac4"
           }
         ],
         "resource_hash_policy": "catalog-canonical-v1",
@@ -26956,7 +26956,7 @@
             },
             {
               "path": "artifacts/research/2026-10-02/playwright-helper-runtime-controls.json",
-              "sha256": "980e35ab047d4397f648c63d4f6be5023381165251fc2f76b7b858ca86914e67"
+              "sha256": "ea8eabdba61d34ba43d1349d0ab8df0c5e79d2b07503fbf09c151d9e01948c21"
             },
             {
               "path": "artifacts/research/2026-10-02/playwright-public-type-runtime-controls-v3.json",

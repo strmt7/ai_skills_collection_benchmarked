@@ -2,7 +2,7 @@
   "schema_version": 1,
   "evidence_class": "source-context-review-of-recorded-gitleaks-findings",
   "baseline_scan_path": "artifacts/research/2026-10-02/gitleaks-worktree-findings.json",
-  "baseline_scan_sha256": "021c0bd56ae59f23345ba458bf0b73e5c8355ef183f1c7c39e3b6eb6378e8412",
+  "baseline_scan_sha256": "a6919c35231af7aa519ee3a48eec267f7b8e1d394dc8ec53ec01999148b5de30",
   "baseline_scan_exit_code": 1,
   "finding_count": 73,
   "group_counts": {

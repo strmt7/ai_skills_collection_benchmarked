@@ -6,13 +6,13 @@
   "cases": [
     {
       "label": "alpha",
-      "source_root": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project alpha \u03a9",
+      "source_root": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project alpha \u03a9",
       "index": {
         "ok": true,
         "corpus": ".venv\\index",
         "operation": {
           "phase": "index",
-          "logs": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\agent-tools\\automatic-cocoindex\\profile-91a5ff9b8c63\\logs\\index-368d892ba83742aba46a741b66458d01",
+          "logs": "{workspace-1}\\.venv\\agent-tools\\automatic-cocoindex\\profile-91a5ff9b8c63\\logs\\index-368d892ba83742aba46a741b66458d01",
           "windows_job": true,
           "real_interpreter_gated_before_site": true,
           "kill_on_close": true,
@@ -26,7 +26,7 @@
         "output": ".venv\\receipt.json",
         "operation": {
           "phase": "query",
-          "logs": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\agent-tools\\automatic-cocoindex\\profile-91a5ff9b8c63\\logs\\query-e143c99389f74f74a708d7a21a409a76",
+          "logs": "{workspace-1}\\.venv\\agent-tools\\automatic-cocoindex\\profile-91a5ff9b8c63\\logs\\query-e143c99389f74f74a708d7a21a409a76",
           "windows_job": true,
           "real_interpreter_gated_before_site": true,
           "kill_on_close": true,
@@ -35,20 +35,20 @@
           "exit_code": 0
         }
       },
-      "receipt_sha256": "edf1a06470648d0a2f0a092861e670ca32fe43160ab7db799ae8ef664e3dad2c",
+      "receipt_sha256": "0e9a5ab02b10703c9d1c1882f0a213c5611cece4948bfb9c0697a829677161be",
       "hits": 1,
       "source_sha256": "38f02786cf255bab8f1a0930732d2575804db6ce228d0801fc9b2974470dabb5",
       "source_unchanged": true
     },
     {
       "label": "beta",
-      "source_root": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project beta \u03a9",
+      "source_root": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project beta \u03a9",
       "index": {
         "ok": true,
         "corpus": ".venv\\index",
         "operation": {
           "phase": "index",
-          "logs": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\agent-tools\\automatic-cocoindex\\profile-91a5ff9b8c63\\logs\\index-cd66d3a6cd7447a3bedaedbab537a85f",
+          "logs": "{workspace-1}\\.venv\\agent-tools\\automatic-cocoindex\\profile-91a5ff9b8c63\\logs\\index-cd66d3a6cd7447a3bedaedbab537a85f",
           "windows_job": true,
           "real_interpreter_gated_before_site": true,
           "kill_on_close": true,
@@ -62,7 +62,7 @@
         "output": ".venv\\receipt.json",
         "operation": {
           "phase": "query",
-          "logs": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\agent-tools\\automatic-cocoindex\\profile-91a5ff9b8c63\\logs\\query-6f0aaec0dfc440db9ec862d1598dea54",
+          "logs": "{workspace-1}\\.venv\\agent-tools\\automatic-cocoindex\\profile-91a5ff9b8c63\\logs\\query-6f0aaec0dfc440db9ec862d1598dea54",
           "windows_job": true,
           "real_interpreter_gated_before_site": true,
           "kill_on_close": true,
@@ -71,7 +71,7 @@
           "exit_code": 0
         }
       },
-      "receipt_sha256": "0ba334c6ba06324218548874b56c782a6aab24aaa79b475b007debb9490cdecb",
+      "receipt_sha256": "4eecb155529b800aa255e18276ffdd2ddef1eddb7da2785f5fff12af46ce59ee",
       "hits": 1,
       "source_sha256": "b5bdfa22455d7cf0f873186fcf0a4055f94302547aa0c636aaeb4b689e8f457b",
       "source_unchanged": true

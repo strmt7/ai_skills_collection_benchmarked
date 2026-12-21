@@ -16,9 +16,9 @@
     "positive_process": true,
     "sources_unchanged": true
   },
-  "cli": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\agent-tools\\codex-stable-0.169.0-candidate-v1\\package\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe",
+  "cli": "{workspace-1}\\.venv\\agent-tools\\codex-stable-0.169.0-candidate-v1\\package\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe",
   "cli_sha256": "ce1945eb440b5481ed1233ebaf32b7056ee7e4e452fa62ffe1cbfb26103cdee0",
-  "codex_home": "C:\\Users\\strat\\AppData\\Local\\Temp\\as-d5efd03b1995\\skills-agent-controller-u2mj1h9q\\private\\profile",
+  "codex_home": "{temp-8}\\skills-agent-controller-u2mj1h9q\\private\\profile",
   "complete_trial_boundary_qualified": false,
   "evidence_sha256": {
     "baseline-prompt/process.json": "75e3036c2d3258143117286b9dc407fe9363b7c29d38e9b3d90ece4590a430ae",
@@ -44,7 +44,7 @@
   },
   "model_inferences": 0,
   "ok": true,
-  "python": "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\tools\\python-3.14.10-fb6245cd5efc49d29c5360e38e1b8587\\tools\\python.exe",
+  "python": "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\tools\\python-3.14.10-fb6245cd5efc49d29c5360e38e1b8587\\tools\\python.exe",
   "python_sha256": "d718435b892db4ad5b547d12fec61be7baa7faf7a58d857ea58053be24c7a000",
   "schema_version": 1,
   "shell": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
@@ -65,5 +65,5 @@
     "tools/_windows_trial_process.py": "ab73c62bb12bb9e255bc321694860168b1cf9f555ffa3c589192ec0ac08aa9e2",
     "tools/qualify_trial_context.py": "a83bf861e389f268a6aa2300191fbb5c439755a5f496fa874bf503755ee3892e"
   },
-  "workspace": "C:\\Users\\strat\\AppData\\Local\\Temp\\as-d5efd03b1995\\skills-context-fixtures-azxgyb_z\\clean\\task"
+  "workspace": "{temp-8}\\skills-context-fixtures-azxgyb_z\\clean\\task"
 }

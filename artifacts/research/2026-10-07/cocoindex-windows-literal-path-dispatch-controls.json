@@ -12,7 +12,7 @@
       "mode": "default",
       "request": {
         "request": {
-          "project_root": "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\semantic-corpus\\full-resources-v6\\tree",
+          "project_root": "{workspace-legacy-1}\\.venv\\semantic-corpus\\full-resources-v6\\tree",
           "query": "ambiguous mutation mapping zero callers false positives included/improved/skills/genotoxic-current\\LICENSE included/improved/skills/genotoxic-current\\NOTICE.md included/improved/skills/genotoxic-current\\provenance included/improved/skills/genotoxic-current\\provenance\\original-SKILL.md included/improved/skills/genotoxic-current\\references included/improved/skills/genotoxic-current\\references\\qualification.md included/improved/skills/genotoxic-current\\SKILL.md",
           "languages": null,
           "paths": [
@@ -29,7 +29,7 @@
       "mode": "literal",
       "request": {
         "request": {
-          "project_root": "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\semantic-corpus\\full-resources-v6\\tree",
+          "project_root": "{workspace-legacy-1}\\.venv\\semantic-corpus\\full-resources-v6\\tree",
           "query": "ambiguous mutation mapping zero callers false positives",
           "languages": null,
           "paths": [

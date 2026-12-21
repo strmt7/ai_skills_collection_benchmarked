@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "profile": "windows-native-packaging-anonymous-v1",
-  "context_directory": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-context-169-memory-qualified-v1",
+  "context_directory": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-context-169-memory-qualified-v1",
   "controls": {
-    "edited": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-edited-v3",
-    "unchanged": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-unchanged-v3",
-    "truncated": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-truncated-v3",
-    "budget": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-budget-v3",
-    "accounting": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-accounting-v3",
-    "logical": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-logical-v3",
-    "space": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-space-v3",
-    "spaceerror": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-spaceerror-v3",
-    "preflight-space": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-preflight-space-v3",
-    "timeout": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-timeout-v3",
-    "isolation": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-isolation-v3"
+    "edited": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-edited-v3",
+    "unchanged": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-unchanged-v3",
+    "truncated": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-truncated-v3",
+    "budget": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-budget-v3",
+    "accounting": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-accounting-v3",
+    "logical": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-logical-v3",
+    "space": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-space-v3",
+    "spaceerror": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-spaceerror-v3",
+    "preflight-space": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-preflight-space-v3",
+    "timeout": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-timeout-v3",
+    "isolation": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\native-local-route-admission-isolation-v3"
   },
   "execution_source_sha256": {
     "benchmarks/agent-effectiveness/graders/artifact_validator.py": "629ea3bdd915f51c7ccd628a9fa4007d7976c25e84767000a1c62469328e9356",

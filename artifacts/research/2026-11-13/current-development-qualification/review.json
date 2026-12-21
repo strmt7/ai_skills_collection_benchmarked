@@ -35,7 +35,7 @@
   },
   "artifacts": {
     "agent-policy-routing.stdout.native": "9fb42ae727a3e25d04309584d426540e4196e659a6df45abc5ac6d78a73c4331",
-    "grader-controls.json": "9c24ef15e00c718756ea436fafe003ebedc03e44fd22fc147afbf0000067d3a8",
+    "grader-controls.json": "575a9121eefe50d48040c6dda68d9c1ab8b5e4428dd2216b3edd8637ae3aa28c",
     "native-windows-error-controls.stdout.native": "66c5af7069ae72e19bafbeb20685a152e59d7b5548592cce3a6dec3b17911596",
     "policy-review.json": "42ca057cbc56e99227a08d650b15f108dfc1102ca03d145f5d44fa7ccac33adf",
     "qualification-index-contracts.stdout.native": "5f958037da0c85f4dfce24346983280201b43906fe99914da5b7fe8c63e50b62",

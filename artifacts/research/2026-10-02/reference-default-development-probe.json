@@ -201,7 +201,7 @@
         "passed": true,
         "validator_result": {
           "errors": [
-            "cannot load artifact schema: C:\\Users\\strat\\AppData\\Local\\Temp\\tmpkhps19vl\\unavailable.schema.json"
+            "cannot load artifact schema: {temp-3}\\unavailable.schema.json"
           ],
           "verdict": "artifact_invalid",
           "warnings": []

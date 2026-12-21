@@ -4,12 +4,12 @@
     {
       "id": "candidate-00-validate-catalog-and-mirrors",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\validate_catalog.py"
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\validate_catalog.py"
       ],
       "passed": true,
       "process": {
@@ -31,12 +31,12 @@
     {
       "id": "candidate-01-check-exact-mirror-bytes-for-residual-detected-material",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\check_mirror_content_admission.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\check_mirror_content_admission.py",
         "--json"
       ],
       "passed": true,
@@ -59,12 +59,12 @@
     {
       "id": "candidate-02-enforce-mandatory-agent-tool-routing",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\validate_agent_tool_policy.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\validate_agent_tool_policy.py",
         "--check",
         "--json"
       ],
@@ -88,12 +88,12 @@
     {
       "id": "candidate-03-verify-current-native-qualification-and-historical-source-supersessions",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\validate_native_qualification_index.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\validate_native_qualification_index.py",
         "--check",
         "--json"
       ],
@@ -117,12 +117,12 @@
     {
       "id": "candidate-04-verify-citation-url-security-overlay",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\check_citation_security_overlay.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\check_citation_security_overlay.py",
         "--check",
         "--json"
       ],
@@ -146,12 +146,12 @@
     {
       "id": "candidate-05-verify-key-vault-java-security-overlay",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\check_keyvault_security_overlay.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\check_keyvault_security_overlay.py",
         "--check",
         "--json"
       ],
@@ -175,7 +175,7 @@
     {
       "id": "candidate-06-validate-benchmark-and-provenance-artifacts",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-B",
         "-c",
         "import sys\nfrom pathlib import Path\n\nsys.path.insert(0, \"tools\")\nimport check_benchmark_artifact\n\npaths = sorted(Path(\"artifacts/benchmark-runs\").rglob(\"artifact.json\"))\nif not paths:\n    raise SystemExit(\"no benchmark or provenance artifacts recorded\")\nfor path in paths:\n    result = check_benchmark_artifact.validate_artifact(path)\n    if result[\"verdict\"] != \"artifact_complete\":\n        raise SystemExit(f\"{path}: {result}\")\nprint(f\"validated {len(paths)} benchmark/provenance artifacts\")"
@@ -200,12 +200,12 @@
     {
       "id": "candidate-07-validate-static-benchmark-outputs",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\run_static_benchmarks.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\run_static_benchmarks.py",
         "--check"
       ],
       "passed": true,
@@ -228,12 +228,12 @@
     {
       "id": "candidate-08-validate-skill-risk-audit",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\audit_skill_quality.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\audit_skill_quality.py",
         "--check"
       ],
       "passed": true,
@@ -256,12 +256,12 @@
     {
       "id": "candidate-09-validate-complete-improvement-coverage-and-evidence",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\manage_improvement_ledger.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\manage_improvement_ledger.py",
         "--check",
         "--json"
       ],
@@ -285,12 +285,12 @@
     {
       "id": "candidate-10-verify-the-recorded-upstream-tree-comparison",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\artifacts\\research\\2026-10-28\\ecc-source-snapshots\\generator.py.txt",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\artifacts\\research\\2026-10-28\\ecc-source-snapshots\\generator.py.txt",
         "--repo",
         "affaan-m/everything-claude-code",
         "--lock",
@@ -327,12 +327,12 @@
     {
       "id": "candidate-11-verify-the-recorded-anthropic-source-comparison",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\artifacts\\research\\2026-10-28\\ecc-source-snapshots\\generator.py.txt",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\artifacts\\research\\2026-10-28\\ecc-source-snapshots\\generator.py.txt",
         "--repo",
         "anthropics/skills",
         "--lock",
@@ -369,12 +369,12 @@
     {
       "id": "candidate-12-verify-the-recorded-scientific-skills-relocation-comparison",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\artifacts\\research\\2026-10-28\\scientific-source-snapshots\\generator.py.txt",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\artifacts\\research\\2026-10-28\\scientific-source-snapshots\\generator.py.txt",
         "--repo",
         "K-Dense-AI/scientific-agent-skills",
         "--lock",
@@ -418,12 +418,12 @@
     {
       "id": "candidate-13-verify-native-workflow-evaluator-controls-and-retained-misses",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\report_workflow_evaluator_controls.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\report_workflow_evaluator_controls.py",
         "--check",
         "--json"
       ],
@@ -447,12 +447,12 @@
     {
       "id": "candidate-14-validate-improved-overlays-and-original-provenance",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\validate_improved_skills.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\validate_improved_skills.py",
         "--json"
       ],
       "passed": true,
@@ -475,12 +475,12 @@
     {
       "id": "candidate-15-verify-frontend-component-control-evidence-and-input-freshness",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\benchmarks\\component-controls\\frontend\\prepare.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\benchmarks\\component-controls\\frontend\\prepare.py",
         "--check"
       ],
       "passed": true,
@@ -503,12 +503,12 @@
     {
       "id": "candidate-16-verify-api-and-backend-component-evidence-and-input-freshness",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\benchmarks\\component-controls\\backend\\prepare_backend.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\benchmarks\\component-controls\\backend\\prepare_backend.py",
         "--check"
       ],
       "passed": true,
@@ -531,12 +531,12 @@
     {
       "id": "candidate-17-verify-native-fuzzing-evidence-and-collector-input-freshness",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\benchmarks\\component-controls\\native-testing\\run_native.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\benchmarks\\component-controls\\native-testing\\run_native.py",
         "--check"
       ],
       "passed": true,
@@ -559,12 +559,12 @@
     {
       "id": "candidate-18-verify-confined-evaluator-evidence-and-source-freshness",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\qualify_appcontainer.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\qualify_appcontainer.py",
         "--check"
       ],
       "passed": true,
@@ -587,12 +587,12 @@
     {
       "id": "candidate-19-verify-all-matched-development-trials-and-report",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\summarize_agent_trials.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\summarize_agent_trials.py",
         "--protocol",
         "benchmarks/agent-effectiveness/development/protocol-v2.json",
         "--trials",
@@ -622,12 +622,12 @@
     {
       "id": "candidate-20-verify-frozen-public-development-task-selection",
       "argv": [
-        "C:\\Users\\strat\\AppData\\Local\\ai-skills-qualification\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
+        "{local-data-1}\\e64f5fcedfdc\\e6e91defacfa8253\\profile-8adb8e3ce26f4575b1fe3499eb173b58\\Scripts\\python.exe",
         "-I",
         "-B",
         "-c",
         "import runpy,sys\nfrom pathlib import Path\nscript=Path(sys.argv[1]).resolve()\nsys.path.insert(0,str(script.parent))\nsys.argv=sys.argv[1:]\nrunpy.run_path(str(script),run_name='__main__')\n",
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\select_swe_skills_tasks.py",
+        "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\clean-checkout-qualified-v2\\checkout\\tools\\select_swe_skills_tasks.py",
         "--frame",
         "artifacts/research/2026-11-11/swe-skills-bench-archive/frame.json",
         "--exclusions",

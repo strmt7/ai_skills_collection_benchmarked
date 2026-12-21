@@ -79,7 +79,7 @@
     "tools/_bootstrap_doctor.py": "ec124d1120318030c20435c7ac9d7c8edde399d3ba5749c6234bca30d91f5c95",
     "toolchains/bootstrap/manifest.json": "f1bc539ed50ee769df9a609204f61fea02542443ebca6ece99a3cdb30aa15b29"
   },
-  "workspace": "C:\\Users\\strat\\AppData\\Local\\Temp\\as-4fa97b2bcf33\\native-skill-subject-62etg4cf\\workspace",
+  "workspace": "{temp-9}\\native-skill-subject-62etg4cf\\workspace",
   "process_exit_code": 0,
   "elapsed_seconds": 2.021013800000219,
   "timed_out": false,
@@ -97,7 +97,7 @@
     "plan.json": "5961401ecef6c60ddc5ff1879242705a927e6ad299a7dc083e146b4c0363d94e",
     "launch.json": "c6a10875cb674b0f2b9d66e7e2499eb1e454c4b278a5895ce19fe59781ca6c3e",
     "input.native": "09fcc49afbe9196ab87e72b6da7c7d8d113f0d00eb5f8ea038ee1cd046fcdb25",
-    "process.json": "3580722fb73361fd9d42e2711a2b53563977824e2f0b19746a0066fc5667330e",
+    "process.json": "f7c258d1143c6a8ebf53e07d4e41a2fdc79296452c1476cd7d234ca2aebfefd9",
     "transcript.jsonl": "32757c57755310f952ede300a6e1fa163b41aa07d4bc141b9f93578e0f3979aa",
     "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "collection/result.json": "e7adffc5d89d1f6c477e81672ff1ca488312854fcbf43d89eced4e8220696477",

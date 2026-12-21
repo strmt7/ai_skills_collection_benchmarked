@@ -84,7 +84,7 @@
     "tools/_bootstrap_doctor.py": "ec124d1120318030c20435c7ac9d7c8edde399d3ba5749c6234bca30d91f5c95",
     "toolchains/bootstrap/manifest.json": "f1bc539ed50ee769df9a609204f61fea02542443ebca6ece99a3cdb30aa15b29"
   },
-  "workspace": "C:\\Users\\strat\\AppData\\Local\\Temp\\native-skill-subject-eaae53he\\workspace",
+  "workspace": "{temp-21}\\workspace",
   "process_exit_code": 0,
   "elapsed_seconds": 88.41532789999837,
   "timed_out": false,

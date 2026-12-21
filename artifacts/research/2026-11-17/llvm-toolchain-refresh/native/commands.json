@@ -10,7 +10,7 @@
     "required_diagnostics": [
       "clang version 23.1.6"
     ],
-    "stdout_sha256": "4fd041d810ffba83f24c58c4e23ed4763291372eed5aa343ceb7a5d41582a7c9",
+    "stdout_sha256": "03c39f06bea1c77de8411b2f84762903a676ca5ea06198af17b44b88c18bb973",
     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "process": {
       "windows_job": true,
@@ -39,7 +39,7 @@
     "expected_zero_exit": true,
     "required_diagnostics": [],
     "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "stderr_sha256": "92c0b1b3d08fc55e556edfb560937be7bea8bba97dc097a488bfcfb655098696",
+    "stderr_sha256": "e089baf560ac4e4ea40e6ee00b6baaba0daf792dac55139538c4728a97790f1c",
     "process": {
       "windows_job": true,
       "real_interpreter_gated_before_site": true,
@@ -52,7 +52,7 @@
   {
     "label": "asan-clean",
     "arguments": [
-      "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\allocation-boundary.exe"
+      "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\allocation-boundary.exe"
     ],
     "exit_code": 0,
     "expected_zero_exit": true,
@@ -71,7 +71,7 @@
   {
     "label": "asan-out-of-bounds",
     "arguments": [
-      "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\allocation-boundary.exe",
+      "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\allocation-boundary.exe",
       "outside"
     ],
     "exit_code": 1,
@@ -80,7 +80,7 @@
       "ERROR: AddressSanitizer: heap-buffer-overflow"
     ],
     "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "stderr_sha256": "b833bf8eff753b2a70c42947cacae886f7ae9958e89f8419061051dc016b4061",
+    "stderr_sha256": "19067cad82597bad5dd59b70f2b5a0070d1ac40e35ab1a2fa4b5f63930496ba9",
     "process": {
       "windows_job": true,
       "real_interpreter_gated_before_site": true,
@@ -119,7 +119,7 @@
   {
     "label": "fuzzer-help",
     "arguments": [
-      "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
+      "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
       "-help=1"
     ],
     "exit_code": 0,
@@ -129,7 +129,7 @@
       "malloc_limit_mb"
     ],
     "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "stderr_sha256": "d04f70cf060ce5ee2b964a6eb0840639d2dcd686858693ce0b36160a6748b57a",
+    "stderr_sha256": "e43f2549425b59a02cddbc97234c78a584f36cf4f4291f7d8125eaca75584c85",
     "process": {
       "windows_job": true,
       "real_interpreter_gated_before_site": true,
@@ -142,7 +142,7 @@
   {
     "label": "unsupported-c-escapes",
     "arguments": [
-      "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
+      "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
       "-runs=1",
       "-seed=1",
       "-timeout=2",
@@ -170,7 +170,7 @@
   {
     "label": "portable-byte-escapes",
     "arguments": [
-      "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
+      "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
       "-runs=1",
       "-seed=1",
       "-timeout=2",
@@ -198,7 +198,7 @@
   {
     "label": "quoted-and-backslash",
     "arguments": [
-      "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
+      "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
       "-runs=1",
       "-seed=1",
       "-timeout=2",
@@ -226,7 +226,7 @@
   {
     "label": "all-byte-values",
     "arguments": [
-      "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
+      "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
       "-runs=1",
       "-seed=1",
       "-timeout=2",
@@ -254,7 +254,7 @@
   {
     "label": "unterminated-quote",
     "arguments": [
-      "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
+      "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\llvm-23.1.6-qualification-v1\\workspace-v2\\dictionary-loader.exe",
       "-runs=1",
       "-seed=1",
       "-timeout=2",

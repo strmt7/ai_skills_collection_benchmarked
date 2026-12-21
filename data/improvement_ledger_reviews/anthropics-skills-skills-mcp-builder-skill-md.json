@@ -1,5 +1,5 @@
 {
-  "base_phases_sha256": "63adbdbf3688d61b3dac70d32fc6bd3a92c59807b5c6abbe69d7c2a801609b42",
+  "base_phases_sha256": "c8509d42a15b8bc9b21e3e08b8fd3f3c8dc938a31c689fd2a701452156f3274f",
   "phases": {
     "research": {
       "evidence": [
@@ -31,7 +31,7 @@
         {
           "path": "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
           "scope": "Current SDK pagination contract, corrected maintained overlay and local stdio/component controls only. No model-effectiveness or full-package review claim.",
-          "sha256": "b521001d32e22ee22b0614e44d584bd4f44201695a019a4082f04752bc2330d3"
+          "sha256": "9f6fd6e4d60dae97a1f2f89a923abbf6b7bcef31d792e1b1751f4e58fb48e6e5"
         },
         {
           "path": "artifacts/research/2026-12-04/mcp-builder-source-review/controls.json",
@@ -107,7 +107,7 @@
         {
           "path": "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
           "scope": "Current SDK pagination contract, corrected maintained overlay and local stdio/component controls only. No model-effectiveness or full-package review claim.",
-          "sha256": "b521001d32e22ee22b0614e44d584bd4f44201695a019a4082f04752bc2330d3"
+          "sha256": "9f6fd6e4d60dae97a1f2f89a923abbf6b7bcef31d792e1b1751f4e58fb48e6e5"
         },
         {
           "path": "artifacts/research/2026-12-04/mcp-streamable-http-loopback/controls.json",

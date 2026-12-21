@@ -55,7 +55,7 @@
   "native_controls": {
     "agent_efficacy_scored": false,
     "bundle": "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json",
-    "bundle_sha256": "b740531ae5218bab76dcefbb97174f01eac11e00208acaf307b868761e5ab953",
+    "bundle_sha256": "ab31f70344ab04db5d56feb038742151d0fe57d397f60e5dfe08dfa1ebbac6c3",
     "distinct_cases": 7,
     "fixture_revisions": 2,
     "native_invocations": 28,

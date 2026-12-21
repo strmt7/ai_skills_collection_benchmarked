@@ -15,7 +15,7 @@
         "junit_verified": true,
         "qualification_helper_sha256": "ad1a5b57b44fdf54f6abeafb43fb56c40c7cf2edcf708729966f3b4a9d47034f",
         "configuration_notices": [
-          "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in C:\\Users\\strat\\AppData\\Local\\Temp\\skills-agent-controller-0ggt5nnx\\private\\profile\\config.toml.",
+          "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in {temp-7}\\private\\profile\\config.toml.",
           "Model metadata for `trial-transport-fixture` not found. Defaulting to fallback metadata; this can degrade performance and cause issues."
         ],
         "windows_written_source_file_collected_and_restored": "tests/test_util_series.py",

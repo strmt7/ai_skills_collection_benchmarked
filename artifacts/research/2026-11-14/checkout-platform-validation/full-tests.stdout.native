@@ -203,7 +203,7 @@ tools\verify_upstream_skill_inventory.py           131     37     56     17  66.
 TOTAL                                            19443   4691   7060   1059  74.6%
 
 10 files skipped due to complete coverage.
-Coverage XML written to file C:\Users\strat\Documents\Codex\independent-development\poster-repair-2026-10-26-v1\.venv\research\benchmark-planning-20261110-v1\checkout-platform-crlf-suite-qualified-v1\coverage.xml
+Coverage XML written to file {workspace-1}\.venv\research\benchmark-planning-20261110-v1\checkout-platform-crlf-suite-qualified-v1\coverage.xml
 Required test coverage of 45.0% reached. Total coverage: 74.58%
 =========================== short test summary info ===========================
 SKIPPED [1] tests\test_citation_security_overlay.py:133: Windows executable modes are recorded in the Git index

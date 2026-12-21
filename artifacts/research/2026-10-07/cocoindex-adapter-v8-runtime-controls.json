@@ -92,7 +92,7 @@
           "uptime_seconds": 96.46040380001068,
           "projects": [
             {
-              "project_root": "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\semantic-corpus\\full-resources-v8\\tree",
+              "project_root": "{workspace-legacy-1}\\.venv\\semantic-corpus\\full-resources-v8\\tree",
               "indexing": false
             }
           ],
@@ -124,7 +124,7 @@
         ],
         "manifest_sha256": "7f9b64e741f0d8503750d8f1711a2dec35ee8b42f6d1278ee42b4baf45082363",
         "query": {
-          "project_root": "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\semantic-corpus\\full-resources-v8\\tree",
+          "project_root": "{workspace-legacy-1}\\.venv\\semantic-corpus\\full-resources-v8\\tree",
           "query": "ambiguous mutation mapping zero callers false positives",
           "paths": [
             "included/improved/skills/genotoxic-current/**"
@@ -215,7 +215,7 @@
           "uptime_seconds": 121.61898160001147,
           "projects": [
             {
-              "project_root": "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\semantic-corpus\\full-resources-v8\\tree",
+              "project_root": "{workspace-legacy-1}\\.venv\\semantic-corpus\\full-resources-v8\\tree",
               "indexing": false
             }
           ],
@@ -247,7 +247,7 @@
         ],
         "manifest_sha256": "7f9b64e741f0d8503750d8f1711a2dec35ee8b42f6d1278ee42b4baf45082363",
         "query": {
-          "project_root": "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\semantic-corpus\\full-resources-v8\\tree",
+          "project_root": "{workspace-legacy-1}\\.venv\\semantic-corpus\\full-resources-v8\\tree",
           "query": "Montgomery representation inverse mapping canonical public inputs",
           "paths": [
             "included/improved/skills/vector-forge-current/**"
@@ -339,7 +339,7 @@
           "uptime_seconds": 146.83638130000327,
           "projects": [
             {
-              "project_root": "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\semantic-corpus\\full-resources-v8\\tree",
+              "project_root": "{workspace-legacy-1}\\.venv\\semantic-corpus\\full-resources-v8\\tree",
               "indexing": false
             }
           ],
@@ -371,7 +371,7 @@
         ],
         "manifest_sha256": "7f9b64e741f0d8503750d8f1711a2dec35ee8b42f6d1278ee42b4baf45082363",
         "query": {
-          "project_root": "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\semantic-corpus\\full-resources-v8\\tree",
+          "project_root": "{workspace-legacy-1}\\.venv\\semantic-corpus\\full-resources-v8\\tree",
           "query": "private shared memory semaphore mutation tool container profile",
           "paths": [
             "tools/**"

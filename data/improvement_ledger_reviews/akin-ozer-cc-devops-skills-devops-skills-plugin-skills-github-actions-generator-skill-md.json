@@ -5,17 +5,17 @@
     "skill_dir_sha256": "ad12681f72f03fb26b2ab796262217e88f825da615ef43ff352fb1779f2881b8",
     "skill_file_sha256": "485a62c648f2a163fe479948409bd4b146dd3b47712f742452efadeab6dcbe3a"
   },
-  "base_phases_sha256": "6b1d12c4407fd647a1f42bb407f04b15535939f0444e1f68a98be409132c330d",
+  "base_phases_sha256": "b4428cb7209ebaa5a7f05f66c7350a4319be5f8db11539b9e49eb95887300373",
   "phases": {
     "research": {
       "evidence": [
         {
           "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/source-review.json",
-          "sha256": "e23f58adfca724dfe5c7a354416ed09e58de55e16a5cde5d606eadb05323ab36"
+          "sha256": "01d44e982f350aefb0ede44d5bea0e7dd461087774b8638384293bbac6650f38"
         },
         {
           "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json",
-          "sha256": "b740531ae5218bab76dcefbb97174f01eac11e00208acaf307b868761e5ab953"
+          "sha256": "ab31f70344ab04db5d56feb038742151d0fe57d397f60e5dfe08dfa1ebbac6c3"
         },
         {
           "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/report.json",

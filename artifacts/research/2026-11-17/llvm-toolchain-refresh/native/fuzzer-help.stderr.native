@@ -1,10 +1,10 @@
 Usage:
 
 To run fuzzing pass 0 or more directories.
-C:\Users\strat\Documents\Codex\independent-development\poster-repair-2026-10-26-v1\.venv\research\benchmark-planning-20261110-v1\llvm-23.1.6-qualification-v1\workspace-v2\dictionary-loader.exe [-flag1=val1 [-flag2=val2 ...] ] [dir1 [dir2 ...] ]
+{workspace-1}\.venv\research\benchmark-planning-20261110-v1\llvm-23.1.6-qualification-v1\workspace-v2\dictionary-loader.exe [-flag1=val1 [-flag2=val2 ...] ] [dir1 [dir2 ...] ]
 
 To run individual tests without fuzzing pass 1 or more files:
-C:\Users\strat\Documents\Codex\independent-development\poster-repair-2026-10-26-v1\.venv\research\benchmark-planning-20261110-v1\llvm-23.1.6-qualification-v1\workspace-v2\dictionary-loader.exe [-flag1=val1 [-flag2=val2 ...] ] file1 [file2 ...]
+{workspace-1}\.venv\research\benchmark-planning-20261110-v1\llvm-23.1.6-qualification-v1\workspace-v2\dictionary-loader.exe [-flag1=val1 [-flag2=val2 ...] ] file1 [file2 ...]
 
 Flags: (strictly in form -flag=value)
  verbosity                           	1	Verbosity level.

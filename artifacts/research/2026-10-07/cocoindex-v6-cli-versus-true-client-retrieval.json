@@ -26,7 +26,7 @@
       "query": "ambiguous mutation mapping zero callers false positives",
       "scope": "included/improved/skills/genotoxic-current/**",
       "actual_arguments": [
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
+        "{workspace-legacy-1}\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
         "search",
         "ambiguous mutation mapping zero callers false positives",
         "--path",
@@ -53,7 +53,7 @@
       "query": "Montgomery representation inverse mapping canonical public inputs",
       "scope": "included/improved/skills/vector-forge-current/**",
       "actual_arguments": [
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
+        "{workspace-legacy-1}\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
         "search",
         "Montgomery representation inverse mapping canonical public inputs",
         "--path",
@@ -80,7 +80,7 @@
       "query": "private shared memory semaphore mutation tool container profile",
       "scope": "tools/**",
       "actual_arguments": [
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
+        "{workspace-legacy-1}\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
         "search",
         "private shared memory semaphore mutation tool container profile",
         "--path",
@@ -107,10 +107,10 @@
       "query": "ambiguous mutation mapping zero callers false positives",
       "scope": "included/improved/skills/genotoxic-current/**",
       "actual_arguments": [
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\environments\\cocoindex-current\\Scripts\\python.exe",
+        "{workspace-legacy-1}\\.venv\\environments\\cocoindex-current\\Scripts\\python.exe",
         "-c",
         "import sys,msgspec; from cocoindex_code.client import search; print(msgspec.json.encode(search(sys.argv[1],sys.argv[2],paths=[sys.argv[3]],limit=3)).decode())",
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\semantic-corpus\\full-resources-v6\\tree",
+        "{workspace-legacy-1}\\.venv\\semantic-corpus\\full-resources-v6\\tree",
         "ambiguous mutation mapping zero callers false positives",
         "included/improved/skills/genotoxic-current/**"
       ],
@@ -182,10 +182,10 @@
       "query": "Montgomery representation inverse mapping canonical public inputs",
       "scope": "included/improved/skills/vector-forge-current/**",
       "actual_arguments": [
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\environments\\cocoindex-current\\Scripts\\python.exe",
+        "{workspace-legacy-1}\\.venv\\environments\\cocoindex-current\\Scripts\\python.exe",
         "-c",
         "import sys,msgspec; from cocoindex_code.client import search; print(msgspec.json.encode(search(sys.argv[1],sys.argv[2],paths=[sys.argv[3]],limit=3)).decode())",
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\semantic-corpus\\full-resources-v6\\tree",
+        "{workspace-legacy-1}\\.venv\\semantic-corpus\\full-resources-v6\\tree",
         "Montgomery representation inverse mapping canonical public inputs",
         "included/improved/skills/vector-forge-current/**"
       ],
@@ -257,10 +257,10 @@
       "query": "private shared memory semaphore mutation tool container profile",
       "scope": "tools/**",
       "actual_arguments": [
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\environments\\cocoindex-current\\Scripts\\python.exe",
+        "{workspace-legacy-1}\\.venv\\environments\\cocoindex-current\\Scripts\\python.exe",
         "-c",
         "import sys,msgspec; from cocoindex_code.client import search; print(msgspec.json.encode(search(sys.argv[1],sys.argv[2],paths=[sys.argv[3]],limit=3)).decode())",
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\semantic-corpus\\full-resources-v6\\tree",
+        "{workspace-legacy-1}\\.venv\\semantic-corpus\\full-resources-v6\\tree",
         "private shared memory semaphore mutation tool container profile",
         "tools/**"
       ],
@@ -332,7 +332,7 @@
       "query": "ambiguous mutation mapping zero callers false positives",
       "scope": "included/improved/skills/genotoxic-current/**",
       "actual_arguments": [
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
+        "{workspace-legacy-1}\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
         "search",
         "ambiguous mutation mapping zero callers false positives",
         "--path",
@@ -359,7 +359,7 @@
       "query": "Montgomery representation inverse mapping canonical public inputs",
       "scope": "included/improved/skills/vector-forge-current/**",
       "actual_arguments": [
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
+        "{workspace-legacy-1}\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
         "search",
         "Montgomery representation inverse mapping canonical public inputs",
         "--path",
@@ -386,7 +386,7 @@
       "query": "private shared memory semaphore mutation tool container profile",
       "scope": "tools/**",
       "actual_arguments": [
-        "C:\\Users\\strat\\Documents\\ChatGPT\\ai skills\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
+        "{workspace-legacy-1}\\.venv\\environments\\cocoindex-current\\Scripts\\ccc.exe",
         "search",
         "private shared memory semaphore mutation tool container profile",
         "--path",

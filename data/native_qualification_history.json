@@ -116,7 +116,7 @@
     {
       "review": {
         "path": "artifacts/research/2026-11-13/current-development-qualification/review.json",
-        "sha256": "f04a82d9d333212282a865dd78af3920ae0f38d3d4616ea2f30100b9a37b871e"
+        "sha256": "1bf97ecd113bf7c8fde03e65ff5a8b430c5f3d72add8cc4f5d576f83e7e4bdd9"
       },
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
@@ -132,7 +132,7 @@
     {
       "review": {
         "path": "artifacts/research/2026-11-14/cocoindex-project-roots/review.json",
-        "sha256": "15d0e9a8c2d3e2d9b40a9f6da74f65eba42744801527a71277a720d2234deb8c"
+        "sha256": "c1bf413d36e37952bef96ce596e3b1dd7f6bd673067e0aedc17407c777b594af"
       },
       "superseded_sources": [
         ".agents/skills/cocoindex-code-search/SKILL.md",
@@ -148,7 +148,7 @@
     {
       "review": {
         "path": "artifacts/research/2026-11-13/native-project-resources/review.json",
-        "sha256": "43722091a64a46feb6ec40b079106da0c37ea367bd7306b0f7d944e58d5f8072"
+        "sha256": "33590eebdb8d3eb7e66eabdbedea5736297e093dfec5c17c95761c5da22d1074"
       },
       "superseded_sources": [
         "tests/test_grade_swe_skills_submission.py",
@@ -179,7 +179,7 @@
     {
       "review": {
         "path": "artifacts/research/2026-11-14/native-anonymous-boundary/review.json",
-        "sha256": "2ba2e57364cdec108d7df894cd9c351e1c10bc11a2a3cadc7b53d40cfe11cc7f"
+        "sha256": "eb87a9a71426cbc929f3fb289f98c7f737f55f19c940be5e42b57debe241bd8d"
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
@@ -350,7 +350,7 @@
     {
       "review": {
         "path": "artifacts/research/2026-11-14/mcp-pagination-sdk230/review.json",
-        "sha256": "b521001d32e22ee22b0614e44d584bd4f44201695a019a4082f04752bc2330d3"
+        "sha256": "9f6fd6e4d60dae97a1f2f89a923abbf6b7bcef31d792e1b1751f4e58fb48e6e5"
       },
       "superseded_sources": [
         ".github/workflows/mcp-python-sdk.yml",
@@ -2556,7 +2556,7 @@
     {
       "review": {
         "path": "artifacts/research/2026-12-04/mcp-streamable-http-loopback/review.json",
-        "sha256": "a92c26c99ed2b0ff7e86331818ebad5b1a9c3ffc7614bccc393878af33a68a67"
+        "sha256": "01c3107eaf9939c3c014ef7efeabac8a4ad174899a76d9319ca2c3ee27a0ba76"
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
@@ -6796,7 +6796,7 @@
     {
       "review": {
         "path": "artifacts/research/2026-12-21/optional-agent-tools/review.json",
-        "sha256": "f386b15fafb42aee4cc60c2ccb755f57709e149282716564785e1a58c0b23c2d"
+        "sha256": "3bcb667101eb7465cd78f11ce7efaa6dfc025cff150851221e69c3c75a058423"
       },
       "superseded_sources": [
         "AGENTS.md",

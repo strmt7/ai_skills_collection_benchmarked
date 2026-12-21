@@ -67,7 +67,7 @@
     {
       "label": "asan-clean",
       "arguments": [
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\allocation-boundary.exe"
+        "{workspace-1}\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\allocation-boundary.exe"
       ],
       "exit_code": 0,
       "expected_zero_exit": true,
@@ -86,7 +86,7 @@
     {
       "label": "asan-out-of-bounds",
       "arguments": [
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\allocation-boundary.exe",
+        "{workspace-1}\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\allocation-boundary.exe",
         "outside"
       ],
       "exit_code": 1,
@@ -134,7 +134,7 @@
     {
       "label": "fuzzer-help",
       "arguments": [
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
+        "{workspace-1}\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
         "-help=1"
       ],
       "exit_code": 0,
@@ -157,7 +157,7 @@
     {
       "label": "unsupported-c-escapes",
       "arguments": [
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
+        "{workspace-1}\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
         "-runs=1",
         "-seed=1",
         "-timeout=2",
@@ -185,7 +185,7 @@
     {
       "label": "portable-byte-escapes",
       "arguments": [
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
+        "{workspace-1}\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
         "-runs=1",
         "-seed=1",
         "-timeout=2",
@@ -213,7 +213,7 @@
     {
       "label": "quoted-and-backslash",
       "arguments": [
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
+        "{workspace-1}\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
         "-runs=1",
         "-seed=1",
         "-timeout=2",
@@ -241,7 +241,7 @@
     {
       "label": "all-byte-values",
       "arguments": [
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
+        "{workspace-1}\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
         "-runs=1",
         "-seed=1",
         "-timeout=2",
@@ -269,7 +269,7 @@
     {
       "label": "unterminated-quote",
       "arguments": [
-        "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
+        "{workspace-1}\\.venv\\research\\benchmark-qualification-20261110-v1\\live-llvm-v2\\workspace\\dictionary-loader.exe",
         "-runs=1",
         "-seed=1",
         "-timeout=2",

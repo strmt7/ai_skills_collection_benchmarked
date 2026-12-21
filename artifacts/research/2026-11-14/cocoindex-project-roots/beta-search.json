@@ -33,7 +33,7 @@
     "uptime_seconds": 6.397091000000728,
     "projects": [
       {
-        "project_root": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project beta \u03a9\\.venv\\index\\tree",
+        "project_root": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project beta \u03a9\\.venv\\index\\tree",
         "indexing": false
       }
     ],
@@ -46,8 +46,8 @@
   },
   "python_version": "3.13.18",
   "ok": true,
-  "source_root": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project beta \u03a9",
-  "provider_root": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1",
+  "source_root": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project beta \u03a9",
+  "provider_root": "{workspace-1}",
   "source_checks": [
     {
       "path": "src/application.py",
@@ -57,7 +57,7 @@
   ],
   "manifest_sha256": "f96e564e9a1ec5669257d18f3bacd443a29113eadac68413a5d06b145e2facb8",
   "query": {
-    "project_root": "C:\\Users\\strat\\Documents\\Codex\\independent-development\\poster-repair-2026-10-26-v1\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project beta \u03a9\\.venv\\index\\tree",
+    "project_root": "{workspace-1}\\.venv\\research\\benchmark-planning-20261110-v1\\external-cocoindex-native-v2\\project beta \u03a9\\.venv\\index\\tree",
     "query": "load_temperature_readings",
     "paths": null,
     "limit": 2,

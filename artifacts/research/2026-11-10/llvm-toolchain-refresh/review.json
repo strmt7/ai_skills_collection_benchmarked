@@ -3,7 +3,7 @@
   "observed_on": "2026-11-10",
   "version": "23.1.5",
   "source_pin_sha256": "206c0063b7dd6e2adab31d5b388786574f8f3ddaeedd0b8cd86fb4878e0b6a29",
-  "result_sha256": "e90ebab354c10ead9b7f5be7f8913c55c4c64c40925d0d5b3da3cfe801b03678",
+  "result_sha256": "15bcfd47eccacc0a3bdaacf6eb5a434c784b96428f2500a7d741c7b5bdb94b9f",
   "retained_controls": {
     "path": "native-controls.zip",
     "sha256": "8727c68b83014b59516665a25176c540248c189ea720deebbb221e2294c39a6f"
