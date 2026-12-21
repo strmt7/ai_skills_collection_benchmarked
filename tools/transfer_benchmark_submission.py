@@ -47,6 +47,39 @@ class Handoff:
         policy = self.submission["policy"]
         return policy["max_total_bytes"] + policy["max_files"] * 4096 + 2 * MAX_MANIFEST_BYTES
 
+    def verify_reconstruction(self, raw: bytes, archive_sha256: str) -> None:
+        """Require the grader's complete receipt to match both captures and the sealed archive.
+
+        Parameters
+        ----------
+        raw : bytes
+            UTF-8 output of the isolated reconstruction process.
+        archive_sha256 : str
+            Digest retained by the controller when it sealed the submission.
+
+        Raises
+        ------
+        ValueError
+            The receipt is malformed, exceeds the replay limit or differs from the planned tree.
+        """
+        if not 0 < len(raw) <= MAX_MANIFEST_BYTES or not re.fullmatch(r"[0-9a-f]{64}", archive_sha256):
+            raise ValueError("Invalid reconstruction receipt size or archive digest")
+        observed = strict_json(raw.decode("utf-8"))
+        counts = ("file_count", "directory_count", "total_bytes")
+        expected = {
+            "status": "grader_tree_rebuilt",
+            "archive_sha256": archive_sha256,
+            **{key: self.submission[key] for key in counts},
+            **self.delta,
+        }
+        # Equality alone admits True and 1.0 in place of integer counts, versions and file lengths.
+        if (
+            observed != expected
+            or any(type(observed[key]) is not int for key in (*counts, "handoff_version"))
+            or any(type(identity["bytes"]) is not int for identity in observed["writes"].values())
+        ):
+            raise ValueError("Native reconstruction differs from the sealed captures")
+
 
 def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/codeql.yml",
+      "sha256": "ebb57e44fa0ed46d056c07441f92f06a717b4573b7d5fb681908363e3a95d13d"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "714a202b170cc58978b40a08bcb55dfb0d099702530b55321f0fe4ed65d28e6d"
+    },
+    {
+      "path": "tests/test_transfer_benchmark_submission.py",
+      "sha256": "466ee96e4a184832c2c8077eacdb49d5215574d5fc57bd02ae56691168ff4c7c"
+    },
+    {
+      "path": "tools/grade_swe_skills_submission.py",
+      "sha256": "a065db5d06d5ae2014954a080ff07a16c95ff86bceaecbd3ca55dee1ae2e9736"
+    },
+    {
+      "path": "tools/transfer_benchmark_submission.py",
+      "sha256": "649e163ca39ba94af2ce270a6edcab97915a8922aa0adbdaec5cfaada507bc15"
+    }
+  ],
+  "artifacts": {},
+  "windows": {
+    "passed": 361,
+    "skipped": 32,
+    "tests": [
+      "tests/test_transfer_benchmark_topology.py",
+      "tests/test_transfer_benchmark_submission.py",
+      "tests/test_verify_swe_skills_bench_pytest_result.py",
+      "tests/test_grade_swe_skills_submission.py",
+      "tests/test_native_trial_boundary.py",
+      "tests/test_native_image_archive.py",
+      "tests/test_trial_workspace_changes.py",
+      "tests/test_collect_testeval_submission.py",
+      "tests/test_workflow_versions.py"
+    ]
+  },
+  "linux": {
+    "passed": 150,
+    "tests": [
+      "tests/test_transfer_benchmark_topology.py",
+      "tests/test_transfer_benchmark_submission.py",
+      "tests/test_verify_swe_skills_bench_pytest_result.py"
+    ]
+  },
+  "reconstruction": {
+    "files": 5002,
+    "writes": 5001,
+    "deletes": 1,
+    "receipt_bytes": 540523
+  },
+  "actions": {
+    "resolved": 13,
+    "errors": 0,
+    "updated": {
+      "repo": "github/codeql-action",
+      "commit_sha": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
+      "stable_tag": "v4.39.7",
+      "published_at": "2026-12-14T18:03:27Z"
+    }
+  },
+  "scope": "The Windows process control redirected the worker mount paths to temporary directories. All restored bytes matched, including Unicode filenames. Linux exercised the POSIX transfer tests. The action audit compared stable versions and pins. No hosted action result, container qualification or model efficacy is inferred."
+}

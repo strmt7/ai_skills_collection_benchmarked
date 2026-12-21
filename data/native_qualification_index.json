@@ -713,8 +713,7 @@
         "sha256": "0028d35d4f4f6e21376aa4a7ffb43afb777579feabae23f83f97a4f49c16f752"
       },
       "sources": [
-        "tools/_trial_collection_manifest.py",
-        "tools/transfer_benchmark_submission.py"
+        "tools/_trial_collection_manifest.py"
       ]
     },
     {
@@ -1589,7 +1588,6 @@
         "sha256": "0230c11993d1f2664b6c2ca2eb1745f5240040ca186d353f061a7086bab08137"
       },
       "sources": [
-        "tests/test_transfer_benchmark_submission.py",
         "tools/export_swt_prediction.py"
       ]
     },
@@ -2580,16 +2578,6 @@
       },
       "sources": [
         "tests/test_grade_swe_skills_submission.py"
-      ]
-    },
-    {
-      "id": "retained-grade",
-      "review": {
-        "path": "artifacts/research/2026-12-20/retained-grade/review.json",
-        "sha256": "1d76bb03e6dd378291655cb945e5c050690d6f5fb1bc9a5fca8ec556ea2ec403"
-      },
-      "sources": [
-        "tools/grade_swe_skills_submission.py"
       ]
     },
     {
@@ -4261,13 +4249,26 @@
       },
       "sources": [
         ".github/workflows/windows-baseline.yml",
-        "docs/native-benchmark-controller.md",
         "tests/fixtures/baseline_console.ps1",
         "tests/test_skill_inventory.py",
         "tests/test_windows_baseline.py",
         "tools/qualify_skill_inventory.py"
       ]
+    },
+    {
+      "id": "complete-reconstruction",
+      "review": {
+        "path": "artifacts/research/2026-12-21/complete-reconstruction/review.json",
+        "sha256": "7e76f0bc11b50b3e95c7135b88f0b6def106c29ced056ea84af7cffae90a889c"
+      },
+      "sources": [
+        ".github/workflows/codeql.yml",
+        "docs/native-benchmark-controller.md",
+        "tests/test_transfer_benchmark_submission.py",
+        "tools/grade_swe_skills_submission.py",
+        "tools/transfer_benchmark_submission.py"
+      ]
     }
   ],
-  "history_sha256": "4d50a414a31680df0f567d95c80f0813814a8a65cd798a2fb8c3c79e79b0275a"
+  "history_sha256": "ba6edd7dc0fda078b3f6bad80efc304621510ffef05bc7a562b0d5d211b9905b"
 }

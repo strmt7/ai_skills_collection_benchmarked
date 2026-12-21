@@ -252,6 +252,13 @@ publisher scoring worker. All 23 case outcomes per tree matched the earlier
 shared build. Swapping the console, JUnit or publisher result between runs
 failed verification in both directions.
 
+Before running tests, the grading controller compares the full reconstruction
+receipt with the two completed captures and the archive digest it retained at
+sealing. Missing or extra fields, a changed write or deletion, or inconsistent
+counts stop the run without a score. The controller keeps the received bytes
+for diagnosis. A receipt proves consistency with the plan. It cannot establish
+that the grader executed the declared operation.
+
 For a replay that checks the submission as well as the test results, use a
 schema-2 pytest inventory with the original collection policy. Pass the
 unchanged capture as `--submission-manifest` and the grader's reconstruction

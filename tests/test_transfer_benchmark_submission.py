@@ -12,7 +12,7 @@ from pathlib import Path
 import export_swt_prediction as swt
 import pytest
 from _trial_collection_policy import default_collection_policy
-from transfer_benchmark_submission import main, plan_handoff, restore, seal
+from transfer_benchmark_submission import Handoff, main, plan_handoff, restore, seal
 
 
 def _snapshot(root: Path, files: dict[str, bytes], empty: tuple[str, ...] = ()) -> bytes:
@@ -337,3 +337,70 @@ def test_swt_validates_frozen_inputs(swt_export, tmp_path, capsys, override, err
     assert swt.main(swt_export({"test/new.py": b"pass"}, **override)) == 1
     assert error in json.loads(capsys.readouterr().out)["error"]
     assert not (tmp_path / "prediction.json").exists()
+
+
+@pytest.fixture(scope="module")
+def reconstruction(tmp_path_factory: pytest.TempPathFactory) -> tuple[Handoff, bytes, str]:
+    root = tmp_path_factory.mktemp("reconstruction")
+    base, candidate = root / "base", root / "candidate"
+    before = _snapshot(base, {"removed": b"old", "same": b"same"})
+    after = _snapshot(candidate, {"added": b"x", "same": b"same"}, ("empty",))
+    plan = plan_handoff(before, after)
+    archive = root / "delta.tar"
+    digest = seal(plan, candidate, archive)["archive_sha256"]
+    receipt = restore(plan, base, archive, digest, root / "rebuilt")
+    return plan, json.dumps(receipt, sort_keys=True).encode(), digest
+
+
+def test_grader_checks_complete_reconstruction(reconstruction):
+    plan, raw, digest = reconstruction
+    plan.verify_reconstruction(raw, digest)
+    with pytest.raises(ValueError, match="duplicate JSON"):
+        plan.verify_reconstruction(b'{"file_count":2,' + raw[1:], digest)
+    with pytest.raises(ValueError, match="reconstruction"):
+        plan.verify_reconstruction(raw, "0" * 64)
+    with pytest.raises(ValueError, match="reconstruction"):
+        plan.verify_reconstruction(raw, "")
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [
+        ("extra", []),
+        ("archive_sha256", "0" * 64),
+        ("baseline_manifest_sha256", "0" * 64),
+        ("submission_manifest_sha256", "0" * 64),
+        ("status", "handoff_sealed"),
+        ("writes", {}),
+        ("deletes", ["removed", "same"]),
+        ("deletes", []),
+        ("file_count", 1),
+        ("directory_count", True),
+        ("total_bytes", 6),
+        ("handoff_version", True),
+    ],
+)
+def test_grader_rejects_changed_receipt_fields(reconstruction, key, value):
+    plan, raw, digest = reconstruction
+    observed = json.loads(raw)
+    observed[key] = value
+    with pytest.raises(ValueError, match="reconstruction"):
+        plan.verify_reconstruction(json.dumps(observed).encode(), digest)
+
+
+@pytest.mark.parametrize("key,value", [("bytes", True), ("bytes", 1.0), ("sha256", "0" * 64)])
+def test_grader_rejects_changed_file_identity(reconstruction, key, value):
+    plan, raw, digest = reconstruction
+    observed = json.loads(raw)
+    observed["writes"]["added"][key] = value
+    with pytest.raises(ValueError, match="reconstruction"):
+        plan.verify_reconstruction(json.dumps(observed).encode(), digest)
+
+
+def test_grader_requires_every_receipt_field(reconstruction):
+    plan, raw, digest = reconstruction
+    observed = json.loads(raw)
+    for omitted in observed:
+        reduced = {key: value for key, value in observed.items() if key != omitted}
+        with pytest.raises(ValueError, match="reconstruction"):
+            plan.verify_reconstruction(json.dumps(reduced).encode(), digest)

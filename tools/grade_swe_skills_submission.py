@@ -78,7 +78,7 @@ tests.mkdir()
 verifier=tests/task["verifier"]["target"]
 verifier.write_bytes((root/"verifier.py").read_bytes())
 verifier.chmod(0o444)
-print(json.dumps(result))
+sys.stdout.buffer.write((json.dumps(result,ensure_ascii=False,separators=(",",":"))+"\n").encode("utf-8"))
 """
 EVALUATE = r"""
 import json,os,shutil,subprocess,sys,tempfile,time
@@ -594,15 +594,7 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
                 write_json(output / "dependencies.native.json", prepared)
             rebuilt_raw = _run(lease, "restore", REBUILD, sealed["archive_sha256"])
             (output / "reconstruction.native.json").write_bytes(rebuilt_raw)
-            rebuilt = strict_json(rebuilt_raw.decode("utf-8"))
-            expected = {
-                "status": "grader_tree_rebuilt",
-                "archive_sha256": sealed["archive_sha256"],
-                "baseline_manifest_sha256": sha256(before),
-                "submission_manifest_sha256": sha256(after),
-            }
-            if not isinstance(rebuilt, dict) or any(rebuilt.get(key) != value for key, value in expected.items()):
-                raise ValueError("Native reconstruction differs from the sealed captures")
+            plan.verify_reconstruction(rebuilt_raw, sealed["archive_sha256"])
             if go_profile is not None:
                 go_setup = strict_json(
                     _run(

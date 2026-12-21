@@ -1884,6 +1884,7 @@
         "docs/native-source-topology.md",
         "tests/test_transfer_benchmark_topology.py",
         "tools/_trial_collection_policy.py",
+        "tools/transfer_benchmark_submission.py",
         "tools/transfer_benchmark_topology.py"
       ]
     },
@@ -3592,7 +3593,8 @@
       },
       "superseded_sources": [
         "docs/development-handoff.md",
-        "docs/swt-bench.md"
+        "docs/swt-bench.md",
+        "tests/test_transfer_benchmark_submission.py"
       ]
     },
     {
@@ -5452,7 +5454,9 @@
       },
       "superseded_sources": [
         "docs/native-source-topology.md",
+        "tests/test_transfer_benchmark_submission.py",
         "tests/test_transfer_benchmark_topology.py",
+        "tools/transfer_benchmark_submission.py",
         "tools/transfer_benchmark_topology.py"
       ]
     },
@@ -5513,7 +5517,9 @@
         "sha256": "addf12ac1c04c8c405981faee81102dfb19b1e738961ca1bbb5d8860b3978ad3"
       },
       "superseded_sources": [
-        "docs/native-source-topology.md"
+        "docs/native-source-topology.md",
+        "tests/test_transfer_benchmark_submission.py",
+        "tools/transfer_benchmark_submission.py"
       ]
     },
     {
@@ -5559,6 +5565,7 @@
         "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
         "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/grade_swe_skills_submission.py",
         "tools/qualify_native_trial_boundary.py",
         "tools/verify_swe_skills_bench_pytest_result.py"
       ]
@@ -5628,7 +5635,9 @@
         "sha256": "1f87b6653868ae3acd7a4fdafb1e62f2888733560cc9d0aa70965029f542ad28"
       },
       "superseded_sources": [
-        "docs/native-source-topology.md"
+        "docs/native-source-topology.md",
+        "tests/test_transfer_benchmark_submission.py",
+        "tools/transfer_benchmark_submission.py"
       ]
     },
     {
@@ -5650,8 +5659,10 @@
       },
       "superseded_sources": [
         "docs/native-source-topology.md",
+        "tests/test_transfer_benchmark_submission.py",
         "tools/_trial_provider.py",
-        "tools/_trial_signin.py"
+        "tools/_trial_signin.py",
+        "tools/transfer_benchmark_submission.py"
       ]
     },
     {
@@ -5661,7 +5672,10 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_transfer_benchmark_submission.py",
         "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/grade_swe_skills_submission.py",
+        "tools/transfer_benchmark_submission.py",
         "tools/verify_swe_skills_bench_pytest_result.py"
       ]
     },
@@ -5672,7 +5686,10 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_transfer_benchmark_submission.py",
         "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/grade_swe_skills_submission.py",
+        "tools/transfer_benchmark_submission.py",
         "tools/verify_swe_skills_bench_pytest_result.py"
       ]
     },
@@ -5683,7 +5700,9 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_transfer_benchmark_submission.py",
         "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/grade_swe_skills_submission.py",
         "tools/report_publisher_cohort.py",
         "tools/verify_swe_skills_bench_pytest_result.py"
       ]
@@ -6910,6 +6929,15 @@
         "tests/test_skill_inventory.py",
         "tests/test_windows_baseline.py",
         "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/restored-inventory/review.json",
+        "sha256": "e6d4d2ba740e658090303a3462713fd90db92e0bf5a5ec6b6456b1a8c42c9774"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md"
       ]
     }
   ]
