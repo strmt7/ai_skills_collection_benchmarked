@@ -58,3 +58,31 @@ in an isolated environment. Run
 For the nine original controls use the first revision's reproduce.py with
 the preserved syntax file as --validator, the current preflight.py as
 --preflight and a new private directory as --output. Keep raw logs local.
+
+## Conditional list insertions
+
+The [Microsoft editor parser](https://github.com/microsoft/azure-pipelines-language-server/blob/df57853f43d58db42253476fffacb745553f56f7/language-service/src/parser/yamlParser.ts#L212-L245)
+visits sequence items inside compile-time expressions. The preflight checks
+literal lists under standalone if, elseif, else and each directives. It keeps
+the surrounding list type, records the source location and defers the actual
+expansion. An expression used as a dynamic field name does not establish a
+list of steps. Repeated aliases are checked once per list type.
+
+The [third revision](../artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v3/qualification.json)
+adds 24 comparisons to the earlier 45. Each directive appears at each of
+three levels with a mapped entry and a bare scalar. The source syntax
+component exited successfully for all 24. The preflight flagged all 12 bare
+entries and deferred the 12 mapped cases without reporting a shape issue.
+Windows and Linux agreed. These comparisons do not predict which branches
+run or how often a model produces correct pipelines.
+
+Run `python artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v3/compare_insertions.py`
+from the repository root in the same isolated environment. The earlier runners
+also work with the current preflight. Compare results with the matching
+revision and interpreter. Historical digests refer to the earlier tool bytes.
+
+The upstream step walker enumerates mapped steps for later checks. It
+returned the expected mapped steps across these 24 inputs and omitted the
+bare entries. Its enumeration alone cannot establish that the input was
+well formed. The three upstream template examples remained indeterminate in
+the preflight because their expansion or includes depend on Azure.

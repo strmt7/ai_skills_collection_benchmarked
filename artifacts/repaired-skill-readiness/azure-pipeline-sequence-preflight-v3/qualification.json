@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "Local literal shapes including deployment hooks and template list insertions.",
+  "source_sha256": "195074a331b54a7c3f1dfcea48fef90db41c549abbb32f80eea9eb142a5fa534",
+  "candidate_sha256": "5addd6394eefb2c48f6fdabf56862c1a69c9314aa9072d41b1c4a57552ec9442",
+  "requirements_sha256": "3cbb7d1709a71dd460cf25aa66eed04a95ddd882553d4d0803aa0d27b3339ea9",
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "paired_cases_per_platform": 69,
+  "azure_service_run": false,
+  "other_validator_components_run": false,
+  "agent_performance_tested": false,
+  "baseline_runner": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v1/reproduce.py",
+  "baseline_runner_sha256": "ed129b64b1726d41f06526b04906d26d7096de6d6a90dbd40d59b94e97542b9d",
+  "hook_runner": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v2/compare_hooks.py",
+  "limits": [
+    "Local YAML controls only. Azure expansion and deployment behavior are untested.",
+    "Both platforms replayed the same cases. Count each case once across platforms."
+  ],
+  "hook_runner_sha256": "0093bef29deb30fa14e257bc1e059ca31d102ed2d01c1acb8526d74d5d614adf",
+  "insertion_runner": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v3/compare_insertions.py",
+  "insertion_runner_sha256": "f80326e0533a59a790fd2d1134005496347857ef511ca8f2a7c68dbe5872b6bd"
+}

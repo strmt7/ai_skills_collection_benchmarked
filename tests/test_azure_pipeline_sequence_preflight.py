@@ -14,7 +14,8 @@ BASE = Path("by-category/cloud-azure-microsoft-sdks/latest-release-devops")
 SOURCE = ROOT / "included/skills" / BASE / "azure-pipelines-validator"
 OVERLAY = ROOT / "included/repaired/skills" / BASE / "azure-pipelines-sequence-preflight"
 HISTORY = ROOT / "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v1"
-EVIDENCE = HISTORY.with_name("azure-pipeline-sequence-preflight-v2")
+HOOKS = HISTORY.with_name("azure-pipeline-sequence-preflight-v2")
+EVIDENCE = HISTORY.with_name("azure-pipeline-sequence-preflight-v3")
 PREFLIGHT = OVERLAY / "preflight.py"
 
 
@@ -34,13 +35,16 @@ def test_manifest_and_observed_source_bindings():
     for base, key, ignore in [
         (OVERLAY, "overlay_sha256", {"repair.json"}),
         (EVIDENCE, "evidence_sha256", set()),
-        (HISTORY, "previous_evidence_sha256", set()),
     ]:
         assert {
             p.relative_to(base).as_posix(): digest(p)
             for p in base.rglob("*")
             if p.is_file() and p.relative_to(base).as_posix() not in ignore
         } == manifest[key]
+    assert manifest["historical_evidence_sha256"] == {
+        base.name: {p.relative_to(base).as_posix(): digest(p) for p in base.rglob("*") if p.is_file()}
+        for base in (HISTORY, HOOKS)
+    }
     lock = (OVERLAY / "requirements.txt").read_bytes()
     assert lock.startswith(b"pyyaml==") and lock in (ROOT / "requirements-dev-lock.txt").read_bytes()
     assert manifest["readiness_evidence"] == (EVIDENCE / "qualification.json").relative_to(ROOT).as_posix()
@@ -50,6 +54,27 @@ def test_manifest_and_observed_source_bindings():
     assert summary["requirements_sha256"] == digest(OVERLAY / "requirements.txt")
     assert not summary["azure_service_run"] and not summary["agent_performance_tested"]
 
+    for runner in ("baseline_runner", "hook_runner", "insertion_runner"):
+        assert digest(ROOT / summary[runner]) == summary[runner + "_sha256"]
+    assert summary["paired_cases_per_platform"] == 9 + 36 + 24
+
+
+@pytest.mark.parametrize("platform_name", ["windows", "linux"])
+def test_recorded_insertions(platform_name):
+    result = json.loads((EVIDENCE / f"{platform_name}-insertions.json").read_bytes())
+    assert result["platform"].lower() == platform_name
+    assert result["sha256"] == {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in (PREFLIGHT, OVERLAY / "provenance/original.validate_syntax.py", EVIDENCE / "compare_insertions.py")
+    }
+    assert (OVERLAY / "requirements.txt").read_text(encoding="utf-8").split()[0] == "pyyaml==" + result["pyyaml"]
+    assert result["cases"] == [
+        [kind, directive, bare, 0, 1 if bare else 2]
+        for kind in ("steps", "jobs", "stages")
+        for directive in ("if", "elseif", "else", "each")
+        for bare in (False, True)
+    ]
+
 
 @pytest.mark.parametrize("platform_name", ["windows", "linux"])
 def test_deployment_comparison_covers_each_hook_with_positive_and_negative_controls(platform_name):
@@ -57,7 +82,7 @@ def test_deployment_comparison_covers_each_hook_with_positive_and_negative_contr
     assert result["platform"].lower() == platform_name
     assert result["sha256"] == {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in (PREFLIGHT, OVERLAY / "provenance/original.validate_syntax.py", EVIDENCE / "compare_hooks.py")
+        for p in (PREFLIGHT, OVERLAY / "provenance/original.validate_syntax.py", HOOKS / "compare_hooks.py")
     }
     assert (OVERLAY / "requirements.txt").read_text(encoding="utf-8").split()[0] == "pyyaml==" + result["pyyaml"]
     assert result["cases"] == [
@@ -267,3 +292,93 @@ def test_unknown_deployment_content_is_not_treated_as_a_clean_result(tmp_path):
         result, payload = invoke(tmp_path, f"jobs:\n- deployment: Ship\n  strategy:\n    {strategy}\n".encode())
         assert (result.returncode, payload["status"]) == (2, "indeterminate")
         assert payload["deferred"] and not payload["issues"]
+
+
+@pytest.mark.parametrize("kind", ["steps", "jobs", "stages"])
+@pytest.mark.parametrize(
+    "directive", ["if parameters.enabled", "elseif parameters.retry", "else", "each item in parameters.items"]
+)
+def test_visible_insertions_keep_the_parent_sequence_kind(tmp_path, kind, directive):
+    content = f"{kind}:\n- ${{{{ {directive} }}}}:\n  - bad\n"
+    result, payload = invoke(tmp_path, content.encode())
+    assert result.returncode == 1
+    [issue] = payload["issues"]
+    assert issue["path"] == f"$root.{kind}[0].insertion[0]"
+    assert kind in issue["message"]
+    assert (issue["line"], issue["column"]) == (3, 5)
+    assert payload["sequences_checked"] == 2 and len(payload["deferred"]) == 1
+    assert directive.encode() not in result.stdout
+
+
+def test_nested_insertions_reach_deployment_hooks_without_expanding_expressions(tmp_path):
+    result, payload = invoke(
+        tmp_path,
+        b"""stages:
+- ${{ each region in parameters.regions }}:
+  - stage: Ship
+    jobs:
+    - ${{ if parameters.deploy }}:
+      - deployment: Release
+        strategy:
+          runOnce:
+            on:
+              failure:
+                steps:
+                - ${{ if parameters.notify }}:
+                  - template: notify.yml
+                  - bad
+""",
+    )
+    assert result.returncode == 1
+    [issue] = payload["issues"]
+    assert issue["path"] == (
+        "$root.stages[0].insertion[0].jobs[0].insertion[0].strategy.runOnce.on.failure.steps[0].insertion[1]"
+    )
+    assert len(payload["deferred"]) == 4 and b"parameters" not in result.stdout
+
+
+@pytest.mark.parametrize(
+    "name, checked, entries",
+    [
+        ("template-conditional-steps.yml", 2, 5),
+        ("template-conditional-stages.yml", 4, 6),
+        ("template-example.yml", 4, 8),
+    ],
+)
+def test_unexpanded_source_templates_keep_visible_work(tmp_path, name, checked, entries):
+    result, payload = invoke(tmp_path, (SOURCE / "examples" / name).read_bytes())
+    assert result.returncode == 2 and payload["deferred"] and not payload["issues"]
+    assert (payload["sequences_checked"], payload["entries_checked"]) == (checked, entries)
+
+
+def test_expression_in_a_step_mapping_does_not_turn_input_data_into_steps(tmp_path):
+    result, payload = invoke(
+        tmp_path,
+        b"""steps:
+- script: echo ok
+  ${{ if parameters.enabled }}:
+    env:
+      GREETING: hello
+- ${{ parameters.field }}: [data]
+- ${{ each pair in parameters.pairs }}:
+    ${{ pair.key }}: ${{ pair.value }}
+""",
+    )
+    assert result.returncode == 2 and not payload["issues"]
+    assert payload["sequences_checked"] == 1 and len(payload["deferred"]) == 3
+
+
+def test_repeated_insertions_preserve_first_issue_and_terminate(tmp_path):
+    result, payload = invoke(
+        tmp_path,
+        b"""steps: &all
+- ${{ if parameters.enabled }}: &branch
+  - bare
+  - ${{ if parameters.retry }}: *all
+- ${{ else }}: *branch
+""",
+    )
+    assert result.returncode == 1 and payload["sequences_checked"] == 2
+    [issue] = payload["issues"]
+    assert issue["line"] == 3
+    assert len([item for item in payload["deferred"] if "alias" in item["message"]]) == 2

@@ -45,6 +45,22 @@ def _expression(value: str) -> bool:
     return value.lstrip().startswith("${{")
 
 
+def _insertion(item: MappingNode) -> SequenceNode | None:
+    """Only a standalone control directive can splice a list into its parent."""
+    if len(item.value) != 1:
+        return None
+    key, value = item.value[0]
+    if not isinstance(key, ScalarNode) or not isinstance(value, SequenceNode):
+        return None
+    text = key.value.strip()
+    if not text.startswith("${{") or not text.endswith("}}"):
+        return None
+    parts = text[3:-2].split(maxsplit=1)
+    if parts == ["else"] or (len(parts) == 2 and parts[0] in {"if", "elseif", "each"}):
+        return value
+    return None
+
+
 class ShapeScan:
     """Inspect only statically visible stage, job and step sequence entries."""
 
@@ -53,6 +69,7 @@ class ShapeScan:
         self.deferred: list[dict[str, Any]] = []
         self.sequences_checked = 0
         self.entries_checked = 0
+        self.seen: set[tuple[SequenceNode, str]] = set()
 
     def note(self, target: list[dict[str, Any]], node: Node, path: str, message: str) -> None:
         target.append(
@@ -101,6 +118,11 @@ class ShapeScan:
         if not isinstance(node, SequenceNode):
             self.note(self.issues, node, path, f"{kind} must be a sequence in the checked literal form")
             return
+        # Aliases share a composed node. Visit once per kind, including cyclic inputs.
+        if (node, kind) in self.seen:
+            self.note(self.deferred, node, path, "A repeated YAML alias requires Azure validation")
+            return
+        self.seen.add((node, kind))
         self.sequences_checked += 1
         for index, item in enumerate(node.value):
             child = f"{path}[{index}]"
@@ -114,6 +136,9 @@ class ShapeScan:
             deferred_before = len(self.deferred)
             fields = self.fields(item, child)
             if not fields and len(self.deferred) > deferred_before:
+                insertion = _insertion(item)
+                if insertion is not None:
+                    self.sequence(insertion, kind, f"{child}.insertion")
                 continue
             if "template" in fields:
                 self.note(self.deferred, fields["template"], child, "A template reference requires Azure expansion")

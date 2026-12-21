@@ -34,6 +34,13 @@ canary deployments it also follows preDeploy, deploy, routeTraffic,
 postRouteTraffic, on.success and on.failure. Inspect failure hooks as carefully
 as the normal path. A template can add steps that are invisible locally.
 
+For a standalone `if`, `elseif`, `else` or `each` insertion, the tool checks
+the visible list as part of its enclosing steps, jobs or stages. A path
+ending in `.insertion[0]` points to the first item in that list. An issue
+can occur in a branch the current run skips. Preview each relevant parameter
+combination before promotion. Repeated YAML aliases are deferred after the
+first visit in each list context.
+
 The check cannot verify task versions, expressions, rollout settings or
 service behavior. For example, a missing task version can pass here and fail
 the original syntax validator. Preview the expanded plan in Azure DevOps
