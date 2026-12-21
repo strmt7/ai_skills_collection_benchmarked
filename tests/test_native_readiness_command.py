@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from typing import Any
 
 import check_native_trial_readiness as command
@@ -199,3 +200,55 @@ def test_summary_preserves_the_full_readiness_record(admitted, capsys, status, e
             assert console == json.loads(stored)
     assert records[0] == records[1]
     assert len(state["probes"]) == len(state["archives"]) == 2
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows API binding")
+def test_worker_probe_matches_pinned_sdk(monkeypatch):
+    import ctypes
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    query = Mock(return_value=False)
+    loader = Mock(return_value=SimpleNamespace(IsApiSetImplemented=query))
+    monkeypatch.setattr(ctypes, "WinDLL", loader)
+    assert command._process_container_present() is False
+    loader.assert_called_once_with("kernelbase.dll", winmode=0x800)
+    query.assert_called_once_with(b"api-win-appmodel-processmodel~securityenvironment")
+    assert query.argtypes == [ctypes.c_char_p]
+    assert query.restype is ctypes.c_bool
+
+
+@pytest.mark.parametrize("populated", [False, True, None])
+@pytest.mark.parametrize("available", [True, False, None])
+def test_worker_screen_reports_both_prerequisites(monkeypatch, capsys, populated, available):
+    def probe():
+        if available is None:
+            raise OSError("private-path-canary")
+        return available
+
+    monkeypatch.setattr(command, "shared_skills_populated", lambda: populated)
+    monkeypatch.setattr(command, "_process_container_present", probe)
+    monkeypatch.setattr(command, "run", lambda *a, **kw: pytest.fail("unexpected plan or account access"))
+    code = command.main(["--check-worker"])
+    expected = 2 if None in (populated, available) else int(populated or not available)
+    assert code == expected
+    assert json.loads(capsys.readouterr().out) == {
+        "schema_version": 1,
+        "scope": "windows_worker_prerequisites",
+        "status": ["clear", "ineligible", "harness_error"][expected],
+        "checks": {
+            "shared_skills": {False: "clear", True: "ineligible", None: "harness_error"}[populated],
+            "process_container_api": {True: "clear", False: "ineligible", None: "harness_error"}[available],
+        },
+        "eligible": False,
+        "model_inferences": 0,
+    }
+
+
+@pytest.mark.parametrize(
+    "args", [["--plan", "input"], ["--check-shared-skills"], ["--output", "result"], ["--require-clean-profile"]]
+)
+def test_worker_screen_rejects_mixed_modes(args):
+    with pytest.raises(SystemExit) as exc:
+        command.main(["--check-worker", *args])
+    assert exc.value.code == 2

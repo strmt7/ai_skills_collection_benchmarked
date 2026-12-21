@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "8547690bf3db4a23462d0cabc32583edd89fcfeb967d2007f663483cb2adedef"
+    },
+    {
+      "path": "tests/test_native_readiness_command.py",
+      "sha256": "d12b3c67b0d7fff6156c68f7f2092de41443554c51eb583ed3631101d349b2ce"
+    },
+    {
+      "path": "tools/check_native_trial_readiness.py",
+      "sha256": "7e75bbe97903acd51188fa6bfdf836c60da4702402880ac35a620e9a3277346c"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "84831f45fc03947cc5a09c5044f5966ab4ee514b",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the process container API contract against Codex def35dcf1e9d26e96d542cbe87d9db15d088cb6b and its Microsoft MXC dependency c66201839d63cae2239db5e92f1f1d6076cf5181. The Windows x64 probe distinguished supported and nonexistent API sets.",
+    "Ran the worker screen directly and through the development launcher on Windows. The process container API was present. A populated shared skills directory still prevented admission. No sign-in or model requests.",
+    "Passed 220 readiness and context tests, including all nine combinations of platform and profile results. Ruff and mypy passed on the changed modules."
+  ],
+  "scope": "Anonymous worker selection only. An available API does not prove that the native command can run or that a profile qualifies for comparison."
+}

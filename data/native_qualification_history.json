@@ -6888,7 +6888,9 @@
         "sha256": "82c4a1f4a0b6acd4d066b1252b0b2df73b3c24745c046afbfc1545727af3e4f8"
       },
       "superseded_sources": [
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_readiness_command.py",
+        "tools/check_native_trial_readiness.py"
       ]
     },
     {
@@ -7500,6 +7502,15 @@
       },
       "superseded_sources": [
         "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/windows-worker-command/review.json",
+        "sha256": "20d0669b500cb690e42cf4f970e0ba254baaf11b35659a482389ee09c7c5c67f"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md"
       ]
     }
   ]

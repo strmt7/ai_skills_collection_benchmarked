@@ -2660,9 +2660,7 @@
         "sha256": "82c4a1f4a0b6acd4d066b1252b0b2df73b3c24745c046afbfc1545727af3e4f8"
       },
       "sources": [
-        "tests/test_native_readiness_command.py",
-        "tools/_trial_signin.py",
-        "tools/check_native_trial_readiness.py"
+        "tools/_trial_signin.py"
       ]
     },
     {
@@ -4669,7 +4667,6 @@
       },
       "sources": [
         ".github/workflows/windows-baseline.yml",
-        "docs/native-benchmark-controller.md",
         "tests/fixtures/baseline_console.ps1",
         "tests/test_windows_baseline.py",
         "tools/qualify_windows_baseline.ps1"
@@ -4792,7 +4789,19 @@
       "sources": [
         "tests/skill_sdk_replay.py"
       ]
+    },
+    {
+      "id": "windows-worker-prerequisites",
+      "review": {
+        "path": "artifacts/research/2026-12-21/windows-worker-prerequisites/review.json",
+        "sha256": "5f916ab9e93f061e5134021550c84bceab2f7c49741f26d5108cca7b65af6a6d"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_readiness_command.py",
+        "tools/check_native_trial_readiness.py"
+      ]
     }
   ],
-  "history_sha256": "70f6e33181ccb5f0be6072c7bfb5b0a5205257816e774397a14618d3819e5f88"
+  "history_sha256": "02f0da8ce8de35b7983f9cb8bbfe15f7dd9092059427cf5c10bae65484ad452f"
 }

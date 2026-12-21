@@ -771,18 +771,29 @@ publisher stages before running a model.
 
 ## Account, quota and model metadata
 
-Before preparing a runtime or plan, screen the intended Windows worker.
+Before preparing a runtime or plan, screen the intended Windows x64 worker.
 
 ```powershell
-.\dev.ps1 python tools/check_native_trial_readiness.py --check-shared-skills
+.\dev.ps1 python tools/check_native_trial_readiness.py --check-worker
 ```
 
-This checks whether the Windows user's shared skills directory contains
-any entries. It opens no skill files and makes no sign-in or model request.
-Exit 1 means use a dedicated worker and keep existing skills intact. Exit 2
-means the check could not run. Exit 0 clears only this preliminary check.
-The report keeps `eligible` false until a separate full check is performed.
-Run that check with `--require-clean-profile` before independent trials.
+Read both entries in `checks`. A dedicated worker needs both to be `clear`.
+
+| Check | What an `ineligible` result means |
+| --- | --- |
+| `shared_skills` | The profile contains shared skills. Leave them intact and use a clean worker profile. |
+| `process_container_api` | The Windows installation lacks the process container API required by the pinned client. Choose another worker. Changing profiles cannot add the missing API. |
+
+The probe queries the [API contract](https://github.com/microsoft/mxc/blob/c66201839d63cae2239db5e92f1f1d6076cf5181/src/mxc-sdk/src/backends/process_container/common/secenv.rs#L54-L55)
+used by the [pinned SDK](https://github.com/microsoft/mxc/blob/c66201839d63cae2239db5e92f1f1d6076cf5181/src/mxc-sdk/src/backends/process_container/common/base_container_runner.rs#L360-L368).
+It opens no skill files, starts no container and makes no sign-in or model
+request. Use `--check-shared-skills` for the profile check alone.
+
+Exit 2 means at least one check could not run. Exit 1 means a prerequisite
+failed. Exit 0 clears only the preliminary screen. The report always keeps
+`eligible` false. Run the full anonymous baseline on that worker to verify
+discovery and actual command execution, then check the signed-in profile
+with `--require-clean-profile` before independent trials.
 
 Use a fresh source-bound native plan to check the existing official CLI sign-in
 without starting a thread, model turn or subject command:

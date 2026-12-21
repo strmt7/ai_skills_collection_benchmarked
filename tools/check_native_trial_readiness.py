@@ -119,6 +119,41 @@ def _check_shared_skills() -> dict[str, Any]:
     return report
 
 
+def _process_container_present() -> bool:
+    """Check the Windows API contract used by the pinned MXC SDK, without starting a container."""
+    import ctypes
+    import sys
+
+    if sys.platform != "win32":
+        raise RuntimeError("Requires Windows")
+    # Match the SDK's PCSTR and one-byte BOOLEAN. Load only from System32.
+    query = ctypes.WinDLL("kernelbase.dll", winmode=0x800).IsApiSetImplemented
+    query.argtypes = [ctypes.c_char_p]
+    query.restype = ctypes.c_bool
+    return bool(query(b"api-win-appmodel-processmodel~securityenvironment"))
+
+
+def _check_worker() -> dict[str, Any]:
+    """Report independent worker prerequisites without granting admission."""
+    shared = _check_shared_skills()
+    try:
+        present = _process_container_present()
+    except (AttributeError, OSError, RuntimeError):
+        platform_status = "harness_error"
+    else:
+        platform_status = "clear" if present else "ineligible"
+    checks = {"shared_skills": shared["status"], "process_container_api": platform_status}
+    status = next(level for level in ("harness_error", "ineligible", "clear") if level in checks.values())
+    return {
+        "schema_version": 1,
+        "scope": "windows_worker_prerequisites",
+        "status": status,
+        "checks": checks,
+        "eligible": False,
+        "model_inferences": 0,
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the readiness command parser.
 
@@ -130,6 +165,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--plan", type=Path)
+    mode.add_argument(
+        "--check-worker", action="store_true", help="Screen Windows process container support and shared skills"
+    )
     mode.add_argument(
         "--check-shared-skills",
         action="store_true",
@@ -161,10 +199,10 @@ def main(argv: list[str] | None = None) -> int:
     """
     parser = build_parser()
     args = parser.parse_args(argv)
-    if args.check_shared_skills:
+    if args.check_shared_skills or args.check_worker:
         if args.output is not None or args.require_clean_profile:
             parser.error("--output and --require-clean-profile require --plan")
-        screening = _check_shared_skills()
+        screening = _check_worker() if args.check_worker else _check_shared_skills()
         print(json.dumps(screening, sort_keys=True))
         return {"clear": 0, "ineligible": 1, "harness_error": 2}[screening["status"]]
     if args.output is None:
