@@ -1,0 +1,31 @@
+{
+  "repository": "akin-ozer/cc-devops-skills",
+  "pin": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+  "compared_revision": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
+  "pinned_blobs": {
+    "LICENSE": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "devops-skills-plugin/skills/helm-generator/.gitignore": "dc00fbc16230bff34b1395ded028913c73073a0a",
+    "devops-skills-plugin/skills/helm-generator/SKILL.md": "e5b442c12ad9ec212d32348e74b0692a18b495dd",
+    "devops-skills-plugin/skills/helm-generator/assets/.helmignore": "3d26778557b233c062b62a81e62dd79b77b521b2",
+    "devops-skills-plugin/skills/helm-generator/assets/_helpers-template.tpl": "831c82f56834fd107ad79b41362b6e31afbfb730",
+    "devops-skills-plugin/skills/helm-generator/assets/values-schema-template.json": "5e68f2922e8cf213efd64e6a5a1251220a455081",
+    "devops-skills-plugin/skills/helm-generator/examples/webapp/.helmignore": "3d26778557b233c062b62a81e62dd79b77b521b2",
+    "devops-skills-plugin/skills/helm-generator/examples/webapp/Chart.yaml": "754b9c57d19145cb1b724cbbd25bad3142d2110e",
+    "devops-skills-plugin/skills/helm-generator/examples/webapp/templates/NOTES.txt": "502162ca66593a5aa8357d20af30552fcaafa511",
+    "devops-skills-plugin/skills/helm-generator/examples/webapp/templates/_helpers.tpl": "f36b77cb1b6d4f668e96aec72e7b1e21e2126bd5",
+    "devops-skills-plugin/skills/helm-generator/examples/webapp/templates/deployment.yaml": "69599afb2c559e67393e3bc2e4dabe135ce98a18",
+    "devops-skills-plugin/skills/helm-generator/examples/webapp/templates/hpa.yaml": "dc463399869caf054373564364fe52ddf2dc2396",
+    "devops-skills-plugin/skills/helm-generator/examples/webapp/templates/ingress.yaml": "e26d47abb87f9ff22ec23d81788edfbd651dfac0",
+    "devops-skills-plugin/skills/helm-generator/examples/webapp/templates/service.yaml": "1dd0afb4e5bfffa18b99be314b9792d36db8cd59",
+    "devops-skills-plugin/skills/helm-generator/examples/webapp/templates/serviceaccount.yaml": "53a8a2d8fc136feeeba155baa964ee6b23c8321c",
+    "devops-skills-plugin/skills/helm-generator/examples/webapp/values.yaml": "146c064ecff0b4d27abae4260cd4e02b78165018",
+    "devops-skills-plugin/skills/helm-generator/references/crd_patterns.md": "27b648652cc73d0a874ec12b4eb4b396184b4149",
+    "devops-skills-plugin/skills/helm-generator/references/helm_template_functions.md": "42095ca9806a697c2ee6bb7062a318cea05a6123",
+    "devops-skills-plugin/skills/helm-generator/references/resource_templates.md": "8a110e739bf803e4161f3e0046f44fea3864bd98",
+    "devops-skills-plugin/skills/helm-generator/scripts/generate_chart_structure.sh": "fdba793bdcc9e934a1d0233220641321e409100a",
+    "devops-skills-plugin/skills/helm-generator/scripts/generate_standard_helpers.sh": "118cf93aee9ea631acc5b41e79b5b7e78887b124",
+    "devops-skills-plugin/skills/helm-generator/tests/test_generate_chart_structure.sh": "dfc9a8335dcdc16802b92fb747d5e5f1b9fdf315"
+  },
+  "updated_ignore_blob": "3787e657db08b5daafb314a2dabfd0f8e16681a0",
+  "scope": "Only the Git ignore file changed among the 21 catalog resources. The Apache license is unchanged. Verified blob equality or line identity for the pinned resources."
+}

@@ -7322,6 +7322,15 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/logql-events/review.json",
+        "sha256": "30b464ed6395d57ad1d3733cb0c7c7eceaaa2262e99d70ff5a16615fbfea87a9"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

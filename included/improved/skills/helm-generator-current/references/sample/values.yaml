@@ -1,0 +1,4 @@
+replicaCount: 1
+config:
+  enabled: true
+  message: hello

@@ -4585,7 +4585,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/logql-events/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-logql-generator-skill-md.json",
         "included/improved/skills/logql-generator-current/LICENSE",
         "included/improved/skills/logql-generator-current/NOTICE.md",
@@ -4595,7 +4594,29 @@
         "included/improved/skills/logql-generator-current/references/http.md",
         "included/improved/skills/logql-generator-current/references/queries.logql"
       ]
+    },
+    {
+      "id": "helm-overrides",
+      "review": {
+        "path": "artifacts/research/2026-12-21/helm-overrides/review.json",
+        "sha256": "76cb1ecafc87992f469ee957870cdfabc3aa8e5dc59afec17856c46160390878"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/helm-overrides/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-helm-generator-skill-md.json",
+        "included/improved/skills/helm-generator-current/LICENSE",
+        "included/improved/skills/helm-generator-current/NOTICE.md",
+        "included/improved/skills/helm-generator-current/SKILL.md",
+        "included/improved/skills/helm-generator-current/provenance/original-SKILL.md",
+        "included/improved/skills/helm-generator-current/references/render.md",
+        "included/improved/skills/helm-generator-current/references/sample/Chart.yaml",
+        "included/improved/skills/helm-generator-current/references/sample/templates/configmap.yaml",
+        "included/improved/skills/helm-generator-current/references/sample/templates/deployment.yaml",
+        "included/improved/skills/helm-generator-current/references/sample/values.schema.json",
+        "included/improved/skills/helm-generator-current/references/sample/values.yaml"
+      ]
     }
   ],
-  "history_sha256": "4c52c6459054890e3c87f4ffd951fd7d8c701d51072f61dc291282d00b84815e"
+  "history_sha256": "d832d16936475d88f72dab415b642e2b642bc59d44f24b1a7c11a07aa46e3aa9"
 }

@@ -2452,6 +2452,32 @@
       "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
       "source_file_sha256": "7f2c47a47624268f46f8526bdad8387601d7cd701e7d549d6ac8c3ed0858bc53",
       "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/logql-generator/SKILL.md"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "original_path": "included/improved/skills/helm-generator-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "71e7bf30488a8712faaf8e0b9576f349dafd3b56b4cdd5e776691f73a65f6df0",
+      "overlay_path": "included/improved/skills/helm-generator-current",
+      "overlay_sha256": "204fa618c732f50659ea352e571a368025b0e97bd97b3357b4b5a0d56712cc80",
+      "package_file_sha256": {
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.md": "3fa589c01d46c651928cdf299761801ce0251478f340fac226607afda67dbb52",
+        "provenance/original-SKILL.md": "71e7bf30488a8712faaf8e0b9576f349dafd3b56b4cdd5e776691f73a65f6df0",
+        "references/render.md": "916e28fade51c4f4dda61019cc4e593a2084f5c93770aada6c047b0549115e42",
+        "references/sample/Chart.yaml": "f7f80baa80c066ef3d0bcea9f334d7a88a91131daf84a21f413e338aac59e7d2",
+        "references/sample/templates/configmap.yaml": "b6a47fbca701f633285515e4928014baf42e27ddfe2926a7e7a124648d061b0c",
+        "references/sample/templates/deployment.yaml": "f019e99f433c9cc8871993fc7e7d0c493f9de9ab57a042818b67b3b8b5bc7036",
+        "references/sample/values.schema.json": "93db5431511d4a84689bd1db293a05ff06f32b598dcc23725d10cc5b1b739bce",
+        "references/sample/values.yaml": "042fb5f648a0cff598f905c3344e5f183a8eba137d1c38a3106ef8b8990b5eb4",
+        "SKILL.md": "204fa618c732f50659ea352e571a368025b0e97bd97b3357b4b5a0d56712cc80"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-helm-generator-skill-md",
+      "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "source_file_sha256": "71e7bf30488a8712faaf8e0b9576f349dafd3b56b4cdd5e776691f73a65f6df0",
+      "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/helm-generator/SKILL.md"
     }
   ]
 }

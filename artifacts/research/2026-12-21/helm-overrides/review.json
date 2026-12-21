@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/helm-overrides/source.json",
+      "sha256": "ac2574d50b78d42596217d4e59ca0a79a932bc33b55430dbc1ea42f229dd2e71"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "55add49452f1fbb1bdcc7ae67d6981d72e8cf4ab13fe232029f97f8152ee948d"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-helm-generator-skill-md.json",
+      "sha256": "be677e2a2c19c636f0702a8ba01f563278e799adeeefdb30ca42f930389ca832"
+    },
+    {
+      "path": "included/improved/skills/helm-generator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/helm-generator-current/NOTICE.md",
+      "sha256": "3fa589c01d46c651928cdf299761801ce0251478f340fac226607afda67dbb52"
+    },
+    {
+      "path": "included/improved/skills/helm-generator-current/SKILL.md",
+      "sha256": "204fa618c732f50659ea352e571a368025b0e97bd97b3357b4b5a0d56712cc80"
+    },
+    {
+      "path": "included/improved/skills/helm-generator-current/provenance/original-SKILL.md",
+      "sha256": "71e7bf30488a8712faaf8e0b9576f349dafd3b56b4cdd5e776691f73a65f6df0"
+    },
+    {
+      "path": "included/improved/skills/helm-generator-current/references/render.md",
+      "sha256": "916e28fade51c4f4dda61019cc4e593a2084f5c93770aada6c047b0549115e42"
+    },
+    {
+      "path": "included/improved/skills/helm-generator-current/references/sample/Chart.yaml",
+      "sha256": "f7f80baa80c066ef3d0bcea9f334d7a88a91131daf84a21f413e338aac59e7d2"
+    },
+    {
+      "path": "included/improved/skills/helm-generator-current/references/sample/templates/configmap.yaml",
+      "sha256": "b6a47fbca701f633285515e4928014baf42e27ddfe2926a7e7a124648d061b0c"
+    },
+    {
+      "path": "included/improved/skills/helm-generator-current/references/sample/templates/deployment.yaml",
+      "sha256": "f019e99f433c9cc8871993fc7e7d0c493f9de9ab57a042818b67b3b8b5bc7036"
+    },
+    {
+      "path": "included/improved/skills/helm-generator-current/references/sample/values.schema.json",
+      "sha256": "93db5431511d4a84689bd1db293a05ff06f32b598dcc23725d10cc5b1b739bce"
+    },
+    {
+      "path": "included/improved/skills/helm-generator-current/references/sample/values.yaml",
+      "sha256": "042fb5f648a0cff598f905c3344e5f183a8eba137d1c38a3106ef8b8990b5eb4"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "08d8ea0144958b95080731c87ba11c89f7732179",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 117,
+    "files": 757,
+    "queries": [
+      {
+        "query": "Generate Helm chart",
+        "first_three": [
+          "helm-generator-current",
+          "loki-storage-config-current",
+          "cover-image-workflow-current"
+        ]
+      },
+      {
+        "query": "Repair Helm values schema",
+        "first_three": [
+          "helm-generator-current",
+          "docs-from-code-current",
+          "pydantic-partial-updates"
+        ]
+      },
+      {
+        "query": "Render Kubernetes templates",
+        "first_three": [
+          "helm-generator-current",
+          "support-response-templates",
+          "azure-pipelines-generator"
+        ]
+      },
+      {
+        "query": "Debug Helm defaults",
+        "first_three": [
+          "helm-generator-current",
+          "pydantic-partial-updates",
+          "python-config-precedence"
+        ]
+      },
+      {
+        "query": "Test Helm chart upgrades",
+        "first_three": [
+          "helm-generator-current",
+          "tdd-workflow-current",
+          "genotoxic-current"
+        ]
+      }
+    ]
+  },
+  "helm_linux_amd64_archive_sha256": {
+    "3.22.2": "ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd",
+    "4.3.3": "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
+  },
+  "checks": [
+    "Verified the pinned and compared Git tree identities for 21 catalog resources and the Apache license. Preserved the original instruction bytes.",
+    "Checked both Helm downloads against the SHA-256 values in their release records. Both default webapp lint checks passed. The pinned webapp rendered zero replicas correctly and a changed service target port reached the container. Enabling the undeclared configMap switch triggered a missing include.",
+    "Both Helm versions rendered one replica and true when using default 1 and default true with explicit zero and false in a separate probe.",
+    "Ran strict lint and packaged the new sample. Verified all five packaged files were present by count. For both source and packaged charts, checked repeatability, replica type and value, selector labels, conditional resource references, checksum changes and string message preservation. Five invalid overrides were rejected by the schema in each case.",
+    "Verified direct and library preflight and all portable packages together. Five exploratory queries ranked this guide first. Queries were designed after reading the guidance."
+  ],
+  "scope": "Local rendering and packaging only. No cluster deployment, upgrade, controller validation or independent model measurement."
+}

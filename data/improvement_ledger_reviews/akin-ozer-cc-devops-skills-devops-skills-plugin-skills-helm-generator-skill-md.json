@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "942d23e71c269927bb66565654af3bb3e3ac1c0ddfe3b5a72d4ff5b778e99dd3",
+    "skill_file_sha256": "71e7bf30488a8712faaf8e0b9576f349dafd3b56b4cdd5e776691f73a65f6df0"
+  },
+  "base_phases_sha256": "cb15ec62b21d18424239264404114853d09ca7b24b9d1c91c2a0e9d15d239521",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/helm-overrides/source.json",
+          "sha256": "ac2574d50b78d42596217d4e59ca0a79a932bc33b55430dbc1ea42f229dd2e71"
+        }
+      ],
+      "scope": "Compared 21 pinned resources with the recorded revision and tested typed overrides on two Helm major versions. No independent agent outcome.",
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".gitignore": {
+          "sha256": "2858c9cf41c2c921d3a3abbd0bacd03c0eb935fa39fe39cd0ba0a3c5726b500a",
+          "status": "reviewed",
+          "review_scope": "Compared removal of editor and temporary file patterns. Git exclusions do not define archive content."
+        },
+        "SKILL.md": {
+          "sha256": "71e7bf30488a8712faaf8e0b9576f349dafd3b56b4cdd5e776691f73a65f6df0",
+          "status": "reviewed",
+          "review_scope": "Checked generator workflow and validation steps. Exercise value overrides and packaged output explicitly."
+        },
+        "assets/.helmignore": {
+          "sha256": "a75fd4b670746ecbca0745f0a780f58f35fc2d5abbce761927df1e106e07abb3",
+          "status": "reviewed",
+          "review_scope": "Reviewed archive exclusions separately from Git rules. Verify the actual packaged member list."
+        },
+        "assets/_helpers-template.tpl": {
+          "sha256": "476c3b20b442e6cdf497b04c08db1df209c4d8f35b629b3732ef64778507d6e0",
+          "status": "reviewed",
+          "review_scope": "Reviewed naming helpers and service account defaults. Preserve caller context inside loops."
+        },
+        "assets/values-schema-template.json": {
+          "sha256": "f4a0be54ebd39bffe706fd9006e65979843d1a389919f0aef3732b1c495ccdd4",
+          "status": "reviewed",
+          "review_scope": "Confirmed replica count permits zero. Separate schema validation from rendering behavior."
+        },
+        "examples/webapp/.helmignore": {
+          "sha256": "a75fd4b670746ecbca0745f0a780f58f35fc2d5abbce761927df1e106e07abb3",
+          "status": "reviewed",
+          "review_scope": "Reviewed exclusion rules for the example chart and distinction from source control exclusions."
+        },
+        "examples/webapp/Chart.yaml": {
+          "sha256": "1bc9603fa8f672385080a3f5e512ad8f88799210b9b4a70a0107fa79d22508ad",
+          "status": "reviewed",
+          "review_scope": "Checked application type and Kubernetes version constraint. Both tested Helm versions linted the default example."
+        },
+        "examples/webapp/templates/NOTES.txt": {
+          "sha256": "db542606442e091ffa9343ced1a2cb91f5d73d232f712cea42574ad384179711",
+          "status": "reviewed",
+          "review_scope": "Reviewed release-specific usage output. Avoid treating notes as deployment verification."
+        },
+        "examples/webapp/templates/_helpers.tpl": {
+          "sha256": "7231aac406b4ed9ec26720538f39c5f7f2c44f433bcf445b7a2ffac292923092",
+          "status": "reviewed",
+          "review_scope": "Reviewed name truncation and stable selector helpers across chart upgrades."
+        },
+        "examples/webapp/templates/deployment.yaml": {
+          "sha256": "8170f593610ce2b3e8352174c30186a5c5ae9c888c0850253782e91200dac5f2",
+          "status": "reviewed",
+          "review_scope": "Verified zero replicas and an overridden target port render correctly. Enabling the undeclared configMap switch references an absent template."
+        },
+        "examples/webapp/templates/hpa.yaml": {
+          "sha256": "6067646b9436ce848ad3f81fad2fa8130c6c383eaf94e61e3acde1d609898a74",
+          "status": "reviewed",
+          "review_scope": "Reviewed autoscaling conditions alongside fixed replica ownership and lower bounds."
+        },
+        "examples/webapp/templates/ingress.yaml": {
+          "sha256": "68bf8bc33fdba3a021270f067d6be26880c82b3a2f9a0b5be3f828cdc4cff9ef",
+          "status": "reviewed",
+          "review_scope": "Reviewed service port references and root context inside ingress routes."
+        },
+        "examples/webapp/templates/service.yaml": {
+          "sha256": "ca221646e3bb849ecb6c076d4480b976190beececfbfaed28b59c82124186290",
+          "status": "reviewed",
+          "review_scope": "Checked the named target port against the generated deployment container port."
+        },
+        "examples/webapp/templates/serviceaccount.yaml": {
+          "sha256": "74b42c7889f099ac5b4c7a860daf789fd138aa0ba306249fcd703815a1f553e7",
+          "status": "reviewed",
+          "review_scope": "Reviewed optional service account creation and consumers."
+        },
+        "examples/webapp/values.yaml": {
+          "sha256": "24d4b5458c24756bd0935d35adb71624a877a941f9db1aac10d82042efde688a",
+          "status": "reviewed",
+          "review_scope": "Reviewed default replica count, service target port and optional configuration structure."
+        },
+        "references/crd_patterns.md": {
+          "sha256": "ceab5e60d6dd83e15657ee0ea068b0ab6491268829bf275c7b2249aac855d8ea",
+          "status": "reviewed",
+          "review_scope": "Reviewed custom resource examples. Distinguish controller availability from local rendering."
+        },
+        "references/helm_template_functions.md": {
+          "sha256": "56dd200ee6554a6c7472bda35722609a5d010a4484988a514740be4049bcc9b8",
+          "status": "reviewed",
+          "review_scope": "Reproduced default 1 replacing explicit zero in a minimal chart under Helm 3 and 4."
+        },
+        "references/resource_templates.md": {
+          "sha256": "94e29541be667452005de70e6f97302943102dd53ae74e7eeca16fff4a7b0f18",
+          "status": "reviewed",
+          "review_scope": "Checked fixed replicas, autoscaling bounds and optional resource dependencies."
+        },
+        "scripts/generate_chart_structure.sh": {
+          "sha256": "536e3654409e433dcab81fab239101d9d81c55e620bac0e45f79f6fb09e6e2e2",
+          "status": "reviewed",
+          "review_scope": "Reviewed scaffold generation and overwrite prompting. Keep existing chart inputs intact during verification."
+        },
+        "scripts/generate_standard_helpers.sh": {
+          "sha256": "f3edda3b8b2219fb00ccabd052be6fbbb007c1ea538194bee971c7b499a85f68",
+          "status": "reviewed",
+          "review_scope": "Reviewed helper replacement and force behavior. Compare rendered names before changing templates."
+        },
+        "tests/test_generate_chart_structure.sh": {
+          "sha256": "fba6b4a21aafb51c4a0de88cbb560b8835f8ac0a2a29b867e3af0c7646126df4",
+          "status": "reviewed",
+          "review_scope": "Recorded the upstream generator test identity only. Excluded its contents from the new exercises and scoring."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/helm-generator-current/SKILL.md",
+          "sha256": "204fa618c732f50659ea352e571a368025b0e97bd97b3357b4b5a0d56712cc80"
+        },
+        {
+          "path": "included/improved/skills/helm-generator-current/references/render.md",
+          "sha256": "916e28fade51c4f4dda61019cc4e593a2084f5c93770aada6c047b0549115e42"
+        },
+        {
+          "path": "included/improved/skills/helm-generator-current/references/sample/Chart.yaml",
+          "sha256": "f7f80baa80c066ef3d0bcea9f334d7a88a91131daf84a21f413e338aac59e7d2"
+        },
+        {
+          "path": "included/improved/skills/helm-generator-current/references/sample/templates/configmap.yaml",
+          "sha256": "b6a47fbca701f633285515e4928014baf42e27ddfe2926a7e7a124648d061b0c"
+        },
+        {
+          "path": "included/improved/skills/helm-generator-current/references/sample/templates/deployment.yaml",
+          "sha256": "f019e99f433c9cc8871993fc7e7d0c493f9de9ab57a042818b67b3b8b5bc7036"
+        },
+        {
+          "path": "included/improved/skills/helm-generator-current/references/sample/values.schema.json",
+          "sha256": "93db5431511d4a84689bd1db293a05ff06f32b598dcc23725d10cc5b1b739bce"
+        },
+        {
+          "path": "included/improved/skills/helm-generator-current/references/sample/values.yaml",
+          "sha256": "042fb5f648a0cff598f905c3344e5f183a8eba137d1c38a3106ef8b8990b5eb4"
+        }
+      ],
+      "open_work": [
+        "Evaluate chart rendering and upgrade behavior on independent applications."
+      ]
+    }
+  }
+}

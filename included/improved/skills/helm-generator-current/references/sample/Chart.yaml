@@ -1,0 +1,5 @@
+apiVersion: v2
+name: sample
+description: Offline rendering exercise for explicit overrides and optional configuration
+type: application
+version: 0.1.0
