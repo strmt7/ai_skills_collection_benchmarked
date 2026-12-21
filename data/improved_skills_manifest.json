@@ -2174,6 +2174,32 @@
       "source_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
       "source_file_sha256": "7d9004b9a874a9bdbb6025fd7cdd0b416b9e25b7ecfc8fca7bc7852392a7fb05",
       "source_url": "https://github.com/affaan-m/ECC/blob/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/exa-search/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+      "original_path": "included/improved/skills/mcp-server-patterns-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "a740cb21444aec71800aafb94beedc4045c0ad33f20dee1f5f3acd567a300a8d",
+      "overlay_path": "included/improved/skills/mcp-server-patterns-current",
+      "overlay_sha256": "b075587c30555e513b53ee86f68e71e329f13269deda68e4417d393df3eb7961",
+      "package_file_sha256": {
+        "example/check.mts": "ab20804365f428d8485c0cf1ca330cd7e622fbf26d5c09a5a23ea29e6e5746e2",
+        "example/package-lock.json": "daa92342037e901d3d7dd4ed42e52216a62721c581a5e11705a313c00a771b99",
+        "example/package.json": "ab8304630c3b56dd3150033d102139b5e1acbdcb9d7859bab8e4e43e8663849f",
+        "example/README.md": "767abcce7fd936464d1097b1bd7bd593395ed177a758c72129d9d085631cc773",
+        "example/server.mts": "4b3bd14d3bcde516dd409522b57f8c282b4cf92a7ae4d95311e3ab9ec5bb7db1",
+        "example/stdio.mts": "df55efef43fe3f6e12a135d72ca72c4eb33d85049fe17c3605a4ea57069cb9a2",
+        "example/tsconfig.json": "4f68feaa4ab760e5c0befb73a28d4a6999b2a52b7d5c291747c9bea741bd8805",
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "provenance/original-SKILL.md": "a740cb21444aec71800aafb94beedc4045c0ad33f20dee1f5f3acd567a300a8d",
+        "SKILL.md": "b075587c30555e513b53ee86f68e71e329f13269deda68e4417d393df3eb7961"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "affaan-m-everything-claude-code-agents-skills-mcp-server-patterns-skill-md",
+      "source_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "source_file_sha256": "a740cb21444aec71800aafb94beedc4045c0ad33f20dee1f5f3acd567a300a8d",
+      "source_url": "https://github.com/affaan-m/ECC/blob/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/mcp-server-patterns/SKILL.md"
     }
   ]
 }

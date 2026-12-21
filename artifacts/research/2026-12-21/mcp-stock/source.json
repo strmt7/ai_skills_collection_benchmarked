@@ -1,0 +1,57 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/mcp-server-patterns",
+  "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "unchanged_git_blobs": {
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed",
+    "SKILL.md": "a73ae625f1091270fa61f12788858e3525309fbf",
+    "agents/openai.yaml": "97a94adebce2c2c295031010e549da0beeb789b0"
+  },
+  "example": {
+    "check.mts": "ab20804365f428d8485c0cf1ca330cd7e622fbf26d5c09a5a23ea29e6e5746e2",
+    "package-lock.json": "daa92342037e901d3d7dd4ed42e52216a62721c581a5e11705a313c00a771b99",
+    "package.json": "ab8304630c3b56dd3150033d102139b5e1acbdcb9d7859bab8e4e43e8663849f",
+    "server.mts": "4b3bd14d3bcde516dd409522b57f8c282b4cf92a7ae4d95311e3ab9ec5bb7db1",
+    "stdio.mts": "df55efef43fe3f6e12a135d72ca72c4eb33d85049fe17c3605a4ea57069cb9a2",
+    "tsconfig.json": "4f68feaa4ab760e5c0befb73a28d4a6999b2a52b7d5c291747c9bea741bd8805"
+  },
+  "faults": [
+    {
+      "label": "zero",
+      "original": "units === undefined",
+      "replacement": "!units"
+    },
+    {
+      "label": "unexpected",
+      "original": "z.strictObject",
+      "replacement": "z.object"
+    },
+    {
+      "label": "wire",
+      "original": "JSON.stringify(stock)",
+      "replacement": "JSON.stringify({sku})"
+    },
+    {
+      "label": "resource",
+      "original": "[...counts.keys()]",
+      "replacement": "[\"book\"]"
+    },
+    {
+      "label": "prompt",
+      "original": "Look up stock for",
+      "replacement": "Find"
+    },
+    {
+      "label": "payload",
+      "original": "structuredContent: stock",
+      "replacement": "structuredContent: { sku, units: -1 }"
+    },
+    {
+      "label": "stdout",
+      "original": "const units = counts.get(sku);",
+      "replacement": "console.log(\"extra\"); const units = counts.get(sku);"
+    }
+  ],
+  "scope": "Run the client against the clean server, then apply each single replacement to a fresh copy of server.mts. All seven faulty variants failed with an assertion in the client on Windows and Linux. The clean server passed on both. No network service or model was evaluated."
+}

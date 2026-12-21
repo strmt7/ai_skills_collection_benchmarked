@@ -1,0 +1,53 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/mcp-stock/source.json",
+          "sha256": "2056ccdacd3fcc26a1137969ebcfbb32c09cf8b7064191b47b8608564a14a93d"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "a740cb21444aec71800aafb94beedc4045c0ad33f20dee1f5f3acd567a300a8d",
+          "status": "reviewed",
+          "review_scope": "Read the transport and registration advice, validation and retry rules and setup snippet. The original constructs a server but leaves the registration signatures and lifecycle to the reader. The revision exercises an actual process boundary with a pinned SDK."
+        },
+        "agents/openai.yaml": {
+          "sha256": "ffde209a180b2c00ef3c356f3f4d7b8b187ce1f040da5176d23151d48abda599",
+          "status": "reviewed",
+          "review_scope": "Checked the original client display name, color, prompt, activation setting and skill alias against the pinned source. The portable revision declares its own name and description."
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/mcp-server-patterns-current/SKILL.md",
+          "sha256": "b075587c30555e513b53ee86f68e71e329f13269deda68e4417d393df3eb7961"
+        },
+        {
+          "path": "included/improved/skills/mcp-server-patterns-current/example/README.md",
+          "sha256": "767abcce7fd936464d1097b1bd7bd593395ed177a758c72129d9d085631cc773"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/mcp-stock/source.json",
+          "sha256": "2056ccdacd3fcc26a1137969ebcfbb32c09cf8b7064191b47b8608564a14a93d"
+        }
+      ],
+      "open_work": [
+        "Qualify Streamable HTTP with a compatible remote client and evaluate independent implementation tasks against both controls."
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "99e465adde71158d3b2c1422ad7e6c9a1615660f4fb299e6f57f8b685d044f60",
+    "skill_file_sha256": "a740cb21444aec71800aafb94beedc4045c0ad33f20dee1f5f3acd567a300a8d"
+  }
+}

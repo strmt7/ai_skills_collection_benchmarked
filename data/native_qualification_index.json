@@ -4371,7 +4371,6 @@
         "artifacts/research/2026-12-21/research-guides/deep-research.json",
         "artifacts/research/2026-12-21/research-guides/exa-search.json",
         "artifacts/research/2026-12-21/research-guides/market-research.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-deep-research-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-exa-search-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-market-research-skill-md.json",
@@ -4388,7 +4387,29 @@
         "included/improved/skills/market-research-current/provenance/original-SKILL.md",
         "included/improved/skills/market-research-current/references/sizing.md"
       ]
+    },
+    {
+      "id": "mcp-stock",
+      "review": {
+        "path": "artifacts/research/2026-12-21/mcp-stock/review.json",
+        "sha256": "bf0f92802f0c753520c62b2f51da800f93f66cf2d3e78a160d3056813a15693b"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/mcp-stock/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-mcp-server-patterns-skill-md.json",
+        "included/improved/skills/mcp-server-patterns-current/LICENSE",
+        "included/improved/skills/mcp-server-patterns-current/SKILL.md",
+        "included/improved/skills/mcp-server-patterns-current/example/README.md",
+        "included/improved/skills/mcp-server-patterns-current/example/check.mts",
+        "included/improved/skills/mcp-server-patterns-current/example/package-lock.json",
+        "included/improved/skills/mcp-server-patterns-current/example/package.json",
+        "included/improved/skills/mcp-server-patterns-current/example/server.mts",
+        "included/improved/skills/mcp-server-patterns-current/example/stdio.mts",
+        "included/improved/skills/mcp-server-patterns-current/example/tsconfig.json",
+        "included/improved/skills/mcp-server-patterns-current/provenance/original-SKILL.md"
+      ]
     }
   ],
-  "history_sha256": "2033258d0f55cf27b623b07695caa7e07245eb6fcd64c2e7e91be6058193c8e0"
+  "history_sha256": "479f5d8d8de2ddc44f11f9f5d6d4e2144dcb799662110d95f09a37274ff70315"
 }

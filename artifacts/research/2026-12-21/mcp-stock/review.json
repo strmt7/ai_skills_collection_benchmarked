@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/mcp-stock/source.json",
+      "sha256": "2056ccdacd3fcc26a1137969ebcfbb32c09cf8b7064191b47b8608564a14a93d"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "c35e6d9cd6373b4dbfce9787bdb87b3e77fffe1721e359ccd6101c39e0673424"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-mcp-server-patterns-skill-md.json",
+      "sha256": "dbaabb3dbd97e3cf03af928d0ec234e945a8a47dc27bfab642c8378b8f0ecff1"
+    },
+    {
+      "path": "included/improved/skills/mcp-server-patterns-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/mcp-server-patterns-current/SKILL.md",
+      "sha256": "b075587c30555e513b53ee86f68e71e329f13269deda68e4417d393df3eb7961"
+    },
+    {
+      "path": "included/improved/skills/mcp-server-patterns-current/example/README.md",
+      "sha256": "767abcce7fd936464d1097b1bd7bd593395ed177a758c72129d9d085631cc773"
+    },
+    {
+      "path": "included/improved/skills/mcp-server-patterns-current/example/check.mts",
+      "sha256": "ab20804365f428d8485c0cf1ca330cd7e622fbf26d5c09a5a23ea29e6e5746e2"
+    },
+    {
+      "path": "included/improved/skills/mcp-server-patterns-current/example/package-lock.json",
+      "sha256": "daa92342037e901d3d7dd4ed42e52216a62721c581a5e11705a313c00a771b99"
+    },
+    {
+      "path": "included/improved/skills/mcp-server-patterns-current/example/package.json",
+      "sha256": "ab8304630c3b56dd3150033d102139b5e1acbdcb9d7859bab8e4e43e8663849f"
+    },
+    {
+      "path": "included/improved/skills/mcp-server-patterns-current/example/server.mts",
+      "sha256": "4b3bd14d3bcde516dd409522b57f8c282b4cf92a7ae4d95311e3ab9ec5bb7db1"
+    },
+    {
+      "path": "included/improved/skills/mcp-server-patterns-current/example/stdio.mts",
+      "sha256": "df55efef43fe3f6e12a135d72ca72c4eb33d85049fe17c3605a4ea57069cb9a2"
+    },
+    {
+      "path": "included/improved/skills/mcp-server-patterns-current/example/tsconfig.json",
+      "sha256": "4f68feaa4ab760e5c0befb73a28d4a6999b2a52b7d5c291747c9bea741bd8805"
+    },
+    {
+      "path": "included/improved/skills/mcp-server-patterns-current/provenance/original-SKILL.md",
+      "sha256": "a740cb21444aec71800aafb94beedc4045c0ad33f20dee1f5f3acd567a300a8d"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "5242adb02f105e76d2130ad6ce0d11d87e4d52d9",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 104,
+    "files": 674,
+    "queries": [
+      {
+        "query": "Build a TypeScript MCP server with tools and resources",
+        "first_three": [
+          "mcp-server-patterns-current",
+          "mcp-builder-current",
+          "exa-search-current"
+        ]
+      },
+      {
+        "query": "Test stdio client discovery and invocation",
+        "first_three": [
+          "mcp-server-patterns-current",
+          "mcp-builder-current",
+          "support-proposal-review"
+        ]
+      },
+      {
+        "query": "Debug a prompt registration in a local server",
+        "first_three": [
+          "mcp-server-patterns-current",
+          "azure-blob-download",
+          "webapp-testing-current"
+        ]
+      }
+    ]
+  },
+  "runtime": {
+    "platforms": [
+      "Windows x64",
+      "Linux x64"
+    ],
+    "node": "26.13.1",
+    "npm": "12.2.3",
+    "dependencies": {
+      "@modelcontextprotocol/sdk": "1.32.3",
+      "zod": "4.6.7"
+    },
+    "dev_dependencies": {
+      "@types/node": "26.6.12",
+      "typescript": "7.1.2"
+    },
+    "checks": "Clean installation with lifecycle scripts disabled and strict peer and engine checks. Dependency tree, strict TypeScript compilation, client discovery, resource read, prompt rendering, invalid input and stock results passed on both platforms. All seven single edits in source.json produced assertion failures on both platforms."
+  },
+  "independent_check": "A separate Windows client exchanged ten JSON-RPC requests over stdio using protocol 2025-11-25. Checked initialization, tool schemas, five stock lookups, an unknown resource, invalid prompt arguments and a final ping. Closing stdin produced exit zero within ten seconds with no extra stdout or stderr.",
+  "scope": "The guide passed both direct and library preflight. The aggregate file count covers direct preflight for all portable skills. The listed searches were chosen after reading the guide. These checks do not qualify remote transport, independent model behavior or retrieval quality."
+}
