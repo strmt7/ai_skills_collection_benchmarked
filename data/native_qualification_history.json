@@ -5460,6 +5460,7 @@
         "tests/test_skill_contract_examples.py",
         "tests/test_skill_inventory.py",
         "tests/test_windows_baseline.py",
+        "tools/_paired_interval.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/plan_paired_task_power.py",
         "tools/qualify_skill_inventory.py"
@@ -5767,6 +5768,7 @@
       "superseded_sources": [
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_plan_paired_task_power.py",
+        "tools/_paired_interval.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/plan_paired_task_power.py"
       ]
@@ -5780,6 +5782,7 @@
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_plan_paired_task_power.py",
+        "tools/_paired_interval.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/plan_paired_task_power.py"
       ]
@@ -5852,6 +5855,7 @@
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_plan_paired_task_power.py",
+        "tools/_paired_interval.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/plan_paired_task_power.py"
       ]
@@ -6272,6 +6276,7 @@
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_plan_paired_task_power.py",
+        "tools/_paired_interval.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/plan_paired_task_power.py"
       ]
@@ -6335,6 +6340,7 @@
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_plan_paired_task_power.py",
+        "tools/_paired_interval.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/plan_paired_task_power.py"
       ]
@@ -7203,7 +7209,8 @@
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_audit_trial_partitions.py",
         "tools/analyze_paired_task_outcomes.py",
-        "tools/audit_trial_partitions.py"
+        "tools/audit_trial_partitions.py",
+        "tools/plan_paired_task_power.py"
       ]
     },
     {
@@ -7418,7 +7425,9 @@
       },
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
         "tools/_trial_report_cli.py",
+        "tools/analyze_paired_task_outcomes.py",
         "tools/summarize_multi_task_trials.py"
       ]
     },
@@ -7584,6 +7593,15 @@
       },
       "superseded_sources": [
         "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/token-limited-passes/review.json",
+        "sha256": "3c76384acc419bf30e6b50dc1259dc6cb4c4dee7452db4810c495941d77dd2f2"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md"
       ]
     }
   ]

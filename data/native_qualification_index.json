@@ -2464,7 +2464,6 @@
         "tests/test_offline_checks.py",
         "tests/test_servicebus_delivery.py",
         "tests/test_summarize_agent_trials.py",
-        "tools/_paired_interval.py",
         "tools/report_development_plan.py"
       ]
     },
@@ -4342,8 +4341,7 @@
         "sha256": "74147fe537635a8b7c17494087fe74c9595af37ca6d918abbadb99de848e9dc2"
       },
       "sources": [
-        "tests/test_plan_paired_task_power.py",
-        "tools/plan_paired_task_power.py"
+        "tests/test_plan_paired_task_power.py"
       ]
     },
     {
@@ -4487,9 +4485,7 @@
         "sha256": "64875e6a636bfc2d572d838b28a47ca1be7821ca29b7d98c56b8d219a7b142c8"
       },
       "sources": [
-        "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_trial_report_privacy.py",
-        "tools/analyze_paired_task_outcomes.py",
         "tools/summarize_agent_trials.py"
       ]
     },
@@ -4622,7 +4618,6 @@
         "sha256": "3c76384acc419bf30e6b50dc1259dc6cb4c4dee7452db4810c495941d77dd2f2"
       },
       "sources": [
-        "docs/agent-trial-protocol.md",
         "tests/test_summarize_multi_task_trials.py",
         "tools/_trial_report_cli.py",
         "tools/summarize_multi_task_trials.py"
@@ -4810,7 +4805,21 @@
         "included/improved/skills/ansible-validator-current/references/validation.md",
         "tests/skill_sdk_replay.py"
       ]
+    },
+    {
+      "id": "paired-outcome-sensitivity",
+      "review": {
+        "path": "artifacts/research/2026-12-21/paired-outcome-sensitivity/review.json",
+        "sha256": "a63412e0c7f44bc12b338185c09f3a640168c67f361da44efff6171244ddabfb"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tools/_paired_interval.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/plan_paired_task_power.py"
+      ]
     }
   ],
-  "history_sha256": "70a0f9654f7e8a5c85d84bee4aba315ea374639270237626a38a494cf890119d"
+  "history_sha256": "a7fc085b7648cb5db70464e0823e25d87403a966e2f981131b4786ce34ca8cd1"
 }

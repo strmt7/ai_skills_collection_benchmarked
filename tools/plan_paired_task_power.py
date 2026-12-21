@@ -14,7 +14,7 @@ from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from itertools import accumulate
 
-from _paired_interval import INTERVAL_GRID, binomial_upper
+from _paired_interval import binomial_upper
 
 
 def _decimal_probability_error(value: object) -> str | None:
@@ -245,35 +245,10 @@ def _probabilities(
     return min(1.0, math.fsum(contributions)), min(1.0, math.fsum(favorable))
 
 
-def _endpoint_hint(n: int, k: int, tail: float) -> int:
-    """Locate a likely grid point cheaply. The exact test verifies both neighbors."""
-    low, high = 0, INTERVAL_GRID
-    log_coefficient = math.log(math.comb(n, k))
-    while low + 1 < high:
-        middle = (low + high) // 2
-        p = middle / INTERVAL_GRID
-        if p <= k / n:
-            low = middle
-            continue
-        # Sum from the largest term down. Stop once the tail is already too large.
-        term = math.exp(log_coefficient + k * math.log(p) + (n - k) * math.log1p(-p))
-        total = term
-        for i in range(k, 0, -1):
-            if total > tail or not term:
-                break
-            term *= i * (1 - p) / ((n - i + 1) * p)
-            total += term
-        if total <= tail:
-            high = middle
-        else:
-            low = middle
-    return high
-
-
 def _margin_limits(n: int, adjusted_alpha: Fraction, margin: Fraction) -> list[int]:
     """Largest qualifying loss count for each win count, or -1 if impossible."""
     tail = adjusted_alpha / 4
-    bounds = [binomial_upper(k, n, tail, proposal=_endpoint_hint(n, k, float(tail))) for k in range(n)]
+    bounds = [binomial_upper(k, n, tail) for k in range(n)]
     bounds.append(Fraction(1))
     # The analyzer requires 1 - upper(n - wins) - upper(losses) > margin.
     # The left insertion point excludes equality. Ties still count toward n.

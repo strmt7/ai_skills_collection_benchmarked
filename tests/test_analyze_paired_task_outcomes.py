@@ -732,3 +732,57 @@ def test_missing_snapshots_do_not_turn_a_positive_gain_into_a_robust_decision():
     assert result["favorable_and_margin"] is True
     assert result["snapshot_sensitivity"]["lower"] == {"numerator": 9, "denominator": 20}
     assert result["snapshot_sensitivity"]["combined_decision_stability"] == "sometimes"
+
+
+@pytest.mark.parametrize("alternative", ["greater", "two-sided"])
+@pytest.mark.parametrize("minimum", ["0", ".75"])
+def test_decision_distance_matches_all_task_replacements(alternative, minimum):
+    """Enumerate every reassignment of win, loss or tie on an eight-task roster."""
+    plan = analysis_plan(
+        schema_version=3,
+        minimum_population_gain=".01",
+        minimum_observed_gain=minimum,
+        family_alpha=".6",
+        family_comparisons=1,
+        alternative=alternative,
+    )
+    passed, failed = "task_passed", "task_failed"
+    outcomes = [(failed, passed), (passed, failed), (passed, passed)]
+    reports = {}
+    for wins in range(9):
+        for losses in range(9 - wins):
+            pairs = [outcomes[0]] * wins + [outcomes[1]] * losses + [outcomes[2]] * (8 - wins - losses)
+            reports[wins, losses] = target.analyze(task_report(pairs), plan)
+    failing = [
+        row
+        for row in itertools.product(range(3), repeat=8)
+        if not reports[row.count(0), row.count(1)]["favorable_and_margin"]
+    ]
+    distances = set()
+    for (wins, losses), report in reports.items():
+        expected = 0
+        if report["favorable_and_margin"]:
+            original = (0,) * wins + (1,) * losses + (2,) * (8 - wins - losses)
+            expected = min(sum(a != b for a, b in zip(original, row, strict=True)) for row in failing)
+        assert report["minimum_task_replacements_to_fail"] == expected
+        distances.add(expected)
+    assert {0, 1, 2} <= distances
+
+
+@pytest.mark.parametrize("ties", [0, 10, 11])
+def test_shared_roster_failure_distance_uses_weaker_comparison(ties):
+    report = three_arm_report([(True, False, i < ties) for i in range(40)])
+    plan = analysis_plan(
+        schema_version=3, minimum_population_gain=".05", minimum_observed_gain=".75", second_baseline="karpathy"
+    )
+    result = target.analyze(report, plan)
+    expected = {0: 6, 10: 1, 11: 0}[ties]
+    assert result["minimum_task_replacements_to_fail_either"] == expected
+    assert result["comparisons"][0]["minimum_task_replacements_to_fail"] == 6
+    assert result["comparisons"][1]["minimum_task_replacements_to_fail"] == expected
+
+
+def test_replacement_diagnostic_requires_a_combined_decision():
+    report = task_report([("task_failed", "task_passed")] * 40)
+    for plan in (analysis_plan(), analysis_plan(schema_version=2, minimum_population_gain=".01")):
+        assert "minimum_task_replacements_to_fail" not in target.analyze(report, plan)

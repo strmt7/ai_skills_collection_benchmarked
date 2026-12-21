@@ -10,8 +10,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from bisect import bisect_left
 from collections import Counter
-from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
@@ -199,12 +199,16 @@ def paired_difference_interval(
     # Four one-sided binomial bounds per comparison; the union bound controls
     # the full declared family without requiring win/loss independence.
     tail = family_alpha / (4 * family_size)
-    bounds = {count: _binomial_upper(count, n, tail) for count in dict.fromkeys((wins, losses, n - wins, n - losses))}
-    win_upper = bounds[wins]
-    loss_upper = bounds[losses]
-    win_lower = 1 - bounds[n - wins]
-    loss_lower = 1 - bounds[n - losses]
-    return win_lower - loss_upper, win_upper - loss_lower
+    bounds: dict[int, Fraction] = {}
+    return _difference_lower(wins, losses, n, tail, bounds), -_difference_lower(losses, wins, n, tail, bounds)
+
+
+def _difference_lower(wins: int, losses: int, n: int, tail: Fraction, bounds: dict[int, Fraction]) -> Fraction:
+    """Reuse exact endpoints across both directions of the same interval."""
+    for count in (losses, n - wins):
+        if count not in bounds:
+            bounds[count] = _binomial_upper(count, n, tail)
+    return 1 - bounds[n - wins] - bounds[losses]
 
 
 def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
@@ -296,6 +300,11 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
         result["both_lower_bounds_exceed_margin"] = all(pair["familywise_lower_bound_exceeds_margin"] for pair in pairs)
         if minimum is not None:
             result["both_favorable_and_margin"] = all(pair["favorable_and_margin"] for pair in pairs)
+            # Changing a shared task can overturn either comparison. Breaking
+            # their conjunction only requires breaking the more fragile one.
+            result["minimum_task_replacements_to_fail_either"] = min(
+                pair["minimum_task_replacements_to_fail"] for pair in pairs
+            )
     return result
 
 
@@ -351,21 +360,6 @@ def _joint_outcomes(tasks: list[_MatchedTask], conditions: list[str]) -> list[di
     ]
 
 
-@dataclass(frozen=True)
-class _PairDecision:
-    gain: Fraction
-    p_value: Fraction
-    adjusted: Fraction
-    lower: Fraction
-    upper: Fraction
-    favorable: bool
-    exceeds_margin: bool
-
-    @property
-    def combined(self) -> bool:
-        return self.favorable and self.exceeds_margin
-
-
 def _comparison(
     tasks: list[_MatchedTask],
     plan: dict[str, Any],
@@ -404,31 +398,43 @@ def _comparison(
     matched_net = net_by_snapshot["same"]
     wins, losses = outcomes["candidate_only_passed"], outcomes["baseline_only_passed"]
 
-    def decide(win_count: int, loss_count: int) -> _PairDecision:
-        gain = Fraction(win_count - loss_count, len(tasks))
-        p_value = exact_p_value(win_count, loss_count, plan["alternative"])
-        adjusted = min(Fraction(1), p_value * plan["family_comparisons"])
-        lower, upper = paired_difference_interval(win_count, loss_count, len(tasks), alpha, plan["family_comparisons"])
-        favorable = minimum is not None and adjusted <= alpha and gain > 0 and gain >= minimum
-        return _PairDecision(gain, p_value, adjusted, lower, upper, favorable, margin is not None and lower > margin)
+    n = len(tasks)
+    family = plan["family_comparisons"]
 
-    observed = decide(wins, losses)
+    def test_counts(win_count: int, loss_count: int) -> tuple[Fraction, Fraction, Fraction, bool]:
+        gain = Fraction(win_count - loss_count, n)
+        p_value = exact_p_value(win_count, loss_count, plan["alternative"])
+        adjusted = min(Fraction(1), p_value * family)
+        favorable = minimum is not None and adjusted <= alpha and gain > 0 and gain >= minimum
+        return gain, p_value, adjusted, favorable
+
+    def qualifies(win_count: int, loss_count: int) -> bool:
+        # A hypothetical replacement needs only the lower limit, and only
+        # when both the adjusted test and observed gain already pass.
+        _, _, _, passes_test = test_counts(win_count, loss_count)
+        if margin is None or not passes_test:
+            return False
+        return _difference_lower(win_count, loss_count, n, alpha / (4 * family), {}) > margin
+
+    gain, p_value, adjusted, favorable = test_counts(wins, losses)
+    lower, upper = paired_difference_interval(wins, losses, n, alpha, family)
+    combined = favorable and margin is not None and lower > margin
     result: dict[str, Any] = {
         "baseline": baseline,
         "outcomes": {
             name: outcomes[name]
             for name in ("both_passed", "baseline_only_passed", "candidate_only_passed", "neither_passed")
         },
-        "candidate_minus_baseline_pass_rate": fraction(observed.gain),
+        "candidate_minus_baseline_pass_rate": fraction(gain),
         "familywise_candidate_minus_baseline_interval": {
-            "lower": fraction(observed.lower),
-            "upper": fraction(observed.upper),
+            "lower": fraction(lower),
+            "upper": fraction(upper),
             "confidence_level": fraction(1 - alpha),
             "method": "Bonferroni combination of outward-rounded exact binomial bounds",
         },
-        "exact_conditional_p_value": fraction(observed.p_value),
-        "bonferroni_adjusted_p_value": fraction(observed.adjusted),
-        "reject_equal_discordance_under_assumptions": observed.adjusted <= alpha,
+        "exact_conditional_p_value": fraction(p_value),
+        "bonferroni_adjusted_p_value": fraction(adjusted),
+        "reject_equal_discordance_under_assumptions": adjusted <= alpha,
         "reported_snapshot_pairs": {key: snapshots[key] for key in _SNAPSHOT_GROUPS},
         "snapshot_sensitivity": {
             "net_wins_by_snapshot_pair": {key: net_by_snapshot[key] for key in _SNAPSHOT_GROUPS},
@@ -439,22 +445,30 @@ def _comparison(
         "distinct_reported_snapshot_identifiers": len(identifiers),
     }
     if margin is not None:
-        result["familywise_lower_bound_exceeds_margin"] = observed.exceeds_margin
+        result["familywise_lower_bound_exceeds_margin"] = lower > margin
         if minimum is not None:
-            result["favorable_rejection"] = observed.favorable
-            result["favorable_and_margin"] = observed.combined
+            result["favorable_rejection"] = favorable
+            result["favorable_and_margin"] = combined
+            # For a fixed number of changed tasks, flipping wins directly
+            # to losses minimizes wins and maximizes losses simultaneously.
+            # The first failing count exists by the time all wins are lost.
+            result["minimum_task_replacements_to_fail"] = (
+                1 + bisect_left(range(1, wins + 1), True, key=lambda k: not qualifies(wins - k, losses + k))
+                if combined
+                else 0
+            )
             # Replacing a loss with a tie or a tie with a win can only help the
             # gain and lower endpoint. For a positive gain, neither exact
             # p-value can increase. Only the opposite extreme needs checking.
-            stability = "always" if observed.combined else "never"
+            stability = "always" if combined else "never"
             if uncertain:
                 matched_losses = matched_wins - matched_net
                 extreme = (
-                    decide(matched_wins, matched_losses + uncertain)
-                    if observed.combined
-                    else decide(matched_wins + uncertain, matched_losses)
+                    qualifies(matched_wins, matched_losses + uncertain)
+                    if combined
+                    else qualifies(matched_wins + uncertain, matched_losses)
                 )
-                if extreme.combined != observed.combined:
+                if extreme != combined:
                     stability = "sometimes"
             result["snapshot_sensitivity"]["combined_decision_stability"] = stability
     return result

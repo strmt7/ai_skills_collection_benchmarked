@@ -818,6 +818,22 @@ the population margin strictly. With two controls, check
 `both_favorable_and_margin`. These decisions depend on the sampling and
 grading assumptions above.
 
+For version 3, read `minimum_task_replacements_to_fail` alongside each
+decision. Zero means the combined decision already fails. One means that
+replacing the outcomes of a single task could overturn the result. With two
+controls, `minimum_task_replacements_to_fail_either` is the smaller count.
+A single shared task can affect both comparisons, so do not add the counts.
+
+This sensitivity check holds the roster, sample size and analysis plan fixed.
+It allows both outcomes on a task to change. Replacing a candidate-only pass
+with a baseline-only pass has the largest adverse effect on the gain, the
+lower confidence bound and the favorable test decision. The analyzer searches
+for the first number of such replacements that breaks any required condition.
+For example, with 40 wins in 40 tasks and an observed gain threshold of 0.75,
+five replacements leave a gain of 0.75. Six drop it to 0.70. The other
+conditions may fail sooner. The count measures sensitivity to outcome changes.
+It estimates neither the number of grading errors nor their probability.
+
 The one-sided `greater` alternative tests candidate-only passes against
 baseline-only passes; `two-sided` tests either direction. The output preserves
 the four paired outcomes, observed pass-rate difference, exact p-value and

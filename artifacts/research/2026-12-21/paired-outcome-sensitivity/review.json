@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "b8da0759f8a44fd51fa85920144a1969ea87b7c91886af1e1f92838e077f451a"
+    },
+    {
+      "path": "tests/test_analyze_paired_task_outcomes.py",
+      "sha256": "3516bf107251c0b8eb3bc6f0bc0a7d1c3d01bcad78e127ac79c7a20ccb1b54ab"
+    },
+    {
+      "path": "tools/_paired_interval.py",
+      "sha256": "d2f87db41eb1e17e30a79a7d1797acc4dca0e707dc752a315516b5f461805d6e"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "sha256": "34c30c523eeafcca8a4efc4bd60dcfa2c0e2b940983edf7ea68a279684841894"
+    },
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "sha256": "e5c23a3a57b0bf1d30ed0b54116a445ad845da62a9f4b2accda8229c3ae11001"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "e8209ce31e5439d65199d41773b99752044fa8f8",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the minimum task replacement count by enumerating every win, loss and tie assignment on eight tasks under two alternatives and two observed gain thresholds. Covered inclusive equality and the weaker comparison on a shared 40-task roster.",
+    "Compared every pre-existing report field against the parent analyzer on 120 synthetic three-condition rosters with missing, matching and mismatched snapshot metadata. The results agreed. Checked additional rosters of 100 and 1000 tasks.",
+    "Passed 278 paired analysis, power planning, usage and report privacy tests. Ruff and mypy passed on the four modified Python modules."
+  ],
+  "scope": "Deterministic analysis of synthetic inputs and existing fixtures. No new model trials or evidence of model superiority."
+}
