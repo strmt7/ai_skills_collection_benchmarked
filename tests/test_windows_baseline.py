@@ -76,6 +76,11 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
         "empty",
         *malformed,
         "capture-native",
+        "capture-rpc",
+        "capture-rpc-denied",
+        "capture-rpc-both",
+        "capture-rpc-malformed",
+        "capture-rpc-unknown",
         "capture-text",
         "capture-overflow",
         "capture-boolean",
@@ -153,6 +158,15 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
             assert not (tmp_path / f"discovered-{case}").exists()
         if case == "capture-native":
             assert b"Native command exit 0xC0000142" in output and b"Discovery was not run" in output
+        elif case in {"capture-rpc", "capture-rpc-denied", "capture-rpc-unknown"}:
+            category = {
+                "capture-rpc": b"internal error",
+                "capture-rpc-denied": b"access denied",
+                "capture-rpc-unknown": b"unclassified",
+            }[case]
+            diagnostic = b"Native command RPC failure (" + category + b")"
+            assert diagnostic in output and diagnostic in process.stdout and b"Discovery was not run" in output
+            assert b"4294967295" not in process.stdout + process.stderr + output
         elif case == "capture-other":
             assert b"Failed context checks 1" in output and b"Native command exit" not in output
         elif case in {"empty", "outside", "disabled"}:

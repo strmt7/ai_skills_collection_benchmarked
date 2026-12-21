@@ -190,3 +190,21 @@ def test_failed_diagnostic_stream_creation_closes_the_descriptor(tmp_path, monke
     assert len(opened) == 1
     with pytest.raises(OSError):
         os.fstat(opened[0])
+
+
+@pytest.mark.parametrize("structured", [False, True])
+def test_console_withholds_metadata_while_local_json_retains_evidence(monkeypatch, capsys, structured):
+    """Scanner redaction does not cover filenames, identities or surrounding text."""
+    report = b"Finding: REDACTED private-context\nFile: private-file\nAuthor: private-author\n"
+    record = outcome(code=1, stderr=b"10:32PM WRN leaks found: 1\n", stdout=report)
+    monkeypatch.setattr(gate, "_run", lambda command: record)
+    args = ["--git", __file__, "--gitleaks", __file__, "--gitleaks-sha256", "a" * 64]
+    if structured:
+        args.append("--json")
+    assert gate.main(args) == 1
+    console = capsys.readouterr()
+    if structured:
+        assert json.loads(console.out)["redacted_output"] == report.decode()
+    else:
+        assert not console.out
+        assert console.err == "Gitleaks history scan: findings (1)\n"

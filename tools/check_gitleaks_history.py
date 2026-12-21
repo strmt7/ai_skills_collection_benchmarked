@@ -174,7 +174,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--git", required=True, type=Path)
     parser.add_argument("--repository", type=Path, default=ROOT)
     parser.add_argument("--diagnostics", type=Path)
-    parser.add_argument("--json", action="store_true")
+    parser.add_argument(
+        "--json", action="store_true", help="Include redacted scanner evidence for private local analysis only"
+    )
     return parser
 
 
@@ -191,9 +193,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(result, ensure_ascii=False))
     else:
-        if result.get("redacted_output"):
-            print(result["redacted_output"], end="")
-        print("Gitleaks history scan: " + result["reason"], file=sys.stderr)
+        # Redaction covers matched values, not surrounding text or commit metadata.
+        count = f" ({result['findings']})" if "findings" in result else ""
+        print("Gitleaks history scan: " + result["reason"] + count, file=sys.stderr)
         if result.get("error"):
             print(result["error"], file=sys.stderr)
         if result.get("termination_reason"):

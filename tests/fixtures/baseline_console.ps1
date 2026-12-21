@@ -22,7 +22,15 @@ if ($args[1] -eq 'tools/qualify_trial_context.py') {
         if ($env:CASE -eq 'capture-boolean') { $code=$false }
         $dir = New-Item -ItemType Directory -Path (Join-Path $out 'native-command')
         $file = Join-Path $dir.FullName 'observations.json'
-        @{command=@{result=@{exitCode=$code;stderr='private-host'}}} | ConvertTo-Json -Depth 4 | Set-Content $file
+        $command = @{result=@{exitCode=$code;stderr='private-host'}}
+        if ($env:CASE -like 'capture-rpc*') {
+            $command = @{error=@{code=-32603;message='private-host';data='private-host'}}
+            if ($env:CASE -eq 'capture-rpc-denied') { $command.error.message='private-host (os error 5)' }
+            if ($env:CASE -eq 'capture-rpc-both') { $command.result=@{exitCode=0} }
+            if ($env:CASE -eq 'capture-rpc-malformed') { $command.error.message=@('private-host') }
+            if ($env:CASE -eq 'capture-rpc-unknown') { $command.error.code=4294967295L }
+        }
+        @{command=$command} | ConvertTo-Json -Depth 5 | Set-Content $file
         if ($env:CASE -eq 'capture-malformed') { 'private-host' | Set-Content $file }
         $context.evidence_sha256=@{'native-command/observations.json'=(Get-FileHash $file).Hash.ToLowerInvariant()}
         if ($env:CASE -eq 'capture-drift') { Add-Content $file ' ' }

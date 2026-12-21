@@ -2514,13 +2514,15 @@
     {
       "id": "windows-evidence",
       "review": {
-        "path": "artifacts/research/2026-12-20/windows-evidence/review.json",
-        "sha256": "751e1d08aec327fb124c2980a438304597b2232abce46939ca32b3e9f9be9145"
+        "path": "artifacts/research/2026-12-21/private-workflow-diagnostics/review.json",
+        "sha256": "749e9a44a65a71cb3b72c172b38e520178aebe4147c02216909f51c47fcd4f16"
       },
       "sources": [
         ".github/workflows/windows-baseline.yml",
         "tests/fixtures/baseline_console.ps1",
-        "tests/test_windows_baseline.py"
+        "tests/test_gitleaks_history_gate.py",
+        "tests/test_windows_baseline.py",
+        "tools/check_gitleaks_history.py"
       ]
     },
     {
@@ -4223,5 +4225,5 @@
       ]
     }
   ],
-  "history_sha256": "b5b99c6560a8bcba5d21bd3099f5862061ab6ab4301a27b050f755ee2458f974"
+  "history_sha256": "62f04cd4b1c0f7a6dfc9580477611b7a95ecfd32d836796f8a4eb170c5ead09b"
 }

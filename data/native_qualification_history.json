@@ -6806,6 +6806,19 @@
       "superseded_sources": [
         "data/improvement_ledger_reviews/k-dense-ai-scientific-agent-skills-scientific-skills-matplotlib-skill-md.json"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/windows-evidence/review.json",
+        "sha256": "751e1d08aec327fb124c2980a438304597b2232abce46939ca32b3e9f9be9145"
+      },
+      "superseded_sources": [
+        ".github/workflows/windows-baseline.yml",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_windows_baseline.py",
+        "tools/qualify_skill_inventory.py",
+        "tools/qualify_trial_context.py"
+      ]
     }
   ]
 }

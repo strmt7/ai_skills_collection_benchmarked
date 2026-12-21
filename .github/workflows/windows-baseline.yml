@@ -78,14 +78,44 @@ jobs:
               throw 'Invalid anonymous client evidence'
             }
           }
-          function Get-NativeExit($context) {
+          function Get-NativeDiagnostic($context) {
             $name = 'native-command/observations.json'
             $bytes = [IO.File]::ReadAllBytes((Join-Path $output $name))
             $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
             $expected = $context.evidence_sha256[$name]
             if ($expected -isnot [string] -or $hash -cne $expected) { throw 'Native observation changed' }
             $observation = Read-EvidenceObject ([Text.Encoding]::UTF8.GetString($bytes))
-            $code = $observation.command.result.exitCode
+            $reply = $observation['command']
+            if ($reply -isnot [System.Collections.IDictionary] -or
+                $reply.Contains('error') -eq $reply.Contains('result')) {
+              throw 'Invalid native command envelope'
+            }
+            if ($reply.Contains('error')) {
+              $failure = $reply['error']
+              if ($failure -isnot [System.Collections.IDictionary] -or
+                  $failure['code'] -isnot [long] -or $failure['message'] -isnot [string]) {
+                throw 'Invalid native command error'
+              }
+              # Emit only fixed categories. Messages and data can contain private paths.
+              $category = switch -Regex ($failure['message']) {
+                '\(os error 5\)|access is denied' { 'access denied'; break }
+                '\(os error (2|3)\)' { 'missing file or path'; break }
+                '\(os error 206\)' { 'path length'; break }
+                'timed out|timeout' { 'timeout'; break }
+                'sandbox' { 'sandbox setup'; break }
+                default {
+                  switch ($failure['code']) {
+                    -32601 { 'unknown method' }
+                    -32602 { 'invalid parameters' }
+                    -32603 { 'internal error' }
+                    default { 'unclassified' }
+                  }
+                }
+              }
+              return "Native command RPC failure ($category)"
+            }
+            if ($reply['result'] -isnot [System.Collections.IDictionary]) { throw 'Invalid native command result' }
+            $code = $reply['result']['exitCode']
             if ($code -isnot [long] -or $code -lt [int]::MinValue -or $code -gt [uint32]::MaxValue) {
               throw 'Invalid native command status'
             }
@@ -124,7 +154,8 @@ jobs:
           }
           if ($failed) {
             $summary = @("## Windows baseline stopped", "Failed context checks $failed. Discovery was not run.")
-            if (!$context.checks.native_command) { $summary += Get-NativeExit $context }
+            if (!$context.checks.native_command) { $summary += Get-NativeDiagnostic $context }
+            Write-Host ($summary[1..($summary.Count - 1)] -join " ")
             $summary -join "`n`n" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
             throw 'Anonymous context controls failed'
           }

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/windows-baseline.yml",
+      "sha256": "8f71cb1c01a495b877083f9a8ca17cb8af84f36b99f7e9eda22caae1e0890df6"
+    },
+    {
+      "path": "tests/fixtures/baseline_console.ps1",
+      "sha256": "625b49ac95e4345a7c7a62088763b68ca4c78e17666e0656a2805d762d4dad97"
+    },
+    {
+      "path": "tests/test_gitleaks_history_gate.py",
+      "sha256": "480b7b8b1c113505c583919a8e1543de707b95bd2278917c9d3a947262aec799"
+    },
+    {
+      "path": "tests/test_windows_baseline.py",
+      "sha256": "bbf29dd5ebed39d2d398661ba321704e3dc36fcdb4be3dd0574ad70f5a753260"
+    },
+    {
+      "path": "tools/check_gitleaks_history.py",
+      "sha256": "0fb9f6e32cd27358cb9c429de87a968188daea55743549bbb56caf4c5299c9a4"
+    }
+  ],
+  "artifacts": {},
+  "checks": [
+    "Windows PowerShell simulation reproduced the absent command result before the change. The workflow and qualification index suites passed 38 tests after the change.",
+    "Console regression reproduced metadata exposure. All 19 history gate unit tests passed with aggregate console reporting and explicit local JSON evidence.",
+    "Ruff lint and formatting and mypy passed on the three changed Python files."
+  ],
+  "limits": "Synthetic workflow checks do not qualify a hosted baseline, signed-in trials, or repository history."
+}
