@@ -7174,6 +7174,7 @@
       },
       "superseded_sources": [
         "AGENTS.md",
+        "docs/installation.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
@@ -7640,6 +7641,17 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/interval-sparse-replacement/review.json",
+        "sha256": "99b09658b1d73b885a51edc437f171303aa0e31a7b8b53b48b603fdf2162ff30"
+      },
+      "superseded_sources": [
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+        "tests/fixtures/check_interval_state.py",
         "tests/skill_sdk_replay.py"
       ]
     }

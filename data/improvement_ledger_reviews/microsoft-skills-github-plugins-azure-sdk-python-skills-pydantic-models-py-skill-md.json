@@ -97,7 +97,7 @@
         },
         {
           "path": "tests/fixtures/check_interval_state.py",
-          "sha256": "80979e94ae417bb1fd4019ff0b91562b5dc92eb11ea6970734e1d3e3a0d44d34"
+          "sha256": "6848d53de397be7a4ee276a2f5e4d74f0b41ce796b4d41a67be6ad1193839395"
         }
       ],
       "disposition": "Maintained complete and partial interval readers with duplicate detection, frozen scalar snapshots and validated replacement. Sparse replacements distinguish an omitted static default from an explicit reset, preserve field presence during selection and skip unchanged writes. Scope excludes database concurrency and model efficacy."

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "f6a2eb24d6722d462830623a379449546ef2f7ff78ead2dc363ad72fe3446fd1"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "53f61e1b9a3a84890ff647d742272f94d9183188b507d24ea7b0686b07ef1917"
+    },
+    {
+      "path": "tests/fixtures/check_interval_state.py",
+      "sha256": "6848d53de397be7a4ee276a2f5e4d74f0b41ce796b4d41a67be6ad1193839395"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+      "sha256": "f7b557e6bd3d2a3ee17107a836c531341258d59ad715ee786eb7e6df2465ed49"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "6c95c1e190f6710e05f38aa0d86a643002bff617",
+  "model_invocations": 0,
+  "checks": [
+    "Exported all 125 portable maintained skills together in direct, inline and library layouts. Verified each archive against a rebuild, extracted to a fresh directory, checked the full maintained payload inventory and compared raw files and preserved citation originals with the source commit.",
+    "Passed all three installed layout tests on Windows and all 31 SDK and Ansible replay tests on Linux. The Linux checks include owner executable bits. Replayed FastAPI and Pydantic contracts from the extracted examples in each layout.",
+    "Reproduced the object comparison type error in the interval fixture. Checked both endpoints before comparison. All eight Python 3.11 through 3.14 and Linux and Windows mypy configurations passed across 524 files. Reran the interval fixture on all four Python versions on Windows.",
+    "Four disposable installation changes failed before example execution on Windows. The changes replaced a Python example, added an unexpected file, modified an adjusted document and modified a preserved original. Ruff and mypy passed on the updated driver."
+  ],
+  "scope": "Committed portable skill packages at the parent revision. Runtime checks of the installed examples cover only two skills. No independent model trials."
+}

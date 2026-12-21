@@ -4196,16 +4196,6 @@
       ]
     },
     {
-      "id": "compact-package-lookup",
-      "review": {
-        "path": "artifacts/research/2026-12-21/compact-package-lookup/review.json",
-        "sha256": "16dc7e45a6c424ee2e1e4862c8b4947253fc8687c60325480b094ebc13e359e8"
-      },
-      "sources": [
-        "docs/installation.md"
-      ]
-    },
-    {
       "id": "article-writing",
       "review": {
         "path": "artifacts/research/2026-12-21/article-writing/review.json",
@@ -4822,13 +4812,23 @@
       },
       "sources": [
         "data/improved_skills_manifest.json",
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
         "included/improved/skills/pydantic-partial-updates/SKILL.md",
-        "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+        "included/improved/skills/pydantic-partial-updates/examples/bounds.py"
+      ]
+    },
+    {
+      "id": "installed-payload-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-21/installed-payload-replay/review.json",
+        "sha256": "9f1c7f03f73bdfa9e13b457dacf75f50b82b821e2818caabc889b01e453cf62d"
+      },
+      "sources": [
+        "docs/installation.md",
+        "tests/skill_sdk_replay.py",
         "tests/fixtures/check_interval_state.py",
-        "tests/skill_sdk_replay.py"
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json"
       ]
     }
   ],
-  "history_sha256": "0fda340cf87a988b04c2af4f024f0bf168067dd6f68dd17533f02a5816eb61fd"
+  "history_sha256": "0d33ef0df47f9d4fbf74a1ae7e951480eaa418d9777754de102cb68bb22fc3d1"
 }

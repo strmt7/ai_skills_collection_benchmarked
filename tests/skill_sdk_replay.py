@@ -10,6 +10,7 @@ import tempfile
 from collections.abc import Iterator
 from pathlib import Path
 
+import package_skills
 import pytest
 from _trial_transcript import strict_json
 
@@ -56,9 +57,9 @@ def recording(script: Path) -> object:
     return strict_json(script.with_name("observed.json").read_bytes())
 
 
-def replay(python: Path, script: Path, expected: object, *args: Path) -> None:
+def replay(python: Path, script: Path, expected: object, *args: Path, cwd: Path = ROOT) -> None:
     result = subprocess.run(
-        [python, "-I", "-B", script, *args], cwd=ROOT, check=True, stdout=subprocess.PIPE, timeout=60
+        [python, "-I", "-B", script, *args], cwd=cwd, check=True, stdout=subprocess.PIPE, timeout=60
     )
     # Compare JSON types too. Python alone equates True with 1 and False with 0.
     assert json.dumps(strict_json(result.stdout), sort_keys=True) == json.dumps(expected, sort_keys=True)
@@ -140,19 +141,87 @@ def test_storage_regression(sdk: Path, script: Path, example: str, observation: 
     replay(sdk, script, record["current"], helper, FIXTURE)
 
 
-@pytest.mark.parametrize("sdk", [WEB], indirect=True, ids=["web"])
-@pytest.mark.parametrize(
-    ("check", "example"),
-    [
-        ("interval-roundtrip/check_interval.py", "pydantic-partial-updates/examples/bounds.py"),
-        ("book-responses/check_responses.py", "fastapi-router-contracts/examples/books.py"),
-    ],
+WEB_CONTRACTS = (
+    ("interval-roundtrip/check_interval.py", "pydantic-partial-updates/examples/bounds.py"),
+    ("book-responses/check_responses.py", "fastapi-router-contracts/examples/books.py"),
 )
+
+
+@pytest.mark.parametrize("sdk", [WEB], indirect=True, ids=["web"])
+@pytest.mark.parametrize(("check", "example"), WEB_CONTRACTS)
 def test_web_contracts(sdk: Path, check: str, example: str) -> None:
     script = RESEARCH / check
     record = recording(script)
     assert isinstance(record, dict), script
     replay(sdk, script, record["checks"], SKILLS / example)
+
+
+@pytest.mark.parametrize("sdk", [WEB], indirect=True, ids=["web"])
+@pytest.mark.parametrize("layout", ["direct", "inline", "library"])
+def test_installed_web_contracts(sdk: Path, layout: str) -> None:
+    with tempfile.TemporaryDirectory(prefix="skill-install-") as directory:
+        replay_installed(sdk, Path(directory), layout)
+
+
+def replay_installed(sdk: Path, tmp_path: Path, layout: str) -> None:
+    """Check all portable payloads, then run the public contracts outside the checkout."""
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, timeout=30).decode().strip()
+    source = strict_json(
+        subprocess.check_output(["git", "show", f"{revision}:data/improved_skills_manifest.json"], cwd=ROOT, timeout=30)
+    )
+    portable = [item for item in source["skills"] if Path(item["overlay_path"]).parent == SKILLS.relative_to(ROOT)]
+    ids = [item["skill_id"] for item in portable]
+    assert ids and len(ids) == len(set(ids))
+    archive = tmp_path / "skills.zip"
+    install = tmp_path / "installed collection"
+    report = package_skills.export(
+        ROOT,
+        ids,
+        archive,
+        maintained=True,
+        library=layout == "library",
+        inline=layout == "inline",
+        expect_commit=revision,
+    )
+    assert report.get("library", False) is (layout == "library")
+    assert report.get("inline", False) is (layout == "inline")
+    assert package_skills.verify(archive, rebuild_from=ROOT) == {**report, "manifest_reproduced": True}
+    assert package_skills.extract(archive, install) == report
+    manifest = strict_json((install / "package-manifest.json").read_bytes())
+    assert manifest["collection_commit"] == revision
+    assert sorted(row["id"] for row in manifest["skills"]) == sorted(ids)
+    installed = install / SKILLS.relative_to(ROOT)
+    # The catalog normalizes line endings. Compare raw Git bytes instead.
+    declared = {f"{item['overlay_path']}/{name}" for item in portable for name in item["package_file_sha256"]}
+    expected = set()
+    # Read a single tree to avoid unbounded command lines as the collection grows.
+    folders = {Path(item["overlay_path"]).name for item in portable}
+    for path, mode, _, raw in package_skills.snapshot(ROOT, revision, SKILLS.relative_to(ROOT).as_posix()):
+        relative = Path(path).relative_to(SKILLS.relative_to(ROOT))
+        if relative.parts[0] not in folders:
+            continue
+        declared.remove(path)
+        expected.add(path)
+        target = install / path
+        if os.name == "posix":
+            assert bool(target.stat().st_mode & stat.S_IXUSR) == (mode == "100755"), path
+        data = target.read_bytes()
+        if data != raw:
+            # The verifier reproduces adjusted citations. Only those documents
+            # may differ, with the original retained byte for byte beside them.
+            assert target.suffix == ".md" and relative.parts[1] != "provenance", path
+            original = installed / relative.parts[0] / "provenance/checkout" / Path(*relative.parts[1:])
+            assert original.read_bytes() == raw
+            expected.add(original.relative_to(install).as_posix())
+            assert revision.encode() in data
+            assert hashlib.sha256(data).hexdigest() == manifest["files"][path]["sha256"]
+    assert not declared
+    assert {file.relative_to(install).as_posix() for file in installed.rglob("*") if file.is_file()} == expected
+    for check, example in WEB_CONTRACTS:
+        script = RESEARCH / check
+        record = recording(script)
+        assert isinstance(record, dict), script
+        replay(sdk, script, record["checks"], installed / example, cwd=install)
 
 
 @pytest.mark.parametrize("sdk", [WEB], indirect=True, ids=["web"])

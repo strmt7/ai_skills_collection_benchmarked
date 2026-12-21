@@ -92,7 +92,9 @@ class IntervalState(unittest.TestCase):
                 expected = source | patch
                 document = json.dumps(patch).encode()
                 with self.subTest(source=source, patch=patch):
-                    if expected["firstIndex"] > expected["lastIndex"]:
+                    first, last = expected["firstIndex"], expected["lastIndex"]
+                    assert type(first) is int and type(last) is int
+                    if first > last:
                         with self.assertRaises(ValidationError):
                             replace(current, document)
                     elif expected == source:
